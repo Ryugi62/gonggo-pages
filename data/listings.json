@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-25",
+ "generatedAt": "2026-11-29",
  "listings": [
   {
    "slug": "2026-c9633e27",
@@ -40680,30 +40680,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "configure-2026-a-mobility-hackathon-zeliot-conde-31cfede7",
-   "name": "Configure 2026: A Mobility Hackathon (Zeliot · Condense)",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2026-11-26",
-   "deadlineTime": "03:30",
-   "rolling": false,
-   "url": "https://unstop.com/hackathons/configure-2026-a-mobility-hackathon-zeliot-pvt-ltd-1811085",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "copilot-clash-ai-quiz-99114332",
    "name": "Copilot Clash : AI Quiz",
    "category": "공모전",
@@ -42538,36 +42514,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "404-hackathon-d40d1f67",
-   "name": "404 Hackathon",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2026-11-27",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://unstop.com/hackathons/404-hackathon-hax-baby-1793392",
-   "organizer": "haX baby",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Open to everyone, all skill levels",
-     "source": "https://unstop.com/hackathons/404-hackathon-hax-baby-1793392"
-    }
-   ],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "50-e915676a",
    "name": "건학 50주년 기념 동명대학교 캐릭터 공모전",
    "category": "공모전",
@@ -43812,7 +43758,7 @@
    "category": "해커톤",
    "kind": "해커톤",
    "deadline": "2026-11-29",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112815",
    "organizer": null,
@@ -44286,12 +44232,14 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112167",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -44511,6 +44459,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "build-with-qwen-autorag-hackathon-2026-markr-5562a81d",
+   "name": "Build with Qwen: AutoRAG Hackathon 2026 (알리바바 클라우드·Markr)",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-11-29",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/366777",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "call-for-articles-the-impatient-consumer-9a72b478",
    "name": "Call for Articles: 'The Impatient Consumer'",
    "category": "공모전",
@@ -44521,8 +44493,10 @@
    "url": "https://unstop.com/competitions/call-for-articles-the-impatient-consumer-iim-rohtak-1816460",
    "organizer": "Indian Institute of Management (IIM), Rohtak",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -44545,7 +44519,7 @@
    "url": "https://unstop.com/quiz/deva-re-deva-a-quiz-on-indian-mythology-quizarc-1780976",
    "organizer": "Quizarc",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -44569,8 +44543,10 @@
    "url": "https://unstop.com/quiz/general-quiz-pop-culture-sports-biz-gk-2026-ensemble-valhalla-2026-xavier-school-of-management-xlri-1745822",
    "organizer": "Xavier School of Management (XLRI)",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Management, Arts, Commerce, Sciences & Others, Law, Medical, Engineering Students, Undergraduate",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -44617,8 +44593,10 @@
    "url": "https://unstop.com/competitions/ops-hunt--1774232",
    "organizer": "Indian Institute of Management (IIM), Udaipur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -44665,7 +44643,7 @@
    "url": "https://unstop.com/quiz/quiz-carnival-2026-knowledge-institute-of-technology-kiot-tamil-nadu-1811342",
    "organizer": "Asucre Pure Herbals",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -44713,8 +44691,10 @@
    "url": "https://unstop.com/quiz/sci-biz-tech-2026-xlri-ensemble-valhalla-2026-xavier-school-of-management-xlri-1745823",
    "organizer": "Xavier School of Management (XLRI)",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Management, Arts, Commerce, Sciences & Others, Law, Medical, Engineering Students, Undergraduate",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -44788,7 +44768,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112415",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "청소년, 어린이, 기타",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -46046,7 +46026,7 @@
    "category": "공모전",
    "kind": "대회",
    "deadline": "2026-11-30",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://onoffmix.com/event/352392",
    "organizer": null,
@@ -46462,15 +46442,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112430",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [
     {
@@ -46682,20 +46665,22 @@
    "category": "공모전",
    "kind": "대회",
    "deadline": "2026-11-30",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112236",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [
     {
@@ -46717,7 +46702,7 @@
    "category": "지원사업",
    "kind": "지원금",
    "deadline": "2026-11-30",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.gntp.or.kr/biz/applyInfo/3790",
    "organizer": null,
@@ -46830,15 +46815,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112282",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음, 기타",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -46996,15 +46983,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112079",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 청소년",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -47219,15 +47209,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112230",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -47337,15 +47330,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112280",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -47382,7 +47377,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2026-11-30",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://forms.gle/52sJMfbhxZ37Sv3o8",
    "organizer": null,
@@ -47663,15 +47658,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112326",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -48219,6 +48216,36 @@
     "open": false
    },
    "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "404-hackathon-d40d1f67",
+   "name": "404 Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-11-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/404-hackathon-hax-baby-1793392",
+   "organizer": "haX baby",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "Open to everyone, all skill levels",
+     "source": "https://unstop.com/hackathons/404-hackathon-hax-baby-1793392"
+    }
+   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -49223,15 +49250,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112148",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -49242,7 +49271,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2026-11-30",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112523",
    "organizer": null,
@@ -49567,6 +49596,43 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ip-roblox-7e56e138",
+   "name": "쿵야 IP를 활용한 로블록스(Roblox) 게임 콘텐츠 제작 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-11-30",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.campuspick.com/contest/view?id=36073",
+   "organizer": "넷마블 MNB",
+   "prize": null,
+   "eligibilityQuote": "■ 지원 자격 - 초·중·고등학교 및 대학(원) 재학생 또는 휴학생 - 개인 또는 팀 단위로 참가 가능 (팀 참가 시 팀 명과 함께 대표자 1인 지정 필수)",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "TEAM",
+     "quote": "- 개인 또는 팀 단위로 참가 가능 (팀 참가 시 팀 명과 함께 대표자 1인 지정 필수) ※팀 참가 시 팀원 전원이 참가자격을 충족하여야 합니다.",
+     "source": "https://www.campuspick.com/contest/view?id=36073"
+    },
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "초·중·고등학교 및 대학(원) 재학생 또는 휴학생",
+     "source": "https://www.campuspick.com/contest/view?id=36073"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-ca5fc08a",
    "name": "태안 반려동물 동반 여행 사진 공모전",
    "category": "공모전",
@@ -49651,8 +49717,10 @@
    "url": "https://unstop.com/competitions/agentx-the-agentic-commerce-challenge-iit-bombay-1818971",
    "organizer": "Indian Institute of Technology (IIT), Bombay",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -49675,7 +49743,7 @@
    "url": "https://unstop.com/quiz/ai-in-architecture-quiz-noobsync-innovations-1767837",
    "organizer": "NoobSync Innovations",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Arts, Commerce, Sciences & Others, Fresher, Experienced Professionals",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -49699,7 +49767,7 @@
    "url": "https://unstop.com/quiz/ai-xplore-presents-the-ultimate-ai-challenge-2026-ai-xplore-1814246",
    "organizer": "AI Xplore",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -49816,7 +49884,7 @@
    "url": "https://unstop.com/competitions/avatar-the-ultimate-ceo-indian-institute-of-management-iim-kozhikode-1797265",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -49840,8 +49908,10 @@
    "url": "https://unstop.com/hackathons/bad-ideas-only-hoollow-1805107",
    "organizer": "Hoollow",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -49888,8 +49958,10 @@
    "url": "https://unstop.com/competitions/bid-it-like-beckham-2026-ensemble-valhalla-2026-xavier-school-of-management-xlri-1745825",
    "organizer": "Xavier School of Management (XLRI)",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others, Medical, Engineering Students, Law",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -49912,7 +49984,7 @@
    "url": "https://unstop.com/competitions/brics-2026-operation-de-dollarization-interactup-1763924",
    "organizer": "InteractUp",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -49942,8 +50014,10 @@
    "url": "https://unstop.com/hackathons/campus-to-cloud-hackathon-iit-bombay-1818968",
    "organizer": "Indian Institute of Technology (IIT), Bombay",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -49964,6 +50038,30 @@
    "deadlineTime": "22:00",
    "rolling": false,
    "url": "https://unstop.com/competitions/citadel-model-united-nations-great-lakes-institute-of-management-glim-gurgaon-1799887",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "configure-2026-a-mobility-hackathon-zeliot-conde-31cfede7",
+   "name": "Configure 2026: A Mobility Hackathon (Zeliot · Condense)",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-11-30",
+   "deadlineTime": "03:29",
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/configure-2026-a-mobility-hackathon-zeliot-pvt-ltd-1811085",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
@@ -50046,8 +50144,10 @@
    "url": "https://unstop.com/competitions/dataverse-iit-madras-1806030",
    "organizer": "Indian Institute of Technology (IIT), Madras",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50070,8 +50170,10 @@
    "url": "https://unstop.com/competitions/elevator-pitch-the-b-plan-event-2026-ensemble-valhalla-2026-xavier-school-of-management-xlri-1745824",
    "organizer": "Xavier School of Management (XLRI)",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50094,8 +50196,10 @@
    "url": "https://unstop.com/competitions/eo-mumbai-global-student-entrepreneur-awards-2026-eo-mumbai-1772584",
    "organizer": "EO Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50118,7 +50222,7 @@
    "url": "https://unstop.com/competitions/excel-at-excel-backwaters-2027-iim-kozhikodes-management-festival-indian-institute-of-management-iim-kozhik-1797422",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50142,7 +50246,7 @@
    "url": "https://unstop.com/hackathons/flare-hoollow-1797543",
    "organizer": "Hoollow",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50227,7 +50331,7 @@
    "url": "https://unstop.com/hackathons/hacknexus-mastermind-research-technologies-1746846",
    "organizer": "Mastermind Research Technologies",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50301,7 +50405,7 @@
    "url": "https://unstop.com/quiz/inquizzitive-indian-institute-of-management-iim-kozhikode-1797017",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50381,8 +50485,10 @@
    "url": "https://unstop.com/quiz/mind-the-product-2026-test-8-iit-guwahati-1751186",
    "organizer": "Indian Institute of Technology (IIT), Guwahati",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50405,8 +50511,10 @@
    "url": "https://unstop.com/quiz/mind-the-product-2026-test-7-iit-guwahati-1751172",
    "organizer": "Indian Institute of Technology (IIT), Guwahati",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50429,8 +50537,10 @@
    "url": "https://unstop.com/quiz/mind-the-product-2026-test-3-iit-guwahati-1745450",
    "organizer": "Indian Institute of Technology (IIT), Guwahati",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50519,7 +50629,7 @@
    "url": "https://unstop.com/competitions/promptx-s2s-1721995",
    "organizer": "S2S",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50543,8 +50653,10 @@
    "url": "https://unstop.com/competitions/reflections-competitions-november-2026-peoples-reflection-1793128",
    "organizer": "People's Reflection",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50567,8 +50679,10 @@
    "url": "https://unstop.com/competitions/reit-next-finance-challenge-2026-indian-reits-association-1777919",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50597,8 +50711,10 @@
    "url": "https://unstop.com/competitions/reit-next-marketing-challenge-2026-reit-next-case-study-challenge-indian-reits-association-1778715",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, School Students, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50627,8 +50743,10 @@
    "url": "https://unstop.com/competitions/shaastra-aerial-robotics-challenge-iit-madras-1781087",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50651,8 +50769,10 @@
    "url": "https://unstop.com/quiz/shaastra-biz-quiz-iit-madras-1790016",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50675,7 +50795,7 @@
    "url": "https://unstop.com/hackathons/slay-ctf-jalpaiguri-government-engineering-college-jgec-west-bengal-1743206",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50723,8 +50843,10 @@
    "url": "https://unstop.com/competitions/stocks-sena-alphaquest-2026-stocks-sena-1780712",
    "organizer": "Stocks Sena",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50747,8 +50869,10 @@
    "url": "https://unstop.com/competitions/tech-tack-product-management-case-competition-2026-ensemble-valhalla-2026-xavier-school-of-management-xlri-1746033",
    "organizer": "Xavier School of Management (XLRI)",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others, Medical, Management, Undergraduate, Law",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -50801,7 +50925,7 @@
    "url": "https://unstop.com/competitions/white-knight-the-business-strategy-challenge-indian-institute-of-management-iim-kozhikode-1798067",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50825,7 +50949,7 @@
    "url": "https://unstop.com/competitions/winterarc-30-days-of-money-fined-1819963",
    "organizer": "Fined",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -50849,7 +50973,7 @@
    "url": "https://unstop.com/competitions/xcelarate-the-idea-pitching-competition-whiral-1773197",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -51041,15 +51165,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112423",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 청소년, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -51220,7 +51347,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2026-12-01",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611020029",
    "organizer": null,
@@ -51255,15 +51382,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112062",
    "organizer": "공고 미열람) — 우편 소인 접수. 경남신문 홈페이지 공고 열람 필요.",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음, 기타",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -51279,12 +51408,14 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112413",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학생, 기타",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -51436,15 +51567,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104312",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -51460,15 +51594,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109126",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -51647,8 +51783,10 @@
    "url": "https://unstop.com/competitions/crp-building-india-case-study-competition-2027-nationbuilding-foundation-of-india-1759161",
    "organizer": "NationBuilding Foundation of India",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Arts, Commerce, Sciences & Others, Law, Medical, Engineering Students, Undergraduate, Management",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -51671,8 +51809,10 @@
    "url": "https://unstop.com/competitions/casequest-strategia27-the-annual-business-strategy-fest-of-loyola-college-loyola-college-lc-chennai-1763017",
    "organizer": "Loyola College (LC), Chennai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -51695,8 +51835,10 @@
    "url": "https://unstop.com/hackathons/hack-era-20-erazone-1771785",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -51770,8 +51912,10 @@
    "url": "https://unstop.com/hackathons/national-online-hackathon-2026-edxcellence-llp-1790680",
    "organizer": "EDXcellence LLP",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -51794,7 +51938,7 @@
    "url": "https://unstop.com/hackathons/newyear-x-thon-2k27-brainwaves-1763561",
    "organizer": "Brainwaves",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -51818,8 +51962,10 @@
    "url": "https://unstop.com/competitions/crp-prompt-to-podium-research-create-present-kreyato-1767582",
    "organizer": "KREYATO",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -51848,7 +51994,7 @@
    "url": "https://unstop.com/competitions/second-serving-a-business-revival-case-competition-indian-institute-of-management-iim-guwahati-1814542",
    "organizer": "Indian Institute of Management (IIM), Guwahati",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -51872,8 +52018,10 @@
    "url": "https://unstop.com/hackathons/vyom-national-level-hackathon-cum-project-competition-government-college-of-engineering-geca-aurangabad-1793796",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -51902,7 +52050,7 @@
    "url": "https://unstop.com/competitions/xplo-national-3d-animation-challenge-2026-xplo-animation-service-pvt-ltd-1815915",
    "organizer": "Xplo Animation Service Pvt Ltd",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -52374,8 +52522,10 @@
    "url": "https://unstop.com/hackathons/codeastra-india-2026-national-hackathon-wecodecoders-1791313",
    "organizer": "WeCodeCoders",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -52398,8 +52548,10 @@
    "url": "https://unstop.com/hackathons/codecrafters-india-2026-national-hackathon-hackwithpune-1792826",
    "organizer": "HackWithPune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -52428,8 +52580,10 @@
    "url": "https://unstop.com/hackathons/codeunited-india-national-hackathon-hackwithpune-1817749",
    "organizer": "HackWithPune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -52452,8 +52606,10 @@
    "url": "https://unstop.com/quiz/computer-science-challenge-2026-zeitgeist-retail-private-limited-1817385",
    "organizer": "Zeitgeist Retail Private Limited",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -52500,8 +52656,10 @@
    "url": "https://unstop.com/competitions/league-of-nations-120-impelz-120-institute-of-management-technology-imt-hyderabad-1792031",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -52729,15 +52887,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112335",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -52874,8 +53035,10 @@
    "url": "https://unstop.com/hackathons/codeelitepune-hack-with-pune-hackwithpune-1794522",
    "organizer": "HackWithPune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -52918,6 +53081,36 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "hsk-chain-horizon-hackathon-seoul-ai-defi-4aefe4b2",
+   "name": "HSK Chain Horizon Hackathon Seoul (해시키 체인 — AI 에이전트×DeFi)",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-03",
+   "deadlineTime": "13:00",
+   "rolling": false,
+   "url": "https://hackable.co.kr/project/ai-hackathon/1540-chongsanggeum-12-000-usdt-hsk-chain-horizon-hackathon-seoul-ai-eijeonteu-defi-2026",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ONSITE",
+     "quote": "서울 현장 발표가 가능한 팀은 데모 발표팀 선정 시 우선 고려",
+     "source": "https://hackable.co.kr/project/ai-hackathon/1540-chongsanggeum-12-000-usdt-hsk-chain-horizon-hackathon-seoul-ai-eijeonteu-defi-2026"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "logicwiz-open-free-team-quiz-10-minutes-a-day-pl-429d629a",
    "name": "LogicWiz Open: Free Team Quiz, 10 Minutes a Day (plays till 3 December)",
    "category": "해커톤",
@@ -52928,7 +53121,7 @@
    "url": "https://unstop.com/quiz/logicwiz-open-free-team-quiz-10-minutes-a-day-plays-till-3-december-logicwiz-1817692",
    "organizer": "LogicWiz",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -52952,8 +53145,10 @@
    "url": "https://unstop.com/competitions/mindshift-the-science-of-decisions-iit-madras-1781784",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -53688,7 +53883,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2026-12-04",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&str_no=202611160021",
    "organizer": null,
@@ -54285,8 +54480,10 @@
    "url": "https://unstop.com/competitions/biofusion-natures-design-code-iit-madras-1782447",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -54315,8 +54512,10 @@
    "url": "https://unstop.com/competitions/call-for-entries-beyond-margins-annual-journal-2026-27-sophia-college-for-women-mumbai-1815925",
    "organizer": "Sophia College for Women, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -54356,32 +54555,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "kiroween-2026-66098dc9",
-   "name": "Kiroween 2026",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2026-12-04",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://kiroween.devpost.com/",
-   "organizer": "Kiro",
-   "prize": "$100,000 상금",
-   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence All countries/territories, excluding standard exceptions",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "proelio-12-0-3ee9c4c9",
    "name": "PRoelio 12.0",
    "category": "공모전",
@@ -54392,7 +54565,7 @@
    "url": "https://unstop.com/competitions/proelio-120-sibm-pune-1819948",
    "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -54570,15 +54743,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112214",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -54647,7 +54822,7 @@
    "url": "https://unstop.com/competitions/e-week-2026-from-local-roots-to-global-routes-jaipuria-institute-of-management-jim-jaipur-1814259",
    "organizer": "Jaipuria Institute of Management (JIM), Jaipur",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -54706,7 +54881,7 @@
    "url": "https://unstop.com/competitions/ipl-fantasy-backwaters-2027-iim-kozhikodes-management-festival-indian-institute-of-management-iim-kozhikode-1797423",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -54715,6 +54890,32 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "kiroween-2026-66098dc9",
+   "name": "Kiroween 2026",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-05",
+   "deadlineTime": "07:00",
+   "rolling": false,
+   "url": "https://kiroween.devpost.com/",
+   "organizer": "Kiro",
+   "prize": "$100,000 상금",
+   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence All countries/territories, excluding standard exceptions",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -54730,7 +54931,7 @@
    "url": "https://unstop.com/competitions/linkedin-launchpad-build-your-professional-brand-interactup-1765835",
    "organizer": "InteractUp",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -54810,8 +55011,10 @@
    "url": "https://unstop.com/competitions/project-elevate-young-business-strategists-project-elevate-1817828",
    "organizer": "Project Elevate",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -54892,8 +55095,10 @@
    "url": "https://unstop.com/competitions/crp-trendsetter-50-ai-and-analytics-track-trendsetter-50-ds-group-1764373",
    "organizer": "DS Group",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Engineering Students, Postgraduate, Management",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -54916,8 +55121,10 @@
    "url": "https://unstop.com/competitions/crp-trendsetter-50-human-resources-track-trendsetter-50-ds-group-1763627",
    "organizer": "DS Group",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Management, Undergraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -54946,8 +55153,10 @@
    "url": "https://unstop.com/competitions/crp-trendsetter-50-marketing-track-trendsetter-50-ds-group-1764370",
    "organizer": "DS Group",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Management, Undergraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -54970,8 +55179,10 @@
    "url": "https://unstop.com/competitions/crp-trendsetter-50-operations-track-trendsetter-50-ds-group-1764364",
    "organizer": "DS Group",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Postgraduate, Management, Undergraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -55071,6 +55282,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "kps-ai-e33190f7",
+   "name": "[한전KPS] AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-06",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/366888",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-3d-dc27c8af",
    "name": "2026 경남 3D 웹툰 배경 활용 사례 공모전",
    "category": "공모전",
@@ -55092,6 +55327,30 @@
     "region": null,
     "business": null,
     "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-5-k-water-ai-ai-446fb1eb",
+   "name": "2026 제5회 대국민 K-water AI 경진대회 (현장 사진 위험요인 AI 에이전트)",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-06",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113226",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -55211,12 +55470,14 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&gp=1&ix=112374",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학생, 기타",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -55504,8 +55765,10 @@
    "url": "https://unstop.com/hackathons/adaption-dataset-challenge-hackyard-technologies-pvt-limited-1799281",
    "organizer": "Hackyard Technologies Pvt limited",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -55528,8 +55791,10 @@
    "url": "https://unstop.com/hackathons/android-ignition-ganeshi-lal-bajaj-institute-of-technology-and-management-glbitm-greater-noida-1805946",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -55576,8 +55841,10 @@
    "url": "https://unstop.com/hackathons/doomforge-vellore-institute-of-technology-vit-chennai-1793341",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -55600,7 +55867,7 @@
    "url": "https://unstop.com/competitions/eleckart-2027-iit-madras-1784563",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -55624,7 +55891,7 @@
    "url": "https://unstop.com/hackathons/homingo-hack-days-online-ai-hackathon-homingo-1769121",
    "organizer": "Homingo",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -55654,7 +55921,7 @@
    "url": "https://unstop.com/hackathons/innovate-hackathon-2026-devharbour-1792025",
    "organizer": "DevHarbour",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -55678,8 +55945,10 @@
    "url": "https://unstop.com/competitions/petri-dish-challenge-iit-madras-1781688",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -55752,8 +56021,10 @@
    "url": "https://unstop.com/competitions/wealthnest-national-case-study-challenge-2026-wealthnest-1819278",
    "organizer": "WealthNest",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -55983,15 +56254,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112350",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -56074,15 +56347,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110293",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -56114,6 +56389,36 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-2d6fe9a7",
+   "name": "지역사회 문제해결 아이디어 경진대회 (전남대 창업중심대학사업단)",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-07",
+   "deadlineTime": "13:00",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113255",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "지역 주민·대학·창업 팀·창업기업",
+     "source": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113255"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-34e879e1",
    "name": "파킨슨 환자를 위한 더멋진 AI 리빙랩 프로젝트 청년 서포터즈 모집 분야 : 봉사활동",
    "category": "공모전",
@@ -56124,9 +56429,10 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=103817",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "제한없음",
    "tags": [
-    "청년"
+    "청년",
+    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -56134,7 +56440,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -56176,8 +56482,10 @@
    "url": "https://unstop.com/hackathons/ai-vibeathon-2026-24-hour-ai-hackathon-dotrepo-1789431",
    "organizer": "DotRepo",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -56248,8 +56556,10 @@
    "url": "https://unstop.com/competitions/cyberpeace-foundation-isr-innovation-hackathon-defence-intelligence-summit-2027-iit-madras-1794097",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -56296,8 +56606,10 @@
    "url": "https://unstop.com/quiz/gyantrix-catalyst-crew-dev-community-1792515",
    "organizer": "Catalyst Crew Dev Community",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -56320,8 +56632,10 @@
    "url": "https://unstop.com/hackathons/hackkro-codebyte-2026-hackkro-1807297",
    "organizer": "HackKro",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -56344,7 +56658,7 @@
    "url": "https://unstop.com/competitions/ignite-summit-2027-indias-next-startups-live-on-stage-anjuman-i-islams-kalsekar-technical-campus-aiktc-navi-1789437",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [
     "창업자"
    ],
@@ -56542,14 +56856,15 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112312",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "대학생",
    "tags": [
+    "대학생",
     "청년"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -56653,15 +56968,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112243",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -56773,7 +57090,7 @@
    "url": "https://unstop.com/hackathons/ai-buildfest-2026-frontend-arena-1774417",
    "organizer": "Frontend Arena",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -56793,6 +57110,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "bharat-academix-global-innovatex-2027-unstop-345e3b19",
+   "name": "Bharat Academix Global Innovatex 2027 (Unstop)",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-08",
+   "deadlineTime": "00:00",
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/bharat-academix-global-innovatex-2027-bharat-academix-1826250",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, School Students",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "embedded-programming-challenge-20abd8f8",
    "name": "Embedded Programming Challenge",
    "category": "공모전",
@@ -56803,7 +57146,7 @@
    "url": "https://unstop.com/competitions/embedded-programming-challenge-iit-madras-1784557",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -56862,7 +57205,7 @@
    "url": "https://unstop.com/hackathons/prompt-war-syntax-squad-padmabhooshan-vasantdada-patil-institute-of-technology-pvpit-pune-1818490",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -57063,6 +57406,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ai-5e17566f",
+   "name": "대구광역시 남구 AI 행정혁신 경진대회 (계명대 창업지원단)",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-09",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/367037",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-db-eb16b8d9",
    "name": "부산 블록체인 해커톤 2026 (DB증권·솔라나 재단)",
    "category": "해커톤",
@@ -57097,7 +57464,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112426",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "대학생",
    "tags": [
     "대학생"
    ],
@@ -57123,8 +57490,10 @@
    "url": "https://unstop.com/hackathons/agentic-x-20-ai-robotics-hackathon-woxsen-university-hyderabad-1779479",
    "organizer": "Woxsen University, Hyderabad",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57182,8 +57551,10 @@
    "url": "https://unstop.com/competitions/reverse-engineering-challenge-iit-madras-1784565",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57571,15 +57942,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112061",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -57595,15 +57968,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110303",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -57713,6 +58088,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ai-f7fcd4ef",
+   "name": "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전 (국토안전관리원)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-10",
+   "deadlineTime": "24:00",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/367085",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "build-an-autonomous-capital-agent-on-solana-comp-c55d9eea",
    "name": "Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards",
    "category": "공모전",
@@ -57771,8 +58170,10 @@
    "url": "https://unstop.com/competitions/case-conclave-arithmos-80-the-management-and-strategy-festival-narsee-monjee-college-of-commerce-and-econom-1773066",
    "organizer": "Narsee Monjee College of Commerce and Economics, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57795,8 +58196,10 @@
    "url": "https://unstop.com/competitions/infinity26-codevirus-security-1813374",
    "organizer": "Codevirus Security",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57845,8 +58248,10 @@
    "url": "https://unstop.com/hackathons/ctf-cicada-2026-birla-institute-of-technology-mesra-ranchi-1814002",
    "organizer": "Birla Institute of Technology, Mesra, Ranchi",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Fresher",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57869,8 +58274,10 @@
    "url": "https://unstop.com/competitions/data-hive-narsee-monjee-college-of-commerce-and-economics-mumbai-1773377",
    "organizer": "Narsee Monjee College of Commerce and Economics, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57893,8 +58300,10 @@
    "url": "https://unstop.com/competitions/empire-of-facade-narsee-monjee-college-of-commerce-and-economics-mumbai-1773353",
    "organizer": "Narsee Monjee College of Commerce and Economics, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -57917,7 +58326,7 @@
    "url": "https://unstop.com/competitions/game-on-night-the-prompt-challenge-ies-university-bhopal-1809171",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -57968,8 +58377,9 @@
    "url": "https://unstop.com/competitions/crp-spjimr-startup-talent-hunt-spjimr-1764787",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
    "tags": [
+    "대학생",
     "창업자"
    ],
    "constraints": {
@@ -57996,7 +58406,7 @@
    "url": "https://unstop.com/competitions/terminal-360-narsee-monjee-college-of-commerce-and-economics-mumbai-1801514",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -58020,8 +58430,10 @@
    "url": "https://unstop.com/competitions/the-digital-mint-narsee-monjee-college-of-commerce-and-economics-mumbai-1773418",
    "organizer": "Narsee Monjee College of Commerce and Economics, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -58044,8 +58456,10 @@
    "url": "https://unstop.com/competitions/the-eco-grid-arithmos-80-the-management-and-strategy-festival-narsee-monjee-college-of-commerce-and-economi-1773409",
    "organizer": "Narsee Monjee College of Commerce and Economics, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -58068,8 +58482,10 @@
    "url": "https://unstop.com/competitions/the-final-lap-narsee-monjee-college-of-commerce-and-economics-mumbai-1773414",
    "organizer": "Narsee Monjee College of Commerce and Economics, Mumbai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -58092,8 +58508,10 @@
    "url": "https://unstop.com/competitions/verilog-verse-shaastra-2027-indian-institute-of-technology-iit-chennai-1797256",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -58760,6 +59178,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-3-potential-seed-3aa62784",
+   "name": "2026년 3차 포텐셜 씨드(Potential Seed) 경작형 프로그램 (울산창조경제혁신센터)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128084",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-4-5c27d8ce",
    "name": "2026년 4차 해양수산부 혁신제품 지정 시행 공고",
    "category": "지원사업",
@@ -59231,8 +59673,10 @@
    "url": "https://unstop.com/competitions/analog-circuit-design-challenge-acdc-2027-shaastra-2027-iit-madras-1784551",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -59296,30 +59740,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "neuraviz-ai-challenge-2026-ai-bca6b01c",
-   "name": "NeuraViz AI Challenge 2026 (AI 아이디어, 코딩 불필요)",
-   "category": "공모전",
-   "kind": "대회",
-   "deadline": "2026-12-11",
-   "deadlineTime": "03:29",
-   "rolling": false,
-   "url": "https://unstop.com/competitions/neuraviz-ai-challenge-2026-submit-an-ai-idea-no-coding-needed-neuraviz-technologies-pvt-ltd-1810876",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "piece-of-story-2d5b6749",
    "name": "PIECE OF STORY",
    "category": "공모전",
@@ -59378,15 +59798,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=105123",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -59402,15 +59825,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112232",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -59458,15 +59883,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112305",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -59541,8 +59969,10 @@
    "url": "https://unstop.com/competitions/case-union-40-masters-union-school-of-business-1762463",
    "organizer": "Masters' Union School of Business",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -59565,7 +59995,7 @@
    "url": "https://unstop.com/quiz/dsa-war-2026-devengers-1774613",
    "organizer": "Devengers",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -59615,7 +60045,7 @@
    "url": "https://unstop.com/hackathons/hackday-20-decodep-community-1773120",
    "organizer": "Decodep Community",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -59639,8 +60069,10 @@
    "url": "https://unstop.com/competitions/national-level-ngos-core-committee-selection-challenge-2026-nov-2026-aug-2027-interactup-1818674",
    "organizer": "InteractUp",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -59896,6 +60328,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ai-x-seoul-2e1b61b7",
+   "name": "AI x Seoul 혁신 콘텐츠 공모전 (문화예술미디어융합원·성균관대 트랜스미디어연구소)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-13",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113270",
+   "organizer": null,
+   "prize": "총상금 260만원",
+   "eligibilityQuote": "대학생 대학원생",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "build-4-all-37676269",
    "name": "BUILD 4 ALL",
    "category": "해커톤",
@@ -59938,7 +60396,7 @@
    "url": "https://unstop.com/competitions/crp-ge-healthcare-thinkaloud-2026-ge-healthcare-1805203",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -59989,7 +60447,7 @@
    "url": "https://unstop.com/competitions/crp-mondelez-maestros-2026-commercial-track-mondelez-maestros-2026-mondelez-international-1813372",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -60013,8 +60471,36 @@
    "url": "https://unstop.com/hackathons/opencode-2026-opencode-indian-institute-of-information-technology-iiit-allahabad-1811349",
    "organizer": "Indian Institute of Information Technology (IIIT), Allahabad",
    "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "post-1-kotra-ff33fa24",
+   "name": "Post 수출 1조 달러 청년 아이디어 공모전 (KOTRA)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-13",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/366898",
+   "organizer": null,
+   "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "청년"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60037,7 +60523,7 @@
    "url": "https://unstop.com/competitions/scrub-creator-economy-challenge-2026-scrub-1768779",
    "organizer": "Scrub.",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -60225,15 +60711,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=106515",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -60419,6 +60908,30 @@
    "aiUse": "FORBIDDEN"
   },
   {
+   "slug": "x-ai-68837033",
+   "name": "숏만연구소X칼로데이터 AI 제품광고 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-14",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/367212",
+   "organizer": null,
+   "prize": "시상규모 170만원",
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "blaise-xtech-competition-phase-i-idea-competitio-87b9f315",
    "name": "Blaise xTech Competition — Phase I: Idea Competition (HeroX · Forward Edge-AI)",
    "category": "공모전",
@@ -60467,6 +60980,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "starlight-arena-ai-red-teaming-competition-parse-585c7569",
+   "name": "Starlight Arena — AI Red Teaming Competition (Parsewave AI, Unstop)",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-14",
+   "deadlineTime": "23:00",
+   "rolling": false,
+   "url": "https://unstop.com/competitions/starlight-arena-ai-red-teaming-competition-parsewave-ai-1824394",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "the-ai-hackathon-24ef3dc4",
    "name": "The AI Hackathon",
    "category": "해커톤",
@@ -60501,15 +61038,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112343",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -60714,8 +61253,10 @@
    "url": "https://unstop.com/competitions/central-india-cadathon-20-suryodaya-college-of-engineering-technology-nagpur-1793114",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60738,8 +61279,10 @@
    "url": "https://unstop.com/competitions/commercial-chaos-image-2027-gls-university-glsu-ahmedabad-gujrat-1794514",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60762,8 +61305,10 @@
    "url": "https://unstop.com/hackathons/defy27-vellore-institute-of-technology-vit-chennai-1806122",
    "organizer": "Vellore Institute of Technology (VIT), Chennai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60821,7 +61366,7 @@
    "url": "https://unstop.com/competitions/financially-forward-image-2027-gls-university-glsu-ahmedabad-gujrat-1794440",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -60845,8 +61390,10 @@
    "url": "https://unstop.com/competitions/fraudit-strategia27-the-annual-business-strategy-fest-of-loyola-college-loyola-college-lc-chennai-1765686",
    "organizer": "Loyola College (LC), Chennai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60875,8 +61422,10 @@
    "url": "https://unstop.com/competitions/hireveinai-ideathon-2026-hireveinai-ideathon-2026-hireveinai-innovations-private-limited-1810597",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60899,8 +61448,10 @@
    "url": "https://unstop.com/competitions/hr-360-image-2027-faculty-of-business-administration-glsbba-gls-university-1794505",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60923,8 +61474,10 @@
    "url": "https://unstop.com/competitions/inventopreneur-image-2027-gls-university-glsu-ahmedabad-gujrat-1794481",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60974,8 +61527,10 @@
    "url": "https://unstop.com/competitions/leading-edge-image-2027-faculty-of-business-administration-glsbba-gls-university-1794499",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -60998,8 +61553,10 @@
    "url": "https://unstop.com/competitions/legacy-files-image-2027-gls-university-glsu-ahmedabad-gujrat-1794454",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -61022,7 +61579,7 @@
    "url": "https://unstop.com/competitions/money-ball-image-2027-faculty-of-business-administration-glsbba-gls-university-1794402",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -61046,8 +61603,10 @@
    "url": "https://unstop.com/hackathons/overclock-agnel-charities-fr-c-rodrigues-institute-of-technology-vashi-navi-mumbai-1798677",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -61070,8 +61629,10 @@
    "url": "https://unstop.com/competitions/prompted-2026-iim-bangalore-1805783",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -61126,12 +61687,14 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112226",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -61174,7 +61737,7 @@
    "url": "https://unstop.com/competitions/dental-hackers-2026-academically-global-healthcare-academy-1813102",
    "organizer": "Academically Global Healthcare Academy",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Medical, Fresher, Experienced Professionals",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -61198,8 +61761,10 @@
    "url": "https://unstop.com/hackathons/nurn-2026-national-innovation-technology-challenge-pranveer-singh-institute-of-technology-psit-kanpur-1817757",
    "organizer": "Pranveer Singh Institute of Technology (PSIT), Kanpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -61453,8 +62018,10 @@
    "url": "https://unstop.com/quiz/cs-arena-2026-7-day-computer-science-quiz-series-the-national-institute-of-engineering-karnataka-1820730",
    "organizer": "The National Institute of Engineering, Karnataka",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -61528,7 +62095,7 @@
    "url": "https://unstop.com/competitions/startup-wars-together-we-solve-1810680",
    "organizer": "Together We Solve",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [
     "창업자"
    ],
@@ -61970,8 +62537,10 @@
    "url": "https://unstop.com/competitions/anavran-the-sustainability-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st-xavier-1790882",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -61994,8 +62563,10 @@
    "url": "https://unstop.com/competitions/arthchakra-the-finance-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st-xaviers-un-1790038",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62018,7 +62589,7 @@
    "url": "https://unstop.com/competitions/crp-asian-paints-smart-idea-challenge-2026-asian-paints-1764902",
    "organizer": "Asian Paints",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -62048,8 +62619,10 @@
    "url": "https://unstop.com/competitions/chakravyuh-the-flagship-business-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st--1790448",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62096,8 +62669,10 @@
    "url": "https://unstop.com/competitions/kaaldrishti-the-ba-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st-xaviers-univer-1790303",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62120,8 +62695,10 @@
    "url": "https://unstop.com/competitions/navrachna-the-shark-tank-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st-xaviers--1790096",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62144,8 +62721,10 @@
    "url": "https://unstop.com/competitions/samaykram-the-hr-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st-xaviers-universi-1790377",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62192,8 +62771,10 @@
    "url": "https://unstop.com/competitions/yugantar-the-marketing-event-xaviesta-50-kaalchakra-xavier-business-school-xbs-st-xaviers-university-kolkat-1790059",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62216,8 +62797,10 @@
    "url": "https://unstop.com/competitions/yugsangram-the-strategic-auction-event-of-xaviesta-50-xaviesta-50-kaalchakra-xavier-business-school-xbs-st--1790514",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -62382,7 +62965,7 @@
    "url": "https://unstop.com/hackathons/ideathon-futurex-innovating-for-global-challenges-skill2career-1803074",
    "organizer": "Skill2Career",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -62668,15 +63251,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112414",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -62798,7 +63384,7 @@
    "url": "https://unstop.com/competitions/startup-idea-pitching-parul-university-pu-vadodara-1817447",
    "organizer": "Parul University (PU), Vadodara",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [
     "창업자"
    ],
@@ -63384,8 +63970,10 @@
    "url": "https://unstop.com/competitions/adventure-strategia27-the-annual-business-strategy-fest-of-loyola-college-loyola-college-lc-chennai-1769145",
    "organizer": "Loyola College (LC), Chennai",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -63438,8 +64026,10 @@
    "url": "https://unstop.com/hackathons/incpetrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -63520,8 +64110,10 @@
    "url": "https://unstop.com/competitions/artribute-2026-iit-madras-1765409",
    "organizer": "Indian Institute of Technology (IIT), Madras",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -63576,7 +64168,7 @@
    "url": "https://unstop.com/hackathons/elubuild-edulinkup-1811493",
    "organizer": "EduLinkUp",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -63648,8 +64240,10 @@
    "url": "https://unstop.com/hackathons/navutkarsh-x-leo-hackathon-2026-innovate-build-solve-real-world-problems-navutkarsh-1771952",
    "organizer": "navutkarsh",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Engineering Students, Arts, Commerce, Sciences & Others, Fresher, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -63672,7 +64266,7 @@
    "url": "https://unstop.com/quiz/pdh-gemini-frost-fest-2026-prayagraj-devhub-1804700",
    "organizer": "Prayagraj DevHub",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -63776,8 +64370,10 @@
    "url": "https://unstop.com/competitions/quantathon-iit-madras-1755816",
    "organizer": "Indian Institute of Technology (IIT), Madras",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -64109,8 +64705,10 @@
    "url": "https://unstop.com/hackathons/silicon-sprint-2026-nitk-surathkal-1814263",
    "organizer": "National Institute of Technology Karnataka (NITK), Surathkal",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -64209,15 +64807,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109966",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -64504,8 +65105,10 @@
    "url": "https://unstop.com/hackathons/hackrush-2026-igdtuw-delhi-1799179",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -64528,7 +65131,7 @@
    "url": "https://unstop.com/competitions/the-water-problem-challenge-waterpreneur-studio-iccw-1766762",
    "organizer": "Waterpreneur Studio-ICCW",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -65699,15 +66302,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112319",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67393,7 +67998,7 @@
    "url": "https://unstop.com/competitions/acecubing-cognitive-sprint-q4-challenge-2026-acecubing-q4-challenge-2026-acecubing-1765156",
    "organizer": "AceCubing",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -67417,8 +68022,10 @@
    "url": "https://unstop.com/quiz/acecubing-mind-challenge-acecubing-q4-challenge-2026-acecubing-q4-challenge-2026-acecubing-1765170",
    "organizer": "AceCubing",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -67465,7 +68072,7 @@
    "url": "https://unstop.com/competitions/aven-journal-by-kartexa-call-for-research-papers-kartexa-1772568",
    "organizer": "Kartexa",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -67489,7 +68096,7 @@
    "url": "https://unstop.com/competitions/can-you-solve-what-4100-professionals-were-struggling-with-generally-critical-1710246",
    "organizer": "Generally Critical",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -67563,7 +68170,7 @@
    "url": "https://unstop.com/hackathons/goa-buildathon-27-goa-buildathon-1789849",
    "organizer": "Goa Buildathon",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -67603,6 +68210,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "hjc-2026-72c029b7",
+   "name": "HJC 헬멧 그래픽 디자인 공모전 2026 (에이치제이씨)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/367090",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "indiapreneur-16-0-ce41f479",
    "name": "Indiapreneur 16.0",
    "category": "공모전",
@@ -67613,8 +68244,10 @@
    "url": "https://unstop.com/competitions/indiapreneur160-indira-university-1771267",
    "organizer": "Indira university",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -67695,8 +68328,10 @@
    "url": "https://unstop.com/quiz/national-commerce-olympiad-2027-srcc-du-1770480",
    "organizer": "Shri Ram College of Commerce, University of Delhi",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -67725,7 +68360,7 @@
    "url": "https://unstop.com/competitions/reimagining-the-education-system-acecubing-q4-challenge-2026-acecubing-q4-challenge-2026-acecubing-1765189",
    "organizer": "AceCubing",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -67779,8 +68414,10 @@
    "url": "https://unstop.com/competitions/scribblepad-masters-union-school-of-business-1768173",
    "organizer": "Masters' Union School of Business",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -67827,8 +68464,10 @@
    "url": "https://unstop.com/hackathons/tcu-hack-day-technical-community-universe-1763620",
    "organizer": "Technical Community Universe",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -67851,8 +68490,10 @@
    "url": "https://unstop.com/hackathons/the-code-vibes-hackathon-20-the-code-vibes-1794889",
    "organizer": "THE CODE VIBES",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -67875,7 +68516,7 @@
    "url": "https://unstop.com/competitions/your-idea-our-capital-season-2-interactup-1773293",
    "organizer": "InteractUp",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -67899,9 +68540,10 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104344",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "일반인, 기타",
    "tags": [
-    "청년"
+    "청년",
+    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -67909,7 +68551,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67949,7 +68591,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=106896",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "대학생, 기타",
    "tags": [
     "대학생"
    ],
@@ -67975,15 +68617,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110894",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67999,15 +68643,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110893",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68023,14 +68669,14 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110141",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "대학생, 청소년, 기타",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -68049,15 +68695,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=105010",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68073,7 +68721,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104065",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "청소년",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -68097,9 +68745,10 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104233",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "일반인, 기타",
    "tags": [
-    "청년"
+    "청년",
+    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -68107,7 +68756,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68123,9 +68772,11 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=108654",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "일반인, 대학생",
    "tags": [
-    "청년"
+    "대학생",
+    "청년",
+    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -68133,7 +68784,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68149,15 +68800,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104604",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68173,9 +68827,11 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104967",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "일반인, 대학생, 기타",
    "tags": [
-    "청년"
+    "대학생",
+    "청년",
+    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -68183,7 +68839,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68250,15 +68906,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=107059",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68274,9 +68932,11 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110233",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "일반인, 대학생",
    "tags": [
-    "청년"
+    "대학생",
+    "청년",
+    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -68284,7 +68944,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -68300,8 +68960,36 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109015",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "3-59187d3e",
+   "name": "창업천재를 찾습니다. 3억원의 주인공이 되세요 (창업천재단 주식회사)",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112588",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "대학생, 청소년",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -68399,8 +69087,10 @@
    "url": "https://unstop.com/quiz/queeriosity-quizzes-iim-bangalore-1793066",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -68423,7 +69113,7 @@
    "url": "https://unstop.com/competitions/crp-hdfc-lifes-aspire-30-hdfc-life-1760116",
    "organizer": "HDFC Life",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -68612,6 +69302,30 @@
      "source": "https://linkareer.com/activity/364250"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "newtake-x-ai-kive-ai-new-take-on-ai-9e5301f0",
+   "name": "[Newtake x AI-Kive] 뉴테이크 AI 영상 공모전 ― NEW TAKE ON AI",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113271",
+   "organizer": null,
+   "prize": "총상금 5,024만원",
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -68977,7 +69691,7 @@
    "url": "https://unstop.com/hackathons/ctf-capture-the-flag-iit-madras-1782683",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -69001,8 +69715,10 @@
    "url": "https://unstop.com/hackathons/neurohack-2027-iit-madras-1781449",
    "organizer": "Indian Institute of Technology (IIT), Madras",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -69095,6 +69811,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1-ai-siadaff-f2ad8ba4",
+   "name": "제1회 서울국제AI광고영상제 SIADAFF (케이뱅크)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-07",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/366445",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "nfl-big-data-bowl-2027-8ea18f9b",
    "name": "NFL Big Data Bowl 2027",
    "category": "공모전",
@@ -69164,7 +69904,7 @@
    "url": "https://unstop.com/hackathons/aethos-day-zero-together-we-solve-1730263",
    "organizer": "Together We Solve",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -69214,8 +69954,10 @@
    "url": "https://unstop.com/competitions/inkshetra-article-writing-comeptition-flame-university-pune-1816266",
    "organizer": "FLAME University, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -69262,8 +70004,10 @@
    "url": "https://unstop.com/hackathons/codathon-1-global-coding-contest-iit-bombay-1811016",
    "organizer": "Indian Institute of Technology (IIT), Bombay",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -69310,8 +70054,10 @@
    "url": "https://unstop.com/hackathons/redstone-rush-12-hour-open-innovation-hackathon-continuum-mmmut-gorakhpur-1771949",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -69623,6 +70369,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1-ai-2121daf7",
+   "name": "제1회 멜로이 대학생 AI 채팅 콘텐츠 공모전 (네오사피엔스)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-10",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/366078",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-alona-b3c24323",
    "name": "제1회 ALONA 웹소설 공모전",
    "category": "공모전",
@@ -69633,15 +70405,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112240",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -69713,7 +70488,7 @@
    "url": "https://unstop.com/hackathons/lighthouse-hackathon-chandigarh-university-cu-ajitgarh-punjab-1809486",
    "organizer": "Chandigarh University (CU), Ajitgarh, Punjab",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -70023,8 +70798,10 @@
    "url": "https://unstop.com/competitions/techvision-challenge-2026-panimalar-engineering-college-pec-chennai-1804209",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -70058,6 +70835,38 @@
     "open": false
    },
    "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-3994405b",
+   "name": "상주시 대표축제 아이디어 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-13",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=111403",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "● 참가 자격 - 전 국민 누구나 (만 19세 이상, 개인 또는 팀 단위 참가 가능) - 개인·법인·단체 모두 참가 가능",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": 19,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [
+    {
+     "kind": "TEAM",
+     "quote": "전 국민 누구나 (만 19세 이상, 개인 또는 팀 단위 참가 가능)",
+     "source": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=111403"
+    }
+   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -70364,38 +71173,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-3994405b",
-   "name": "상주시 대표축제 아이디어 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-15",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=111403",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "● 참가 자격 - 전 국민 누구나 (만 19세 이상, 개인 또는 팀 단위 참가 가능) - 개인·법인·단체 모두 참가 가능",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": 19,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [
-    {
-     "kind": "TEAM",
-     "quote": "전 국민 누구나 (만 19세 이상, 개인 또는 팀 단위 참가 가능)",
-     "source": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=111403"
-    }
-   ],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "allcon-x-7th-da-ho-awards-7f83b225",
    "name": "Allcon X 7th Da-Ho Awards",
    "category": "공모전",
@@ -70537,15 +71314,18 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110179",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음, 일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -70718,7 +71498,7 @@
    "url": "https://unstop.com/hackathons/code-relay-50-indian-institute-of-technology-iit-bhubaneswar-1810370",
    "organizer": "Indian Institute of Technology (IIT), Bhubaneswar",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -70983,12 +71763,14 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112151",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -71314,8 +72096,10 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104459",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학생, 청소년",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -72117,8 +72901,10 @@
    "url": "https://unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729",
    "organizer": "College of Engineering (CEG), Guindy, Anna University",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -72443,15 +73229,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109996",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -72493,8 +73281,10 @@
    "url": "https://unstop.com/quiz/future-software-developer-hunt-quiz-pregrad-1786313",
    "organizer": "Pregrad",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -72544,8 +73334,10 @@
    "url": "https://unstop.com/hackathons/the-arcticathon-bidaya-1759619",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -72568,7 +73360,7 @@
    "url": "https://unstop.com/competitions/the-mandate-redline-live-global-policy-drafting-lab-co-author-a-published-policy-brief-global-youth-mandate-1806033",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -72593,6 +73385,30 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "Only specific countries/territories included",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "neuraviz-ai-challenge-2026-ai-bca6b01c",
+   "name": "NeuraViz AI Challenge 2026 (AI 아이디어, 코딩 불필요)",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-02-01",
+   "deadlineTime": "03:29",
+   "rolling": false,
+   "url": "https://unstop.com/competitions/neuraviz-ai-challenge-2026-submit-an-ai-idea-no-coding-needed-neuraviz-technologies-pvt-ltd-1810876",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -72730,8 +73546,10 @@
    "url": "https://unstop.com/hackathons/rabinjathon-prime-1-rabinja-squad-1761846",
    "organizer": "Rabinja Squad",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -73032,7 +73850,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109344",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "대학생",
    "tags": [
     "대학생"
    ],
@@ -73058,7 +73876,7 @@
    "url": "https://unstop.com/hackathons/hacksmart-20-geek-room-1799091",
    "organizer": "Geek Room",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74040,7 +74858,7 @@
    "url": "https://unstop.com/competitions/circuit-craft-solutions-2k27-army-institute-of-technology-pune-1799775",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74064,8 +74882,10 @@
    "url": "https://unstop.com/hackathons/crackhunt-solutions-2k27-army-institute-of-technology-pune-1799765",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74088,8 +74908,10 @@
    "url": "https://unstop.com/competitions/current-clash-solutions-2k27-army-institute-of-technology-pune-1799769",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74112,7 +74934,7 @@
    "url": "https://unstop.com/competitions/drive-link-solutions-2k27-army-institute-of-technology-pune-1799719",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74136,7 +74958,7 @@
    "url": "https://unstop.com/hackathons/ethon-solutions-2k27-army-institute-of-technology-pune-1799758",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74160,8 +74982,10 @@
    "url": "https://unstop.com/competitions/imaginate-solutions-2k27-army-institute-of-technology-pune-1799677",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74184,8 +75008,10 @@
    "url": "https://unstop.com/competitions/maze-runner-solutions-2k27-army-institute-of-technology-pune-1799785",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74208,7 +75034,7 @@
    "url": "https://unstop.com/competitions/photography-competition-army-institute-of-technology-pune-1799714",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74232,7 +75058,7 @@
    "url": "https://unstop.com/quiz/placement-apti-quiz-solutions-2k27-army-institute-of-technology-ait-pune-1797250",
    "organizer": "Army Institute of Technology (AIT), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74256,8 +75082,10 @@
    "url": "https://unstop.com/hackathons/project-jupyter-solutions-2k27-army-institute-of-technology-pune-1799762",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74280,8 +75108,10 @@
    "url": "https://unstop.com/competitions/robo-sumo-solutions-2k27-army-institute-of-technology-pune-1799789",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74304,8 +75134,10 @@
    "url": "https://unstop.com/hackathons/solidworks-solutions-2k27-army-institute-of-technology-pune-1799800",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74328,8 +75160,10 @@
    "url": "https://unstop.com/hackathons/sql-mania-solutions-2k27-army-institute-of-technology-pune-1799761",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74352,7 +75186,7 @@
    "url": "https://unstop.com/quiz/techstorm-solutions-2k27-army-institute-of-technology-ait-pune-1797214",
    "organizer": "Army Institute of Technology (AIT), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74429,7 +75263,7 @@
    "url": "https://unstop.com/competitions/b-plan-solutions-2k27-army-institute-of-technology-ait-pune-1797178",
    "organizer": "Army Institute of Technology (AIT), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -74453,7 +75287,7 @@
    "url": "https://unstop.com/hackathons/code-red-solutions-2k27-army-institute-of-technology-ait-pune-1801200",
    "organizer": "Army Institute of Technology (AIT), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -75293,15 +76127,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112089",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -75507,15 +76343,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109195",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "제한없음",
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -75807,7 +76645,7 @@
    "url": "https://unstop.com/hackathons/galuxium-nexus-v3-the-global-ai-autonomous-systems-venture-saas-championship-galuxium-1800395",
    "organizer": "Galuxium",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -76175,7 +77013,7 @@
    "url": "https://unstop.com/competitions/custom-paper-bags-how-small-brands-can-get-better-packaging-its-engineering-college-1756427",
    "organizer": "ITS Engineering College",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,

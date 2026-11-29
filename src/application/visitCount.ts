@@ -194,3 +194,26 @@ export function countAppCardBySurface(text: string, o: CountOptions): Partial<Re
   }
   return r;
 }
+
+const PORTFOLIO_INTENT = /^(\S+) (.+?) "GET \/intent\/portfolio\/(school|university|career)\/(entry|result|save|template|share|share-open|source|listing|toss) HTTP\/[\d.]+" 204 "[^"]*" "([^"]*)"$/;
+
+/** 포트폴리오 실험의 모바일 이벤트. 같은 기기·날짜의 반복 요청은 한 건으로 집계한다. */
+export function countPortfolioSteps(text: string, o: CountOptions): Record<string, Record<string, number>> {
+  const self = new Set(o.selfIps);
+  const seen = new Set<string>();
+  const totals: Record<string, Record<string, number>> = { school: {}, university: {}, career: {} };
+  for (const line of text.split('\n')) {
+    const match = PORTFOLIO_INTENT.exec(line.trim());
+    if (!match) continue;
+    const [, timestamp, xff, track, action, ua] = match;
+    const ip = firstIp(xff);
+    const at = new Date(timestamp);
+    if (!ip || self.has(ip) || Number.isNaN(at.getTime()) || !/iPhone|iPad|iPod|Android/.test(ua) || !isHumanUserAgent(ua)) continue;
+    const day = kstDay(at);
+    const key = [track, action, ip, ua, day].join('|');
+    if (day < o.since || seen.has(key)) continue;
+    seen.add(key);
+    totals[track][action] = (totals[track][action] ?? 0) + 1;
+  }
+  return totals;
+}

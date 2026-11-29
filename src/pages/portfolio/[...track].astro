@@ -1,0 +1,19 @@
+---
+import PortfolioBrowser from '../../components/PortfolioBrowser.astro';
+import Layout from '../../layouts/Layout.astro';
+import { listings } from '../../adapters/site/data.ts';
+import { PORTFOLIO, TRACKS, portfolioPath, type Track } from '../../portfolio/content.ts';
+import { renderPortfolio } from '../../portfolio/render.ts';
+
+export function getStaticPaths() {
+  return [{params: {track: undefined}}, ...TRACKS.map((track) => ({params: {track}}))];
+}
+const track = TRACKS.find((item): item is Track => item === Astro.params.track);
+const content = track ? PORTFOLIO[track] : undefined;
+const known = new Set(listings.map((listing) => listing.slug));
+---
+<Layout title={`${content?.title ?? '포트폴리오 준비'} | 공고콕`} description={content?.intro ?? '진로 프로젝트, 첫 취업 포트폴리오, 이직 사례를 만드는 데 필요한 예시와 공고를 찾아봐요.'} path={portfolioPath(track)}>
+  <link rel="stylesheet" href="/portfolio.css" />
+  <Fragment set:html={renderPortfolio('web', track, Date.now(), known)} />
+  <PortfolioBrowser />
+</Layout>

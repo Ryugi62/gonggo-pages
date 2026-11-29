@@ -1,4 +1,5 @@
 ---
+import { renderPortfolioEntry } from '../portfolio/render.ts';
 import Layout from '../layouts/Layout.astro';
 import ListingList from '../components/ListingList.astro';
 import TossMiniappLink from '../components/TossMiniappLink.astro';
@@ -25,6 +26,12 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   <section style="margin-top:0">
     <p class="sub" style="margin:0">지금 접수 중인 공고</p>
     <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>
+  </section>
+
+  <link rel="stylesheet" href="/portfolio.css" />
+  <section class="pf-home" aria-labelledby="pf-home-title">
+    <h2 id="pf-home-title"><a href="/portfolio/">포트폴리오 준비</a></h2>
+    <Fragment set:html={renderPortfolioEntry('web')} />
   </section>
 
   <section aria-labelledby="soon-h" style="margin-top:16px">

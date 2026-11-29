@@ -1,0 +1,7 @@
+<script>
+  import { bindPortfolio } from '../application/portfolioBrowser.ts';
+  bindPortfolio('web', (action, track) => {
+    const path = `/intent/portfolio/${track}/${action}`;
+    void fetch(path, { method: 'GET', cache: 'no-store', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+  });
+</script>

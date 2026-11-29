@@ -1,3 +1,5 @@
+import { TRACKS, portfolioPath } from '../../portfolio/content.ts';
+
 // 어댑터: 커밋된 공개 파일(data/listings.json) → 화면용 색인. 원천 jsonl은 읽지 않는다.
 import file from '../../../data/listings.json';
 import keptDates from '../../../data/digest-dates.json';
@@ -50,6 +52,8 @@ export function sitePaths(): string[] {
   return [
     '/',
     '/check/',
+    portfolioPath(),
+    ...TRACKS.map(portfolioPath),
     '/about/',
     '/week/',
     `/digest/${generatedAt}/`,

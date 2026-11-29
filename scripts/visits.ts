@@ -3,7 +3,7 @@
 // 운영자 IP는 저장소에 두지 않는다 — privacy.local.json 의 "selfIps"(gitignore) 또는 환경 변수 GONGGO_SELF_IPS(쉼표).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface } from '../src/application/visitCount.ts';
+import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countPortfolioSteps } from '../src/application/visitCount.ts';
 import { verdict } from '../src/application/verdict.ts';
 import { isEdgeLog, edgeReadCommand } from '../src/application/edgeLogs.ts';
 import { CANONICAL_ORIGIN } from '../src/infrastructure/config.ts';
@@ -35,3 +35,4 @@ console.log(`무료 페이지 사람 착지 ${land.visitors}명 · 페이지뷰 
 const search = ['google', 'naver', 'daum', 'bing', 'chatgpt'].reduce((n, k) => n + (land.bySource[k] ?? 0), 0);
 console.log(`검색 착지(google+naver+daum+bing+chatgpt) ${search} — 목표 10/21 ≥ 30 · /pro 목표 ≥ 5`);
 console.log(`14일 검증 판정(검증설계 §4) — ${verdict(pro, new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })).line}`);
+for (const [track, actions] of Object.entries(countPortfolioSteps(intent, opts))) console.log(`포트폴리오 모바일 · ${track} · ${fmt(actions)}`);
