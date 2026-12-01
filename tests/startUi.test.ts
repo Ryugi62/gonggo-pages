@@ -36,3 +36,15 @@ describe('§50 검수 2회차 반영 규칙', () => {
     expect(s).toMatch(/\.topline \{ position: sticky;/);
   });
 });
+
+describe('§50 검수 3회차 반영 규칙', () => {
+  it('추천 위치 복원은 즉시 이동(부드러운 스크롤 중 측정되면 위치를 잃는다 — walk 726→600)', () => {
+    expect(src('StartPicks.astro')).toContain("behavior: 'instant'");
+  });
+  it('지역 칩 선택은 주 색 면이 아니다(주 색은 하단 CTA 하나)', () => {
+    expect(src('StartConditions.astro')).not.toMatch(/\.rchip input:checked \+ span \{[^}]*background: var\(--btn\)/);
+  });
+  it('음수 margin 없음', () => {
+    for (const f of ['StartConditions.astro', 'StartPicks.astro', 'StartFrame.astro']) expect(src(f)).not.toMatch(/margin[^;:]*:\s*-\d/);
+  });
+});

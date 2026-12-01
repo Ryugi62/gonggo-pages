@@ -11,6 +11,7 @@ const door = appDoor().href;
     <a class="change" href="/start/">조건 바꾸기</a>
   </div>
   <p class="free-chip" id="free-chip" hidden></p>
+  <p class="small order" id="order" hidden>내 조건에 잘 맞는 순이에요</p>
 
   <div id="skeleton" aria-hidden="true">
     <div class="sk"></div><div class="sk"></div><div class="sk"></div>
@@ -31,7 +32,7 @@ const door = appDoor().href;
     <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
   </section>
 
-  <p class="small foot-note" id="free-note" hidden>지원 전에 원문 공고를 꼭 확인해 주세요.</p>
+  <nav class="rows again" id="again" hidden aria-label="다시 받기"><a class="row" href="/start/"><span class="rt"><b>맞는 게 없나요?</b><span>조건 바꿔서 다시 받기</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 </div>
 
 <div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">조건 바꾸기</a></div>
@@ -72,26 +73,29 @@ const door = appDoor().href;
   .toc li:first-child a { border-top: 0; }
   .toc .tt { flex: 1; min-width: 0; }
   .toc .tt b { display: block; font-size: 16px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .toc .tt span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toc .tt span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 13px; color: var(--muted); margin-top: 4px; overflow: hidden; }
   .toc .chev { flex: none; color: var(--muted); }
   @media (hover: hover) { .toc a:hover { background: var(--card); } }
   .bd.far { background: var(--card); color: var(--sub); }
-  .cards { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-  .pick { border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .cards { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+  .pick { padding: 24px 0 8px; border-top: 8px solid var(--card); }
+  .order { margin: 8px 0 0; }
+  .again { margin-top: 16px; border-top: 8px solid var(--card); }
+  .again .row { border-top: 0; }
   .head { display: flex; align-items: center; gap: 8px; }
   .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 700; }
   .bd.soon { background: var(--no-bg); color: var(--no-fg); }
   .pick .t { font-size: 18px; line-height: 1.4; margin: 12px 0 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .meta { margin: 0; }
   .why { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .why li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.5; }
-  .why li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  .why li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.5; color: var(--sub); }
+  .why li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
   .ev { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
   .evh { display: flex; align-items: center; gap: 8px; margin: 0; }
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
   .vd.ok { background: var(--ok-bg); color: var(--ok-fg); }
   .vd.unk { background: var(--warn-bg); color: var(--warn-fg); }
-  .q { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .q { margin: 8px 0 0; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.55; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .burden { margin: 16px 0 0; font-size: 15px; }
   .burden b { display: block; font-size: 15px; font-weight: 600; }
   .burden .small { display: block; margin-top: 4px; }
@@ -176,10 +180,10 @@ const door = appDoor().href;
         q('.t').textContent = c.title;
         q('.meta').textContent = r.listing.organizer ?? '';
         for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건')).slice(0, 2)) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
-        q('.vd').textContent = c.verdict;
+        q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         if (c.verdict !== '맞음') q('.evl').textContent = '원문에서 나이·지역을 한 번 더 확인해 주세요';
-        q('.q').textContent = c.quote ? `「${c.quote}」` : c.note;
+        q('.q').textContent = c.quote ?? c.note;
         q('.burden b').textContent = c.burden;
         q('.burden .small').textContent = c.burdenWhy;
         const fr = q<HTMLAnchorElement>('.frame');
@@ -187,7 +191,7 @@ const door = appDoor().href;
         fr.href = `${c.frameHref}&p=${idx}`;
         if (usage.framesOpened.includes(c.slug)) fr.textContent = '준비 틀 다시 보기';
         else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) fr.textContent = '무료로 이 틀 보기';
-        else fr.textContent = '준비 틀 보기 · 토스 앱';
+        else fr.textContent = '토스 앱에서 틀 보기';
         void door;
         q<HTMLAnchorElement>('.src').href = c.url;
         ol.append(li);
@@ -195,8 +199,9 @@ const door = appDoor().href;
       ol.hidden = false;
       $('toc').hidden = false;
       ol.querySelectorAll('a.frame').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } }));
-      $('free-note').hidden = false;
-      try { const y = Number(sessionStorage.getItem('gk_picks_y') ?? '0'); if (y) window.scrollTo(0, y); } catch { /* 위치 복원 실패는 무시 */ }
+      $('again').hidden = false;
+      $('order').hidden = false;
+      try { const y = Number(sessionStorage.getItem('gk_picks_y') ?? '0'); if (y) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); } catch { /* 위치 복원 실패는 무시 */ }
     } catch {
       $('skeleton').hidden = true;
       $('err').hidden = false;

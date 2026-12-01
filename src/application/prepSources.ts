@@ -31,7 +31,7 @@ export function buildPrepSources(rows: SourceRow[], listings: PublicListing[]): 
     const b = byUrl.get(l.url);
     if (!b) continue;
     const judging = cleanCell(b.judging, 240);
-    const deliverable = cleanCell(b.deliverable, 120);
+    const deliverable = cleanCell(b.deliverable, 260);
     if (judging || deliverable) out[l.slug] = { judging, deliverable };
   }
   return out;

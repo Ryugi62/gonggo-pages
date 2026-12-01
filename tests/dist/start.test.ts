@@ -31,7 +31,10 @@ describe('§50 AC-241·242 추천·준비 틀', () => {
   });
   it('준비 틀 하단 고정 바에 대필 금지 문장 + 두 복사 버튼', () => {
     const s = page('/start/frame/');
-    expect(s).toMatch(new RegExp(`class="cta-bar frame-bar"[\\s\\S]*${NO_GHOSTWRITING.slice(0, 20)}[\\s\\S]*id="copy-ai"[\\s\\S]*id="copy-md"`));
+    const bar = s.slice(s.indexOf('class="cta-bar frame-bar"'));
+    expect(bar).toContain(NO_GHOSTWRITING.slice(0, 20));
+    expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(0);
+    expect(bar.indexOf('id="copy-ai"')).toBeGreaterThan(bar.indexOf('id="copy-md"')); // 보조 왼쪽·주 오른쪽(검수 r9)
   });
   it('스크립트가 만드는 점검표 체크박스에도 24px 스타일(전역)', () => {
     expect(page('/start/frame/')).toMatch(/\.checks input\{[^}]*width:24px/);
