@@ -52,7 +52,7 @@ describe('AC-142·143 마감 시각·원문 길', () => {
 describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => {
   it('목록 칩: data-chip·data-slug, 행 data-tags, 스크립트', () => {
     const h = read('dist/c/contest/index.html');
-    expect((h.match(/data-chip/g) ?? []).length).toBeLessThanOrEqual(5);
+    expect((h.match(/<a [^>]*data-chip/g) ?? []).length).toBeLessThanOrEqual(5); // 칩 ≤5(대상 4 + 해외)
     expect(h).toMatch(/data-chip data-slug="[a-z-]+" data-tag="[^"]+" aria-pressed="false"/);
     expect(h).toMatch(/data-tags="[^"]+"/);
     expect(h).toContain('DOMContentLoaded');

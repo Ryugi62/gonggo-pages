@@ -3,13 +3,17 @@
 import Layout from '../../../layouts/Layout.astro';
 import { allCategories as categories, index, tags as openTags } from '../../../adapters/site/data.ts';
 import { DUE_OPTIONS } from '../../../domain/listFilter.ts';
+import { EXTRA_TAGS, extraTagNames } from '../../../application/abroadFilter.ts';
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { cat: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
 const items = index.byCategory.get(c.name) ?? [];
 const opts = openTags.map((t) => ({ ...t, n: items.filter((l) => l.tags.includes(t.name)).length })).filter((t) => t.n > 0).sort((a, b) => b.n - a.n);
-const data = items.map((l) => [l.tags.map((n) => opts.find((t) => t.name === n)?.slug).filter(Boolean), l.deadline ?? '']);
+// 해외 칩·태그 2개 — 판단은 core(abroadFilter 이음), 이 분류에 1건이라도 있을 때만
+const extraOpts = EXTRA_TAGS.map((t) => ({ ...t, n: items.filter((l) => extraTagNames(l).includes(t.name)).length })).filter((t) => t.n > 0);
+const allOpts = [...opts, ...extraOpts];
+const data = items.map((l) => [[...l.tags, ...extraTagNames(l)].map((n) => allOpts.find((t) => t.name === n)?.slug).filter(Boolean), l.deadline ?? '']);
 const list = `/c/${c.slug}/`;
 ---
 <Layout title={`${c.name} 필터 | 공고콕`} bare description={`${c.name} 목록을 대상과 마감 기간으로 좁혀요.`} path={`${list}filter/`} noindex
@@ -21,6 +25,13 @@ const list = `/c/${c.slug}/`;
     <p class="sub">여러 개 고르면 하나라도 맞는 공고를 보여 줘요</p>
     <ul class="chips">{opts.map((t) => <li><button type="button" class="chip gray" data-opt-tag={t.slug} aria-pressed="false">{t.name}</button></li>)}</ul>
   </section>
+  {extraOpts.length > 0 && (
+    <section class="flt" aria-labelledby="flt-a">
+      <h2 id="flt-a">해외 기회가 궁금하세요?</h2>
+      <p class="sub">공고 이름과 자격 문장에 해외 낱말이 있는 공고만 모았어요</p>
+      <ul class="chips">{extraOpts.map((t) => <li><button type="button" class="chip gray" data-opt-tag={t.slug} aria-pressed="false">{t.name}</button></li>)}</ul>
+    </section>
+  )}
   <section class="flt" aria-labelledby="flt-d">
     <h2 id="flt-d">마감</h2>
     <ul class="chips" role="radiogroup" aria-labelledby="flt-d">{DUE_OPTIONS.map((o) => <li><button type="button" class="chip gray" role="radio" data-opt-due={o.value ?? ''} aria-checked={o.value === null ? 'true' : 'false'}>{o.label}</button></li>)}</ul>

@@ -6,6 +6,7 @@ import { hasFeed, tags as openTags, index } from '../adapters/site/data.ts';
 import type { PublicListing } from '../domain/listing.ts';
 import { CHIP_SCRIPT } from '../infrastructure/chipScript.ts';
 import { SITE_NAME, IS_AWS } from '../infrastructure/config.ts';
+import { EXTRA_TAGS, extraTagNames } from '../application/abroadFilter.ts';
 // SPEC §33 — 목록의 /pro 맥락 입구는 가격 숨김으로 없앴다
 interface Props { crumb?: string; heading: string; title: string; description: string; path: string; lead: string; items: PublicListing[]; feed?: string; chips?: boolean }
 const { crumb, heading, title, description, path, lead, items, feed, chips = false } = Astro.props;
@@ -15,7 +16,10 @@ const chipTags = chips ? [...openTags].filter((t) => items.some((l) => l.tags.in
 const filterHref = chips && feed ? `/c/${feed}/filter/` : null;
 // §44 AC-195 — 분류 목록의 캘린더 구독은 목록 끝(80화면 아래) 대신 머리 아이콘 → /c/<분류>/cal/
 const calHref = filterHref && feed && hasFeed(feed) ? `/c/${feed}/cal/` : null;
-const tagMap = filterHref ? JSON.stringify(Object.fromEntries(openTags.filter((t) => items.some((l) => l.tags.includes(t.name))).map((t) => [t.slug, t.name]))) : null;
+// 해외 칩·태그 — 이 목록에 1건이라도 있을 때만(판단은 core, abroadFilter 이음)
+const extraHere = chips ? EXTRA_TAGS.filter((t) => items.some((l) => extraTagNames(l).includes(t.name))) : [];
+const abroadChip = extraHere.find((t) => t.slug === 'abroad');
+const tagMap = filterHref ? JSON.stringify(Object.fromEntries([...openTags.filter((t) => items.some((l) => l.tags.includes(t.name))), ...extraHere].map((t) => [t.slug, t.name]))) : null;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -34,12 +38,12 @@ const jsonLd = [
     <p class="sub"><span data-count="list">{items.length}</span>건 · {filterHref ? '마감순' : '마감이 가까운 순서예요'}</p>
     {filterHref && <span class="head-acts">{calHref && <a class="flt-btn" href={calHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더 구독</a>}<a class="flt-btn" href={filterHref} data-filter-link={filterHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>필터<span class="flt-badge" data-filter-badge hidden>0</span></a></span>}
   </div>
-  {chipTags.length > 0 && <ul class="chips" style="margin-top:12px" aria-label="대상으로 좁히기">{chipTags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`} data-chip data-slug={t.slug} data-tag={t.name} aria-pressed="false">{t.name}</a></li>)}</ul>}
+  {(chipTags.length > 0 || abroadChip) && <ul class="chips" style="margin-top:12px" aria-label="대상으로 좁히기">{chipTags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`} data-chip data-slug={t.slug} data-tag={t.name} aria-pressed="false">{t.name}</a></li>)}{abroadChip && filterHref && <li><a class="chip gray" href={`${filterHref}?t=abroad`} data-chip data-slug={abroadChip.slug} data-tag={abroadChip.name} aria-pressed="false">{abroadChip.name}</a></li>}</ul>}
   {tagMap && <span data-tag-map={tagMap} hidden></span>}
   <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 조건에 맞는 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
   <p class="sub" style="margin-top:24px" data-empty="list" hidden={items.length > 0}>지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 전체 보기</a></p>
   <section class="list-body"><ListingList items={items} hideCategory={items.length > 0 && items.every((l) => l.category === items[0].category)} /></section>
-  {chipTags.length > 0 && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
+  {(chipTags.length > 0 || abroadChip) && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
   {!filterHref && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}
   {!filterHref && <p class="sub" style="margin-top:32px">{lead}</p>}
   <slot />

@@ -25,10 +25,8 @@ describe('§50 검수 2회차 반영 규칙', () => {
     expect(s).not.toContain('<select id="region"');
     expect(s).toContain('name="region"');
   });
-  it('무료가 남았으면 버튼에 무료 사용을 적고, 다 쓰면 새 탭이 아니라 잠김 화면으로', () => {
-    const s = src('StartPicks.astro');
-    expect(s).toContain('무료로 이 틀 보기');
-    expect(s).not.toMatch(/fr\.target = '_blank'/);
+  it('무료가 남았으면 버튼에 무료 사용을 적는다(다 쓴 뒤 버튼은 5회차 규칙으로 아래)', () => {
+    expect(src('StartPicks.astro')).toContain('무료로 이 틀 보기');
   });
   it('준비 틀 사용법은 제목 아래 한 줄, 「추천으로」는 스크롤해도 남는다', () => {
     const s = src('StartFrame.astro');
@@ -46,5 +44,41 @@ describe('§50 검수 3회차 반영 규칙', () => {
   });
   it('음수 margin 없음', () => {
     for (const f of ['StartConditions.astro', 'StartPicks.astro', 'StartFrame.astro']) expect(src(f)).not.toMatch(/margin[^;:]*:\s*-\d/);
+  });
+});
+
+describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
+  it('「토스 앱에서 틀 보기」 라벨은 앱 문 링크로 바로 간다(이름=결과)', () => {
+    const s = src('StartPicks.astro');
+    expect(s).toMatch(/fr\.textContent = '토스 앱에서 틀 보기';\s*fr\.href = door;\s*fr\.target = '_blank'/);
+  });
+  it('추천 요약 줄(#toc)과 카드 중복 없음 — 카드 하나로', () => {
+    expect(src('StartPicks.astro')).not.toContain('id="toc"');
+  });
+  it('고정 문안: 추천 화면과 홈 문, 가격 숫자 없음', () => {
+    const line = '커피 한 잔 값으로, 이번 공모전 준비를 시작하세요.';
+    expect(src('StartPicks.astro')).toContain(line);
+    expect(readFileSync('src/pages/index.astro', 'utf8')).toContain(line);
+    expect(line).not.toMatch(/\d/);
+  });
+  it('하단 고정 바는 단색 + 위 1px 선(비침 없음)', () => {
+    expect(src('StartFrame.astro')).toMatch(/\.cta-bar\.frame-bar[^{]*\{[^}]*background: var\(--bg\);[^}]*border-top: 1px solid var\(--line\)/);
+    expect(src('StartPicks.astro')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\)/);
+    expect(src('StartConditions.astro')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\)/);
+  });
+  it('틀 첫 화면: 사용법은 파란 상자 없이 보조 글자, 원문 보기는 배지 줄', () => {
+    const s = src('StartFrame.astro');
+    expect(s).toMatch(/\.howto \{[^}]*font-size: 13px/);
+    expect(s).not.toMatch(/\.howto \{[^}]*background/);
+    expect(s).toMatch(/class="badge-line"[^>]*><span class="src-badge"[^>]*><\/span><a class="orig"/);
+  });
+  it('선택 표시 통일: 지역 칩도 연파랑 채움만(테두리 없음), 「무관」 대신 「상관없음」', () => {
+    const s = src('StartConditions.astro');
+    expect(s).toMatch(/\.rchip input:checked \+ span \{[^}]*background: var\(--blue-weak\)/);
+    expect(s).not.toMatch(/\.rchip input:checked \+ span \{[^}]*box-shadow/);
+    expect(s).toContain("f === '무관' ? '상관없음' : f");
+  });
+  it('「추천으로」는 추천에서 왔으면 뒤로, 잠김→연 틀에서 왔으면 기록을 바꿔 이동', () => {
+    expect(src('StartFrame.astro')).toContain('location.replace(picksHref)');
   });
 });

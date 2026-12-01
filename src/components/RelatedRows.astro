@@ -5,6 +5,7 @@ import { badgeState, deadlineTimeOf } from '../domain/freshness.ts';
 import { displayTitle } from '../domain/displayText.ts';
 import { formatDate } from '../domain/format.ts';
 import { today, nowHM } from '../adapters/site/data.ts';
+import { extraTagNames } from '../application/abroadFilter.ts';
 interface Props { items: PublicListing[]; group?: string; cap?: number; hideCategory?: boolean }
 const { items, group = 'rel', cap, hideCategory = false } = Astro.props;
 // §49 AC-230 분류 목록은 분류 이름을 되풀이하지 않고 주최를 앞에
@@ -14,7 +15,7 @@ const meta = (l: PublicListing) => [hideCategory ? l.organizer : l.category, l.d
   {items.map((l) => {
     const b = l.deadline ? badgeState(l.deadline, today, false, l.deadlineTime, nowHM) : null;
     return (
-    <li data-row-deadline={l.deadline ?? '9999-12-31'} data-group={group} data-cap={cap ? String(cap) : undefined} data-row-time={deadlineTimeOf(l.deadlineTime) ?? undefined} data-tags={l.tags.join(',')}>
+    <li data-row-deadline={l.deadline ?? '9999-12-31'} data-group={group} data-cap={cap ? String(cap) : undefined} data-row-time={deadlineTimeOf(l.deadlineTime) ?? undefined} data-tags={[...l.tags, ...extraTagNames(l)].join(',')}>
       <a class="row" href={`/g/${l.slug}/`}>
         {b ? <span class={`bd ${b.tone === 'closed' ? 'closed' : b.tone === 'urgent' ? 'soon' : b.tone === 'warn' ? 'warn' : ''}`} data-deadline={l.deadline} data-deadline-time={deadlineTimeOf(l.deadlineTime) ?? undefined}>{b.label}</span> : <span class="bd">상시</span>}
         <span class="rt"><b>{displayTitle(l.name)}</b><span>{meta(l)}</span></span>

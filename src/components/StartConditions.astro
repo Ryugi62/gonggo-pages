@@ -1,7 +1,7 @@
 ---
 // SPEC v1.0 AC-40 — 내 조건: 한 화면 한 질문(5단계), 하단 고정 「다음」, 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만.
 import { START_STEPS, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS } from '../application/startFlow.ts';
-const FIELD_SUB: Record<string, string> = { '인문·사회': '문학·정책·교육·관광', 상경: '창업·금융·마케팅', 이공: '개발·AI·환경·안전', 예체능: '디자인·영상·음악·미술', 무관: '주제 상관없이 볼게요' };
+const FIELD_SUB: Record<string, string> = { '인문·사회': '문학·정책·교육·관광', 상경: '창업·금융·마케팅', 이공: '개발·AI·환경·안전', 예체능: '디자인·영상·음악·미술', 무관: '어떤 주제든 볼게요' };
 const STATUS_SUB: Record<string, string> = { 대학생: '대학(원) 재학·휴학 중', '졸업·취준': '졸업했거나 취업 준비 중', 예비창업: '사업자 등록 전, 창업 준비 중' };
 const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해커톤', 경력: '이력서·포트폴리오에 쓸 경험', '창업 자금': '지원사업·창업 대회', 해외: '해외·국제 대회' };
 ---
@@ -28,7 +28,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <h1>{START_STEPS[1].title}</h1>
     <p class="sub">{START_STEPS[1].sub}</p>
     <div class="opts" role="radiogroup" aria-label="전공 계열">
-      {FIELDS.map((f) => <label class="opt"><span class="ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="radio" name="field" value={f} /></label>)}
+      {FIELDS.map((f) => <label class="opt"><span class="ot"><b>{f === '무관' ? '상관없음' : f}</b><span>{FIELD_SUB[f]}</span></span><input type="radio" name="field" value={f} /></label>)}
     </div>
   </form>
 
@@ -101,10 +101,11 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
   .regions em { font-style: normal; font-weight: 400; color: var(--muted); }
   .rgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .rchip { position: relative; }
-  .rchip input { position: absolute; inset: 0; margin: 0; appearance: none; -webkit-appearance: none; border-radius: 12px; cursor: pointer; }
-  .rchip span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 600; pointer-events: none; position: relative; }
-  .rchip input:checked + span { background: var(--blue-weak); color: var(--blue-text); box-shadow: inset 0 0 0 2px var(--btn); }
+  .rchip input { position: absolute; inset: 0; margin: 0; appearance: none; -webkit-appearance: none; border-radius: 999px; cursor: pointer; }
+  .rchip span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 600; pointer-events: none; position: relative; }
+  .rchip input:checked + span { background: var(--blue-weak); color: var(--blue-text); }
   .rchip input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 12px; }
   .cta:disabled { background: var(--line); color: var(--muted); cursor: default; }
   .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
 </style>

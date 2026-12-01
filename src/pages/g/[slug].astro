@@ -12,6 +12,7 @@ import TossMiniappLink from '../../components/TossMiniappLink.astro';
 import { readCardOf } from '../../adapters/site/readCards.ts';
 import { isAudition } from '../../domain/topic.ts';
 import { SITE_NAME } from '../../infrastructure/config.ts';
+import { abroadNotes } from '../../application/abroadFilter.ts';
 import { OPPORTUNITIES, TRACKS } from '../../portfolio/content.ts';
 import { CLAUSE_LABEL, dedupeClauses, clausesFound, clauseFoldTitle } from '../../domain/clause.ts';
 import { searchTitle, searchDescription, listingFaq, faqJsonLd, aiUseSentence, CLAUSE_QUESTION } from '../../domain/searchLanding.ts';
@@ -21,6 +22,7 @@ export function getStaticPaths() {
 }
 interface Props { l: PublicListing }
 const { l } = Astro.props;
+const abroad = abroadNotes(l); // 「교환학생·해외취업에 좋아요」 근거(판단은 core)
 const closed = !!l.deadline && !isOpen(l, today, nowHM); // 마감된 공고 — 첫 화면이 「마감됐어요 + 지금 열린 비슷한 공고」(SPEC §31, 마감 상세 63%가 막다른 길이던 문제)
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const related = index.related(l, closed ? 3 : 5, closed ? anchor : undefined); // 색인은 열린 공고만이라 마감 공고에도 열린 것만 나온다
@@ -80,6 +82,14 @@ const jsonLd = [
       <h2 id="rel-h">지금 낼 수 있는 비슷한 공고</h2>
       {related.length > 0 ? <RelatedRows items={related} group="rel" /> : <p class="sub">지금 접수 중인 비슷한 공고가 없어요.</p>}
     </section>
+  )}
+
+  {abroad.length > 0 && (
+  <section aria-labelledby="ab-h">
+    <h2 id="ab-h">해외 기회로 이어져요</h2>
+    <ul class="chips">{abroad.map((a) => <li><span class="chip gray">{a.tag}</span></li>)}</ul>
+    {abroad.map((a) => <p class="sub">「{a.word}」가 공고에 있어요 — “{a.quote}”</p>)}
+  </section>
   )}
 
   {(elig || l.tags.length > 0) && (
