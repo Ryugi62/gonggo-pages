@@ -4,14 +4,13 @@ const door = appDoor().href;
 // SPEC v1.0 AC-41 — 추천 3개 카드: 제목·마감 D-n·맞는 이유·자격 근거(원문 인용)·준비 부담·「준비 틀 보기」·「원문 보기」.
 ---
 <div id="picks" data-door={door}>
-  <img class="hero" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="56" height="56" />
+  <img class="hero" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="48" height="48" />
   <h1 id="h1">지금 준비할 공고 3개</h1>
   <div class="summary">
     <p class="sub" id="cond-line">&nbsp;</p>
     <a class="change" href="/start/">조건 바꾸기</a>
   </div>
   <p class="small free-chip" id="free-chip" hidden></p>
-  <p class="small order" id="order" hidden>내 조건에 잘 맞는 순이에요</p>
 
   <div id="skeleton" aria-hidden="true">
     <div class="sk"></div><div class="sk"></div><div class="sk"></div>
@@ -132,7 +131,7 @@ const door = appDoor().href;
       try { usage = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), today.slice(0, 7)); } catch { /* 처음 */ }
       const chip = $('free-chip');
       const used = usage.framesOpened.length > 0;
-      chip.textContent = used ? '무료 틀 1개를 썼어요. 연 틀은 다시 볼 수 있어요' : '준비 틀 1개는 무료예요';
+      chip.textContent = `${used ? '무료 틀 1개를 썼어요' : '준비 틀 1개는 무료예요'} · 잘 맞는 순이에요`;   // 보조 두 줄을 한 줄로(검수 r14·r15 — 첫 화면에 카드가 더 보이게)
       chip.hidden = false;
       const door = $('picks').dataset.door ?? '/';
       const ol = $('cards');
@@ -177,7 +176,6 @@ const door = appDoor().href;
       $('pitch').hidden = false;
       ol.querySelectorAll('a.frame').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } }));
       $('again').hidden = false;
-      $('order').hidden = false;
       try { const y = Number(sessionStorage.getItem('gk_picks_y') ?? '0'); if (y) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); } catch { /* 위치 복원 실패는 무시 */ }
     } catch {
       $('skeleton').hidden = true;

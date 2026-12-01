@@ -123,6 +123,9 @@ describe('핵심 흐름 — 요청 → 수락 → 링크 공개', () => {
     const out = await call('GET', '/api/team/requests?box=out', T.a);
     assert.equal(out.json.requests[0].state, 'accepted');
     assert.equal(out.json.requests[0].peer.chatUrl, OPEN(cid('개발왕')));
+    // 후보 카드에서도 바로 오픈채팅으로(검수 r14 3순위) — 수락된 쌍에만
+    const cand = await call('GET', '/api/team/candidates', T.a);
+    assert.equal(cand.json.candidates.find((x) => x.id === idb).chatUrl, OPEN(cid('개발왕')));
     assert.equal((await call('POST', `/api/team/requests/${reqId}/accept`, T.b)).status, 409);
   });
   it('거절하면 링크는 끝까지 안 나온다', async () => {

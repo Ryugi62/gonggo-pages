@@ -66,6 +66,34 @@ describe('§51 화면 소스 규칙', () => {
   });
 });
 
+describe('§51 5회차 검수 반영(r13·r14·r15)', () => {
+  const hub = () => src('TeamHub.astro');
+  const prof = () => src('TeamProfile.astro');
+  it('분야 고르기 단계는 #need 주소로 바꿔 둬서 후보에서 뒤로 1번이면 분야로 돌아온다', () => {
+    expect(hub()).toContain("history.replaceState({}, '', '/team/#need')");
+  });
+  it('시트를 열면 떠 있던 안내(토스트)를 닫는다', () => {
+    const s = hub(); const i = s.indexOf('function openSheet');
+    expect(s.slice(i, i + 300)).toContain("$('toast').hidden = true");
+  });
+  it('수락된 후보 카드에 바로 오픈채팅 버튼', () => { expect(hub()).toMatch(/chat: c\.chatUrl/); });
+  it('요청함 배지는 받은 요청 + 새로 수락된 보낸 요청', () => { expect(hub()).toContain('gk_team_seen'); });
+  it('시트 낱말은 버튼과 같게(차단하기)·거절은 거절하기', () => {
+    expect(hub()).toContain('<b>차단하기</b>'); expect(hub()).not.toContain('이 분 숨기기');
+    expect(hub()).toContain("'거절하기'");
+  });
+  it('빈 상태마다 다음 행동 버튼', () => {
+    expect(hub()).toContain('id="empty-edit"'); expect(hub()).toContain('id="out-go"'); expect(hub()).toContain('id="in-go"');
+  });
+  it('프로필: 삭제는 빨간 글자 + 별도 확인 시트 · 기존 프로필은 동의 체크 유지 · 닉네임 오류는 칸 아래', () => {
+    const s = prof();
+    expect(s).toContain('tm-danger');
+    expect(s).toContain('id="del-sheet"');
+    expect(s).toMatch(/consent'?\)?\.checked = true/);
+    expect(s).toContain('id="nick-err"');
+  });
+});
+
 describe('§51 배포 설정 계약', () => {
   it('nginx: /api/team/ 프록시 · 변수 proxy_pass(컨테이너 없어도 기동) · 본문 8k · 속도 제한', () => {
     expect(nginx).toMatch(/location \^~ \/api\/team\/ \{[^}]*resolver 127\.0\.0\.11[^}]*set \$team_up http:\/\/gonggo-team:8090;[^}]*client_max_body_size 8k;[^}]*limit_req zone=teamapi[^}]*proxy_pass \$team_up;/);

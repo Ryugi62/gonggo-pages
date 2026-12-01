@@ -66,7 +66,7 @@ export function createApp({ store, now = Date.now }) {
     const candidates = ranked.map((r) => {
       const q = db.profiles[r.candidate.id];
       const mine = reqBetween(p.id, q.id)[0];
-      return { ...pub(q), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null };
+      return { ...pub(q), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null, ...(mine?.state === 'accepted' ? { chatUrl: q.chatUrl } : {}) };
     });
     return [200, { candidates, recruit: rc }];
   });

@@ -15,7 +15,8 @@ import TeamShared from './TeamShared.astro';
 
     <label class="tm-field">
       <span>닉네임</span>
-      <input id="nick" type="text" maxlength={TEAM_LIMITS.nicknameMax} placeholder="예: 새벽개발자" autocomplete="off" />
+      <input id="nick" type="text" maxlength={TEAM_LIMITS.nicknameMax} placeholder="예: 새벽개발자" autocomplete="off" aria-describedby="nick-err" />
+      <small class="tm-error" id="nick-err" role="alert" hidden></small>
     </label>
 
     <fieldset class="tm-fs">
@@ -60,13 +61,19 @@ import TeamShared from './TeamShared.astro';
     <section class="tm-danger" id="danger" hidden>
       <h2>프로필 삭제</h2>
       <p class="sub">삭제하면 프로필·모집·주고받은 요청이 바로 지워지고 되돌릴 수 없어요.</p>
-      <button class="btn secondary block" id="del-ask" type="button">프로필 삭제하기</button>
-      <div id="del-confirm" hidden>
-        <p class="tm-warn">정말 지울까요? 지우면 오픈채팅으로 이어진 요청도 사라져요.</p>
-        <div class="tm-acts"><button class="tm-sub" id="del-no" type="button">취소</button><button class="btn secondary tm-main" id="del-yes" type="button">네, 지울게요</button></div>
-      </div>
+      <button class="tm-link tm-danger-text" id="del-ask" type="button">프로필 삭제하기</button>
     </section>
   </form>
+
+  <div class="tm-sheet" id="del-sheet" hidden>
+    <button class="tm-backdrop" id="del-x" type="button" aria-label="닫기"></button>
+    <div class="tm-panel" role="dialog" aria-modal="true" aria-labelledby="del-t">
+      <p class="tm-grab" aria-hidden="true"></p>
+      <h2 id="del-t">프로필을 지울까요?</h2>
+      <p class="sub">프로필·모집·주고받은 요청이 바로 지워지고 되돌릴 수 없어요.</p>
+      <div class="tm-acts"><button class="tm-close" id="del-no" type="button">닫기</button><button class="tm-del-yes" id="del-yes" type="button">지우기</button></div>
+    </div>
+  </div>
 
   <section id="err" class="tm-state" role="alert" hidden>
     <h2>프로필을 불러오지 못했어요</h2>
@@ -101,10 +108,11 @@ import TeamShared from './TeamShared.astro';
   .tm-error { margin: 12px 0 0; color: var(--no); font-size: 14px; font-weight: 600; }
   .tm-error[hidden] { display: none; }
   .tm-danger { margin-top: 32px; padding-top: 24px; border-top: 8px solid var(--card); }
-  .tm-danger[hidden], #del-confirm[hidden] { display: none; }
-  .tm-warn { margin: 16px 0 0; font-weight: 600; }
-  .tm-danger .tm-acts { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-  .tm-danger .tm-main { flex: 1; }
+  .tm-danger[hidden] { display: none; }
+  .tm-danger .tm-link { margin-top: 8px; padding: 0; }
+  #nick-err { display: block; margin-top: 8px; }
+  #nick-err[hidden] { display: none; }
+  #del-sheet .tm-close { margin-top: 0; }
 </style>
 
 <script>
@@ -142,9 +150,12 @@ import TeamShared from './TeamShared.astro';
     boxes().forEach((b) => b.closest('.tm-opt')!.classList.toggle('off', !b.checked && on >= TEAM_LIMITS.fields));
     const problem = profileProblem(v);
     $<HTMLButtonElement>('save').disabled = !!problem;
+    // 닉네임 문제는 닉네임 칸 바로 아래, 그 밖은 저장 버튼 위(검수 r15)
+    const nickProblem = !!problem && problem.includes('닉네임');
+    const ne = $('nick-err'); ne.hidden = !(touched && nickProblem); ne.textContent = nickProblem ? problem! : '';
     const p = $('problem');
-    p.hidden = !(touched && problem);
-    p.textContent = problem ?? '';
+    p.hidden = !(touched && problem && !nickProblem);
+    p.textContent = nickProblem ? '' : problem ?? '';
   }
   document.querySelectorAll('#form input, #form select').forEach((el) => el.addEventListener('input', () => { touched = true; paint(); }));
   boxes().forEach((b) => b.addEventListener('change', () => { if (boxes().filter((x) => x.checked).length > TEAM_LIMITS.fields) b.checked = false; paint(); }));
@@ -164,8 +175,12 @@ import TeamShared from './TeamShared.astro';
     toast(r.message);
   });
 
-  $('del-ask').addEventListener('click', () => { $('del-ask').hidden = true; $('del-confirm').hidden = false; });
-  $('del-no').addEventListener('click', () => { $('del-ask').hidden = false; $('del-confirm').hidden = true; });
+  // 되돌릴 수 없는 삭제는 하단 고정 바 위에 뜨는 확인 시트로 분리(검수 r13·r14·r15)
+  const closeDel = () => { $('del-sheet').hidden = true; };
+  $('del-ask').addEventListener('click', () => { $('toast').hidden = true; $('del-sheet').hidden = false; $('del-no').focus(); });
+  $('del-no').addEventListener('click', closeDel);
+  $('del-x').addEventListener('click', closeDel);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('del-sheet').hidden) closeDel(); });
   $('del-yes').addEventListener('click', async () => {
     const b = $<HTMLButtonElement>('del-yes'); b.disabled = true;
     const r = await client.deleteProfile();
@@ -187,6 +202,7 @@ import TeamShared from './TeamShared.astro';
       if (!rows().some((r) => r.hidden)) $('add-award').hidden = true;
       $<HTMLInputElement>('bio').value = p.data.bio ?? '';
       $<HTMLInputElement>('chat').value = p.data.chatUrl ?? '';
+      $<HTMLInputElement>('consent').checked = true;   // 등록 때 이미 동의했다 — 고칠 때마다 다시 누르게 하지 않는다(검수 r13·r15)
       $('danger').hidden = false;
     }
     $('form').hidden = false; $('cta-bar').hidden = false;

@@ -82,3 +82,18 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
     expect(src('StartFrame.astro')).toContain('location.replace(picksHref)');
   });
 });
+
+describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('추천 머리: 보조 줄은 한 줄(무료·순서 합침), 그림은 48px 이하', () => {
+    expect(picks()).not.toContain('id="order"');
+    expect(picks()).toContain('잘 맞는 순이에요');
+    expect(picks()).toMatch(/class="hero"[^>]*width="(4[0-8]|3\d)"/);
+  });
+  it('잠김 화면 제목은 사실만(무료 틀을 다 썼다), 보조 문구는 앱 문이 실제로 가는 곳(앱 첫 화면)에 맞춘다', () => {
+    expect(frame()).toContain('무료 틀 1개를 다 썼어요');
+    expect(frame()).not.toContain('틀은 토스 앱에서 볼 수 있어요');
+    expect(frame()).toContain('토스 앱 공고콕에서 이 공고를 찾으면');
+  });
+});

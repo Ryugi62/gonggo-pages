@@ -27,7 +27,7 @@ describe('§51 /team/ 산출물', () => {
   });
   it('내 프로필: 동의 체크·삭제 확인·받지 않는 항목 안내', () => {
     const me = page('/team/me/');
-    for (const k of ['id="consent"', 'id="del-confirm"', '받지 않아요', 'https://open.kakao.com/o/…']) expect(me).toContain(k);
+    for (const k of ['id="consent"', 'id="del-sheet"', '받지 않아요', 'https://open.kakao.com/o/…']) expect(me).toContain(k);
     expect(me).not.toMatch(/type="(tel|email)"/);
   });
   it('홈에 팀원 찾기 문 1행', () => { expect(page('/')).toContain('href="/team/"'); });

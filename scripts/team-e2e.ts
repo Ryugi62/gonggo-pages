@@ -99,6 +99,7 @@ await a.goto(`${base}/team/`);
 await a.waitForSelector('#cands:not([hidden])');
 await a.locator('#cands .tm-more-btn').first().click();
 check('차단·신고 시트가 열린다', await a.locator('#sheet').isVisible());
+await a.waitForTimeout(400); // 시트 올라오는 애니메이션(0.2초)이 끝난 뒤 찍는다
 await a.screenshot({ path: `${out}/6-sheet.png` });
 await a.click('#do-block');
 await a.waitForSelector('#cands-empty:not([hidden])');
@@ -109,11 +110,13 @@ await a.screenshot({ path: `${out}/7-empty.png` });
 await c.goto(`${base}/team/me/`);
 await c.waitForSelector('#danger:not([hidden])');
 await c.click('#del-ask');
-check('삭제는 한 번 더 확인', await c.locator('#del-confirm').isVisible());
+await c.waitForTimeout(400);
+check('삭제는 한 번 더 확인', await c.locator('#del-sheet').isVisible());
 await c.screenshot({ path: `${out}/8-delete.png` });
 await c.click('#del-yes');
 await c.waitForURL('**/team/');
 await c.waitForSelector('#no-profile:not([hidden])');
+await c.screenshot({ path: `${out}/9-no-profile.png` });
 check('삭제 뒤 /team/ 은 프로필 만들기 빈 상태', true);
 
 // 가로 넘침 없음

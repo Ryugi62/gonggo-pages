@@ -36,8 +36,8 @@ const { doorHref } = Astro.props;
 
   <section id="locked" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F381.png" alt="" width="96" height="96" />
-    <h2 id="lock-title">이 공고 틀은 토스 앱에서 볼 수 있어요</h2>
-    <p class="sub">무료 틀 1개를 다 썼어요. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
+    <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
+    <p class="sub" id="lock-sub">토스 앱 공고콕에서 이 공고를 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
     <a class="reopen" id="reopen" hidden>연 틀 다시 보기</a>
     <div class="gain">
       <p class="gain-h">토스 앱 공고콕에서는</p>
@@ -231,7 +231,7 @@ const { doorHref } = Astro.props;
       else if (res.kind === 'locked') {
         $('locked').hidden = false; $('locked-bar').hidden = false;
         const want = pool.find((l) => l.slug === slug);
-        if (want) $('lock-title').textContent = `${want.name} 틀은 토스 앱에서 볼 수 있어요`;
+        if (want) $('lock-sub').textContent = `토스 앱 공고콕에서 「${want.name}」을 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.`;
         const u = await store.get();
         const first = u.framesOpened[0];
         if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}`; a.hidden = false; }

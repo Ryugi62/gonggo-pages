@@ -43,6 +43,7 @@ import TeamShared from './TeamShared.astro';
         <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
         <h2>아직 맞는 분은 없어요</h2>
         <p class="sub">새로 등록하는 분이 생기면 여기에 보여요. 분야를 바꿔 다시 볼 수도 있어요.</p>
+        <button class="btn secondary block" id="empty-edit" type="button">필요한 분야 바꾸기</button>
       </section>
     </div>
 
@@ -54,10 +55,11 @@ import TeamShared from './TeamShared.astro';
         <img src="https://static.toss.im/3d-emojis/u1F4EC.png" alt="" width="96" height="96" />
         <h2>받은 요청이 아직 없어요</h2>
         <p class="sub">누가 요청하면 여기서 수락하거나 거절할 수 있어요.</p>
+        <button class="btn secondary block" id="in-go" type="button">후보 보러 가기</button>
       </section>
       <h2 class="tm-h">보낸 요청</h2>
       <ol class="tm-cards" id="outbox" hidden></ol>
-      <p class="sub" id="out-empty" hidden>아직 보낸 요청이 없어요. 후보에서 「요청 보내기」를 눌러 보세요.</p>
+      <div id="out-empty" hidden><p class="sub">아직 보낸 요청이 없어요.</p><button class="btn secondary block" id="out-go" type="button">후보에게 요청 보내러 가기</button></div>
     </div>
 
     <nav class="rows tm-more" aria-label="내 정보">
@@ -97,7 +99,7 @@ import TeamShared from './TeamShared.astro';
     <p class="tm-grab" aria-hidden="true"></p>
     <h2 id="sheet-t">님</h2>
     <div id="sheet-main" class="rows">
-      <button class="row" id="do-block" type="button"><span class="rt"><b>이 분 숨기기</b><span>서로 목록에서 보이지 않고, 오간 요청도 사라져요</span></span></button>
+      <button class="row" id="do-block" type="button"><span class="rt"><b>차단하기</b><span>서로 목록에서 보이지 않고, 오간 요청도 사라져요</span></span></button>
       <button class="row" id="to-report" type="button"><span class="rt"><b>신고하기</b><span>사유를 저장하고, 신고가 3건 모이면 모두에게 숨겨요</span></span></button>
     </div>
     <div id="sheet-report" class="rows" hidden>
@@ -139,15 +141,6 @@ import TeamShared from './TeamShared.astro';
   .tm-acts .tm-main[hidden], .tm-acts .tm-sub[hidden] { display: none; }
   .tm-main:disabled { opacity: .6; cursor: default; }
   .tm-more { margin-top: 24px; border-top: 8px solid var(--card); }
-  .tm-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
-  .tm-sheet[hidden] { display: none; }
-  .tm-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, .4); cursor: pointer; }
-  .tm-panel { position: relative; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--bg); animation: tm-up .2s ease-out; }
-  @keyframes tm-up { from { transform: translateY(24px); opacity: 0; } }
-  .tm-grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 16px; }
-  .tm-panel h2 { margin: 0 0 8px; }
-  .tm-panel .rows { margin: 0; }
-  .tm-close { width: 100%; min-height: 52px; margin-top: 8px; border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 </style>
 
 <script>
@@ -213,7 +206,7 @@ import TeamShared from './TeamShared.astro';
     const ol = $('cands'); ol.replaceChildren();
     for (const c of r.data.candidates) {
       const stateText = requestStateOnCard(c.requestState);
-      const { li, q } = personCard(c, { state: stateText ?? '', why: c.why });
+      const { li, q } = personCard(c, { state: stateText ?? '', why: c.why, chat: c.chatUrl });
       const btn = q<HTMLButtonElement>('.tm-main');
       if (stateText) btn.hidden = true;
       else {
@@ -235,14 +228,18 @@ import TeamShared from './TeamShared.astro';
     const [i, o] = await Promise.all([client.requests('in'), client.requests('out')]);
     $('in-sk').hidden = true;
     if (!i.ok || !o.ok) { toast((!i.ok ? i : (o as any)).message); return; }
-    const pending = i.data.requests.filter((x) => x.state === 'pending').length;
+    // 배지 = 내가 답할 받은 요청 + 아직 못 본 「상대가 수락」 보낸 요청(요청한 쪽도 수락을 알아채게, 검수 r15)
+    const seen: string[] = (() => { try { return JSON.parse(localStorage.getItem('gk_team_seen') ?? '[]'); } catch { return []; } })();
+    const acceptedOut = o.data.requests.filter((x) => x.state === 'accepted').map((x) => x.id);
+    if (location.hash === '#reqs') { try { localStorage.setItem('gk_team_seen', JSON.stringify(acceptedOut)); } catch {} }
+    const pending = i.data.requests.filter((x) => x.state === 'pending').length + (location.hash === '#reqs' ? 0 : acceptedOut.filter((id) => !seen.includes(id)).length);
     const cnt = $('req-count'); cnt.textContent = String(pending); cnt.hidden = !pending;
     const inbox = $('inbox'); inbox.replaceChildren();
     for (const r of i.data.requests) {
-      const { li, q } = personCard(r.peer, { state: stateLabel(r.state), message: `필요한 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
+      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `필요한 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
       const yes = q<HTMLButtonElement>('.tm-main'), no = q<HTMLButtonElement>('.tm-sub');
       if (r.state === 'pending') {
-        yes.textContent = '수락하기'; no.textContent = '거절'; no.hidden = false;
+        yes.textContent = '수락하기'; no.textContent = '거절하기'; no.hidden = false;
         const decide = async (ok: boolean) => { yes.disabled = no.disabled = true; const s = ok ? await client.accept(r.id) : await client.decline(r.id); if (s.ok) { toast(ok ? '수락했어요. 이제 오픈채팅 링크가 보여요' : '거절했어요'); loadReqs(); } else { yes.disabled = no.disabled = false; toast(s.message); } };
         yes.onclick = () => decide(true); no.onclick = () => decide(false);
       } else yes.hidden = true;
@@ -251,7 +248,7 @@ import TeamShared from './TeamShared.astro';
     inbox.hidden = !i.data.requests.length; $('in-empty').hidden = !!i.data.requests.length;
     const outbox = $('outbox'); outbox.replaceChildren();
     for (const r of o.data.requests) {
-      const { li, q } = personCard(r.peer, { state: stateLabel(r.state), chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
+      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'out'), chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
       q('.tm-main').hidden = true;
       outbox.append(li);
     }
@@ -261,6 +258,7 @@ import TeamShared from './TeamShared.astro';
   // --- 차단·신고 시트 ---
   function openSheet(id: string, nick: string) {
     sheetTarget = { id, nick };
+    $('toast').hidden = true; clearTimeout(toastTimer);   // 직전 안내가 시트의 「신고하기」를 가리지 않게
     $('sheet-t').textContent = `${nick}님`;
     $('sheet-main').hidden = false; $('sheet-report').hidden = true;
     $('sheet').hidden = false;
@@ -274,7 +272,7 @@ import TeamShared from './TeamShared.astro';
   $('do-block').addEventListener('click', async () => {
     if (!sheetTarget) return; const t = sheetTarget; closeSheet();
     const r = await client.block(t.id);
-    toast(r.ok ? `${t.nick}님을 숨겼어요` : r.message);
+    toast(r.ok ? `${t.nick}님을 차단했어요` : r.message);
     if (r.ok) { loadCands(); loadReqs(); }
   });
   document.querySelectorAll<HTMLButtonElement>('.do-report').forEach((b) => b.addEventListener('click', async () => {
@@ -298,10 +296,14 @@ import TeamShared from './TeamShared.astro';
     const r = await client.saveRecruit(fields, $<HTMLInputElement>('need-title').value);
     if (!r.ok) { b.disabled = false; b.textContent = '후보 보기'; toast(r.message); return; }
     recruit = r.data.recruit;
+    // 지금 기록(분야 고르기)을 #need로 바꿔 두고 후보(/team/)를 쌓는다 — 후보에서 뒤로 1번이면 분야로 온다(검수 r14). 첫 진입 주소는 건드리지 않는다.
+    history.replaceState({}, '', '/team/#need');
     history.pushState({}, '', '/team/');
     route();
   }
   $('edit-need').addEventListener('click', () => { history.pushState({}, '', '/team/#need'); route(); });
+  $('empty-edit').addEventListener('click', () => { history.pushState({}, '', '/team/#need'); route(); });
+  for (const id of ['in-go', 'out-go']) $(id).addEventListener('click', () => { history.pushState({}, '', '/team/'); route(); });
   const tab = (name: 'cands' | 'reqs') => {
     $('tab-cands').setAttribute('aria-selected', String(name === 'cands')); $('tab-reqs').setAttribute('aria-selected', String(name === 'reqs'));
     $('panel-cands').hidden = name !== 'cands'; $('panel-reqs').hidden = name !== 'reqs';
