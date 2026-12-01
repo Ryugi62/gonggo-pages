@@ -12,8 +12,8 @@ const { doorHref } = Astro.props;
 
   <article id="body" hidden>
     <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a></div>
-    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><h1 id="title"></h1></div>
-    <p class="howto">「내 AI로 가져가기」로 복사해 AI 대화창에 붙여 넣고, AI 질문에 답하며 직접 써요.</p>
+    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1>
+    <p class="howto">「내 AI로 가져가기」로 복사해 AI 대화창에 붙여 넣고, AI 질문에 답하며 직접 써요.</p></div></div>
 
     <section aria-labelledby="h-crit">
       <h2 id="h-crit">평가항목과 필요한 증거</h2>
@@ -133,7 +133,8 @@ const { doorHref } = Astro.props;
   .frame-bar[hidden] { display: none; }
   .gain-h + ul { margin-top: 0; }
   .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
-  .f-titlerow h1 { margin: 0; flex: 1; min-width: 0; }
+  .f-titlerow .f-tt { flex: 1; min-width: 0; }
+  .f-titlerow h1 { margin: 0; }
   .f-hero { flex: none; margin-top: 2px; }
   .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }   /* 하단 바 높이 줄임(검수 gk10a) */
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }

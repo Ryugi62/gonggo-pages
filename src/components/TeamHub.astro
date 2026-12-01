@@ -59,11 +59,11 @@ import TeamShared from './TeamShared.astro';
         <img src="https://static.toss.im/3d-emojis/u1F4EC.png" alt="" width="96" height="96" />
         <h2>받은 요청이 아직 없어요</h2>
         <p class="sub">누가 요청하면 여기서 수락하거나 거절할 수 있어요.</p>
-        <button class="btn secondary block" id="in-go" type="button">후보 보러 가기</button>
+        <button class="tm-link" id="in-go" type="button">후보 보러 가기</button>
       </section>
       <h2 class="tm-h">보낸 요청</h2>
       <ol class="tm-cards" id="outbox" hidden></ol>
-      <div id="out-empty" hidden><p class="sub">아직 보낸 요청이 없어요.</p><button class="btn secondary block" id="out-go" type="button">후보 보러 가기</button></div>
+      <div id="out-empty" hidden><p class="sub">아직 보낸 요청이 없어요.</p><button class="tm-link" id="out-go" type="button">후보 보러 가기</button></div>
     </div>
 
     <nav class="rows tm-more" aria-label="내 정보">
@@ -160,7 +160,7 @@ import TeamShared from './TeamShared.astro';
   .tm-summary .tm-link { padding-right: 0; }
   .tm-acts .tm-main[hidden], .tm-acts .tm-sub[hidden] { display: none; }
   .tm-main:disabled { opacity: .6; cursor: default; }
-  .tm-more { margin-top: 24px; border-top: 8px solid var(--card); }
+  .tm-more { margin-top: 24px; border-top: 1px solid var(--line); }
   .tm-inbox-row { margin: 16px 0 0; }
   .tm-inbox-row[hidden] { display: none; }
   .tm-title { margin: 8px 0 0; }

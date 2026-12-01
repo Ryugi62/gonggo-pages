@@ -31,7 +31,6 @@ const door = appDoor().href;
     <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
   </section>
 
-  <nav class="rows again" id="again" hidden aria-label="다시 받기"><a class="row" href="/start/"><span class="rt"><b>맞는 게 없나요?</b><span>조건 바꿔서 다시 받기</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 </div>
 
 <div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">조건 바꾸기</a></div>
@@ -42,7 +41,8 @@ const door = appDoor().href;
     <h2 class="t"></h2>
     <ul class="why"></ul>
     <p class="elig"><span class="vd"></span><span class="eq"></span></p>
-    <div class="pfoot"><span class="burden small"></span><span class="acts"><a class="src" target="_blank" rel="noopener">원문 보기</a><a class="frame">준비 틀 보기</a></span></div>
+    <p class="burden small"></p>
+    <div class="pfoot"><a class="src" target="_blank" rel="noopener">원문 보기</a><a class="frame">준비 틀 보기</a></div>
   </li>
 </template>
 
@@ -95,8 +95,8 @@ const door = appDoor().href;
   .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
   /* 카드 전체가 누르는 영역 — 넓은 버튼 대신 오른쪽 글자 행동 + 늘린 링크(검수 r22·r23·r24) */
   .pick { position: relative; }
-  .pick .pfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; }
-  .burden { margin: 0; min-width: 0; }
+  .pick .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+  .burden { margin: 4px 0 0; }
   .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
   .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
@@ -205,11 +205,8 @@ const door = appDoor().href;
           fr.addEventListener('click', (e) => { e.preventDefault(); askFree(c.title, fr.href); });
         }
         else {
-          // 무료를 다 썼으면 이름 그대로 토스 앱 문으로 바로 간다(검수 r10~r12 — 이름과 결과를 맞춤)
-          fr.textContent = '토스 앱에서 보기';
-          fr.href = door;
-          fr.target = '_blank';
-          fr.rel = 'noopener';
+          // 무료를 다 썼으면 잠김 화면(이름 복사·토스 앱 안내)을 거친다 — 이름도 결과대로(검수 gk11a·gk12b·gk12c)
+          fr.textContent = '잠긴 틀 보기';
         }
         q<HTMLAnchorElement>('.src').href = c.url;
         ol.append(li);
@@ -219,7 +216,6 @@ const door = appDoor().href;
       if (recs.length < 3) { $('widen').textContent = `조건에 꼭 맞는 공고가 ${recs.length}개예요. 조건을 넓히면 더 찾아요.`; $('widen').hidden = false; }
       $('pitch').hidden = false;
       ol.querySelectorAll('a.frame').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } }));
-      $('again').hidden = false;
       try { const y = Number(sessionStorage.getItem('gk_picks_y') ?? '0'); if (y) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); } catch { /* 위치 복원 실패는 무시 */ }
     } catch {
       $('skeleton').hidden = true;

@@ -232,3 +232,11 @@ describe('§51 12회차 — 11회차 검수 반영', () => {
   });
   it('분야 화면 3D 그래픽', () => { expect(hub()).toMatch(/<section id="need"[^>]*>\s*<img[^>]*u1F91D/); });
 });
+
+describe('§51 13회차 — 12회차 검수 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('「후보 보러 가기」는 글자 버튼(오픈채팅 열기가 묻히지 않게)', () => {
+    expect(hub()).toContain('class="tm-link" id="in-go"'); expect(hub()).toContain('class="tm-link" id="out-go"');
+  });
+  it('구분은 얇은 선(끊긴 회색 막대 없음)', () => { expect(hub()).toMatch(/\.tm-more \{[^}]*border-top: 1px solid var\(--line\)/); });
+});

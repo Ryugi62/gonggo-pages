@@ -50,7 +50,7 @@ describe('§50 검수 3회차 반영 규칙', () => {
 describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('「토스 앱에서 틀 보기」 라벨은 앱 문 링크로 바로 간다(이름=결과)', () => {
     const s = src('StartPicks.astro');
-    expect(s).toMatch(/fr\.textContent = '토스 앱에서 보기';\s*fr\.href = door;\s*fr\.target = '_blank'/);   // 12회차: 아랫줄 잘림 때문에 짧게
+    expect(s).toContain("fr.textContent = '잠긴 틀 보기'");   // 13회차: 무료 소진 뒤는 잠김 화면(이름 복사·앱 안내)을 거친다 — 이름=결과
   });
   it('추천 요약 줄(#toc)과 카드 중복 없음 — 카드 하나로', () => {
     expect(src('StartPicks.astro')).not.toContain('id="toc"');
@@ -176,12 +176,22 @@ describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => 
   const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
   it('카드 아랫줄은 줄바꿈 허용(글자 잘림 없음), 무료 소진 뒤 버튼은 짧게', () => {
-    expect(picks()).toMatch(/\.pick \.pfoot \{[^}]*flex-wrap: wrap/);
-    expect(picks()).toContain("fr.textContent = '토스 앱에서 보기'");
+    expect(picks()).toMatch(/<p class="burden small"><\/p>/);   // 13회차: 부담은 자기 줄 — 하단 줄은 두 링크만이라 잘릴 일 없음
+    expect(picks()).not.toContain("fr.href = door;");
   });
   it('준비 부담은 총시간임을 밝힌다(주당 시간 조건과 헷갈리지 않게)', () => { expect(picks()).toContain("replace('· 약 ', '· 총 약 ')"); });
   it('준비 틀 하단 버튼 높이 48(덮는 면적 줄임), 틀 화면 3D 그래픽 1개', () => {
     expect(frame()).toContain('.bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }');
     expect(frame()).toContain('u1F4DD.png');
   });
+});
+
+describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('카드 하단은 「원문 보기」·「틀 보기」 두 개만 양끝, 준비 부담은 한 줄 위', () => {
+    expect(picks()).toMatch(/<p class="burden small"><\/p>\s*<div class="pfoot"><a class="src"[^>]*>원문 보기<\/a><a class="frame">/);
+  });
+  it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
+  it('준비 틀 제목 아래 안내문은 제목과 같은 들여쓰기', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1>\s*<p class="howto">/); });
 });
