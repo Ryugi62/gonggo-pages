@@ -13,8 +13,9 @@ const all = file.listings;
 const read = (p: string) => readFileSync(p, 'utf8');
 const detail = (s: string) => read(`dist/g/${s}/index.html`);
 const readPage = (s: string) => read(`dist/g/${s}/read/index.html`);
+// 본문만 본다 — head의 meta content에 든 공고 제목 꺾쇠(<…>, 속성 안이라 이스케이프 안 됨)가 태그 제거를 어긋나게 해 meta 문구가 본문으로 새는 것 방지(11/30 12-f387f623)
 const strip = (h: string) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
-const text = (h: string) => strip(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const text = (h: string) => strip(h).replace(/<head[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const closed = all.filter((l) => l.deadline && !isOpenAt(l, today, buildTime())); // §35: 오늘 마감인데 시각이 지난 공고도 마감
 const open = all.filter((l) => isOpenAt(l, today, buildTime()) && (l.rolling || l.deadline));
 const withRead = open.filter((l) => l.category !== '장학' && !isAudition(l));

@@ -540,3 +540,14 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-175: 도메인 추출기는 글자 → 문자열|null(I/O 모름, §27 AC-96 그대로). 거름은 `readFill` 한 곳(§39 AC-172 그대로).
 **비목표**: unstop 자유 본문 · allforyoung · 자격 해석기(eligibility.ts) 변경 · 화면 변경 · 배포(검수 3인 또는 사용자 허락이 열쇠, §39와 같음).
 **되돌리는 법**: `git revert` · `data/fill.jsonl`에서 `site:"unstop"` 줄 제거.
+
+## 41. 보강 인용 wevity 추가 — 상세의 「응모대상」 칸 (v1.23, 2026-11-27)
+**목적**: unstop 보강(§40) 뒤 열린 공고 자격 빈칸 1위가 wevity(11/27 사본 열린 빈칸 66/413)인데 §27 대상 4곳에 없었다. 11/27 실측: 상세 서버 렌더에 `<li><span class="tit">응모대상</span> 값 </li>` 칸이 있고, 값은 사이트의 정해진 낱말(제한없음·일반인·대학생·청소년·어린이·기타)을 「, 」로 이은 것 — 표본 10/10(시드 20261127)에 칸 있음, robots.txt `Allow:/`. 화면 변경 0.
+**용어**: wevity 응모대상 칸 = 상세 `.tit` 「응모대상」 li의 값.
+**숫자 성공 조건**: 열린 wevity 빈칸 66건 중 채움 ≥ 50 · 인용은 받은 원문 칸 값 그대로(표본 20/20) · 정해진 낱말 밖 글자가 섞인 인용 공개 0 · 공개 상세 소멸 0 · 시험 전부.
+- AC-176: Given wevity url(`https://www.wevity.com/?c=find&…&ix=111756`) When `fillSiteOf`·`fillFetchUrl` Then `wevity`·url 그대로.
+- AC-177: Given 상세 마크업 When `extractFillQuote('wevity', html)` Then 「응모대상」 칸의 글자(태그 뺀 한 줄). 칸이 없으면 null. 같은 낱말이 페이지 왼쪽 분류 메뉴(`<h4 class="cat-tit">응모대상</h4>`, 이벤트 분류)에도 있으므로 `.tit` span 칸만 읽는다.
+- AC-178: Given wevity 인용 When `isFillAnswer('wevity', q)` Then 정해진 낱말 6개와 쉼표·공백만으로 되어 있고 「기타」 하나만이 아닐 때만 true. 「기타」는 대상 그룹을 더하는 분류라(제한을 걸지 않음) 다른 낱말과 함께면 통과.
+**비목표**: wevity 본문(상세 요강 글) · allforyoung · 자격 해석기(eligibility.ts) 변경 · 화면 변경 · 배포(검수 3인 또는 사용자 허락이 열쇠, §39와 같음).
+**되돌리는 법**: `git revert` · `data/fill.jsonl`에서 `site:"wevity"` 줄 제거.
+**변경 이력**: v1.23 2026-11-27 §41 추가.

@@ -60,8 +60,9 @@ import { aiOkList } from '../../src/application/aiOkList.ts';
 describe('AC-81 ai-ok', () => {
   const r = aiOkList(ls as any, buildDay());
   it('항목 수·링크·인용·sitemap·금지 토큰·/pro 입구', () => {
-    expect(r.length).toBeGreaterThan(0);
     const h = readFileSync(`dist/ai-ok/${data.generatedAt}/index.html`, 'utf8');
+    // 0건인 날도 있다(데이터 상태) — 그날은 빈 상태 한 줄(day2 「빈 상태」·§38 사이트맵 상시 싣기와 같은 규칙)
+    if (r.length === 0) expect(h).toContain('지금 접수 중인 공고가 없어요');
     expect((h.match(/<li style="margin:16px 0">/g) ?? []).length).toBe(r.length);
     for (const x of r) { expect(h).toContain(`/g/${x.listing.slug}/`); expect(h).toContain('원문 공고 보기'); }
     expect((h.match(/<q>/g) ?? []).length).toBe(r.length);
