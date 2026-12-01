@@ -27,7 +27,7 @@ export function profileProblem(p: ProfileInput): string | null {
 
 /** 요청 상태 한 줄 — 받은 요청(in)은 내가 답할 쪽, 보낸 요청(out)은 상대가 답할 쪽 */
 const STATE_LABEL: Record<'in' | 'out', Record<string, string>> = {
-  in: { pending: '답을 기다리고 있어요', accepted: '수락했어요', declined: '거절했어요' },
+  in: { pending: '내 답을 기다려요', accepted: '수락했어요', declined: '거절했어요' },
   out: { pending: '상대 답을 기다려요', accepted: '상대가 수락했어요', declined: '상대가 거절했어요' },
 };
 export const stateLabel = (s: string, box: 'in' | 'out'): string => STATE_LABEL[box][s] ?? s;

@@ -104,6 +104,10 @@ import TeamShared from './TeamShared.astro';
       <button class="row" id="do-block" type="button"><span class="rt"><b>차단하기</b><span>서로 목록에서 보이지 않고, 오간 요청도 사라져요</span></span></button>
       <button class="row" id="to-report" type="button"><span class="rt"><b>신고하기</b><span>사유를 저장하고, 신고가 3건 모이면 모두에게 숨겨요</span></span></button>
     </div>
+    <div id="sheet-block" class="rows" hidden>
+      <p class="sub" style="margin: 0 0 8px;">차단하면 서로 목록에서 보이지 않고, 오간 요청도 사라져요. 되돌릴 수 없어요.</p>
+      <button class="row" id="do-block-yes" type="button"><span class="rt"><b class="tm-danger-text">차단하기</b></span></button>
+    </div>
     <div id="sheet-report" class="rows" hidden>
       {REPORT_REASONS.map((r) => <button class="row do-report" type="button" data-reason={r}><span class="rt"><b>{r}</b></span></button>)}
     </div>
@@ -310,7 +314,7 @@ import TeamShared from './TeamShared.astro';
     sheetTarget = { id, nick };
     $('toast').hidden = true; clearTimeout(toastTimer);   // 직전 안내가 시트의 「신고하기」를 가리지 않게
     $('sheet-t').textContent = `${nick}님`;
-    $('sheet-main').hidden = false; $('sheet-report').hidden = true;
+    $('sheet-main').hidden = false; $('sheet-report').hidden = true; $('sheet-block').hidden = true;
     $('sheet').hidden = false; pushSheet();
     $<HTMLButtonElement>('do-block').focus();
   }
@@ -322,7 +326,9 @@ import TeamShared from './TeamShared.astro';
   $('sheet-close').addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
   $('to-report').addEventListener('click', () => { $('sheet-main').hidden = true; $('sheet-report').hidden = false; });
-  $('do-block').addEventListener('click', async () => {
+  // 차단은 되돌릴 수 없으니 한 번 더 묻는다(검수 gk15c·gk16b)
+  $('do-block').addEventListener('click', () => { $('sheet-main').hidden = true; $('sheet-block').hidden = false; $<HTMLButtonElement>('do-block-yes').focus(); });
+  $('do-block-yes').addEventListener('click', async () => {
     if (!sheetTarget) return; const t = sheetTarget; closeSheet();
     const r = await client.block(t.id);
     toast(r.ok ? `${t.nick}님을 차단했어요` : r.message);

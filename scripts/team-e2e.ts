@@ -109,6 +109,9 @@ await a.waitForTimeout(400); // 시트 올라오는 애니메이션(0.2초)이 �
 await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/6-sheet.png` });
 await a.click('#do-block');
+check('차단은 한 번 더 묻는다(확인 단계)', await a.locator('#sheet-block').isVisible());
+await a.screenshot({ path: `${out}/6b-block-confirm.png` });
+await a.click('#do-block-yes');
 await a.waitForSelector('#cands-empty:not([hidden])');
 check('차단 뒤 후보가 비고 빈 상태', true);
 await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다

@@ -261,3 +261,17 @@ describe('§51 15회차 — 14회차 검수 반영', () => {
     expect(shared()).not.toMatch(/right: 24px; bottom: 24px/);
   });
 });
+
+describe('§51 17회차 — 16회차 검수(gk16b·gk16c, 15회차 gk15c) 반영', () => {
+  const hub = () => src('TeamHub.astro');
+  const me = () => src('TeamProfile.astro');
+  it('차단은 한 번 더 묻는다 — 확인 단계 #sheet-block 의 #do-block-yes 에서만 실행(gk15c·gk16b)', () => {
+    expect(hub()).toMatch(/<div id="sheet-block" class="rows" hidden>/);
+    expect(hub()).toMatch(/\$\('do-block-yes'\)\.addEventListener\('click', async/);
+    expect(hub()).toMatch(/\$\('do-block'\)\.addEventListener\('click', \(\) => \{ \$\('sheet-main'\)\.hidden = true; \$\('sheet-block'\)\.hidden = false;/);
+  });
+  it('수집 동의는 회색 채움 상자 대신 위 선으로 구분(gk14c·gk16b·gk16c)', () => {
+    expect(me()).toMatch(/\.tm-consent \{[^}]*border-top: 1px solid var\(--line\);/);
+    expect(me()).not.toMatch(/\.tm-consent \{[^}]*background: var\(--card\)/);
+  });
+});
