@@ -214,3 +214,11 @@ describe('§50 15회차 — 14회차 검수(gk14a·gk14b·gk14c) 반영', () => 
     expect(frame()).toMatch(/#locked-bar \.pc-note \{[^}]*max-width: 680px; margin: 8px auto 0;/);
   });
 });
+
+describe('§50 16회차 — 15회차 검수(gk15c) 반영', () => {
+  const layout = () => readFileSync('src/layouts/Layout.astro', 'utf8');
+  it('「맨 위로」는 보이는 하단 바의 실제 높이 위에 뜬다 — 준비 틀 대필 금지 문장을 가리지 않게(gk15c)', () => {
+    expect(layout()).toMatch(/querySelector\('\.cta-bar:not\(\[hidden\]\)'\)/);
+    expect(layout()).toMatch(/b\.style\.bottom=\(bar\.offsetHeight\+16\)\+'px'/);
+  });
+});
