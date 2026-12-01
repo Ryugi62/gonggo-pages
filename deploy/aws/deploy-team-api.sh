@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# 공고콕 팀 매칭 API(SPEC §51) → AWS EC2: deploy/api 동기화 → 이미지 빌드 → gonggo-team 컨테이너 교체. 웹(deploy.sh)보다 먼저 또는 같이 돌린다.
+# 사용: bash deploy/aws/deploy-team-api.sh   (SSH 호스트 별칭: DEPLOY_HOST, 기본 daboyeong)
+# 데이터(JSON 파일 1개)는 호스트 $REMOTE/team-data 볼륨 — 컨테이너를 다시 만들어도 보존. 다른 서비스는 건드리지 않는다.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+( cd deploy/api && node --test test/*.test.mjs ) || { echo "API 시험 실패 — 배포 중단"; exit 1; }
+HOST="${DEPLOY_HOST:-daboyeong}"
+REMOTE=/home/ubuntu/gonggo
+ssh "$HOST" "mkdir -p $REMOTE/team-api $REMOTE/team-data && chmod 777 $REMOTE/team-data"
+rsync -az --delete --exclude test deploy/api/ "$HOST:$REMOTE/team-api/"
+ssh "$HOST" bash -s <<'REMOTE_EOF'
+set -euo pipefail
+R=/home/ubuntu/gonggo
+docker build -q -t gonggo-team "$R/team-api"
+docker rm -f gonggo-team >/dev/null 2>&1 || true
+docker run -d --name gonggo-team --network edge --restart unless-stopped \
+  --memory 64m --cpus 0.25 \
+  -v $R/team-data:/data \
+  gonggo-team >/dev/null
+sleep 2
+docker exec gonggo-team wget -qO- http://127.0.0.1:8090/api/team/health
+echo
+echo "팀 API 배포 완료"
+REMOTE_EOF

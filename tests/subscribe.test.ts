@@ -69,7 +69,7 @@ describe('AC-91 처리방침 · nginx', () => {
     expect(s).toContain('2027-11-02');
   });
   it('nginx 새 location 없음', () => {
-    expect(readFileSync('deploy/aws/nginx.conf', 'utf8').match(/^\s*location /gm)?.length).toBe(7);
+    expect(readFileSync('deploy/aws/nginx.conf', 'utf8').match(/^\s*location /gm)?.length).toBe(8); // 7 + /api/team/(SPEC §51) — 이 기능 때문에 늘지 않았다는 계약은 그대로
   });
 });
 

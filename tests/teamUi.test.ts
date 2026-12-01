@@ -1,0 +1,93 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { TEAM_FIELDS, TEAM_LIMITS, REPORT_REASONS } from '../src/domain/teamForm.ts';
+import { FIELDS, LIMITS, REPORT_REASONS as SERVER_REASONS } from '../deploy/api/src/validate.mjs';
+
+// SPEC §51 — 화면 소스 규칙·서버와 한도 일치·배포 설정 계약
+const src = (f: string) => readFileSync(`src/components/${f}`, 'utf8');
+const nginx = readFileSync('deploy/aws/nginx.conf', 'utf8');
+const caddy = readFileSync('deploy/aws/gonggo.caddy', 'utf8');
+const script = readFileSync('deploy/aws/deploy-team-api.sh', 'utf8');
+
+describe('§51 서버·화면 한도 일치(한 곳이 바뀌면 여기서 깨진다)', () => {
+  it('분야·신고 사유', () => {
+    expect([...TEAM_FIELDS]).toEqual(FIELDS);
+    expect([...REPORT_REASONS]).toEqual(SERVER_REASONS);
+  });
+  it('길이·개수 한도', () => {
+    expect(TEAM_LIMITS.nicknameMin).toBe(LIMITS.nickname[0]);
+    expect(TEAM_LIMITS.nicknameMax).toBe(LIMITS.nickname[1]);
+    expect(TEAM_LIMITS.bio).toBe(LIMITS.bio);
+    expect(TEAM_LIMITS.awards).toBe(LIMITS.awards);
+    expect(TEAM_LIMITS.awardTitle).toBe(LIMITS.awardTitle);
+    expect(TEAM_LIMITS.fields).toBe(LIMITS.fields);
+    expect(TEAM_LIMITS.needFields).toBe(LIMITS.needFields);
+    expect(TEAM_LIMITS.recruitTitle).toBe(LIMITS.recruitTitle);
+    expect(TEAM_LIMITS.perDay).toBe(LIMITS.perDay);
+  });
+});
+
+describe('§51 화면 소스 규칙', () => {
+  it('스크립트가 요소를 만드는 화면은 전역 스타일', () => {
+    for (const f of ['TeamHub.astro', 'TeamProfile.astro', 'TeamShared.astro']) expect(src(f)).toContain('<style is:global>');
+  });
+  it('주 색 버튼(btn primary)은 없고 하단 고정 CTA가 주 행동', () => {
+    for (const f of ['TeamHub.astro', 'TeamProfile.astro']) { expect(src(f)).not.toContain('btn primary'); expect(src(f)).toContain('class="cta-bar"'); }
+  });
+  it('음수 margin·자체 그림자 없음', () => {
+    for (const f of ['TeamHub.astro', 'TeamProfile.astro', 'TeamShared.astro']) { expect(src(f)).not.toMatch(/margin[^;:]*:\s*-\d/); expect(src(f)).not.toMatch(/box-shadow/); }
+  });
+  it('사용자 글은 innerHTML이 아니라 textContent로만 넣는다(HTML 이스케이프)', () => {
+    for (const f of ['TeamHub.astro', 'TeamProfile.astro']) {
+      const s = src(f).slice(src(f).indexOf('<script>'));
+      expect(s).not.toMatch(/\.innerHTML\s*=/);
+      expect(s).not.toContain('insertAdjacentHTML');
+    }
+  });
+  it('외부로 나가는 오픈채팅 링크는 noopener noreferrer', () => { expect(src('TeamHub.astro')).toMatch(/class="btn secondary block tm-chat" target="_blank" rel="noopener noreferrer"/); });
+  it('성별·학교·연락처·실명 칸이 없다', () => {
+    const s = src('TeamProfile.astro') + src('TeamHub.astro');
+    expect(s).not.toMatch(/type="tel"|type="email"|name="(gender|school|phone|realName)"|id="(gender|school|phone|realName)"/);
+    const inputs = [...src('TeamProfile.astro').matchAll(/id="(\w+)" type="(?:text|url|checkbox)"/g)].map((m) => m[1]);
+    expect(inputs.sort()).toEqual(['bio', 'chat', 'consent', 'nick']);
+    expect(src('TeamProfile.astro')).toContain('받지 않아요');
+  });
+  it('동의 문구에 수집 항목·목적·삭제 즉시', () => {
+    const s = src('TeamProfile.astro');
+    expect(s).toContain('수집 항목과 목적에 동의해요');
+    expect(s).toContain('삭제를 요청하면 바로 지워요');
+  });
+  it('로딩 스켈레톤·빈 상태 3D 그래픽·오류 원인+다시 하기', () => {
+    const s = src('TeamHub.astro');
+    expect(s).toContain('tm-sk');
+    expect((s.match(/static\.toss\.im\/3d-emojis/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect(s).toContain('role="alert"');
+    expect(s).toContain('id="retry"');
+  });
+});
+
+describe('§51 배포 설정 계약', () => {
+  it('nginx: /api/team/ 프록시 · 변수 proxy_pass(컨테이너 없어도 기동) · 본문 8k · 속도 제한', () => {
+    expect(nginx).toMatch(/location \^~ \/api\/team\/ \{[^}]*resolver 127\.0\.0\.11[^}]*set \$team_up http:\/\/gonggo-team:8090;[^}]*client_max_body_size 8k;[^}]*limit_req zone=teamapi[^}]*proxy_pass \$team_up;/);
+    expect(nginx).toContain('limit_req_zone $http_x_forwarded_for zone=teamapi');
+  });
+  it('엣지 스니펫은 그대로(공고콕 호스트 블록만) — /api/ 는 이미 같은 nginx로 간다', () => {
+    expect(caddy).toContain('reverse_proxy gonggo-web:80');
+    expect(caddy).toContain('@keep path /cal/* /api/* /intent/*');
+  });
+  it('API 배포 스크립트: 시험 먼저·edge 네트워크·메모리 상한·데이터 볼륨·health 확인', () => {
+    expect(script).toContain('node --test');
+    expect(script).toContain('--network edge');
+    expect(script).toContain('--memory 64m');
+    expect(script).toContain('-v $R/team-data:/data');
+    expect(script).toContain('/api/team/health');
+    expect(script).not.toMatch(/edge\/Caddyfile/);
+  });
+  it('Dockerfile: 의존성 0, 비루트, 데이터 경로', () => {
+    const d = readFileSync('deploy/api/Dockerfile', 'utf8');
+    expect(d).toContain('FROM node:24');
+    expect(d).toContain('USER node');
+    expect(d).not.toMatch(/npm (ci|install)/);
+    expect(JSON.parse(readFileSync('deploy/api/package.json', 'utf8')).dependencies).toBeUndefined();
+  });
+});

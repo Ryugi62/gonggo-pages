@@ -1,0 +1,196 @@
+---
+// SPEC §51 AC-250 — 내 프로필 등록·고치기·삭제. 받는 칸은 닉네임·분야·수상(직접 적음)·한 줄 소개·오픈채팅 링크뿐(성별·학교·연락처·실명 칸 없음).
+// 등록할 때 동의(수집 항목·목적·삭제 요청 즉시 삭제)가 필수. 로그인 없음 — 기기 토큰(localStorage), 서버엔 해시만.
+import { TEAM_FIELDS, TEAM_LIMITS } from '../domain/teamForm.ts';
+import TeamShared from './TeamShared.astro';
+---
+<TeamShared />
+<div id="me">
+  <div class="tm-top"><a class="tm-back" href="/team/" id="back">팀원 찾기로</a></div>
+  <div id="loading" aria-hidden="true"><div class="tm-sk"></div><div class="tm-sk"></div></div>
+
+  <form id="form" hidden onsubmit="return false" novalidate>
+    <h1 id="h">내 프로필 만들기</h1>
+    <p class="sub">팀원 후보로 보여 줄 정보만 받아요. 성별·학교·연락처·실명은 받지 않아요.</p>
+
+    <label class="tm-field">
+      <span>닉네임</span>
+      <input id="nick" type="text" maxlength={TEAM_LIMITS.nicknameMax} placeholder="예: 새벽개발자" autocomplete="off" />
+    </label>
+
+    <fieldset class="tm-fs">
+      <legend>내 분야 <em>(최대 {TEAM_LIMITS.fields}개)</em></legend>
+      <div class="tm-opts" id="my-fields" role="group" aria-label="내 분야">
+        {TEAM_FIELDS.map((f) => <label class="tm-opt"><span class="tm-ot"><b>{f}</b></span><input type="checkbox" name="field" value={f} /></label>)}
+      </div>
+    </fieldset>
+
+    <fieldset class="tm-fs">
+      <legend>수상 경력 <em>(선택, 최대 {TEAM_LIMITS.awards}개)</em></legend>
+      <p class="small">직접 적는 내용이에요. 공고콕이 확인하지 않고, 후보 카드에 「직접 적음」으로 보여요.</p>
+      <div id="awards">
+        {Array.from({ length: TEAM_LIMITS.awards }, (_, i) => (
+          <div class="tm-award" data-i={i} hidden={i > 0}>
+            <label class="tm-field"><span class="tm-sr">수상 이름 {i + 1}</span><input class="aw-title" type="text" maxlength={TEAM_LIMITS.awardTitle} placeholder="예: 2026 AI 해커톤 대상" autocomplete="off" aria-label={`수상 이름 ${i + 1}`} /></label>
+            <label class="tm-field"><span class="tm-sr">수상 분야 {i + 1}</span><select class="aw-field" aria-label={`수상 분야 ${i + 1}`}><option value="">분야</option>{TEAM_FIELDS.map((f) => <option value={f}>{f}</option>)}</select></label>
+          </div>
+        ))}
+      </div>
+      <button class="tm-link" id="add-award" type="button">수상 추가하기</button>
+    </fieldset>
+
+    <label class="tm-field">
+      <span>한 줄 소개 <em>(선택)</em></span>
+      <input id="bio" type="text" maxlength={TEAM_LIMITS.bio} placeholder="예: 주말에 같이 만들 분 찾아요" autocomplete="off" />
+    </label>
+
+    <label class="tm-field">
+      <span>오픈채팅 링크</span>
+      <input id="chat" type="url" inputmode="url" placeholder="https://open.kakao.com/o/…" autocomplete="off" />
+      <small class="small">서로 수락한 뒤에만 상대에게 보여요. 수락 전에는 아무도 볼 수 없어요.</small>
+    </label>
+
+    <label class="tm-consent">
+      <input id="consent" type="checkbox" />
+      <span><b>수집 항목과 목적에 동의해요</b>
+        <span>닉네임·분야·수상·한 줄 소개·오픈채팅 링크를 팀원 찾기 목록에 보여 주는 데만 써요. 삭제를 요청하면 바로 지워요.</span></span>
+    </label>
+    <p class="tm-error" id="problem" role="alert" hidden></p>
+
+    <section class="tm-danger" id="danger" hidden>
+      <h2>프로필 삭제</h2>
+      <p class="sub">삭제하면 프로필·모집·주고받은 요청이 바로 지워지고 되돌릴 수 없어요.</p>
+      <button class="btn secondary block" id="del-ask" type="button">프로필 삭제하기</button>
+      <div id="del-confirm" hidden>
+        <p class="tm-warn">정말 지울까요? 지우면 오픈채팅으로 이어진 요청도 사라져요.</p>
+        <div class="tm-acts"><button class="tm-sub" id="del-no" type="button">취소</button><button class="btn secondary tm-main" id="del-yes" type="button">네, 지울게요</button></div>
+      </div>
+    </section>
+  </form>
+
+  <section id="err" class="tm-state" role="alert" hidden>
+    <h2>프로필을 불러오지 못했어요</h2>
+    <p class="sub" id="err-msg">인터넷 연결을 확인하고 다시 불러와 주세요.</p>
+    <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
+  </section>
+</div>
+<div class="cta-bar" id="cta-bar" hidden><button class="cta tm-cta" id="save" type="button" disabled>등록하기</button></div>
+<p class="tm-toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<style is:global>
+  #me { padding-bottom: 96px; }
+  .tm-top { display: flex; align-items: center; min-height: 48px; }
+  .tm-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .tm-back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
+  #me h1 { margin: 8px 0 4px; }
+  .tm-fs { border: 0; padding: 0; margin: 24px 0 0; }
+  .tm-fs legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; color: var(--sub); }
+  .tm-fs legend em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .tm-fs .small { margin: 0 0 8px; }
+  .tm-fs .tm-opts { margin-top: 0; }
+  .tm-award { display: grid; grid-template-columns: 1fr 112px; gap: 8px; margin-top: 8px; }
+  .tm-award[hidden] { display: none; }
+  .tm-award .tm-field { margin-top: 0; }
+  .tm-award .tm-field select, .tm-award .tm-field input { font-size: 16px; }
+  .tm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tm-field small { display: block; margin-top: 8px; }
+  .tm-consent { display: flex; align-items: flex-start; gap: 12px; margin-top: 24px; padding: 16px; border-radius: 16px; background: var(--card); cursor: pointer; }
+  .tm-consent input { margin-top: 2px; }
+  .tm-consent b { display: block; font-size: 16px; line-height: 1.4; }
+  .tm-consent span span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .tm-error { margin: 12px 0 0; color: var(--no); font-size: 14px; font-weight: 600; }
+  .tm-error[hidden] { display: none; }
+  .tm-danger { margin-top: 32px; padding-top: 24px; border-top: 8px solid var(--card); }
+  .tm-danger[hidden], #del-confirm[hidden] { display: none; }
+  .tm-warn { margin: 16px 0 0; font-weight: 600; }
+  .tm-danger .tm-acts { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .tm-danger .tm-main { flex: 1; }
+</style>
+
+<script>
+  import { createTeamClient } from '../application/teamClient.ts';
+  import { profileProblem, TEAM_LIMITS } from '../domain/teamForm.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const mem: Record<string, string> = {};
+  const client = createTeamClient({
+    fetch: (u, i) => fetch(u, i),
+    getItem: (k) => { try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
+    setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { mem[k] = v; } },
+    random: (n) => crypto.getRandomValues(new Uint8Array(n)),
+  });
+  let existing = false;
+  let touched = false;
+  let toastTimer = 0;
+  const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { t.hidden = true; }, 3200); };
+
+  const boxes = () => [...document.querySelectorAll<HTMLInputElement>('input[name="field"]')];
+  const rows = () => [...document.querySelectorAll<HTMLElement>('.tm-award')];
+  const read = () => ({
+    nickname: $<HTMLInputElement>('nick').value.trim(),
+    fields: boxes().filter((b) => b.checked).map((b) => b.value),
+    // 수상 분야를 고르지 않았으면 내 첫 분야로(수상은 필요 분야와 맞을 때만 순위에 쓰인다)
+    awards: rows().filter((r) => !r.hidden).map((r) => ({ title: r.querySelector<HTMLInputElement>('.aw-title')!.value.trim(), field: r.querySelector<HTMLSelectElement>('.aw-field')!.value || boxes().find((b) => b.checked)?.value || '' })).filter((a) => a.title),
+    bio: $<HTMLInputElement>('bio').value.trim(),
+    chatUrl: $<HTMLInputElement>('chat').value.trim(),
+    consent: $<HTMLInputElement>('consent').checked,
+  });
+
+  function paint() {
+    const v = read();
+    const on = boxes().filter((b) => b.checked).length;
+    boxes().forEach((b) => b.closest('.tm-opt')!.classList.toggle('off', !b.checked && on >= TEAM_LIMITS.fields));
+    const problem = profileProblem(v);
+    $<HTMLButtonElement>('save').disabled = !!problem;
+    const p = $('problem');
+    p.hidden = !(touched && problem);
+    p.textContent = problem ?? '';
+  }
+  document.querySelectorAll('#form input, #form select').forEach((el) => el.addEventListener('input', () => { touched = true; paint(); }));
+  boxes().forEach((b) => b.addEventListener('change', () => { if (boxes().filter((x) => x.checked).length > TEAM_LIMITS.fields) b.checked = false; paint(); }));
+  $('add-award').addEventListener('click', () => {
+    const next = rows().find((r) => r.hidden);
+    if (next) { next.hidden = false; next.querySelector<HTMLInputElement>('.aw-title')!.focus(); }
+    if (!rows().some((r) => r.hidden)) $('add-award').hidden = true;
+  });
+
+  $('save').addEventListener('click', async () => {
+    const v = read();
+    if (profileProblem(v)) { touched = true; paint(); return; }
+    const b = $<HTMLButtonElement>('save'); b.disabled = true; b.textContent = '저장하는 중…';
+    const r = await client.saveProfile(v);
+    if (r.ok) { location.href = '/team/'; return; }
+    b.textContent = existing ? '저장하기' : '등록하기'; paint();
+    toast(r.message);
+  });
+
+  $('del-ask').addEventListener('click', () => { $('del-ask').hidden = true; $('del-confirm').hidden = false; });
+  $('del-no').addEventListener('click', () => { $('del-ask').hidden = false; $('del-confirm').hidden = true; });
+  $('del-yes').addEventListener('click', async () => {
+    const b = $<HTMLButtonElement>('del-yes'); b.disabled = true;
+    const r = await client.deleteProfile();
+    if (r.ok) { location.replace('/team/'); return; }
+    b.disabled = false; toast(r.message);
+  });
+
+  async function start() {
+    $('err').hidden = true; $('form').hidden = true; $('loading').hidden = false; $('cta-bar').hidden = true;
+    const p = await client.myProfile();
+    $('loading').hidden = true;
+    if (!p.ok) { $('err-msg').textContent = p.message; $('retry').onclick = start; $('err').hidden = false; return; }
+    if (p.data) {
+      existing = true;
+      $('h').textContent = '내 프로필'; $('save').textContent = '저장하기';
+      $<HTMLInputElement>('nick').value = p.data.nickname;
+      boxes().forEach((b) => { b.checked = p.data.fields.includes(b.value); });
+      (p.data.awards as { title: string; field: string }[]).forEach((a, i) => { const r = rows()[i]; if (!r) return; r.hidden = false; r.querySelector<HTMLInputElement>('.aw-title')!.value = a.title; r.querySelector<HTMLSelectElement>('.aw-field')!.value = a.field; });
+      if (!rows().some((r) => r.hidden)) $('add-award').hidden = true;
+      $<HTMLInputElement>('bio').value = p.data.bio ?? '';
+      $<HTMLInputElement>('chat').value = p.data.chatUrl ?? '';
+      $('danger').hidden = false;
+    }
+    $('form').hidden = false; $('cta-bar').hidden = false;
+    paint();
+  }
+  start();
+</script>

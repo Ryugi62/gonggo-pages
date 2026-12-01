@@ -53,6 +53,7 @@ export function sitePaths(): string[] {
     '/',
     '/check/',
     '/start/', // SPEC v1.0 — 맞춤 추천 입구(추천·준비 틀 화면은 noindex)
+    '/team/', // SPEC §51 — 팀원 찾기(내 프로필 /team/me/ 는 noindex)
     portfolioPath(),
     ...TRACKS.map(portfolioPath),
     '/about/',

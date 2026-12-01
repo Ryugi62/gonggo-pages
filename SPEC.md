@@ -674,3 +674,19 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-243: 홈·상세 문 「나한테 맞는 공고 3개 받기」 → `/start/`. 사이트맵엔 `/start/`만.
 - AC-244: `/start/pool.json` = 열린 공고 압축 배열(core encodePool), UTF-8 650KB 이하·금지 토큰 0(실측 613KB·gzip 161KB).
 **비목표**: 결제·로그인·서버 저장·팀 매칭 화면. **되돌리는 법**: `git revert`. **변경 이력**: v1.32 2026-12-02 §50 추가.
+
+## 51. 팀원 찾기 — 필요 분야 → 후보 → 요청·수락 → 수락 뒤 오픈채팅 (v1.33, 2026-12-02)
+정본: 볼트 `projects/공고콕-앱인토스-2026/SPEC-v1.0-실서비스.md` AC-30(후보 순위)·기획안 v5. **변경: 팀 매칭 API 1개 (사용자 v5 지시 12/02 02:06 「웹사이트는 배포까지」)** — §0·§50의 비목표 「서버 API 없음」은 이 1개에 한해 풀린다. 로그인·결제 없음은 유지(기기 토큰 localStorage, 서버엔 sha256 해시만). 순위는 공용 core `rankCandidates`만(`deploy/api/vendor/team.ts` = core 원본 사본, 시험이 같은 글자인지 대조 — 웹 재구현 금지).
+**받는 정보**: 닉네임(2~12)·팀 분야(기획·디자인·개발·영상·마케팅·발표·데이터·글쓰기)·수상(제목 ≤40·분야·최대 3, 전부 「직접 적음」 표시, 증빙 확인 없음)·한 줄 소개(≤60)·오픈채팅 링크(`https://open.kakao.com/o|me/<id>`만, 수락 전 비공개). 성별·학교·연락처·실명 칸 없음(서버가 알 수 없는 키를 400으로 거절).
+- AC-250 `/team/me/`(noindex): 프로필 등록·고치기·삭제. 동의 체크(수집 항목·목적·삭제 요청 즉시 삭제)가 없으면 저장 비활성·서버 400. 삭제는 한 번 더 확인 뒤 즉시(프로필·모집·주고받은 요청·내가 건 차단 삭제, 내가 한 신고는 신고자 칸만 비움).
+- AC-251 `/team/`(사이트맵에 이것만): 한 주소 3단계(해시) — ① 필요 분야 고르기(≤4, 하단 고정 「후보 보기」) ② 후보 목록(수상·분야 순, 「요청 보내기」, 「분야 바꾸기」) ③ 요청함 탭(받은 요청 수락·거절 + 보낸 요청 상태, 탭 배지에 받은 대기 수). 모집이 없어도 요청함은 열린다(받는 사람 막다른 길 방지). 프로필이 없으면 3D 빈 상태 + 하단 「프로필 만들고 시작하기」.
+- AC-252 링크 공개는 **수락 응답·수락된 요청 행에만**(양쪽 서로). 후보 목록·수락 전 요청함·거절된 요청 응답에 `open.kakao.com` 0. 외부 링크는 `target=_blank rel="noopener noreferrer"`.
+- AC-253 차단(서로 숨김 — 후보에서 양쪽 다 사라지고 요청 불가, 오간 요청·열린 링크도 지움, 해제 가능)·신고(사유 4종 + ≤100자 저장, 같은 사람 중복 1건, 신고하면 나에게서도 바로 숨김, **서로 다른 신고자 3명이면 모두의 후보 목록에서 숨김**).
+- AC-254 남용 방지: 토큰당 하루 요청 20(KST 자정 리셋, 21번째 429) · 같은 상대 중복 요청 409(역방향 포함) · 본문 4KB(413)·닉네임 등 길이 상한·`< >` 문자 거절 + 화면은 `textContent`로만 그림(innerHTML 0) · nginx IP당 분당 60회(burst 20).
+- AC-255 `/api/team/*`(health·profile·recruit·candidates·requests·blocks·reports)는 Node 24 내장 http + JSON 파일 1개(`/data/team.json`, 원자적 교체·0600), 의존성 0, 컨테이너 `gonggo-team`(edge 네트워크, 64MB·0.25CPU, 데이터 볼륨 `$R/team-data`). nginx는 변수 `proxy_pass`라 API 컨테이너가 없어도 웹은 뜬다(그때 `/api/team/`만 502).
+- AC-256 토스 UX: 한 화면 한 과업(단계·탭), 하단 고정 CTA 1개(주 색 버튼 `btn primary` 0), 빈 상태 3D 그래픽+한 줄, 로딩 스켈레톤, 오류=원인+「다시 불러오기」, 해요체, 터치 ≥44, 음수 margin·자체 그림자 0. 차단·신고는 바텀시트(옵션 ≤5, 왼쪽 「닫기」).
+- AC-257 홈 문 1행 「팀원 찾기」(`start-door` 묶음). 공고 상세마다 앱 문(`TossMiniappLink`)은 그대로(산출물 시험이 상세 표본으로 점검).
+**시험**: API `deploy/api/test/team.test.mjs` 21(`cd deploy/api && node --test test/*.test.mjs`) · 웹 단위 `tests/teamClient.test.ts` 10 + `tests/teamUi.test.ts` 14(서버·화면 한도 일치·소스 규칙·배포 설정 계약) · 산출물 `tests/dist/team.test.ts` 7 · 기존 `tests/dist/build.test.ts` `sitePages` 제외식에 `/team/me/` 추가.
+**로컬 실측(12/02)**: ① `node deploy/api/smoke-local.mjs`(API 루프백 임의 포트 + `smoke.sh` curl) 프로필 3 → 모집 → 후보 → 요청 → 수락 → 링크 공개 → 차단·신고·삭제 **23/23 통과**(수락 전 링크 0·수락 뒤 양쪽 링크 1씩·삭제 뒤 받은함 0) ② `node scripts/team-e2e.ts`(실제 API + dist + 프록시, 390×844 터치 브라우저 2명) 등록 → 분야 → 후보 → 요청 → 수락 → 링크 → 차단 → 삭제 **21/21 통과**, 가로 넘침 0 ③ `ux_interact.py walk /team/ /team/me/`(가짜 API `tests/fixtures/teamMock.js`) 막힘 0.
+**배포(메인)**: 순서 = `bash deploy/aws/deploy-team-api.sh`(API 시험 → rsync → 이미지 빌드 → 컨테이너 교체 → health) → `npm run deploy:aws`(nginx 설정이 바뀌어 컨테이너 교체됨) → `bash deploy/api/smoke.sh https://gonggo.oaksoo.com`. 배포 전 UX 검수 3 통과(§18 관문) 필요.
+**비목표**: 로그인·결제·알림 발송·실시간 채팅·증빙 수상 확인(`verified`는 항상 false, 증빙 흐름은 다음 단계)·성별·학교·연락처 수집. **되돌리는 법**: `git revert`, 서버는 `docker rm -f gonggo-team`(웹은 영향 없음), 데이터 삭제는 `$R/team-data/team.json` 제거. **변경 이력**: v1.33 2026-12-02 §51 추가.

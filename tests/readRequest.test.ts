@@ -67,7 +67,7 @@ describe('AC-78 처리방침 · AC-79 nginx', () => {
   });
   it('nginx에 새 location 없음', () => {
     const n = readFileSync('deploy/aws/nginx.conf', 'utf8');
-    expect(n.match(/^\s*location /gm)?.length).toBe(7);
+    expect(n.match(/^\s*location /gm)?.length).toBe(8); // 7 + /api/team/(SPEC §51) — 이 기능 때문에 늘지 않았다는 계약은 그대로
     expect(n).not.toMatch(/read-request|판독/);
   });
 });

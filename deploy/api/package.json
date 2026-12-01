@@ -1,0 +1,9 @@
+{
+  "name": "gonggo-team-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "공고콕 팀 매칭 API — Node 24 내장 http + JSON 파일, 의존성 0 (SPEC §51)",
+  "scripts": { "start": "node src/server.mjs", "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=24" }
+}
