@@ -56,7 +56,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}><span class="dot" aria-hidden="true"></span>{SITE_NAME}</a>
-      {showCheckLink && <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>}
+      {showCheckLink && !bare && <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>}
     </div>
   </header>
   <main class="wrap">
@@ -264,8 +264,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .list-body { margin-top: 0; }
   .list-body > .rows { margin-top: 8px; }
   .crumb span[aria-current] { color: var(--sub); }
-  .flt-head .flt-ttl { display: flex; align-items: center; gap: 4px; }
-  .flt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: 44px; height: 44px; border-radius: 12px; color: var(--text); } /* §48 AC-223 아이콘은 본문 왼쪽 선에 */
+  .flt-head .flt-ttl { display: flex; align-items: center; gap: 0; } /* §49 AC-232 */
+  .flt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: 36px; height: 44px; border-radius: 12px; color: var(--text); } /* §48 AC-223 아이콘은 본문 왼쪽 선에 */
   /* §47 AC-213 — 구독 주소 한 줄 + 주소 복사 */
   .cal-addr { margin-top: 16px; }
   .cal-addr label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 8px; }

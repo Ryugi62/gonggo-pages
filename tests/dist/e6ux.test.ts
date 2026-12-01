@@ -75,3 +75,12 @@ describe('§48 산출물', () => {
     expect(d).not.toContain('공고 읽는 법 4칸</b>');
   });
 });
+
+describe('§49 산출물', () => {
+  it('AC-230 공모전 목록 행에 「공모전 ·」 없음', () => { expect(list).not.toMatch(/<span class="rt"><b>[^<]*<\/b><span>공모전 ·/); });
+  it('AC-231 홈·상세 칩은 회색', () => {
+    expect(home).not.toMatch(/<a class="chip" href="\/t\//);
+    expect(read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html')).not.toMatch(/<a class="chip" href="\/t\//);
+  });
+  it('AC-232 필터 화면 상단 /check/ 링크 없음', () => { expect(filter).not.toContain('<a href="/check/">내가 낼 수 있나요?</a>'); });
+});

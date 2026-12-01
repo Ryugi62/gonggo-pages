@@ -98,3 +98,13 @@ describe('§48', () => {
     expect(quoteLines('1) 가 2) 나')).toEqual(['1) 가', '2) 나']);
   });
 });
+
+describe('§49', () => {
+  it('AC-229 사람 조건 없는 must be는 자격이 아니다', async () => {
+    const { readClauses } = await import('../src/domain/clause.ts');
+    const kinds = (q: string) => readClauses({ note: `원문 「${q}」`, gateQuote: null, gate: null, url: 'https://x.test/' } as any).clauses.map((c: any) => c.kind);
+    expect(kinds('the product must be built from scratch during the competition period')).not.toContain('ELIGIBILITY');
+    expect(kinds('Participants must be at least 18 years old to enter')).toContain('ELIGIBILITY');
+    expect(kinds('You must be a student enrolled in a university')).toContain('ELIGIBILITY');
+  });
+});

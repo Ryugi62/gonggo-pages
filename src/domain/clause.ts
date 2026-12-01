@@ -84,7 +84,7 @@ const RULES: [ClauseKind, RegExp][] = [
   [
     'ELIGIBILITY',
     // 「대상」 단독은 대상(1등상)과 헷갈려서 쓰지 않는다 — 「모집 대상」「대상:」「대상으로」만
-    /자격|(?:모집|참가|참여|지원|신청|응모|교육|선발)\s*대상|대상\s*[:：|\]>】]|대상으로|만\s*\d+\s*세|\d+\s*세\s*(?:이하|이상|미만|~)|재학|휴학|졸업|거주|소재|관내|생활권|누구나|전\s*국민|예비\s*창업자|창업\s*기업|중소\s*기업|소상공인|eligib|open\s+to|years?\s+(?:old|of\s+age)|must\s+be/i,
+    /자격|(?:모집|참가|참여|지원|신청|응모|교육|선발)\s*대상|대상\s*[:：|\]>】]|대상으로|만\s*\d+\s*세|\d+\s*세\s*(?:이하|이상|미만|~)|재학|휴학|졸업|거주|소재|관내|생활권|누구나|전\s*국민|예비\s*창업자|창업\s*기업|중소\s*기업|소상공인|eligib|open\s+to|years?\s+(?:old|of\s+age)|must\s+be\s+(?:aged|at\s+least|over|under|between|an?\s+(?:student|resident|citizen|member|undergraduate|graduate)|enrolled|registered|currently|\d)/i, // §49 AC-229 영어 must be는 사람 조건이 이어질 때만
   ],
 ];
 

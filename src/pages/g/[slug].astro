@@ -86,7 +86,7 @@ const jsonLd = [
   <section>
     <h2>누가 낼 수 있나요?</h2>
     {l.tags.length > 0 && (
-      <ul class="chips">{l.tags.map((t) => <li><a class="chip" href={`/t/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
+      <ul class="chips">{l.tags.map((t) => <li><a class="chip gray" href={`/t/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
     )}
     {elig && (
       <>

@@ -403,6 +403,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "harmony-11-2-75292234",
+   "name": "[이번기수 마지막기회/Harmony반]💚 성남아트센터에서 합창단과 함께 공연할 오케스트라 단원 모집 💚 (~11/2)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-02",
+   "deadlineTime": "00:00",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=112396",
+   "organizer": "사단법인 문화예술봉사단메리",
+   "prize": null,
+   "eligibilityQuote": "- 지원자격: 악기 경험 3개월 이상 누구나(성별/나이 무관) 인스타그램 @weare_merry 프로필링크 또는 https://www.wearemerry.org/recruit-merryorchestracheongchoon-12 에서 확인 📍활동안내",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2-2027-2-18098444",
    "name": "[제2서울핀테크랩] 2027년 제2서울핀테크랩 신규기업 모집공고",
    "category": "지원사업",
@@ -2653,32 +2679,6 @@
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127396"
     }
    ],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "harmony-11-2-75292234",
-   "name": "[이번기수 마지막기회/Harmony반]💚 성남아트센터에서 합창단과 함께 공연할 오케스트라 단원 모집 💚 (~11/2)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-11-02",
-   "deadlineTime": "00:00",
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=112396",
-   "organizer": "사단법인 문화예술봉사단메리",
-   "prize": null,
-   "eligibilityQuote": "- 지원자격: 악기 경험 3개월 이상 누구나(성별/나이 무관) 인스타그램 @weare_merry 프로필링크 또는 https://www.wearemerry.org/recruit-merryorchestracheongchoon-12 에서 확인 📍활동안내",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -61043,18 +61043,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "To lead a collaborative project your organisation must be a UK registered business of any size and collaborate with at least one other UK organisation.",
-     "source": "https://apply-for-innovation-funding.service.gov.uk/competition/search"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "To lead a collaborative project your organisation must be a UK registered business",
-     "source": "https://apply-for-innovation-funding.service.gov.uk/competition/search"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -69111,13 +69100,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "All Submission materials must be in English",
-     "source": "https://qnx.devpost.com/"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -70873,13 +70856,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "must be submitted via DoraHacks by October 31, 11:59 PM GMT",
-     "source": "https://dorahacks.io/hackathon/hackathon2026challenge"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -80165,13 +80142,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Your project must be created using the PSOC™ Edge E84 AI Kit",
-     "source": "https://www.hackster.io/contests/infineon-boss-battle"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -80457,11 +80428,6 @@
     {
      "kind": "ELIGIBILITY",
      "quote": "Individuals, teams, and organizations are eligible",
-     "source": "https://www.innocentive.com/challenges/"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "The submitted proposals must be written in English",
      "source": "https://www.innocentive.com/challenges/"
     }
    ],

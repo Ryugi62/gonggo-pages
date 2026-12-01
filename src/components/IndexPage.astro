@@ -38,7 +38,7 @@ const jsonLd = [
   {tagMap && <span data-tag-map={tagMap} hidden></span>}
   <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 조건에 맞는 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
   <p class="sub" style="margin-top:24px" data-empty="list" hidden={items.length > 0}>지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 전체 보기</a></p>
-  <section class="list-body"><ListingList items={items} /></section>
+  <section class="list-body"><ListingList items={items} hideCategory={items.length > 0 && items.every((l) => l.category === items[0].category)} /></section>
   {chipTags.length > 0 && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
   {!filterHref && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}
   {!filterHref && <p class="sub" style="margin-top:32px">{lead}</p>}
