@@ -683,7 +683,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-252 링크 공개는 **수락 응답·수락된 요청 행에만**(양쪽 서로). 후보 목록·수락 전 요청함·거절된 요청 응답에 `open.kakao.com` 0. 외부 링크는 `target=_blank rel="noopener noreferrer"`.
 - AC-253 차단(서로 숨김 — 후보에서 양쪽 다 사라지고 요청 불가, 오간 요청·열린 링크도 지움, 해제 가능)·신고(사유 4종 + ≤100자 저장, 같은 사람 중복 1건, 신고하면 나에게서도 바로 숨김, **서로 다른 신고자 3명이면 모두의 후보 목록에서 숨김**).
 - AC-254 남용 방지: 토큰당 하루 요청 20(KST 자정 리셋, 21번째 429) · 같은 상대 중복 요청 409(역방향 포함) · 본문 4KB(413)·닉네임 등 길이 상한·`< >` 문자 거절 + 화면은 `textContent`로만 그림(innerHTML 0) · nginx IP당 분당 60회(burst 20).
-- AC-255 `/api/team/*`(health·profile·recruit·candidates·requests·blocks·reports)는 Node 24 내장 http + JSON 파일 1개(`/data/team.json`, 원자적 교체·0600), 의존성 0, 컨테이너 `gonggo-team`(edge 네트워크, 64MB·0.25CPU, 데이터 볼륨 `$R/team-data`). nginx는 변수 `proxy_pass`라 API 컨테이너가 없어도 웹은 뜬다(그때 `/api/team/`만 502).
+- AC-255 `/api/team/*`(health·profile·recruit·candidates·requests·blocks·reports)는 Node 24 내장 http + JSON 파일 1개(`/data/team.json`, 원자적 교체·0600), 의존성 0, 컨테이너 `gonggo-team`(edge 네트워크, 96MB·0.25CPU — 64MB는 시작 정점 63.6MB로 여유 없음(12/02 실측), 데이터 볼륨 `$R/team-data`). nginx는 변수 `proxy_pass`라 API 컨테이너가 없어도 웹은 뜬다(그때 `/api/team/`만 502).
 - AC-256 토스 UX: 한 화면 한 과업(단계·탭), 하단 고정 CTA 1개(주 색 버튼 `btn primary` 0), 빈 상태 3D 그래픽+한 줄, 로딩 스켈레톤, 오류=원인+「다시 불러오기」, 해요체, 터치 ≥44, 음수 margin·자체 그림자 0. 차단·신고는 바텀시트(옵션 ≤5, 왼쪽 「닫기」).
 - AC-257 홈 문 1행 「팀원 찾기」(`start-door` 묶음). 공고 상세마다 앱 문(`TossMiniappLink`)은 그대로(산출물 시험이 상세 표본으로 점검).
 **시험**: API `deploy/api/test/team.test.mjs` 21(`cd deploy/api && node --test test/*.test.mjs`) · 웹 단위 `tests/teamClient.test.ts` 10 + `tests/teamUi.test.ts` 14(서버·화면 한도 일치·소스 규칙·배포 설정 계약) · 산출물 `tests/dist/team.test.ts` 7 · 기존 `tests/dist/build.test.ts` `sitePages` 제외식에 `/team/me/` 추가.
