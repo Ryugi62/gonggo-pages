@@ -224,3 +224,11 @@ describe('§51 11회차 — 10회차 검수(gk10a·gk10b·gk10c) 반영', () => 
   });
   it('분야 화면에도 「내 프로필」 입구', () => { expect(hub()).toContain('id="need-me"'); });
 });
+
+describe('§51 12회차 — 11회차 검수 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('받은 요청 줄은 분야 선택지 아래(질문과 선택지 사이에 끼지 않게)', () => {
+    expect(hub().indexOf('id="inbox-row"')).toBeGreaterThan(hub().indexOf('id="need-opts"'));
+  });
+  it('분야 화면 3D 그래픽', () => { expect(hub()).toMatch(/<section id="need"[^>]*>\s*<img[^>]*u1F91D/); });
+});

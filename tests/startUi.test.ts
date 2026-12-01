@@ -50,7 +50,7 @@ describe('§50 검수 3회차 반영 규칙', () => {
 describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('「토스 앱에서 틀 보기」 라벨은 앱 문 링크로 바로 간다(이름=결과)', () => {
     const s = src('StartPicks.astro');
-    expect(s).toMatch(/fr\.textContent = '토스 앱에서 틀 보기';\s*fr\.href = door;\s*fr\.target = '_blank'/);
+    expect(s).toMatch(/fr\.textContent = '토스 앱에서 보기';\s*fr\.href = door;\s*fr\.target = '_blank'/);   // 12회차: 아랫줄 잘림 때문에 짧게
   });
   it('추천 요약 줄(#toc)과 카드 중복 없음 — 카드 하나로', () => {
     expect(src('StartPicks.astro')).not.toContain('id="toc"');
@@ -128,7 +128,7 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
   it('맞는 이유는 1줄, D-n과 겹치는 「마감까지」 줄은 빼고, 준비 부담은 짧게', () => {
     expect(picks()).toContain("!s.startsWith('마감까지')");
     expect(picks()).toContain('const why1 = ');   // 이유는 1줄(11회차: 카드끼리 겹치지 않게 고름)
-    expect(picks()).toContain("q('.burden').textContent = c.burden;");
+    expect(picks()).toContain("q('.burden').textContent = c.burden.replace(");   // 12회차: 총시간 표기
   });
   it('자격 인용은 1줄로 접는다', () => { expect(picks()).toMatch(/\.elig \.eq \{[^}]*-webkit-line-clamp: 1/); });
   it('잠김 화면: 회색 상자 대신 흰 바탕 목록, 보조 행동은 글자 버튼', () => {
@@ -168,6 +168,20 @@ describe('§50 11회차 — 10회차 검수 반영', () => {
   it('맞는 이유는 카드끼리 겹치지 않게 고르고, 판정 방식 괄호는 숨긴다', () => {
     expect(picks()).toContain('usedWhy'); expect(picks()).toContain("replace(/\\s*\\((이름|자격 문장)에 [^)]*\\)$/, '')");
   });
-  it('카드 아랫줄은 꺾이지 않게(준비 부담 말줄임)', () => { expect(picks()).toMatch(/\.burden \{[^}]*white-space: nowrap/); });
+  it('카드 아랫줄 글자는 잘리지 않는다(12회차: 말줄임 대신 줄바꿈)', () => { expect(picks()).not.toMatch(/\.burden \{[^}]*white-space: nowrap/); });
   it('조건 선택 상자도 흰 바탕+테두리', () => { expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toMatch(/\.opt \{[^}]*border: 1px solid var\(--line\)[^}]*background: var\(--bg\)/); });
+});
+
+describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('카드 아랫줄은 줄바꿈 허용(글자 잘림 없음), 무료 소진 뒤 버튼은 짧게', () => {
+    expect(picks()).toMatch(/\.pick \.pfoot \{[^}]*flex-wrap: wrap/);
+    expect(picks()).toContain("fr.textContent = '토스 앱에서 보기'");
+  });
+  it('준비 부담은 총시간임을 밝힌다(주당 시간 조건과 헷갈리지 않게)', () => { expect(picks()).toContain("replace('· 약 ', '· 총 약 ')"); });
+  it('준비 틀 하단 버튼 높이 48(덮는 면적 줄임), 틀 화면 3D 그래픽 1개', () => {
+    expect(frame()).toContain('.bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }');
+    expect(frame()).toContain('u1F4DD.png');
+  });
 });

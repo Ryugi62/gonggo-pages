@@ -95,8 +95,8 @@ const door = appDoor().href;
   .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
   /* 카드 전체가 누르는 영역 — 넓은 버튼 대신 오른쪽 글자 행동 + 늘린 링크(검수 r22·r23·r24) */
   .pick { position: relative; }
-  .pick .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
-  .burden { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick .pfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; }
+  .burden { margin: 0; min-width: 0; }
   .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
   .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
@@ -194,7 +194,7 @@ const door = appDoor().href;
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         const quote = c.quote && c.quote.length >= 10 && !/기타$/.test(c.quote) ? c.quote : null;
         q('.eq').textContent = quote ?? (c.verdict === '맞음' ? `원문 자격: ${c.quote ?? '대학(원)생 포함'}` : '원문에서 나이·지역을 한 번 더 확인해 주세요');
-        q('.burden').textContent = c.burden;   // 카드는 짧게 — 근거(제출물 수준)는 준비 틀에서(검수 r19·r20·r21: 첫 화면에 카드 3장)
+        q('.burden').textContent = c.burden.replace('· 약 ', '· 총 약 ');   // 카드는 짧게 — 근거(제출물 수준)는 준비 틀에서(검수 r19·r20·r21: 첫 화면에 카드 3장)
         const fr = q<HTMLAnchorElement>('.frame');
         const idx = ol.children.length + 1;
         fr.href = `${c.frameHref}&p=${idx}`;
@@ -206,7 +206,7 @@ const door = appDoor().href;
         }
         else {
           // 무료를 다 썼으면 이름 그대로 토스 앱 문으로 바로 간다(검수 r10~r12 — 이름과 결과를 맞춤)
-          fr.textContent = '토스 앱에서 틀 보기';
+          fr.textContent = '토스 앱에서 보기';
           fr.href = door;
           fr.target = '_blank';
           fr.rel = 'noopener';

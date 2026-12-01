@@ -31,6 +31,7 @@ describe('팀 도메인 규칙', () => {
     expect(requestStateOnCard(null)).toBeNull();
     expect(requestStateOnCard('incoming-pending')).toBe('상대가 먼저 요청했어요');
     expect(requestStateOnCard('pending')).toBe('요청했어요');
+    expect(requestStateOnCard('accepted')).toBe('상대가 수락했어요');   // 보낸 요청 문구와 같게(검수 gk11c)
   });
   it('오류 응답은 원인+해결 문구로', () => {
     expect(apiMessage(429, undefined)).toMatch(/잠시 뒤|내일/);

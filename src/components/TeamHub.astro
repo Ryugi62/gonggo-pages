@@ -21,12 +21,13 @@ import TeamShared from './TeamShared.astro';
   </section>
 
   <section id="need" class="tm-step" hidden>
+    <img class="tm-hero" src="https://static.toss.im/3d-emojis/u1F91D.png" alt="" width="48" height="48" />
     <h1>어떤 팀원이 필요해요?</h1>
     <p class="sub">필요한 분야를 골라요. 최대 {TEAM_LIMITS.needFields}개까지 고를 수 있어요.</p>
-    <nav class="rows tm-inbox-row" id="inbox-row" hidden aria-label="요청함"><a class="row" href="/team/#reqs"><span class="rt"><b id="inbox-row-t">받은 요청이 있어요</b><span>누가 요청했는지 확인하고 수락해요</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
     <div class="tm-opts" id="need-opts" role="group" aria-label="필요한 분야">
       {TEAM_FIELDS.map((f) => <label class="tm-opt"><span class="tm-ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="checkbox" name="need" value={f} /></label>)}
     </div>
+    <nav class="rows tm-inbox-row" id="inbox-row" hidden aria-label="요청함"><a class="row" href="/team/#reqs"><span class="rt"><b id="inbox-row-t">받은 요청이 있어요</b><span>누가 요청했는지 확인하고 수락해요</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
     <nav class="rows tm-more" aria-label="내 정보"><a class="row" id="need-me" href="/team/me/"><span class="rt"><b>내 프로필 보기·고치기</b><span>분야·수상·오픈채팅 링크</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
   </section>
 
@@ -163,6 +164,7 @@ import TeamShared from './TeamShared.astro';
   .tm-inbox-row { margin: 16px 0 0; }
   .tm-inbox-row[hidden] { display: none; }
   .tm-title { margin: 8px 0 0; }
+  .tm-hero { display: block; margin-top: 8px; }
   .tm-steps { list-style: none; margin: 32px 0 0; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 16px; }
   .tm-steps li { display: flex; align-items: flex-start; gap: 12px; }
   .tm-steps b { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue-weak); color: var(--blue-text); font-size: 14px; }

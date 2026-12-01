@@ -36,7 +36,7 @@ export const stateLabel = (s: string, box: 'in' | 'out'): string => STATE_LABEL[
 export function requestStateOnCard(s: string | null): string | null {
   if (!s) return null;
   if (s.startsWith('incoming-')) return '상대가 먼저 요청했어요';
-  return s === 'pending' ? '요청했어요' : s === 'accepted' ? '수락됐어요' : '거절됐어요';
+  return s === 'pending' ? '요청했어요' : s === 'accepted' ? '상대가 수락했어요' : '거절됐어요';
 }
 
 /** 서버 문장이 있으면 그대로(이미 해요체 원인+해결), 없으면 상태 코드로 만든다 */

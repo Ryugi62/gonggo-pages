@@ -12,7 +12,7 @@ const { doorHref } = Astro.props;
 
   <article id="body" hidden>
     <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a></div>
-    <h1 id="title"></h1>
+    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><h1 id="title"></h1></div>
     <p class="howto">「내 AI로 가져가기」로 복사해 AI 대화창에 붙여 넣고, AI 질문에 답하며 직접 써요.</p>
 
     <section aria-labelledby="h-crit">
@@ -132,12 +132,15 @@ const { doorHref } = Astro.props;
   .cta-bar.frame-bar, .cta-bar#locked-bar, .cta-bar#missing-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   .frame-bar[hidden] { display: none; }
   .gain-h + ul { margin-top: 0; }
+  .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
+  .f-titlerow h1 { margin: 0; flex: 1; min-width: 0; }
+  .f-hero { flex: none; margin-top: 2px; }
   .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }   /* 하단 바 높이 줄임(검수 gk10a) */
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
-  .bar-acts .cta, .copy-md { height: 52px; min-height: 52px; }
+  .bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }
   .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
-  .copy-md { min-height: 56px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--blue-weak); color: var(--blue-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--blue-weak); color: var(--blue-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .cta:active, .copy-md:active, .btn:active { transform: scale(0.98); }
   @media (hover: hover) { .copy-md:hover { background: var(--card-hover); } .cta:hover { filter: brightness(1.08); } }
   #locked-bar[hidden], #missing-bar[hidden] { display: none; }
