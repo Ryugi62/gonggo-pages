@@ -129,10 +129,10 @@ const { doorHref } = Astro.props;
   .state .btn { margin-top: 12px; }
   .state .btn { margin-top: 24px; }
   /* 하단 바는 단색 + 위 1px 선 — Layout의 그라데이션 바와 같은 우선순위라 한 겹 더 좁힌다(검수 r10·r11: 본문 글자 비침) */
-  .cta-bar.frame-bar, .cta-bar#locked-bar, .cta-bar#missing-bar { padding-top: 12px; background: var(--bg); border-top: 1px solid var(--line); }
+  .cta-bar.frame-bar, .cta-bar#locked-bar, .cta-bar#missing-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   .frame-bar[hidden] { display: none; }
   .gain-h + ul { margin-top: 0; }
-  .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+  .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }   /* 하단 바 높이 줄임(검수 gk10a) */
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts .cta, .copy-md { height: 52px; min-height: 52px; }

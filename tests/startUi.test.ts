@@ -127,7 +127,7 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
   it('맞는 이유는 1줄, D-n과 겹치는 「마감까지」 줄은 빼고, 준비 부담은 짧게', () => {
     expect(picks()).toContain("!s.startsWith('마감까지')");
-    expect(picks()).toMatch(/\.slice\(0, 1\)/);
+    expect(picks()).toContain('const why1 = ');   // 이유는 1줄(11회차: 카드끼리 겹치지 않게 고름)
     expect(picks()).toContain("q('.burden').textContent = c.burden;");
   });
   it('자격 인용은 1줄로 접는다', () => { expect(picks()).toMatch(/\.elig \.eq \{[^}]*-webkit-line-clamp: 1/); });
@@ -160,4 +160,14 @@ describe('§50 10회차 — 9회차 검수 반영', () => {
   it('D-n 배지 색은 두 가지(임박 빨강·그 밖 파랑) — 이유 안 보이는 회색 없음', () => {
     expect(readFileSync('src/components/StartPicks.astro', 'utf8')).not.toContain("'far'");
   });
+});
+
+describe('§50 11회차 — 10회차 검수 반영', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  it('무료 확인 시트는 뒤로 가기로 닫힌다', () => { expect(picks()).toContain("history.pushState({ sheet: 1 }"); });
+  it('맞는 이유는 카드끼리 겹치지 않게 고르고, 판정 방식 괄호는 숨긴다', () => {
+    expect(picks()).toContain('usedWhy'); expect(picks()).toContain("replace(/\\s*\\((이름|자격 문장)에 [^)]*\\)$/, '')");
+  });
+  it('카드 아랫줄은 꺾이지 않게(준비 부담 말줄임)', () => { expect(picks()).toMatch(/\.burden \{[^}]*white-space: nowrap/); });
+  it('조건 선택 상자도 흰 바탕+테두리', () => { expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toMatch(/\.opt \{[^}]*border: 1px solid var\(--line\)[^}]*background: var\(--bg\)/); });
 });

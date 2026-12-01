@@ -96,7 +96,7 @@ const door = appDoor().href;
   /* 카드 전체가 누르는 영역 — 넓은 버튼 대신 오른쪽 글자 행동 + 늘린 링크(검수 r22·r23·r24) */
   .pick { position: relative; }
   .pick .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
-  .burden { margin: 0; min-width: 0; }
+  .burden { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
   .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
@@ -132,14 +132,18 @@ const door = appDoor().href;
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   let freeHref = '';
-  const closeFree = () => { $('free-sheet').hidden = true; };
+  // 시트를 열면 기록 한 칸 — 뒤로 가기는 시트만 닫는다(검수 gk10a·gk10c)
+  let sheetPushed = false;
+  window.addEventListener('popstate', () => { if (sheetPushed) { sheetPushed = false; $('free-sheet').hidden = true; } });
+  const closeFree = () => { $('free-sheet').hidden = true; if (sheetPushed) { sheetPushed = false; history.back(); } };
   function askFree(name: string, href: string) {
     freeHref = href; $('free-name').textContent = name; $('free-sheet').hidden = false; $('free-no').focus();
+    history.pushState({ sheet: 1 }, '', location.href); sheetPushed = true;
   }
   $('free-no').addEventListener('click', closeFree);
   $('free-x').addEventListener('click', closeFree);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('free-sheet').hidden) closeFree(); });
-  $('free-yes').addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } location.href = freeHref; });
+  $('free-yes').addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } if (sheetPushed) { sheetPushed = false; location.replace(freeHref); return; } location.href = freeHref; });   // 시트 기록 칸을 틀로 바꿔치기 — 틀에서 뒤로 1번이면 추천
   let ans: Record<string, unknown> = {};
   try { ans = JSON.parse(localStorage.getItem('gk_start') ?? '{}') ?? {}; } catch { ans = {}; }
   const cond = answersToConditions(ans as any);
@@ -170,6 +174,7 @@ const door = appDoor().href;
       const ol = $('cards');
       ol.replaceChildren();
       const tpl = $<HTMLTemplateElement>('card-tpl');
+      const usedWhy = new Set<string>();
       for (const r of recs) {
         const c = pickCard(r, today);
         const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
@@ -180,7 +185,10 @@ const door = appDoor().href;
         li.id = `pick-${ol.children.length + 1}`;
         q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');   // 주최를 위쪽 줄로 합쳐 카드 한 줄 줄임(검수 r18)
         q('.t').textContent = c.title;
-        for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건') && !s.startsWith('마감까지') && !(r.listing.prize && s.startsWith('상금 최고'))).slice(0, 1)) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
+        // 맞는 이유 1줄 — 앞 카드와 같은 문장은 피하고, 판정 방식 괄호는 숨긴다(검수 gk10b)
+        const whys = c.reasons.filter((s) => !s.startsWith('자격 조건') && !s.startsWith('마감까지') && !(r.listing.prize && s.startsWith('상금 최고'))).map((s) => s.replace(/\s*\((이름|자격 문장)에 [^)]*\)$/, ''));
+        const why1 = whys.find((s) => !usedWhy.has(s)) ?? whys[0];
+        if (why1) { usedWhy.add(why1); const w = document.createElement('li'); w.textContent = why1; q('.why').append(w); }
         // 자격 근거는 한 줄(배지+인용) — 인용이 너무 짧거나 「기타」로 끝나면 원문 자격 말머리로 정리
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');

@@ -28,12 +28,11 @@ import TeamShared from './TeamShared.astro';
 
     <fieldset class="tm-fs">
       <legend>수상 경력 <em>(선택, 최대 {TEAM_LIMITS.awards}개)</em></legend>
-      <p class="small">직접 적는 내용이에요. 공고콕이 확인하지 않고, 후보 카드에 「직접 적음」으로 보여요.</p>
+      <p class="small">직접 적는 내용이에요. 내 첫 분야의 수상으로 보이고, 후보 카드에 「직접 적음」이 붙어요.</p>
       <div id="awards">
         {Array.from({ length: TEAM_LIMITS.awards }, (_, i) => (
           <div class="tm-award" data-i={i} hidden={i > 0}>
             <label class="tm-field"><span class="tm-sr">수상 이름 {i + 1}</span><input class="aw-title" type="text" maxlength={TEAM_LIMITS.awardTitle} placeholder="예: 2026 AI 해커톤 대상" autocomplete="off" aria-label={`수상 이름 ${i + 1}`} /></label>
-            <label class="tm-field"><span class="tm-sr">수상 분야 {i + 1}</span><select class="aw-field" aria-label={`수상 분야 ${i + 1}`}><option value="">분야</option>{TEAM_FIELDS.map((f) => <option value={f}>{f}</option>)}</select></label>
           </div>
         ))}
       </div>
@@ -98,7 +97,7 @@ import TeamShared from './TeamShared.astro';
   #my-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   #my-fields .tm-opt { min-height: 56px; padding: 12px; }
   #my-fields .tm-ot b { font-size: 16px; }
-  .tm-award { display: grid; grid-template-columns: 1fr 112px; gap: 8px; margin-top: 8px; }
+  .tm-award { margin-top: 8px; }
   .tm-award[hidden] { display: none; }
   .tm-award .tm-field { margin-top: 0; }
   .tm-award .tm-field select, .tm-award .tm-field input { font-size: 16px; }
@@ -141,7 +140,7 @@ import TeamShared from './TeamShared.astro';
     nickname: $<HTMLInputElement>('nick').value.trim(),
     fields: boxes().filter((b) => b.checked).map((b) => b.value),
     // 수상 분야를 고르지 않았으면 내 첫 분야로(수상은 필요 분야와 맞을 때만 순위에 쓰인다)
-    awards: rows().filter((r) => !r.hidden).map((r) => ({ title: r.querySelector<HTMLInputElement>('.aw-title')!.value.trim(), field: r.querySelector<HTMLSelectElement>('.aw-field')!.value || boxes().find((b) => b.checked)?.value || '' })).filter((a) => a.title),
+    awards: rows().filter((r) => !r.hidden).map((r) => ({ title: r.querySelector<HTMLInputElement>('.aw-title')!.value.trim(), field: boxes().find((b) => b.checked)?.value || '' })).filter((a) => a.title),   // 수상 분야 = 내 첫 분야(기본 선택 상자 걷기, 검수 gk10b·gk10c)
     bio: $<HTMLInputElement>('bio').value.trim(),
     chatUrl: $<HTMLInputElement>('chat').value.trim(),
     consent: $<HTMLInputElement>('consent').checked,
@@ -179,8 +178,11 @@ import TeamShared from './TeamShared.astro';
   });
 
   // 되돌릴 수 없는 삭제는 하단 고정 바 위에 뜨는 확인 시트로 분리(검수 r13·r14·r15)
-  const closeDel = () => { $('del-sheet').hidden = true; };
-  $('del-ask').addEventListener('click', () => { $('toast').hidden = true; $('del-sheet').hidden = false; $('del-no').focus(); });
+  const closeDel = () => { $('del-sheet').hidden = true; if (sheetPushed) { sheetPushed = false; history.back(); } };
+  let sheetPushed = false;
+  function pushSheet() { history.pushState({ sheet: 1 }, '', location.href); sheetPushed = true; }   // 뒤로 가기 = 시트 닫기(검수 gk10a·gk10c)
+  window.addEventListener('popstate', () => { if (sheetPushed) { sheetPushed = false; $('del-sheet').hidden = true; } });
+  $('del-ask').addEventListener('click', () => { $('toast').hidden = true; $('del-sheet').hidden = false; pushSheet(); $('del-no').focus(); });
   $('del-no').addEventListener('click', closeDel);
   $('del-x').addEventListener('click', closeDel);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('del-sheet').hidden) closeDel(); });
@@ -201,7 +203,7 @@ import TeamShared from './TeamShared.astro';
       $('h').textContent = '내 프로필'; $('save').textContent = '저장하기';
       $<HTMLInputElement>('nick').value = p.data.nickname;
       boxes().forEach((b) => { b.checked = p.data.fields.includes(b.value); });
-      (p.data.awards as { title: string; field: string }[]).forEach((a, i) => { const r = rows()[i]; if (!r) return; r.hidden = false; r.querySelector<HTMLInputElement>('.aw-title')!.value = a.title; r.querySelector<HTMLSelectElement>('.aw-field')!.value = a.field; });
+      (p.data.awards as { title: string; field: string }[]).forEach((a, i) => { const r = rows()[i]; if (!r) return; r.hidden = false; r.querySelector<HTMLInputElement>('.aw-title')!.value = a.title; });
       if (!rows().some((r) => r.hidden)) $('add-award').hidden = true;
       $<HTMLInputElement>('bio').value = p.data.bio ?? '';
       $<HTMLInputElement>('chat').value = p.data.chatUrl ?? '';

@@ -27,6 +27,7 @@ import TeamShared from './TeamShared.astro';
     <div class="tm-opts" id="need-opts" role="group" aria-label="필요한 분야">
       {TEAM_FIELDS.map((f) => <label class="tm-opt"><span class="tm-ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="checkbox" name="need" value={f} /></label>)}
     </div>
+    <nav class="rows tm-more" aria-label="내 정보"><a class="row" id="need-me" href="/team/me/"><span class="rt"><b>내 프로필 보기·고치기</b><span>분야·수상·오픈채팅 링크</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
   </section>
 
   <section id="list" hidden>
@@ -45,7 +46,7 @@ import TeamShared from './TeamShared.astro';
         <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
         <h2>아직 맞는 분은 없어요</h2>
         <p class="sub">새로 등록하는 분이 생기면 여기에 보여요. 분야를 바꿔 다시 볼 수도 있어요.</p>
-        <button class="btn secondary block" id="empty-edit" type="button">필요한 분야 바꾸기</button>
+        <button class="btn secondary block" id="empty-edit" type="button">분야 바꾸기</button>
       </section>
     </div>
 
@@ -61,7 +62,7 @@ import TeamShared from './TeamShared.astro';
       </section>
       <h2 class="tm-h">보낸 요청</h2>
       <ol class="tm-cards" id="outbox" hidden></ol>
-      <div id="out-empty" hidden><p class="sub">아직 보낸 요청이 없어요.</p><button class="btn secondary block" id="out-go" type="button">후보에게 요청 보내러 가기</button></div>
+      <div id="out-empty" hidden><p class="sub">아직 보낸 요청이 없어요.</p><button class="btn secondary block" id="out-go" type="button">후보 보러 가기</button></div>
     </div>
 
     <nav class="rows tm-more" aria-label="내 정보">
@@ -86,7 +87,7 @@ import TeamShared from './TeamShared.astro';
     <p class="tm-bio"></p>
     <p class="tm-msg small" hidden></p>
     <ul class="tm-why"></ul>
-    <p class="tm-link-box" hidden><a class="btn secondary block tm-chat" target="_blank" rel="noopener noreferrer">오픈채팅으로 이동</a><span class="small">오픈채팅 링크는 수락한 두 분만 볼 수 있어요</span></p>
+    <p class="tm-link-box" hidden><a class="btn secondary block tm-chat" target="_blank" rel="noopener noreferrer">오픈채팅 열기</a><span class="small">오픈채팅 링크는 수락한 두 분만 볼 수 있어요</span></p>
     <div class="tm-acts">
       <button class="tm-sub" type="button" hidden></button>
     </div>
@@ -305,10 +306,13 @@ import TeamShared from './TeamShared.astro';
     $('toast').hidden = true; clearTimeout(toastTimer);   // 직전 안내가 시트의 「신고하기」를 가리지 않게
     $('sheet-t').textContent = `${nick}님`;
     $('sheet-main').hidden = false; $('sheet-report').hidden = true;
-    $('sheet').hidden = false;
+    $('sheet').hidden = false; pushSheet();
     $<HTMLButtonElement>('do-block').focus();
   }
-  const closeSheet = () => { $('sheet').hidden = true; sheetTarget = null; };
+  // 시트를 열면 기록 한 칸 — 뒤로 가기는 시트만 닫는다(검수 gk10a·gk10c)
+  let sheetPushed = false, skipPop = false;
+  function pushSheet() { history.pushState({ sheet: 1 }, '', location.href); sheetPushed = true; }
+  const closeSheet = () => { $('sheet').hidden = true; sheetTarget = null; if (sheetPushed) { sheetPushed = false; skipPop = true; history.back(); } };
   $('sheet-x').addEventListener('click', closeSheet);
   $('sheet-close').addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
@@ -358,7 +362,11 @@ import TeamShared from './TeamShared.astro';
   // 뒤로 가기(popstate)와 링크로 해시만 바뀔 때(hashchange)가 같이 와도 한 번만
   let routeTimer = 0;
   const routeSoon = () => { clearTimeout(routeTimer); routeTimer = window.setTimeout(route, 0); };
-  window.addEventListener('popstate', routeSoon);
+  window.addEventListener('popstate', () => {
+    if (sheetPushed) { sheetPushed = false; $('sheet').hidden = true; sheetTarget = null; return; }   // 뒤로 = 시트 닫기
+    if (skipPop) { skipPop = false; return; }   // 닫기 버튼이 되돌린 기록
+    routeSoon();
+  });
   window.addEventListener('hashchange', routeSoon);
 
   function route() {

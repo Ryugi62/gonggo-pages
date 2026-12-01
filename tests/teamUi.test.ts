@@ -207,3 +207,20 @@ describe('§51 10회차 — 9회차 검수(gk9a·gk9b·gk9c) 반영', () => {
 describe('§51 10회차 — 받은 요청 수락·거절 한 줄', () => {
   it('받은 요청은 거절하기·수락하기가 같은 줄', () => { expect(readFileSync('src/components/TeamHub.astro', 'utf8')).toContain("q('.tm-acts').append(no, yes)"); });
 });
+
+describe('§51 11회차 — 10회차 검수(gk10a·gk10b·gk10c) 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  const prof = () => readFileSync('src/components/TeamProfile.astro', 'utf8');
+  const shared = () => readFileSync('src/components/TeamShared.astro', 'utf8');
+  it('시트는 뒤로 가기로 닫힌다(시트를 열 때 기록 한 칸)', () => {
+    expect(hub()).toContain('pushSheet()'); expect(prof()).toContain('pushSheet()');
+  });
+  it('고정 바가 없을 때 토스트는 화면 맨 아래(행을 가리지 않게)', () => { expect(shared()).toContain('body:not(:has(.cta-bar:not([hidden]))) .tm-toast'); });
+  it('선택 상자는 흰 바탕+테두리(회색 채움 상자 걷기)', () => { expect(shared()).toMatch(/\.tm-opt \{[^}]*border: 1px solid var\(--line\)[^}]*background: var\(--bg\)/); });
+  it('수상 분야 기본 선택 상자(select) 없음 — 내 첫 분야로 표시', () => { expect(prof()).not.toContain('<select'); });
+  it('문구: 오픈채팅 열기·후보 보러 가기·분야 바꾸기 하나로', () => {
+    expect(hub()).toContain('오픈채팅 열기'); expect(hub()).not.toContain('오픈채팅으로 이동');
+    expect(hub()).not.toContain('후보에게 요청 보내러 가기'); expect(hub()).not.toContain('필요한 분야 바꾸기');
+  });
+  it('분야 화면에도 「내 프로필」 입구', () => { expect(hub()).toContain('id="need-me"'); });
+});
