@@ -84,7 +84,7 @@ const { doorHref } = Astro.props;
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   .s1 { height: 32px; width: 60%; } .s2 { height: 240px; } .s3 { height: 160px; }
   @keyframes pulse { 50% { opacity: .5; } }
-  .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok-fg); }
+  .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--blue-weak); color: var(--blue-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
   .src-badge.default { background: var(--warn-bg); color: var(--warn-fg); }
   #title { font-size: 22px; margin-top: 8px; }
   .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -116,7 +116,7 @@ const { doorHref } = Astro.props;
   @media (hover: hover) and (pointer: fine) { #locked-bar .pc-note { display: block; } }
   .gain { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; }   /* 회색 상자 대신 흰 바탕 목록(검수 r20) */
   #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
-  .lock-acts { display: flex; justify-content: center; gap: 16px; margin: 16px 0 0; }
+  .lock-acts { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0 0; }
   .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--blue-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   @media (hover: hover) { .tm-textbtn:hover { text-decoration: underline; } }
   .tm-textbtn[hidden] { display: none; }
@@ -218,6 +218,7 @@ const { doorHref } = Astro.props;
       });
       const span = document.createElement('span');
       span.textContent = t;
+      box.setAttribute('aria-label', t);   // 화면 읽기 도구가 항목 이름으로 읽게(검수 gk13c)
       label.append(box, span);
       item.append(label);
       checks.append(item);

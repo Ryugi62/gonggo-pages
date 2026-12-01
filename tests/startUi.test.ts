@@ -195,3 +195,10 @@ describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => 
   it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
   it('준비 틀 제목 아래 안내문은 제목과 같은 들여쓰기', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1>\s*<p class="howto">/); });
 });
+
+describe('§50 14회차 — 13회차 검수 반영', () => {
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('점검표 체크 칸에 항목 이름(화면 읽기 도구가 「on」으로 읽지 않게)', () => { expect(frame()).toContain("box.setAttribute('aria-label', t)"); });
+  it('출처 배지는 자격 배지(초록)와 다른 색', () => { expect(frame()).toMatch(/\.src-badge \{[^}]*background: var\(--blue-weak\)/); });
+  it('잠김 화면 보조 행동은 세로 정렬', () => { expect(frame()).toMatch(/\.lock-acts \{[^}]*flex-direction: column/); });
+});

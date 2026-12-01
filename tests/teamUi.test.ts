@@ -222,7 +222,7 @@ describe('§51 11회차 — 10회차 검수(gk10a·gk10b·gk10c) 반영', () => 
     expect(hub()).toContain('오픈채팅 열기'); expect(hub()).not.toContain('오픈채팅으로 이동');
     expect(hub()).not.toContain('후보에게 요청 보내러 가기'); expect(hub()).not.toContain('필요한 분야 바꾸기');
   });
-  it('분야 화면에도 「내 프로필」 입구', () => { expect(hub()).toContain('id="need-me"'); });
+  it('「내 프로필」 입구는 후보 화면에(14회차: 분야 화면 컨트롤 ≤8 위해 분야 화면에선 뺌)', () => { expect(hub()).toContain('href="/team/me/"'); });
 });
 
 describe('§51 12회차 — 11회차 검수 반영', () => {
@@ -239,4 +239,14 @@ describe('§51 13회차 — 12회차 검수 반영', () => {
     expect(hub()).toContain('class="tm-link" id="in-go"'); expect(hub()).toContain('class="tm-link" id="out-go"');
   });
   it('구분은 얇은 선(끊긴 회색 막대 없음)', () => { expect(hub()).toMatch(/\.tm-more \{[^}]*border-top: 1px solid var\(--line\)/); });
+});
+
+describe('§51 14회차 — 13회차 검수(gk13a·gk13b·gk13c) 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('분야 화면은 분야 고르기만(내 프로필 행은 후보 화면에만) + 꺼진 버튼 이유 한 줄', () => {
+    expect(hub()).not.toContain('id="need-me"');
+    expect(hub()).toContain('id="need-hint"');
+  });
+  it('받은 요청 맥락은 「상대가 찾는 분야」', () => { expect(hub()).toContain('상대가 찾는 분야 · '); });
+  it('빈 후보 화면에서 위쪽 「분야 바꾸기」 링크는 숨긴다(버튼과 두 번 반복 금지)', () => { expect(hub()).toContain("$('edit-need').hidden = none"); });
 });

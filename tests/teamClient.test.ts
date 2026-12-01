@@ -22,7 +22,7 @@ describe('팀 도메인 규칙', () => {
   });
   it('요청 상태 문구', () => {
     // 받은 요청과 보낸 요청은 방향이 반대라 문구도 나눈다(검수 r13)
-    expect(stateLabel('pending', 'in')).toBe('내 답을 기다려요');
+    expect(stateLabel('pending', 'in')).toBe('답을 기다리고 있어요');   // 14회차(gk13b)
     expect(stateLabel('accepted', 'in')).toBe('수락했어요');
     expect(stateLabel('declined', 'in')).toBe('거절했어요');
     expect(stateLabel('pending', 'out')).toBe('상대 답을 기다려요');

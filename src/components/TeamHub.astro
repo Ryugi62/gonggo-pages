@@ -28,7 +28,7 @@ import TeamShared from './TeamShared.astro';
       {TEAM_FIELDS.map((f) => <label class="tm-opt"><span class="tm-ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="checkbox" name="need" value={f} /></label>)}
     </div>
     <nav class="rows tm-inbox-row" id="inbox-row" hidden aria-label="요청함"><a class="row" href="/team/#reqs"><span class="rt"><b id="inbox-row-t">받은 요청이 있어요</b><span>누가 요청했는지 확인하고 수락해요</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
-    <nav class="rows tm-more" aria-label="내 정보"><a class="row" id="need-me" href="/team/me/"><span class="rt"><b>내 프로필 보기·고치기</b><span>분야·수상·오픈채팅 링크</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+      <p class="small tm-hint" id="need-hint">분야를 1개 이상 고르면 「후보 보기」가 켜져요</p>
   </section>
 
   <section id="list" hidden>
@@ -163,6 +163,8 @@ import TeamShared from './TeamShared.astro';
   .tm-more { margin-top: 24px; border-top: 1px solid var(--line); }
   .tm-inbox-row { margin: 16px 0 0; }
   .tm-inbox-row[hidden] { display: none; }
+  .tm-hint { margin: 16px 0 0; color: var(--sub); text-align: center; }
+  .tm-hint[hidden] { display: none; }
   .tm-title { margin: 8px 0 0; }
   .tm-hero { display: block; margin-top: 8px; }
   .tm-steps { list-style: none; margin: 32px 0 0; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 16px; }
@@ -266,6 +268,7 @@ import TeamShared from './TeamShared.astro';
     }
     const none = !r.data.candidates.length;
     ol.hidden = none; $('cands-empty').hidden = !none; $('order-note').hidden = none;
+    $('edit-need').hidden = none;   // 빈 상태 버튼과 두 번 반복하지 않게(검수 gk13a·gk13b)
   }
 
   async function loadReqs() {
@@ -280,7 +283,7 @@ import TeamShared from './TeamShared.astro';
     const cnt = $('req-count'); cnt.textContent = String(pending); cnt.hidden = !pending;
     const inbox = $('inbox'); inbox.replaceChildren();
     for (const r of i.data.requests) {
-      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `필요한 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
+      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `상대가 찾는 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
       const yes = q<HTMLButtonElement>('.tm-main'), no = q<HTMLButtonElement>('.tm-sub');
       if (r.state === 'pending') {
         yes.textContent = '수락하기'; no.textContent = '거절하기'; no.hidden = false;
@@ -338,6 +341,7 @@ import TeamShared from './TeamShared.astro';
     const on = needBoxes().filter((b) => b.checked);
     needBoxes().forEach((b) => b.closest('.tm-opt')!.classList.toggle('off', !b.checked && on.length >= LIMIT));
     cta('후보 보기', saveNeed, on.length > 0);
+    $('need-hint').hidden = on.length > 0;   // 꺼진 이유를 한 줄로(검수 gk13b·gk13c)
   }
   needBoxes().forEach((b) => b.addEventListener('change', () => { if (needBoxes().filter((x) => x.checked).length > LIMIT) b.checked = false; paintNeed(); }));
   async function saveNeed() {
