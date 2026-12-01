@@ -1,10 +1,10 @@
 // 화면 조작 검수(ux_interact walk --init)용 가짜 팀 API — 브라우저 안에서 /api/team/ 요청을 메모리로 받는다. 실제 서버 흐름은 deploy/api 시험·curl 실측이 맡는다.
 (() => {
   const real = window.fetch.bind(window);
-  const me = { id: 'p00000000aaaa', nickname: '나', fields: ['기획'], awards: [], bio: '주말에 같이 만들 분', chatUrl: 'https://open.kakao.com/o/mine1234' };
+  const me = { id: 'p00000000aaaa', nickname: '기획하는사람', fields: ['기획'], awards: [], bio: '주말에 같이 만들 분', chatUrl: 'https://open.kakao.com/o/mine1234' };
   const people = [
     { id: 'p00000000bbbb', nickname: '새벽개발자', fields: ['개발', '데이터'], awards: [{ title: 'AI 해커톤 장려', field: '개발', selfDeclared: true }], bio: '백엔드·AI 좋아해요', score: 6, why: ['필요 분야 일치: 개발', '자기기재 수상 1건'], requestState: null },
-    { id: 'p00000000cccc', nickname: '픽셀', fields: ['디자인'], awards: [], bio: 'UI 디자인 3년', score: 1, why: ['필요 분야 일치: 디자인'], requestState: null },
+    { id: 'p00000000cccc', nickname: '픽셀', fields: ['디자인', '개발'], awards: [], bio: 'UI 디자인 3년·프론트 조금', score: 1, why: ['필요 분야 일치: 개발'], requestState: null },
   ];
   let recruit = null; let reqs = [{ id: 'r00000000aaaa', state: 'pending', message: '', needFields: ['개발'], recruitTitle: '12월 해커톤', createdAt: 2, peer: { id: 'p00000000dddd', nickname: '영상쟁이', fields: ['영상'], awards: [], bio: '' } },
     { id: 'r00000000bbbb', state: 'accepted', message: '', needFields: ['기획'], recruitTitle: '', createdAt: 1, peer: { id: 'p00000000eeee', nickname: '발표왕', fields: ['발표'], awards: [], bio: '피칭 전문', chatUrl: 'https://open.kakao.com/o/peer5678' } }];
