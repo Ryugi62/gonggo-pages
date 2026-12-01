@@ -18,3 +18,21 @@ describe('§50 화면 소스 규칙', () => {
     for (const f of ['StartConditions.astro', 'StartPicks.astro', 'StartFrame.astro']) expect(src(f)).not.toContain('btn primary');
   });
 });
+
+describe('§50 검수 2회차 반영 규칙', () => {
+  it('지역은 기본 select가 아니라 칩(선택지와 같은 결)', () => {
+    const s = src('StartConditions.astro');
+    expect(s).not.toContain('<select id="region"');
+    expect(s).toContain('name="region"');
+  });
+  it('무료가 남았으면 버튼에 무료 사용을 적고, 다 쓰면 새 탭이 아니라 잠김 화면으로', () => {
+    const s = src('StartPicks.astro');
+    expect(s).toContain('무료로 이 틀 보기');
+    expect(s).not.toMatch(/fr\.target = '_blank'/);
+  });
+  it('준비 틀 사용법은 제목 아래 한 줄, 「추천으로」는 스크롤해도 남는다', () => {
+    const s = src('StartFrame.astro');
+    expect(s).toContain('class="howto"');
+    expect(s).toMatch(/\.topline \{ position: sticky;/);
+  });
+});

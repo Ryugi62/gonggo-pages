@@ -13,7 +13,8 @@ const { doorHref } = Astro.props;
   <article id="body" hidden>
     <span class="src-badge" id="src-badge"></span>
     <h1 id="title"></h1>
-    <a class="orig" id="orig" target="_blank" rel="noopener">원문 공고 보기</a>
+    <p class="howto">「내 AI로 가져가기」 → 내 AI 대화창에 붙여 넣기 → AI 질문에 답하며 직접 쓰기</p>
+    <a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a>
 
     <section aria-labelledby="h-crit">
       <h2 id="h-crit">평가항목과 필요한 증거</h2>
@@ -32,21 +33,20 @@ const { doorHref } = Astro.props;
       <ul class="checks" id="checks"></ul>
     </section>
 
-    <section aria-labelledby="h-next">
-      <h2 id="h-next">이렇게 쓰면 돼요</h2>
-      <ol class="outline">
-        <li>1. 아래 「내 AI로 가져가기」를 눌러 복사해요</li>
-        <li>2. ChatGPT·Claude 같은 내 AI 대화창에 붙여 넣어요</li>
-        <li>3. AI가 묻는 질문에 답하며 내 글을 직접 써요</li>
-        <li>4. 다 쓰면 점검표를 하나씩 체크하고 원문 공고로 제출해요</li>
-      </ol>
-    </section>
   </article>
 
   <section id="locked" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 체험 1개를 다 썼어요</h2>
-    <p class="sub">이미 연 틀은 언제든 다시 볼 수 있어요. 다른 공고의 준비 정보는 토스 앱의 공고콕에서 볼 수 있어요.</p>
+    <p class="sub">이미 연 틀은 언제든 다시 볼 수 있어요.</p>
+    <div class="gain">
+      <p class="gain-h">토스 앱 공고콕에서는</p>
+      <ul>
+        <li>공고마다 「나 내도 되나」 자격 판정을 봐요</li>
+        <li>심사에서 보는 것·준비물을 정리해 줘요</li>
+        <li>마감 순으로 낼 만한 공고를 모아 봐요</li>
+      </ul>
+    </div>
   </section>
 
   <section id="missing" class="state" hidden>
@@ -69,14 +69,15 @@ const { doorHref } = Astro.props;
     <button class="copy-md" id="copy-md" type="button">틀만 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 더 보기</a></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 틀 보기</a></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
   /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
   #frame { padding-bottom: 184px; }
-  .topline { min-height: 48px; display: flex; align-items: center; }
+  .topline { position: sticky; top: 56px; z-index: 20; min-height: 48px; display: flex; align-items: center; background: var(--bg); }
+  .howto { margin: 4px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--blue-weak); color: var(--blue-text); font-size: 14px; line-height: 1.5; }
   .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
   .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
@@ -107,8 +108,12 @@ const { doorHref } = Astro.props;
   .checks input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; }
   .checks input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
   .checks input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .checks input:checked + span { color: var(--muted); text-decoration: line-through; }
   .state { text-align: center; padding: 32px 0; }
+  .gain { margin: 24px 0 0; padding: 16px 20px; border-radius: 16px; background: var(--card); text-align: left; }
+  .gain-h { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
+  .gain ul { margin: 0; padding: 0; list-style: none; }
+  .gain li { position: relative; padding: 8px 0 8px 24px; font-size: 15px; line-height: 1.5; }
+  .gain li::before { content: ''; position: absolute; left: 4px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; }
   .state .btn { margin-top: 12px; }
@@ -140,6 +145,8 @@ const { doorHref } = Astro.props;
   };
   let frame: PrepFrame | null = null;
   // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
+  const pickN = new URLSearchParams(location.search).get('p');
+  if (pickN && /^\d$/.test(pickN)) $<HTMLAnchorElement>('back').href = `/start/picks/#pick-${pickN}`;
   if (document.referrer.includes('/start/picks/') && history.length > 1) $('back').addEventListener('click', (e) => { e.preventDefault(); history.back(); });
 
   function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }

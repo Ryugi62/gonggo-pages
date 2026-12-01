@@ -4,6 +4,7 @@ const door = appDoor().href;
 // SPEC v1.0 AC-41 — 추천 3개 카드: 제목·마감 D-n·맞는 이유·자격 근거(원문 인용)·준비 부담·「준비 틀 보기」·「원문 보기」.
 ---
 <div id="picks" data-door={door}>
+  <img class="hero" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="56" height="56" />
   <h1>지금 준비할 공고 3개</h1>
   <div class="summary">
     <p class="sub" id="cond-line">&nbsp;</p>
@@ -55,7 +56,8 @@ const door = appDoor().href;
 
 <style is:global>
   /* 템플릿 복제 뒤 스크립트가 만드는 이유 줄에도 붙게 전역 — /start/picks/에만 쓰인다 */
-  #picks h1 { margin-top: 0; }
+  #picks h1 { margin-top: 8px; }
+  #picks .hero { display: block; }
   .free-chip { display: inline-block; margin: 4px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 600; }
   .free-chip.used { background: var(--card); color: var(--sub); }
   .free-chip[hidden] { display: none; }
@@ -71,6 +73,7 @@ const door = appDoor().href;
   .toc .tt { flex: 1; min-width: 0; }
   .toc .tt b { display: block; font-size: 16px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .toc .tt span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toc .chev { flex: none; color: var(--muted); }
   @media (hover: hover) { .toc a:hover { background: var(--card); } }
   .bd.far { background: var(--card); color: var(--sub); }
   .cards { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -78,7 +81,7 @@ const door = appDoor().href;
   .head { display: flex; align-items: center; gap: 8px; }
   .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 700; }
   .bd.soon { background: var(--no-bg); color: var(--no-fg); }
-  .pick .t { font-size: 18px; line-height: 1.4; margin: 12px 0 4px; }
+  .pick .t { font-size: 18px; line-height: 1.4; margin: 12px 0 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .meta { margin: 0; }
   .why { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .why li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.5; }
@@ -90,7 +93,7 @@ const door = appDoor().href;
   .vd.unk { background: var(--warn-bg); color: var(--warn-fg); }
   .q { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .burden { margin: 16px 0 0; font-size: 15px; }
-  .burden b { display: block; }
+  .burden b { display: block; font-size: 15px; font-weight: 600; }
   .burden .small { display: block; margin-top: 4px; }
   .acts { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
   .acts .frame { flex: 1; }
@@ -98,7 +101,7 @@ const door = appDoor().href;
   @media (hover: hover) { .src:hover { color: var(--text); } }
   #empty-bar[hidden] { display: none; }
   .btn:active { transform: scale(0.98); }
-  @media (hover: hover) { .btn.primary:hover { filter: brightness(1.08); } .btn.secondary:hover { background: var(--card-hover); } }
+  @media (hover: hover) { .btn.secondary:hover { filter: brightness(0.96); } .change:hover { text-decoration: underline; } }
   .state { text-align: center; padding: 32px 0; }
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; }
@@ -161,9 +164,12 @@ const door = appDoor().href;
         const tb = document.createElement('b');
         tb.textContent = c.title;
         const ts = document.createElement('span');
-        ts.textContent = c.reasons[0] ?? '';
+        ts.textContent = [c.reasons[0], `준비 약 ${r.burden.hours}시간`].filter(Boolean).join(' · ');
         tt.append(tb, ts);
-        a.append(bd, tt);
+        const ch = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        ch.setAttribute('viewBox', '0 0 24 24'); ch.setAttribute('width', '20'); ch.setAttribute('height', '20'); ch.setAttribute('aria-hidden', 'true'); ch.classList.add('chev');
+        ch.innerHTML = '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+        a.append(bd, tt, ch);
         row.append(a);
         $('toc').append(row);
         q('.cat').textContent = r.listing.category;
@@ -177,9 +183,12 @@ const door = appDoor().href;
         q('.burden b').textContent = c.burden;
         q('.burden .small').textContent = c.burdenWhy;
         const fr = q<HTMLAnchorElement>('.frame');
-        if (usage.framesOpened.includes(c.slug)) { fr.href = c.frameHref; fr.textContent = '준비 틀 다시 보기'; }
-        else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) fr.href = c.frameHref;
-        else { fr.href = door; fr.target = '_blank'; fr.rel = 'noopener'; fr.textContent = '토스 앱에서 틀 보기'; }
+        const idx = ol.children.length + 1;
+        fr.href = `${c.frameHref}&p=${idx}`;
+        if (usage.framesOpened.includes(c.slug)) fr.textContent = '준비 틀 다시 보기';
+        else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) fr.textContent = '무료로 이 틀 보기';
+        else fr.textContent = '준비 틀 보기 · 토스 앱';
+        void door;
         q<HTMLAnchorElement>('.src').href = c.url;
         ol.append(li);
       }
