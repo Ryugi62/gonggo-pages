@@ -1,0 +1,66 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+// SPEC §42 — 산출물 단정
+const read = (p: string) => readFileSync(p, 'utf8');
+describe('§42 산출물', () => {
+  it('AC-179 홈: 카드 블록 없음, 진입 행은 마감 임박 뒤, portfolio.css 없음', () => {
+    const h = read('dist/index.html');
+    expect(h).not.toContain('pf-home');
+    expect(h).not.toContain('portfolio.css');
+    const row = h.indexOf('<a class="row" href="/portfolio/"');
+    expect(row).toBeGreaterThan(h.indexOf('id="soon-h"'));
+  });
+  it('AC-182 트랙: 하단 고정 CTA 1개 = 작성 양식 복사하기', () => {
+    const h = read('dist/portfolio/university/index.html');
+    expect((h.match(/class="cta"/g) ?? []).length).toBe(1);
+    expect(h).toMatch(/<a class="cta" href="#[a-z]+"[^>]*data-pf-template[^>]*>작성 양식 복사하기<\/a>/);
+  });
+  it('AC-185 웹은 토스 3D 이모지 없음', () => {
+    for (const p of ['dist/portfolio/index.html', 'dist/portfolio/university/index.html', 'dist/index.html']) expect(read(p)).not.toContain('static.toss.im');
+  });
+});
+describe('§42 AC-184 상세', () => {
+  it('인용이 칩 낱말뿐인 상세(wevity 「대학생」)는 인용 숨김, 칩은 남음', () => {
+    const h = read('dist/g/2026-21fb3eb1/index.html');
+    expect(h).toContain('<h2>누가 낼 수 있나요?</h2>');
+    expect(h).not.toContain('id="elig-q"');
+  });
+});
+describe('§43 산출물', () => {
+  it('AC-190 분류 목록에 필터 링크 1개, 필터 페이지는 noindex + 하단 「N건 보기」', () => {
+    const h = read('dist/c/contest/index.html');
+    expect((h.match(/data-filter-link="\/c\/contest\/filter\/"/g) ?? []).length).toBe(1);
+    const f = read('dist/c/contest/filter/index.html');
+    expect(f).toContain('<meta name="robots" content="noindex"');
+    expect(f).toMatch(/<a class="cta" href="\/c\/contest\/"[^>]*data-apply[^>]*>[\d,]+건 보기<\/a>/);
+    expect(f).toContain('data-reset');
+    expect(f).toMatch(/data-opt-due="7"/);
+  });
+  it('AC-191→§46 AC-208 상단 링크는 /check/ 자신만 없음, 홈·상세는 같은 자리', () => {
+    expect((read('dist/check/index.html').match(/aria-label="주요 메뉴"/g) ?? []).length).toBe(0);
+    expect(read('dist/index.html')).toContain('aria-label="주요 메뉴"');
+    expect(read('dist/g/2026-21fb3eb1/index.html')).toContain('aria-label="주요 메뉴"');
+  });
+  it('AC-192 홈 분류는 행, 타일 없음 · 캘린더는 상자 없음', () => {
+    expect(read('dist/index.html')).not.toContain('class="tile"');
+    expect(read('dist/c/contest/cal/index.html')).toMatch(/class="cal-sub/);
+  });
+});
+describe('§44 산출물', () => {
+  it('AC-195 분류 목록: 하단 CTA 없음·상단 링크 있음·구독 아이콘 → cal 페이지·목록 끝 구독 절 없음', () => {
+    const h = read('dist/c/contest/index.html');
+    expect(h).not.toContain('class="cta-bar"');
+    expect(h).toContain('aria-label="주요 메뉴"');
+    expect(h).toContain('href="/c/contest/cal/"');
+    expect(h).not.toContain('class="cal-sub"');
+    expect(read('dist/c/contest/cal/index.html')).toContain('<meta name="robots" content="noindex"');
+  });
+  it('AC-196·197 적용 조건 줄 + 필터 화면 꼬리말 없음', () => {
+    expect(read('dist/c/contest/index.html')).toContain('data-filter-summary');
+    expect(read('dist/c/contest/filter/index.html')).not.toContain('class="foot"');
+  });
+  it('AC-200 포트폴리오 공고 상세 = 원문에서 정리한 내용', () => {
+    expect(read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html')).toContain('원문에서 정리한 내용');
+  });
+});

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
+import { quoteAddsInfo, tidyQuote, eligibilityText } from '../../src/domain/displayText.ts';
 
 // SPEC §34 — dist 전수(기준일 = 빌드 날)
 const T = buildDay();
@@ -69,13 +70,14 @@ describe('AC-132·133 배지 스크립트·여백', () => {
 });
 
 describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
-  it('열린 상세: 제목 → 누가 낼 수 있나요 → 문 → 읽는 법 → 비슷한 공고', () => {
+  it('열린 상세: 제목 → 누가 낼 수 있나요 → 비슷한 공고 → 문·읽는 법(§45)', () => {
     for (const l of open.filter((x: any) => x.deadline && x.eligibilityQuote).slice(0, 150)) {
       const h = read(`dist/g/${l.slug}/index.html`);
-      const i = [h.indexOf('<h1>'), h.indexOf('<h2>누가 낼 수 있나요?</h2>'), h.indexOf('class="rows door"'), h.indexOf('id="rel-h"')];
+      const i = [h.indexOf('<h1>'), h.indexOf('<h2>누가 낼 수 있나요?</h2>'), h.indexOf('id="rel-h"'), h.indexOf('class="rows door"')]; // §45 AC-202 문은 비슷한 공고 뒤
       expect(i.every((v) => v > 0), l.slug).toBe(true);
       expect([...i].sort((a, b) => a - b), l.slug).toEqual(i);
-      expect(h, l.slug).toContain('id="elig-q"');
+      if (quoteAddsInfo(tidyQuote(eligibilityText(l)!), l.tags)) expect(h, l.slug).toContain('id="elig-q"'); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김
+      else expect(h, l.slug).not.toContain('id="elig-q"');
     }
   });
   it('문 행 PC 안내는 앱 줄 부제 안(§35)', () => {

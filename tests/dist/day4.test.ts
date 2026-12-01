@@ -77,7 +77,7 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
     const w = read('dist/week/index.html');
     expect(w).toMatch(/\d{4}년 \d+월 \d+일 ~/);
     expect((w.match(/href="\/w\/[\d-]+\/"/g) ?? []).length).toBeGreaterThan(3);
-    expect(w).toMatch(/<summary>구독 주소 직접 복사/);
+    expect(w).toMatch(/<summary>구독 주소 보기/); // §46 AC-210 누르면 펼쳐지는 것이라 「보기」
     expect(w).toContain('/intent/cal/sub/all');
   });
   it('칩: 숫자 없음, 0건 칩 숨김, 0건 안내 버튼 markup', () => {

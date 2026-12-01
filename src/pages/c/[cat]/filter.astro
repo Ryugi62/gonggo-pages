@@ -1,0 +1,65 @@
+---
+// SPEC §43 AC-190 — 전체 화면 필터 페이지: 대상(여러 개)·마감 기간 → 하단 고정 「N건 보기」(목록 주소에 조건), 초기화, 뒤로 가기 = 목록.
+import Layout from '../../../layouts/Layout.astro';
+import { allCategories as categories, index, tags as openTags } from '../../../adapters/site/data.ts';
+import { DUE_OPTIONS } from '../../../domain/listFilter.ts';
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { cat: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = index.byCategory.get(c.name) ?? [];
+const opts = openTags.map((t) => ({ ...t, n: items.filter((l) => l.tags.includes(t.name)).length })).filter((t) => t.n > 0).sort((a, b) => b.n - a.n);
+const data = items.map((l) => [l.tags.map((n) => opts.find((t) => t.name === n)?.slug).filter(Boolean), l.deadline ?? '']);
+const list = `/c/${c.slug}/`;
+---
+<Layout title={`${c.name} 필터 | 공고콕`} bare description={`${c.name} 목록을 대상과 마감 기간으로 좁혀요.`} path={`${list}filter/`} noindex
+  bottomCta={{ href: list, label: `${items.length}건 보기`, attrs: { 'data-apply': list } }}>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={list} data-back>{c.name}</a></nav>
+  <div class="flt-head"><h1>필터</h1><button type="button" class="flt-reset" data-reset>초기화</button></div>
+  <section class="flt" aria-labelledby="flt-t">
+    <h2 id="flt-t">누가 낼 수 있나요</h2>
+    <p class="sub">여러 개 고르면 하나라도 맞는 공고를 보여 줘요</p>
+    <ul class="chips">{opts.map((t) => <li><button type="button" class="chip gray" data-opt-tag={t.slug} aria-pressed="false">{t.name}</button></li>)}</ul>
+  </section>
+  <section class="flt" aria-labelledby="flt-d">
+    <h2 id="flt-d">마감</h2>
+    <ul class="chips" role="radiogroup" aria-labelledby="flt-d">{DUE_OPTIONS.map((o) => <li><button type="button" class="chip gray" role="radio" data-opt-due={o.value ?? ''} aria-checked={o.value === null ? 'true' : 'false'}>{o.label}</button></li>)}</ul>
+  </section>
+  <script type="application/json" id="flt-data" set:html={JSON.stringify(data)}></script>
+  <script is:inline>
+  // 하단 CTA(.cta-bar)는 main 뒤에 그려지므로 문서를 다 읽은 뒤 붙는다
+  document.addEventListener('DOMContentLoaded',function(){
+    var rows=JSON.parse(document.getElementById('flt-data').textContent);var DAY=86400000;
+    var tagBtns=[].slice.call(document.querySelectorAll('[data-opt-tag]')),dueBtns=[].slice.call(document.querySelectorAll('[data-opt-due]'));
+    var cta=document.querySelector('[data-apply]'),base=cta.getAttribute('data-apply');
+    var q=location.search,t=/[?&]t=([a-z0-9,-]+)/.exec(q),d=/[?&]d=(7|30)(?:&|$)/.exec(q);
+    var KEY='gk-filter:'+location.pathname;
+    var f={tags:t?t[1].split(','):[],due:d?Number(d[1]):null};
+    var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+    if(nav==='back_forward'||(!t&&!d&&!/[?&]f=0/.test(q))){try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'null');if(sv&&Array.isArray(sv.tags))f={tags:sv.tags,due:sv.due===7||sv.due===30?sv.due:null}}catch(x){}}
+    function today(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10)}
+    function query(){var p=[];if(f.tags.length)p.push('t='+f.tags.join(','));if(f.due)p.push('d='+f.due);return p.length?'?'+p.join('&'):''}
+    function render(){
+      var t0=Date.parse(today()+'T00:00:00Z'),n=0;
+      rows.forEach(function(r){if(r[1]&&r[1]<today())return;var ok=!f.tags.length||f.tags.some(function(s){return r[0].indexOf(s)>=0});
+        if(ok&&f.due){var days=r[1]?Math.round((Date.parse(r[1]+'T00:00:00Z')-t0)/DAY):-1;ok=days>=0&&days<=f.due}if(ok)n++});
+      tagBtns.forEach(function(b){var on=f.tags.indexOf(b.getAttribute('data-opt-tag'))>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+      dueBtns.forEach(function(b){var v=b.getAttribute('data-opt-due');var on=(v===''&&!f.due)||Number(v)===f.due;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
+      cta.textContent=n?n.toLocaleString('ko-KR')+'건 보기':'맞는 공고가 없어요';cta.setAttribute('href',base+query());cta.toggleAttribute('aria-disabled',!n);
+      document.querySelector('[data-back]').setAttribute('href',base+query());
+      try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(x){} // §44 AC-194 — 뒤로 와도 고른 조건 그대로(주소는 그대로 둔다)
+    }
+    tagBtns.forEach(function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-opt-tag'),i=f.tags.indexOf(s);if(i>=0)f.tags.splice(i,1);else f.tags.push(s);render()})});
+    dueBtns.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-opt-due');f.due=v?Number(v):null;render()})});
+    document.querySelector('[data-reset]').addEventListener('click',function(){f={tags:[],due:null};render()});
+    cta.addEventListener('click',function(e){
+      if(cta.hasAttribute('aria-disabled')){e.preventDefault();return}
+      // §46 AC-207 — 목록에서 들어왔으면 조건을 넘기고 기록을 되감는다(결과에서 뒤로 한 번 = 필터 열기 전 화면). 바로 연 필터는 보통 링크.
+      var from=null;try{from=document.referrer?new URL(document.referrer).pathname:null}catch(x){}
+      if(from===base&&history.length>1){e.preventDefault();try{sessionStorage.setItem('gk-apply:'+base,query()||'?f=0')}catch(x){location.href=base+query();return}history.back()}
+    });
+    window.addEventListener('pageshow',render);
+    render();
+  });
+  </script>
+</Layout>

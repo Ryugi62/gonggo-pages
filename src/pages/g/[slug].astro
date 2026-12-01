@@ -5,13 +5,14 @@ import { index, allListings as listings, generatedAt, today, nowHM } from '../..
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, deadlineDisplay, deadlineTimeOf } from '../../domain/freshness.ts';
-import { displayTitle, tidyQuote, quoteLines, eligibilityText } from '../../domain/displayText.ts';
+import { displayTitle, tidyQuote, quoteLines, eligibilityText, quoteAddsInfo } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import Chevron from '../../components/Chevron.astro';
 import TossMiniappLink from '../../components/TossMiniappLink.astro';
 import { readCardOf } from '../../adapters/site/readCards.ts';
 import { isAudition } from '../../domain/topic.ts';
 import { SITE_NAME } from '../../infrastructure/config.ts';
+import { OPPORTUNITIES, TRACKS } from '../../portfolio/content.ts';
 import { CLAUSE_LABEL, dedupeClauses, clausesFound } from '../../domain/clause.ts';
 import { searchTitle, searchDescription, listingFaq, faqJsonLd, aiUseSentence, CLAUSE_QUESTION } from '../../domain/searchLanding.ts';
 
@@ -26,7 +27,8 @@ const related = index.related(l, closed ? 3 : 5, closed ? anchor : undefined); /
 const readCard = isAudition(l) ? null : readCardOf(l.category); // 오디션·캐스팅류는 읽는 법 행 없음(SPEC §32) // SPEC §30 — 4칸은 /g/<slug>/read/ 별도 화면, 상세엔 한 줄 진입(장학은 4칸 데이터가 없어 진입 행 없음)
 const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-142, 안내 문구는 §37에서 뺌)
 const deadlineText = l.deadline ? `${formatDate(l.deadline)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
-const elig = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
+const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
+const elig = eligRaw && quoteAddsInfo(tidyQuote(eligRaw), l.tags) ? eligRaw : undefined; // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
@@ -35,8 +37,10 @@ const faq = listingFaq(l).filter((f) => clausesFound(l) || f.q !== CLAUSE_QUESTI
 const dd = l.deadline ? dDay(l.deadline, today) : null;
 const heroTone = dd === null ? '' : closed ? 'closed' : dd <= 3 ? 'soon' : '';
 // 자격 인용과 같은 문장(말줄임만 다른 경우 포함)은 조항 판독에서 한 번 더 싣지 않는다
-const clauses = dedupeClauses(l.clauses, elig);
+const clauses = dedupeClauses(l.clauses, eligRaw);
 const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
+// §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
+const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
 const catSlug = categorySlug(l.category);
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 const cta = closed ? { href: openCat, label: '지금 낼 수 있는 공고 보기' } : { href: l.url, label: '원문 공고 보기', external: true, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 공고 보기' } };
@@ -93,6 +97,12 @@ const jsonLd = [
   </section>
   )}
 
+  {pf && !closed && (
+  <section aria-labelledby="pf-sum-h">
+    <h2 id="pf-sum-h">원문에서 정리한 내용</h2>
+    <dl class="sum-facts"><dt>참가 대상</dt><dd>{pf.audience}</dd><dt>만들 결과물</dt><dd>{pf.work}</dd><dt>제출 전 확인</dt><dd>{pf.check}</dd></dl>
+  </section>
+  )}
   <section class="rows" data-closed-show hidden={!closed} aria-label="끝난 원문">
     <a class="row" href={l.url} target="_blank" rel="noopener"><span class="rt"><b>끝난 원문 공고 보기</b><span>마감된 공고도 원문은 그대로 볼 수 있어요</span></span><Chevron /></a>
   </section>
@@ -111,6 +121,15 @@ const jsonLd = [
     </details>
   )}
 
+
+  {!closed && related.length > 0 && (
+    <section aria-labelledby="rel-h">
+      <h2 id="rel-h">비슷한 공고</h2>
+      <RelatedRows items={related} group="rel" />
+    </section>
+  )}
+
+  {/* §45 AC-202 — 문(토스)+읽는 법은 핵심 정보·비슷한 공고 뒤 맨 아래 */}
   <section class="rows door" aria-label="더 보기">
     <TossMiniappLink />
     {readCard && (
@@ -120,13 +139,6 @@ const jsonLd = [
       </a>
     )}
   </section>
-
-  {!closed && related.length > 0 && (
-    <section aria-labelledby="rel-h">
-      <h2 id="rel-h">비슷한 공고</h2>
-      <RelatedRows items={related} group="rel" />
-    </section>
-  )}
 
 </Layout>
 <script is:inline>

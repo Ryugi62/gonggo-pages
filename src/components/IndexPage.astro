@@ -11,6 +11,11 @@ interface Props { heading: string; title: string; description: string; path: str
 const { heading, title, description, path, lead, items, feed, chips = false } = Astro.props;
 // §34 AC-136 — 결과 위 칩 ≤5(기존 /t/ 링크, 지금 열린 공고가 많은 순)
 const chipTags = chips ? [...openTags].filter((t) => items.some((l) => l.tags.includes(t.name))).sort((a, b) => items.filter((l) => l.tags.includes(b.name)).length - items.filter((l) => l.tags.includes(a.name)).length).slice(0, 5) : []; // 이 목록에 0건인 칩은 숨기고, 숫자는 싣지 않는다(낡을 수 있어서, §37 AC-159)
+// SPEC §43 AC-190 — 칩이 있는 분류 목록에만 필터 아이콘(→ 전체 화면 필터 페이지). 칩 밖 대상 이름은 data-tag-map으로 넘긴다.
+const filterHref = chips && feed ? `/c/${feed}/filter/` : null;
+// §44 AC-195 — 분류 목록의 캘린더 구독은 목록 끝(80화면 아래) 대신 머리 아이콘 → /c/<분류>/cal/
+const calHref = filterHref && feed && hasFeed(feed) ? `/c/${feed}/cal/` : null;
+const tagMap = filterHref ? JSON.stringify(Object.fromEntries(openTags.filter((t) => items.some((l) => l.tags.includes(t.name))).map((t) => [t.slug, t.name]))) : null;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -20,16 +25,22 @@ const jsonLd = [
     itemListElement: items.slice(0, 50).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${l.slug}/`, name: l.name })) },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={{ href: '/check/', label: '내가 낼 수 있는 공고 찾기' }}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={filterHref ? undefined : { href: '/check/', label: '내가 낼 수 있는 공고 찾기' }}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a></nav>
   <h1>{heading}</h1>
-  <p class="sub"><span data-count="list">{items.length}</span>건 · 마감이 가까운 순서예요</p>
+  {filterHref && <p class="sub lead">{lead}</p>}
+  <div class="list-head">
+    <p class="sub"><span data-count="list">{items.length}</span>건 · {filterHref ? '마감순' : '마감이 가까운 순서예요'}</p>
+    {filterHref && <span class="head-acts">{calHref && <a class="flt-btn flt-text" href={calHref}>캘린더 구독</a>}<a class="flt-btn" href={filterHref} data-filter-link={filterHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>필터<span class="flt-badge" data-filter-badge hidden>0</span></a></span>}
+  </div>
   {chipTags.length > 0 && <ul class="chips" style="margin-top:16px" aria-label="대상으로 좁히기">{chipTags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`} data-chip data-slug={t.slug} data-tag={t.name} aria-pressed="false">{t.name}</a></li>)}</ul>}
-  <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 대상의 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
+  {tagMap && <span data-tag-map={tagMap} hidden></span>}
+  {filterHref && <div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div>}
+  <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 조건에 맞는 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
   <p class="sub" style="margin-top:24px" data-empty="list" hidden={items.length > 0}>지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 전체 보기</a></p>
   <section style="margin-top:0"><ListingList items={items} /></section>
   {chipTags.length > 0 && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
-  {feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}
-  <p class="sub" style="margin-top:32px">{lead}</p>
+  {!filterHref && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}
+  {!filterHref && <p class="sub" style="margin-top:32px">{lead}</p>}
   <slot />
 </Layout>

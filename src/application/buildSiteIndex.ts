@@ -50,7 +50,8 @@ export function buildSiteIndex(listings: PublicListing[]): SiteIndex {
     let pool = (byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug);
     if (mine.length) { const t = pool.filter((x) => shared(x) > 0); if (t.length) pool = t; }
     const picks: PublicListing[] = [];
-    for (const x of [...pool].sort((a, b) => time(a) - time(b))) {
+    const tagHit = (x: PublicListing) => (x.tags.some((t) => l.tags.includes(t)) ? 1 : 0); // §45 AC-201 대상이 겹치면 먼저
+    for (const x of [...pool].sort((a, b) => tagHit(b) - tagHit(a) || time(a) - time(b))) {
       if (picks.length >= n) break;
       if (isSameContest(l, x) || picks.some((p) => isSameContest(p, x))) continue; // §34 AC-135 같은 대회는 하나만
       picks.push(x);

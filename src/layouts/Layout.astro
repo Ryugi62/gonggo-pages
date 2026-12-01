@@ -17,8 +17,12 @@ interface Props {
   analytics?: boolean;
   /** 사업자 정보·약관 링크(Pro 4장) */
   legal?: boolean;
+  /** §44 AC-197 — 꼬리말 없는 작업 화면(필터): 고르는 칩과 하단 CTA 사이에 면책 글이 끼지 않게 */
+  bare?: boolean;
 }
-const { title, description, path, jsonLd = [], noindex = false, bottomCta, origin, analytics = true, legal = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, bottomCta, origin, analytics = true, legal = false, bare = false } = Astro.props;
+// SPEC §43 AC-191 — 하단 CTA가 이미 /check/이거나 /check/ 자신이면 상단 같은 입구를 숨긴다(같은 곳 입구 2개 금지)
+const showCheckLink = !path.startsWith('/check/'); // §46 AC-208 — 상단 링크는 /check/ 자신 말고 모든 화면에 같은 자리(화면마다 있다 없다 하지 않게)
 const canonical = new URL(path, origin ?? Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 ---
@@ -52,20 +56,20 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}><span class="dot" aria-hidden="true"></span>{SITE_NAME}</a>
-      <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>
+      {showCheckLink && <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>}
     </div>
   </header>
   <main class="wrap">
     <slot />
   </main>
-  <footer class="foot">
+  {!bare && <footer class="foot">
     <div class="wrap">
       <p><strong>{SITE_NAME}은 공고 안내 페이지예요. 공고를 주최하거나 접수하지 않아요.</strong></p>
       <p>자격·마감·상금은 공개된 공고 원문을 요약·인용한 것이라 바뀌거나 틀릴 수 있어요. 지원 전에 반드시 원문 공고를 확인해 주세요. 원문과 다르면 원문이 맞아요.</p>
       <p>정리 기준일 {generatedAt} · <a href="/about/">정리 기준</a> · <a class="fix" href="/terms/#contact">정정 요청</a></p>
       {legal && <LegalFooter />}
     </div>
-  </footer>
+  </footer>}
   {bottomCta && (
     <div class={`cta-bar${bottomCta.note ? ' has-note' : ''}`}>
       {bottomCta.note && <p class="pc-note small">{bottomCta.note}</p>}
@@ -106,7 +110,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
   .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--bg); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--blue); display: inline-block; }
   .top nav a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 0; display: inline-block; }
   main.wrap { padding-top: 24px; padding-bottom: 32px; } /* §34 AC-133 — .wrap(클래스)이 main(태그) 여백을 0으로 덮던 것 */
@@ -122,7 +126,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .clause-preview { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.55; }
   .small { color: var(--muted); font-size: 13px; }
   .crumb { font-size: 13px; color: var(--muted); }
-  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; } /* §46 AC-209 터치 44 */
   .card { background: var(--card); border-radius: 16px; padding: 20px; }
   .big { font-size: 32px; font-weight: 800; line-height: 1.2; letter-spacing: -0.5px; }
   .big.closed { color: var(--muted); }
@@ -155,7 +159,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .btn.primary { background: var(--btn); color: #fff; }
   .btn.secondary { background: var(--blue-weak); color: var(--blue-text); }
   .btn.block { width: 100%; }
-  .cta-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, transparent); }
+  .cta-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 82%, transparent); padding-top: 24px; }
   .cta { display: flex; justify-content: center; align-items: center; height: 56px; max-width: 680px; margin: 0 auto; border-radius: 16px; background: var(--btn); color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .tile { display: block; padding: 16px 20px; border-radius: 16px; background: var(--card); text-decoration: none; color: var(--text); }
@@ -222,5 +226,33 @@ const ogImage = new URL('/og.png', Astro.site).href;
     .to-top:hover { background: var(--card); }
     .chip:hover { filter: brightness(0.95); }
   }
+  /* SPEC §43 — 목록 머리(건수 + 필터 아이콘)·전체 화면 필터 페이지 */
+  .list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .flt-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .flt-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--btn); color: #fff; font-size: 12px; font-weight: 700; }
+  .flt-badge[hidden] { display: none; }
+  .flt-head { display: flex; align-items: center; justify-content: space-between; }
+  .flt-reset { min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .flt { margin-top: 32px; }
+  .flt h2 { margin-bottom: 4px; }
+  .flt .chips { margin-top: 12px; }
+  button.chip { border: 0; font-family: inherit; cursor: pointer; }
+  .chip { min-height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; } /* §44 AC-198 — 칩 터치 높이 44 통일 */
+  .pf-glyph { display: block; width: 40px; height: 40px; margin-bottom: 12px; color: var(--blue-text); }
+  .pf-glyph svg { display: block; width: 40px; height: 40px; }
+  .cal-sub.cal-page { border-top: 0; padding-top: 0; margin-top: 24px; }
+  .sum-facts { margin: 8px 0 0; }
+  .sum-facts dt { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--sub); }
+  .sum-facts dt:first-child { margin-top: 0; }
+  .sum-facts dd { margin: 4px 0 0; }
+  .head-acts { display: inline-flex; gap: 4px; flex: none; }
+  .lead { margin-top: 4px; }
+  .flt-applied { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+  .flt-applied[hidden] { display: none; }
+  .flt-applied .sub { color: var(--blue-text); font-weight: 600; font-size: 14px; }
+  .cta[aria-disabled] { background: var(--card); color: var(--muted); }
+  .cal-sub { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .cal-sub h2 { margin: 0 0 4px; }
+  @media (hover: hover) { .flt-btn:hover, .flt-reset:hover { background: var(--card); } }
   @media (min-width: 960px) { h1 { font-size: 28px; } }
 </style>

@@ -44,3 +44,14 @@ export function displayTitle(name: string): string {
   if (head.length >= 4) t = head;
   return t;
 }
+
+const ANYONE = new Set(['제한없음', '누구나', '일반인', '전국민', '제한없음(누구나)']);
+/** SPEC §42 AC-184 — 인용을 쉼표·가운뎃점·공백으로 쪼갠 낱말이 모두 태그면 인용은 새 정보가 없다(칩과 겹침). 순수 */
+export function quoteAddsInfo(quote: string, tags: readonly string[]): boolean {
+  const words = cleanDisplay(quote).split(/[\s,，·、/]+/).map((w) => w.trim()).filter(Boolean);
+  if (!words.length) return false;
+  const set = new Set(tags.map((t) => t.trim()));
+  const joined = cleanDisplay(quote).replace(/\s+/g, '');
+  if (set.has('누구나') && ANYONE.has(joined)) return false; // 「제한없음」·「제한 없음」·「일반인」 = 칩 「누구나」와 같은 뜻(§44 AC-199)
+  return !words.every((w) => set.has(w) || (set.has('누구나') && ANYONE.has(w)));
+}

@@ -1,5 +1,6 @@
 import { PORTFOLIO, PORTFOLIO_TOSS_URL, TRACKS, type Track } from '../portfolio/content.ts';
 import { portfolioHref } from '../portfolio/render.ts';
+import { selectedExampleId } from '../portfolio/select.ts';
 
 type Surface = 'web' | 'toss';
 type Entry = Track | 'hub';
@@ -27,13 +28,19 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
     const list = page.querySelector('[data-pf-saved-list]');
     const refresh = () => {
       const links = TRACKS.flatMap((t) => PORTFOLIO[t].examples.filter((e) => savedIds(t).includes(e.id)).map((e) => {
-        const item = document.createElement('li');
         const anchor = document.createElement('a');
         anchor.href = `${portfolioHref(surface, t)}#${e.id}`;
-        anchor.textContent = e.title;
-        anchor.className = 'pf-saved-link';
-        item.append(anchor);
-        return item;
+        anchor.className = 'row';
+        const text = document.createElement('span');
+        text.className = 'rt';
+        const b = document.createElement('b');
+        b.textContent = e.title;
+        const sub = document.createElement('span');
+        sub.textContent = PORTFOLIO[t].label;
+        text.append(b, sub);
+        anchor.append(text);
+        anchor.insertAdjacentHTML('beforeend', '<svg class="go" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+        return anchor;
       }));
       list?.replaceChildren(...links);
       if (saved) saved.hidden = !links.length;
@@ -49,41 +56,44 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
   const examples = [...page.querySelectorAll<HTMLElement>('[data-pf-example]')];
   const choices = [...page.querySelectorAll<HTMLAnchorElement>('[data-pf-choice]')];
   const status = page.querySelector<HTMLElement>('[data-pf-status]')!;
-  const fallback = page.querySelector<HTMLElement>('[data-pf-copy-fallback]')!;
-  const field = fallback.querySelector('textarea')!;
-  const selection = () => data.examples.find((e) => '#' + e.id === location.hash);
+  const cta = document.querySelector<HTMLAnchorElement>('.cta[data-pf-template]');
+  const selection = () => data.examples.find((e) => e.id === selectedExampleId(track, location.hash))!;
   const resultLogged = new Set<string>();
 
   const render = () => {
     const selected = selection();
     const ids = savedIds(track);
     for (const example of examples) {
-      example.hidden = !!selected && example.id !== selected.id;
+      example.hidden = example.id !== selected.id;
       const save = example.querySelector<HTMLButtonElement>('[data-pf-save]')!;
       const isSaved = ids.includes(example.id);
       save.setAttribute('aria-pressed', String(isSaved));
       save.textContent = isSaved ? '저장 해제' : data.save;
     }
     for (const choice of choices) {
-      if (selected?.id === choice.dataset.pfChoice) choice.setAttribute('aria-current', 'true');
+      const on = selected.id === choice.dataset.pfChoice;
+      choice.classList.toggle('on', on);
+      if (on) choice.setAttribute('aria-current', 'true');
       else choice.removeAttribute('aria-current');
     }
     const opportunities = [...page.querySelectorAll<HTMLElement>('[data-pf-closes]')];
     for (const item of opportunities) item.hidden = Date.parse(item.dataset.pfCloses ?? '') <= Date.now();
     page.querySelector<HTMLElement>('[data-pf-empty]')!.hidden = opportunities.some((item) => !item.hidden);
-    if (selected && !resultLogged.has(selected.id)) {
+    if (location.hash && !resultLogged.has(selected.id)) {
       resultLogged.add(selected.id);
       log('result', track);
     }
   };
 
+  const exampleOf = (element: HTMLElement) => element.closest<HTMLElement>('[data-pf-example]') ?? page.querySelector<HTMLElement>(`#${selection().id}`)!;
   const tell = (element: HTMLElement, message: string) => {
-    let note = element.parentElement?.querySelector<HTMLElement>('.pf-feedback');
+    const actions = exampleOf(element).querySelector<HTMLElement>('.pf-actions')!;
+    let note = actions.querySelector<HTMLElement>('.pf-feedback');
     if (!note) {
       note = document.createElement('p');
       note.className = 'pf-feedback';
       note.setAttribute('role', 'status');
-      element.after(note);
+      actions.append(note);
     }
     note.textContent = message;
     status.textContent = '';
@@ -94,11 +104,13 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
       await navigator.clipboard.writeText(text);
       tell(element, message);
     } catch {
+      const fallback = exampleOf(element).querySelector<HTMLElement>('[data-pf-copy-fallback]')!;
+      const field = fallback.querySelector('textarea')!;
       fallback.hidden = false;
       field.value = text;
-      field.focus();
+      field.focus({ preventScroll: true });
       field.select();
-      tell(element, '아래 텍스트를 길게 눌러 복사해요.');
+      fallback.scrollIntoView({ block: 'center', behavior: 'smooth' }); // 하단 고정 CTA에 가리지 않게 가운데로(§45 AC-204)
     }
   };
 
@@ -129,6 +141,13 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
   window.addEventListener('hashchange', render);
   window.addEventListener('pageshow', render);
 
+  const template = (element: HTMLElement) => {
+    const current = data.examples.find((e) => e.id === exampleOf(element).id)!;
+    log('template', track);
+    void copy(element, `${current.title}\n\n${current.steps.map((s, i) => `${i + 1}. ${s}\n   내 기록: `).join('\n\n')}`, '작성 양식을 복사했어요. 메모 앱에 붙여 넣어 채워 보세요.');
+  };
+  cta?.addEventListener('click', (event) => { event.preventDefault(); template(cta); });
+
   page.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLElement>('button, a');
     if (!button) return;
@@ -141,10 +160,6 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
     const action = button.dataset.pfAction;
     if (action === 'source' || action === 'listing' || action === 'toss') log(action, track);
 
-    if (button.hasAttribute('data-pf-op-share')) {
-      void share(button, button.dataset.pfTitle!, button.dataset.pfMessage!, button.dataset.pfSlug!);
-      return;
-    }
     const current = data.examples.find((e) => e.id === button.closest('[data-pf-example]')?.id);
     if (!current) return;
     if (button.hasAttribute('data-pf-save')) {
@@ -159,10 +174,6 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
       } catch {
         tell(button, '이 기기에 저장할 수 없어요. 작성 양식을 복사해 보세요.');
       }
-    }
-    if (button.hasAttribute('data-pf-template')) {
-      log('template', track);
-      void copy(button, `${current.title}\n\n${current.steps.map((s, i) => `${i + 1}. ${s}\n   내 기록: `).join('\n\n')}`, '작성 양식을 복사했어요.');
     }
     if (button.hasAttribute('data-pf-share')) {
       void share(button, current.title, current.next, current.id);

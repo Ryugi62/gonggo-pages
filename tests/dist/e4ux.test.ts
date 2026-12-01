@@ -141,7 +141,8 @@ describe('/c/<분류>/ 목록 첫 화면 — 결과가 먼저', () => {
     const before = body.slice(0, firstRow);
     expect(before).not.toContain('class="card"');
     expect(before).not.toContain('class="tile"');
-    expect(before).not.toContain('캘린더');
+    expect(before).not.toContain('구글 캘린더'); // §44 AC-195 머리 「구독」 아이콘(aria-label)은 상자가 아니라 허용, 구독 절은 없음
+    expect(before).not.toContain('class="cal-sub"');
     expect(before).toMatch(/\d+건/);
   });
   it('결과 ≥3건이 Pro·캘린더 상자보다 앞', () => {
@@ -149,7 +150,7 @@ describe('/c/<분류>/ 목록 첫 화면 — 결과가 먼저', () => {
     expect(rows.length).toBeGreaterThan(100);
     const tile = body.indexOf('class="tile"');
     if (tile >= 0) expect(rows[2]).toBeLessThan(tile);
-    const cal = body.indexOf('캘린더');
+    const cal = body.indexOf('구글 캘린더');
     if (cal >= 0) expect(rows[2]).toBeLessThan(cal);
   });
   it('목록 행은 구분선 행 + D-day 배지(상세의 비슷한 공고와 같은 모양)', () => {

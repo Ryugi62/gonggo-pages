@@ -11,8 +11,10 @@ export function getStaticPaths() {
 const track = TRACKS.find((item): item is Track => item === Astro.params.track);
 const content = track ? PORTFOLIO[track] : undefined;
 const known = new Set(listings.map((listing) => listing.slug));
+// SPEC §42 AC-182 — 트랙 화면 주 행동 = 하단 고정 「작성 양식 복사하기」 1개(JS 없으면 첫 예시로 이동)
+const cta = content ? { href: `#${content.examples[0].id}`, label: '작성 양식 복사하기', attrs: { 'data-pf-template': '', role: 'button' } } : undefined;
 ---
-<Layout title={`${content?.title ?? '포트폴리오 준비'} | 공고콕`} description={content?.intro ?? '진로 프로젝트, 첫 취업 포트폴리오, 이직 사례를 만드는 데 필요한 예시와 공고를 찾아봐요.'} path={portfolioPath(track)}>
+<Layout title={`${content?.title ?? '포트폴리오 준비'} | 공고콕`} description={content?.intro ?? '진로 프로젝트, 첫 취업 포트폴리오, 이직 사례를 만드는 데 필요한 예시와 공고를 찾아봐요.'} path={portfolioPath(track)} bottomCta={cta}>
   <link rel="stylesheet" href="/portfolio.css" />
   <Fragment set:html={renderPortfolio('web', track, Date.now(), known)} />
   <PortfolioBrowser />

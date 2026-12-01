@@ -1,0 +1,23 @@
+---
+// SPEC §44 AC-195 — 분류 목록 마감을 캘린더로 받는 화면(목록 머리 「구독」 아이콘에서 들어옴, 뒤로 = 목록)
+import Layout from '../../../layouts/Layout.astro';
+import CalendarSubscribe from '../../../components/CalendarSubscribe.astro';
+import Chevron from '../../../components/Chevron.astro';
+import { allCategories as categories, hasFeed, index, feedUrl } from '../../../adapters/site/data.ts';
+import { googleSubscribeUrl } from '../../../domain/ics.ts';
+export function getStaticPaths() {
+  return categories.filter((c) => hasFeed(c.slug)).map((c) => ({ params: { cat: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const n = (index.byCategory.get(c.name) ?? []).length;
+const CAL_SVG = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="5"/><path d="M6 17h28M14 5v7M26 5v7"/><circle cx="14" cy="24" r="1.6" fill="currentColor"/><circle cx="20" cy="24" r="1.6" fill="currentColor"/><circle cx="26" cy="24" r="1.6" fill="currentColor"/></svg>'; // §46 AC-206 글자 없는 SVG(OS 이모지는 「JUL 17」로 보였다)
+---
+<Layout title={`${c.name} 마감 캘린더 구독 | 공고콕`} description={`접수 중인 ${c.name} ${n}건의 마감을 내 캘린더로 받아요.`} path={`/c/${c.slug}/cal/`} noindex
+  bottomCta={{ href: googleSubscribeUrl(feedUrl(c.slug)), label: '구글 캘린더로 구독하기', external: true, attrs: { 'data-intent': `/intent/cal/sub/${c.slug}` } }}>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={`/c/${c.slug}/`}>{c.name}</a></nav>
+  <span class="pf-glyph" aria-hidden="true" set:html={CAL_SVG}></span>
+  <h1>{c.name} 마감을 캘린더로 받기</h1>
+  <p class="sub">접수 중인 {n.toLocaleString('ko-KR')}건의 마감일이 캘린더 일정으로 들어와요. 새로 정리한 공고도 같은 주소로 반영되고, 일정마다 자격 정리 링크가 붙어요.</p>
+  <CalendarSubscribe feed={c.slug} page />
+  <div class="rows"><a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name} 목록으로 돌아가기</b><span>마감순으로 {n.toLocaleString('ko-KR')}건 보기</span></span><Chevron /></a></div>
+</Layout>

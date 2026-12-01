@@ -65,7 +65,7 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
       const door = h.indexOf('class="rows door"');
       expect(door, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>'));
       const rel = h.indexOf('id="rel-h"');
-      if (rel > 0) expect(rel, l.slug).toBeGreaterThan(door);
+      if (rel > 0) expect(door, l.slug).toBeGreaterThan(rel); // §45 AC-202 문+읽는 법은 비슷한 공고 뒤
       const cl = h.indexOf('id="clauses"');
       if (cl > 0) { withClause++; expect(cl, l.slug).toBeLessThan(door); expect(cl, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>')); }
       else { without++; expect(h, l.slug).not.toContain('조항 판독 —'); }

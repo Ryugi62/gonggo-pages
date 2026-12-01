@@ -35,7 +35,7 @@ export const PORTFOLIO: Record<Track, TrackContent> = {
     pick: '팀에서 어떤 일을 했어요?',
     save: '포트폴리오 예시 저장',
     share: '팀원에게 보내기',
-    note: '아래는 가상 예시예요. 팀원에게 기여 범위를 확인하고, 기존 작업물을 다시 낼 때는 공개·출품 제한과 공동저작물 사용 범위를 살펴보세요.',
+    note: '위 예시는 가상이에요. 팀원에게 기여 범위를 확인하고, 기존 작업물을 다시 낼 때는 공개·출품 제한과 공동저작물 사용 범위를 살펴보세요.',
     examples: [
       {
         id: 'research', choice: '조사·분석', title: '조사 결과로 처음 가설을 바꾼 장면',
@@ -61,7 +61,7 @@ export const PORTFOLIO: Record<Track, TrackContent> = {
     pick: '무엇을 만들어보고 싶어요?',
     save: '진로 프로젝트 저장',
     share: '프로젝트 보내기',
-    note: '진로 탐색과 작품·탐구 과정 기록을 위한 예시예요. 대입에 낼 자료는 지원하려는 대학의 모집요강을 확인하세요.',
+    note: '위 예시는 가상이에요. 진로 탐색과 작품·탐구 과정을 기록하는 연습용이에요.',
     examples: [
       {
         id: 'design', choice: '디자인·영상', title: '읽기 어려운 안내문을 새 포스터로',
@@ -87,7 +87,7 @@ export const PORTFOLIO: Record<Track, TrackContent> = {
     pick: '어떤 경험을 정리하고 싶어요?',
     save: '이직 사례 예시 저장',
     share: '예시와 양식 보내기',
-    note: '실무 경험과 공개 자료로 만든 연습 사례를 구분해서 적으세요. 고객 정보·회사 화면·비공개 수치는 올릴 필요가 없어요.',
+    note: '위 예시는 가상이에요. 실무 경험과 공개 자료로 만든 연습 사례를 구분해서 적어요. 고객 정보·회사 화면·비공개 수치는 올릴 필요가 없어요.',
     examples: [
       {
         id: 'support', choice: '반복 문의 정리', title: '문의가 반복되는 지점을 찾아 안내를 바꾼 사례',

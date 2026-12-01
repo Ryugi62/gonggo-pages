@@ -2,19 +2,19 @@
 import { feedUrl } from '../adapters/site/data.ts';
 import { googleSubscribeUrl, webcalUrl } from '../domain/ics.ts';
 import Chevron from './Chevron.astro';
-interface Props { feed: string }
-const { feed } = Astro.props;
+interface Props { feed: string; page?: boolean }
+const { feed, page = false } = Astro.props;
 const url = feedUrl(feed);
 ---
-<section class="card" aria-labelledby={`cal-sub-${feed}`}>
-  <b id={`cal-sub-${feed}`}>이 목록 마감을 내 캘린더로 받기</b>
-  <p class="small" style="margin:6px 0 12px">구독하면 지금 정리된 공고의 마감이 캘린더에 들어와요. 새로 정리한 공고는 사이트를 갱신할 때 같은 주소로 반영돼요. 일정마다 자격·조항 정리 링크가 붙어요.</p>
-  <div class="grid2">
-    <a class="btn secondary block" href={googleSubscribeUrl(url)} target="_blank" rel="noopener" data-intent={`/intent/cal/sub/${feed}`}>구글 캘린더</a>
-    <a class="btn secondary block" href={webcalUrl(url)} data-intent={`/intent/cal/sub/${feed}`}>애플·아웃룩</a>
+<section class={page ? "cal-sub cal-page" : "cal-sub"} aria-labelledby={page ? undefined : `cal-sub-${feed}`} aria-label={page ? "캘린더 구독" : undefined}>
+  {!page && <h2 id={`cal-sub-${feed}`}>이 목록 마감을 내 캘린더로 받기</h2>}
+  {!page && <p class="small" style="margin:4px 0 12px">구독하면 지금 정리된 공고의 마감이 캘린더에 들어와요. 새로 정리한 공고는 사이트를 갱신할 때 같은 주소로 반영돼요. 일정마다 자격·조항 정리 링크가 붙어요.</p>}
+  <div class={page ? "" : "grid2"}>
+    {!page && <a class="btn secondary block" href={googleSubscribeUrl(url)} target="_blank" rel="noopener" data-intent={`/intent/cal/sub/${feed}`}>구글 캘린더</a>}
+    <a class="btn secondary block" href={webcalUrl(url)} data-intent={`/intent/cal/sub/${feed}`}>{page ? "애플·아웃룩 캘린더에 추가" : "애플·아웃룩"}</a>
   </div>
   <p class="small" id={`cal-sub-note-${feed}`} role="status" aria-live="polite" style="margin:8px 0 0"></p>
-  <details class="fold" style="margin-top:8px"><summary>구독 주소 직접 복사<Chevron /></summary><p class="small" style="margin:8px 0 0;word-break:break-all">구독 주소(동아리·단톡방에 그대로 공유해도 돼요): {url}</p></details>
+  <details class="fold" style="margin-top:8px"><summary>구독 주소 보기<Chevron /></summary><p class="small" style="margin:8px 0 0;word-break:break-all">구독 주소(동아리·단톡방에 그대로 공유해도 돼요): {url}</p></details>
 </section>
 <script is:inline>
   // 애플·아웃룩(webcal:)은 PC 브라우저에선 눌러도 화면이 안 바뀐다 — 눌렀다는 것과 안 열릴 때 할 일을 바로 알려 준다(11/22 walk)

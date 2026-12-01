@@ -19,8 +19,9 @@ const clip = (s: string, at: number): string => {
   return `${start > 0 ? '…' : ''}${part}${start + SOLO_QUOTE_MAX < s.length ? '…' : ''}`;
 };
 
-// 11월 고정(주간 게시용). 월이 바뀌면 SPEC §23과 함께 갱신한다.
-export const SOLO_MONTH = '2026-11';
+// 월 고정(주간 게시용). 월이 바뀌면 SPEC §23과 함께 갱신한다 — 12/01 12월로(화면 문구는 soloMonthLabel 한 곳).
+export const SOLO_MONTH = '2026-12';
+export const soloMonthLabel = (month = SOLO_MONTH): string => `${Number(month.slice(5, 7))}월`;
 export const soloList = (listings: PublicListing[], today: string): SoloItem[] => soloListFor(listings, today, SOLO_MONTH);
 
 export function soloListFor(listings: PublicListing[], today: string, month: string): SoloItem[] {

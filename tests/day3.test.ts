@@ -114,3 +114,57 @@ describe('AC-144 칩 — 분류를 유지한 채 좁힌다', () => {
     expect(s.rows.map(off)).toEqual([false, false, false, false]);
   });
 });
+
+describe('§43 AC-189 칩 스크립트 — 대상 여러 개(OR)·마감 기간·필터 링크 배지', () => {
+  function setup(search = '') {
+    const row = (tags: string, d: string) => fakeEl({ 'data-row-deadline': d, 'data-group': 'list', 'data-tags': tags });
+    const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+    const plus = (n: number) => new Date(Date.parse(`${today}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+    const rows = [row('대학생', plus(3)), row('창업자', plus(20)), row('청년', plus(3))];
+    const chips = [fakeEl({ 'data-slug': 'student', 'data-tag': '대학생' }), fakeEl({ 'data-slug': 'founder', 'data-tag': '창업자' })];
+    const map = fakeEl({ 'data-tag-map': JSON.stringify({ youth: '청년' }) });
+    const link = fakeEl({ 'data-filter-link': '/c/contest/filter/', href: '/c/contest/filter/' }); const badge = fakeEl({ 'data-filter-badge': '' }); badge.hidden = true;
+    const count = fakeEl({ 'data-count': 'list' }, '3');
+    const chipHandlers: Function[] = []; chips.forEach((c) => { (c as any).addEventListener = (_: string, f: Function) => chipHandlers.push(f); });
+    const loc = { search, pathname: '/c/contest/' }; const pushed: string[] = [];
+    const hist = { pushState: (_s: any, _t: string, u: string) => { pushed.push(u); loc.search = u.includes('?') ? u.slice(u.indexOf('?')) : ''; } };
+    const doc = { querySelectorAll: (s: string) => ({ '[data-row-deadline]': rows, '[data-chip]': chips, '[data-count="list"]': [count], '[data-tag-map]': [map], '[data-filter-link]': [link], '[data-filter-badge]': [badge] } as any)[s] ?? [] };
+    new Function('document', 'window', 'location', 'history', CHIP_SCRIPT)(doc, { addEventListener() {} }, loc, hist);
+    return { rows, chips, count, chipHandlers, pushed, link, badge };
+  }
+  const off = (r: any) => r.hasAttribute('data-off');
+  it('필터 페이지에서 온 ?t=student,youth&d=7 — 대상 OR + 7일, 배지 3, 필터 링크에 같은 조건', () => {
+    const s = setup('?t=student,youth&d=7');
+    expect(s.rows.map(off)).toEqual([false, true, false]);
+    expect(s.count.textContent).toBe('2');
+    expect(s.badge.hidden).toBe(false); expect(s.badge.textContent).toBe('3');
+    expect(s.link.getAttribute('href')).toBe('/c/contest/filter/?t=student,youth&d=7');
+  });
+  it('칩은 켜고 끄기(여러 개 OR)', () => {
+    const s = setup();
+    s.chipHandlers[0]({ preventDefault() {} }); s.chipHandlers[1]({ preventDefault() {} });
+    expect(s.pushed.at(-1)).toBe('/c/contest/?t=student,founder');
+    expect(s.rows.map(off)).toEqual([false, false, true]);
+    s.chipHandlers[0]({ preventDefault() {} });
+    expect(s.pushed.at(-1)).toBe('/c/contest/?t=founder');
+    s.chipHandlers[1]({ preventDefault() {} });
+    expect(s.link.getAttribute('href')).toBe('/c/contest/filter/?f=0'); // §44 조건 없음도 명시(필터 화면이 세션 값을 되살리지 않게)
+  });
+});
+
+describe('§46 AC-207 필터 화면이 넘긴 조건을 되감긴 목록이 받는다', () => {
+  it('sessionStorage gk-apply:<경로> → 주소 replaceState + 적용 + 지움', () => {
+    const row = (tags: string) => fakeEl({ 'data-row-deadline': '2099-01-01', 'data-group': 'list', 'data-tags': tags });
+    const rows = [row('대학생'), row('창업자')];
+    const chips = [fakeEl({ 'data-slug': 'student', 'data-tag': '대학생' })]; (chips[0] as any).addEventListener = () => {};
+    const store: Record<string, string> = { 'gk-apply:/c/contest/': '?t=student' };
+    const ss = { getItem: (k: string) => store[k] ?? null, removeItem: (k: string) => { delete store[k]; } };
+    const replaced: string[] = []; const loc = { search: '', pathname: '/c/contest/' };
+    const hist = { pushState() {}, replaceState: (_s: any, _t: string, u: string) => { replaced.push(u); } };
+    const doc = { querySelectorAll: (s: string) => ({ '[data-row-deadline]': rows, '[data-chip]': chips } as any)[s] ?? [] };
+    new Function('document', 'window', 'location', 'history', 'sessionStorage', CHIP_SCRIPT)(doc, { addEventListener() {} }, loc, hist, ss);
+    expect(replaced).toEqual(['/c/contest/?t=student']);
+    expect(rows.map((r: any) => r.hasAttribute('data-off'))).toEqual([false, true]);
+    expect(store['gk-apply:/c/contest/']).toBeUndefined();
+  });
+});
