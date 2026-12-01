@@ -133,7 +133,7 @@ import TeamShared from './TeamShared.astro';
   let existing = false;
   let touched = false;
   let toastTimer = 0;
-  const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { t.hidden = true; }, 3200); };
+  const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { t.hidden = true; }, 2400); };
 
   const boxes = () => [...document.querySelectorAll<HTMLInputElement>('input[name="field"]')];
   const rows = () => [...document.querySelectorAll<HTMLElement>('.tm-award')];

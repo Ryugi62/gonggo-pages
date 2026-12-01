@@ -42,13 +42,20 @@ const door = appDoor().href;
     <h2 class="t"></h2>
     <ul class="why"></ul>
     <p class="elig"><span class="vd"></span><span class="eq"></span></p>
-    <p class="burden small"></p>
-    <div class="acts">
-      <a class="btn secondary frame">준비 틀 보기</a>
-      <a class="src" target="_blank" rel="noopener">원문 보기</a>
-    </div>
+    <div class="pfoot"><span class="burden small"></span><span class="acts"><a class="src" target="_blank" rel="noopener">원문 보기</a><a class="frame">준비 틀 보기</a></span></div>
   </li>
 </template>
+
+<div class="fs-sheet" id="free-sheet" hidden>
+  <button class="fs-backdrop" id="free-x" type="button" aria-label="닫기"></button>
+  <div class="fs-panel" role="dialog" aria-modal="true" aria-labelledby="free-t">
+    <p class="fs-grab" aria-hidden="true"></p>
+    <h2 id="free-t">이 공고에 무료 틀을 쓸까요?</h2>
+    <p class="sub" id="free-name"></p>
+    <p class="small">무료 틀은 1개예요. 한 번 연 틀은 언제든 다시 볼 수 있어요.</p>
+    <div class="fs-acts"><button class="fs-no" id="free-no" type="button">닫기</button><button class="btn secondary fs-yes" id="free-yes" type="button">무료 틀 쓰기</button></div>
+  </div>
+</div>
 
 <style is:global>
   /* 템플릿 복제 뒤 스크립트가 만드는 이유 줄에도 붙게 전역 — /start/picks/에만 쓰인다 */
@@ -87,11 +94,28 @@ const door = appDoor().href;
   .elig { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
   .elig .vd { flex: none; }
   .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
-  .burden { margin: 4px 0 0; }
-  .acts { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
-  .acts .frame { min-height: 48px; }
-  .acts .src { min-height: 48px; }
-  .acts .frame { flex: 1; }
+  /* 카드 전체가 누르는 영역 — 넓은 버튼 대신 오른쪽 글자 행동 + 늘린 링크(검수 r22·r23·r24) */
+  .pick { position: relative; }
+  .pick .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .burden { margin: 0; min-width: 0; }
+  .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+  .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
+  .pick .frame::after { content: ''; position: absolute; inset: 0; }
+  .pick .frame::before { content: ''; order: 2; width: 7px; height: 7px; margin-left: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+  .pick .src { position: relative; z-index: 1; min-height: 44px; font-size: 14px; }
+  @media (hover: hover) { .pick:hover .t { text-decoration: underline; } }
+  .pick:active { background: var(--card); }
+  .fs-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+  .fs-sheet[hidden] { display: none; }
+  .fs-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, .4); cursor: pointer; }
+  .fs-panel { position: relative; width: 100%; max-width: 720px; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--bg); animation: fs-up .2s ease-out; }
+  @keyframes fs-up { from { transform: translateY(24px); opacity: 0; } }
+  .fs-grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 16px; }
+  .fs-panel h2 { margin: 0 0 8px; }
+  .fs-panel .sub { margin: 0 0 4px; }
+  .fs-acts { display: flex; gap: 8px; margin-top: 20px; }
+  .fs-acts > * { flex: 1; min-height: 52px; }
+  .fs-no { border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .src { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
   @media (hover: hover) { .src:hover { color: var(--text); } }
   .cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 12px; }
@@ -108,6 +132,15 @@ const door = appDoor().href;
   import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, parseUsage, canOpenFrame, type ListingSource, type Conditions } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  let freeHref = '';
+  const closeFree = () => { $('free-sheet').hidden = true; };
+  function askFree(name: string, href: string) {
+    freeHref = href; $('free-name').textContent = name; $('free-sheet').hidden = false; $('free-no').focus();
+  }
+  $('free-no').addEventListener('click', closeFree);
+  $('free-x').addEventListener('click', closeFree);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('free-sheet').hidden) closeFree(); });
+  $('free-yes').addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } location.href = freeHref; });
   let ans: Record<string, unknown> = {};
   try { ans = JSON.parse(localStorage.getItem('gk_start') ?? '{}') ?? {}; } catch { ans = {}; }
   const cond = answersToConditions(ans as any);
@@ -159,7 +192,11 @@ const door = appDoor().href;
         const idx = ol.children.length + 1;
         fr.href = `${c.frameHref}&p=${idx}`;
         if (usage.framesOpened.includes(c.slug)) fr.textContent = '준비 틀 다시 보기';
-        else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) fr.textContent = '이 공고 틀 보기';
+        else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) {
+          fr.textContent = '이 공고 틀 보기';
+          // 무료 1개는 예고 없이 쓰지 않는다 — 처음 누를 때 확인(검수 r22)
+          fr.addEventListener('click', (e) => { e.preventDefault(); askFree(c.title, fr.href); });
+        }
         else {
           // 무료를 다 썼으면 이름 그대로 토스 앱 문으로 바로 간다(검수 r10~r12 — 이름과 결과를 맞춤)
           fr.textContent = '토스 앱에서 틀 보기';

@@ -27,10 +27,6 @@ import TeamShared from './TeamShared.astro';
     <div class="tm-opts" id="need-opts" role="group" aria-label="필요한 분야">
       {TEAM_FIELDS.map((f) => <label class="tm-opt"><span class="tm-ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="checkbox" name="need" value={f} /></label>)}
     </div>
-    <label class="tm-field">
-      <span>모집 한 줄 제목 <em>(선택)</em></span>
-      <input id="need-title" type="text" maxlength={TEAM_LIMITS.recruitTitle} placeholder="예: 12월 해커톤 같이 나갈 분" autocomplete="off" />
-    </label>
   </section>
 
   <section id="list" hidden>
@@ -149,7 +145,9 @@ import TeamShared from './TeamShared.astro';
   .tm-bio:empty { display: none; }
   .tm-msg { margin: 8px 0 0; }
   .tm-acts { display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .tm-acts .tm-main { flex: 1; min-width: 160px; }
+  .tm-acts { justify-content: flex-end; }
+  .tm-acts .tm-main { flex: none; min-height: 40px; padding: 0 16px; font-size: 15px; }   /* 오른쪽 작은 버튼 — 카드가 짧아져 첫 화면에 후보가 더(검수 r23·r24) */
+  .tm-summary .tm-link { padding-right: 0; }
   .tm-acts .tm-main[hidden], .tm-acts .tm-sub[hidden] { display: none; }
   .tm-main:disabled { opacity: .6; cursor: default; }
   .tm-more { margin-top: 24px; border-top: 8px solid var(--card); }
@@ -184,7 +182,7 @@ import TeamShared from './TeamShared.astro';
   let sheetTarget: { id: string; nick: string } | null = null;
   let toastTimer = 0;
 
-  const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { t.hidden = true; }, 3200); };
+  const toast = (m: string) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { t.hidden = true; }, 2400); };
   const show = (v: string) => { for (const id of VIEWS) $(id).hidden = id !== v; };
   const cta = (label: string | null, on?: () => void, enabled = true) => {
     const bar = $('cta-bar'), b = $<HTMLButtonElement>('cta');
@@ -200,13 +198,15 @@ import TeamShared from './TeamShared.astro';
   }
 
   // 분야별 대표 그림(토스 3D 이모지) — 글자만 있는 카드에 얼굴을 준다(검수 r19)
-  const FIELD_EMOJI: Record<string, string> = { 기획: '1F4A1', 디자인: '1F3A8', 개발: '1F4BB', 영상: '1F3AC', 마케팅: '1F4E3', 발표: '1F3A4', 데이터: '1F4CA', 글쓰기: '1F4DD' };
+  const FIELD_EMOJI: Record<string, string> = { 기획: '1F9E0', 디자인: '1F3A8', 개발: '1F4BB', 영상: '1F3AC', 마케팅: '1F4E3', 발표: '1F3A4', 데이터: '1F4CA', 글쓰기: '1F4DD' };
   /** 사람 카드 1장 — 후보·받은 요청·보낸 요청이 같은 틀 */
   function personCard(p: any, extra: { state?: string; why?: string[]; message?: string; chat?: string }) {
     const li = $<HTMLTemplateElement>('person-tpl').content.firstElementChild!.cloneNode(true) as HTMLElement;
     const q = <T extends HTMLElement>(s: string) => li.querySelector(s) as T;
     q('.tm-nick').textContent = p.nickname;
-    q<HTMLImageElement>('.tm-ava').src = `https://static.toss.im/3d-emojis/u${FIELD_EMOJI[p.fields?.[0]] ?? '1F642'}.png`;
+    const ava = q<HTMLImageElement>('.tm-ava');
+    ava.onerror = () => { ava.onerror = null; ava.src = 'https://static.toss.im/3d-emojis/u1F642.png'; };   // 못 불러오면 기본 얼굴(검수 r23·r24)
+    ava.src = `https://static.toss.im/3d-emojis/u${FIELD_EMOJI[p.fields?.[0]] ?? '1F642'}.png`;
     if (extra.state) q('.tm-st').textContent = extra.state;
     chips(q('.tm-chips'), p.fields);
     const aw = q('.tm-awards');
@@ -328,7 +328,7 @@ import TeamShared from './TeamShared.astro';
   async function saveNeed() {
     const fields = needBoxes().filter((b) => b.checked).map((b) => b.value);
     const b = $<HTMLButtonElement>('cta'); b.disabled = true; b.textContent = '저장하는 중…';
-    const r = await client.saveRecruit(fields, $<HTMLInputElement>('need-title').value);
+    const r = await client.saveRecruit(fields, '');
     if (!r.ok) { b.disabled = false; b.textContent = '후보 보기'; toast(r.message); return; }
     recruit = r.data.recruit;
     // 지금 기록(분야 고르기)을 #need로 바꿔 두고 후보(/team/)를 쌓는다 — 후보에서 뒤로 1번이면 분야로 온다(검수 r14). 첫 진입 주소는 건드리지 않는다.
@@ -357,7 +357,6 @@ import TeamShared from './TeamShared.astro';
     window.scrollTo(0, 0);
     if (location.hash !== '#reqs' && (!recruit || location.hash === '#need')) {
       needBoxes().forEach((b) => { b.checked = !!recruit?.needFields.includes(b.value); });
-      $<HTMLInputElement>('need-title').value = recruit?.title ?? '';
       show('need'); paintNeed();
       client.requests('in').then((x) => { const n = x.ok ? x.data.requests.filter((y: any) => y.state === 'pending').length : 0; $('inbox-row').hidden = !n; $('inbox-row-t').textContent = `받은 요청 ${n}건이 있어요`; });   // 받은 요청이 있을 때만 — 분야 화면은 한 과업(검수 r19·r20·r21)
       return;

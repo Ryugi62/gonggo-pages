@@ -36,6 +36,7 @@
   .tm-cta:disabled { background: var(--line); color: var(--muted); cursor: default; }
   .tm-toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 70; max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 15px; text-align: center; }
   .tm-toast[hidden] { display: none; }
+  @media (hover: hover) and (pointer: fine) { .tm-toast { left: auto; right: 24px; bottom: 24px; max-width: 360px; margin: 0; } }   /* PC는 오른쪽 아래 작게 — 본문을 덮지 않게(검수 r23·r24) */
   .tm-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
   .tm-sheet[hidden] { display: none; }
   .tm-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, .4); cursor: pointer; }

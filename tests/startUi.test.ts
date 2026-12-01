@@ -137,3 +137,19 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
     expect(frame()).toContain('class="tm-textbtn" id="copy-name"');
   });
 });
+
+describe('§50 9회차 — 8회차 검수(r22·r23·r24) 반영', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('카드 전체가 누르는 영역(넓은 버튼 대신 글자 행동 + 늘린 링크)', () => {
+    expect(picks()).toMatch(/\.pick \.frame::after \{[^}]*inset: 0/);
+    expect(picks()).not.toContain('<a class="btn secondary frame">');
+  });
+  it('무료 틀은 쓰기 전에 확인 시트(예고 없이 소모되지 않게)', () => {
+    expect(picks()).toContain('id="free-sheet"');
+    expect(picks()).toContain('이 공고에 무료 틀을 쓸까요?');
+  });
+  it('잠김 그래픽은 자물쇠(선물 상자는 「다 썼어요」와 뜻이 반대)', () => {
+    expect(frame()).toContain('u1F512.png'); expect(frame()).not.toContain('u1F381.png');
+  });
+});

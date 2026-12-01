@@ -168,3 +168,22 @@ describe('§51 API 배포 스크립트 — 시작 경쟁', () => {
     expect(sc).not.toContain('sleep 2\ndocker exec gonggo-team wget');
   });
 });
+
+describe('§51 8회차 검수(r23·r24) 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('분야 그림은 실측 200 코드만(1F4A1은 static.toss.im 403 — 12/02 curl), 못 불러오면 기본 그림', () => {
+    expect(hub()).not.toContain("'1F4A1'");
+    expect(hub()).toContain("기획: '1F9E0'");
+    expect(hub()).toMatch(/onerror = \(\) => \{[^}]*1F642/);
+  });
+  it('후보 카드의 요청 버튼은 오른쪽 작은 버튼(첫 화면에 후보 더)', () => {
+    expect(hub()).toMatch(/\.tm-acts \.tm-main \{[^}]*flex: none/);
+  });
+  it('「분야 바꾸기」는 오른쪽 기준선에 맞춘다', () => { expect(hub()).toMatch(/\.tm-summary \.tm-link \{[^}]*padding-right: 0/); });
+});
+
+describe('§51 9회차 — 8회차 검수(r22) 반영', () => {
+  it('분야 화면은 분야 고르기만(모집 제목 입력은 뺀다 — 화면 어디에도 안 보이는 칸)', () => {
+    expect(readFileSync('src/components/TeamHub.astro', 'utf8')).not.toContain('id="need-title"');
+  });
+});
