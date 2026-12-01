@@ -64,7 +64,8 @@ const { doorHref } = Astro.props;
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
-<style>
+<style is:global>
+  /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
   #frame { padding-bottom: 180px; }
   .topline { min-height: 48px; display: flex; align-items: center; }
   .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }

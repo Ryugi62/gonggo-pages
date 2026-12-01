@@ -15,7 +15,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <h1>{START_STEPS[0].title}</h1>
     <p class="sub">{START_STEPS[0].sub}</p>
     <div class="opts" role="radiogroup" aria-label="지금 상황">
-      {STATUSES.map((s) => <label class="opt"><input type="radio" name="status" value={s} /><span class="ot"><b>{s}</b><span>{STATUS_SUB[s]}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+      {STATUSES.map((s) => <label class="opt"><span class="ot"><b>{s}</b><span>{STATUS_SUB[s]}</span></span><input type="radio" name="status" value={s} /></label>)}
     </div>
     <label class="age">
       <span>만 나이 <em>(선택)</em></span>
@@ -27,7 +27,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <h1>{START_STEPS[1].title}</h1>
     <p class="sub">{START_STEPS[1].sub}</p>
     <div class="opts" role="radiogroup" aria-label="전공 계열">
-      {FIELDS.map((f) => <label class="opt"><input type="radio" name="field" value={f} /><span class="ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+      {FIELDS.map((f) => <label class="opt"><span class="ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="radio" name="field" value={f} /></label>)}
     </div>
   </form>
 
@@ -35,7 +35,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <h1>{START_STEPS[2].title}</h1>
     <p class="sub">{START_STEPS[2].sub}</p>
     <div class="opts" aria-label="얻고 싶은 것">
-      {GOALS.map((g) => <label class="opt multi"><input type="checkbox" name="goals" value={g} /><span class="ot"><b>{g}</b><span>{GOAL_SUB[g]}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+      {GOALS.map((g) => <label class="opt multi"><span class="ot"><b>{g}</b><span>{GOAL_SUB[g]}</span></span><input type="checkbox" name="goals" value={g} /></label>)}
     </div>
   </form>
 
@@ -43,7 +43,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <h1>{START_STEPS[3].title}</h1>
     <p class="sub">{START_STEPS[3].sub}</p>
     <div class="opts" role="radiogroup" aria-label="주당 시간">
-      {HOURS.map((h) => <label class="opt"><input type="radio" name="hours" value={String(h.value)} /><span class="ot"><b>{h.label}</b></span><span class="mk" aria-hidden="true"></span></label>)}
+      {HOURS.map((h) => <label class="opt"><span class="ot"><b>{h.label}</b></span><input type="radio" name="hours" value={String(h.value)} /></label>)}
     </div>
   </form>
 
@@ -51,7 +51,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <h1>{START_STEPS[4].title}</h1>
     <p class="sub">{START_STEPS[4].sub}</p>
     <div class="opts" role="radiogroup" aria-label="참여 방식">
-      {MODES.map((m) => <label class="opt"><input type="radio" name="mode" value={m} /><span class="ot"><b>{m}</b><span>{m === '온라인만' ? '대면 심사·행사가 있는 공고는 빼요' : '오프라인 본선·행사도 괜찮아요'}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+      {MODES.map((m) => <label class="opt"><span class="ot"><b>{m}</b><span>{m === '온라인만' ? '대면 심사·행사가 있는 공고는 빼요' : '오프라인 본선·행사도 괜찮아요'}</span></span><input type="radio" name="mode" value={m} /></label>)}
     </div>
     <label class="age">
       <span>사는 지역 <em>(선택)</em></span>
@@ -78,14 +78,13 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
   .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px; border-radius: 16px; background: var(--card); cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
   .opt:active { transform: scale(0.98); }
   @media (hover: hover) { .opt:hover { background: var(--card-hover); } }
-  .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .opt input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+  .opt.multi input { border-radius: 8px; }
+  .opt input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
   .ot { flex: 1; min-width: 0; }
   .ot b { display: block; font-size: 17px; line-height: 1.4; }
   .ot span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .mk { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); transition: background-color .15s ease, border-color .15s ease; }
-  .opt.multi .mk { border-radius: 8px; }
   .opt:has(input:checked) { background: var(--blue-weak); }
-  .opt:has(input:checked) .mk { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
   .opt:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
   .age { display: block; margin-top: 24px; }
   .age > span { display: block; font-weight: 600; font-size: 15px; color: var(--sub); margin-bottom: 8px; }

@@ -1,0 +1,49 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { NO_GHOSTWRITING } from '@gonggokok/core';
+
+// SPEC §50 — 실서비스 1단계 화면 산출물
+const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
+
+describe('§50 AC-240 /start/ 내 조건', () => {
+  const s = page('/start/');
+  it('질문 5단계가 한 화면씩(첫 단계만 보임)', () => {
+    expect((s.match(/class="step"/g) ?? []).length).toBe(5);
+    expect((s.match(/data-step="[a-z]+" hidden/g) ?? []).length).toBe(4);
+  });
+  it('선택지 표시는 24px 보이는 입력(투명 입력으로 덮지 않는다 — 실제 조작 막힘 「켜진 버튼 흐림」)', () => {
+    expect(s).toMatch(/\.opt(?:\[[^\]]*\])? input(?:\[[^\]]*\])?\{[^}]*appearance:none[^}]*width:24px/);
+    expect(s).not.toMatch(/\.opt(?:\[[^\]]*\])? input(?:\[[^\]]*\])?\{[^}]*opacity:0/);
+  });
+  it('하단 고정 「다음」 1개, 답은 기기에만 안내', () => {
+    expect((s.match(/id="next"/g) ?? []).length).toBe(1);
+    expect(s).toContain('이 기기에만 저장돼요');
+  });
+});
+
+describe('§50 AC-241·242 추천·준비 틀', () => {
+  it('추천·준비 틀은 noindex, 주 색 버튼 0', () => {
+    for (const p of ['/start/picks/', '/start/frame/']) {
+      const s = page(p);
+      expect(s).toContain('<meta name="robots" content="noindex"');
+      expect(s).not.toContain('class="btn primary');
+    }
+  });
+  it('준비 틀 하단 고정 바에 대필 금지 문장 + 두 복사 버튼', () => {
+    const s = page('/start/frame/');
+    expect(s).toMatch(new RegExp(`class="cta-bar frame-bar"[\\s\\S]*${NO_GHOSTWRITING.slice(0, 20)}[\\s\\S]*id="copy-ai"[\\s\\S]*id="copy-md"`));
+  });
+  it('스크립트가 만드는 점검표 체크박스에도 24px 스타일(전역)', () => {
+    expect(page('/start/frame/')).toMatch(/\.checks input\{[^}]*width:24px/);
+  });
+});
+
+describe('§50 AC-243·244 문·사이트맵·재료', () => {
+  it('홈에 /start/ 문', () => { expect(page('/')).toContain('href="/start/"'); });
+  it('사이트맵엔 /start/만', () => {
+    const x = readFileSync('dist/sitemap.xml', 'utf8');
+    expect(x).toContain('/start/</loc>');
+    expect(x).not.toContain('/start/picks/');
+  });
+  it('pool.json 650KB 이하', () => { expect(readFileSync('dist/start/pool.json').length).toBeLessThan(650_000); });
+});
