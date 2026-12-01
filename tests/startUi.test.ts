@@ -189,8 +189,8 @@ describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => 
 describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => {
   const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
-  it('카드 하단은 「원문 보기」·「틀 보기」 두 개만 양끝, 준비 부담은 한 줄 위', () => {
-    expect(picks()).toMatch(/<p class="burden small"><\/p>\s*<div class="pfoot"><a class="src"[^>]*>원문 보기<\/a><a class="frame">/);
+  it('(15회차에서 바뀜) 카드 하단은 준비 부담과 틀 보기 한 줄', () => {
+    expect(picks()).toMatch(/<div class="pfoot"><p class="burden small"><\/p><a class="frame">/);
   });
   it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
   it('준비 틀 제목 아래 안내문은 제목과 같은 들여쓰기', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1>\s*<p class="howto">/); });
@@ -201,4 +201,16 @@ describe('§50 14회차 — 13회차 검수 반영', () => {
   it('점검표 체크 칸에 항목 이름(화면 읽기 도구가 「on」으로 읽지 않게)', () => { expect(frame()).toContain("box.setAttribute('aria-label', t)"); });
   it('출처 배지는 자격 배지(초록)와 다른 색', () => { expect(frame()).toMatch(/\.src-badge \{[^}]*background: var\(--blue-weak\)/); });
   it('잠김 화면 보조 행동은 세로 정렬', () => { expect(frame()).toMatch(/\.lock-acts \{[^}]*flex-direction: column/); });
+});
+
+describe('§50 15회차 — 14회차 검수(gk14a·gk14b·gk14c) 반영', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('카드 안 누르는 곳은 하나 — 「원문 보기」는 카드에서 빼고 준비 틀에서(gk14a·gk14b·gk14c)', () => {
+    expect(picks()).not.toMatch(/<a class="src"/);
+    expect(picks()).not.toContain("q<HTMLAnchorElement>('.src')");
+  });
+  it('PC 잠김 캡션은 버튼과 같은 폭 가운데(gk14a·gk14b·gk14c)', () => {
+    expect(frame()).toMatch(/#locked-bar \.pc-note \{[^}]*max-width: 680px; margin: 8px auto 0;/);
+  });
 });

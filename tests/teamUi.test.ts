@@ -250,3 +250,14 @@ describe('§51 14회차 — 13회차 검수(gk13a·gk13b·gk13c) 반영', () => 
   it('받은 요청 맥락은 「상대가 찾는 분야」', () => { expect(hub()).toContain('상대가 찾는 분야 · '); });
   it('빈 후보 화면에서 위쪽 「분야 바꾸기」 링크는 숨긴다(버튼과 두 번 반복 금지)', () => { expect(hub()).toContain("$('edit-need').hidden = none"); });
 });
+
+describe('§51 15회차 — 14회차 검수 반영', () => {
+  const shared = () => src('TeamShared.astro');
+  it('글자 버튼은 숨김이 먹고(빈 상태 「분야 바꾸기」 한 번만), 본문 왼쪽 선에 맞춘다(gk14a·gk14b)', () => {
+    expect(shared()).toMatch(/\.tm-link\[hidden\] \{ display: none; \}/);
+    expect(shared()).toMatch(/\.tm-link \{[^}]*padding: 0;/);
+  });
+  it('PC 알림도 본문 폭 가운데 아래 — 오른쪽 아래 버튼을 덮지 않게(gk14b)', () => {
+    expect(shared()).not.toMatch(/right: 24px; bottom: 24px/);
+  });
+});

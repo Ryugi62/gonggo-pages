@@ -1,7 +1,7 @@
 ---
 import { appDoor } from '../domain/tossLink.ts';
 const door = appDoor().href;
-// SPEC v1.0 AC-41 — 추천 3개 카드: 제목·마감 D-n·맞는 이유·자격 근거(원문 인용)·준비 부담·「준비 틀 보기」·「원문 보기」.
+// SPEC v1.0 AC-41 — 추천 3개 카드: 제목·마감 D-n·맞는 이유·자격 근거(원문 인용)·준비 부담·「준비 틀 보기」(원문 보기는 준비 틀 배지 줄 — 15회차 gk14a·b·c).
 ---
 <div id="picks" data-door={door}>
   <div class="titlerow"><img class="hero" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="40" height="40" /><h1 id="h1">지금 준비할 공고 3개</h1></div>
@@ -41,8 +41,7 @@ const door = appDoor().href;
     <h2 class="t"></h2>
     <ul class="why"></ul>
     <p class="elig"><span class="vd"></span><span class="eq"></span></p>
-    <p class="burden small"></p>
-    <div class="pfoot"><a class="src" target="_blank" rel="noopener">원문 보기</a><a class="frame">준비 틀 보기</a></div>
+    <div class="pfoot"><p class="burden small"></p><a class="frame">준비 틀 보기</a></div>
   </li>
 </template>
 
@@ -96,7 +95,7 @@ const door = appDoor().href;
   /* 카드 전체가 누르는 영역 — 넓은 버튼 대신 오른쪽 글자 행동 + 늘린 링크(검수 r22·r23·r24) */
   .pick { position: relative; }
   .pick .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
-  .burden { margin: 4px 0 0; }
+  .burden { margin: 0; min-width: 0; }
   .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
   .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
@@ -208,7 +207,6 @@ const door = appDoor().href;
           // 무료를 다 썼으면 잠김 화면(이름 복사·토스 앱 안내)을 거친다 — 이름도 결과대로(검수 gk11a·gk12b·gk12c)
           fr.textContent = '잠긴 틀 보기';
         }
-        q<HTMLAnchorElement>('.src').href = c.url;
         ol.append(li);
       }
       ol.hidden = false;
