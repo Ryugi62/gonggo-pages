@@ -84,3 +84,10 @@ describe('§49 산출물', () => {
   });
   it('AC-232 필터 화면 상단 /check/ 링크 없음', () => { expect(filter).not.toContain('<a href="/check/">내가 낼 수 있나요?</a>'); });
 });
+
+describe('AC-233 데이터', () => {
+  it('공개 데이터 주최에 내부 메모 0', () => {
+    const d = JSON.parse(read('data/listings.json')).listings as any[];
+    expect(d.filter((l) => l.organizer && /미열람|미확정|열람 필요| — /.test(l.organizer)).map((l) => l.organizer)).toEqual([]);
+  });
+});

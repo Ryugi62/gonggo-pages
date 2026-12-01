@@ -108,3 +108,16 @@ describe('§49', () => {
     expect(kinds('You must be a student enrolled in a university')).toContain('ELIGIBILITY');
   });
 });
+
+describe('AC-233 주최 정리', () => {
+  it('내부 메모·깨진 괄호를 걷는다', async () => {
+    const { cleanOrganizer } = await import('../src/domain/listingQuality.ts');
+    expect(cleanOrganizer('공고 미열람) — 우편 소인 접수. 경남신문 홈페이지 공고 열람 필요.')).toBeNull();
+    expect(cleanOrganizer('Extriver Partners) — 현금 비율 미확정')).toBe('Extriver Partners');
+    expect(cleanOrganizer('한중일3국협력사무국(T…')).toBe('한중일3국협력사무국');
+    expect(cleanOrganizer('사)한국민화협회 보령지회')).toBe('사)한국민화협회 보령지회');
+    expect(cleanOrganizer('Xavier School of Management (XLRI)')).toBe('Xavier School of Management (XLRI)');
+    expect(cleanOrganizer('(주)오픈놀')).toBe('(주)오픈놀');
+    expect(cleanOrganizer(null)).toBeNull();
+  });
+});
