@@ -24,7 +24,7 @@ describe('§47 목록 머리', () => {
   it('AC-221 목록·홈에 /check/ 하단 CTA 없음, 홈 CTA는 마감 임박 모두 보기', () => {
     expect(list).not.toMatch(/class="cta[^"]*"[^>]*href="\/check\/"/);
     expect(read('dist/t/student/index.html')).not.toMatch(/<a class="cta[^"]*" href="\/check\/"/);
-    expect(home).toContain('마감 임박 공고 모두 보기');
+    expect(home).toContain('마감 임박 공모전 모두 보기');
     expect(home).not.toContain('<b>마감 임박 전체 보기</b>');
   });
 });
@@ -54,5 +54,24 @@ describe('§47 필터·구독·상세', () => {
     const titles = [...list.matchAll(/<span class="rt"><b>([^<]*)<\/b>/g)].map((m) => m[1]);
     expect(titles.filter((t) => /서포터즈|기자단|홍보대사|앰배서더|체험단/.test(t))).toEqual([]);
     expect(home).not.toMatch(/\(~\d{1,2}\/\d{1,2}\)<\/b>/);
+  });
+});
+
+describe('§48 산출물', () => {
+  it('AC-222 AI 줄은 ul.clauses 첫 li, p.cq 안 라벨 없음', () => {
+    const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');
+    expect(d).not.toMatch(/<p class="cq"[^>]*><span class="ck">/);
+  });
+  it('AC-223 필터 위치 줄 없음', () => { expect(filter).not.toContain('<nav class="crumb"'); });
+  it('AC-224 홈 CTA = 같은 조건 목록', () => {
+    expect(home).toMatch(/<a class="cta" href="\/c\/contest\/\?d=7">마감 임박 공모전 모두 보기<\/a>/);
+    expect(home).toContain('마감 임박 공모전</h2>');
+    const soon = [...home.matchAll(/<li data-row-deadline="[^"]*" data-group="soon"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    expect(soon.length).toBeGreaterThan(0);
+    expect(soon.every((r) => r.includes('공모전 ·'))).toBe(true);
+  });
+  it('AC-228 읽는 법 행 문구', () => {
+    const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');
+    expect(d).not.toContain('공고 읽는 법 4칸</b>');
   });
 });

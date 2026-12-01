@@ -14,8 +14,8 @@ const list = `/c/${c.slug}/`;
 ---
 <Layout title={`${c.name} 필터 | 공고콕`} bare description={`${c.name} 목록을 대상과 마감 기간으로 좁혀요.`} path={`${list}filter/`} noindex
   bottomCta={{ href: list, label: `${items.length}건 보기`, attrs: { 'data-apply': list } }}>
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={list} data-back>{c.name}</a></nav>
-  <div class="flt-head"><span class="flt-ttl"><a class="flt-back" href={list} data-back aria-label={`${c.name} 목록으로 돌아가기`}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>필터</h1></span><button type="button" class="flt-reset" data-reset>초기화</button></div>
+  {/* §48 AC-223 위치 줄 없음 — 머리 = 뒤로 + 제목 + 초기화 한 줄 */}
+  <div class="flt-head"><span class="flt-ttl"><a class="flt-back" href={list} data-back aria-label={`${c.name} 목록으로 돌아가기`}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7"/></svg></a><h1>필터</h1></span><button type="button" class="flt-reset" data-reset>초기화</button></div>
   <section class="flt" aria-labelledby="flt-t">
     <h2 id="flt-t">누가 낼 수 있나요?</h2>
     <p class="sub">여러 개 고르면 하나라도 맞는 공고를 보여 줘요</p>

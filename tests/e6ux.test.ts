@@ -84,3 +84,17 @@ describe('AC-217 index.html 주소에서도 필터 되감기', () => {
     expect(CHIP_SCRIPT).toContain("'gk-apply:'+location.pathname.replace(/index\\.html$/,'')");
   });
 });
+
+// SPEC §48 — 검수 7회차 반영
+describe('§48', () => {
+  it('AC-222 AI 규정을 못 찾으면 접힘 제목에서 뺀다', () => {
+    expect(clauseFoldTitle([{ kind: 'ONSITE', quote: '' }] as any, false)).toBe('지원 전에 확인할 규정 · 현장 참석');
+    expect(clauseFoldTitle([] as any, false)).toBe('지원 전에 확인할 규정');
+    expect(clauseFoldTitle([] as any, true)).toBe('지원 전에 확인할 규정 · AI 사용');
+  });
+  it('AC-227 장식 글머리를 떼고 번호는 남긴다', async () => {
+    const { quoteLines } = await import('../src/domain/displayText.ts');
+    expect(quoteLines('■ 대학생 ■ 휴학생')).toEqual(['대학생', '휴학생']);
+    expect(quoteLines('1) 가 2) 나')).toEqual(['1) 가', '2) 나']);
+  });
+});

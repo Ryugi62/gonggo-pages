@@ -25,7 +25,7 @@ describe('AC-151 자격 줄', () => {
   it('마커 앞에서 줄 나눔, ** 제거, 번호·글머리 보존', () => {
     expect(quoteLines('1) 은평구 소재 기업 2) 창업 준비자')).toEqual(['1) 은평구 소재 기업', '2) 창업 준비자']);
     expect(quoteLines('① 가 ② 나')).toEqual(['① 가', '② 나']);
-    expect(quoteLines('● 참가 자격 - 만 19세 이상 ● 공모 분야')).toEqual(['● 참가 자격 - 만 19세 이상', '● 공모 분야']);
+    expect(quoteLines('● 참가 자격 - 만 19세 이상 ● 공모 분야')).toEqual(['참가 자격 - 만 19세 이상', '공모 분야']); // §48 AC-227 장식 글머리는 뗀다
     expect(quoteLines('**대상** 누구나 - 학생\n- 청년')).toEqual(['대상 누구나', '- 학생', '- 청년']);
     expect(quoteLines('대한민국 국민 누구나')).toEqual(['대한민국 국민 누구나']);
   });

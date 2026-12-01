@@ -27,7 +27,7 @@ export function quoteLines(q: string): string[] {
   const t = cleanDisplay(q).replace(/\*\*/g, '').replace(/\r/g, '');
   const dash = (t.match(/(^|\s)-\s/g) ?? []).length >= 2;
   const re = new RegExp(`\\s+(?=(?:${MARK_BASE}${dash ? '|-\\s' : ''}))`);
-  return t.split('\n').flatMap((ln) => ln.split(re)).map((x) => x.trim()).filter(Boolean);
+  return t.split('\n').flatMap((ln) => ln.split(re)).map((x) => x.trim().replace(/^[■□●○◆◇▶▪•※*]\s*/, '').trim()).filter(Boolean); // §48 AC-227 장식 글머리는 뗀다(번호는 남김)
 }
 
 /** SPEC §36 AC-151 — 자격 문장: 원문 인용, 없으면 찾은 ELIGIBILITY 조항 문장, 둘 다 없으면 null */

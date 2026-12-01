@@ -103,7 +103,7 @@ describe('Pro §5 조항 판독 블록', () => {
   it('§5-2 AI 문장 없는 공고: 단정하지 않는 문구, 「허용」 표시 없음', () => {
     const l = data.listings.find((x: any) => x.aiUse === 'UNSTATED' && clausesFound(x)); // §35: 못 찾은 조항 줄은 숨김
     const page = pageOf(l.slug);
-    expect(page).toContain('원문에서 AI 사용 규정을 찾지 못했으니 지원 전 원문을 확인해 주세요.');
+    expect(page).not.toContain('원문에서 AI 사용 규정을 찾지 못했으니'); // §48 AC-222 못 찾은 AI 줄은 그리지 않는다
     expect(page).not.toContain('AI 사용 허용');
   });
   it('§5-8 판독 블록 아래 원문 링크와 「원문이 맞아요」 면책', () => {
@@ -142,7 +142,7 @@ describe('AC-47 검색 착지 — 고객 말 제목·FAQ(SPEC §15)', () => {
       expect(unesc(t), l.slug).toBe(searchTitle(l));
       const lds = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       const faqs = lds.filter((j) => j['@type'] === 'FAQPage');
-      const want0 = listingFaq(l).filter((f) => clausesFound(l) || f.q !== CLAUSE_QUESTION.AI_USE); // §35: 화면에 없는 질문은 구조화 데이터에도 없다
+      const want0 = listingFaq(l).filter((f) => f.q !== CLAUSE_QUESTION.AI_USE || (clausesFound(l) && l.aiUse !== 'UNSTATED')); // §35·§48 AC-222: 화면에 없는 질문은 구조화 데이터에도 없다
       expect(faqs.length, l.slug).toBe(want0.length ? 1 : 0);
       if (!want0.length) continue;
       const body = unesc(page.slice(page.indexOf('<body')).replace(/<[^>]+>/g, ''));
@@ -169,8 +169,9 @@ describe('AC-55·56·57 AI 검색 인용 장치(SPEC §17)', () => {
       const raw = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((x) => x[1]).find((x) => x.includes('FAQPage'));
       // §35: 찾은 조항이 있을 때만 AI 질문을 싣는다(화면에 없는 질문은 구조화 데이터에도 없다)
       if (!clausesFound(l) && !l.eligibilityQuote) { expect(raw, l.slug).toBeUndefined(); continue; }
+      if (!raw) { expect(clausesFound(l) && l.aiUse !== 'UNSTATED', l.slug).toBe(false); continue; } // §48 AC-222 AI 줄이 없고 다른 FAQ도 없으면 FAQPage 없음
       const names = JSON.parse(raw!).mainEntity.map((q: any) => q.name);
-      if (clausesFound(l)) expect(names, l.slug).toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?'); else expect(names, l.slug).not.toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?');
+      if (clausesFound(l) && l.aiUse !== 'UNSTATED') expect(names, l.slug).toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?'); else expect(names, l.slug).not.toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?');
       if (l.eligibilityQuote) expect(names).toContain('누가 낼 수 있나요?');
       if (l.clauses.some((c: any) => c.kind === 'DUPLICATE_AWARD')) expect(names).toContain('다른 대회에서 상 받은 작품도 낼 수 있나요?');
     }

@@ -33,7 +33,7 @@ const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPE
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
 const description = searchDescription(l);
-const faq = listingFaq(l).filter((f) => clausesFound(l) || f.q !== CLAUSE_QUESTION.AI_USE); // 화면에 없는 질문은 구조화 데이터에도 없다
+const faq = listingFaq(l).filter((f) => f.q !== CLAUSE_QUESTION.AI_USE || (clausesFound(l) && l.aiUse !== 'UNSTATED')); // §48 AC-222 AI 줄을 안 그리면 구조화 데이터에도 없다 // 화면에 없는 질문은 구조화 데이터에도 없다
 const dd = l.deadline ? dDay(l.deadline, today) : null;
 const heroTone = dd === null ? '' : closed ? 'closed' : ({ closed: 'closed', urgent: 'soon', warn: 'warn', normal: '' } as const)[badgeTone(dd)]; // §47 AC-219
 // 자격 인용과 같은 문장(말줄임만 다른 경우 포함)은 조항 판독에서 한 번 더 싣지 않는다
@@ -109,11 +109,11 @@ const jsonLd = [
 
   {hasClauseInfo && (
     <details id="clauses">
-      <summary>{clauseFoldTitle(clauses)}<Chevron /></summary>
-      <p class="cq" style="margin-top:8px"><span class="ck">AI 사용</span>{CLAUSE_QUESTION.AI_USE}</p>
-      <p class="sub" style="margin:0 0 8px">{aiUseSentence(l.aiUse)}</p>
-      {clauses.length > 0 && (
-        <ul class="clauses">
+      <summary>{clauseFoldTitle(clauses, l.aiUse !== 'UNSTATED')}<Chevron /></summary>
+      {/* §48 AC-222 — AI 줄도 다른 조항 줄과 같은 li(이름표 한 줄 + 질문 + 답), 원문에서 못 찾았으면 그리지 않는다 */}
+      {(l.aiUse !== 'UNSTATED' || clauses.length > 0) && (
+        <ul class="clauses" style="margin-top:8px">
+          {l.aiUse !== 'UNSTATED' && <li><span class="ck">AI 사용</span><span class="cq">{CLAUSE_QUESTION.AI_USE}</span><span class="sub">{aiUseSentence(l.aiUse)}</span></li>}
           {clauses.map((c) => <li><span class="ck">{CLAUSE_LABEL[c.kind]}</span>{c.kind !== 'ELIGIBILITY' && c.kind !== 'AI_USE' && <span class="cq">{CLAUSE_QUESTION[c.kind]}</span>}<q>{c.quote}</q></li>)}
         </ul>
       )}
@@ -134,7 +134,7 @@ const jsonLd = [
     <TossMiniappLink />
     {readCard && (
       <a class="row" href={`/g/${l.slug}/read/`}>
-        <span class="rt"><b>{l.category} 공고 읽는 법 4칸</b><span>니즈·평가 전략·맞춤 아이디어·완성도</span></span>
+        <span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>공고가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span>
         <Chevron />
       </a>
     )}

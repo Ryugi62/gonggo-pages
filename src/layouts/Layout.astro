@@ -143,6 +143,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .clauses q { quotes: '「' '」'; }
   .cq { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
   .clauses .cq { display: block; }
+  .clauses .sub { display: block; margin: 4px 0 0; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .item { display: flex; gap: 12px; align-items: center; padding: 16px; border-radius: 16px; background: var(--card); text-decoration: none; color: var(--text); min-height: 56px; }
   .item .dd { min-width: 64px; font-weight: 800; font-size: 17px; color: var(--blue-text); }
@@ -264,7 +265,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .list-body > .rows { margin-top: 8px; }
   .crumb span[aria-current] { color: var(--sub); }
   .flt-head .flt-ttl { display: flex; align-items: center; gap: 4px; }
-  .flt-back { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; color: var(--text); }
+  .flt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: 44px; height: 44px; border-radius: 12px; color: var(--text); } /* §48 AC-223 아이콘은 본문 왼쪽 선에 */
   /* §47 AC-213 — 구독 주소 한 줄 + 주소 복사 */
   .cal-addr { margin-top: 16px; }
   .cal-addr label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
@@ -272,6 +273,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .cal-addr input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; }
   .cal-addr input:focus { outline: 2px solid var(--blue); outline-offset: 0; }
   .cal-addr .btn { flex: none; width: auto; min-height: 48px; padding: 0 16px; }
+  main.wrap { min-height: calc(100vh - 57px); min-height: calc(100dvh - 57px); box-sizing: border-box; } /* §48 AC-225 꼬리말은 늘 첫 화면 아래에서 시작 */
+  @media (hover: hover) { .top nav a:hover, .foot a:hover { text-decoration: underline; } .brand:hover { color: var(--blue-text); } } /* §48 AC-226 */
   html { scroll-padding-top: 64px; } /* §47 AC-216 상단바 높이 — 돌아온 행이 상단바 밑에 가리지 않게 */
   @media (min-width: 960px) { h1 { font-size: 28px; } }
 </style>
