@@ -160,3 +160,11 @@ describe('§51 7회차 검수(r19·r20·r21) 반영', () => {
   it('프로필 없음 화면에 3단계 안내', () => { expect(hub()).toContain('class="tm-steps"'); });
   it('프로필 분야도 2열 격자', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toMatch(/#my-fields \{[^}]*grid-template-columns: 1fr 1fr/); });
 });
+
+describe('§51 API 배포 스크립트 — 시작 경쟁', () => {
+  it('health는 고정 2초 한 번이 아니라 최대 10회 재시도(12/02 재배포 때 2초 안에 못 떠 거짓 실패)', () => {
+    const sc = readFileSync('deploy/aws/deploy-team-api.sh', 'utf8');
+    expect(sc).toMatch(/for i in \$\(seq 1 10\)/);
+    expect(sc).not.toContain('sleep 2\ndocker exec gonggo-team wget');
+  });
+});

@@ -18,8 +18,12 @@ docker run -d --name gonggo-team --network edge --restart unless-stopped \
   --memory 96m --cpus 0.25 \
   -v $R/team-data:/data \
   gonggo-team >/dev/null
-sleep 2
-docker exec gonggo-team wget -qO- http://127.0.0.1:8090/api/team/health
+ok=0
+for i in $(seq 1 10); do
+  if docker exec gonggo-team wget -qO- http://127.0.0.1:8090/api/team/health 2>/dev/null; then ok=1; break; fi
+  sleep 1
+done
+[ "$ok" = 1 ] || { echo "팀 API health 실패(10초)"; docker logs gonggo-team 2>&1 | tail -5; exit 1; }
 echo
 echo "팀 API 배포 완료"
 REMOTE_EOF
