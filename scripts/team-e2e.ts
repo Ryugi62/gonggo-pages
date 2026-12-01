@@ -61,6 +61,7 @@ await register(a, '기획자', '기획', 'https://open.kakao.com/o/e2ePlan1');
 await a.waitForSelector('#need:not([hidden])');
 check('A 분야 고르기 전 「후보 보기」 비활성', await a.locator('#cta').isDisabled());
 await a.locator('input[name="need"][value="개발"]').check();
+await a.waitForTimeout(400); // 선택 전환(0.15초)이 끝난 뒤 찍는다
 await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/1-need.png` });
 await a.click('#cta');
