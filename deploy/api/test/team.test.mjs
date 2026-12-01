@@ -111,6 +111,7 @@ describe('핵심 흐름 — 요청 → 수락 → 링크 공개', () => {
     assert.ok(!out.text.includes('open.kakao.com') && !inn.text.includes('open.kakao.com'));
     const cand = await call('GET', '/api/team/candidates', T.a);
     assert.equal(cand.json.candidates.find((x) => x.id === idb).requestState, 'pending');
+    assert.match(cand.json.candidates.find((x) => x.id === idb).requestId, /^r[0-9a-f]{12}$/);   // 후보 카드에서 바로 취소
   });
   it('받는 사람이 아닌 쪽은 수락할 수 없다(404)', async () => {
     assert.equal((await call('POST', `/api/team/requests/${reqId}/accept`, T.a)).status, 404);
@@ -127,6 +128,17 @@ describe('핵심 흐름 — 요청 → 수락 → 링크 공개', () => {
     const cand = await call('GET', '/api/team/candidates', T.a);
     assert.equal(cand.json.candidates.find((x) => x.id === idb).chatUrl, OPEN(cid('개발왕')));
     assert.equal((await call('POST', `/api/team/requests/${reqId}/accept`, T.b)).status, 409);
+  });
+  it('보낸 사람은 답하기 전 요청을 취소할 수 있다(받은 쪽에서도 사라짐) — 남이 취소하거나 답한 뒤 취소는 안 된다', async () => {
+    const r = await call('POST', '/api/team/requests', T.a, { toId: idc });
+    assert.equal((await call('POST', `/api/team/requests/${r.json.id}/cancel`, T.c)).status, 404);
+    const c = await call('POST', `/api/team/requests/${r.json.id}/cancel`, T.a);
+    assert.equal(c.status, 200);
+    const inn = await call('GET', '/api/team/requests?box=in', T.c);
+    assert.ok(!inn.json.requests.some((x) => x.id === r.json.id));
+    const cand = await call('GET', '/api/team/candidates', T.a);
+    assert.equal(cand.json.candidates.find((x) => x.id === idc).requestState, null);
+    assert.equal((await call('POST', `/api/team/requests/${reqId}/cancel`, T.a)).status, 409);
   });
   it('거절하면 링크는 끝까지 안 나온다', async () => {
     const r = await call('POST', '/api/team/requests', T.a, { toId: idc });

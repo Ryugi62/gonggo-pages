@@ -25,8 +25,9 @@ describe('§50 검수 2회차 반영 규칙', () => {
     expect(s).not.toContain('<select id="region"');
     expect(s).toContain('name="region"');
   });
-  it('무료가 남았으면 버튼에 무료 사용을 적는다(다 쓴 뒤 버튼은 5회차 규칙으로 아래)', () => {
-    expect(src('StartPicks.astro')).toContain('무료로 이 틀 보기');
+  it('카드 버튼은 「이 공고 틀 보기」 — 무료는 1개뿐이라 3장 모두 「무료」라 쓰지 않고 위쪽 한 줄에만(7회차 r20)', () => {
+    expect(src('StartPicks.astro')).toContain("'이 공고 틀 보기'");
+    expect(src('StartPicks.astro')).not.toContain('무료로 이 틀 보기');
   });
   it('준비 틀 사용법은 제목 아래 한 줄, 「추천으로」는 스크롤해도 남는다', () => {
     const s = src('StartFrame.astro');
@@ -119,5 +120,20 @@ describe('§50 7회차 — 6회차 검수(r16) 반영', () => {
   it('잠김 화면: 공용 앱 링크로 연 뒤 바로 찾게 「공고 이름 복사하기」', () => {
     const s = readFileSync('src/components/StartFrame.astro', 'utf8');
     expect(s).toContain('id="copy-name"'); expect(s).toContain('공고 이름 복사하기');
+  });
+});
+
+describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 카드 3장', () => {
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('맞는 이유는 1줄, D-n과 겹치는 「마감까지」 줄은 빼고, 준비 부담은 짧게', () => {
+    expect(picks()).toContain("!s.startsWith('마감까지')");
+    expect(picks()).toMatch(/\.slice\(0, 1\)/);
+    expect(picks()).toContain("q('.burden').textContent = c.burden;");
+  });
+  it('자격 인용은 1줄로 접는다', () => { expect(picks()).toMatch(/\.elig \.eq \{[^}]*-webkit-line-clamp: 1/); });
+  it('잠김 화면: 회색 상자 대신 흰 바탕 목록, 보조 행동은 글자 버튼', () => {
+    expect(frame()).not.toMatch(/\.gain \{[^}]*background: var\(--card\)/);
+    expect(frame()).toContain('class="tm-textbtn" id="copy-name"');
   });
 });

@@ -84,10 +84,10 @@ describe('팀 API 클라이언트', () => {
   it('요청·수락·차단·신고·삭제가 맞는 경로·메서드로 간다', async () => {
     const { io, calls } = fakeIo(() => ({ status: 200, body: {} }));
     const c = createTeamClient(io);
-    await c.sendRequest('p0123456789ab'); await c.accept('r0123456789ab'); await c.decline('r0123456789ab');
+    await c.sendRequest('p0123456789ab'); await c.accept('r0123456789ab'); await c.decline('r0123456789ab'); await c.cancel('r0123456789ab');
     await c.block('p0123456789ab'); await c.report('p0123456789ab', '스팸·광고'); await c.deleteProfile();
     expect(calls.map((x) => `${x.init.method} ${x.url}`)).toEqual([
-      'POST /api/team/requests', 'POST /api/team/requests/r0123456789ab/accept', 'POST /api/team/requests/r0123456789ab/decline',
+      'POST /api/team/requests', 'POST /api/team/requests/r0123456789ab/accept', 'POST /api/team/requests/r0123456789ab/decline', 'POST /api/team/requests/r0123456789ab/cancel',
       'POST /api/team/blocks', 'POST /api/team/reports', 'DELETE /api/team/profile',
     ]);
   });

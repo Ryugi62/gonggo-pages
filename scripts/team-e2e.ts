@@ -72,7 +72,7 @@ await a.screenshot({ path: `${out}/2-cands.png` });
 // A: 요청
 await a.locator('#cands .tm-main').first().click();
 await a.waitForFunction(() => document.getElementById('toast')!.textContent!.includes('요청을 보냈어요'));
-check('요청 뒤 카드 버튼이 「요청했어요」로 남는다', ((await a.locator('#cands .tm-main').first().textContent()) ?? '').startsWith('요청했어요') && await a.locator('#cands .tm-main').first().isDisabled());
+check('요청 뒤 카드: 상태 「요청했어요」 + 「요청 취소」 버튼', ((await a.locator('#cands .tm-st').first().textContent()) ?? '').startsWith('요청했어요') && (await a.locator('#cands .tm-main').first().textContent()) === '요청 취소');
 await a.screenshot({ path: `${out}/3-requested.png` });
 
 // C: 요청함에서 수락(C는 모집이 없어도 요청함이 열린다)

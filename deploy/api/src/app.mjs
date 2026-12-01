@@ -66,7 +66,7 @@ export function createApp({ store, now = Date.now }) {
     const candidates = ranked.map((r) => {
       const q = db.profiles[r.candidate.id];
       const mine = reqBetween(p.id, q.id)[0];
-      return { ...pub(q), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null, ...(mine?.state === 'accepted' ? { chatUrl: q.chatUrl } : {}) };
+      return { ...pub(q), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null, ...(mine?.state === 'accepted' ? { chatUrl: q.chatUrl } : {}), ...(mine && mine.fromId === p.id && mine.state === 'pending' ? { requestId: mine.id } : {}) };
     });
     return [200, { candidates, recruit: rc }];
   });
@@ -120,6 +120,16 @@ export function createApp({ store, now = Date.now }) {
   };
   route('POST', '/requests/(r[0-9a-f]{12})/accept', decide('accepted'));
   route('POST', '/requests/(r[0-9a-f]{12})/decline', decide('declined'));
+  // 보낸 사람이 답 전 요청을 거둬들인다(검수 r16·r19) — 기록을 지워 받은 쪽에서도 사라지고 다시 보낼 수 있다
+  route('POST', '/requests/(r[0-9a-f]{12})/cancel', ({ th, params }) => {
+    const p = must(th);
+    const r = db.requests[params[0]];
+    if (!r || r.fromId !== p.id) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
+    if (r.state !== 'pending') throw E(409, 'decided', '이미 답한 요청은 취소할 수 없어요');
+    delete db.requests[params[0]];
+    store.save();
+    return [200, { cancelled: true }];
+  });
 
   function addBlock(p, targetId) {
     if (targetId === p.id) throw E(400, 'self', '나 자신은 차단할 수 없어요');

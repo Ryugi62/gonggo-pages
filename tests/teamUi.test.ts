@@ -145,3 +145,18 @@ describe('검수용 가짜 팀 API', () => {
     expect(() => new Function(readFileSync('tests/fixtures/teamMock.js', 'utf8'))).not.toThrow();
   });
 });
+
+describe('§51 7회차 검수(r19·r20·r21) 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('받은 요청 줄은 받은 요청이 있을 때만(분야 화면 한 과업)', () => {
+    expect(hub()).toContain('id="inbox-row" hidden');
+    expect(hub()).toContain('받은 요청 ${n}건이 있어요');
+  });
+  it('후보 화면 맨 위 제목, 카드에 분야 3D 이모지', () => {
+    expect(hub()).toContain('<h1 class="tm-title">팀원 찾기</h1>');
+    expect(hub()).toContain('FIELD_EMOJI');
+  });
+  it('답 전 요청은 취소할 수 있다(후보·보낸 요청)', () => { expect((hub().match(/client\.cancel\(/g) ?? []).length).toBeGreaterThanOrEqual(2); });
+  it('프로필 없음 화면에 3단계 안내', () => { expect(hub()).toContain('class="tm-steps"'); });
+  it('프로필 분야도 2열 격자', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toMatch(/#my-fields \{[^}]*grid-template-columns: 1fr 1fr/); });
+});

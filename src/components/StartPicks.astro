@@ -67,8 +67,8 @@ const door = appDoor().href;
   .sk { height: 320px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
   .bd.far { background: var(--card); color: var(--sub); }
-  .cards { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
-  .pick { padding: 24px 0 8px; border-top: 1px solid var(--line); }
+  .cards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+  .pick { padding: 20px 0 4px; border-top: 1px solid var(--line); }
   .pick:first-child { border-top: 0; padding-top: 8px; }
   .order { margin: 8px 0 0; }
   .again { margin-top: 16px; border-top: 1px solid var(--line); }
@@ -76,19 +76,21 @@ const door = appDoor().href;
   .head { display: flex; align-items: center; gap: 8px; }
   .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 700; }
   .bd.soon { background: var(--no-bg); color: var(--no-fg); }
-  .pick .t { font-size: 18px; line-height: 1.4; margin: 12px 0 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .pick .t { font-size: 17px; line-height: 1.4; margin: 8px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .cat { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .why { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .why { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .why li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.5; color: var(--sub); }
   .why li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
   .vd.ok { background: var(--ok-bg); color: var(--ok-fg); }
   .vd.unk { background: var(--warn-bg); color: var(--warn-fg); }
-  .elig { display: flex; align-items: flex-start; gap: 8px; margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
+  .elig { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
   .elig .vd { flex: none; }
-  .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .burden { margin: 8px 0 0; }
-  .acts { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+  .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .burden { margin: 4px 0 0; }
+  .acts { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+  .acts .frame { min-height: 48px; }
+  .acts .src { min-height: 48px; }
   .acts .frame { flex: 1; }
   .src { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
   @media (hover: hover) { .src:hover { color: var(--text); } }
@@ -146,18 +148,18 @@ const door = appDoor().href;
         li.id = `pick-${ol.children.length + 1}`;
         q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');   // 주최를 위쪽 줄로 합쳐 카드 한 줄 줄임(검수 r18)
         q('.t').textContent = c.title;
-        for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건') && !(r.listing.prize && s.startsWith('상금 최고'))).slice(0, 2)) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
+        for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건') && !s.startsWith('마감까지') && !(r.listing.prize && s.startsWith('상금 최고'))).slice(0, 1)) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
         // 자격 근거는 한 줄(배지+인용) — 인용이 너무 짧거나 「기타」로 끝나면 원문 자격 말머리로 정리
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         const quote = c.quote && c.quote.length >= 10 && !/기타$/.test(c.quote) ? c.quote : null;
         q('.eq').textContent = quote ?? (c.verdict === '맞음' ? `원문 자격: ${c.quote ?? '대학(원)생 포함'}` : '원문에서 나이·지역을 한 번 더 확인해 주세요');
-        q('.burden').textContent = `${c.burden} · ${c.burdenWhy}`;
+        q('.burden').textContent = c.burden;   // 카드는 짧게 — 근거(제출물 수준)는 준비 틀에서(검수 r19·r20·r21: 첫 화면에 카드 3장)
         const fr = q<HTMLAnchorElement>('.frame');
         const idx = ol.children.length + 1;
         fr.href = `${c.frameHref}&p=${idx}`;
         if (usage.framesOpened.includes(c.slug)) fr.textContent = '준비 틀 다시 보기';
-        else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) fr.textContent = '무료로 이 틀 보기';
+        else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) fr.textContent = '이 공고 틀 보기';
         else {
           // 무료를 다 썼으면 이름 그대로 토스 앱 문으로 바로 간다(검수 r10~r12 — 이름과 결과를 맞춤)
           fr.textContent = '토스 앱에서 틀 보기';

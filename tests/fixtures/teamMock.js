@@ -22,9 +22,10 @@
     if (p === '/recruit' && m === 'GET') return recruit ? j(200, { recruit }) : j(404, { error: { code: 'no_recruit', message: '없어요' } });
     if (p === '/recruit' && m === 'POST') { recruit = { needFields: body.needFields, title: body.title ?? '' }; try { sessionStorage.setItem('gk_mock_recruit', JSON.stringify(recruit)); } catch {} return j(200, { recruit }); }
     if (p === '/candidates') return j(200, { candidates: people, recruit });
-    if (p === '/requests' && m === 'POST') { const t = people.find((x) => x.id === body.toId); if (t) t.requestState = 'pending'; out.push({ id: 'r' + out.length, state: 'pending', message: '', needFields: recruit.needFields, createdAt: 3, peer: t }); return j(200, { id: 'r00000000ffff' }); }
+    if (p === '/requests' && m === 'POST') { const t = people.find((x) => x.id === body.toId); if (t) { t.requestState = 'pending'; t.requestId = 'r00000000ffff'; } out.push({ id: 'r' + out.length, state: 'pending', message: '', needFields: recruit.needFields, createdAt: 3, peer: t }); return j(200, { id: 'r00000000ffff' }); }
     if (p === '/requests') return j(200, { requests: u.includes('box=out') ? out : reqs });
     if (/\/requests\/.+\/accept/.test(p)) { reqs[0].state = 'accepted'; reqs[0].peer.chatUrl = 'https://open.kakao.com/o/peer9999'; return j(200, { state: 'accepted', peer: reqs[0].peer }); }
+    if (/\/requests\/.+\/cancel/.test(p)) { for (const x of people) if (x.requestId) { x.requestState = null; delete x.requestId; } out.length = 0; return j(200, { cancelled: true }); }
     if (/\/requests\/.+\/decline/.test(p)) { reqs[0].state = 'declined'; return j(200, { state: 'declined' }); }
     if (p === '/blocks' || p === '/reports') return j(200, { ok: true });
     return j(404, { error: { code: 'not_found', message: '없는 주소예요' } });

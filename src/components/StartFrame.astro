@@ -38,9 +38,7 @@ const { doorHref } = Astro.props;
     <img src="https://static.toss.im/3d-emojis/u1F381.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
     <p class="sub" id="lock-sub">토스 앱 공고콕에서 이 공고를 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
-    <button class="btn secondary block" id="copy-name" type="button">공고 이름 복사하기</button>
-    <p class="small copy-hint">복사한 이름을 토스 앱 공고콕 검색창에 붙여 넣으면 바로 찾아요.</p>
-    <a class="reopen" id="reopen" hidden>연 틀 다시 보기</a>
+    <p class="lock-acts"><button class="tm-textbtn" id="copy-name" type="button">공고 이름 복사하기</button><a class="reopen" id="reopen" hidden>연 틀 다시 보기</a></p>
     <div class="gain">
       <p class="gain-h">토스 앱 공고콕에서는</p>
       <ul>
@@ -112,14 +110,16 @@ const { doorHref } = Astro.props;
   .checks input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
   .checks input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .state { text-align: center; padding: 32px 0; }
-  .reopen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .reopen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; font-size: 15px; font-weight: 600; text-decoration: none; }
   .reopen[hidden] { display: none; }
-  #copy-name { margin-top: 24px; }
-  #copy-name[hidden], .copy-hint[hidden] { display: none; }
-  .copy-hint { margin: 8px 0 0; text-align: center; }
   #locked-bar .pc-note { display: none; text-align: center; margin: 8px 0 0; }
   @media (hover: hover) and (pointer: fine) { #locked-bar .pc-note { display: block; } }
-  .gain { margin: 24px 0 0; padding: 16px 20px; border-radius: 16px; background: var(--card); text-align: left; }
+  .gain { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; }   /* 회색 상자 대신 흰 바탕 목록(검수 r20) */
+  #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
+  .lock-acts { display: flex; justify-content: center; gap: 16px; margin: 16px 0 0; }
+  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--blue-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  @media (hover: hover) { .tm-textbtn:hover { text-decoration: underline; } }
+  .tm-textbtn[hidden] { display: none; }
   .gain-h { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
   .gain ul { margin: 0; padding: 0; list-style: none; }
   .gain li { position: relative; padding: 8px 0 8px 24px; font-size: 15px; line-height: 1.5; }
@@ -239,7 +239,7 @@ const { doorHref } = Astro.props;
         if (want) $('lock-sub').textContent = `토스 앱 공고콕에서 「${want.name}」을 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.`;
         // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16)
         if (want) $('copy-name').onclick = () => copy(want.name, '공고 이름을 복사했어요. 토스 앱에서 붙여 넣어 찾아보세요.');
-        else { $('copy-name').hidden = true; (document.querySelector('.copy-hint') as HTMLElement).hidden = true; }
+        else $('copy-name').hidden = true;
         const u = await store.get();
         const first = u.framesOpened[0];
         if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}`; a.hidden = false; }

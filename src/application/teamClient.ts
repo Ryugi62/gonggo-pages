@@ -57,6 +57,7 @@ export function createTeamClient(io: TeamIo) {
     requests: (box: 'in' | 'out') => call<{ requests: any[] }>('GET', `/requests?box=${box}`),
     accept: (id: string) => call<{ state: string; peer: any }>('POST', `/requests/${id}/accept`),
     decline: (id: string) => call<{ state: string }>('POST', `/requests/${id}/decline`),
+    cancel: (id: string) => call<{ cancelled: boolean }>('POST', `/requests/${id}/cancel`),
     block: (targetId: string) => call<{ blocked: boolean }>('POST', '/blocks', { targetId }),
     report: (targetId: string, reason: string, detail = '') => call<{ reported: boolean }>('POST', '/reports', { targetId, reason, detail }),
   };
