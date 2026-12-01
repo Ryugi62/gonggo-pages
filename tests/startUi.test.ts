@@ -97,3 +97,27 @@ describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
     expect(frame()).toContain('토스 앱 공고콕에서 이 공고를 찾으면');
   });
 });
+
+describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
+  const cond = () => readFileSync('src/components/StartConditions.astro', 'utf8');
+  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
+  it('조건 5/5: 지역 칩은 접힌 한 줄(details) 안 — 첫 화면 컨트롤 ≤8', () => {
+    expect(cond()).toMatch(/<details class="regions"[^>]*>[\s\S]*<summary/);
+    expect(cond()).toContain('name="region"');
+  });
+  it('추천 카드: 위쪽 줄에 상금이 있으면 「상금 최고」 이유 줄은 빼고, 주최는 위쪽 줄로 합친다', () => {
+    expect(picks()).toContain("!(r.listing.prize && s.startsWith('상금 최고'))");
+    expect(picks()).not.toContain('<p class="meta small"></p>');
+  });
+});
+
+describe('§50 7회차 — 6회차 검수(r16) 반영', () => {
+  it('추천 머리: 그림은 제목 줄 안(40px)으로 — 첫 화면에 카드 2장 버튼까지', () => {
+    const s = readFileSync('src/components/StartPicks.astro', 'utf8');
+    expect(s).toMatch(/<div class="titlerow"><img class="hero"[^>]*width="40"/);
+  });
+  it('잠김 화면: 공용 앱 링크로 연 뒤 바로 찾게 「공고 이름 복사하기」', () => {
+    const s = readFileSync('src/components/StartFrame.astro', 'utf8');
+    expect(s).toContain('id="copy-name"'); expect(s).toContain('공고 이름 복사하기');
+  });
+});

@@ -4,8 +4,7 @@ const door = appDoor().href;
 // SPEC v1.0 AC-41 — 추천 3개 카드: 제목·마감 D-n·맞는 이유·자격 근거(원문 인용)·준비 부담·「준비 틀 보기」·「원문 보기」.
 ---
 <div id="picks" data-door={door}>
-  <img class="hero" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="48" height="48" />
-  <h1 id="h1">지금 준비할 공고 3개</h1>
+  <div class="titlerow"><img class="hero" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="40" height="40" /><h1 id="h1">지금 준비할 공고 3개</h1></div>
   <div class="summary">
     <p class="sub" id="cond-line">&nbsp;</p>
     <a class="change" href="/start/">조건 바꾸기</a>
@@ -41,7 +40,6 @@ const door = appDoor().href;
   <li class="pick">
     <div class="head"><span class="bd"></span><span class="cat small"></span></div>
     <h2 class="t"></h2>
-    <p class="meta small"></p>
     <ul class="why"></ul>
     <p class="elig"><span class="vd"></span><span class="eq"></span></p>
     <p class="burden small"></p>
@@ -55,7 +53,9 @@ const door = appDoor().href;
 <style is:global>
   /* 템플릿 복제 뒤 스크립트가 만드는 이유 줄에도 붙게 전역 — /start/picks/에만 쓰인다 */
   #picks h1 { margin-top: 8px; }
-  #picks .hero { display: block; }
+  #picks .titlerow { display: flex; align-items: center; gap: 12px; }
+  #picks .titlerow h1 { margin: 0; }
+  #picks .hero { display: block; flex: none; }
   .free-chip { margin: 4px 0 0; color: var(--sub); }
   .free-chip[hidden], .widen[hidden], .pitch[hidden] { display: none; }
   .widen { margin: 16px 0 0; }
@@ -69,7 +69,7 @@ const door = appDoor().href;
   .bd.far { background: var(--card); color: var(--sub); }
   .cards { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
   .pick { padding: 24px 0 8px; border-top: 1px solid var(--line); }
-  .pick:first-child { border-top: 0; }
+  .pick:first-child { border-top: 0; padding-top: 8px; }
   .order { margin: 8px 0 0; }
   .again { margin-top: 16px; border-top: 1px solid var(--line); }
   .again .row { border-top: 0; }
@@ -77,9 +77,8 @@ const door = appDoor().href;
   .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 700; }
   .bd.soon { background: var(--no-bg); color: var(--no-fg); }
   .pick .t { font-size: 18px; line-height: 1.4; margin: 12px 0 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .meta { margin: 0; }
-  .cat { min-width: 0; }
-  .why { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .cat { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .why { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .why li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.5; color: var(--sub); }
   .why li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
@@ -145,10 +144,9 @@ const door = appDoor().href;
         const tone = /^D-(day|[0-7])$/.test(c.dday) ? 'soon' : (c.dday === '상시' || Number(c.dday.slice(2)) > 30) ? 'far' : '';
         if (tone) q('.bd').classList.add(tone);
         li.id = `pick-${ol.children.length + 1}`;
-        q('.cat').textContent = [r.listing.category, r.listing.prize].filter(Boolean).join(' · ');
+        q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');   // 주최를 위쪽 줄로 합쳐 카드 한 줄 줄임(검수 r18)
         q('.t').textContent = c.title;
-        q('.meta').textContent = r.listing.organizer ?? '';
-        for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건')).slice(0, 2)) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
+        for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건') && !(r.listing.prize && s.startsWith('상금 최고'))).slice(0, 2)) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
         // 자격 근거는 한 줄(배지+인용) — 인용이 너무 짧거나 「기타」로 끝나면 원문 자격 말머리로 정리
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');

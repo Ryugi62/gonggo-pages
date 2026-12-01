@@ -38,6 +38,8 @@ const { doorHref } = Astro.props;
     <img src="https://static.toss.im/3d-emojis/u1F381.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
     <p class="sub" id="lock-sub">토스 앱 공고콕에서 이 공고를 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
+    <button class="btn secondary block" id="copy-name" type="button">공고 이름 복사하기</button>
+    <p class="small copy-hint">복사한 이름을 토스 앱 공고콕 검색창에 붙여 넣으면 바로 찾아요.</p>
     <a class="reopen" id="reopen" hidden>연 틀 다시 보기</a>
     <div class="gain">
       <p class="gain-h">토스 앱 공고콕에서는</p>
@@ -112,6 +114,9 @@ const { doorHref } = Astro.props;
   .state { text-align: center; padding: 32px 0; }
   .reopen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
   .reopen[hidden] { display: none; }
+  #copy-name { margin-top: 24px; }
+  #copy-name[hidden], .copy-hint[hidden] { display: none; }
+  .copy-hint { margin: 8px 0 0; text-align: center; }
   #locked-bar .pc-note { display: none; text-align: center; margin: 8px 0 0; }
   @media (hover: hover) and (pointer: fine) { #locked-bar .pc-note { display: block; } }
   .gain { margin: 24px 0 0; padding: 16px 20px; border-radius: 16px; background: var(--card); text-align: left; }
@@ -232,6 +237,9 @@ const { doorHref } = Astro.props;
         $('locked').hidden = false; $('locked-bar').hidden = false;
         const want = pool.find((l) => l.slug === slug);
         if (want) $('lock-sub').textContent = `토스 앱 공고콕에서 「${want.name}」을 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.`;
+        // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16)
+        if (want) $('copy-name').onclick = () => copy(want.name, '공고 이름을 복사했어요. 토스 앱에서 붙여 넣어 찾아보세요.');
+        else { $('copy-name').hidden = true; (document.querySelector('.copy-hint') as HTMLElement).hidden = true; }
         const u = await store.get();
         const first = u.framesOpened[0];
         if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}`; a.hidden = false; }

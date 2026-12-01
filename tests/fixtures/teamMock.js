@@ -6,7 +6,7 @@
     { id: 'p00000000bbbb', nickname: '새벽개발자', fields: ['개발', '데이터'], awards: [{ title: 'AI 해커톤 장려', field: '개발', selfDeclared: true }], bio: '백엔드·AI 좋아해요', score: 6, why: ['필요 분야 일치: 개발', '자기기재 수상 1건'], requestState: null },
     { id: 'p00000000cccc', nickname: '픽셀', fields: ['디자인', '개발'], awards: [], bio: 'UI 디자인 3년·프론트 조금', score: 1, why: ['필요 분야 일치: 개발'], requestState: null },
   ];
-  let recruit = null; let reqs = [{ id: 'r00000000aaaa', state: 'pending', message: '', needFields: ['개발'], recruitTitle: '12월 해커톤', createdAt: 2, peer: { id: 'p00000000dddd', nickname: '영상쟁이', fields: ['영상'], awards: [], bio: '' } },
+  let recruit = (() => { try { return JSON.parse(sessionStorage.getItem('gk_mock_recruit') ?? 'null'); } catch { return null; } })(); /* 실제 서버처럼 새로고침·페이지 이동 뒤에도 모집을 기억 */ let reqs = [{ id: 'r00000000aaaa', state: 'pending', message: '', needFields: ['개발'], recruitTitle: '12월 해커톤', createdAt: 2, peer: { id: 'p00000000dddd', nickname: '영상쟁이', fields: ['영상'], awards: [], bio: '' } },
     { id: 'r00000000bbbb', state: 'accepted', message: '', needFields: ['기획'], recruitTitle: '', createdAt: 1, peer: { id: 'p00000000eeee', nickname: '발표왕', fields: ['발표'], awards: [], bio: '피칭 전문', chatUrl: 'https://open.kakao.com/o/peer5678' } }];
   const out = [];
   const j = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -20,7 +20,7 @@
     if (p === '/profile' && m === 'POST') return j(200, { id: me.id });
     if (p === '/profile' && m === 'DELETE') return j(200, { deleted: true });
     if (p === '/recruit' && m === 'GET') return recruit ? j(200, { recruit }) : j(404, { error: { code: 'no_recruit', message: '없어요' } });
-    if (p === '/recruit' && m === 'POST') { recruit = { needFields: body.needFields, title: body.title ?? '' }; return j(200, { recruit }); }
+    if (p === '/recruit' && m === 'POST') { recruit = { needFields: body.needFields, title: body.title ?? '' }; try { sessionStorage.setItem('gk_mock_recruit', JSON.stringify(recruit)); } catch {} return j(200, { recruit }); }
     if (p === '/candidates') return j(200, { candidates: people, recruit });
     if (p === '/requests' && m === 'POST') { const t = people.find((x) => x.id === body.toId); if (t) t.requestState = 'pending'; out.push({ id: 'r' + out.length, state: 'pending', message: '', needFields: recruit.needFields, createdAt: 3, peer: t }); return j(200, { id: 'r00000000ffff' }); }
     if (p === '/requests') return j(200, { requests: u.includes('box=out') ? out : reqs });

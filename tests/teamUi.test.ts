@@ -119,3 +119,29 @@ describe('§51 배포 설정 계약', () => {
     expect(JSON.parse(readFileSync('deploy/api/package.json', 'utf8')).dependencies).toBeUndefined();
   });
 });
+
+describe('§51 6회차 검수(r18) 반영', () => {
+  it('「차단·신고」는 강조 파랑이 아니라 보조 회색', () => {
+    expect(readFileSync('src/components/TeamShared.astro', 'utf8') + readFileSync('src/components/TeamHub.astro', 'utf8')).toMatch(/\.tm-more-btn \{[^}]*color: var\(--sub\)/);
+  });
+  it('삭제 문구에 화면에 없는 말(모집)을 쓰지 않는다', () => {
+    expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).not.toContain('프로필·모집·');
+  });
+});
+
+describe('§51 6회차 검수(r16) 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('후보 카드: 칩·수상과 같은 말을 하는 이유 줄은 빼고, 차단·신고는 머리 줄 「⋯」 버튼(자리 고정)', () => {
+    expect(hub()).toContain("!/^(필요 분야 일치|자기기재 수상)/.test(w)");
+    expect(hub()).toMatch(/<div class="tm-head">[^\n]*tm-more-btn[^\n]*aria-label="차단·신고"/);
+  });
+  it('카드 사이는 얇은 선', () => { expect(hub()).toMatch(/\.tm-card \{[^}]*border-top: 1px solid var\(--line\)/); });
+  it('필요 분야 고르기는 2열 격자(8개가 첫 화면에)', () => { expect(hub()).toMatch(/#need-opts \{[^}]*grid-template-columns: 1fr 1fr/); });
+  it('탭을 바꾸면 안내(토스트)를 닫는다', () => { const s = hub(); const i = s.indexOf('const tab = '); expect(s.slice(i, i + 200)).toContain("$('toast').hidden = true"); });
+});
+
+describe('검수용 가짜 팀 API', () => {
+  it('문법이 깨지지 않는다(깨지면 검수 조작이 전부 404·코드 오류로 보인다 — 12/02 실측)', () => {
+    expect(() => new Function(readFileSync('tests/fixtures/teamMock.js', 'utf8'))).not.toThrow();
+  });
+});

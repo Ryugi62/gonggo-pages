@@ -54,13 +54,13 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <div class="opts" role="radiogroup" aria-label="참여 방식">
       {MODES.map((m) => <label class="opt"><span class="ot"><b>{m}</b><span>{m === '온라인만' ? '대면 심사·행사가 있는 공고는 빼요' : '오프라인 본선·행사도 괜찮아요'}</span></span><input type="radio" name="mode" value={m} /></label>)}
     </div>
-    <fieldset class="regions">
-      <legend>사는 지역 <em>(선택)</em></legend>
-      <div class="rgrid">
+    <details class="regions" id="regions">
+      <summary><span class="rs-l">사는 지역 <em>(선택)</em></span><span class="rs-v" id="region-val">상관없음</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="rgrid" role="radiogroup" aria-label="사는 지역">
         <label class="rchip"><input type="radio" name="region" value="" checked /><span>상관없음</span></label>
         {REGIONS.map((r) => <label class="rchip"><input type="radio" name="region" value={r} /><span>{r}</span></label>)}
       </div>
-    </fieldset>
+    </details>
   </form>
 
   <p class="small privacy">고른 값은 이 기기에만 저장돼요.</p>
@@ -96,8 +96,15 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
   .age em { font-style: normal; font-weight: 400; color: var(--muted); }
   .age input, .age select { width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 17px; padding: 0 16px; font-family: inherit; }
   .privacy { margin-top: 24px; }
-  .regions { border: 0; padding: 0; margin: 24px 0 0; }
-  .regions legend { font-weight: 600; font-size: 15px; color: var(--sub); margin-bottom: 8px; padding: 0; }
+  /* 지역은 접힌 한 줄 — 5단계 첫 화면 컨트롤을 20개에서 3개로(검수 r16·r18). 자격(지역 거주 공고)에 쓰여 단계는 그대로 둔다 */
+  .regions { margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .regions summary { display: flex; align-items: center; gap: 8px; min-height: 56px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; color: var(--sub); }
+  .regions summary::-webkit-details-marker { display: none; }
+  .regions .rs-l { flex: 1; }
+  .regions .rs-v { color: var(--text); }
+  .regions summary svg { flex: none; transition: transform .15s ease; }
+  .regions[open] summary svg { transform: rotate(180deg); }
+  .regions .rgrid { padding-bottom: 8px; }
   .regions em { font-style: normal; font-weight: 400; color: var(--muted); }
   .rgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .rchip { position: relative; }
@@ -129,6 +136,9 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
   if (a.mode) check('mode', a.mode);
   $<HTMLInputElement>('age').value = a.age ?? '';
   check('region', a.region ?? '');
+  const paintRegion = () => { $('region-val').textContent = (document.querySelector('input[name="region"]:checked') as HTMLInputElement | null)?.value || '상관없음'; };
+  paintRegion();
+  document.querySelectorAll('input[name="region"]').forEach((el) => el.addEventListener('change', paintRegion));
 
   let i = Math.max(0, Math.min(steps.length - 1, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1) || 0);
   // 앞 질문이 비어 있으면 그 질문부터
