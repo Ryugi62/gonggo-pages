@@ -61,18 +61,21 @@ await register(a, '기획자', '기획', 'https://open.kakao.com/o/e2ePlan1');
 await a.waitForSelector('#need:not([hidden])');
 check('A 분야 고르기 전 「후보 보기」 비활성', await a.locator('#cta').isDisabled());
 await a.locator('input[name="need"][value="개발"]').check();
+await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/1-need.png` });
 await a.click('#cta');
 await a.waitForSelector('#cands:not([hidden])');
 check('후보에 개발왕이 보인다', (await a.locator('#cands').textContent())!.includes('개발왕'));
 check('후보 화면 어디에도 오픈채팅 링크가 없다(수락 전)', !(await a.content()).includes('e2eDev1'));
 check('자기기재 수상 표시', (await a.locator('#cands').textContent())!.includes('직접 적음'));
+await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/2-cands.png` });
 
 // A: 요청
 await a.locator('#cands .tm-main').first().click();
 await a.waitForFunction(() => document.getElementById('toast')!.textContent!.includes('요청을 보냈어요'));
 check('요청 뒤 카드: 상태 「요청했어요」 + 「요청 취소」 버튼', ((await a.locator('#cands .tm-st').first().textContent()) ?? '').startsWith('요청했어요') && (await a.locator('#cands .tm-main').first().textContent()) === '요청 취소');
+await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/3-requested.png` });
 
 // C: 요청함에서 수락(C는 모집이 없어도 요청함이 열린다)
@@ -81,10 +84,12 @@ await c.waitForSelector('#inbox:not([hidden])');
 check('C 받은 요청에 기획자', (await c.locator('#inbox').textContent())!.includes('기획자'));
 check('수락 전 C 화면에도 링크 없음', !(await c.content()).includes('e2ePlan1'));
 check('탭 배지에 받은 요청 1', (await c.locator('#req-count').textContent()) === '1');
+await c.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await c.screenshot({ path: `${out}/4-inbox.png` });
 await c.getByRole('button', { name: '수락하기' }).click();
 await c.waitForSelector('#inbox .tm-chat');
 check('수락 뒤 C에게 기획자 링크', (await c.locator('#inbox .tm-chat').getAttribute('href')) === 'https://open.kakao.com/o/e2ePlan1');
+await c.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await c.screenshot({ path: `${out}/5-accepted.png` });
 
 // A: 보낸 요청에서 링크
@@ -100,10 +105,12 @@ await a.waitForSelector('#cands:not([hidden])');
 await a.locator('#cands .tm-more-btn').first().click();
 check('차단·신고 시트가 열린다', await a.locator('#sheet').isVisible());
 await a.waitForTimeout(400); // 시트 올라오는 애니메이션(0.2초)이 끝난 뒤 찍는다
+await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/6-sheet.png` });
 await a.click('#do-block');
 await a.waitForSelector('#cands-empty:not([hidden])');
 check('차단 뒤 후보가 비고 빈 상태', true);
+await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await a.screenshot({ path: `${out}/7-empty.png` });
 
 // C: 삭제 → 빈 상태, 다시 조회하면 프로필 없음
@@ -112,10 +119,12 @@ await c.waitForSelector('#danger:not([hidden])');
 await c.click('#del-ask');
 await c.waitForTimeout(400);
 check('삭제는 한 번 더 확인', await c.locator('#del-sheet').isVisible());
+await c.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await c.screenshot({ path: `${out}/8-delete.png` });
 await c.click('#del-yes');
 await c.waitForURL('**/team/');
 await c.waitForSelector('#no-profile:not([hidden])');
+await c.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {}); // 그림이 다 뜬 뒤 찍는다
 await c.screenshot({ path: `${out}/9-no-profile.png` });
 check('삭제 뒤 /team/ 은 프로필 만들기 빈 상태', true);
 

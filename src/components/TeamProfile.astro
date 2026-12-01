@@ -60,7 +60,7 @@ import TeamShared from './TeamShared.astro';
 
     <section class="tm-danger" id="danger" hidden>
       <h2>프로필 삭제</h2>
-      <p class="sub">삭제하면 프로필·필요 분야·주고받은 요청이 바로 지워지고 되돌릴 수 없어요.</p>
+      <p class="sub">지운 프로필은 되돌릴 수 없어요.</p>
       <button class="tm-link tm-danger-text" id="del-ask" type="button">프로필 삭제하기</button>
     </section>
   </form>
@@ -173,7 +173,7 @@ import TeamShared from './TeamShared.astro';
     if (profileProblem(v)) { touched = true; paint(); return; }
     const b = $<HTMLButtonElement>('save'); b.disabled = true; b.textContent = '저장하는 중…';
     const r = await client.saveProfile(v);
-    if (r.ok) { location.href = '/team/'; return; }
+    if (r.ok) { location.href = '/team/?saved=1'; return; }
     b.textContent = existing ? '저장하기' : '등록하기'; paint();
     toast(r.message);
   });

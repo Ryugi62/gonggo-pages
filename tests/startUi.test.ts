@@ -29,10 +29,9 @@ describe('§50 검수 2회차 반영 규칙', () => {
     expect(src('StartPicks.astro')).toContain("'이 공고 틀 보기'");
     expect(src('StartPicks.astro')).not.toContain('무료로 이 틀 보기');
   });
-  it('준비 틀 사용법은 제목 아래 한 줄, 「추천으로」는 스크롤해도 남는다', () => {
+  it('준비 틀 사용법은 제목 아래 한 줄(「추천으로」 고정은 9회차 검수에서 풂 — 상단바와 두 겹 27% 덮음)', () => {
     const s = src('StartFrame.astro');
     expect(s).toContain('class="howto"');
-    expect(s).toMatch(/\.topline \{ position: sticky;/);
   });
 });
 
@@ -151,5 +150,14 @@ describe('§50 9회차 — 8회차 검수(r22·r23·r24) 반영', () => {
   });
   it('잠김 그래픽은 자물쇠(선물 상자는 「다 썼어요」와 뜻이 반대)', () => {
     expect(frame()).toContain('u1F512.png'); expect(frame()).not.toContain('u1F381.png');
+  });
+});
+
+describe('§50 10회차 — 9회차 검수 반영', () => {
+  it('준비 틀 위 고정은 사이트 상단바 하나만(「추천으로」 줄은 고정 풂)', () => {
+    expect(readFileSync('src/components/StartFrame.astro', 'utf8')).not.toMatch(/\.topline \{[^}]*position: sticky/);
+  });
+  it('D-n 배지 색은 두 가지(임박 빨강·그 밖 파랑) — 이유 안 보이는 회색 없음', () => {
+    expect(readFileSync('src/components/StartPicks.astro', 'utf8')).not.toContain("'far'");
   });
 });

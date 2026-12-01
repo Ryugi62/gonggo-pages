@@ -187,3 +187,23 @@ describe('§51 9회차 — 8회차 검수(r22) 반영', () => {
     expect(readFileSync('src/components/TeamHub.astro', 'utf8')).not.toContain('id="need-title"');
   });
 });
+
+describe('§51 10회차 — 9회차 검수(gk9a·gk9b·gk9c) 반영', () => {
+  const hub = () => readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('후보 카드: 상태·주 버튼을 이름 줄로(첫 화면에 후보 3명), 분야 태그는 회색 배지', () => {
+    expect(hub()).toMatch(/<div class="tm-head">[^\n]*class="btn secondary tm-main"[^\n]*tm-more-btn/);
+    expect(hub()).toMatch(/\.tm-chip \{[^}]*background: var\(--card\)/);
+  });
+  it('프로필 저장 뒤 팀 화면에서 「저장했어요」 알림', () => {
+    expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain("location.href = '/team/?saved=1'");
+    expect(hub()).toContain('프로필을 저장했어요');
+  });
+  it('삭제 문장은 확인 시트에만(본문과 반복 금지)', () => {
+    const s = readFileSync('src/components/TeamProfile.astro', 'utf8');
+    expect((s.match(/주고받은 요청이 바로 지워지고/g) ?? []).length).toBe(1);
+  });
+});
+
+describe('§51 10회차 — 받은 요청 수락·거절 한 줄', () => {
+  it('받은 요청은 거절하기·수락하기가 같은 줄', () => { expect(readFileSync('src/components/TeamHub.astro', 'utf8')).toContain("q('.tm-acts').append(no, yes)"); });
+});

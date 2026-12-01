@@ -73,7 +73,6 @@ const door = appDoor().href;
   .change { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
   .sk { height: 320px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
-  .bd.far { background: var(--card); color: var(--sub); }
   .cards { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
   .pick { padding: 20px 0 4px; border-top: 1px solid var(--line); }
   .pick:first-child { border-top: 0; padding-top: 8px; }
@@ -176,7 +175,7 @@ const door = appDoor().href;
         const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
         const q = <T extends HTMLElement>(s: string) => li.querySelector(s) as T;
         q('.bd').textContent = c.dday;
-        const tone = /^D-(day|[0-7])$/.test(c.dday) ? 'soon' : (c.dday === '상시' || Number(c.dday.slice(2)) > 30) ? 'far' : '';
+        const tone = /^D-(day|[0-7])$/.test(c.dday) ? 'soon' : '';   // 임박(7일 이내)만 빨강, 나머지는 파랑 한 가지(검수 gk9a)
         if (tone) q('.bd').classList.add(tone);
         li.id = `pick-${ol.children.length + 1}`;
         q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');   // 주최를 위쪽 줄로 합쳐 카드 한 줄 줄임(검수 r18)

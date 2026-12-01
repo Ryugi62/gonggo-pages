@@ -80,7 +80,7 @@ import TeamShared from './TeamShared.astro';
 
 <template id="person-tpl">
   <li class="tm-card">
-    <div class="tm-head"><span class="tm-who"><img class="tm-ava" alt="" width="40" height="40" /><b class="tm-nick"></b></span><span class="tm-st small"></span><button class="tm-more-btn" type="button" aria-label="차단·신고"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
+    <div class="tm-head"><span class="tm-who"><img class="tm-ava" alt="" width="40" height="40" /><span class="tm-nm"><b class="tm-nick"></b><span class="tm-st small"></span></span></span><button class="btn secondary tm-main" type="button"></button><button class="tm-more-btn" type="button" aria-label="차단·신고"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button></div>
     <p class="tm-chips"></p>
     <ul class="tm-awards"></ul>
     <p class="tm-bio"></p>
@@ -88,7 +88,6 @@ import TeamShared from './TeamShared.astro';
     <ul class="tm-why"></ul>
     <p class="tm-link-box" hidden><a class="btn secondary block tm-chat" target="_blank" rel="noopener noreferrer">오픈채팅으로 이동</a><span class="small">오픈채팅 링크는 수락한 두 분만 볼 수 있어요</span></p>
     <div class="tm-acts">
-      <button class="btn secondary tm-main" type="button"></button>
       <button class="tm-sub" type="button" hidden></button>
     </div>
   </li>
@@ -127,7 +126,16 @@ import TeamShared from './TeamShared.astro';
   .tm-card { padding: 20px 0 8px; border-top: 1px solid var(--line); }
   .tm-more-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--sub); cursor: pointer; }
   @media (hover: hover) { .tm-more-btn:hover { background: var(--card); } }
-  .tm-head .tm-st { margin-left: auto; }
+  /* 이름 줄에 상태·주 버튼 — 카드가 짧아져 첫 화면에 후보 3명(검수 gk9a·gk9b·gk9c) */
+  .tm-who { flex: 1; }
+  .tm-nm { display: flex; flex-direction: column; min-width: 0; }
+  .tm-nm .tm-st { color: var(--sub); }
+  .tm-nm .tm-st:empty { display: none; }
+  .tm-head .tm-main { flex: none; min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .tm-head .tm-main[hidden] { display: none; }
+  .tm-acts:not(:has(.tm-sub:not([hidden]))) { display: none; }
+  .tm-card .tm-chips { margin-top: 8px; }
+  .tm-card .tm-awards { margin-top: 8px; }
   #need-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   #need-opts .tm-opt { min-height: 56px; padding: 12px; }
   #need-opts .tm-ot b { font-size: 16px; }
@@ -136,7 +144,7 @@ import TeamShared from './TeamShared.astro';
   .tm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .tm-nick { font-size: 18px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tm-chips { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tm-chip { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 600; }
+  .tm-chip { display: inline-block; padding: 4px 10px; border-radius: 8px; background: var(--card); color: var(--sub); font-size: 13px; font-weight: 600; }   /* 회색 배지 — 버튼(연파랑)과 구분(검수 gk9c) */
   .tm-awards, .tm-why { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
   .tm-awards li { font-size: 15px; line-height: 1.5; }
   .tm-awards li span { color: var(--muted); font-size: 13px; }
@@ -273,6 +281,7 @@ import TeamShared from './TeamShared.astro';
       const yes = q<HTMLButtonElement>('.tm-main'), no = q<HTMLButtonElement>('.tm-sub');
       if (r.state === 'pending') {
         yes.textContent = '수락하기'; no.textContent = '거절하기'; no.hidden = false;
+        q('.tm-acts').append(no, yes);   // 수락·거절은 한 줄에 나란히(이름 줄에서 내림)
         const decide = async (ok: boolean) => { yes.disabled = no.disabled = true; const s = ok ? await client.accept(r.id) : await client.decline(r.id); if (s.ok) { toast(ok ? '수락했어요. 이제 오픈채팅 링크가 보여요' : '거절했어요'); loadReqs(); } else { yes.disabled = no.disabled = false; toast(s.message); } };
         yes.onclick = () => decide(true); no.onclick = () => decide(false);
       } else yes.hidden = true;
@@ -379,6 +388,7 @@ import TeamShared from './TeamShared.astro';
     const r = await client.myRecruit();
     if (!r.ok) return fail(r.message, start);
     hasProfile = true; recruit = r.data;
+    if (new URLSearchParams(location.search).get('saved')) { history.replaceState({}, '', location.pathname + location.hash); toast('프로필을 저장했어요'); }   // 저장 결과를 알린다(검수 gk9b)
     route();
   }
   start();

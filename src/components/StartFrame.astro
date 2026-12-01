@@ -76,7 +76,7 @@ const { doorHref } = Astro.props;
 <style is:global>
   /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
   #frame { padding-bottom: 184px; }
-  .topline { position: sticky; top: 56px; z-index: 20; min-height: 44px; display: flex; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .topline { min-height: 44px; display: flex; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
   .howto { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
   .badge-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
