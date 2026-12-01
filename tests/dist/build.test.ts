@@ -17,7 +17,7 @@ const detail = html.filter((f) => f.startsWith('dist/g/'));
 // §12 Pro 4장(AWS 빌드에만)은 sitemap 밖 · 운영자 고지 허용
 const proFiles = PRO_PAGES.map((p) => `dist${p}index.html`);
 // 읽는 법 화면(/g/<slug>/read/, SPEC §30)은 noindex라 sitemap에 넣지 않는다
-const sitePages = html.filter((f) => !proFiles.includes(f) && !/^dist\/g\/[^/]+\/read\//.test(f) && !/^dist\/c\/[^/]+\/(filter|cal)\//.test(f)); // §43·§44 필터·구독 페이지는 noindex
+const sitePages = html.filter((f) => !proFiles.includes(f) && !/^dist\/g\/[^/]+\/read\//.test(f) && !/^dist\/c\/[^/]+\/(filter|cal)\//.test(f) && !/^dist\/start\/(picks|frame)\//.test(f)); // §43·§44 필터·구독 페이지·SPEC v1.0 추천·준비 틀은 noindex
 const data = JSON.parse(readFileSync('data/listings.json', 'utf8'));
 
 describe('AC-10 상세 페이지', () => {

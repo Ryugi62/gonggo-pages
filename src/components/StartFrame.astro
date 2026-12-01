@@ -1,0 +1,222 @@
+---
+// SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 「내 AI로 가져가기」·「틀만 복사」,
+// 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
+import { NO_GHOSTWRITING } from '../application/startFlow.ts';
+interface Props { doorHref: string }
+const { doorHref } = Astro.props;
+---
+<div id="frame">
+  <div class="topline"><a class="back" href="/start/picks/" id="back">추천으로</a></div>
+
+  <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div></div>
+
+  <article id="body" hidden>
+    <span class="src-badge" id="src-badge"></span>
+    <h1 id="title"></h1>
+    <a class="orig" id="orig" target="_blank" rel="noopener">원문 공고 보기</a>
+
+    <section aria-labelledby="h-crit">
+      <h2 id="h-crit">평가항목과 필요한 증거</h2>
+      <p class="sub" id="crit-sub"></p>
+      <ol class="crit" id="crit"></ol>
+      <p class="small" id="process" hidden></p>
+    </section>
+
+    <section aria-labelledby="h-outline">
+      <h2 id="h-outline">목차</h2>
+      <ol class="outline" id="outline"></ol>
+    </section>
+
+    <section aria-labelledby="h-check">
+      <h2 id="h-check">제출 전 점검표</h2>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </article>
+
+  <section id="locked" class="state" hidden>
+    <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
+    <h2 id="lock-title">무료 체험 1개를 다 썼어요</h2>
+    <p class="sub">이미 연 틀은 언제든 다시 볼 수 있어요. 더 많은 공고의 틀은 토스 앱의 공고콕에서 이어서 볼 수 있어요.</p>
+    <a class="btn secondary block" href="/start/picks/">추천으로 돌아가기</a>
+  </section>
+
+  <section id="missing" class="state" hidden>
+    <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
+    <h2>이 공고는 마감됐거나 목록에 없어요</h2>
+    <p class="sub">추천에서 다른 공고를 골라 주세요.</p>
+  </section>
+
+  <section id="err" class="state" role="alert" hidden>
+    <h2>준비 틀을 불러오지 못했어요</h2>
+    <p class="sub">인터넷 연결을 확인하고 다시 불러와 주세요.</p>
+    <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
+  </section>
+</div>
+
+<div class="cta-bar frame-bar" id="bar" hidden>
+  <p class="nogw" id="nogw">{NO_GHOSTWRITING}</p>
+  <div class="bar-acts">
+    <button class="cta" id="copy-ai" type="button">내 AI로 가져가기</button>
+    <button class="copy-md" id="copy-md" type="button">틀만 복사</button>
+  </div>
+</div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 공고콕 열기</a></div>
+<div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<style>
+  #frame { padding-bottom: 180px; }
+  .topline { min-height: 48px; display: flex; align-items: center; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
+  .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
+  .s1 { height: 32px; width: 60%; } .s2 { height: 240px; } .s3 { height: 160px; }
+  @keyframes pulse { 50% { opacity: .5; } }
+  .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok-fg); }
+  .src-badge.default { background: var(--warn-bg); color: var(--warn-fg); }
+  #title { font-size: 22px; margin-top: 12px; }
+  .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  #body section { margin-top: 32px; }
+  #body h2 { margin-bottom: 4px; }
+  #body h2 + .sub { margin-bottom: 8px; font-size: 14px; }
+  .crit { list-style: none; margin: 12px 0 0; padding: 0; }
+  .crit > li { padding: 16px 0; border-top: 1px solid var(--line); }
+  .crit > li:first-child { border-top: 0; }
+  .ch { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .ch b { font-size: 17px; }
+  .w { flex: none; font-size: 15px; font-weight: 700; color: var(--blue-text); }
+  .ev { list-style: none; margin: 8px 0 0; padding: 0; }
+  .ev li { position: relative; padding-left: 20px; font-size: 15px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
+  .ev li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
+  .outline { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: none; }
+  .outline li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  .outline li:first-child { border-top: 0; }
+  .checks { list-style: none; margin: 12px 0 0; padding: 0; }
+  .checks label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; min-height: 48px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px; line-height: 1.5; }
+  .checks li:first-child label { border-top: 0; }
+  .checks input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--btn); }
+  .checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+  .state { text-align: center; padding: 32px 0; }
+  .state img { display: block; margin: 0 auto 16px; }
+  .state h2 { margin-bottom: 8px; }
+  .state .btn { margin-top: 12px; }
+  .state .btn { margin-top: 24px; }
+  .frame-bar { padding-top: 16px; background: var(--bg); border-top: 1px solid var(--line); }
+  .frame-bar[hidden] { display: none; }
+  .nogw { max-width: 680px; margin: 0 auto 12px; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .bar-acts { display: grid; grid-template-columns: 1fr auto; gap: 8px; max-width: 680px; margin: 0 auto; }
+  .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+  .copy-md { min-height: 56px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--blue-weak); color: var(--blue-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .cta:active, .copy-md:active, .btn:active { transform: scale(0.98); }
+  @media (hover: hover) { .copy-md:hover { background: var(--card-hover); } .cta:hover { filter: brightness(1.08); } }
+  #locked-bar[hidden], #missing-bar[hidden] { display: none; }
+  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: #333d4b; color: #fff; font-size: 15px; text-align: center; z-index: 40; }
+  .toast[hidden] { display: none; }
+</style>
+
+<script>
+  import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const slug = new URLSearchParams(location.search).get('g') ?? '';
+  const today = kstToday();
+  const UKEY = 'gk_usage';
+  const store: UsageStore = {
+    get: async () => { try { return parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)); } catch { return parseUsage(null, today.slice(0, 7)); } },
+    set: async (u) => { try { localStorage.setItem(UKEY, JSON.stringify(u)); } catch { /* 저장 실패해도 보기는 된다 */ } },
+  };
+  let frame: PrepFrame | null = null;
+  // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
+  if (document.referrer.includes('/start/picks/')) $('back').addEventListener('click', (e) => { e.preventDefault(); history.back(); });
+
+  function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }
+
+  function render(f: PrepFrame) {
+    frame = f;
+    const badge = $('src-badge');
+    badge.textContent = frameSourceLabel(f.source);
+    badge.classList.toggle('default', f.source !== '공식');
+    $('title').textContent = f.title;
+    $<HTMLAnchorElement>('orig').href = f.url;
+    $('crit-sub').textContent = f.source === '공식' ? '배점이 큰 항목부터 준비하세요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.';
+    const crit = $('crit');
+    crit.replaceChildren();
+    for (const c of f.criteria) {
+      const item = document.createElement('li');
+      const head = document.createElement('div');
+      head.className = 'ch';
+      const b = document.createElement('b');
+      b.textContent = c.name;
+      head.append(b);
+      if (c.weight !== null) { const w = document.createElement('span'); w.className = 'w'; w.textContent = `${c.weight}점`; head.append(w); }
+      const ev = document.createElement('ul');
+      ev.className = 'ev';
+      c.evidence.forEach((e) => ev.append(li(e)));
+      item.append(head, ev);
+      crit.append(item);
+    }
+    if (f.process.length) { $('process').hidden = false; $('process').textContent = `심사 방식: ${f.process.join(' · ')}`; }
+    const outline = $('outline');
+    outline.replaceChildren(...f.outline.map(li));
+    const checks = $('checks');
+    checks.replaceChildren();
+    f.checklist.forEach((t) => {
+      const item = document.createElement('li');
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      const span = document.createElement('span');
+      span.textContent = t;
+      label.append(box, span);
+      item.append(label);
+      checks.append(item);
+    });
+    $('body').hidden = false;
+    $('bar').hidden = false;
+  }
+
+  async function load() {
+    $('err').hidden = true;
+    $('skeleton').hidden = false;
+    try {
+      const r = await fetch('/start/pool.json');
+      if (!r.ok) throw new Error(String(r.status));
+      const pool = decodePool(await r.json());
+      const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
+      const res = await openFrame(src, store, slug, today, 'free');
+      $('skeleton').hidden = true;
+      if (res.kind === 'opened') render(res.frame);
+      else if (res.kind === 'locked') { $('locked').hidden = false; $('locked-bar').hidden = false; }
+      else { $('missing').hidden = false; $('missing-bar').hidden = false; }
+    } catch {
+      $('skeleton').hidden = true;
+      $('err').hidden = false;
+    }
+  }
+
+  let timer = 0;
+  function toast(msg: string) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (t.hidden = true), 2400);
+  }
+  async function copy(text: string, msg: string) {
+    try { await navigator.clipboard.writeText(text); toast(msg); return; } catch { /* 아래 대체 */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    toast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
+  }
+  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. ChatGPT·Claude 같은 내 AI 대화창에 붙여 넣으세요.'));
+  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), '준비 틀을 복사했어요.'));
+  $('retry').addEventListener('click', load);
+  load();
+</script>

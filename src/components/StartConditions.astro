@@ -1,0 +1,165 @@
+---
+// SPEC v1.0 AC-40 — 내 조건: 한 화면 한 질문(5단계), 하단 고정 「다음」, 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만.
+import { START_STEPS, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS } from '../application/startFlow.ts';
+const FIELD_SUB: Record<string, string> = { '인문·사회': '문학·정책·교육·관광', 상경: '창업·금융·마케팅', 이공: '개발·AI·환경·안전', 예체능: '디자인·영상·음악·미술', 무관: '주제 상관없이 볼게요' };
+const STATUS_SUB: Record<string, string> = { 대학생: '대학(원) 재학·휴학 중', '졸업·취준': '졸업했거나 취업 준비 중', 예비창업: '사업자 등록 전, 창업 준비 중' };
+const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해커톤', 경력: '이력서·포트폴리오에 쓸 경험', '창업 자금': '지원사업·창업 대회', 해외: '해외·국제 대회' };
+---
+<div id="start" data-steps={START_STEPS.length}>
+  <div class="topline">
+    <button class="back" id="back" type="button">이전</button>
+    <p class="small" id="progress" aria-live="polite">1 / {START_STEPS.length}</p>
+  </div>
+
+  <form class="step" data-step="status" onsubmit="return false">
+    <h1>{START_STEPS[0].title}</h1>
+    <p class="sub">{START_STEPS[0].sub}</p>
+    <div class="opts" role="radiogroup" aria-label="지금 상황">
+      {STATUSES.map((s) => <label class="opt"><input type="radio" name="status" value={s} /><span class="ot"><b>{s}</b><span>{STATUS_SUB[s]}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+    </div>
+    <label class="age">
+      <span>만 나이 <em>(선택)</em></span>
+      <input id="age" type="number" inputmode="numeric" min="14" max="99" placeholder="예: 23" />
+    </label>
+  </form>
+
+  <form class="step" data-step="field" hidden onsubmit="return false">
+    <h1>{START_STEPS[1].title}</h1>
+    <p class="sub">{START_STEPS[1].sub}</p>
+    <div class="opts" role="radiogroup" aria-label="전공 계열">
+      {FIELDS.map((f) => <label class="opt"><input type="radio" name="field" value={f} /><span class="ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+    </div>
+  </form>
+
+  <form class="step" data-step="goals" hidden onsubmit="return false">
+    <h1>{START_STEPS[2].title}</h1>
+    <p class="sub">{START_STEPS[2].sub}</p>
+    <div class="opts" aria-label="얻고 싶은 것">
+      {GOALS.map((g) => <label class="opt multi"><input type="checkbox" name="goals" value={g} /><span class="ot"><b>{g}</b><span>{GOAL_SUB[g]}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+    </div>
+  </form>
+
+  <form class="step" data-step="hours" hidden onsubmit="return false">
+    <h1>{START_STEPS[3].title}</h1>
+    <p class="sub">{START_STEPS[3].sub}</p>
+    <div class="opts" role="radiogroup" aria-label="주당 시간">
+      {HOURS.map((h) => <label class="opt"><input type="radio" name="hours" value={String(h.value)} /><span class="ot"><b>{h.label}</b></span><span class="mk" aria-hidden="true"></span></label>)}
+    </div>
+  </form>
+
+  <form class="step" data-step="place" hidden onsubmit="return false">
+    <h1>{START_STEPS[4].title}</h1>
+    <p class="sub">{START_STEPS[4].sub}</p>
+    <div class="opts" role="radiogroup" aria-label="참여 방식">
+      {MODES.map((m) => <label class="opt"><input type="radio" name="mode" value={m} /><span class="ot"><b>{m}</b><span>{m === '온라인만' ? '대면 심사·행사가 있는 공고는 빼요' : '오프라인 본선·행사도 괜찮아요'}</span></span><span class="mk" aria-hidden="true"></span></label>)}
+    </div>
+    <label class="age">
+      <span>사는 지역 <em>(선택)</em></span>
+      <select id="region">
+        <option value="">선택 안 함</option>
+        {REGIONS.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </label>
+  </form>
+
+  <p class="small privacy">고른 값은 이 기기에만 저장돼요.</p>
+</div>
+<div class="cta-bar"><button class="cta" id="next" type="button" disabled>다음</button></div>
+
+<style>
+  #start { padding-bottom: 96px; }
+  .topline { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+  .topline p { margin: 0; }
+  .back { min-height: 44px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .back[hidden] { visibility: hidden; display: inline-block; }
+  .step h1 { margin: 8px 0 4px; }
+  .step .sub { margin-bottom: 24px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px; border-radius: 16px; background: var(--card); cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+  .opt:active { transform: scale(0.98); }
+  @media (hover: hover) { .opt:hover { background: var(--card-hover); } }
+  .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .ot { flex: 1; min-width: 0; }
+  .ot b { display: block; font-size: 17px; line-height: 1.4; }
+  .ot span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .mk { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); transition: background-color .15s ease, border-color .15s ease; }
+  .opt.multi .mk { border-radius: 8px; }
+  .opt:has(input:checked) { background: var(--blue-weak); }
+  .opt:has(input:checked) .mk { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .age { display: block; margin-top: 24px; }
+  .age > span { display: block; font-weight: 600; font-size: 15px; color: var(--sub); margin-bottom: 8px; }
+  .age em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .age input, .age select { width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 17px; padding: 0 16px; font-family: inherit; }
+  .privacy { margin-top: 24px; }
+  .cta:disabled { background: var(--line); color: var(--muted); cursor: default; }
+  .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+</style>
+
+<script>
+  import { START_STEPS, canAdvance, progressText, type Answers, type StepKey } from '../application/startFlow.ts';
+
+  const KEY = 'gk_start';
+  const steps = START_STEPS.map((s) => s.key);
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  let a: Answers = {};
+  try { a = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; } catch { a = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch { /* 저장소가 막혀도 진행 */ } };
+
+  // 저장된 답을 화면에 되살린다(다시 들어와도 앞 답 유지)
+  const check = (name: string, v: string) => { const el = document.querySelector(`input[name="${name}"][value="${v}"]`) as HTMLInputElement | null; if (el) el.checked = true; };
+  if (a.status) check('status', a.status);
+  if (a.field) check('field', a.field);
+  (a.goals ?? []).forEach((g) => check('goals', g));
+  if (a.hours) check('hours', String(a.hours));
+  if (a.mode) check('mode', a.mode);
+  $<HTMLInputElement>('age').value = a.age ?? '';
+  $<HTMLSelectElement>('region').value = a.region ?? '';
+
+  let i = Math.max(0, Math.min(steps.length - 1, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1) || 0);
+  // 앞 질문이 비어 있으면 그 질문부터
+  for (let k = 0; k < i; k++) if (!canAdvance(steps[k], a)) { i = k; break; }
+
+  function read() {
+    const radio = (n: string) => (document.querySelector(`input[name="${n}"]:checked`) as HTMLInputElement | null)?.value;
+    a.status = radio('status');
+    a.field = radio('field');
+    a.goals = [...document.querySelectorAll<HTMLInputElement>('input[name="goals"]:checked')].map((x) => x.value);
+    const h = radio('hours');
+    a.hours = h ? Number(h) : undefined;
+    a.mode = radio('mode');
+    a.age = $<HTMLInputElement>('age').value.trim();
+    a.region = $<HTMLSelectElement>('region').value;
+    save();
+  }
+
+  function paint(scroll = true) {
+    document.querySelectorAll<HTMLElement>('.step').forEach((el) => (el.hidden = el.dataset.step !== steps[i]));
+    $('progress').textContent = progressText(i);
+    $('back').hidden = i === 0;
+    const last = i === steps.length - 1;
+    const btn = $<HTMLButtonElement>('next');
+    btn.textContent = last ? '추천 3개 받기' : '다음';
+    btn.disabled = !canAdvance(steps[i] as StepKey, a);
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('#start input, #start select').forEach((el) => el.addEventListener('change', () => { read(); paint(false); }));
+  $('age').addEventListener('input', () => { read(); });
+
+  $('next').addEventListener('click', () => {
+    read();
+    if (!canAdvance(steps[i] as StepKey, a)) return;
+    if (i === steps.length - 1) { location.href = '/start/picks/'; return; }
+    i++;
+    history.pushState({ q: i }, '', `/start/?q=${i + 1}`);
+    paint();
+  });
+  $('back').addEventListener('click', () => history.back());
+  window.addEventListener('popstate', () => {
+    i = Math.max(0, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1);
+    paint();
+  });
+  history.replaceState({ q: i }, '', i === 0 ? '/start/' : `/start/?q=${i + 1}`);
+  paint(false);
+</script>

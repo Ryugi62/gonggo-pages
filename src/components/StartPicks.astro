@@ -1,0 +1,153 @@
+---
+// SPEC v1.0 AC-41 — 추천 3개 카드: 제목·마감 D-n·맞는 이유·자격 근거(원문 인용)·준비 부담·「준비 틀 보기」·「원문 보기」.
+---
+<div id="picks">
+  <h1>이번 주에 낼 공고 3개</h1>
+  <div class="summary">
+    <p class="sub" id="cond-line">&nbsp;</p>
+    <a class="change" href="/start/">조건 바꾸기</a>
+  </div>
+
+  <div id="skeleton" aria-hidden="true">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </div>
+
+  <ol class="cards" id="cards" hidden></ol>
+
+  <section id="empty" class="state" hidden>
+    <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
+    <h2>조건에 맞는 공고를 못 찾았어요</h2>
+    <p class="sub">시간을 늘리거나 「대면 가능」으로 바꾸면 더 찾을 수 있어요.</p>
+  </section>
+
+  <section id="err" class="state" role="alert" hidden>
+    <h2>공고 목록을 불러오지 못했어요</h2>
+    <p class="sub">인터넷 연결을 확인하고 다시 불러와 주세요.</p>
+    <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
+  </section>
+
+  <p class="small foot-note" id="free-note" hidden>추천 3개와 준비 틀 1개는 무료예요. 지원 전에 원문 공고를 꼭 확인해 주세요.</p>
+</div>
+
+<div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">조건 바꾸기</a></div>
+
+<template id="card-tpl">
+  <li class="pick">
+    <div class="head"><span class="bd"></span><span class="cat small"></span></div>
+    <h2 class="t"></h2>
+    <p class="meta small"></p>
+    <ul class="why"></ul>
+    <div class="ev">
+      <p class="evh"><span class="vd"></span><span class="evl small">자격 근거</span></p>
+      <blockquote class="q"></blockquote>
+    </div>
+    <p class="burden"><b></b><span class="small"></span></p>
+    <div class="acts">
+      <a class="btn secondary frame">준비 틀 보기</a>
+      <a class="src" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+  </li>
+</template>
+
+<style>
+  #picks h1 { margin-top: 0; }
+  .summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .summary .sub { flex: 1; min-width: 0; font-size: 14px; }
+  .change { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .sk { height: 320px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .5; } }
+  .cards { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .pick { border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .head { display: flex; align-items: center; gap: 8px; }
+  .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 700; }
+  .bd.soon { background: var(--no-bg); color: var(--no-fg); }
+  .pick .t { font-size: 18px; line-height: 1.4; margin: 12px 0 4px; }
+  .meta { margin: 0; }
+  .why { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .why li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+  .why li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  .ev { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .evh { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+  .vd.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .vd.unk { background: var(--warn-bg); color: var(--warn-fg); }
+  .q { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .burden { margin: 16px 0 0; font-size: 15px; }
+  .burden b { display: block; }
+  .burden .small { display: block; margin-top: 4px; }
+  .acts { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+  .acts .frame { flex: 1; }
+  .src { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
+  @media (hover: hover) { .src:hover { color: var(--text); } }
+  #empty-bar[hidden] { display: none; }
+  .btn:active { transform: scale(0.98); }
+  @media (hover: hover) { .btn.primary:hover { filter: brightness(1.08); } .btn.secondary:hover { background: var(--card-hover); } }
+  .state { text-align: center; padding: 32px 0; }
+  .state img { display: block; margin: 0 auto 16px; }
+  .state h2 { margin-bottom: 8px; }
+  .state .btn { margin-top: 24px; }
+  .foot-note { margin-top: 24px; }
+</style>
+
+<script>
+  import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, type ListingSource, type Conditions } from '../application/startFlow.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  let ans: Record<string, unknown> = {};
+  try { ans = JSON.parse(localStorage.getItem('gk_start') ?? '{}') ?? {}; } catch { ans = {}; }
+  const cond = answersToConditions(ans as any);
+  if (!cond) location.replace('/start/');
+
+  const hoursLabel = (h: number) => (h <= 3 ? '주 3시간 이하' : h <= 10 ? '주 4~10시간' : '주 10시간 넘게');
+  const line = (c: Conditions) => [c.status, c.field === '무관' ? '전공 무관' : c.field, c.goals.join('·'), hoursLabel(c.hoursPerWeek), c.mode, c.region].filter(Boolean).join(' · ');
+
+  async function load() {
+    $('err').hidden = true;
+    $('skeleton').hidden = false;
+    try {
+      const r = await fetch('/start/pool.json');
+      if (!r.ok) throw new Error(String(r.status));
+      const pool = decodePool(await r.json());
+      const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
+      const today = kstToday();
+      const recs = await recommendFor(src, cond!, today);
+      $('skeleton').hidden = true;
+      if (!recs.length) { $('empty').hidden = false; $('empty-bar').hidden = false; return; }
+      const ol = $('cards');
+      ol.replaceChildren();
+      const tpl = $<HTMLTemplateElement>('card-tpl');
+      for (const r of recs) {
+        const c = pickCard(r, today);
+        const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        const q = <T extends HTMLElement>(s: string) => li.querySelector(s) as T;
+        q('.bd').textContent = c.dday;
+        if (/^D-(day|[0-7])$/.test(c.dday)) q('.bd').classList.add('soon');
+        q('.cat').textContent = r.listing.category;
+        q('.t').textContent = c.title;
+        q('.meta').textContent = [r.listing.organizer, r.listing.prize].filter(Boolean).join(' · ');
+        for (const why of c.reasons.filter((s) => !s.startsWith('자격 조건'))) { const w = document.createElement('li'); w.textContent = why; q('.why').append(w); }
+        q('.vd').textContent = c.verdict;
+        q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
+        q('.q').textContent = c.quote ? `「${c.quote}」` : c.note;
+        q('.burden b').textContent = c.burden;
+        q('.burden .small').textContent = c.burdenWhy;
+        q<HTMLAnchorElement>('.frame').href = c.frameHref;
+        q<HTMLAnchorElement>('.src').href = c.url;
+        ol.append(li);
+      }
+      ol.hidden = false;
+      $('free-note').hidden = false;
+      try { const y = Number(sessionStorage.getItem('gk_picks_y') ?? '0'); if (y) window.scrollTo(0, y); } catch { /* 위치 복원 실패는 무시 */ }
+    } catch {
+      $('skeleton').hidden = true;
+      $('err').hidden = false;
+    }
+  }
+  if (cond) {
+    $('cond-line').textContent = line(cond);
+    load();
+  }
+  $('retry').addEventListener('click', load);
+  // 준비 틀에서 돌아오면 같은 자리
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } });
+</script>

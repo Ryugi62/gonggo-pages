@@ -665,3 +665,12 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **되돌리는 법**: `git revert`.
 **변경 이력**: v1.31 2026-12-01 §49 추가.
 - AC-233(주최 정리 — 9회차 r25 1순위): `cleanOrganizer` — 「 — 」 뒤(내부 메모)는 버리고, 미열람·미확정·확인 필요·열람 필요·판독이 남으면 주최 없음(null), 짝 없는 여는 괄호부터 끝까지(말줄임 포함)는 뗀다, 짝 없는 닫는 괄호는 「사)」「재)」「(주)」 같은 법인 약칭이 아니면 뗀다. `refineListing`에서 데이터 파일에 쓰기 전 적용(목록 행·상세 머리 같은 값).
+
+## 50. 실서비스 1단계 — 내 조건 → 추천 3개 → 준비 틀 (v1.32, 2026-12-02)
+정본: 볼트 `projects/공고콕-앱인토스-2026/SPEC-v1.0-실서비스.md`(AC-1~43). 판단은 공용 core `@gonggokok/core`(`~/dev/gonggokok/packages/core`, 앱·미니앱과 같은 코드) — 이 레포는 공개 공고 → core 공고 옮기기(`application/startFlow.ts`)·준비 틀 재료(`application/prepSources.ts`, 원천 brief의 judging·deliverable 두 칸만, 내부 메모 정제)·화면.
+- AC-240: `/start/` 질문 5단계(한 화면 한 질문, 하단 고정 「다음」, 히스토리로 뒤로, 답은 localStorage `gk_start`에만). `bare`.
+- AC-241: `/start/picks/`(noindex) 추천 3개 카드 — D-n·맞는 이유·자격 근거 인용·준비 부담·「준비 틀 보기」(보조)·「원문 보기」. 주 색 버튼 0(§18 AC-62 유지), 빈 상태 주 행동은 하단 고정 CTA.
+- AC-242: `/start/frame/?g=`(noindex) 준비 틀 — 출처 배지(공고 원문 평가항목 / 보통 보는 기준·공식 아님), 평가항목·증거·목차·점검표, 하단 고정 바에 대필 금지 문장 + 「내 AI로 가져가기」·「틀만 복사」. 무료 1개 넘으면 잠김(가격 표시 0 — 11/24 「가격 숨겨」), 잠김 주 행동 = 토스 앱 문.
+- AC-243: 홈·상세 문 「나한테 맞는 공고 3개 받기」 → `/start/`. 사이트맵엔 `/start/`만.
+- AC-244: `/start/pool.json` = 열린 공고 압축 배열(core encodePool), UTF-8 650KB 이하·금지 토큰 0(실측 613KB·gzip 161KB).
+**비목표**: 결제·로그인·서버 저장·팀 매칭 화면. **되돌리는 법**: `git revert`. **변경 이력**: v1.32 2026-12-02 §50 추가.

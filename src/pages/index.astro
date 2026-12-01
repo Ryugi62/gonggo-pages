@@ -29,6 +29,11 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>
   </section>
 
+  {/* SPEC v1.0 AC-43 — 추천·준비 틀 문 */}
+  <section class="rows start-door" aria-label="맞춤 추천">
+    <a class="row" href="/start/"><span class="rt"><b>나한테 맞는 공고 3개 받기</b><span>조건 5개만 고르면 준비 틀까지 드려요</span></span><Chevron /></a>
+  </section>
+
   <section aria-labelledby="soon-h" style="margin-top:24px">
     <h2 id="soon-h">마감 임박 공모전</h2>
     <ListingList items={soon} group="soon" cap={5} />

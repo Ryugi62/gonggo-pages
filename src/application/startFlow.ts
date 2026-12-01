@@ -1,0 +1,34 @@
+// SPEC v1.0 AC-40~42 — 내 조건 → 추천 3개 → 준비 틀. 판단은 전부 공용 core(@gonggokok/core, 앱·미니앱과 같은 코드),
+// 여기는 웹 공개 공고 → core 공고 옮기기와 화면 모델만.
+import {
+  isAudition, isOpen, type Listing as CoreListing, type ClauseKind,
+} from '@gonggokok/core';
+import type { PublicListing } from '../domain/listing.ts';
+import type { PrepSource } from './prepSources.ts';
+
+export {
+  recommend, buildPrepFrame, hasOfficialCriteria, toMarkdown, toAiPrompt, NO_GHOSTWRITING, recommendFor, openFrame,
+  parseConditions, parseUsage, emptyUsage, FREE_LIMITS, encodePool, decodePool,
+  START_STEPS, canAdvance, answersToConditions, progressText, pickCard, frameSourceLabel, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS,
+} from '@gonggokok/core';
+export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';
+
+const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
+const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);
+
+export function toCoreListing(l: PublicListing, p?: PrepSource): CoreListing {
+  return {
+    slug: l.slug, name: l.name, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime, rolling: l.rolling, url: l.url,
+    organizer: l.organizer, prize: l.prize, eligibilityQuote: cut(l.eligibilityQuote, 120), constraints: l.constraints,
+    clauses: (l.clauses ?? []).filter((c) => KEEP_CLAUSES.includes(c.kind)).map((c) => ({ kind: c.kind, quote: cut(c.quote, 80)! })),
+    aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null,
+  };
+}
+
+/** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게 */
+export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string): CoreListing[] {
+  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => toCoreListing(l, prep[l.slug]));
+}
+
+/** 오늘(KST) YYYY-MM-DD — 화면 스크립트가 날짜 계산을 직접 하지 않게(AC-64) */
+export const kstToday = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);

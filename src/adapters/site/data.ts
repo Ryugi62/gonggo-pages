@@ -52,6 +52,7 @@ export function sitePaths(): string[] {
   return [
     '/',
     '/check/',
+    '/start/', // SPEC v1.0 — 맞춤 추천 입구(추천·준비 틀 화면은 noindex)
     portfolioPath(),
     ...TRACKS.map(portfolioPath),
     '/about/',

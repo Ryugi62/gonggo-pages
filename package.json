@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "공고콕 — 공고 자격·마감·상금 정리 정적 사이트",
   "scripts": {
-    "export": "node scripts/export.ts",
+    "export": "node scripts/export.ts && node scripts/export-prep.ts",
     "build": "rm -rf dist && astro build && node scripts/postbuild.ts",
     "dev": "astro dev --host 127.0.0.1",
     "preview": "astro preview --host 127.0.0.1",
@@ -21,6 +21,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
+    "@gonggokok/core": "file:../gonggokok/packages/core",
     "astro": "^7.3.5"
   },
   "devDependencies": {

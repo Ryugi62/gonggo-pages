@@ -1,0 +1,8 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StartFrame from '../../../components/StartFrame.astro';
+import { appDoor } from '../../../domain/tossLink.ts';
+---
+<Layout title="준비 틀 — 평가항목·필요 증거·목차·점검표 | 공고콕" description="공고 평가항목에서 필요한 증거·목차·점검표까지." path="/start/frame/" noindex bare>
+  <StartFrame doorHref={appDoor().href} />
+</Layout>
