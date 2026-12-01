@@ -106,7 +106,7 @@ describe('§51 배포 설정 계약', () => {
   it('API 배포 스크립트: 시험 먼저·edge 네트워크·메모리 상한·데이터 볼륨·health 확인', () => {
     expect(script).toContain('node --test');
     expect(script).toContain('--network edge');
-    expect(script).toContain('--memory 64m');
+    expect(script).toContain('--memory 96m');   // 64m은 node 시작 정점 63.6MB로 여유 0.4MB(12/02 서버 실측)
     expect(script).toContain('-v $R/team-data:/data');
     expect(script).toContain('/api/team/health');
     expect(script).not.toMatch(/edge\/Caddyfile/);

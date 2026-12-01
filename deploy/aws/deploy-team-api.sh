@@ -15,7 +15,7 @@ R=/home/ubuntu/gonggo
 docker build -q -t gonggo-team "$R/team-api"
 docker rm -f gonggo-team >/dev/null 2>&1 || true
 docker run -d --name gonggo-team --network edge --restart unless-stopped \
-  --memory 64m --cpus 0.25 \
+  --memory 96m --cpus 0.25 \
   -v $R/team-data:/data \
   gonggo-team >/dev/null
 sleep 2
