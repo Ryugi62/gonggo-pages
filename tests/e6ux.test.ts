@@ -1,0 +1,86 @@
+import { describe, it, expect } from 'vitest';
+import { badgeState } from '../src/domain/freshness.ts';
+import { DAY_SCRIPT } from '../src/infrastructure/dayScript.ts';
+import { clauseFoldTitle } from '../src/domain/clause.ts';
+import { displayTitle } from '../src/domain/displayText.ts';
+import { refineCategory, titleDeadline, refineListing, isGeneralAudience } from '../src/domain/listingQuality.ts';
+import { renderPortfolio } from '../src/portfolio/render.ts';
+
+// SPEC §47 — 검수 6회차(84·82·80) 반영
+describe('AC-219 배지 3단', () => {
+  it('D-day·D-1 urgent, D-2~D-7 warn, 그 뒤 normal, 지남 closed', () => {
+    expect(badgeState('2026-12-01', '2026-12-01', false)).toMatchObject({ tone: 'urgent', soon: true });
+    expect(badgeState('2026-12-02', '2026-12-01', false)).toMatchObject({ tone: 'urgent', soon: true });
+    expect(badgeState('2026-12-03', '2026-12-01', false)).toMatchObject({ tone: 'warn', soon: false });
+    expect(badgeState('2026-12-08', '2026-12-01', false)).toMatchObject({ tone: 'warn' });
+    expect(badgeState('2026-12-09', '2026-12-01', false)).toMatchObject({ tone: 'normal' });
+    expect(badgeState('2026-11-30', '2026-12-01', false)).toMatchObject({ tone: 'closed' });
+  });
+  it('DAY_SCRIPT도 같은 경계로 soon·warn 클래스', () => {
+    const mk = (d: string) => { const c = new Set<string>(); const a: Record<string, string> = { 'data-deadline': d };
+      return { c, textContent: '', getAttribute: (k: string) => a[k] ?? null, setAttribute: () => {}, removeAttribute: () => {}, hasAttribute: (k: string) => k in a,
+        classList: { contains: (k: string) => c.has(k), toggle: (k: string, on: boolean) => { on ? c.add(k) : c.delete(k); } } }; };
+    const els = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-08', '2026-12-09'].map(mk);
+    const doc = { querySelectorAll: (s: string) => (s === '[data-deadline]' ? els : []) };
+    new Function('document', 'Intl', 'Date', DAY_SCRIPT.replace(/new Date\(\)/g, `new Date('2026-12-01T03:00:00Z')`))(doc, Intl, Date);
+    expect(els.map((e) => (e.c.has('soon') ? 'u' : e.c.has('warn') ? 'w' : 'n'))).toEqual(['u', 'u', 'w', 'w', 'n']);
+  });
+});
+
+describe('AC-218 조항 접힘 제목', () => {
+  it('펼친 내용과 같은 이름, 「판독」 없음', () => {
+    const t = clauseFoldTitle([{ kind: 'ONSITE', quote: 'x' }, { kind: 'ELIGIBILITY', quote: 'y' }, { kind: 'ONSITE', quote: 'z' }]);
+    expect(t).toBe('지원 전에 확인할 규정 · AI 사용·현장 참석');
+    expect(t).not.toContain('판독');
+    expect(clauseFoldTitle([])).toBe('지원 전에 확인할 규정 · AI 사용');
+    expect(clauseFoldTitle([{ kind: 'TEAM', quote: '' }, { kind: 'ONSITE', quote: '' }, { kind: 'BUSINESS_AGE', quote: '' }, { kind: 'DUPLICATE_BENEFIT', quote: '' }]).split('·').length).toBeLessThanOrEqual(4);
+  });
+});
+
+describe('AC-220 데이터 정합', () => {
+  it('공모전 안 서포터즈·기자단·이벤트는 대외활동, 공모전 낱말이 있는 이벤트·후기 공모전은 그대로', () => {
+    expect(refineCategory('공모전', '2027년 서대문구 SNS 서포터즈 모집')).toBe('대외활동');
+    expect(refineCategory('공모전', '건강한겨레 어린이 기자단 모집')).toBe('대외활동');
+    expect(refineCategory('공모전', '[EVENT] 별바다부산 유튜브 구독 이벤트')).toBe('대외활동');
+    expect(refineCategory('공모전', '음주 기회비용 계산기 결과 인증 이벤트')).toBe('대외활동');
+    expect(refineCategory('공모전', '2026 제주 국가유산 탐험 후기 공모전')).toBe('공모전');
+    expect(refineCategory('공모전', '2026 귀뚜라미 AI 숏폼 영상 챌린지 | 온라인 참여 이벤트')).toBe('공모전');
+    expect(refineCategory('공모전', '2026년 멘토링 수기공모전')).toBe('공모전');
+    expect(refineCategory('지원사업', '서포터즈 지원사업')).toBe('지원사업');
+  });
+  it('제목 마감이 1~7일 이르면 당긴다, 아니면 그대로', () => {
+    expect(titleDeadline('[대한적십자사]비대면 동네 환경정화 봉사활동(~11/30)', '2026-12-01')).toBe('2026-11-30');
+    expect(titleDeadline('제15기 누리소통기자단 모집(~11/25 18시)', '2026-11-26')).toBe('2026-11-25');
+    expect(titleDeadline('연말 공모(~12/31)', '2027-01-02')).toBe('2026-12-31');
+    expect(titleDeadline('공모(~11/2)', '2026-11-02')).toBe('2026-11-02');
+    expect(titleDeadline('공모(~10/2)', '2026-11-30')).toBe('2026-11-30'); // 7일 넘게 차이 = 오기 의심, 그대로
+    expect(titleDeadline('공모전', '2026-11-30')).toBe('2026-11-30');
+  });
+  it('표시 제목에서 (~M/D…) 괄호를 뗀다', () => {
+    expect(displayTitle('[대한적십자사]비대면 동네 환경정화 봉사활동(~11/30)')).toBe('[대한적십자사]비대면 동네 환경정화 봉사활동');
+    expect(displayTitle('제15기 누리소통기자단 모집(~11/25 18시)')).toBe('제15기 누리소통기자단 모집');
+  });
+  it('refineListing은 분류·마감만 바꾸고 slug는 그대로', () => {
+    const l = { slug: 's', name: 'SNS 서포터즈 모집(~11/30)', category: '공모전', deadline: '2026-12-01', tags: [] } as any;
+    expect(refineListing(l)).toMatchObject({ slug: 's', category: '대외활동', deadline: '2026-11-30' });
+  });
+  it('일반 대상 = 대학생·청년·누구나 중 하나', () => {
+    expect(isGeneralAudience({ tags: ['창업자'] } as any)).toBe(false);
+    expect(isGeneralAudience({ tags: [] } as any)).toBe(false);
+    expect(isGeneralAudience({ tags: ['창업자', '청년'] } as any)).toBe(true);
+  });
+});
+
+describe('AC-216 트랙 저장 버튼', () => {
+  it('저장 버튼은 btn secondary, 테두리형 상태 스타일 없음', () => {
+    const h = renderPortfolio('web', 'university', Date.parse('2026-12-01T00:00:00+09:00'));
+    expect(h).toMatch(/<button type="button" class="btn secondary" data-pf-save/);
+  });
+});
+
+describe('AC-217 index.html 주소에서도 필터 되감기', () => {
+  it('목록 칩 스크립트는 gk-apply 키에서 index.html을 뗀다', async () => {
+    const { CHIP_SCRIPT } = await import('../src/infrastructure/chipScript.ts');
+    expect(CHIP_SCRIPT).toContain("'gk-apply:'+location.pathname.replace(/index\\.html$/,'')");
+  });
+});

@@ -69,7 +69,7 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
   });
   it('홈(§37 AC-161): 마감 임박 5행+전체 보기, 숫자 없는 분류·대상, 캘린더·주별 칩은 /week/로', () => {
     const h = read('dist/index.html');
-    expect(h).toContain('마감 임박 전체 보기');
+    expect(h).toContain('마감 임박 공고 모두 보기'); // §47 AC-221 하단 CTA
     expect(h).toContain('data-cap="5"');
     expect(h).not.toContain('구독 주소');
     expect((h.match(/href="\/w\/[\d-]+\/"/g) ?? []).length).toBeLessThanOrEqual(1); // 「마감 임박 전체 보기」 행 하나뿐 — 주별 칩은 없다
@@ -77,7 +77,7 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
     const w = read('dist/week/index.html');
     expect(w).toMatch(/\d{4}년 \d+월 \d+일 ~/);
     expect((w.match(/href="\/w\/[\d-]+\/"/g) ?? []).length).toBeGreaterThan(3);
-    expect(w).toMatch(/<summary>구독 주소 보기/); // §46 AC-210 누르면 펼쳐지는 것이라 「보기」
+    expect(w).toContain("data-copy-addr"); // §47 AC-213 구독 주소는 펼침 대신 따로 한 줄 + 주소 복사
     expect(w).toContain('/intent/cal/sub/all');
   });
   it('칩: 숫자 없음, 0건 칩 숨김, 0건 안내 버튼 markup', () => {

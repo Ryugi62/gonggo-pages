@@ -1,0 +1,58 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+
+// SPEC §47 — 빌드 산출물 확인
+const read = (p: string) => readFileSync(p, 'utf8');
+const body = (h: string) => h.replace(/<head[\s\S]*?<\/head>/, '');
+const list = read('dist/c/contest/index.html');
+const filter = read('dist/c/contest/filter/index.html');
+const cal = read('dist/c/contest/cal/index.html');
+const home = read('dist/index.html');
+const css = [(read('dist/index.html').match(/<style[^>]*>([\s\S]*?)<\/style>/g) ?? []).join('\n'), ...(existsSync('dist/_astro') ? readdirSync('dist/_astro').filter((f) => f.endsWith('.css')).map((f) => read(`dist/_astro/${f}`)) : [])].join('\n');
+
+describe('§47 목록 머리', () => {
+  it('AC-211 위치 줄 홈 › 공모전, 설명 칸 하나', () => {
+    expect(body(list)).toMatch(/<nav class="crumb"[^>]*><a href="\/">홈<\/a> › <span aria-current="page">공모전<\/span><\/nav>/);
+    expect(list).toContain('data-head-lead');
+    expect(read('dist/t/student/index.html')).toMatch(/<nav class="crumb"[^>]*><a href="\/">홈<\/a> › <span aria-current="page">/);
+  });
+  it('AC-212 구독·필터 같은 모양(아이콘+글자)', () => {
+    const acts = list.match(/<span class="head-acts">([\s\S]*?)<\/span>\s*<\/div>/)![1];
+    expect((acts.match(/<a class="flt-btn"/g) ?? []).length).toBe(2);
+    expect((acts.match(/<svg/g) ?? []).length).toBe(2);
+  });
+  it('AC-221 목록·홈에 /check/ 하단 CTA 없음, 홈 CTA는 마감 임박 모두 보기', () => {
+    expect(list).not.toMatch(/class="cta[^"]*"[^>]*href="\/check\/"/);
+    expect(read('dist/t/student/index.html')).not.toMatch(/<a class="cta[^"]*" href="\/check\/"/);
+    expect(home).toContain('마감 임박 공고 모두 보기');
+    expect(home).not.toContain('<b>마감 임박 전체 보기</b>');
+  });
+});
+
+describe('§47 필터·구독·상세', () => {
+  it('AC-217 필터 뒤로 버튼·물음표·index.html 정규화', () => {
+    expect(filter).toMatch(/class="flt-back"[^>]*data-back/);
+    expect(filter).toContain('누가 낼 수 있나요?');
+    expect(filter).toMatch(/index\\\.html\$/);
+  });
+  it('AC-213 구독 주소 따로 + 주소 복사 버튼, 애플·아웃룩은 행', () => {
+    expect(cal).toContain('data-cal-addr');
+    expect(cal).toMatch(/data-copy-addr[^>]*>주소 복사</);
+    expect(cal).not.toContain('<summary>구독 주소 보기');
+    expect(cal).toMatch(/<a class="row" href="webcal:/);
+  });
+  it('AC-218 상세 접힘 제목에 판독 없음', () => {
+    const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');
+    expect(d).toContain('지원 전에 확인할 규정');
+    expect(d).not.toContain('조항 판독 —');
+  });
+  it('AC-215·219 CSS: 행 호버 배경·주황 배지', () => {
+    expect(css).toMatch(/\.row:hover\s*\{[^}]*outline/);
+    expect(css).toMatch(/\.bd\.warn\s*\{/);
+  });
+  it('AC-220 공모전 목록에 서포터즈·기자단 0, 홈 마감 임박 첫 5건 일반 대상', () => {
+    const titles = [...list.matchAll(/<span class="rt"><b>([^<]*)<\/b>/g)].map((m) => m[1]);
+    expect(titles.filter((t) => /서포터즈|기자단|홍보대사|앰배서더|체험단/.test(t))).toEqual([]);
+    expect(home).not.toMatch(/\(~\d{1,2}\/\d{1,2}\)<\/b>/);
+  });
+});

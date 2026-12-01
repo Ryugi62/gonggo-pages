@@ -109,7 +109,7 @@ describe('Pro §5 조항 판독 블록', () => {
   it('§5-8 판독 블록 아래 원문 링크와 「원문이 맞아요」 면책', () => {
     const l = data.listings.find((x: any) => clausesFound(x)); // §35: 못 찾은 조항 줄은 숨김
     const page = pageOf(l.slug);
-    expect(page).toContain('조항 판독');
+    expect(page).toContain('지원 전에 확인할 규정'); // §47 AC-218 접힘 제목
     expect(page).toContain('원문과 다르면 원문이 맞아요');
   });
   it('§5-6 결제 0: 어떤 페이지에도 카드 입력·결제 버튼·가격 없음(가격은 AWS /pro/만 — §12)', () => {

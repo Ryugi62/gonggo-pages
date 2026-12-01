@@ -7,21 +7,24 @@ import { index, listings, categories, tags, weeks, week, today } from '../adapte
 import { deadlineTimeOf } from '../domain/freshness.ts';
 import { weekLabel } from '../domain/format.ts';
 import { deadlineWeek } from '../application/buildSiteIndex.ts';
+import { isGeneralAudience } from '../domain/listingQuality.ts';
 import { SITE_NAME, IS_AWS } from '../infrastructure/config.ts';
 
 const thisWeek = deadlineWeek(today);
 // 마감 임박 = 앞 10행만 보이게 하되, 오늘부터 7일 동안 날짜마다 12행씩 여유로 싣는다 — 빌드 뒤 날이 지나면 지난 행을 걷고 다음 날 행이 올라온다(DAY_SCRIPT data-cap, 하루에 37건이 끝나는 날도 있어 앞 40행만으로는 3일을 못 버틴다)
 const soonDays = new Set(Array.from({ length: 7 }, (_, i) => new Date(Date.parse(`${today}T12:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10)));
 const perDay = new Map<string, number>();
-const soon = index.sorted.filter((l) => l.deadline && soonDays.has(l.deadline) && (perDay.set(l.deadline, (perDay.get(l.deadline) ?? 0) + 1), perDay.get(l.deadline)! <= 12));
+const soon = index.sorted.filter((l) => l.deadline && soonDays.has(l.deadline) && isGeneralAudience(l) && (perDay.set(l.deadline, (perDay.get(l.deadline) ?? 0) + 1), perDay.get(l.deadline)! <= 12));
 const hist: Record<string, number> = {};
 for (const l of listings) if (l.deadline) { const k = `${l.deadline}${deadlineTimeOf(l.deadlineTime) ? ` ${deadlineTimeOf(l.deadlineTime)}` : ''}`; hist[k] = (hist[k] ?? 0) + 1; } // 날짜(+시각)별 수 — DAY_SCRIPT가 오늘 지난 만큼 뺀다
+// §47 AC-221 — 홈 하단 CTA = 홈 과업(마감 임박)의 전체 목록. /check/는 상단 링크가 맡는다
+const soonAll = weeks.includes(thisWeek) ? `/w/${thisWeek}/` : '/week/';
 const title = `${SITE_NAME} — 공모전·해커톤·지원사업 자격·마감·상금 정리`;
 const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 나이·학생·지역만 고르면 낼 수 있는 공고를 골라 드려요.`;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/`, inLanguage: 'ko-KR' }];
 ---
-<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/check/', label: '내가 낼 수 있는 공고 찾기' }}>
+<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: soonAll, label: '마감 임박 공고 모두 보기' }}>
   <section style="margin-top:0">
     <p class="sub" style="margin:0">지금 접수 중인 공고</p>
     <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>
@@ -30,7 +33,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   <section aria-labelledby="soon-h" style="margin-top:24px">
     <h2 id="soon-h">마감 임박</h2>
     <ListingList items={soon} group="soon" cap={5} />
-    <div class="rows"><a class="row" href={weeks.includes(thisWeek) ? `/w/${thisWeek}/` : '/week/'}><span class="rt"><b>마감 임박 전체 보기</b><span>이번 주 마감하는 공고를 마감순으로 봐요</span></span><Chevron /></a></div>
   </section>
 
   <section class="rows" aria-label="포트폴리오 준비">

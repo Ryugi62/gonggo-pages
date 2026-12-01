@@ -18,7 +18,7 @@ describe('AC-131 기준일 = 빌드 날', () => {
     expect(badgeState('2026-11-22', '2026-11-24', true).label).toBe('마감됐어요');
     expect(badgeState('2026-11-22', '2026-11-24', false).label).toBe('마감');
     expect(badgeState('2026-11-24', '2026-11-24', true).label).toBe('D-day');
-    expect(badgeState('2026-11-27', '2026-11-24', false)).toMatchObject({ label: 'D-3', soon: true, closed: false });
+    expect(badgeState('2026-11-27', '2026-11-24', false)).toMatchObject({ label: 'D-3', soon: false, tone: 'warn', closed: false }); // §47 AC-219 D-3은 주황
   });
   it('sitePaths: 열림이 줄어도 모든 주·태그·분류·날짜 경로가 남는다', async () => {
     process.env.GK_TODAY = '2026-11-24';

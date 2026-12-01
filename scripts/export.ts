@@ -9,6 +9,7 @@ import { publishedDates } from '../src/application/publishedDates.ts';
 import { mergeListings } from '../src/application/mergeListings.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readFill } from '../src/adapters/fillStore.ts';
+import { refineListing } from '../src/domain/listingQuality.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 
 const source = process.env.OPPS_PATH ?? join(homedir(), 'jarvis/_system/data/opportunities.jsonl');
@@ -17,7 +18,8 @@ const rows = readSourceRows(source);
 const { listings: fresh, stats } = exportPublicListings(rows, today, readFill('data/fill.jsonl'));
 // SPEC §31 병합 — 이미 공개한 /g/ URL(옛 목록)은 하나도 없애지 않고(9617fee), 지금 열린 공고를 더한다. MERGE=0이면 옛 방식(덮어쓰기).
 const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listings;
-const listings = mergeListings(prev, fresh);
+// SPEC §47 AC-220 — 분류·제목 마감 정합은 데이터 파일에 쓰기 전 한 곳에서(화면·피드·시험이 같은 값을 본다)
+const listings = mergeListings(prev, fresh).map(refineListing);
 // SPEC §38 — 전 정리 기준일의 날짜 주소(/digest/ 등)를 잃지 않게 기억한다(MERGE=0이어도)
 const DATES = 'data/digest-dates.json';
 const kept: string[] = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : [];

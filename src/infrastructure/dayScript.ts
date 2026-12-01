@@ -1,3 +1,4 @@
+// SPEC §47 AC-219 배지 3단(soon = D-day·D-1, warn = D-2~D-7 — domain badgeTone과 같은 경계).
 // SPEC §34 AC-132·§35 AC-142·143 — 빌드 뒤 날이 지나도 화면이 맞게: 배지·지난 행 걷기·건수·빈 상태·마감 CTA·끝난 원문 길.
 // 오늘 마감이라도 적힌 시각(data-deadline-time·data-row-time)이 지금(KST)보다 이르면 지난 것으로 본다.
 // 쓰는 DOM은 좁게: querySelectorAll · getAttribute · setAttribute · removeAttribute · hasAttribute · classList · textContent · hidden.
@@ -10,7 +11,7 @@ var closedNow=false;
 document.querySelectorAll('[data-deadline]').forEach(function(el){
 var n=diff(el.getAttribute('data-deadline'),el.getAttribute('data-deadline-time'));var lg=el.classList.contains('lg');
 el.textContent=n<0?(lg?'마감됐어요':'마감'):n===0?'D-day':'D-'+n;
-el.classList.toggle('closed',n<0);el.classList.toggle('soon',n>=0&&n<=3);
+el.classList.toggle('closed',n<0);el.classList.toggle('soon',n>=0&&n<=1);el.classList.toggle('warn',n>=2&&n<=7);
 if(lg&&n<0)closedNow=true});
 if(closedNow){
 document.querySelectorAll('[data-closed-href]').forEach(function(a){

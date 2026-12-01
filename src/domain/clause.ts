@@ -50,6 +50,17 @@ export const CLAUSE_LABEL: Record<ClauseKind, string> = {
   BUSINESS_AGE: '업력',
 };
 
+/** SPEC §47 AC-218 — 상세 접힘 제목 = 펼쳤을 때 실제로 나오는 항목 이름(AI 사용은 늘 나온다). 자격·AI 중복은 빼고 최대 3개 */
+export function clauseFoldTitle(clauses: readonly { kind: ClauseKind }[]): string {
+  const names = ['AI 사용'];
+  for (const c of clauses) {
+    if (c.kind === 'ELIGIBILITY' || c.kind === 'AI_USE') continue;
+    const n = CLAUSE_LABEL[c.kind];
+    if (!names.includes(n) && names.length < 3) names.push(n);
+  }
+  return `지원 전에 확인할 규정 · ${names.join('·')}`;
+}
+
 const AI = '(?:생성형\\s*AI|생성형\\s*인공지능|인공지능|ChatGPT|챗\\s*GPT|AI|generative\\s+AI)';
 const AI_FORBID = new RegExp(
   // 같은 문장 안 25자 이내만 — 「AI에 관심 있는 누구나… 전공 제한이 없으며」 같은 오판 방지

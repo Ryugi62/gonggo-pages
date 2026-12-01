@@ -5,18 +5,30 @@ import Chevron from './Chevron.astro';
 interface Props { feed: string; page?: boolean }
 const { feed, page = false } = Astro.props;
 const url = feedUrl(feed);
+// SPEC §47 AC-213 — 구독 주소는 펼침이 아니라 따로 한 줄 + 「주소 복사」(성공·막힘 안내). 구독 화면의 애플·아웃룩은 행(주 행동 = 하단 CTA).
 ---
 <section class={page ? "cal-sub cal-page" : "cal-sub"} aria-labelledby={page ? undefined : `cal-sub-${feed}`} aria-label={page ? "캘린더 구독" : undefined}>
   {!page && <h2 id={`cal-sub-${feed}`}>이 목록 마감을 내 캘린더로 받기</h2>}
   {!page && <p class="small" style="margin:4px 0 12px">구독하면 지금 정리된 공고의 마감이 캘린더에 들어와요. 새로 정리한 공고는 사이트를 갱신할 때 같은 주소로 반영돼요. 일정마다 자격·조항 정리 링크가 붙어요.</p>}
-  <div class={page ? "" : "grid2"}>
-    {!page && <a class="btn secondary block" href={googleSubscribeUrl(url)} target="_blank" rel="noopener" data-intent={`/intent/cal/sub/${feed}`}>구글 캘린더</a>}
-    <a class="btn secondary block" href={webcalUrl(url)} data-intent={`/intent/cal/sub/${feed}`}>{page ? "애플·아웃룩 캘린더에 추가" : "애플·아웃룩"}</a>
+  {page ? (
+    <div class="rows"><a class="row" href={webcalUrl(url)} data-intent={`/intent/cal/sub/${feed}`}><span class="rt"><b>애플·아웃룩 캘린더에 추가</b><span>캘린더 앱이 열리면 「구독」을 눌러요</span></span><Chevron /></a></div>
+  ) : (
+    <div class="grid2">
+      <a class="btn secondary block" href={googleSubscribeUrl(url)} target="_blank" rel="noopener" data-intent={`/intent/cal/sub/${feed}`}>구글 캘린더</a>
+      <a class="btn secondary block" href={webcalUrl(url)} data-intent={`/intent/cal/sub/${feed}`}>애플·아웃룩</a>
+    </div>
+  )}
+  <div class="cal-addr">
+    <label for={`cal-addr-${feed}`}>구독 주소 · 동아리·단톡방에 그대로 공유해도 돼요</label>
+    <div class="addr-line"><input id={`cal-addr-${feed}`} type="text" readonly value={url} data-cal-addr /><button type="button" class="btn secondary" data-copy-addr>주소 복사</button></div>
   </div>
   <p class="small" id={`cal-sub-note-${feed}`} role="status" aria-live="polite" style="margin:8px 0 0"></p>
-  <details class="fold" style="margin-top:8px"><summary>구독 주소 보기<Chevron /></summary><p class="small" style="margin:8px 0 0;word-break:break-all">구독 주소(동아리·단톡방에 그대로 공유해도 돼요): {url}</p></details>
 </section>
 <script is:inline>
   // 애플·아웃룩(webcal:)은 PC 브라우저에선 눌러도 화면이 안 바뀐다 — 눌렀다는 것과 안 열릴 때 할 일을 바로 알려 준다(11/22 walk)
   document.querySelectorAll('a[href^="webcal:"]').forEach(function(a){a.addEventListener('click',function(){var n=a.closest('section').querySelector('[role=status]');if(n)n.textContent='캘린더 앱을 열고 있어요. 안 열리면 아래 구독 주소를 캘린더에 직접 추가해요.'})});
+  document.querySelectorAll('[data-copy-addr]').forEach(function(b){var s=b.closest('section'),f=s.querySelector('[data-cal-addr]'),n=s.querySelector('[role=status]'),t=b.textContent,k;
+    function done(ok){if(ok){b.textContent='복사했어요';clearTimeout(k);k=setTimeout(function(){b.textContent=t},1500);n.textContent='주소를 복사했어요. 캘린더 앱의 「URL로 구독」에 붙여 넣어요.'}else{f.focus();f.select();n.textContent='자동 복사가 막혔어요. 선택된 주소를 길게 눌러 복사해요.'}}
+    b.addEventListener('click',function(){try{navigator.clipboard.writeText(f.value).then(function(){done(true)},function(){done(false)})}catch(x){done(false)}})});
+  document.querySelectorAll('[data-cal-addr]').forEach(function(f){f.addEventListener('focus',function(){f.select()})});
 </script>

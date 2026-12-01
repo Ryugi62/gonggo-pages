@@ -49,13 +49,19 @@ export function reconcileDeadlineTime<T extends PublicListing>(l: T): T {
 }
 
 /** SPEC §34 AC-132·§35 AC-142 — 배지 상태. 큰 배지(lg)도 지난 날짜면 「마감됐어요」, 오늘 마감인데 시각이 지났어도 마감 */
-export function badgeState(deadline: string, today: string, large: boolean, time?: string | null, nowHM?: string): { n: number; label: string; closed: boolean; soon: boolean } {
+/** SPEC §47 AC-219 — 배지 3단: D-day·D-1 urgent(빨강) · D-2~D-7 warn(주황) · 그 뒤 normal(파랑) · 지남 closed */
+export type BadgeTone = 'closed' | 'urgent' | 'warn' | 'normal';
+export function badgeTone(n: number): BadgeTone {
+  return n < 0 ? 'closed' : n <= 1 ? 'urgent' : n <= 7 ? 'warn' : 'normal';
+}
+export function badgeState(deadline: string, today: string, large: boolean, time?: string | null, nowHM?: string): { n: number; label: string; closed: boolean; soon: boolean; tone: BadgeTone } {
   const at = (d: string) => Date.parse(`${d}T12:00:00Z`);
   let n = Math.round((at(deadline) - at(today)) / 86_400_000);
   const tm = deadlineTimeOf(time);
   if (n === 0 && tm && nowHM && tm <= nowHM) n = -1;
   const label = n < 0 ? (large ? '마감됐어요' : '마감') : n === 0 ? 'D-day' : `D-${n}`;
-  return { n, label, closed: n < 0, soon: n >= 0 && n <= 3 };
+  const tone = badgeTone(n);
+  return { n, label, closed: n < 0, soon: tone === 'urgent', tone };
 }
 
 /** SPEC §35 AC-142 — 마감 시각 표시: 00:00은 싣지 않고 원문 확인 안내만(전날 밤 끝일 수 있어 하루 늦게 읽힌다) */

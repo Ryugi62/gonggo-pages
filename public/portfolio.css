@@ -22,10 +22,12 @@
 .pf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .pf-actions .btn { flex: 1 1 140px; min-height: 48px; font-size: 15px; }
 .pf-actions .btn:active { transform: scale(.98); }
-.pf-actions .btn[aria-pressed="true"] { background: var(--bg); color: var(--blue-text); border: 1px solid var(--blue-text); }
+.pf-actions .btn svg { margin-right: 4px; } /* §47 AC-216 저장 뒤에도 같은 모양 — 테두리형 없음 */
 .pf-feedback { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--blue-text); }
 .pf-fallback { margin-top: 12px; scroll-margin-bottom: 120px; }
 .pf-fallback label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
+.pf-fallback textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; }
+.pf-fallback textarea::selection { background: var(--blue-weak); }
 .pf-fallback textarea { display: block; width: 100%; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: inherit; background: transparent; font: inherit; box-sizing: border-box; }
 .pf-muted { margin-top: 24px; font-size: 13px; color: var(--muted); }
 .pf-opportunities { margin-top: 32px; }
@@ -39,3 +41,5 @@
 .pf-page [data-pf-saved] { margin-top: 32px; }
 .pf-page [data-pf-saved] .rows { margin-top: 8px; }
 @media (hover: hover) { .pf-actions .btn:hover { filter: brightness(.96); } }
+
+.pf-page:not([data-pf-track="hub"]) { padding-bottom: 96px; } /* §47 AC-216 하단 CTA 높이만큼 본문 끝을 비운다 */

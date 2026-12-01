@@ -40,6 +40,8 @@ export function displayTitle(name: string): string {
   let t = cleanDisplay(name).trim();
   const cut = t.replace(/\s+분야\s*:.*$/, '').trim();
   if (cut.length >= 4) t = cut;
+  const due = t.replace(/\s*\(\s*~\s*\d{1,2}\s*\/\s*\d{1,2}[^)]*\)?\s*$/, '').trim(); // §47 AC-220 제목 마감 괄호(마감 줄이 따로 있다)
+  if (due.length >= 4) t = due;
   const head = t.replace(/^\((?!주\)|유\)|사\)|재\))[^)]{1,12}\)\s+/, '').trim();
   if (head.length >= 4) t = head;
   return t;

@@ -4,7 +4,7 @@ import RelatedRows from '../../components/RelatedRows.astro';
 import { index, allListings as listings, generatedAt, today, nowHM } from '../../adapters/site/data.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
-import { isOpen, deadlineDisplay, deadlineTimeOf } from '../../domain/freshness.ts';
+import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
 import { displayTitle, tidyQuote, quoteLines, eligibilityText, quoteAddsInfo } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import Chevron from '../../components/Chevron.astro';
@@ -13,7 +13,7 @@ import { readCardOf } from '../../adapters/site/readCards.ts';
 import { isAudition } from '../../domain/topic.ts';
 import { SITE_NAME } from '../../infrastructure/config.ts';
 import { OPPORTUNITIES, TRACKS } from '../../portfolio/content.ts';
-import { CLAUSE_LABEL, dedupeClauses, clausesFound } from '../../domain/clause.ts';
+import { CLAUSE_LABEL, dedupeClauses, clausesFound, clauseFoldTitle } from '../../domain/clause.ts';
 import { searchTitle, searchDescription, listingFaq, faqJsonLd, aiUseSentence, CLAUSE_QUESTION } from '../../domain/searchLanding.ts';
 
 export function getStaticPaths() {
@@ -35,7 +35,7 @@ const title = searchTitle(l);
 const description = searchDescription(l);
 const faq = listingFaq(l).filter((f) => clausesFound(l) || f.q !== CLAUSE_QUESTION.AI_USE); // 화면에 없는 질문은 구조화 데이터에도 없다
 const dd = l.deadline ? dDay(l.deadline, today) : null;
-const heroTone = dd === null ? '' : closed ? 'closed' : dd <= 3 ? 'soon' : '';
+const heroTone = dd === null ? '' : closed ? 'closed' : ({ closed: 'closed', urgent: 'soon', warn: 'warn', normal: '' } as const)[badgeTone(dd)]; // §47 AC-219
 // 자격 인용과 같은 문장(말줄임만 다른 경우 포함)은 조항 판독에서 한 번 더 싣지 않는다
 const clauses = dedupeClauses(l.clauses, eligRaw);
 const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
@@ -109,8 +109,8 @@ const jsonLd = [
 
   {hasClauseInfo && (
     <details id="clauses">
-      <summary>조항 판독 — AI 사용·중복 수혜·팀 구성<Chevron /></summary>
-      <p class="cq" style="margin-top:8px">{CLAUSE_QUESTION.AI_USE}</p>
+      <summary>{clauseFoldTitle(clauses)}<Chevron /></summary>
+      <p class="cq" style="margin-top:8px"><span class="ck">AI 사용</span>{CLAUSE_QUESTION.AI_USE}</p>
       <p class="sub" style="margin:0 0 8px">{aiUseSentence(l.aiUse)}</p>
       {clauses.length > 0 && (
         <ul class="clauses">

@@ -101,7 +101,7 @@ describe('읽는 법 화면 — 마감 표시·빈칸 0·칸별 행·글자 3단
       const t = text(h);
       expect((t.match(/마감됐어요/g) ?? []).length, l.slug).toBe(1);
       expect(t.indexOf('마감됐어요'), l.slug).toBeLessThan(t.indexOf('니즈'));
-      expect((h.match(/class="row" href="\/g\/[^"]+\/"/g) ?? []).length, l.slug).toBe(3);
+      expect((h.match(/class="row" href="\/g\/[^"]+\/"/g) ?? []).length, l.slug).toBeLessThanOrEqual(3); // §37 AC-167 안 맞으면 채우지 않는다(§47 분류 정합 뒤 x-event 2건)
       expect(t, l.slug).not.toMatch(/마감은 .{1,12}이에요/);
     }
   });

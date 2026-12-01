@@ -68,7 +68,9 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
       const save = example.querySelector<HTMLButtonElement>('[data-pf-save]')!;
       const isSaved = ids.includes(example.id);
       save.setAttribute('aria-pressed', String(isSaved));
-      save.textContent = isSaved ? '저장 해제' : data.save;
+      // §47 AC-216 — 저장 뒤에도 같은 btn secondary 모양, 글자 「저장했어요」 + 체크(다시 누르면 뺀다)
+      if (isSaved) save.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>저장했어요';
+      else save.textContent = data.save;
     }
     for (const choice of choices) {
       const on = selected.id === choice.dataset.pfChoice;
@@ -103,6 +105,12 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
     try {
       await navigator.clipboard.writeText(text);
       tell(element, message);
+      if (element === cta) { // §47 AC-214 — CTA 글자로 성공을 바로 보인다(1.5초)
+        const label = cta.dataset.pfLabel ?? cta.textContent ?? '';
+        cta.dataset.pfLabel = label;
+        cta.textContent = '복사했어요';
+        setTimeout(() => { cta.textContent = label; }, 1500);
+      }
     } catch {
       const fallback = exampleOf(element).querySelector<HTMLElement>('[data-pf-copy-fallback]')!;
       const field = fallback.querySelector('textarea')!;

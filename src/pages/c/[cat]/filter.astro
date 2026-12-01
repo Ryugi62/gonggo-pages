@@ -15,9 +15,9 @@ const list = `/c/${c.slug}/`;
 <Layout title={`${c.name} 필터 | 공고콕`} bare description={`${c.name} 목록을 대상과 마감 기간으로 좁혀요.`} path={`${list}filter/`} noindex
   bottomCta={{ href: list, label: `${items.length}건 보기`, attrs: { 'data-apply': list } }}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={list} data-back>{c.name}</a></nav>
-  <div class="flt-head"><h1>필터</h1><button type="button" class="flt-reset" data-reset>초기화</button></div>
+  <div class="flt-head"><span class="flt-ttl"><a class="flt-back" href={list} data-back aria-label={`${c.name} 목록으로 돌아가기`}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>필터</h1></span><button type="button" class="flt-reset" data-reset>초기화</button></div>
   <section class="flt" aria-labelledby="flt-t">
-    <h2 id="flt-t">누가 낼 수 있나요</h2>
+    <h2 id="flt-t">누가 낼 수 있나요?</h2>
     <p class="sub">여러 개 고르면 하나라도 맞는 공고를 보여 줘요</p>
     <ul class="chips">{opts.map((t) => <li><button type="button" class="chip gray" data-opt-tag={t.slug} aria-pressed="false">{t.name}</button></li>)}</ul>
   </section>
@@ -46,7 +46,7 @@ const list = `/c/${c.slug}/`;
       tagBtns.forEach(function(b){var on=f.tags.indexOf(b.getAttribute('data-opt-tag'))>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
       dueBtns.forEach(function(b){var v=b.getAttribute('data-opt-due');var on=(v===''&&!f.due)||Number(v)===f.due;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
       cta.textContent=n?n.toLocaleString('ko-KR')+'건 보기':'맞는 공고가 없어요';cta.setAttribute('href',base+query());cta.toggleAttribute('aria-disabled',!n);
-      document.querySelector('[data-back]').setAttribute('href',base+query());
+      document.querySelectorAll('[data-back]').forEach(function(a){a.setAttribute('href',base+query())});
       try{sessionStorage.setItem(KEY,JSON.stringify(f))}catch(x){} // §44 AC-194 — 뒤로 와도 고른 조건 그대로(주소는 그대로 둔다)
     }
     tagBtns.forEach(function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-opt-tag'),i=f.tags.indexOf(s);if(i>=0)f.tags.splice(i,1);else f.tags.push(s);render()})});
@@ -55,9 +55,11 @@ const list = `/c/${c.slug}/`;
     cta.addEventListener('click',function(e){
       if(cta.hasAttribute('aria-disabled')){e.preventDefault();return}
       // §46 AC-207 — 목록에서 들어왔으면 조건을 넘기고 기록을 되감는다(결과에서 뒤로 한 번 = 필터 열기 전 화면). 바로 연 필터는 보통 링크.
-      var from=null;try{from=document.referrer?new URL(document.referrer).pathname:null}catch(x){}
-      if(from===base&&history.length>1){e.preventDefault();try{sessionStorage.setItem('gk-apply:'+base,query()||'?f=0')}catch(x){location.href=base+query();return}history.back()}
+      if(fromList()){e.preventDefault();try{sessionStorage.setItem('gk-apply:'+base,query()||'?f=0')}catch(x){location.href=base+query();return}history.back()}
     });
+    // §47 AC-217 — 목록에서 들어왔는지: referrer 경로 끝 index.html은 뗀다(/c/x/index.html = /c/x/). 머리 뒤로·위치 줄도 같은 판단으로 되감기.
+    function fromList(){var from=null;try{var r=new URL(document.referrer);if(r.origin===location.origin)from=r.pathname.replace(/index\.html$/,'')}catch(x){}return from===base&&history.length>1}
+    document.querySelectorAll('[data-back]').forEach(function(a){a.addEventListener('click',function(e){if(fromList()){e.preventDefault();history.back()}})});
     window.addEventListener('pageshow',render);
     render();
   });

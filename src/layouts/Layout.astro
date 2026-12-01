@@ -91,13 +91,13 @@ const ogImage = new URL('/og.png', Astro.site).href;
   :root {
     --bg: #ffffff; --text: #191f28; --sub: #4e5968; --muted: #5f6b78; --btn: #1f6ce0; --line: #e5e8eb; --card: #f2f4f6;
     --blue: #3182f6; --card-hover: #e5e8eb; --blue-weak: #e8f3ff; --blue-text: #1b64da; --ok: #087f5b; --warn: #9c4f00; --no: #c62828;
-    --ok-bg: #e6fcf5; --ok-fg: #087f5b; --no-bg: #ffebee; --no-fg: #c62828;
+    --ok-bg: #e6fcf5; --ok-fg: #087f5b; --no-bg: #ffebee; --no-fg: #c62828; --warn-bg: #fff3e0; --warn-fg: #b45309;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #17171c; --text: #ececee; --sub: #b0b8c1; --muted: #9ea7b2; --line: #2c2c35; --card: #222229;
       --blue: #4c93ff; --card-hover: #2c2c35; --btn: #1f6ce0; --blue-weak: #1d2a40; --blue-text: #8bb8ff; --ok: #3ecf8e; --warn: #ffb35c; --no: #ff6b78;
-      --ok-bg: #12382b; --ok-fg: #3ecf8e; --no-bg: #3a1a20; --no-fg: #ff8a95; }
+      --ok-bg: #12382b; --ok-fg: #3ecf8e; --no-bg: #3a1a20; --no-fg: #ff8a95; --warn-bg: #3a2a12; --warn-fg: #ffb35c; }
   }
   * { box-sizing: border-box; }
   .to-top { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 0; }
@@ -170,9 +170,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .foot strong { color: var(--sub); }
   .foot a { color: var(--muted); }
   .foot a.fix { display: inline-flex; align-items: center; min-height: 44px; } /* 터치 44(§37 AC-163) */
-  /* Badge(TDS) — D-day·마감 상태. 임박(≤3일)은 빨강, 마감은 흐린 회색 */
+  /* Badge(TDS) — D-day·마감 상태. D-day·D-1 빨강 · D-7까지 주황 · 그 뒤 파랑 · 마감 흐린 회색(§47 AC-219) */
   .bd { display: inline-flex; justify-content: center; align-items: center; flex: none; min-width: 56px; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; background: var(--blue-weak); color: var(--blue-text); }
   .bd.soon { background: var(--no-bg); color: var(--no-fg); }
+  .bd.warn { background: var(--warn-bg); color: var(--warn-fg); } /* §47 AC-219 D-2~D-7 주황 */
   .bd.closed { background: var(--card); color: var(--muted); }
   .bd.lg { font-size: 20px; line-height: 1.2; padding: 3px 12px; }
   /* 마감 요약 — 회색 상자 없이 배지 + 한 줄 */
@@ -217,9 +218,11 @@ const ogImage = new URL('/og.png', Astro.site).href;
   @media (min-width: 960px) { .row .rt span.pc-note { display: inline; } p.pc-note { display: block; margin: 0 0 4px; } .cta-bar p.pc-note { max-width: 680px; margin: 0 auto 8px; text-align: center; } }
   .tile:active, .row:active, .item:active, .btn:active, .cta:active, .to-top:active, .chip:active { transform: scale(0.98); }
   .row:active .rt b { color: var(--blue-text); }
+  .row:active { background: var(--card); outline: 8px solid var(--card); border-radius: 4px; border-top-color: var(--card); }
   @media (hover: hover) {
     .tile:hover, .item:hover { background: var(--card-hover); }
     .row:hover .rt b { color: var(--blue-text); }
+    .row:hover { background: var(--card); outline: 8px solid var(--card); border-radius: 4px; border-top-color: var(--card); } /* §47 AC-215 행 배경 반응 — 음수 margin·그림자 없이 둘레 8px */
     .row:hover .go { transform: translateX(4px); }
     .btn.secondary:hover { filter: brightness(0.96); }
     .cta:hover { filter: brightness(0.92); }
@@ -253,6 +256,22 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .cta[aria-disabled] { background: var(--card); color: var(--muted); }
   .cal-sub { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
   .cal-sub h2 { margin: 0 0 4px; }
-  @media (hover: hover) { .flt-btn:hover, .flt-reset:hover { background: var(--card); } }
+  @media (hover: hover) { .flt-btn:hover, .flt-reset:hover, .flt-back:hover { background: var(--card); } }
+  /* §47 AC-211·217 — 머리 설명 칸 하나·목록 시작 8px·필터 뒤로 */
+  .head-lead .lead[hidden] { display: none; }
+  .head-lead .flt-applied { margin-top: 0; min-height: 44px; }
+  .list-body { margin-top: 0; }
+  .list-body > .rows { margin-top: 8px; }
+  .crumb span[aria-current] { color: var(--sub); }
+  .flt-head .flt-ttl { display: flex; align-items: center; gap: 4px; }
+  .flt-back { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; color: var(--text); }
+  /* §47 AC-213 — 구독 주소 한 줄 + 주소 복사 */
+  .cal-addr { margin-top: 16px; }
+  .cal-addr label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
+  .cal-addr .addr-line { display: flex; gap: 8px; align-items: center; }
+  .cal-addr input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; }
+  .cal-addr input:focus { outline: 2px solid var(--blue); outline-offset: 0; }
+  .cal-addr .btn { flex: none; width: auto; min-height: 48px; padding: 0 16px; }
+  html { scroll-padding-top: 64px; } /* §47 AC-216 상단바 높이 — 돌아온 행이 상단바 밑에 가리지 않게 */
   @media (min-width: 960px) { h1 { font-size: 28px; } }
 </style>

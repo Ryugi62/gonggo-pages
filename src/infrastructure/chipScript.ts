@@ -1,6 +1,7 @@
 // SPEC §35 AC-144·§36 AC-153·156 — 목록 칩은 분류를 유지한 채 그 자리에서 좁힌다(주소 ?t=<slug>, 건수 다시 셈, 뒤로 복원). JS가 없으면 칩은 기존 /t/ 링크.
 // 지난 행(hidden)은 칩을 풀어도 세지 않는다. 필터로 감춘 행은 data-off(CSS display:none). 걸러서 0건이면 「필터 풀고 N건 보기」.
 // SPEC §46 AC-207 — 필터 화면이 넘긴 조건(sessionStorage gk-apply:<경로>)을 되감긴 목록에서 받아 주소를 바꿔 적용.
+// SPEC §47 AC-211 — 머리 설명 칸 하나: 조건이 있으면 분류 설명([data-head-lead])을 숨기고 같은 자리에 적용 조건.
 // SPEC §44 AC-196 — 적용한 조건을 목록 머리에 글자로([data-filter-summary]) + 초기화.
 // SPEC §43 AC-189 — 대상 여러 개(OR, ?t=a,b)·마감 기간(?d=7|30)·필터 링크([data-filter-link] href에 같은 조건)·적용 수 배지([data-filter-badge]).
 // 규칙은 src/domain/listFilter.ts(parseFilter·matches·filterQuery·activeCount)와 같다 — 시험 tests/listFilter·day3가 둘을 같은 사례로 잰다.
@@ -35,12 +36,13 @@ document.querySelectorAll('[data-filter-link]').forEach(function(a){a.setAttribu
 document.querySelectorAll('[data-filter-badge]').forEach(function(b){b.textContent=String(active);b.hidden=!active});
 var parts=want.slice();if(f.due)parts.push(f.due+'일 안에 마감');
 document.querySelectorAll('[data-filter-summary]').forEach(function(el){el.textContent='적용한 조건 · '+parts.join(' · ')});
-document.querySelectorAll('[data-filter-applied]').forEach(function(el){el.hidden=!active})}
+document.querySelectorAll('[data-filter-applied]').forEach(function(el){el.hidden=!active});
+document.querySelectorAll('[data-head-lead]').forEach(function(el){el.hidden=!!active})}
 function go(f){apply(f);history.pushState({t:query(f)},'',location.pathname+query(f))}
 chips.forEach(function(c){c.addEventListener('click',function(e){
 e.preventDefault();var s=c.getAttribute('data-slug');var i=cur.tags.indexOf(s);var tags=i>=0?cur.tags.filter(function(x){return x!==s}):cur.tags.concat([s]);go({tags:tags,due:cur.due})})});
 document.querySelectorAll('[data-clear]').forEach(function(b){b.addEventListener('click',function(e){if(e&&e.preventDefault)e.preventDefault();go({tags:[],due:null})})});
-function pending(){var k='gk-apply:'+location.pathname,q=null;try{q=sessionStorage.getItem(k);if(q!==null)sessionStorage.removeItem(k)}catch(x){}
+function pending(){var k='gk-apply:'+location.pathname.replace(/index\\.html$/,''),q=null;try{q=sessionStorage.getItem(k);if(q!==null)sessionStorage.removeItem(k)}catch(x){}
 if(q===null)return false;var f=parse(q==='?f=0'?'':q);history.replaceState({t:query(f)},'',location.pathname+query(f));apply(f);return true}
 window.addEventListener('popstate',function(){apply(parse(location.search))});
 window.addEventListener('pageshow',function(){pending()});
