@@ -10,6 +10,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     <button class="back" id="back" type="button">이전</button>
     <p class="small" id="progress" aria-live="polite">1 / {START_STEPS.length}</p>
   </div>
+  <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
 
   <form class="step" data-step="status" onsubmit="return false">
     <h1>{START_STEPS[0].title}</h1>
@@ -72,6 +73,8 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
   .topline p { margin: 0; }
   .back { min-height: 44px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .back[hidden] { visibility: hidden; display: inline-block; }
+  .bar { height: 4px; border-radius: 4px; background: var(--card); overflow: hidden; margin-bottom: 16px; }
+  .bar span { display: block; height: 100%; width: 20%; background: var(--btn); border-radius: 4px; transition: width .25s ease; }
   .step h1 { margin: 8px 0 4px; }
   .step .sub { margin-bottom: 24px; }
   .opts { display: flex; flex-direction: column; gap: 8px; }
@@ -134,7 +137,9 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
 
   function paint(scroll = true) {
     document.querySelectorAll<HTMLElement>('.step').forEach((el) => (el.hidden = el.dataset.step !== steps[i]));
+    (document.querySelector('.privacy') as HTMLElement).hidden = i !== 0;
     $('progress').textContent = progressText(i);
+    $('bar-fill').style.width = `${((i + 1) / steps.length) * 100}%`;
     $('back').hidden = i === 0;
     const last = i === steps.length - 1;
     const btn = $<HTMLButtonElement>('next');

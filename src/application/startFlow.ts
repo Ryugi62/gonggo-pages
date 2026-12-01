@@ -8,7 +8,7 @@ import type { PrepSource } from './prepSources.ts';
 
 export {
   recommend, buildPrepFrame, hasOfficialCriteria, toMarkdown, toAiPrompt, NO_GHOSTWRITING, recommendFor, openFrame,
-  parseConditions, parseUsage, emptyUsage, FREE_LIMITS, encodePool, decodePool,
+  parseConditions, parseUsage, emptyUsage, canOpenFrame, FREE_LIMITS, encodePool, decodePool,
   START_STEPS, canAdvance, answersToConditions, progressText, pickCard, frameSourceLabel, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS,
 } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';

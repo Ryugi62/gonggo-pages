@@ -31,13 +31,22 @@ const { doorHref } = Astro.props;
       <h2 id="h-check">제출 전 점검표</h2>
       <ul class="checks" id="checks"></ul>
     </section>
+
+    <section aria-labelledby="h-next">
+      <h2 id="h-next">이렇게 쓰면 돼요</h2>
+      <ol class="outline">
+        <li>1. 아래 「내 AI로 가져가기」를 눌러 복사해요</li>
+        <li>2. ChatGPT·Claude 같은 내 AI 대화창에 붙여 넣어요</li>
+        <li>3. AI가 묻는 질문에 답하며 내 글을 직접 써요</li>
+        <li>4. 다 쓰면 점검표를 하나씩 체크하고 원문 공고로 제출해요</li>
+      </ol>
+    </section>
   </article>
 
   <section id="locked" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 체험 1개를 다 썼어요</h2>
-    <p class="sub">이미 연 틀은 언제든 다시 볼 수 있어요. 더 많은 공고의 틀은 토스 앱의 공고콕에서 이어서 볼 수 있어요.</p>
-    <a class="btn secondary block" href="/start/picks/">추천으로 돌아가기</a>
+    <p class="sub">이미 연 틀은 언제든 다시 볼 수 있어요. 다른 공고의 준비 정보는 토스 앱의 공고콕에서 볼 수 있어요.</p>
   </section>
 
   <section id="missing" class="state" hidden>
@@ -57,16 +66,16 @@ const { doorHref } = Astro.props;
   <p class="nogw" id="nogw">{NO_GHOSTWRITING}</p>
   <div class="bar-acts">
     <button class="cta" id="copy-ai" type="button">내 AI로 가져가기</button>
-    <button class="copy-md" id="copy-md" type="button">틀만 복사</button>
+    <button class="copy-md" id="copy-md" type="button">틀만 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 공고콕 열기</a></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 더 보기</a></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
   /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
-  #frame { padding-bottom: 180px; }
+  #frame { padding-bottom: 184px; }
   .topline { min-height: 48px; display: flex; align-items: center; }
   .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
   .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
@@ -95,7 +104,9 @@ const { doorHref } = Astro.props;
   .checks { list-style: none; margin: 12px 0 0; padding: 0; }
   .checks label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; min-height: 48px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px; line-height: 1.5; }
   .checks li:first-child label { border-top: 0; }
-  .checks input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--btn); }
+  .checks input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; }
+  .checks input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .checks input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .checks input:checked + span { color: var(--muted); text-decoration: line-through; }
   .state { text-align: center; padding: 32px 0; }
   .state img { display: block; margin: 0 auto 16px; }
@@ -105,6 +116,7 @@ const { doorHref } = Astro.props;
   .frame-bar { padding-top: 16px; background: var(--bg); border-top: 1px solid var(--line); }
   .frame-bar[hidden] { display: none; }
   .nogw { max-width: 680px; margin: 0 auto 12px; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: 1fr auto; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
   .copy-md { min-height: 56px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--blue-weak); color: var(--blue-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
@@ -128,7 +140,7 @@ const { doorHref } = Astro.props;
   };
   let frame: PrepFrame | null = null;
   // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
-  if (document.referrer.includes('/start/picks/')) $('back').addEventListener('click', (e) => { e.preventDefault(); history.back(); });
+  if (document.referrer.includes('/start/picks/') && history.length > 1) $('back').addEventListener('click', (e) => { e.preventDefault(); history.back(); });
 
   function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }
 
@@ -139,7 +151,7 @@ const { doorHref } = Astro.props;
     badge.classList.toggle('default', f.source !== '공식');
     $('title').textContent = f.title;
     $<HTMLAnchorElement>('orig').href = f.url;
-    $('crit-sub').textContent = f.source === '공식' ? '배점이 큰 항목부터 준비하세요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.';
+    $('crit-sub').textContent = f.source === '공식' ? '배점이 큰 항목부터 준비해요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.';
     const crit = $('crit');
     crit.replaceChildren();
     for (const c of f.criteria) {
@@ -161,11 +173,19 @@ const { doorHref } = Astro.props;
     outline.replaceChildren(...f.outline.map(li));
     const checks = $('checks');
     checks.replaceChildren();
-    f.checklist.forEach((t) => {
+    const CKEY = `gk_check_${f.slug}`;
+    let saved: number[] = [];
+    try { saved = JSON.parse(localStorage.getItem(CKEY) ?? '[]'); } catch { saved = []; }
+    f.checklist.forEach((t, idx) => {
       const item = document.createElement('li');
       const label = document.createElement('label');
       const box = document.createElement('input');
       box.type = 'checkbox';
+      box.checked = saved.includes(idx);
+      box.addEventListener('change', () => {
+        saved = box.checked ? [...new Set([...saved, idx])] : saved.filter((x) => x !== idx);
+        try { localStorage.setItem(CKEY, JSON.stringify(saved)); } catch { /* 저장 실패해도 체크는 된다 */ }
+      });
       const span = document.createElement('span');
       span.textContent = t;
       label.append(box, span);
@@ -216,7 +236,7 @@ const { doorHref } = Astro.props;
     ta.remove();
     toast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
   }
-  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. ChatGPT·Claude 같은 내 AI 대화창에 붙여 넣으세요.'));
+  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), 'AI에 붙여 넣을 글을 복사했어요. 내 AI 대화창에 붙여 넣어 보세요.'));
   $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), '준비 틀을 복사했어요.'));
   $('retry').addEventListener('click', load);
   load();
