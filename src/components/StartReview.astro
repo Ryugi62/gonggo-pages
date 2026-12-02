@@ -1,0 +1,166 @@
+---
+// SPEC §52 빈칸 6 — 수상 후기 틀: 수상명 고르기 → 뼈대 미리보기 → 복사. 문장은 이용자가 직접 쓰고, 올리는 것도 직접.
+import { AWARD_CHOICES, CUSTOM_AWARD, AWARD_CUSTOM_MAX } from '../application/awardFlow.ts';
+import { SITE_URL } from '../infrastructure/config.ts';
+---
+<div id="review" data-origin={SITE_URL}>
+  <div class="topline"><a class="back" href="/start/picks/" id="back">준비 틀로</a></div>
+
+  <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div></div>
+
+  <article id="body" hidden>
+    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F3C6.png" alt="" width="40" height="40" /><div class="f-tt"><h1>어떤 상을 받았어요?</h1>
+      <p class="howto" id="r-sub"></p></div></div>
+
+    <div class="aw-chips" role="radiogroup" aria-label="받은 상">
+      {AWARD_CHOICES.map((a) => <button class="aw-chip" type="button" role="radio" aria-checked="false" data-award={a}>{a}</button>)}
+    </div>
+    <label class="aw-custom" id="aw-custom" hidden>
+      <span>수상 이름</span>
+      <input id="aw-input" type="text" maxlength={AWARD_CUSTOM_MAX} placeholder="예: 특별상" autocomplete="off" />
+    </label>
+
+    <section aria-labelledby="h-prev">
+      <h2 id="h-prev">후기 틀 미리보기</h2>
+      <p class="sub" id="prev-sub">상을 고르면 블로그에 붙일 뼈대가 나와요.</p>
+      <pre class="prev" id="prev" tabindex="0" aria-label="후기 틀 미리보기" hidden></pre>
+    </section>
+    <p class="small own">문장은 직접 채워 주세요. 올리는 건 직접 해 주세요. 공고콕은 대신 글을 쓰거나 올리지 않아요.</p>
+  </article>
+
+  <section id="locked" class="state" hidden>
+    <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
+    <h2>먼저 준비 틀을 열어 주세요</h2>
+    <p class="sub">후기 틀은 이미 연 준비 틀로 만들어요.</p>
+  </section>
+  <section id="missing" class="state" hidden>
+    <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
+    <h2>이 공고를 찾지 못했어요</h2>
+    <p class="sub">추천에서 공고를 골라 준비 틀부터 열어 주세요.</p>
+  </section>
+  <section id="err" class="state" role="alert" hidden>
+    <h2>후기 틀을 불러오지 못했어요</h2>
+    <p class="sub">인터넷 연결을 확인하고 다시 불러와 주세요.</p>
+    <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
+  </section>
+</div>
+
+<div class="cta-bar frame-bar" id="bar" hidden><div class="bar-acts one"><button class="cta" id="copy" type="button" disabled>후기 틀 복사하기</button></div></div>
+<div class="cta-bar" id="alt-bar" hidden><a class="cta" id="alt-cta" href="/start/picks/">추천 보기</a></div>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<style is:global>
+  #review { padding-bottom: 120px; }
+  #review .topline { min-height: 44px; display: flex; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  #review .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
+  #review .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
+  #review .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
+  #review .s1 { height: 32px; width: 60%; } #review .s2 { height: 240px; }
+  @keyframes pulse { 50% { opacity: .5; } }
+  #review .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
+  #review .f-tt { flex: 1; min-width: 0; }
+  #review .f-titlerow h1 { margin: 0; font-size: 22px; }
+  #review .f-hero { flex: none; margin-top: 2px; }
+  #review .howto { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .aw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .aw-chip { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 22px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .aw-chip[aria-checked="true"] { background: var(--blue-weak); color: var(--blue-text); border-color: var(--blue); }
+  .aw-chip:active { transform: scale(0.98); }
+  @media (hover: hover) { .aw-chip:hover { background: var(--card-hover); } }
+  .aw-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .aw-custom { display: block; margin-top: 16px; }
+  .aw-custom[hidden] { display: none; }
+  .aw-custom span { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--sub); }
+  .aw-custom input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
+  #review section { margin-top: 32px; }
+  #review h2 { margin-bottom: 4px; }
+  .prev { margin: 12px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); white-space: pre-wrap; word-break: keep-all; font: inherit; font-size: 15px; line-height: 1.7; color: var(--text); }
+  .prev[hidden] { display: none; }
+  #review .own { margin-top: 24px; }
+  #review .state { text-align: center; padding: 32px 0; }
+  #review .state img { display: block; margin: 0 auto 16px; }
+  .bar-acts.one { display: block; max-width: 680px; margin: 0 auto; }
+  .bar-acts.one .cta { width: 100%; height: 48px; border: 0; font-family: inherit; cursor: pointer; }
+  .bar-acts.one .cta:disabled { opacity: .4; cursor: not-allowed; }
+  #review ~ .cta-bar.frame-bar, #review ~ #alt-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
+  #review ~ .frame-bar[hidden], #review ~ #alt-bar[hidden] { display: none; }
+  #review ~ .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: #333d4b; color: #fff; font-size: 15px; text-align: center; z-index: 40; }
+  #review ~ .toast[hidden] { display: none; }
+</style>
+
+<script>
+  import { attachKit } from '../application/frameBoard.ts';
+  import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
+  import { CUSTOM_AWARD, resolveAward, reviewDraft } from '../application/awardFlow.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const slug = new URLSearchParams(location.search).get('g') ?? '';
+  const today = kstToday();
+  const origin = $('review').dataset.origin ?? '';
+  const UKEY = 'gk_usage';
+  const store: UsageStore = {
+    get: async () => { try { return parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)); } catch { return parseUsage(null, today.slice(0, 7)); } },
+    set: async (u) => { try { localStorage.setItem(UKEY, JSON.stringify(u)); } catch { /* 저장 실패해도 보기는 된다 */ } },
+  };
+  const backHref = `/start/frame/?g=${encodeURIComponent(slug)}`;
+  $<HTMLAnchorElement>('back').href = backHref;
+  $<HTMLAnchorElement>('back').addEventListener('click', (e) => {
+    const from = document.referrer.replace(location.origin, '');
+    if (/^\/start\/frame\//.test(from) && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+
+  let frame: import('../application/startFlow.ts').PrepFrame | null = null;
+  let choice: string | null = null;
+  let text = '';
+  const chips = () => [...document.querySelectorAll<HTMLButtonElement>('.aw-chip')];
+
+  function paint() {
+    chips().forEach((c) => c.setAttribute('aria-checked', String(c.dataset.award === choice)));
+    $('aw-custom').hidden = choice !== CUSTOM_AWARD;
+    const award = frame ? resolveAward(choice, $<HTMLInputElement>('aw-input').value) : null;
+    const prev = $('prev');
+    if (frame && award) { text = reviewDraft(frame, award, origin); prev.textContent = text; prev.hidden = false; $('prev-sub').textContent = '이 뼈대를 복사해 블로그에 붙이고, 빈칸을 내 말로 채워 주세요.'; }
+    else { text = ''; prev.hidden = true; $('prev-sub').textContent = choice === CUSTOM_AWARD ? '수상 이름을 적으면 뼈대가 나와요.' : '상을 고르면 블로그에 붙일 뼈대가 나와요.'; }
+    $<HTMLButtonElement>('copy').disabled = !text;
+  }
+
+  let timer = 0;
+  function toast(msg: string) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => (t.hidden = true), 2400); }
+  async function copy(t: string) {
+    try { await navigator.clipboard.writeText(t); toast('후기 틀을 복사했어요. 블로그에 붙여 넣어 보세요.'); return; } catch { /* 아래 대체 */ }
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    toast(ok ? '후기 틀을 복사했어요. 블로그에 붙여 넣어 보세요.' : '복사하지 못했어요. 미리보기 글을 길게 눌러 복사해 주세요.');
+  }
+  chips().forEach((c) => c.addEventListener('click', () => { choice = c.dataset.award ?? null; paint(); if (choice === CUSTOM_AWARD) $('aw-input').focus(); }));
+  $('aw-input').addEventListener('input', paint);
+  $('copy').addEventListener('click', () => text && copy(text));
+
+  async function load() {
+    $('err').hidden = true; $('skeleton').hidden = false;
+    try {
+      const r = await fetch('/start/pool.json');
+      if (!r.ok) throw new Error(String(r.status));
+      const kitRes = await fetch('/start/kit.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
+      const pool = attachKit(decodePool(await r.json()), kitRes);
+      const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
+      const res = await openFrame(src, store, slug, today, 'free');   // 이미 연 틀이면 횟수를 더 쓰지 않는다
+      $('skeleton').hidden = true;
+      if (res.kind === 'opened') {
+        frame = res.frame;
+        $('r-sub').textContent = `${frame.title}`;
+        $('body').hidden = false; $('bar').hidden = false;
+        paint();
+      } else {
+        const locked = res.kind === 'locked';
+        $(locked ? 'locked' : 'missing').hidden = false;
+        $('alt-bar').hidden = false;
+        $<HTMLAnchorElement>('alt-cta').href = locked ? '/start/picks/' : '/start/picks/';
+      }
+    } catch { $('skeleton').hidden = true; $('err').hidden = false; }
+  }
+  $('retry').addEventListener('click', load);
+  load();
+</script>

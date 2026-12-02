@@ -690,3 +690,17 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **로컬 실측(12/02)**: ① `node deploy/api/smoke-local.mjs`(API 루프백 임의 포트 + `smoke.sh` curl) 프로필 3 → 모집 → 후보 → 요청 → 수락 → 링크 공개 → 차단·신고·삭제 **23/23 통과**(수락 전 링크 0·수락 뒤 양쪽 링크 1씩·삭제 뒤 받은함 0) ② `node scripts/team-e2e.ts`(실제 API + dist + 프록시, 390×844 터치 브라우저 2명) 등록 → 분야 → 후보 → 요청 → 수락 → 링크 → 차단 → 삭제 **21/21 통과**, 가로 넘침 0 ③ `ux_interact.py walk /team/ /team/me/`(가짜 API `tests/fixtures/teamMock.js`) 막힘 0.
 **배포(메인)**: 순서 = `bash deploy/aws/deploy-team-api.sh`(API 시험 → rsync → 이미지 빌드 → 컨테이너 교체 → health) → `npm run deploy:aws`(nginx 설정이 바뀌어 컨테이너 교체됨) → `bash deploy/api/smoke.sh https://gonggo.oaksoo.com`. 배포 전 UX 검수 3 통과(§18 관문) 필요.
 **비목표**: 로그인·결제·알림 발송·실시간 채팅·증빙 수상 확인(`verified`는 항상 false, 증빙 흐름은 다음 단계)·성별·학교·연락처 수집. **되돌리는 법**: `git revert`, 서버는 `docker rm -f gonggo-team`(웹은 영향 없음), 데이터 삭제는 `$R/team-data/team.json` 제거. **변경 이력**: v1.33 2026-12-02 §51 추가.
+
+## 52. v5 빈칸 — 오민성 인터뷰 (v1.34, 2026-12-02)
+정본: 볼트 `projects/공고콕-앱인토스-2026/기획안-v5-실서비스-2026-12-02.md`·`raw/sessions/2026-12-02-공고콕-오민성-회의-원문.md`. 판단·문장은 공용 core(`@gonggokok/core` a5da897) — 이 레포는 화면·kit 붙이기·팀 API 한도만. 흐름안: 볼트 `UX-흐름안-v5빈칸-웹입구-2026-12-02.md`. §0·§50의 비목표(계정·로그인·결제·런타임 스크래핑 없음)는 그대로, §51 팀 API 예외도 그대로(필드만 늘림).
+- AC-260(빈칸 1 채점표 — 준비 틀 `/start/frame/`): 화면 위쪽부터 ① 공식 평가항목(인용이 있으면 「원문 인용」 배지+인용문+출처 링크 `#kit-src`, 없으면 「보통 보는 기준 · 공식 아님」) ② 주최가 왜 여나요(원문 인용 or 「원문에 없음」+주최 이름) ③ 심사위원(공개 원문 인용 or 「공개 안 됨」) ④ 채점표로 점검(체크, 기기에만 저장) → 항목별 증거 → 목차 → 제출 전 점검표. 대필 금지 문장은 하단 고정 바 그대로. 원문 없는 칸은 지어내지 않는다.
+- AC-261(kit 재료): `data/kit.json`({slug: KitQuotes}, 메인 세션이 갱신)을 **빌드 때만** 읽어 `/start/kit.json`(열린 공고 중 인용이 하나라도 있는 것만)로 내보내고, 화면이 pool에 붙인다(`attachKit`). 런타임 스크래핑 없음. 인용은 짧은 문장만(전문 복제 금지).
+- AC-262(빈칸 6 수상 후기 `/start/review/?g=`, noindex·사이트맵 밖): 준비 틀 맨 아래 「수상했어요 — 후기 틀 만들기」 → 수상명 칩(대상·최우수상·우수상·장려상·입선·직접 입력 ≤20자) → 미리보기 → 하단 고정 「후기 틀 복사하기」. 이미 연 틀만(잠김이면 열지 않음, 횟수 추가 소모 없음). 문장은 이용자가 직접 쓰고 게시도 직접 — 공고콕은 대신 쓰거나 올리지 않는다.
+- AC-263(빈칸 2 팀 조건): `/team/me/`에 접힌 「팀 조건 (선택)」 — 만나는 방식(대면·온라인·둘 다)·활동 지역(시·도 17)·학년·팀 성비 선호, 본인 성별은 **기본 꺼짐 토글**+GENDER_CONSENT(켜고 여·남 고를 때만 저장). 서버 `prefs{meet,region,grade,mix,gender,genderPublic}`: 모르는 키는 버리고 어긋난 값은 null, 성별은 genderPublic일 때만 저장(core `parseMatchPrefs`). 후보 정렬은 **수상 순위 먼저, 같은 점수 안에서만 조건 앞당김**(core `rankCandidates`), 후보·요청 카드에 `publicPrefs` 칩 — 성별 칩은 보는 사람이 성비 선호(같은 성별·섞어서)를 고른 경우에만, 원값(`gender`)은 응답에 싣지 않는다. 정확한 학교·연락처 칸 없음.
+- AC-264(빈칸 3): `/team/` 필요 분야 단계에 `IDEA_LINE_LABEL` 선택 입력(≤60자, 서버 `recruit.ideaLine`·꺾쇠 거절). 후보 화면 머리·받은 요청 카드에 보인다.
+- AC-265(빈칸 4): 수락한 요청 카드에 「지금까지 정한 것 정리」 → 시트(복사·공유, `navigator.share` 없으면 복사) — core `toTeamCard`(공고·역할·마감·준비 틀 링크, 연락처 없음). 공고는 주소 `?g=` > 저장값 > 최근에 연 틀 순.
+- AC-266(빈칸 5): 홈 첫 화면 행과 `/start/` 첫 단계 행 「문과·상경」 → `/start/picks/?mode=liberal`(core `liberalArtsConditions`+`recommend{liberalArts:true}`), 카드 첫 이유 = `LIBERAL_ARTS.reason`.
+- AC-267(서버 계약 — 독립 앱 작업자와 같은 이름): `prefs{meet,region,grade,mix,gender,genderPublic}` · `recruit.ideaLine` · 후보 `publicPrefs[]` · 요청 행 `ideaLine`·`peer.publicPrefs`. `deploy/api/vendor/{team,conditions,listing}.ts`는 core 원본 사본(시험이 같은 글자 확인).
+**시험**: API `deploy/api/test` 37(prefs 16 포함) · 웹 `tests/frameBoard·awardFlow·teamPrefs·liberalQuick`.
+**배포**: 독립 검수 3 통과를 메인이 알린 뒤에만. 서버 먼저(`deploy-team-api.sh`) → 웹(`deploy:aws`). **되돌리는 법**: `git revert`, 서버는 §51 그대로(이전 이미지로 교체).
+**변경 이력**: v1.34 2026-12-02 §52 추가.

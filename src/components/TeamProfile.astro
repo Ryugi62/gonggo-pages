@@ -2,6 +2,7 @@
 // SPEC §51 AC-250 — 내 프로필 등록·고치기·삭제. 받는 칸은 닉네임·분야·수상(직접 적음)·한 줄 소개·오픈채팅 링크뿐(성별·학교·연락처·실명 칸 없음).
 // 등록할 때 동의(수집 항목·목적·삭제 요청 즉시 삭제)가 필수. 로그인 없음 — 기기 토큰(localStorage), 서버엔 해시만.
 import { TEAM_FIELDS, TEAM_LIMITS } from '../domain/teamForm.ts';
+import { MEET_MODES, MIX_PREFS, GRADES, GENDERS, REGIONS, GENDER_CONSENT, PREFS_NOTE } from '../application/startFlow.ts';
 import TeamShared from './TeamShared.astro';
 ---
 <TeamShared />
@@ -11,7 +12,7 @@ import TeamShared from './TeamShared.astro';
 
   <form id="form" hidden onsubmit="return false" novalidate>
     <h1 id="h">내 프로필 만들기</h1>
-    <p class="sub">팀원 후보로 보여 줄 정보만 받아요. 성별·학교·연락처·실명은 받지 않아요.</p>
+    <p class="sub">팀원 후보로 보여 줄 정보만 받아요. 성별은 켤 때만 받고, 학교·연락처·실명은 받지 않아요.</p>
 
     <label class="tm-field">
       <span>닉네임</span>
@@ -49,6 +50,32 @@ import TeamShared from './TeamShared.astro';
       <input id="chat" type="url" inputmode="url" placeholder="https://open.kakao.com/o/…" autocomplete="off" />
       <small class="small">서로 수락한 뒤에만 상대에게 보여요. 수락 전에는 아무도 볼 수 없어요.</small>
     </label>
+
+    <details class="tm-prefs" id="prefs">
+      <summary>팀 조건 <em>(선택)</em></summary>
+      <p class="small">{PREFS_NOTE}</p>
+      <fieldset class="tm-fs" aria-label="만나는 방식">
+        <legend>만나는 방식</legend>
+        <div class="tm-pick" role="group" data-key="meet">{MEET_MODES.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
+      </fieldset>
+      <fieldset class="tm-fs" aria-label="활동 지역">
+        <legend>활동 지역 <em>(시·도)</em></legend>
+        <div class="tm-pick" role="group" data-key="region">{REGIONS.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
+      </fieldset>
+      <fieldset class="tm-fs" aria-label="학년">
+        <legend>학년</legend>
+        <div class="tm-pick" role="group" data-key="grade">{GRADES.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
+      </fieldset>
+      <fieldset class="tm-fs" aria-label="팀 성비 선호">
+        <legend>팀 성비 선호</legend>
+        <div class="tm-pick" role="group" data-key="mix">{MIX_PREFS.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
+      </fieldset>
+      <label class="tm-switch">
+        <span class="tm-sw-t"><b>내 성별 알려 주기</b><span>{GENDER_CONSENT}</span></span>
+        <input id="gender-on" type="checkbox" role="switch" aria-label="내 성별 알려 주기" />
+      </label>
+      <div class="tm-pick" role="group" data-key="gender" id="gender-pick" hidden aria-label="내 성별">{GENDERS.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
+    </details>
 
     <label class="tm-consent">
       <input id="consent" type="checkbox" />
@@ -115,6 +142,29 @@ import TeamShared from './TeamShared.astro';
   #nick-err { display: block; margin-top: 8px; }
   #nick-err[hidden] { display: none; }
   #del-sheet .tm-close { margin-top: 0; }
+  .tm-prefs { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .tm-prefs summary { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .tm-prefs summary::-webkit-details-marker { display: none; }
+  .tm-prefs summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+  .tm-prefs[open] summary::after { transform: rotate(-135deg); }
+  .tm-prefs summary em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .tm-prefs .tm-fs { margin-top: 16px; }
+  .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tm-pick[hidden] { display: none; }
+  .tm-pc { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 22px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .tm-pc[aria-pressed="true"] { background: var(--blue-weak); color: var(--blue-text); border-color: var(--blue); }
+  .tm-pc:active { transform: scale(0.98); }
+  @media (hover: hover) { .tm-pc:hover { background: var(--card-hover); } }
+  .tm-pc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .tm-switch { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 24px; cursor: pointer; }
+  .tm-sw-t b { display: block; font-size: 16px; }
+  .tm-sw-t span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .tm-switch input { flex: none; appearance: none; -webkit-appearance: none; width: 48px; height: 28px; margin: 0; border-radius: 14px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
+  .tm-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .tm-switch input:checked { background: var(--btn); }
+  .tm-switch input:checked::after { transform: translateX(20px); }
+  .tm-switch input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  #gender-pick { margin-top: 12px; }
 </style>
 
 <script>
@@ -129,6 +179,18 @@ import TeamShared from './TeamShared.astro';
     setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { mem[k] = v; } },
     random: (n) => crypto.getRandomValues(new Uint8Array(n)),
   });
+  const pickVal = (key: string): string | null => document.querySelector<HTMLButtonElement>(`.tm-pick[data-key="${key}"] .tm-pc[aria-pressed="true"]`)?.dataset.v ?? null;
+  const setPick = (key: string, v: string | null) => document.querySelectorAll<HTMLButtonElement>(`.tm-pick[data-key="${key}"] .tm-pc`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  // 칩은 라디오처럼 하나만, 다시 누르면 해제(전부 선택 칸)
+  document.querySelectorAll<HTMLButtonElement>('.tm-pc').forEach((b) => b.addEventListener('click', () => {
+    const key = b.closest<HTMLElement>('.tm-pick')!.dataset.key!;
+    setPick(key, b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.v ?? null); touched = true; paint();
+  }));
+  const readPrefs = () => {
+    const on = $<HTMLInputElement>('gender-on').checked;
+    const gender = on ? pickVal('gender') : null;
+    return { meet: pickVal('meet'), region: pickVal('region'), grade: pickVal('grade'), mix: pickVal('mix'), gender, genderPublic: on && gender !== null };
+  };
   let existing = false;
   let touched = false;
   let toastTimer = 0;
@@ -144,13 +206,17 @@ import TeamShared from './TeamShared.astro';
     bio: $<HTMLInputElement>('bio').value.trim(),
     chatUrl: $<HTMLInputElement>('chat').value.trim(),
     consent: $<HTMLInputElement>('consent').checked,
+    prefs: readPrefs(),
   });
+
+  const problemOf = (v: ReturnType<typeof read>) => profileProblem(v) ?? ($<HTMLInputElement>('gender-on').checked && v.prefs.gender === null ? '성별을 알려 주려면 여·남 중 하나를 골라 주세요' : null);
 
   function paint() {
     const v = read();
     const on = boxes().filter((b) => b.checked).length;
     boxes().forEach((b) => b.closest('.tm-opt')!.classList.toggle('off', !b.checked && on >= TEAM_LIMITS.fields));
-    const problem = profileProblem(v);
+    $('gender-pick').hidden = !$<HTMLInputElement>('gender-on').checked;
+    const problem = problemOf(v);
     $<HTMLButtonElement>('save').disabled = !!problem;
     // 닉네임 문제는 닉네임 칸 바로 아래, 그 밖은 저장 버튼 위(검수 r15)
     const nickProblem = !!problem && problem.includes('닉네임');
@@ -159,7 +225,7 @@ import TeamShared from './TeamShared.astro';
     p.hidden = !(touched && problem && !nickProblem);
     p.textContent = nickProblem ? '' : problem ?? '';
   }
-  document.querySelectorAll('#form input, #form select').forEach((el) => el.addEventListener('input', () => { touched = true; paint(); }));
+  document.querySelectorAll('#form input, #form select, #form details').forEach((el) => el.addEventListener('input', () => { touched = true; paint(); }));
   boxes().forEach((b) => b.addEventListener('change', () => { if (boxes().filter((x) => x.checked).length > TEAM_LIMITS.fields) b.checked = false; paint(); }));
   $('add-award').addEventListener('click', () => {
     const next = rows().find((r) => r.hidden);
@@ -169,7 +235,7 @@ import TeamShared from './TeamShared.astro';
 
   $('save').addEventListener('click', async () => {
     const v = read();
-    if (profileProblem(v)) { touched = true; paint(); return; }
+    if (problemOf(v)) { touched = true; paint(); return; }
     const b = $<HTMLButtonElement>('save'); b.disabled = true; b.textContent = '저장하는 중…';
     const r = await client.saveProfile(v);
     if (r.ok) { location.href = '/team/?saved=1'; return; }
@@ -208,6 +274,11 @@ import TeamShared from './TeamShared.astro';
       $<HTMLInputElement>('bio').value = p.data.bio ?? '';
       $<HTMLInputElement>('chat').value = p.data.chatUrl ?? '';
       $<HTMLInputElement>('consent').checked = true;   // 등록 때 이미 동의했다 — 고칠 때마다 다시 누르게 하지 않는다(검수 r13·r15)
+      const pf = p.data.prefs ?? {};
+      setPick('meet', pf.meet ?? null); setPick('grade', pf.grade ?? null); setPick('mix', pf.mix ?? null); setPick('gender', pf.gender ?? null);
+      setPick('region', pf.region ?? null);
+      $<HTMLInputElement>('gender-on').checked = pf.genderPublic === true;
+      if (Object.values(pf).some((x) => x)) $<HTMLDetailsElement>('prefs').open = true;
       $('danger').hidden = false;
     }
     $('form').hidden = false; $('cta-bar').hidden = false;

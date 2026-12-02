@@ -9,6 +9,8 @@ import type { PrepSource } from './prepSources.ts';
 export {
   recommend, buildPrepFrame, hasOfficialCriteria, toMarkdown, toAiPrompt, NO_GHOSTWRITING, recommendFor, openFrame,
   parseConditions, parseUsage, emptyUsage, canOpenFrame, FREE_LIMITS, encodePool, decodePool,
+  NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, buildAwardReview, LIBERAL_ARTS, isLiberalArtsPick, liberalArtsConditions,
+  MEET_MODES, MIX_PREFS, GRADES, GENDERS, GENDER_CONSENT, PREFS_NOTE, parseMatchPrefs, publicPrefs, IDEA_LINE_LABEL, IDEA_LINE_MAX, ideaLineProblem, toTeamCard,
   START_STEPS, canAdvance, answersToConditions, progressText, pickCard, frameSourceLabel, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS,
 } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';

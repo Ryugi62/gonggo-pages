@@ -127,6 +127,7 @@ const door = appDoor().href;
 </style>
 
 <script>
+  import { quickFromSearch, recommendQuick } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, parseUsage, canOpenFrame, type ListingSource, type Conditions } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -145,7 +146,8 @@ const door = appDoor().href;
   $('free-yes').addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } if (sheetPushed) { sheetPushed = false; location.replace(freeHref); return; } location.href = freeHref; });   // 시트 기록 칸을 틀로 바꿔치기 — 틀에서 뒤로 1번이면 추천
   let ans: Record<string, unknown> = {};
   try { ans = JSON.parse(localStorage.getItem('gk_start') ?? '{}') ?? {}; } catch { ans = {}; }
-  const cond = answersToConditions(ans as any);
+  const quick = quickFromSearch(location.search);   // 「문과·상경」 빠른 조건 — 5단계 답 없이 바로
+  const cond = quick ? quick.conditions : answersToConditions(ans as any);
   if (!cond) location.replace('/start/');
 
   const hoursLabel = (h: number) => (h <= 3 ? '주 3시간 이하' : h <= 10 ? '주 4~10시간' : '주 10시간 넘게');
@@ -160,7 +162,7 @@ const door = appDoor().href;
       const pool = decodePool(await r.json());
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       const today = kstToday();
-      const recs = await recommendFor(src, cond!, today);
+      const recs = quick ? recommendQuick(await src.all(), quick, today) : await recommendFor(src, cond!, today);
       $('skeleton').hidden = true;
       if (!recs.length) { $('empty').hidden = false; $('empty-bar').hidden = false; return; }
       let usage = parseUsage(null, today.slice(0, 7));
@@ -221,7 +223,7 @@ const door = appDoor().href;
     }
   }
   if (cond) {
-    $('cond-line').textContent = line(cond);
+    $('cond-line').textContent = quick ? `${quick.label} · ${line(cond)}` : line(cond);
     load();
   }
   $('retry').addEventListener('click', load);

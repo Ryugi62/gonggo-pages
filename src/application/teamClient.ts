@@ -51,7 +51,7 @@ export function createTeamClient(io: TeamIo) {
       if (r.ok) return { ok: true, data: r.data.recruit };
       return r.status === 404 ? { ok: true, data: null } : r;
     },
-    saveRecruit: (needFields: string[], title = '') => call<{ recruit: any }>('POST', '/recruit', { needFields, title }),
+    saveRecruit: (needFields: string[], title = '', ideaLine = '') => call<{ recruit: any }>('POST', '/recruit', { needFields, title, ideaLine }),
     candidates: () => call<{ candidates: any[]; recruit: any }>('GET', '/candidates'),
     sendRequest: (toId: string, message = '') => call<{ id: string }>('POST', '/requests', { toId, message }),
     requests: (box: 'in' | 'out') => call<{ requests: any[] }>('GET', `/requests?box=${box}`),

@@ -2,7 +2,7 @@
 // 개인정보 최소: 닉네임·분야·수상·한 줄 소개·오픈채팅 링크만. 성별·학교·연락처·실명 칸은 없다.
 export const TEAM_FIELDS = ['기획', '디자인', '개발', '영상', '마케팅', '발표', '데이터', '글쓰기'] as const;
 export const REPORT_REASONS = ['스팸·광고', '부적절한 말', '사칭·허위', '기타'] as const;
-export const TEAM_LIMITS = { nicknameMin: 2, nicknameMax: 12, bio: 60, awards: 3, awardTitle: 40, fields: 4, needFields: 4, recruitTitle: 30, perDay: 20 } as const;
+export const TEAM_LIMITS = { nicknameMin: 2, nicknameMax: 12, bio: 60, awards: 3, awardTitle: 40, fields: 4, needFields: 4, recruitTitle: 30, ideaLine: 60, perDay: 20 } as const;
 
 export function chatUrlOk(v: string): boolean {
   try {
