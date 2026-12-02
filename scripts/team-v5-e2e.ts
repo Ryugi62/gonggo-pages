@@ -47,7 +47,8 @@ async function register(pg: typeof a, nick: string, field: string, chat: string,
   await pg.locator(`input[name="field"][value="${field}"]`).check();
   if (award) { await pg.click('#add-award'); await pg.fill('.tm-award:not([hidden]) .aw-title', award); }
   await pg.fill('#chat', chat);
-    for (const [k, v] of Object.entries(prefs)) {
+    await pg.locator('#prefs > summary').click();
+  for (const [k, v] of Object.entries(prefs)) {
     if (k === 'region') await pg.locator('#reg > summary').click();
     if (k === 'gender') { await pg.locator('#gender-on').check(); await pg.locator(`.tm-pick[data-key="gender"] .tm-pc[data-v="${v}"]`).click(); }
     else await pg.locator(`.tm-pick[data-key="${k}"] .tm-pc[data-v="${v}"]`).click();
@@ -64,6 +65,7 @@ await c.waitForSelector('#form:not([hidden])');
 check('성별 토글은 기본 꺼짐', !(await c.locator('#gender-on').isChecked()));
 check('성별 칩은 토글 전 숨김', !(await c.locator('#gender-pick').isVisible()));
 await c.fill('#nick', '디자이너'); await c.locator('input[name="field"][value="디자인"]').check(); await c.fill('#chat', 'https://open.kakao.com/o/v5Des1'); await c.locator('#consent').check();
+await c.locator('#prefs > summary').click();
 await c.locator('#gender-on').check();
 check('성별 켜고 안 고르면 저장 비활성', await c.locator('#save').isDisabled());
 await c.screenshot({ path: `${out}/p1-prefs-gender.png` });

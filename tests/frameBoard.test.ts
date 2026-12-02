@@ -133,8 +133,8 @@ describe('검수 r2 — 「원문 없음」 같은 빈 표시는 인용이 아�
 describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
   const s = readFileSync('src/components/StartFrame.astro', 'utf8');
   it('하단 면책은 해요체 한 줄(대필 안 한다는 뜻은 그대로)', () => {
-    expect(NO_GHOSTWRITING_BAR).toMatch(/드려요/);
-    expect(NO_GHOSTWRITING_BAR).toMatch(/대신 쓰/);
+    expect(NO_GHOSTWRITING_BAR).toMatch(/대신 쓰지 않아요/);
+    expect(NO_GHOSTWRITING_BAR).toMatch(/틀만 복사/);   // 두 복사의 차이도 이 한 줄에
     expect(NO_GHOSTWRITING_BAR).not.toMatch(/합니다|않습니다/);
     expect(NO_GHOSTWRITING_BAR).not.toContain('\n');
   });
@@ -152,8 +152,9 @@ describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
     expect(s).not.toContain('id="h-crit"');
     expect(s).toContain('id="crit"');
   });
-  it('「원문 인용」 배지·영어 안내는 맨 위 한 곳(src-top)', () => {
-    expect(s).toContain('id="src-top"');
+  it('배지는 맨 위 하나(src-badge) — 인용 있으면 「원문 인용」, 없으면 「보통 보는 기준 · 공식 아님」', () => {
+    expect(s).not.toContain('id="src-top"');
+    expect(s).toMatch(/\$\('src-badge'\)/);
     expect(s).not.toContain('id="purpose-badge"');
     expect(s).not.toContain('id="judges-badge"');
     expect(s).not.toContain('id="purpose-en"');
@@ -173,14 +174,15 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
     expect(s).toContain('id="check-notice"');
   });
   it('「원문 인용」 맨 위 배지는 평가 인용이 있을 때만(주최·심사위원 인용만 있으면 띄우지 않는다)', () => {
-    expect(s).toMatch(/\$\('src-top'\)\.hidden = !hasQ/);
+    expect(s).toMatch(/hasQ \? '원문 인용'/);
   });
   it('AI용 복사 이름·토스트·두 복사의 차이 한 줄', () => {
     expect(s).toContain('AI용으로 복사하기');
     expect(s).not.toContain('내 AI로 가져가기');
     expect(s).toContain('ChatGPT·Gemini 대화창에 붙여 넣어 보세요');
     expect(s).toContain('목차·점검표만 복사했어요');
-    expect(s).toMatch(/「틀만 복사하기」는 목차·점검표만/);
+    expect(NO_GHOSTWRITING_BAR).toMatch(/AI용/);
+    expect(s).not.toContain('class="howto"');   // 제목 아래 설명 두 줄은 하단 한 줄로 합침
   });
   it('후기 틀 입구는 점검표 바로 아래 한 줄 행(chevron)으로', () => {
     const at = (t: string) => s.indexOf(t);
@@ -189,4 +191,24 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
     expect(s).toMatch(/class="row review-link"/);
   });
   it('인용은 길면 3줄로 접고 「더 보기」', () => { expect(s).toContain('id="quote-more"'); expect(s).toMatch(/\.quote\.clamp/); });
+});
+
+describe('4회차 r1 — 배점 안내·심사위원 사람별', () => {
+  it('배점 합이 100 미만이면 평가항목 머리에 안내 한 줄(core weightCoverage)', () => {
+    const f = buildPrepFrame(L({ kit: { ...KIT, criteriaQuote: 'Innovation (25 points) Technical (25 points)' } }), '2026-12-02');
+    const c = frameBoard(f, null).criteria;
+    expect(c.weightNote).toContain('50/100');
+    const g = buildPrepFrame(L({ kit: KIT }), '2026-12-02');
+    expect(frameBoard(g, null).criteria.weightNote).toBeNull();
+    expect(readFileSync('src/components/StartFrame.astro', 'utf8')).toContain('id="crit-weight"');
+  });
+  it('심사위원은 나눌 수 있으면 사람마다 행(이름 제목·직함 보조), 못 나누면 「원문 그대로」', () => {
+    const f = buildPrepFrame(L({ kit: { ...KIT, judgesQuote: '김민수 교수(한양대 관광학부), 이지은 대표(트립랩)' } }), '2026-12-02');
+    expect(frameBoard(f, null).judges.people).toEqual([{ name: '김민수', detail: '교수 · 한양대 관광학부' }, { name: '이지은', detail: '대표 · 트립랩' }]);
+    const g = buildPrepFrame(L({ kit: { ...KIT, judgesQuote: 'Anudeep Bonagiri Co-Founder & CEO, Cruze Sarvesh Gupta Consulting Member of Technical Staff, Oracle America' } }), '2026-12-02');
+    expect(frameBoard(g, null).judges.people).toBeNull();
+    const s = readFileSync('src/components/StartFrame.astro', 'utf8');
+    expect(s).toContain('id="judges-list"');
+    expect(s).toContain('원문 그대로');
+  });
 });

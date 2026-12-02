@@ -32,7 +32,7 @@ describe('§50 AC-241·242 추천·준비 틀', () => {
   it('준비 틀 하단 고정 바에 대필 금지 문장 + 두 복사 버튼', () => {
     const s = page('/start/frame/');
     const bar = s.slice(s.indexOf('class="cta-bar frame-bar"'));
-    expect(bar).toContain('원고는 대신 쓰거나 내지 않아요');
+    expect(bar).toContain('원고는 대신 쓰지 않아요');
     expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(0);
     expect(bar.indexOf('id="copy-ai"')).toBeGreaterThan(bar.indexOf('id="copy-md"')); // 보조 왼쪽·주 오른쪽(검수 r9)
   });

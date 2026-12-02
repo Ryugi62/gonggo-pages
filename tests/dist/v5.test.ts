@@ -15,7 +15,7 @@ describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
   it('대필 금지 문장 고정, 후기 링크, 아직 noindex', () => {
-    expect(s).toContain('원고는 대신 쓰거나 내지 않아요');
+    expect(s).toContain('원고는 대신 쓰지 않아요');
     expect(s).not.toContain('제공합니다');
     expect(s).toContain('수상했어요 — 후기 틀 만들기');
     expect(s).toContain('<meta name="robots" content="noindex"');

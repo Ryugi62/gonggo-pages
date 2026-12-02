@@ -29,9 +29,10 @@ describe('§50 검수 2회차 반영 규칙', () => {
     expect(src('StartPicks.astro')).toContain("'이 공고 틀 보기'");
     expect(src('StartPicks.astro')).not.toContain('무료로 이 틀 보기');
   });
-  it('준비 틀 사용법은 제목 아래 한 줄(「추천으로」 고정은 9회차 검수에서 풂 — 상단바와 두 겹 27% 덮음)', () => {
+  it('준비 틀 사용법(두 복사의 차이)은 제목 아래가 아니라 하단 고정 바 한 줄로 합침(4회차 r1 — 평가항목이 첫 화면에)', () => {
     const s = src('StartFrame.astro');
-    expect(s).toContain('class="howto"');
+    expect(s).not.toContain('class="howto"');
+    expect(s).toContain('{NO_GHOSTWRITING_BAR}');
   });
 });
 
@@ -56,7 +57,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
     expect(src('StartPicks.astro')).not.toContain('id="toc"');
   });
   it('고정 문안: 홈 문(추천 화면 하단의 떠 있는 반복은 검수 r1·r2로 뺌), 가격 숫자 없음', () => {
-    const line = '커피 한 잔 값으로, 이번 공모전 준비를 시작하세요.';
+    const line = '커피 한 잔 값으로, 이번 공모전 준비를 시작해요.';
     expect(src('StartPicks.astro')).not.toContain(line);
     expect(readFileSync('src/pages/index.astro', 'utf8')).toContain(line);
     expect(line).not.toMatch(/\d/);
@@ -193,7 +194,7 @@ describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => 
     expect(picks()).toMatch(/<div class="pfoot"><p class="burden small"><\/p><a class="frame">/);
   });
   it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
-  it('준비 틀 제목 아래 안내문은 제목과 같은 들여쓰기', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1>\s*<p class="howto">/); });
+  it('준비 틀 제목 줄은 제목만(안내문 없음)', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1><\/div><\/div>/); });
 });
 
 describe('§50 14회차 — 13회차 검수 반영', () => {

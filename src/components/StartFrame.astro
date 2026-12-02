@@ -12,13 +12,12 @@ const { doorHref } = Astro.props;
 
   <article id="body" hidden>
     <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a></div>
-    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1>
-    <p class="howto">「AI용으로 복사하기」는 AI가 질문하며 도와 줄 글까지, 「틀만 복사하기」는 목차·점검표만 복사해요.</p></div></div>
-
-    <p class="src-top" id="src-top" hidden><span class="q-badge">원문 인용</span><span class="small" id="src-top-note"></span></p>
+    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1></div></div>
 
     <section class="kit" aria-labelledby="h-quote">
       <h2 id="h-quote">평가항목</h2>
+      <p class="small crit-weight" id="crit-weight" hidden></p>
+      <p class="en-note small" id="quote-en" hidden></p>
       <blockquote class="quote clamp" id="quote" hidden></blockquote>
       <button class="tm-textbtn" id="quote-more" type="button" hidden>더 보기</button>
       <p class="sub" id="crit-sub"></p>
@@ -36,7 +35,9 @@ const { doorHref } = Astro.props;
 
     <section class="kit" aria-labelledby="h-judges">
       <h2 id="h-judges">심사위원</h2>
+      <ul class="judge-list" id="judges-list" hidden></ul>
       <p class="quote-line" id="judges"></p>
+      <p class="small orig-label" id="judges-raw" hidden>원문 그대로</p>
       <a class="kit-src" id="judges-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
     </section>
 
@@ -137,6 +138,14 @@ const { doorHref } = Astro.props;
   .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok-fg); }
   .quote { margin: 12px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text); }
   .quote[hidden], .q-badge[hidden], .kit-src[hidden] { display: none; }
+  .crit-weight { margin: 4px 0 0; color: var(--muted); }
+  .crit-weight[hidden], .judge-list[hidden], .orig-label[hidden] { display: none; }
+  .orig-label { margin: 4px 0 0; color: var(--muted); }
+  .judge-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .judge-list li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .judge-list li:first-child { border-top: 0; }
+  .judge-list b { display: block; font-size: 16px; }
+  .judge-list span { display: block; margin-top: 2px; font-size: 14px; color: var(--sub); }
   .quote.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .check-notice { margin: 4px 0 0; color: var(--muted); }
   .check-notice[hidden] { display: none; }
@@ -232,10 +241,10 @@ const { doorHref } = Astro.props;
     qm.onclick = () => { const open = q.classList.toggle('clamp'); qm.textContent = open ? '더 보기' : '접기'; };
     $('crit-sub').textContent = c.sub;
     const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
-    // 「원문 인용」 배지와 영어 안내는 맨 위에 한 번만(세 칸에 반복하지 않는다)
-    const anyEn = (hasQ && c.english) || !!b.purpose.english || !!b.judges.english;
-    $('src-top').hidden = !hasQ;   // 「원문 인용」 배지는 실제 평가 인용이 있을 때만
-    $('src-top-note').textContent = anyEn ? ENGLISH_NOTE : '따옴표 글은 공고 원문 문장이에요';
+    // 배지는 맨 위 하나 — 인용이 있으면 「원문 인용」, 없으면 「보통 보는 기준 · 공식 아님」
+    const sb = $('src-badge'); sb.textContent = hasQ ? '원문 인용' : '보통 보는 기준 · 공식 아님'; sb.classList.toggle('default', !hasQ);
+    const qe = $('quote-en'); qe.hidden = !(hasQ && c.english); qe.textContent = ENGLISH_NOTE;
+    const cw = $('crit-weight'); cw.hidden = !c.weightNote; cw.textContent = c.weightNote ?? '';
     const row = (id: string, r: { badge: string | null; text: string; sourceUrl: string | null; cut?: boolean }) => {
       $(id).textContent = r.text;
       $(id).classList.toggle('none', !r.badge);
@@ -246,6 +255,11 @@ const { doorHref } = Astro.props;
     const po = $('purpose-org'); po.textContent = b.purpose.organizer ? `주최: ${b.purpose.organizer}` : '';
     po.hidden = !!b.purpose.badge || !b.purpose.organizer;
     row('judges', b.judges);
+    const jl = $('judges-list'); jl.replaceChildren();
+    const ppl = b.judges.badge ? b.judges.people : null;
+    if (ppl) for (const p of ppl) { const li = document.createElement('li'); const n = document.createElement('b'); n.textContent = p.name; const d = document.createElement('span'); d.textContent = p.detail; li.append(n, d); jl.append(li); }
+    jl.hidden = !ppl; $('judges').hidden = !!ppl;
+    $('judges-raw').hidden = !(b.judges.badge && !ppl);
     const sn = scorecardNotice(b.scorecard);
     const cn = $('check-notice'); cn.hidden = !sn.notice; cn.textContent = sn.notice ?? '';
     checkList($('checks'), `gk_check_${f.slug}`, mergedChecks(sn.items, f.checklist));
@@ -279,8 +293,6 @@ const { doorHref } = Astro.props;
   function render(f: PrepFrame) {
     frame = f;
     const badge = $('src-badge');
-    badge.textContent = frameSourceLabel(f.source);
-    badge.classList.toggle('default', f.source !== '공식');
     $('title').textContent = f.title;
     $<HTMLAnchorElement>('orig').href = f.url;
     paintBoard(f);

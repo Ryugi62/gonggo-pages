@@ -1,12 +1,12 @@
 // SPEC §52 빈칸 1 — 준비 틀 채점표 화면 모델. 판단·문장은 공용 core(buildPrepFrame), 여기는 화면 줄과 kit 붙이기만.
 // 원문 인용은 「원문 인용」 배지 + 출처 링크, 없는 칸은 지어내지 않고 「원문에 없음」·「공개 안 됨」.
-import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, type KitQuotes, type Listing, type PrepFrame } from '@gonggokok/core';
+import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame } from '@gonggokok/core';
 
 export const BADGE_QUOTE = '원문 인용';
 export const BADGE_USUAL = '보통 보는 기준 · 공식 아님';
 
 /** 하단 고정 면책(화면 한 줄, 해요체) — 대필하지 않는다는 뜻은 같고, 복사 글(toAiPrompt)의 core 문장은 그대로 */
-export const NO_GHOSTWRITING_BAR = '목차·점검표까지 드려요. 원고는 대신 쓰거나 내지 않아요.';
+export const NO_GHOSTWRITING_BAR = '틀만 복사는 목차·점검표만, AI용은 AI에게 맡길 글까지 담아요. 원고는 대신 쓰지 않아요.';
 /** core 상수(메모체)를 화면 문장(해요체)으로 — 표시층에서만 바꾼다 */
 export const shownText = (t: string): string => (t === NOT_IN_SOURCE ? '원문에 없어요' : t === JUDGES_NOT_PUBLIC ? '공개하지 않았어요' : t);
 /** 점검표 하나 — 채점표 항목 뒤에 제출 전 항목, 같은 글·겹치는 줄은 한 번만 */
@@ -27,9 +27,9 @@ export const dropRepeatedCheck = (items: string[]): string[] => items.filter((t)
 
 export interface QuoteRow { badge: string | null; text: string; sourceUrl: string | null; english?: boolean; cut?: boolean }
 export interface FrameBoard {
-  criteria: { official: boolean; badge: string; quote: string | null; sourceUrl: string; sub: string; english: boolean; cut: boolean };
+  criteria: { official: boolean; badge: string; quote: string | null; sourceUrl: string; sub: string; english: boolean; cut: boolean; weightNote: string | null };
   purpose: QuoteRow & { organizer: string | null };
-  judges: QuoteRow;
+  judges: QuoteRow & { people: JudgePerson[] | null };
   scorecard: string[];
 }
 
@@ -49,10 +49,11 @@ export function frameBoard(f: PrepFrame, organizer: string | null): FrameBoard {
       sourceUrl: f.kitSource || f.url,
       english: !!cq && isEnglishQuote(cq),
       cut: !!cq && isCutQuote(cq),
+      weightNote: weightCoverage(f.criteria).note,
       sub: official ? '배점이 큰 항목부터 준비해요.' : quoted ? '원문 평가 문장을 그대로 보여 드려요. 아래 항목은 보통 보는 기준으로 정리했어요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.',
     },
     purpose: { badge: f.purpose.fromSource ? BADGE_QUOTE : null, text: shownText(f.purpose.text), sourceUrl: f.purpose.fromSource ? f.kitSource : null, english: f.purpose.fromSource && isEnglishQuote(f.purpose.text), cut: f.purpose.fromSource && isCutQuote(f.purpose.text), organizer: f.purpose.fromSource ? null : organizer },
-    judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: shownText(f.judges.text), sourceUrl: f.judges.fromSource ? f.kitSource : null, english: f.judges.fromSource && isEnglishQuote(f.judges.text), cut: f.judges.fromSource && isCutQuote(f.judges.text) },
+    judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: shownText(f.judges.text), sourceUrl: f.judges.fromSource ? f.kitSource : null, english: f.judges.fromSource && isEnglishQuote(f.judges.text), cut: f.judges.fromSource && isCutQuote(f.judges.text), people: f.judges.fromSource ? splitJudges(f.judges.text) : null },
     scorecard: f.scorecard,
   };
 }

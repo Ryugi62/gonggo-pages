@@ -151,6 +151,17 @@ describe('3회차 r1 — 팀 카드 시트·활동 지역', () => {
   });
 });
 
-describe('3회차 r1 — 팀 조건은 열린 채로(성별 스위치가 접힌 안에 숨지 않는다), 지역만 접힘', () => {
-  it('prefs details는 open', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toMatch(/id="prefs" open>/); });
+describe('4회차 r1 — 팀 조건 접힘', () => {
+  it('팀 조건은 처음엔 접힘(숨은 항목을 보조 글자로 알림)', () => {
+    const me = readFileSync('src/components/TeamProfile.astro', 'utf8');
+    expect(me).not.toMatch(/id="prefs" open>/);
+    expect(me).toContain('만나는 방식·지역·학년·성비·성별 공개');
+  });
+  it('오픈채팅 형식 오류는 blur·저장 시도 뒤에만, 활동 지역 화살표는 접힘 ˅', () => {
+    const me = readFileSync('src/components/TeamProfile.astro', 'utf8');
+    expect(me).toMatch(/addEventListener\('blur'/);
+    expect(me).toContain('tried');
+    expect(me).toMatch(/\.tm-reg summary::after/);
+    expect(me).toContain('활동 지역(시·도)');
+  });
 });

@@ -51,15 +51,15 @@ import TeamShared from './TeamShared.astro';
       <small class="small">서로 수락한 뒤에만 상대에게 보여요. 수락 전에는 아무도 볼 수 없어요.</small>
     </label>
 
-    <details class="tm-prefs" id="prefs" open>
-      <summary>팀 조건 <em>(선택)</em></summary>
+    <details class="tm-prefs" id="prefs">
+      <summary><span>팀 조건 <em>(선택)</em><small>만나는 방식·지역·학년·성비·성별 공개</small></span></summary>
       <p class="small">{PREFS_NOTE}</p>
       <fieldset class="tm-fs" aria-label="만나는 방식">
         <legend>만나는 방식</legend>
         <div class="tm-pick" role="group" data-key="meet">{MEET_MODES.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
       </fieldset>
       <details class="tm-reg" id="reg">
-        <summary><span>활동 지역 <em>(시·도)</em></span><b id="region-val">정하지 않음</b></summary>
+        <summary><span>활동 지역(시·도)</span><b id="region-val">정하지 않음</b></summary>
         <div class="tm-pick" role="group" data-key="region">{REGIONS.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
       </details>
       <fieldset class="tm-fs" aria-label="학년">
@@ -145,15 +145,18 @@ import TeamShared from './TeamShared.astro';
   #nick-err[hidden] { display: none; }
   #del-sheet .tm-close { margin-top: 0; }
   .tm-prefs { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 4px; }
-  .tm-prefs summary { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
-  .tm-prefs summary::-webkit-details-marker { display: none; }
-  .tm-prefs summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
-  .tm-prefs[open] summary::after { transform: rotate(-135deg); }
+  .tm-prefs > summary { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .tm-prefs > summary::-webkit-details-marker { display: none; }
+  .tm-prefs > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+  .tm-prefs[open] > summary::after { transform: rotate(-135deg); }
   .tm-prefs summary em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; }
   .tm-prefs .tm-fs { margin-top: 16px; }
   .tm-reg { margin-top: 16px; border-top: 1px solid var(--line); }
   .tm-reg summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 15px; font-weight: 600; color: var(--sub); cursor: pointer; list-style: none; }
   .tm-reg summary::-webkit-details-marker { display: none; }
+  .tm-prefs summary small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .tm-reg summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+  .tm-reg[open] summary::after { transform: rotate(-135deg); }
   .tm-reg summary em { font-style: normal; font-weight: 400; color: var(--muted); }
   .tm-reg summary b { font-size: 15px; color: var(--blue-text); }
   .tm-reg .tm-pick { padding-bottom: 8px; }
@@ -202,6 +205,9 @@ import TeamShared from './TeamShared.astro';
     const gender = on ? pickVal('gender') : null;
     return { meet: pickVal('meet'), region: pickVal('region'), grade: pickVal('grade'), mix: pickVal('mix'), gender, genderPublic: on && gender !== null };
   };
+  let tried = false;       // 저장을 시도했는지
+  let chatBlurred = false; // 오픈채팅 칸을 한 번 벗어났는지
+  $('chat').addEventListener('blur', () => { chatBlurred = true; paint(); });
   let existing = false;
   let touched = false;
   let toastTimer = 0;
@@ -234,7 +240,7 @@ import TeamShared from './TeamShared.astro';
     const nickProblem = !!problem && problem.includes('닉네임');
     const ne = $('nick-err'); ne.hidden = !(touched && nickProblem); ne.textContent = nickProblem ? problem! : '';
     const p = $('problem');
-    p.hidden = !(touched && problem && !nickProblem);
+    p.hidden = !((tried || chatBlurred) && problem && !nickProblem);   // 형식 오류는 칸을 벗어난 뒤·저장을 시도한 뒤에만
     p.textContent = nickProblem ? '' : problem ?? '';
   }
   document.querySelectorAll('#form input, #form select, #form details').forEach((el) => el.addEventListener('input', () => { touched = true; paint(); }));
@@ -247,7 +253,7 @@ import TeamShared from './TeamShared.astro';
 
   $('save').addEventListener('click', async () => {
     const v = read();
-    if (problemOf(v)) { touched = true; paint(); return; }
+    if (problemOf(v)) { touched = true; tried = true; paint(); return; }
     const b = $<HTMLButtonElement>('save'); b.disabled = true; b.textContent = '저장하는 중…';
     const r = await client.saveProfile(v);
     if (r.ok) { location.href = '/team/?saved=1'; return; }
