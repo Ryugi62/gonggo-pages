@@ -1,0 +1,37 @@
+// composition root — 빈칸 1(12/02) 채점표 재료 data/kit.json. 원문(.cache/orig, 저장소 밖 수집물) → core extractKit → 공개 인용만.
+// 원문에 없는 칸은 쓰지 않는다(화면이 「원문에 없음」·「공개 안 됨」). 개인정보·금지 토큰 검사 통과분만 싣는다.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { extractKit, type KitQuotes } from '@gonggokok/core';
+import { pageText } from './export-kit-lib.ts';
+import { sanitizeQuote } from '../src/domain/extract.ts';
+import { findForbidden } from '../src/domain/privacy.ts';
+
+const today = process.env.TODAY ?? new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const all = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { slug: string; url: string; rolling: boolean; deadline: string | null }[];
+const open = all.filter((l) => l.rolling || (l.deadline && l.deadline >= today));
+const sha = (u: string) => createHash('sha1').update(u).digest('hex');
+
+const clean = (q: string | null): string | null => {
+  if (!q) return null;
+  const s = sanitizeQuote(q);
+  return s && !findForbidden(s).length ? s : null;
+};
+
+const out: Record<string, KitQuotes> = {};
+let read = 0;
+for (const l of open) {
+  const f = join('.cache/orig', `${sha(l.url)}.html`);
+  if (!existsSync(f)) continue;
+  read++;
+  const k = extractKit(pageText(readFileSync(f, 'utf8')), l.url);
+  const q = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url };
+  if (q.criteriaQuote || q.purposeQuote || q.judgesQuote) out[l.slug] = q;
+}
+const text = JSON.stringify(out);
+const bad = findForbidden(text);
+if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }
+writeFileSync('data/kit.json', text + '\n');
+const v = Object.values(out);
+console.log(JSON.stringify({ open: open.length, originalRead: read, withAny: v.length, criteria: v.filter((x) => x.criteriaQuote).length, purpose: v.filter((x) => x.purposeQuote).length, judges: v.filter((x) => x.judgesQuote).length }));
