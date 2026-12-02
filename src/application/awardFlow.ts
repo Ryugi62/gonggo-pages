@@ -14,5 +14,8 @@ export function resolveAward(choice: string | null, custom: string): string | nu
   return t || null;
 }
 
+/** 블로그에 붙여도 # 기호가 안 남게 — 제목은 그대로, 절 머리는 ■ */
+const plain = (md: string): string => md.split('\n').map((l) => (l.startsWith('## ') ? `■ ${l.slice(3)}` : l.startsWith('# ') ? l.slice(2) : l)).join('\n');
+
 export const reviewDraft = (f: PrepFrame, award: string, origin: string): string =>
-  buildAwardReview(f, { award, frameUrl: `${origin}/start/frame/?g=${encodeURIComponent(f.slug)}` });
+  plain(buildAwardReview(f, { award, frameUrl: `${origin}/start/frame/?g=${encodeURIComponent(f.slug)}` }));

@@ -107,11 +107,13 @@ import TeamShared from './TeamShared.astro';
     <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
   </section>
 </div>
-<div class="cta-bar" id="cta-bar" hidden><button class="cta tm-cta" id="save" type="button" disabled>등록하기</button></div>
+<div class="cta-bar" id="cta-bar" hidden><p class="small save-hint" id="save-hint" hidden>닉네임·분야·오픈채팅 링크·동의를 채우면 등록할 수 있어요</p><button class="cta tm-cta" id="save" type="button" disabled>등록하기</button></div>
 <p class="tm-toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
-  #me { padding-bottom: 96px; }
+  #me { padding-bottom: 120px; }
+  .save-hint { max-width: 680px; margin: 0 auto 8px; color: var(--muted); }
+  .save-hint[hidden] { display: none; }
   .tm-top { display: flex; align-items: center; min-height: 48px; }
   .tm-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
   .tm-back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
@@ -218,6 +220,7 @@ import TeamShared from './TeamShared.astro';
     $('gender-pick').hidden = !$<HTMLInputElement>('gender-on').checked;
     const problem = problemOf(v);
     $<HTMLButtonElement>('save').disabled = !!problem;
+    $('save-hint').hidden = !problem;
     // 닉네임 문제는 닉네임 칸 바로 아래, 그 밖은 저장 버튼 위(검수 r15)
     const nickProblem = !!problem && problem.includes('닉네임');
     const ne = $('nick-err'); ne.hidden = !(touched && nickProblem); ne.textContent = nickProblem ? problem! : '';

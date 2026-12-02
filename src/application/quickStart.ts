@@ -10,3 +10,6 @@ export function quickFromSearch(search: string): QuickStart | null {
 
 export const recommendQuick = (pool: Listing[], q: QuickStart, today: string, n: number = FREE_LIMITS.picks): Recommendation[] =>
   recommend(pool, q.conditions, today, n, { liberalArts: true });
+
+/** 추천 화면 조건 줄 — 고르지 않은 기본값을 답처럼 늘어놓지 않고, 「상경」을 두 번 쓰지 않는다 */
+export const quickLine = (q: QuickStart): string => `${q.label} 기본 조건이에요`;

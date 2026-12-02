@@ -87,3 +87,45 @@ describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
     expect(s).toMatch(/id="kit-src"[^>]*rel="noopener/);
   });
 });
+
+// 검수 1회차(r1·r2) 반영
+import { isEnglishQuote, isCutQuote, ENGLISH_NOTE, CONTINUE_LABEL, dropRepeatedCheck } from '../src/application/frameBoard.ts';
+describe('검수 r1·r2 — 영어 인용·잘린 인용·화면 조건', () => {
+  it('영어 인용 알림 문구는 독립 앱과 같다', () => { expect(ENGLISH_NOTE).toBe('영어 원문이에요 · 번역 없이 그대로 보여 드려요'); expect(CONTINUE_LABEL).toBe('원문에서 이어 보기'); });
+  it('한글이 없으면 영어 인용, 한글이 하나라도 있으면 아님', () => {
+    expect(isEnglishQuote('Innovation & Originality (25 points)')).toBe(true);
+    expect(isEnglishQuote('창의성 30점')).toBe(false);
+    expect(isEnglishQuote('Criteria 창의성')).toBe(false);
+  });
+  it('말줄임으로 끝나면 잘린 인용', () => { expect(isCutQuote('abc…')).toBe(true); expect(isCutQuote('abc...')).toBe(true); expect(isCutQuote('abc.')).toBe(false); });
+  it('제출 전 점검표에서 채점표와 겹치는 「증거 1개 이상」 줄을 뺀다', () => {
+    expect(dropRepeatedCheck(['마감: x', '평가항목마다 증거가 1개 이상 들어갔는지', '제출물: y'])).toEqual(['마감: x', '제출물: y']);
+  });
+  it('원문 문장이 있으면(공식 배점이 아니어도) 항상 인용·배지·출처', () => {
+    const f = buildPrepFrame(L({ kit: { ...KIT, criteriaQuote: 'Innovation & Originality Does the project introduce a novel idea?' } }), '2026-12-02');
+    const c = frameBoard(f, null).criteria;
+    expect(c.quote).toBeTruthy(); expect(c.badge).toBe('원문 인용'); expect(c.english).toBe(true);
+  });
+  const s = readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('화면은 인용을 official이 아니라 quote 유무로 그린다', () => {
+    expect(s).not.toMatch(/c\.official && c\.quote/);
+    expect(s).toContain('ENGLISH_NOTE');
+    expect(s).toContain('CONTINUE_LABEL');
+  });
+  it('첫 화면 깜빡임 없음 — 본문은 판정 전까지 hidden, 배지 글자는 비어 있다', () => {
+    expect(s).toMatch(/<article id="body" hidden>/);
+    expect(s).toMatch(/id="src-badge"><\/span>/);
+  });
+  it('인용 블록 아래 안내 문장 위 간격', () => { expect(s).toMatch(/\.quote \+ \.sub[^}]*margin-top: 12px|\.quote-gap/); });
+  it('홈 빠른 조건 아이콘은 열리는 이모지(u1F393)', () => { expect(readFileSync('src/pages/index.astro', 'utf8')).toContain('u1F393.png'); });
+});
+
+describe('검수 r2 — 「원문 없음」 같은 빈 표시는 인용이 아니다', () => {
+  it('judging이 「원문 없음」이면 인용 블록·원문 인용 배지를 만들지 않는다', () => {
+    const f = buildPrepFrame(L({ judging: '원문 없음' }), '2026-12-02');
+    const c = frameBoard(f, null).criteria;
+    expect(c.quote).toBeNull();
+    expect(c.badge).toBe('보통 보는 기준 · 공식 아님');
+    expect(c.sub).toContain('원문에 평가항목이 없어');
+  });
+});

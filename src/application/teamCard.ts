@@ -12,7 +12,7 @@ export interface TeamCardParams {
 }
 
 export function teamCardText(p: TeamCardParams): string {
-  return toTeamCard({
+  const text = toTeamCard({
     listingName: p.listing?.name ?? (p.recruit.title.trim() || '팀 모집'),
     listingUrl: p.listing?.url ?? p.origin,
     deadline: p.listing?.deadline ?? null,
@@ -21,6 +21,8 @@ export function teamCardText(p: TeamCardParams): string {
     ideaLine: p.recruit.ideaLine,
     roles: [p.me, ...p.peers],
   });
+  // 공고를 못 정했으면 「공고 원문」 줄은 뺀다 — 공고콕 홈을 원문처럼 가리키지 않게
+  return p.listing ? text : text.split('\n').filter((l) => !l.startsWith('공고 원문:')).join('\n');
 }
 
 const MAX_SLUG = 200;

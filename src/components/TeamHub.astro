@@ -269,7 +269,7 @@ import TeamShared from './TeamShared.astro';
     if (extra.message) { const m = q('.tm-msg'); m.textContent = extra.message; m.hidden = false; }
     const why = q('.tm-why');
     const whys = (extra.why ?? []).filter((w) => !/^(필요 분야 일치|자기기재 수상)/.test(w));   // 칩·수상 줄과 같은 말은 빼고 남는 이유만(검수 r16)
-    for (const w of whys) { const l = document.createElement('li'); l.textContent = w; why.append(l); }
+    if (whys.length) { const l = document.createElement('li'); l.textContent = whys.join(' · '); why.append(l); }
     why.hidden = !whys.length;
     if (extra.chat) { const box = q('.tm-link-box'); box.hidden = false; q<HTMLAnchorElement>('.tm-chat').href = extra.chat; }
     q<HTMLButtonElement>('.tm-more-btn').onclick = () => openSheet(p.id, p.nickname);

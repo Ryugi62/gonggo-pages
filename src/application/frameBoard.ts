@@ -5,27 +5,43 @@ import { parseKit, type KitQuotes, type Listing, type PrepFrame } from '@gonggok
 export const BADGE_QUOTE = '원문 인용';
 export const BADGE_USUAL = '보통 보는 기준 · 공식 아님';
 
-export interface QuoteRow { badge: string | null; text: string; sourceUrl: string | null }
+export const ENGLISH_NOTE = '영어 원문이에요 · 번역 없이 그대로 보여 드려요';   // 독립 앱과 같은 문구
+export const CONTINUE_LABEL = '원문에서 이어 보기';
+/** 한글이 하나도 없으면 영어 원문 */
+export const isEnglishQuote = (t: string): boolean => !/[가-힣]/.test(t);
+/** 말줄임으로 끝나면 잘린 인용 — 원문으로 이어 보게 한다 */
+export const isCutQuote = (t: string): boolean => /(…|\.\.\.)\s*$/.test(t);
+/** 제출 전 점검표에서 채점표로 점검과 겹치는 줄(증거 1개 이상)을 뺀다 */
+export const dropRepeatedCheck = (items: string[]): string[] => items.filter((t) => !/^평가항목마다 증거가/.test(t));
+
+export interface QuoteRow { badge: string | null; text: string; sourceUrl: string | null; english?: boolean; cut?: boolean }
 export interface FrameBoard {
-  criteria: { official: boolean; badge: string; quote: string | null; sourceUrl: string; sub: string };
+  criteria: { official: boolean; badge: string; quote: string | null; sourceUrl: string; sub: string; english: boolean; cut: boolean };
   purpose: QuoteRow & { organizer: string | null };
   judges: QuoteRow;
   scorecard: string[];
 }
 
+/** 「원문 없음」「언급 없음」 같은 빈 표시와 너무 짧은 글은 인용으로 보이지 않는다 */
+const EMPTY_MARK = /^(?:원문\s*(?:에\s*)?없|언급\s*없|없음|미기재|미열람|미확인|확인\s*불가|해당\s*없|못\s*읽|-)/;
+const usableQuote = (q: string | null): string | null => (q && q.trim().length >= 8 && !EMPTY_MARK.test(q.trim()) ? q : null);
+
 export function frameBoard(f: PrepFrame, organizer: string | null): FrameBoard {
   const official = f.source === '공식';
-  const quoted = !official && !!f.criteriaQuote;
+  const cq = usableQuote(f.criteriaQuote);
+  const quoted = !official && !!cq;
   return {
     criteria: {
       official,
-      badge: official || quoted ? BADGE_QUOTE : BADGE_USUAL,
-      quote: f.criteriaQuote,
+      badge: (official && !!cq) || quoted ? BADGE_QUOTE : official ? BADGE_QUOTE : BADGE_USUAL,
+      quote: cq,
       sourceUrl: f.kitSource || f.url,
+      english: !!cq && isEnglishQuote(cq),
+      cut: !!cq && isCutQuote(cq),
       sub: official ? '배점이 큰 항목부터 준비해요.' : quoted ? '원문 평가 문장을 그대로 보여 드려요. 아래 항목은 보통 보는 기준으로 정리했어요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.',
     },
-    purpose: { badge: f.purpose.fromSource ? BADGE_QUOTE : null, text: f.purpose.text, sourceUrl: f.purpose.fromSource ? f.kitSource : null, organizer: f.purpose.fromSource ? null : organizer },
-    judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: f.judges.text, sourceUrl: f.judges.fromSource ? f.kitSource : null },
+    purpose: { badge: f.purpose.fromSource ? BADGE_QUOTE : null, text: f.purpose.text, sourceUrl: f.purpose.fromSource ? f.kitSource : null, english: f.purpose.fromSource && isEnglishQuote(f.purpose.text), cut: f.purpose.fromSource && isCutQuote(f.purpose.text), organizer: f.purpose.fromSource ? null : organizer },
+    judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: f.judges.text, sourceUrl: f.judges.fromSource ? f.kitSource : null, english: f.judges.fromSource && isEnglishQuote(f.judges.text), cut: f.judges.fromSource && isCutQuote(f.judges.text) },
     scorecard: f.scorecard,
   };
 }

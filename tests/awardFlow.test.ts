@@ -56,3 +56,14 @@ describe('StartReview 화면 소스', () => {
     expect(s).toContain('/start/frame/?g=');
   });
 });
+
+describe('검수 r1·r2 — 블로그에 붙여도 # 기호가 안 남는 평문', () => {
+  const f = buildPrepFrame(L, '2026-12-02');
+  it('복사본에 # 기호 줄머리가 없고 ■ 줄머리로 절이 나뉜다', () => {
+    const t = reviewDraft(f, '우수상', 'https://gonggo.oaksoo.com');
+    expect(t).not.toMatch(/^#/m);
+    expect(t).toMatch(/^■ 어떤 공모였나/m);
+    expect(t.split('\n')[0]).toContain('우수상 후기');
+    expect(t).toContain('직접 적기');
+  });
+});

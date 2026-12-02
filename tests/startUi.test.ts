@@ -55,9 +55,9 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('추천 요약 줄(#toc)과 카드 중복 없음 — 카드 하나로', () => {
     expect(src('StartPicks.astro')).not.toContain('id="toc"');
   });
-  it('고정 문안: 추천 화면과 홈 문, 가격 숫자 없음', () => {
+  it('고정 문안: 홈 문(추천 화면 하단의 떠 있는 반복은 검수 r1·r2로 뺌), 가격 숫자 없음', () => {
     const line = '커피 한 잔 값으로, 이번 공모전 준비를 시작하세요.';
-    expect(src('StartPicks.astro')).toContain(line);
+    expect(src('StartPicks.astro')).not.toContain(line);
     expect(readFileSync('src/pages/index.astro', 'utf8')).toContain(line);
     expect(line).not.toMatch(/\d/);
   });

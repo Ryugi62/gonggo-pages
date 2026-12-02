@@ -17,7 +17,6 @@ const door = appDoor().href;
 
   <ol class="cards" id="cards" hidden></ol>
   <p class="small widen" id="widen" hidden></p>
-  <p class="pitch" id="pitch" hidden>커피 한 잔 값으로, 이번 공모전 준비를 시작하세요.</p>
 
   <section id="empty" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
@@ -52,7 +51,7 @@ const door = appDoor().href;
     <h2 id="free-t">이 공고에 무료 틀을 쓸까요?</h2>
     <p class="sub" id="free-name"></p>
     <p class="small">무료 틀은 1개예요. 한 번 연 틀은 언제든 다시 볼 수 있어요.</p>
-    <div class="fs-acts"><button class="fs-no" id="free-no" type="button">닫기</button><button class="btn secondary fs-yes" id="free-yes" type="button">무료 틀 쓰기</button></div>
+    <div class="fs-acts"><button class="fs-no" id="free-no" type="button">닫기</button><button class="fs-yes" id="free-yes" type="button">무료 틀 쓰기</button></div>
   </div>
 </div>
 
@@ -113,6 +112,8 @@ const door = appDoor().href;
   .fs-panel .sub { margin: 0 0 4px; }
   .fs-acts { display: flex; gap: 8px; margin-top: 20px; }
   .fs-acts > * { flex: 1; min-height: 52px; }
+  .fs-yes { border: 0; border-radius: 16px; background: var(--btn); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .fs-yes:active { transform: scale(0.98); }
   .fs-no { border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .src { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
   @media (hover: hover) { .src:hover { color: var(--text); } }
@@ -127,7 +128,7 @@ const door = appDoor().href;
 </style>
 
 <script>
-  import { quickFromSearch, recommendQuick } from '../application/quickStart.ts';
+  import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, parseUsage, canOpenFrame, type ListingSource, type Conditions } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -214,7 +215,6 @@ const door = appDoor().href;
       ol.hidden = false;
       $('h1').textContent = `지금 준비할 공고 ${recs.length}개`;
       if (recs.length < 3) { $('widen').textContent = `조건에 꼭 맞는 공고가 ${recs.length}개예요. 조건을 넓히면 더 찾아요.`; $('widen').hidden = false; }
-      $('pitch').hidden = false;
       ol.querySelectorAll('a.frame').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem('gk_picks_y', String(window.scrollY)); } catch { /* 무시 */ } }));
       try { const y = Number(sessionStorage.getItem('gk_picks_y') ?? '0'); if (y) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); } catch { /* 위치 복원 실패는 무시 */ }
     } catch {
@@ -223,7 +223,7 @@ const door = appDoor().href;
     }
   }
   if (cond) {
-    $('cond-line').textContent = quick ? `${quick.label} · ${line(cond)}` : line(cond);
+    $('cond-line').textContent = quick ? quickLine(quick) : line(cond);
     load();
   }
   $('retry').addEventListener('click', load);

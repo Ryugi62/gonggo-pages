@@ -49,3 +49,25 @@ describe('화면 소스', () => {
     expect(s).toContain('recommendQuick');
   });
 });
+
+import { quickLine } from '../src/application/quickStart.ts';
+describe('검수 r1·r2 — 빠른 조건 줄', () => {
+  it('상경이 두 번 나오지 않고 고르지 않은 값을 답처럼 늘어놓지 않는다', () => {
+    const q = quickFromSearch('?mode=liberal')!;
+    const l = quickLine(q);
+    expect((l.match(/상경/g) ?? []).length).toBe(1);
+    expect(l).toContain('문과·상경');
+    expect(l).toContain('기본 조건');
+  });
+  it('추천 화면에 눌러지지 않는 「커피 한 잔」 문장이 없다', () => { expect(readFileSync('src/components/StartPicks.astro', 'utf8')).not.toContain('id="pitch"'); });
+});
+
+describe('검수 r1 — 작은 정리', () => {
+  it('무료 틀 시트 「무료 틀 쓰기」는 채운 파랑 주 버튼', () => {
+    const s = readFileSync('src/components/StartPicks.astro', 'utf8');
+    expect(s).not.toContain('btn secondary fs-yes');
+    expect(s).toMatch(/\.fs-yes \{[^}]*background: var\(--btn\)[^}]*color: #fff/);
+  });
+  it('등록하기가 꺼진 이유를 한 줄로', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain('id="save-hint"'); });
+  it('후보 카드 이유 줄은 칩과 겹치지 않게 한 줄로 합친다', () => { expect(readFileSync('src/components/TeamHub.astro', 'utf8')).toContain("whys.join(' · ')"); });
+});

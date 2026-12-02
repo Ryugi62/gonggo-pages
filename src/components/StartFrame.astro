@@ -17,6 +17,7 @@ const { doorHref } = Astro.props;
 
     <section class="kit" aria-labelledby="h-quote">
       <div class="kit-h"><h2 id="h-quote">공식 평가항목</h2><span class="q-badge" id="quote-badge" hidden>원문 인용</span></div>
+      <p class="en-note small" id="quote-en" hidden></p>
       <blockquote class="quote" id="quote" hidden></blockquote>
       <p class="sub" id="crit-sub"></p>
       <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer" hidden>출처 원문 보기</a>
@@ -24,13 +25,17 @@ const { doorHref } = Astro.props;
 
     <section class="kit" aria-labelledby="h-purpose">
       <div class="kit-h"><h2 id="h-purpose">주최가 왜 여나요</h2><span class="q-badge" id="purpose-badge" hidden>원문 인용</span></div>
+      <p class="en-note small" id="purpose-en" hidden></p>
       <p class="quote-line" id="purpose"></p>
+      <a class="kit-src" id="purpose-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
       <p class="sub" id="purpose-org" hidden></p>
     </section>
 
     <section class="kit" aria-labelledby="h-judges">
       <div class="kit-h"><h2 id="h-judges">심사위원</h2><span class="q-badge" id="judges-badge" hidden>원문 인용</span></div>
+      <p class="en-note small" id="judges-en" hidden></p>
       <p class="quote-line" id="judges"></p>
+      <a class="kit-src" id="judges-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
     </section>
 
     <section aria-labelledby="h-score">
@@ -47,7 +52,7 @@ const { doorHref } = Astro.props;
 
     <section aria-labelledby="h-outline">
       <h2 id="h-outline">목차</h2>
-      <ol class="outline" id="outline"></ol>
+      <details class="outline-d"><summary>목차 펼쳐 보기</summary><ol class="outline" id="outline"></ol></details>
     </section>
 
     <section aria-labelledby="h-check">
@@ -139,6 +144,10 @@ const { doorHref } = Astro.props;
   .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok-fg); }
   .quote { margin: 12px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text); }
   .quote[hidden], .q-badge[hidden], .kit-src[hidden] { display: none; }
+  .en-note { margin: 8px 0 0; color: var(--muted); }
+  .en-note[hidden] { display: none; }
+  .quote + .sub { margin-top: 12px; }
+  .outline-d summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--blue-text); cursor: pointer; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.none { color: var(--muted); }
   .kit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
@@ -187,7 +196,7 @@ const { doorHref } = Astro.props;
 </style>
 
 <script>
-  import { frameBoard, attachKit } from '../application/frameBoard.ts';
+  import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, dropRepeatedCheck } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -217,18 +226,23 @@ const { doorHref } = Astro.props;
     const b = frameBoard(f, organizer);
     const c = b.criteria;
     $('h-quote').textContent = c.official ? '공식 평가항목' : '평가항목';
-    const qb = $('quote-badge'); qb.hidden = !(c.official && c.quote); qb.textContent = c.badge;
-    const q = $('quote'); q.hidden = !(c.official && c.quote); q.textContent = c.quote ?? '';
+    const hasQ = !!c.quote;   // 공식 배점이 아니어도 원문 평가 문장이 있으면 늘 인용·배지·출처
+    const qb = $('quote-badge'); qb.hidden = !hasQ; qb.textContent = c.badge;
+    const q = $('quote'); q.hidden = !hasQ; q.textContent = c.quote ?? '';
+    const qe = $('quote-en'); qe.hidden = !(hasQ && c.english); qe.textContent = ENGLISH_NOTE;
     $('crit-sub').textContent = c.sub;
-    const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !(c.official && c.quote); ks.href = c.sourceUrl;
-    $('purpose').textContent = b.purpose.text;
-    $('purpose').classList.toggle('none', !b.purpose.badge);
-    const pb = $('purpose-badge'); pb.hidden = !b.purpose.badge; pb.textContent = b.purpose.badge ?? '';
-    const po = $('purpose-org'); po.hidden = !!b.purpose.badge; po.textContent = b.purpose.organizer ? `주최: ${b.purpose.organizer}` : '';
+    const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
+    const row = (id: string, r: { badge: string | null; text: string; sourceUrl: string | null; english?: boolean; cut?: boolean }) => {
+      $(id).textContent = r.text;
+      $(id).classList.toggle('none', !r.badge);
+      const bd = $(`${id}-badge`); bd.hidden = !r.badge; bd.textContent = r.badge ?? '';
+      const en = $(`${id}-en`); en.hidden = !r.english; en.textContent = ENGLISH_NOTE;
+      const src = $<HTMLAnchorElement>(`${id}-src`); src.hidden = !(r.cut && r.sourceUrl); if (r.sourceUrl) src.href = r.sourceUrl;
+    };
+    row('purpose', b.purpose);
+    const po = $('purpose-org'); po.textContent = b.purpose.organizer ? `주최: ${b.purpose.organizer}` : '';
     po.hidden = !!b.purpose.badge || !b.purpose.organizer;
-    $('judges').textContent = b.judges.text;
-    $('judges').classList.toggle('none', !b.judges.badge);
-    const jb = $('judges-badge'); jb.hidden = !b.judges.badge; jb.textContent = b.judges.badge ?? '';
+    row('judges', b.judges);
     checkList($('score'), `gk_score_${f.slug}`, b.scorecard);
     $<HTMLAnchorElement>('review-link').href = `/start/review/?g=${encodeURIComponent(f.slug)}`;
   }
@@ -284,7 +298,7 @@ const { doorHref } = Astro.props;
     if (f.process.length) { $('process').hidden = false; $('process').textContent = `심사 방식: ${f.process.join(' · ')}`; }
     const outline = $('outline');
     outline.replaceChildren(...f.outline.map(li));
-    checkList($('checks'), `gk_check_${f.slug}`, f.checklist);
+    checkList($('checks'), `gk_check_${f.slug}`, dropRepeatedCheck(f.checklist));
     $('body').hidden = false;
     $('bar').hidden = false;
   }

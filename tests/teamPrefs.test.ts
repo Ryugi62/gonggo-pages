@@ -122,3 +122,14 @@ describe('화면 소스 — 허브(아이디어 한 줄·조건 칩·팀 카드)
     expect(s).toContain('id="card-share"');
   });
 });
+
+describe('검수 r1 — 팀 카드 공고 없으면 「공고 원문」 줄 없음', () => {
+  it('공고 없음: 원문 줄 없음(홈을 원문으로 가리키지 않는다)', () => {
+    const t = teamCardText({ slug: null, listing: null, recruit: { title: '해커톤 팀', ideaLine: '' }, me: { nickname: '가나', fields: ['기획'] }, peers: [], today: '2026-12-02', origin: 'https://gonggo.oaksoo.com' });
+    expect(t).not.toContain('공고 원문');
+  });
+  it('공고 있음: 원문 줄 유지', () => {
+    const t = teamCardText({ slug: 'a', listing: { name: 'A', url: 'https://ex.org/a', deadline: null }, recruit: { title: '', ideaLine: '' }, me: { nickname: '가나', fields: ['기획'] }, peers: [], today: '2026-12-02', origin: 'https://gonggo.oaksoo.com' });
+    expect(t).toContain('공고 원문: https://ex.org/a');
+  });
+});
