@@ -1,9 +1,10 @@
+import { parseMatchPrefs, ideaLineProblem, IDEA_LINE_MAX } from '../vendor/team.ts';
 // 입력 검증 — 개인정보 최소(닉네임·분야·수상·한 줄 소개·오픈채팅 링크). 성별·학교·연락처·실명 칸은 없다.
 export const FIELDS = ['기획', '디자인', '개발', '영상', '마케팅', '발표', '데이터', '글쓰기'];
 export const REPORT_REASONS = ['스팸·광고', '부적절한 말', '사칭·허위', '기타'];
-export const LIMITS = { nickname: [2, 12], bio: 60, awards: 3, awardTitle: 40, fields: 4, needFields: 4, recruitTitle: 30, recruitNote: 60, message: 80, detail: 100, body: 4096, perDay: 20 };
+export const LIMITS = { nickname: [2, 12], bio: 60, awards: 3, awardTitle: 40, fields: 4, needFields: 4, recruitTitle: 30, recruitNote: 60, ideaLine: IDEA_LINE_MAX, message: 80, detail: 100, body: 4096, perDay: 20 };
 
-const ALLOWED_PROFILE = new Set(['nickname', 'fields', 'awards', 'bio', 'chatUrl', 'consent']);
+const ALLOWED_PROFILE = new Set(['nickname', 'fields', 'awards', 'bio', 'chatUrl', 'consent', 'prefs']);
 const HTML_CHARS = /[<>]/;
 const CONTROL = /[\u0000-\u001f\u007f]/;
 
@@ -58,12 +59,22 @@ export function parseProfile(b) {
   return {
     nickname: text(b.nickname, '닉네임', { min: LIMITS.nickname[0], max: LIMITS.nickname[1] }),
     fields, awards, bio: text(b.bio, '한 줄 소개', { max: LIMITS.bio }), chatUrl,
+    // 선택 조건 — 모르는 키는 버리고, 어긋난 값은 null, 성별은 genderPublic일 때만(core parseMatchPrefs)
+    prefs: parseMatchPrefs(b.prefs),
   };
+}
+
+function ideaLine(v) {
+  const s = text(v, '아이디어 한 줄', { max: 1000 });   // 꺾쇠·제어문자 거절은 text, 길이는 core 문장으로
+  const m = ideaLineProblem(s);
+  if (m) bad(m);
+  return s;
 }
 
 export function parseRecruit(b) {
   if (!b || typeof b !== 'object') bad('요청 형식이 맞지 않아요');
-  return { needFields: fieldList(b.needFields, '필요한 분야', LIMITS.needFields), title: text(b.title, '모집 제목', { max: LIMITS.recruitTitle }), note: text(b.note, '모집 설명', { max: LIMITS.recruitNote }) };
+  return { needFields: fieldList(b.needFields, '필요한 분야', LIMITS.needFields), title: text(b.title, '모집 제목', { max: LIMITS.recruitTitle }), note: text(b.note, '모집 설명', { max: LIMITS.recruitNote }),
+    ideaLine: ideaLine(b.ideaLine), prefs: b.prefs === undefined ? undefined : parseMatchPrefs(b.prefs) };
 }
 
 export function parseRequest(b) {

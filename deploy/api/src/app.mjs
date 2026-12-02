@@ -1,6 +1,7 @@
 // 팀 매칭 API — 로그인 없음(기기 토큰, 서버엔 sha256 해시만). 순위는 core rankCandidates(vendor 사본)만 쓴다.
 import { createHash, randomBytes } from 'node:crypto';
-import { rankCandidates } from '../vendor/team.ts';
+import { rankCandidates, publicPrefs } from '../vendor/team.ts';
+import { parseMatchPrefs } from '../vendor/team.ts';
 import { LIMITS, isInvalid, parseProfile, parseRecruit, parseRequest, parseTarget, parseReport } from './validate.mjs';
 
 const PREFIX = '/api/team';
@@ -18,7 +19,10 @@ export function createApp({ store, now = Date.now }) {
   const reporters = (id) => new Set(db.reports.filter((r) => r.target === id).map((r) => r.by ?? Symbol())).size;
   const hidden = (id) => reporters(id) >= HIDE_REPORTS;
   const blocked = (a, b) => db.blocks.some((x) => (x.by === a && x.target === b) || (x.by === b && x.target === a));
-  const pub = (p) => ({ id: p.id, nickname: p.nickname, fields: p.fields, awards: p.awards.map((a) => ({ ...a, selfDeclared: true })), bio: p.bio });
+  // 조건 칩 — 성별은 보는 사람이 팀 성비 선호(같은 성별·섞어서)를 고른 경우에만 보인다. 원값(gender)은 응답에 싣지 않는다.
+  const wantsMix = (v) => v?.prefs?.mix === '같은 성별' || v?.prefs?.mix === '섞어서';
+  const chips = (p, viewer) => publicPrefs(p.prefs && !wantsMix(viewer) ? { ...p.prefs, genderPublic: false, gender: null } : p.prefs);
+  const pub = (p, viewer) => ({ id: p.id, nickname: p.nickname, fields: p.fields, awards: p.awards.map((a) => ({ ...a, selfDeclared: true })), bio: p.bio, publicPrefs: viewer ? chips(p, viewer) : [] });
   const reqBetween = (a, b) => Object.values(db.requests).filter((r) => (r.fromId === a && r.toId === b) || (r.fromId === b && r.toId === a));
 
   function must(th) { const p = me(th); if (!p) throw E(404, 'no_profile', '먼저 프로필을 등록해 주세요'); return p; }
@@ -36,7 +40,7 @@ export function createApp({ store, now = Date.now }) {
 
   route('GET', '/health', () => [200, { ok: true }], { auth: false });
 
-  route('GET', '/profile', ({ th }) => [200, { profile: { ...pub(must(th)), chatUrl: must(th).chatUrl } }]);
+  route('GET', '/profile', ({ th }) => [200, { profile: { ...pub(must(th)), chatUrl: must(th).chatUrl, prefs: must(th).prefs ?? parseMatchPrefs(undefined) } }]);
   route('POST', '/profile', ({ th, body }) => {
     const v = parseProfile(body);
     const cur = me(th);
@@ -61,12 +65,12 @@ export function createApp({ store, now = Date.now }) {
     const rc = db.recruits[p.id];
     if (!rc) throw E(409, 'no_recruit', '필요한 분야를 먼저 골라 주세요');
     const pool = Object.values(db.profiles).filter((q) => q.id !== p.id && !blocked(p.id, q.id) && !hidden(q.id))
-      .map((q) => ({ id: q.id, fields: q.fields, awards: q.awards.map((a) => ({ ...a, verified: false })) }));
-    const ranked = rankCandidates({ needFields: rc.needFields }, pool).slice(0, 50);
+      .map((q) => ({ id: q.id, fields: q.fields, awards: q.awards.map((a) => ({ ...a, verified: false })), prefs: q.prefs }));
+    const ranked = rankCandidates({ needFields: rc.needFields, prefs: rc.prefs ?? p.prefs, ideaLine: rc.ideaLine }, pool).slice(0, 50);
     const candidates = ranked.map((r) => {
       const q = db.profiles[r.candidate.id];
       const mine = reqBetween(p.id, q.id)[0];
-      return { ...pub(q), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null, ...(mine?.state === 'accepted' ? { chatUrl: q.chatUrl } : {}), ...(mine && mine.fromId === p.id && mine.state === 'pending' ? { requestId: mine.id } : {}) };
+      return { ...pub(q, p), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null, ...(mine?.state === 'accepted' ? { chatUrl: q.chatUrl } : {}), ...(mine && mine.fromId === p.id && mine.state === 'pending' ? { requestId: mine.id } : {}) };
     });
     return [200, { candidates, recruit: rc }];
   });
@@ -85,7 +89,7 @@ export function createApp({ store, now = Date.now }) {
     // 지난 날 카운터 정리
     for (const k of Object.keys(db.daily)) if (!k.endsWith(kstDay(now()))) delete db.daily[k];
     db.daily[dayKey] = (db.daily[dayKey] ?? 0) + 1;
-    const r = { id: newId('r'), fromId: p.id, toId, message, needFields: rc.needFields, recruitTitle: rc.title, state: 'pending', createdAt: now() };
+    const r = { id: newId('r'), fromId: p.id, toId, message, needFields: rc.needFields, recruitTitle: rc.title, ideaLine: rc.ideaLine ?? '', state: 'pending', createdAt: now() };
     db.requests[r.id] = r;
     store.save();
     return [200, { id: r.id }];
@@ -100,7 +104,7 @@ export function createApp({ store, now = Date.now }) {
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((r) => {
         const o = db.profiles[box === 'in' ? r.fromId : r.toId];
-        const row = { id: r.id, state: r.state, message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, createdAt: r.createdAt, peer: pub(o) };
+        const row = { id: r.id, state: r.state, message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', createdAt: r.createdAt, peer: pub(o, p) };
         if (r.state === 'accepted') row.peer.chatUrl = o.chatUrl;
         return row;
       });
@@ -116,7 +120,7 @@ export function createApp({ store, now = Date.now }) {
     if (!from || blocked(p.id, from.id)) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
     r.state = state; r.decidedAt = now();
     store.save();
-    return [200, state === 'accepted' ? { state, peer: { ...pub(from), chatUrl: from.chatUrl } } : { state }];
+    return [200, state === 'accepted' ? { state, peer: { ...pub(from, p), chatUrl: from.chatUrl } } : { state }];
   };
   route('POST', '/requests/(r[0-9a-f]{12})/accept', decide('accepted'));
   route('POST', '/requests/(r[0-9a-f]{12})/decline', decide('declined'));

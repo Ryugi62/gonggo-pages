@@ -1,0 +1,83 @@
+// 공고 — 웹 입구 공개 공고(PublicListing)와 같은 모양 + 공식 평가 문장·제출물 문장. 공개 허용 필드만.
+import type { KitQuotes } from './judgingKit.ts';
+export type Category = '공모전' | '해커톤' | '지원사업' | '대외활동' | '장학';
+export type BusinessStatus = '없음' | '예비창업' | '사업자';
+export type ClauseKind = 'ELIGIBILITY' | 'AI_USE' | 'ORIGINALITY_PLEDGE' | 'DUPLICATE_BENEFIT' | 'DUPLICATE_AWARD' | 'ONSITE' | 'TEAM' | 'BUSINESS_AGE';
+export type AiUseVerdict = 'ALLOWED' | 'FORBIDDEN' | 'UNSTATED';
+
+/** 공고 인용에서 읽은 자격 조건. null/false = 조건 없음(또는 못 읽음) */
+export interface Constraints {
+  minAge: number | null;
+  maxAge: number | null;
+  studentOnly: boolean;
+  region: string | null;
+  business: BusinessStatus[] | null;
+  open: boolean;
+}
+
+export interface ClauseQuote {
+  kind: ClauseKind;
+  quote: string;
+}
+
+export interface Listing {
+  slug: string;
+  name: string;
+  category: Category;
+  deadline: string | null;
+  deadlineTime: string | null;
+  rolling: boolean;
+  url: string;
+  organizer: string | null;
+  prize: string | null;
+  eligibilityQuote: string | null;
+  constraints: Constraints;
+  clauses: ClauseQuote[];
+  aiUse: AiUseVerdict;
+  /** 공식 평가 문장(공고 원문 요약) — 없으면 null */
+  judging: string | null;
+  /** 제출물 문장 — 없으면 null */
+  deliverable: string | null;
+  /** 채점표 인용(원문 평가 문장·주최 목적·심사위원) — 원문을 못 읽었으면 없음 */
+  kit?: KitQuotes | null;
+}
+
+export const hasClause = (l: Listing, k: ClauseKind): boolean => l.clauses.some((c) => c.kind === k);
+
+/** 오디션·캐스팅류 — 준비 틀이 맞지 않는 유형(웹 입구 topic.ts isAudition과 같은 규칙) */
+const AUDITION_RE = /오디션|캐스팅|아역|배우\s*(?:모집|공개)|엑스트라|모델\s*(?:모집|공개|선발)|출연자\s*모집|시니어\s*모델|(?:가수|성우)\s*(?:공개\s*)?모집/;
+export const isAudition = (l: Pick<Listing, 'name'>): boolean => AUDITION_RE.test(l.name);
+
+const tokensOf = (name: string) =>
+  new Set((name.replace(/제?\s*\d+\s*(?:회|차|기|년도?)/g, ' ').match(/[가-힣A-Za-z]{2,}/g) ?? []).map((t) => t.toLowerCase()));
+
+/** 같은 대회: 마감이 같고 작은 쪽 제목 낱말(3개 이상)의 75% 이상이 겹침 */
+export function isSameContest(a: Pick<Listing, 'name' | 'deadline'>, b: Pick<Listing, 'name' | 'deadline'>): boolean {
+  if ((a.deadline ?? '') !== (b.deadline ?? '')) return false;
+  const x = tokensOf(a.name), y = tokensOf(b.name);
+  if (!x.size || !y.size) return false;
+  let both = 0;
+  for (const t of x) if (y.has(t)) both++;
+  return Math.min(x.size, y.size) >= 3 && both / Math.min(x.size, y.size) >= 0.75;
+}
+
+/** 열린 공고: 상시이거나 마감 ≥ 오늘(YYYY-MM-DD 문자열 비교) */
+export const isOpen = (l: Pick<Listing, 'rolling' | 'deadline'>, today: string): boolean => l.rolling || (l.deadline !== null && l.deadline >= today);
+
+/** 마감까지 남은 날(오늘=0). 상시·날짜 없음 = null */
+export function daysLeft(l: Pick<Listing, 'rolling' | 'deadline'>, today: string): number | null {
+  if (l.rolling || !l.deadline) return null;
+  const ms = Date.UTC(+l.deadline.slice(0, 4), +l.deadline.slice(5, 7) - 1, +l.deadline.slice(8, 10)) - Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10));
+  return Math.round(ms / 86400000);
+}
+
+/** 상금 문구에서 가장 큰 원 단위 금액(만원·억 읽음). 못 읽으면 0 */
+export function prizeWon(prize: string | null): number {
+  if (!prize) return 0;
+  let best = 0;
+  for (const m of prize.replace(/,/g, '').matchAll(/(\d+(?:\.\d+)?)\s*(억|천만|백만|만)?\s*원/g)) {
+    const unit = { 억: 1e8, 천만: 1e7, 백만: 1e6, 만: 1e4 }[m[2] as '억' | '천만' | '백만' | '만'] ?? 1;
+    best = Math.max(best, Number(m[1]) * unit);
+  }
+  return best;
+}
