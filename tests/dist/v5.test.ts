@@ -1,0 +1,79 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { NO_GHOSTWRITING, REGIONS, GENDER_CONSENT, IDEA_LINE_LABEL, LIBERAL_ARTS } from '@gonggokok/core';
+import { findForbidden } from '../../src/domain/privacy.ts';
+
+// SPEC §52 — v5 빈칸 1~6 산출물(DEPLOY_TARGET=aws npm run build 뒤)
+const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
+const at = (s: string, id: string) => s.indexOf(`id="${id}"`);
+
+describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
+  const s = page('/start/frame/');
+  it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 증거 → 목차 → 점검표 순서', () => {
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-score', 'h-crit', 'h-outline', 'h-check'].map((id) => at(s, id));
+    expect(order.every((n) => n > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+  it('대필 금지 문장 고정, 후기 링크, 아직 noindex', () => {
+    expect(s).toContain(NO_GHOSTWRITING);
+    expect(s).toContain('수상했어요 — 후기 틀 만들기');
+    expect(s).toContain('<meta name="robots" content="noindex"');
+  });
+});
+
+describe('§52 AC-261 /start/kit.json', () => {
+  it('빌드 때 만든 정적 파일 — 인용이 있는 열린 공고만, 출처 주소가 있고 금지 토큰 0', () => {
+    expect(existsSync('dist/start/kit.json')).toBe(true);
+    const raw = readFileSync('dist/start/kit.json', 'utf8');
+    const kit = JSON.parse(raw) as Record<string, { criteriaQuote: string | null; purposeQuote: string | null; judgesQuote: string | null; source: string }>;
+    const keys = Object.keys(kit);
+    expect(keys.length).toBeGreaterThan(0);
+    for (const k of keys) {
+      expect(kit[k].criteriaQuote || kit[k].purposeQuote || kit[k].judgesQuote).toBeTruthy();
+      expect(kit[k].source).toMatch(/^https?:\/\//);
+    }
+    expect(findForbidden(raw)).toEqual([]);
+    expect(Buffer.byteLength(raw)).toBeLessThan(300_000);
+  });
+});
+
+describe('§52 AC-262 /start/review/', () => {
+  const s = page('/start/review/');
+  it('noindex·수상명 칩 6개·하단 고정 복사 1개·주 색 버튼 0', () => {
+    expect(s).toContain('<meta name="robots" content="noindex"');
+    expect((s.match(/class="aw-chip"/g) ?? []).length).toBe(6);
+    for (const a of ['대상', '최우수상', '우수상', '장려상', '입선', '직접 입력']) expect(s).toContain(`data-award="${a}"`);
+    expect((s.match(/id="copy"/g) ?? []).length).toBe(1);
+    expect(s).not.toContain('class="btn primary');
+  });
+  it('사이트맵 밖', () => { expect(readFileSync('dist/sitemap.xml', 'utf8')).not.toContain('/start/review/'); });
+});
+
+describe('§52 AC-263·264 팀 조건·아이디어 한 줄', () => {
+  const me = page('/team/me/');
+  const hub = page('/team/');
+  it('프로필: 지역 17칩·성별 토글 기본 꺼짐+동의 문구·학교·연락처 칸 없음', () => {
+    expect((me.match(/data-key="region"/g) ?? []).length).toBe(1);
+    for (const r of REGIONS) expect(me).toContain(`data-v="${r}"`);
+    expect(me).toContain(GENDER_CONSENT);
+    expect(me).toMatch(/id="gender-on"[^>]*role="switch"/);
+    expect(me).not.toMatch(/id="gender-on"[^>]*checked/);
+    expect(me).not.toMatch(/id="(school|phone)"|type="tel"/);
+  });
+  it('허브: 아이디어 한 줄 문구·60자, 팀 카드 시트에 복사·공유·닫기', () => {
+    expect(hub).toContain(IDEA_LINE_LABEL);
+    expect(hub).toMatch(/id="idea"[^>]*maxlength="60"/);
+    for (const k of ['id="card-copy"', 'id="card-share"', 'id="card-close"', '지금까지 정한 것 정리']) expect(hub).toContain(k);
+    expect(hub).not.toContain('open.kakao.com');
+  });
+});
+
+describe('§52 AC-266 문과·상경 빠른 조건', () => {
+  it('홈과 /start/ 첫 단계에 같은 링크 1행', () => {
+    for (const p of ['/', '/start/']) {
+      const s = page(p);
+      expect(s).toContain('href="/start/picks/?mode=liberal"');
+      expect(s).toContain(LIBERAL_ARTS.sub);
+    }
+  });
+});

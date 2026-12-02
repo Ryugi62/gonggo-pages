@@ -216,10 +216,10 @@ const { doorHref } = Astro.props;
   function paintBoard(f: PrepFrame) {
     const b = frameBoard(f, organizer);
     const c = b.criteria;
-    $('h-quote').textContent = c.official ? '공식 평가항목' : '평가항목 · 보통 보는 기준';
+    $('h-quote').textContent = c.official ? '공식 평가항목' : '평가항목';
     const qb = $('quote-badge'); qb.hidden = !(c.official && c.quote); qb.textContent = c.badge;
     const q = $('quote'); q.hidden = !(c.official && c.quote); q.textContent = c.quote ?? '';
-    $('crit-sub').textContent = c.official ? c.sub : `${c.badge} — ${c.sub}`;
+    $('crit-sub').textContent = c.sub;
     const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !(c.official && c.quote); ks.href = c.sourceUrl;
     $('purpose').textContent = b.purpose.text;
     $('purpose').classList.toggle('none', !b.purpose.badge);

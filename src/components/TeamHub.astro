@@ -129,7 +129,7 @@ import TeamShared from './TeamShared.astro';
     <h2 id="card-t">지금까지 정한 것 정리</h2>
     <p class="sub">공고·역할·마감·준비 틀 링크를 한 장으로 모았어요. 연락처는 들어 있지 않아요.</p>
     <pre class="tm-card-prev" id="card-prev" tabindex="0" aria-label="팀 카드 미리보기"></pre>
-    <div class="tm-acts card-acts"><button class="tm-close" id="card-close" type="button">닫기</button><button class="btn secondary" id="card-copy" type="button">복사</button><button class="btn secondary" id="card-share" type="button">공유</button></div>
+    <div class="card-acts"><button class="tm-close" id="card-close" type="button">닫기</button><button class="btn secondary" id="card-copy" type="button">복사</button><button class="btn secondary" id="card-share" type="button">공유</button></div>
   </div>
 </div>
 <p class="tm-toast" id="toast" role="status" aria-live="polite" hidden></p>
@@ -145,6 +145,7 @@ import TeamShared from './TeamShared.astro';
   .tm-pchip { display: inline-block; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--sub); }
   .tm-card-prev { margin: 12px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); white-space: pre-wrap; word-break: keep-all; font: inherit; font-size: 14px; line-height: 1.6; max-height: 40vh; overflow: auto; }
   .card-acts { display: flex; gap: 8px; margin-top: 16px; }
+  .card-acts .tm-close { margin-top: 0; }
   .card-acts > * { flex: 1; min-height: 52px; }
   #team h1 { margin: 8px 0 4px; }
   #team > section { margin-top: 0; }
@@ -226,7 +227,7 @@ import TeamShared from './TeamShared.astro';
   const LIMIT = Number($('team').dataset.limit);
   const VIEWS = ['loading', 'no-profile', 'need', 'list', 'err'];
   let recruit: { needFields: string[]; title: string; ideaLine?: string } | null = null;
-  const accepted = new Map<string, { nickname: string; fields: string[] }>();   // 수락한 팀원 — 팀 카드 역할표
+  const accepted = new Map<string, { nickname: string; fields: string[]; idea: string }>();   // 수락한 팀원 — 팀 카드 역할표
   let sheetTarget: { id: string; nick: string } | null = null;
   let toastTimer = 0;
 
@@ -322,7 +323,7 @@ import TeamShared from './TeamShared.astro';
     const pending = i.data.requests.filter((x) => x.state === 'pending').length + (location.hash === '#reqs' ? 0 : acceptedOut.filter((id) => !seen.includes(id)).length);
     const cnt = $('req-count'); cnt.textContent = String(pending); cnt.hidden = !pending;
     accepted.clear();
-    for (const r of [...i.data.requests, ...o.data.requests]) if (r.state === 'accepted') accepted.set(r.peer.id, { nickname: r.peer.nickname, fields: r.peer.fields });
+    for (const r of [...i.data.requests, ...o.data.requests]) if (r.state === 'accepted') accepted.set(r.peer.id, { nickname: r.peer.nickname, fields: r.peer.fields, idea: r.ideaLine ?? '' });
     const inbox = $('inbox'); inbox.replaceChildren();
     for (const r of i.data.requests) {
       const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `상대가 찾는 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, idea: r.ideaLine, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
@@ -367,7 +368,7 @@ import TeamShared from './TeamShared.astro';
     if (slug) {
       try { const l = decodePool(await (await fetch('/start/pool.json')).json()).find((x) => x.slug === slug); if (l) listing = { name: l.name, url: l.url, deadline: l.deadline }; } catch { /* 공고를 못 불러와도 카드는 만든다 */ }
     }
-    cardText = teamCardText({ slug: listing ? slug : null, listing, recruit: { title: recruit?.title ?? '', ideaLine: recruit?.ideaLine ?? '' }, me: { nickname: me.data.nickname, fields: me.data.fields }, peers: [...accepted.values()], today: kstToday(), origin: location.origin });
+    cardText = teamCardText({ slug: listing ? slug : null, listing, recruit: { title: recruit?.title ?? '', ideaLine: recruit?.ideaLine || [...accepted.values()].find((x) => x.idea)?.idea || '' }, me: { nickname: me.data.nickname, fields: me.data.fields }, peers: [...accepted.values()].map(({ nickname, fields }) => ({ nickname, fields })), today: kstToday(), origin: location.origin });
     $('card-prev').textContent = cardText;
     $('card-sheet').hidden = false; pushSheet(); $<HTMLButtonElement>('card-copy').focus();
   }
