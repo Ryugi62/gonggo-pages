@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildPrepFrame, NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, type Listing } from '@gonggokok/core';
-import { frameBoard, attachKit, kitFor } from '../src/application/frameBoard.ts';
+import { frameBoard, attachKit, kitFor, NO_GHOSTWRITING_BAR, shownText, mergedChecks } from '../src/application/frameBoard.ts';
 
 // SPEC §52 빈칸 1 — 채점표가 준비 틀의 주인공(평가항목 인용 → 주최가 왜 여나 → 심사위원 → 채점표로 점검)
 const L = (o: Partial<Listing> = {}): Listing => ({
@@ -28,8 +28,8 @@ describe('frameBoard — 화면 줄', () => {
   it('인용이 없으면 평가항목은 「보통 보는 기준 · 공식 아님」, 목적은 「원문에 없음」+주최 이름, 심사위원은 「공개 안 됨」', () => {
     const b = frameBoard(buildPrepFrame(L(), '2026-12-02'), '창원시');
     expect(b.criteria).toMatchObject({ badge: '보통 보는 기준 · 공식 아님', quote: null, official: false });
-    expect(b.purpose).toMatchObject({ badge: null, text: NOT_IN_SOURCE, organizer: '창원시' });
-    expect(b.judges).toMatchObject({ badge: null, text: JUDGES_NOT_PUBLIC });
+    expect(b.purpose).toMatchObject({ badge: null, text: '원문에 없어요', organizer: '창원시' });
+    expect(b.judges).toMatchObject({ badge: null, text: '공개하지 않았어요' });
   });
   it('주최가 모르는 공고는 organizer null (이름을 지어내지 않는다)', () => {
     expect(frameBoard(buildPrepFrame(L(), '2026-12-02'), null).purpose.organizer).toBeNull();
@@ -42,8 +42,8 @@ describe('frameBoard — 화면 줄', () => {
   });
   it('인용은 지어내지 않는다 — kit에 없는 칸은 문장이 비어 있어도 만들지 않는다', () => {
     const b = frameBoard(buildPrepFrame(L({ kit: { ...KIT, purposeQuote: null, judgesQuote: null } }), '2026-12-02'), '창원시');
-    expect(b.purpose.text).toBe(NOT_IN_SOURCE);
-    expect(b.judges.text).toBe(JUDGES_NOT_PUBLIC);
+    expect(b.purpose.text).toBe(shownText(NOT_IN_SOURCE));
+    expect(b.judges.text).toBe(shownText(JUDGES_NOT_PUBLIC));
   });
 });
 
@@ -71,8 +71,8 @@ describe('attachKit — data/kit.json을 pool에 붙인다', () => {
 describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
   const s = readFileSync('src/components/StartFrame.astro', 'utf8');
   const at = (id: string) => s.indexOf(`id="${id}"`);
-  it('채점표(평가항목 인용·주최 목적·심사위원) → 채점표로 점검 → 항목별 증거 → 목차 → 제출 전 점검표', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-score', 'h-crit', 'h-outline', 'h-check'].map(at);
+  it('평가항목(인용+항목별 증거 카드) → 주최 목적 → 심사위원 → 점검표 하나 → 목차', () => {
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'h-outline'].map(at);
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
@@ -81,7 +81,7 @@ describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
     expect(s).toContain('/start/review/');
   });
   it('대필 금지 문장은 그대로 하단 고정 바에', () => {
-    expect(s).toContain('{NO_GHOSTWRITING}');
+    expect(s).toContain('{NO_GHOSTWRITING_BAR}');
   });
   it('인용 출처 링크는 새 창 + noopener', () => {
     expect(s).toMatch(/id="kit-src"[^>]*rel="noopener/);
@@ -127,5 +127,39 @@ describe('검수 r2 — 「원문 없음」 같은 빈 표시는 인용이 아�
     expect(c.quote).toBeNull();
     expect(c.badge).toBe('보통 보는 기준 · 공식 아님');
     expect(c.sub).toContain('원문에 평가항목이 없어');
+  });
+});
+
+describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
+  const s = readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('하단 면책은 해요체 한 줄(대필 안 한다는 뜻은 그대로)', () => {
+    expect(NO_GHOSTWRITING_BAR).toMatch(/드려요/);
+    expect(NO_GHOSTWRITING_BAR).toMatch(/대신 쓰/);
+    expect(NO_GHOSTWRITING_BAR).not.toMatch(/합니다|않습니다/);
+    expect(NO_GHOSTWRITING_BAR).not.toContain('\n');
+  });
+  it('「원문에 없음」·「공개 안 됨」은 화면에서만 해요체로(core 상수는 그대로)', () => {
+    expect(shownText(NOT_IN_SOURCE)).toBe('원문에 없어요');
+    expect(shownText(JUDGES_NOT_PUBLIC)).toBe('공개하지 않았어요');
+    expect(shownText('Some quote')).toBe('Some quote');
+  });
+  it('점검표 하나 — 채점표 항목 뒤에 제출 전 항목, 같은 글은 한 번만', () => {
+    expect(mergedChecks(['A', 'B'], ['B', '평가항목마다 증거가 1개 이상 들어갔는지', 'C'])).toEqual(['A', 'B', 'C']);
+  });
+  it('화면에 점검표 목록은 1개(#checks), #score·#crit 섹션 따로 없음', () => {
+    expect((s.match(/class="checks"/g) ?? []).length).toBe(1);
+    expect(s).not.toContain('id="h-score"');
+    expect(s).not.toContain('id="h-crit"');
+    expect(s).toContain('id="crit"');
+  });
+  it('「원문 인용」 배지·영어 안내는 맨 위 한 곳(src-top)', () => {
+    expect(s).toContain('id="src-top"');
+    expect(s).not.toContain('id="purpose-badge"');
+    expect(s).not.toContain('id="judges-badge"');
+    expect(s).not.toContain('id="purpose-en"');
+  });
+  it('목차는 펼치면 「목차 접기」로 바뀐다', () => {
+    expect(s).toContain('목차 접기');
+    expect(s).toContain("'toggle'");
   });
 });

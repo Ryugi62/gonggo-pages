@@ -22,7 +22,10 @@ export function teamCardText(p: TeamCardParams): string {
     roles: [p.me, ...p.peers],
   });
   // 공고를 못 정했으면 「공고 원문」 줄은 뺀다 — 공고콕 홈을 원문처럼 가리키지 않게
-  return p.listing ? text : text.split('\n').filter((l) => !l.startsWith('공고 원문:')).join('\n');
+  if (!p.listing) return text.split('\n').filter((l) => !l.startsWith('공고 원문:')).join('\n');
+  const lines = text.split('\n');
+  lines.splice(1, 0, `공고: ${p.listing.name}`);   // 제목 다음 줄에 공고 이름
+  return lines.join('\n');
 }
 
 const MAX_SLUG = 200;

@@ -127,9 +127,10 @@ import TeamShared from './TeamShared.astro';
   <div class="tm-panel" role="dialog" aria-modal="true" aria-labelledby="card-t">
     <p class="tm-grab" aria-hidden="true"></p>
     <h2 id="card-t">지금까지 정한 것 정리</h2>
-    <p class="sub">공고·역할·마감·준비 틀 링크를 한 장으로 모았어요. 연락처는 들어 있지 않아요.</p>
+    <p class="sub" id="card-sub">역할·아이디어를 한 장으로 모았어요. 연락처는 들어 있지 않아요.</p>
     <pre class="tm-card-prev" id="card-prev" tabindex="0" aria-label="팀 카드 미리보기"></pre>
-    <div class="card-acts"><button class="tm-close" id="card-close" type="button">닫기</button><button class="btn secondary" id="card-copy" type="button">복사</button><button class="btn secondary" id="card-share" type="button">공유</button></div>
+    <div class="card-acts"><button class="tm-close" id="card-close" type="button">닫기</button><button class="btn secondary" id="card-copy" type="button">팀 카드 복사하기</button></div>
+    <button class="tm-textbtn card-share" id="card-share" type="button">다른 앱으로 공유하기</button>
   </div>
 </div>
 <p class="tm-toast" id="toast" role="status" aria-live="polite" hidden></p>
@@ -142,10 +143,12 @@ import TeamShared from './TeamShared.astro';
   .tm-idea-line { margin: 4px 0 0; }
   .tm-idea-line[hidden], .tm-pchips[hidden], .tm-idea[hidden] { display: none; }
   .tm-pchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; }
-  .tm-pchip { display: inline-block; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--sub); }
+  .tm-pchip { display: inline-block; padding: 2px 8px; border-radius: 8px; background: var(--card); font-size: 12px; font-weight: 600; color: var(--sub); }
   .tm-card-prev { margin: 12px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); white-space: pre-wrap; word-break: keep-all; font: inherit; font-size: 14px; line-height: 1.6; max-height: 40vh; overflow: auto; }
   .card-acts { display: flex; gap: 8px; margin-top: 16px; }
-  .card-acts .tm-close { margin-top: 0; }
+  .card-acts .tm-close { margin-top: 0; flex: none; padding: 0 20px; width: auto; }
+  .card-acts #card-copy { flex: 1; }
+  .card-share { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 4px; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .card-acts > * { flex: 1; min-height: 52px; }
   #team h1 { margin: 8px 0 4px; }
   #team > section { margin-top: 0; }
@@ -370,6 +373,7 @@ import TeamShared from './TeamShared.astro';
     }
     cardText = teamCardText({ slug: listing ? slug : null, listing, recruit: { title: recruit?.title ?? '', ideaLine: recruit?.ideaLine || [...accepted.values()].find((x) => x.idea)?.idea || '' }, me: { nickname: me.data.nickname, fields: me.data.fields }, peers: [...accepted.values()].map(({ nickname, fields }) => ({ nickname, fields })), today: kstToday(), origin: location.origin });
     $('card-prev').textContent = cardText;
+    $('card-sub').textContent = listing ? '공고·역할·마감·준비 틀 링크를 한 장으로 모았어요. 연락처는 들어 있지 않아요.' : '역할·아이디어를 한 장으로 모았어요. 공고를 고르면 마감·준비 틀 링크도 붙어요. 연락처는 들어 있지 않아요.';
     $('card-sheet').hidden = false; pushSheet(); $<HTMLButtonElement>('card-copy').focus();
   }
   async function copyCard() {

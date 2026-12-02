@@ -158,11 +158,11 @@ import TeamShared from './TeamShared.astro';
   .tm-pc:active { transform: scale(0.98); }
   @media (hover: hover) { .tm-pc:hover { background: var(--card-hover); } }
   .tm-pc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .tm-switch { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 24px; cursor: pointer; }
+  .tm-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; min-height: 56px; cursor: pointer; }
   .tm-sw-t b { display: block; font-size: 16px; }
   .tm-sw-t span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--sub); }
-  .tm-switch input { flex: none; appearance: none; -webkit-appearance: none; width: 48px; height: 28px; margin: 0; border-radius: 14px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
-  .tm-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .tm-switch input { flex: none; appearance: none; -webkit-appearance: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
+  .tm-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: transform .15s; }
   .tm-switch input:checked { background: var(--btn); }
   .tm-switch input:checked::after { transform: translateX(20px); }
   .tm-switch input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }

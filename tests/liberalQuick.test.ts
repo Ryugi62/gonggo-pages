@@ -71,3 +71,18 @@ describe('검수 r1 — 작은 정리', () => {
   it('등록하기가 꺼진 이유를 한 줄로', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain('id="save-hint"'); });
   it('후보 카드 이유 줄은 칩과 겹치지 않게 한 줄로 합친다', () => { expect(readFileSync('src/components/TeamHub.astro', 'utf8')).toContain("whys.join(' · ')"); });
 });
+
+import { tidyQuote, LIBERAL_SUB_SHOWN } from '../src/application/quickStart.ts';
+describe('2회차 r1 — 약속 문장·자격 줄', () => {
+  it('빠른 조건 약속은 대학 사업단까지 넓혀 결과와 맞춘다', () => { expect(LIBERAL_SUB_SHOWN).toContain('기업·공공기관·대학'); });
+  it('자격 인용의 다음 절 꼬리(● 공모 분야 …)는 잘라 낸다', () => {
+    expect(tidyQuote('참가 자격 - 홍천군 소재 대학 학생 등) ● 공모 분야 : 기획')).toBe('참가 자격 - 홍천군 소재 대학 학생 등)');
+    expect(tidyQuote('대학생 누구나')).toBe('대학생 누구나');
+    expect(tidyQuote('※ 참고')).toBe('※ 참고');
+  });
+  it('홈·시작 화면 행이 넓힌 문장을 쓴다', () => {
+    expect(readFileSync('src/pages/index.astro', 'utf8')).toContain('LIBERAL_SUB_SHOWN');
+    expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toContain('LIBERAL_SUB_SHOWN');
+    expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('tidyQuote');
+  });
+});

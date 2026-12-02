@@ -23,9 +23,14 @@ import { SITE_URL } from '../infrastructure/config.ts';
     <section aria-labelledby="h-prev">
       <h2 id="h-prev">후기 틀 미리보기</h2>
       <p class="sub" id="prev-sub">상을 고르면 블로그에 붙일 뼈대가 나와요.</p>
+      <pre class="prev ghost" id="prev-ghost" aria-hidden="true">■ 어떤 공모였나
+■ 왜 냈나
+■ 어떻게 준비했나
+■ 일정
+■ 다음 사람에게 팁</pre>
       <pre class="prev" id="prev" tabindex="0" aria-label="후기 틀 미리보기" hidden></pre>
     </section>
-    <p class="small own">문장은 직접 채워 주세요. 올리는 건 직접 해 주세요. 공고콕은 대신 글을 쓰거나 올리지 않아요.</p>
+    <p class="small own">공고콕은 뼈대만 드려요. 글은 직접 쓰고 올려요.</p>
   </article>
 
   <section id="locked" class="state" hidden>
@@ -76,6 +81,7 @@ import { SITE_URL } from '../infrastructure/config.ts';
   #review h2 { margin-bottom: 4px; }
   .prev { margin: 12px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); white-space: pre-wrap; word-break: keep-all; font: inherit; font-size: 15px; line-height: 1.7; color: var(--text); }
   .prev[hidden] { display: none; }
+  .prev.ghost { color: var(--muted); opacity: .6; }
   #review .own { margin-top: 24px; }
   #review .state { text-align: center; padding: 32px 0; }
   #review .state img { display: block; margin: 0 auto 16px; }
@@ -119,6 +125,7 @@ import { SITE_URL } from '../infrastructure/config.ts';
     $('aw-custom').hidden = choice !== CUSTOM_AWARD;
     const award = frame ? resolveAward(choice, $<HTMLInputElement>('aw-input').value) : null;
     const prev = $('prev');
+    $('prev-ghost').hidden = !!(frame && award);
     if (frame && award) { text = reviewDraft(frame, award, origin); prev.textContent = text; prev.hidden = false; $('prev-sub').textContent = '이 뼈대를 복사해 블로그에 붙이고, 빈칸을 내 말로 채워 주세요.'; }
     else { text = ''; prev.hidden = true; $('prev-sub').textContent = choice === CUSTOM_AWARD ? '수상 이름을 적으면 뼈대가 나와요.' : '상을 고르면 블로그에 붙일 뼈대가 나와요.'; }
     $<HTMLButtonElement>('copy').disabled = !text;

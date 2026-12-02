@@ -13,3 +13,12 @@ export const recommendQuick = (pool: Listing[], q: QuickStart, today: string, n:
 
 /** 추천 화면 조건 줄 — 고르지 않은 기본값을 답처럼 늘어놓지 않고, 「상경」을 두 번 쓰지 않는다 */
 export const quickLine = (q: QuickStart): string => `${q.label} 기본 조건이에요`;
+
+/** 행 보조 문장 — 결과에 대학 사업단도 섞이니 약속을 넓힌다(core 문안은 그대로) */
+export const LIBERAL_SUB_SHOWN = '기업·공공기관·대학이 여는 기획·마케팅·아이디어 공모부터 볼게요';
+
+/** 자격 인용 끝에 붙은 다음 절 꼬리(● 공모 분야 …)를 잘라 낸다 — 첫 글자가 머리표인 짧은 글은 그대로 */
+export const tidyQuote = (q: string): string => {
+  const i = q.search(/\s[●○■□▶▷◆◇]\s/);
+  return i > 8 ? q.slice(0, i).trim() : q;
+};

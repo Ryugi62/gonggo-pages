@@ -96,7 +96,7 @@ await a.locator('#cands .tm-main').first().click();
 await a.waitForFunction(() => document.getElementById('toast')!.textContent!.includes('요청을 보냈어요'));
 
 // C: 받은 요청에 아이디어, 수락 → 팀 카드
-await c.goto(`${base}/team/#reqs`);
+await c.goto(`${base}/team/?g=syntax-summit-aa9fb366#reqs`);   // 공고를 고르고 들어온 경우
 await c.waitForSelector('#inbox:not([hidden])');
 check('받은 요청 카드에 아이디어', ((await c.locator('#inbox .tm-idea').first().textContent()) ?? '').includes('동네 소상공인 가격 비교'));
 await c.getByRole('button', { name: '수락하기' }).click();
@@ -107,12 +107,13 @@ await cardBtn.click();
 await c.waitForTimeout(400);
 check('팀 카드 시트가 열린다', await c.locator('#card-sheet').isVisible());
 const prev = (await c.locator('#card-prev').textContent()) ?? '';
-check('팀 카드: 두 사람 역할·아이디어·준비 틀 링크', prev.includes('디자이너') && prev.includes('기획자') && prev.includes('아이디어: 동네 소상공인 가격 비교') && prev.includes('준비 틀:'));
+check('팀 카드: 두 사람 역할·아이디어·준비 틀 링크', prev.includes('디자이너') && prev.includes('기획자') && prev.includes('아이디어: 동네 소상공인 가격 비교') && prev.includes('준비 틀:') && prev.includes('공고: Syntax Summit') && prev.includes('/start/frame/?g=syntax-summit-aa9fb366'));
 check('팀 카드에 오픈채팅 링크·연락처 없음', !prev.includes('open.kakao.com'));
 await c.screenshot({ path: `${out}/p5-team-card.png` });
 await c.click('#card-copy');
 await c.waitForFunction(() => /복사/.test(document.getElementById('toast')!.textContent ?? ''));
 check('복사 → 토스트', true);
+check('시트 버튼은 닫기·팀 카드 복사하기 두 개', (await c.locator('.card-acts button').allTextContents()).join('|') === '닫기|팀 카드 복사하기');
 // 공유: share 없으면 복사로
 await c.evaluate(() => { (navigator as any).share = undefined; });
 await c.click('#card-share');

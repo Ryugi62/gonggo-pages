@@ -48,7 +48,7 @@ describe('StartReview 화면 소스', () => {
     expect(s).not.toContain('btn primary');
   });
   it('게시는 이용자가 직접 — 안내 문장과 외부 게시 연결 없음', () => {
-    expect(s).toContain('올리는 건 직접 해 주세요');
+    expect(s).toContain('글은 직접 쓰고 올려요');
     expect(s).not.toMatch(/blog\.naver|tistory|share\.(?:twitter|x)/);
   });
   it('뒤로 = 준비 틀, 이미 연 틀만(잠김이면 열지 않음)', () => {
@@ -65,5 +65,14 @@ describe('검수 r1·r2 — 블로그에 붙여도 # 기호가 안 남는 평문
     expect(t).toMatch(/^■ 어떤 공모였나/m);
     expect(t.split('\n')[0]).toContain('우수상 후기');
     expect(t).toContain('직접 적기');
+  });
+});
+
+describe('2회차 r1 — 후기 화면 빈 공간·한 줄 안내', () => {
+  const s = readFileSync('src/components/StartReview.astro', 'utf8');
+  it('상을 고르기 전에도 흐린 뼈대 미리보기, 안내는 한 줄', () => {
+    expect(s).toContain('id="prev-ghost"');
+    expect(s).toContain('공고콕은 뼈대만 드려요. 글은 직접 쓰고 올려요.');
+    expect(s).not.toContain('올리는 건 직접 해 주세요');
   });
 });

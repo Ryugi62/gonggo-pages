@@ -128,7 +128,7 @@ const door = appDoor().href;
 </style>
 
 <script>
-  import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
+  import { quickFromSearch, recommendQuick, quickLine, tidyQuote } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, parseUsage, canOpenFrame, type ListingSource, type Conditions } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -194,8 +194,8 @@ const door = appDoor().href;
         // 자격 근거는 한 줄(배지+인용) — 인용이 너무 짧거나 「기타」로 끝나면 원문 자격 말머리로 정리
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
-        const quote = c.quote && c.quote.length >= 10 && !/기타$/.test(c.quote) ? c.quote : null;
-        q('.eq').textContent = quote ?? (c.verdict === '맞음' ? `원문 자격: ${c.quote ?? '대학(원)생 포함'}` : '원문에서 나이·지역을 한 번 더 확인해 주세요');
+        const quote = c.quote && tidyQuote(c.quote).length >= 10 && !/기타$/.test(c.quote) ? c.quote : null;
+        q('.eq').textContent = quote ? tidyQuote(quote) : (c.verdict === '맞음' ? `원문 자격: ${c.quote ? tidyQuote(c.quote) : '대학(원)생 포함'}` : '원문에서 나이·지역을 한 번 더 확인해 주세요');
         q('.burden').textContent = c.burden.replace('· 약 ', '· 총 약 ');   // 카드는 짧게 — 근거(제출물 수준)는 준비 틀에서(검수 r19·r20·r21: 첫 화면에 카드 3장)
         const fr = q<HTMLAnchorElement>('.frame');
         const idx = ol.children.length + 1;

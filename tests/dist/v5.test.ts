@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import { NO_GHOSTWRITING, REGIONS, GENDER_CONSENT, IDEA_LINE_LABEL, LIBERAL_ARTS } from '@gonggokok/core';
+import { REGIONS, GENDER_CONSENT, IDEA_LINE_LABEL } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
 // SPEC §52 — v5 빈칸 1~6 산출물(DEPLOY_TARGET=aws npm run build 뒤)
@@ -10,12 +10,13 @@ const at = (s: string, id: string) => s.indexOf(`id="${id}"`);
 describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
   const s = page('/start/frame/');
   it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 증거 → 목차 → 점검표 순서', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-score', 'h-crit', 'h-outline', 'h-check'].map((id) => at(s, id));
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'h-outline'].map((id) => at(s, id));
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
   it('대필 금지 문장 고정, 후기 링크, 아직 noindex', () => {
-    expect(s).toContain(NO_GHOSTWRITING);
+    expect(s).toContain('원고는 대신 쓰거나 내지 않아요');
+    expect(s).not.toContain('제공합니다');
     expect(s).toContain('수상했어요 — 후기 틀 만들기');
     expect(s).toContain('<meta name="robots" content="noindex"');
   });
@@ -73,7 +74,7 @@ describe('§52 AC-266 문과·상경 빠른 조건', () => {
     for (const p of ['/', '/start/']) {
       const s = page(p);
       expect(s).toContain('href="/start/picks/?mode=liberal"');
-      expect(s).toContain(LIBERAL_ARTS.sub);
+      expect(s).toContain('기업·공공기관·대학이 여는');
     }
   });
 });

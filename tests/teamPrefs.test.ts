@@ -57,6 +57,7 @@ describe('팀 카드(지금까지 정한 것 정리)', () => {
   it('공고·역할·마감·준비 틀 링크, 연락처는 없다', () => {
     const t = teamCardText({ slug: 'a-1', listing, recruit: { title: '', ideaLine: '가격 비교' }, me: { nickname: '새벽개발자', fields: ['개발'] }, peers: [{ nickname: '디자인러', fields: ['디자인'] }], today: '2026-12-02', origin: 'https://gonggo.oaksoo.com' });
     expect(t).toContain('AI 아이디어 공모전');
+    expect(t).toContain('공고: AI 아이디어 공모전');
     expect(t).toContain('2026-12-10 (D-8)');
     expect(t).toContain('아이디어: 가격 비교');
     expect(t).toContain('- 새벽개발자 — 개발');
@@ -120,6 +121,7 @@ describe('화면 소스 — 허브(아이디어 한 줄·조건 칩·팀 카드)
     expect(s).toMatch(/navigator\.share/);
     expect(s).toContain('id="card-copy"');
     expect(s).toContain('id="card-share"');
+    expect(s).toContain('팀 카드 복사하기');
   });
 });
 

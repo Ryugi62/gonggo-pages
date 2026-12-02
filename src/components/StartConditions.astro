@@ -1,7 +1,7 @@
 ---
 // SPEC v1.0 AC-40 — 내 조건: 한 화면 한 질문(5단계), 하단 고정 「다음」, 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만.
 import { START_STEPS, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS, LIBERAL_ARTS } from '../application/startFlow.ts';
-import { LIBERAL_QUICK_HREF } from '../application/quickStart.ts';
+import { LIBERAL_QUICK_HREF, LIBERAL_SUB_SHOWN } from '../application/quickStart.ts';
 const FIELD_SUB: Record<string, string> = { '인문·사회': '문학·정책·교육·관광', 상경: '창업·금융·마케팅', 이공: '개발·AI·환경·안전', 예체능: '디자인·영상·음악·미술', 무관: '어떤 주제든 볼게요' };
 const STATUS_SUB: Record<string, string> = { 대학생: '대학(원) 재학·휴학 중', '졸업·취준': '졸업했거나 취업 준비 중', 예비창업: '사업자 등록 전, 창업 준비 중' };
 const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해커톤', 경력: '이력서·포트폴리오에 쓸 경험', '창업 자금': '지원사업·창업 대회', 해외: '해외·국제 대회' };
@@ -16,7 +16,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
   <form class="step" data-step="status" onsubmit="return false">
     <h1>{START_STEPS[0].title}</h1>
     <p class="sub">{START_STEPS[0].sub}</p>
-    <nav class="rows quick-row" aria-label="빠른 조건"><a class="row" href={LIBERAL_QUICK_HREF}><span class="rt"><b>{LIBERAL_ARTS.label}이면 바로 보기</b><span>{LIBERAL_ARTS.sub}</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+    <nav class="rows quick-row" aria-label="빠른 조건"><a class="row" href={LIBERAL_QUICK_HREF}><span class="rt"><b>{LIBERAL_ARTS.label}이면 바로 보기</b><span>{LIBERAL_SUB_SHOWN}</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
     <div class="opts" role="radiogroup" aria-label="지금 상황">
       {STATUSES.map((s) => <label class="opt"><span class="ot"><b>{s}</b><span>{STATUS_SUB[s]}</span></span><input type="radio" name="status" value={s} /></label>)}
     </div>
