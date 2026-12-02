@@ -15,13 +15,14 @@ export interface FrameBoard {
 
 export function frameBoard(f: PrepFrame, organizer: string | null): FrameBoard {
   const official = f.source === '공식';
+  const quoted = !official && !!f.criteriaQuote;
   return {
     criteria: {
       official,
-      badge: official ? BADGE_QUOTE : BADGE_USUAL,
-      quote: official ? f.criteriaQuote : null,
+      badge: official || quoted ? BADGE_QUOTE : BADGE_USUAL,
+      quote: f.criteriaQuote,
       sourceUrl: f.kitSource || f.url,
-      sub: official ? '배점이 큰 항목부터 준비해요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.',
+      sub: official ? '배점이 큰 항목부터 준비해요.' : quoted ? '원문 평가 문장을 그대로 보여 드려요. 아래 항목은 보통 보는 기준으로 정리했어요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.',
     },
     purpose: { badge: f.purpose.fromSource ? BADGE_QUOTE : null, text: f.purpose.text, sourceUrl: f.purpose.fromSource ? f.kitSource : null, organizer: f.purpose.fromSource ? null : organizer },
     judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: f.judges.text, sourceUrl: f.judges.fromSource ? f.kitSource : null },

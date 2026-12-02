@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { LIBERAL_ARTS, recommend, type Listing } from '@gonggokok/core';
+import { LIBERAL_ARTS, liberalArtsReason, recommend, type Listing } from '@gonggokok/core';
 import { quickFromSearch, LIBERAL_QUICK_HREF, recommendQuick } from '../src/application/quickStart.ts';
 
 // SPEC §52 빈칸 5 — 홈 첫 화면과 /start/ 첫 단계의 「문과·상경」 빠른 조건 1개 → 바로 /start/picks/
@@ -19,7 +19,7 @@ describe('빠른 조건 해석', () => {
     expect(quickFromSearch('')).toBeNull();
     expect(quickFromSearch('?mode=other')).toBeNull();
   });
-  it('빠른 조건으로 추천하면 기업·기관 기획·마케팅 공모가 앞서고 이유 첫 줄이 LIBERAL_ARTS.reason', () => {
+  it('빠른 조건으로 추천하면 기업·기관 기획·마케팅 공모가 앞서고 이유 첫 줄이 실제 유형·주최 문장(liberalArtsReason)', () => {
     const pool = [
       mk({ slug: 'dev', name: '대학생 AI 개발 해커톤', category: '해커톤', organizer: '민간 커뮤니티' }),
       mk({ slug: 'mk', name: '청년 마케팅 아이디어 공모전', organizer: '창원시청' }),
@@ -29,9 +29,10 @@ describe('빠른 조건 해석', () => {
     const q = quickFromSearch('?mode=liberal')!;
     const r = recommendQuick(pool, q, '2026-12-02', 3);
     expect(r.map((x) => x.listing.slug)).not.toContain('dev');
-    expect(r[0].reasons[0]).toBe(LIBERAL_ARTS.reason);
+    expect(r[0].reasons[0]).toBe(liberalArtsReason(r[0].listing));
+    expect(r[0].reasons[0]).toMatch(/(이|가) 여는 .+(공모전|대외활동)이에요$/);
     // 일반 추천과 달리 옵션이 켜졌는지(같은 조건 + 옵션 없음이면 이유에 없다)
-    expect(recommend(pool, q.conditions, '2026-12-02', 3)[0].reasons).not.toContain(LIBERAL_ARTS.reason);
+    expect(recommend(pool, q.conditions, '2026-12-02', 3)[0].reasons[0]).not.toMatch(/여는 .+(공모전|대외활동)이에요$/);
   });
   it('빠른 조건 링크는 /start/picks/?mode=liberal', () => { expect(LIBERAL_QUICK_HREF).toBe('/start/picks/?mode=liberal'); });
 });

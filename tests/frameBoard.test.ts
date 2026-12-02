@@ -12,6 +12,12 @@ const L = (o: Partial<Listing> = {}): Listing => ({
 const KIT = { criteriaQuote: '창의성 30점, 실현 가능성 40점, 완성도 30점', purposeQuote: '시민 아이디어를 정책에 반영하기 위해 연다', judgesQuote: '김OO 교수 외 5인', source: 'https://ex.org/a#src' };
 
 describe('frameBoard — 화면 줄', () => {
+  it('원문 평가 문장이 항목으로 안 읽혀도 인용은 「원문 인용」으로 보인다(빈칸 1 — 원문 있으면 인용)', () => {
+    const f = buildPrepFrame(L({ kit: { ...KIT, criteriaQuote: 'Innovation & Originality Does the project introduce a novel idea?' } }), '2026-12-02');
+    const b = frameBoard(f, null);
+    expect(b.criteria).toMatchObject({ badge: '원문 인용', quote: 'Innovation & Originality Does the project introduce a novel idea?', official: false });
+    expect(b.criteria.sub).toMatch(/원문 평가 문장/);
+  });
   it('원문 인용이 있으면 「원문 인용」 배지 + 인용문 + 출처 링크', () => {
     const f = buildPrepFrame(L({ kit: KIT }), '2026-12-02');
     const b = frameBoard(f, '창원시');
