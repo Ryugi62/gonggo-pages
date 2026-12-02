@@ -74,13 +74,13 @@ import TeamShared from './TeamShared.astro';
         <span class="tm-sw-t"><b>내 성별 알려 주기</b><span>{GENDER_CONSENT}</span></span>
         <input id="gender-on" type="checkbox" role="switch" aria-label="내 성별 알려 주기" />
       </label>
-      <div class="tm-pick" role="group" data-key="gender" id="gender-pick" hidden aria-label="내 성별">{GENDERS.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
+      <div class="tm-pick" role="group" data-key="gender" id="gender-pick" aria-label="내 성별">{GENDERS.map((v) => <button class="tm-pc" type="button" disabled aria-pressed="false" data-v={v}>{v}</button>)}</div>
     </details>
 
     <label class="tm-consent">
       <input id="consent" type="checkbox" />
       <span><b>수집 항목과 목적에 동의해요</b>
-        <span>닉네임·분야·수상·한 줄 소개·오픈채팅 링크를 팀원 찾기 목록에 보여 주는 데만 써요. 삭제를 요청하면 바로 지워요.</span></span>
+        <span>닉네임·분야·수상·한 줄 소개·오픈채팅 링크와, 고르면 만나는 방식·지역·학년·성비(성별은 켤 때만)를 팀원 찾기 목록에 보여 주는 데만 써요. 삭제를 요청하면 바로 지워요.</span></span>
     </label>
     <p class="tm-error" id="problem" role="alert" hidden></p>
 
@@ -111,7 +111,8 @@ import TeamShared from './TeamShared.astro';
 <p class="tm-toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
-  #me { padding-bottom: 120px; }
+  #me { padding-bottom: 188px; }   /* 하단 고정 바(안내 포함) 높이 + 24 */
+  #cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 8px; }
   .save-hint { max-width: 680px; margin: 0 auto 8px; color: var(--muted); }
   .save-hint[hidden] { display: none; }
   .tm-top { display: flex; align-items: center; min-height: 48px; }
@@ -158,7 +159,7 @@ import TeamShared from './TeamShared.astro';
   .tm-reg summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .tm-reg[open] summary::after { transform: rotate(-135deg); }
   .tm-reg summary em { font-style: normal; font-weight: 400; color: var(--muted); }
-  .tm-reg summary b { font-size: 15px; color: var(--blue-text); }
+  .tm-reg summary b { margin-left: auto; font-size: 15px; color: var(--blue-text); }
   .tm-reg .tm-pick { padding-bottom: 8px; }
   .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; }
   .tm-pick[hidden] { display: none; }
@@ -176,6 +177,8 @@ import TeamShared from './TeamShared.astro';
   .tm-switch input:checked::after { transform: translateX(20px); }
   .tm-switch input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   #gender-pick { margin-top: 12px; }
+  .tm-pc:disabled { opacity: .4; cursor: not-allowed; }
+  .tm-pc:disabled:active { transform: none; }
 </style>
 
 <script>
@@ -232,7 +235,8 @@ import TeamShared from './TeamShared.astro';
     const v = read();
     const on = boxes().filter((b) => b.checked).length;
     boxes().forEach((b) => b.closest('.tm-opt')!.classList.toggle('off', !b.checked && on >= TEAM_LIMITS.fields));
-    $('gender-pick').hidden = !$<HTMLInputElement>('gender-on').checked;
+    const gOn = $<HTMLInputElement>('gender-on').checked;   // 꺼져 있으면 여·남 칩은 보이되 비활성
+    document.querySelectorAll<HTMLButtonElement>('#gender-pick .tm-pc').forEach((b) => { b.disabled = !gOn; });
     const problem = problemOf(v);
     $<HTMLButtonElement>('save').disabled = !!problem;
     $('save-hint').hidden = !problem;

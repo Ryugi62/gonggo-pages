@@ -72,7 +72,7 @@ describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
   const s = readFileSync('src/components/StartFrame.astro', 'utf8');
   const at = (id: string) => s.indexOf(`id="${id}"`);
   it('평가항목(인용+항목별 증거 카드) → 주최 목적 → 심사위원 → 점검표 하나 → 목차', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'h-outline'].map(at);
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check'].map(at);
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
@@ -134,7 +134,7 @@ describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
   const s = readFileSync('src/components/StartFrame.astro', 'utf8');
   it('하단 면책은 해요체 한 줄(대필 안 한다는 뜻은 그대로)', () => {
     expect(NO_GHOSTWRITING_BAR).toMatch(/대신 쓰지 않아요/);
-    expect(NO_GHOSTWRITING_BAR).toMatch(/틀만 복사/);   // 두 복사의 차이도 이 한 줄에
+    expect(NO_GHOSTWRITING_BAR.length).toBeLessThanOrEqual(24);   // 한 줄
     expect(NO_GHOSTWRITING_BAR).not.toMatch(/합니다|않습니다/);
     expect(NO_GHOSTWRITING_BAR).not.toContain('\n');
   });
@@ -181,13 +181,10 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
     expect(s).not.toContain('내 AI로 가져가기');
     expect(s).toContain('ChatGPT·Gemini 대화창에 붙여 넣어 보세요');
     expect(s).toContain('목차·점검표만 복사했어요');
-    expect(NO_GHOSTWRITING_BAR).toMatch(/AI용/);
+    expect(s).toMatch(/질문까지 담았으니 ChatGPT·Gemini 대화창에 붙여 넣어 보세요/);   // 두 복사의 차이는 누를 때 토스트로
     expect(s).not.toContain('class="howto"');   // 제목 아래 설명 두 줄은 하단 한 줄로 합침
   });
-  it('후기 틀 입구는 점검표 바로 아래 한 줄 행(chevron)으로', () => {
-    const at = (t: string) => s.indexOf(t);
-    expect(at('id="review-link"')).toBeGreaterThan(at('id="h-check"'));
-    expect(at('id="review-link"')).toBeLessThan(at('id="h-outline"'));
+  it('후기 틀 입구는 한 줄 행(chevron)', () => {
     expect(s).toMatch(/class="row review-link"/);
   });
   it('인용은 길면 3줄로 접고 「더 보기」', () => { expect(s).toContain('id="quote-more"'); expect(s).toMatch(/\.quote\.clamp/); });
@@ -211,4 +208,15 @@ describe('4회차 r1 — 배점 안내·심사위원 사람별', () => {
     expect(s).toContain('id="judges-list"');
     expect(s).toContain('원문 그대로');
   });
+});
+
+describe('5회차 — 틀 화면 순서·심사위원 원문', () => {
+  const s = readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('후기 틀 입구는 목차 아래 맨 끝, 목차는 펼침 행(제목 없이 「목차 N개 펼쳐 보기」)', () => {
+    const at = (t: string) => s.indexOf(t);
+    expect(at('id="review-link"')).toBeGreaterThan(at('id="outline-d"'));
+    expect(s).not.toContain('id="h-outline"');
+    expect(s).toMatch(/목차 \$\{[^}]*\}개 펼쳐 보기/);
+  });
+  it('못 나눈 심사위원은 「원문 그대로」+원문 링크', () => { expect(s).toContain('원문에서 심사위원 보기'); });
 });

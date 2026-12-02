@@ -93,13 +93,13 @@ const door = appDoor().href;
   .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
   /* 카드 전체가 누르는 영역 — 넓은 버튼 대신 오른쪽 글자 행동 + 늘린 링크(검수 r22·r23·r24) */
   .pick { position: relative; }
-  .pick .pfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+  .pick .pfoot { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 4px; }   /* 두 행: 준비 부담 / 행동 1개(오른쪽) */
+  .pick .pfoot .frame { align-self: flex-end; }
   .burden { margin: 0; min-width: 0; }
   .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
-  .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
+  .pick .frame { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
   .pick .frame::before { content: ''; order: 2; width: 7px; height: 7px; margin-left: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
-  .pick .rv { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--sub); text-decoration: none; }
   .pick .src { position: relative; z-index: 1; min-height: 44px; font-size: 14px; }
   @media (hover: hover) { .pick:hover .t { text-decoration: underline; } }
   .pick:active { background: var(--card); }
@@ -129,7 +129,7 @@ const door = appDoor().href;
 </style>
 
 <script>
-  import { quickFromSearch, recommendQuick, quickLine, tidyQuote } from '../application/quickStart.ts';
+  import { quickFromSearch, recommendQuick, quickLine, tidyQuote, eligibilitySnippet } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, parseUsage, canOpenFrame, type ListingSource, type Conditions } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -196,15 +196,13 @@ const door = appDoor().href;
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         const quote = c.quote && tidyQuote(c.quote).length >= 10 && !/기타$/.test(c.quote) ? c.quote : null;
-        q('.eq').textContent = quote ? tidyQuote(quote) : (c.verdict === '맞음' ? `원문 자격: ${c.quote ? tidyQuote(c.quote) : '대학(원)생 포함'}` : '원문에서 나이·지역을 한 번 더 확인해 주세요');
+        q('.eq').textContent = quote ? eligibilitySnippet(tidyQuote(quote)) : (c.verdict === '맞음' ? `원문 자격: ${c.quote ? eligibilitySnippet(tidyQuote(c.quote)) : '대학(원)생 포함'}` : '원문에서 나이·지역을 한 번 더 확인해 주세요');
         q('.burden').textContent = c.burden.replace('· 약 ', '· 총 약 ');   // 카드는 짧게 — 근거(제출물 수준)는 준비 틀에서(검수 r19·r20·r21: 첫 화면에 카드 3장)
         const fr = q<HTMLAnchorElement>('.frame');
         const idx = ol.children.length + 1;
-        fr.href = `${c.frameHref}&p=${idx}`;
+        fr.href = `${c.frameHref}&p=${idx}${quick ? '&m=liberal' : ''}`;   // 틀에서 「추천으로」가 빠른 조건을 잃지 않게
         if (usage.framesOpened.includes(c.slug)) {
           fr.textContent = '준비 틀 다시 보기';
-          const rv = document.createElement('a'); rv.className = 'rv'; rv.href = `/start/review/?g=${encodeURIComponent(c.slug)}`; rv.textContent = '수상 후기 틀';   // 이미 연 틀이면 후기 틀로 바로
-          q('.burden').after(rv);
         }
         else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) {
           fr.textContent = '이 공고 틀 보기';

@@ -142,7 +142,7 @@ import TeamShared from './TeamShared.astro';
   .tm-idea-f input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
   .tm-idea-line { margin: 4px 0 0; }
   .tm-idea-line[hidden], .tm-pchips[hidden], .tm-idea[hidden] { display: none; }
-  .tm-pchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; }
+  .tm-pchips { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .tm-pchip { display: inline-block; padding: 2px 8px; border-radius: 8px; background: var(--card); font-size: 12px; font-weight: 600; color: var(--sub); }
   .tm-card-prev { margin: 12px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); white-space: pre-wrap; word-break: keep-all; font: inherit; font-size: 14px; line-height: 1.6; max-height: 40vh; overflow: auto; }
   .card-acts { display: flex; gap: 8px; margin-top: 16px; }
@@ -264,8 +264,8 @@ import TeamShared from './TeamShared.astro';
     if (extra.state) q('.tm-st').textContent = extra.state;
     chips(q('.tm-chips'), p.fields);
     const pc = q('.tm-pchips');   // 만나는 방식·지역·학년·성비 칩(비공개 성별은 서버가 이미 뺀다)
-    for (const t of (p.publicPrefs ?? []) as string[]) { const c = document.createElement('span'); c.className = 'tm-pchip'; c.textContent = t; pc.append(c); }
-    pc.hidden = !pc.childElementCount;
+    pc.textContent = ((p.publicPrefs ?? []) as string[]).join(' · ');   // 칩 대신 회색 한 줄
+    pc.hidden = !pc.textContent;
     const aw = q('.tm-awards');
     for (const a of p.awards ?? []) { const l = document.createElement('li'); l.append(`${a.title} · ${a.field} `); const s = document.createElement('span'); s.textContent = '직접 적음'; l.append(s); aw.append(l); }
     aw.hidden = !(p.awards ?? []).length;

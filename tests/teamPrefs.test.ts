@@ -165,3 +165,32 @@ describe('4회차 r1 — 팀 조건 접힘', () => {
     expect(me).toContain('활동 지역(시·도)');
   });
 });
+
+describe('5회차 — 팀 화면 위계·하단 고정부', () => {
+  const me = readFileSync('src/components/TeamProfile.astro', 'utf8');
+  const hub = readFileSync('src/components/TeamHub.astro', 'utf8');
+  it('등록 안내는 하단 고정 바 안·흰 배경, 본문 아래 여백은 바 높이 + 24', () => {
+    expect(me).toMatch(/<div class="cta-bar" id="cta-bar"[^>]*><p class="small save-hint"/);
+    expect(me).toMatch(/#cta-bar \{[^}]*background: var\(--bg\)/);
+    expect(me).toMatch(/#me \{ padding-bottom: 1[6-9]\dpx|#me \{ padding-bottom: 2\d\dpx/);
+  });
+  it('활동 지역 값은 오른쪽 정렬', () => { expect(me).toMatch(/\.tm-reg summary b \{[^}]*margin-left: auto/); });
+  it('후보 조건은 칩이 아니라 회색 한 줄', () => {
+    expect(hub).toContain("join(' · ')");
+    expect(hub).not.toContain("c.className = 'tm-pchip'");
+  });
+});
+
+describe('5회차 r3 — 동의 문구에 팀 조건·성별 칩 비활성 표시', () => {
+  const me = readFileSync('src/components/TeamProfile.astro', 'utf8');
+  it('동의 문구에 만나는 방식·지역·학년·성비(선택)와 성별은 켤 때만', () => {
+    const consent = /<label class="tm-consent">[\s\S]*?<\/label>/.exec(me)![0];
+    expect(consent).toContain('만나는 방식·지역·학년·성비');
+    expect(consent).toContain('성별은 켤 때만');
+  });
+  it('성별 스위치가 꺼져 있으면 여·남 칩은 보이되 비활성', () => {
+    expect(me).not.toMatch(/id="gender-pick"[^>]* hidden/);
+    expect(me).toMatch(/\.tm-pc:disabled/);
+    expect(me).toMatch(/disabled = !/);
+  });
+});

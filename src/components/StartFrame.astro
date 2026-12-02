@@ -48,12 +48,8 @@ const { doorHref } = Astro.props;
       <ul class="checks" id="checks"></ul>
     </section>
 
+    <details class="outline-d" id="outline-d"><summary id="outline-sum">목차 펼쳐 보기</summary><ol class="outline" id="outline"></ol></details>
     <nav class="rows review-row" aria-label="수상 뒤"><a class="row review-link" id="review-link" href="/start/review/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F3C6.png" alt="" width="40" height="40" /><span class="rt"><b>수상했어요 — 후기 틀 만들기</b><span>받은 상을 고르면 블로그에 쓸 뼈대를 드려요</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
-
-    <section aria-labelledby="h-outline">
-      <h2 id="h-outline">목차</h2>
-      <details class="outline-d" id="outline-d"><summary id="outline-sum">목차 펼쳐 보기</summary><ol class="outline" id="outline"></ol></details>
-    </section>
 
 
   </article>
@@ -153,6 +149,9 @@ const { doorHref } = Astro.props;
   .en-note { margin: 8px 0 0; color: var(--muted); }
   .en-note[hidden] { display: none; }
   .quote + .sub { margin-top: 12px; }
+  .outline-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+  .outline-d[open] summary::after { transform: rotate(-135deg); }
+  .outline-d { margin-top: 24px; border-top: 1px solid var(--line); }
   .outline-d summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--blue-text); cursor: pointer; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
@@ -206,6 +205,7 @@ const { doorHref } = Astro.props;
 </style>
 
 <script>
+  import { picksHrefFor } from '../application/quickStart.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
@@ -219,9 +219,10 @@ const { doorHref } = Astro.props;
   };
   let frame: PrepFrame | null = null;
   let organizer: string | null = null;
+  let outlineN = 0;
   // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
   const pickN = new URLSearchParams(location.search).get('p');
-  const picksHref = pickN && /^\d$/.test(pickN) ? `/start/picks/#pick-${pickN}` : '/start/picks/';
+  const picksHref = picksHrefFor(location.search, pickN);
   $<HTMLAnchorElement>('back').href = picksHref;
   // 추천에서 왔으면 뒤로(위치 그대로), 잠김 화면에서 「연 틀 다시 보기」로 왔으면 기록을 바꿔 이동(브라우저 뒤로가 틀로 되돌아가지 않게, 검수 r11). 그 밖(공유 링크 등)은 보통 링크.
   $('back').addEventListener('click', (e) => {
@@ -260,6 +261,7 @@ const { doorHref } = Astro.props;
     if (ppl) for (const p of ppl) { const li = document.createElement('li'); const n = document.createElement('b'); n.textContent = p.name; const d = document.createElement('span'); d.textContent = p.detail; li.append(n, d); jl.append(li); }
     jl.hidden = !ppl; $('judges').hidden = !!ppl;
     $('judges-raw').hidden = !(b.judges.badge && !ppl);
+    const js = $<HTMLAnchorElement>('judges-src'); if (b.judges.badge && !ppl && b.judges.sourceUrl) { js.hidden = false; js.href = b.judges.sourceUrl; js.textContent = '원문에서 심사위원 보기'; }
     const sn = scorecardNotice(b.scorecard);
     const cn = $('check-notice'); cn.hidden = !sn.notice; cn.textContent = sn.notice ?? '';
     checkList($('checks'), `gk_check_${f.slug}`, mergedChecks(sn.items, f.checklist));
@@ -315,6 +317,7 @@ const { doorHref } = Astro.props;
     if (f.process.length) { $('process').hidden = false; $('process').textContent = `심사 방식: ${f.process.join(' · ')}`; }
     const outline = $('outline');
     outline.replaceChildren(...f.outline.map(li));
+    outlineN = f.outline.length; $('outline-sum').textContent = `목차 ${outlineN}개 펼쳐 보기`;
     $('body').hidden = false;
     $('bar').hidden = false;
   }
@@ -341,7 +344,7 @@ const { doorHref } = Astro.props;
         else $('copy-name').hidden = true;
         const u = await store.get();
         const first = u.framesOpened[0];
-        if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}`; a.hidden = false; }
+        if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}${new URLSearchParams(location.search).get('m') === 'liberal' ? '&m=liberal' : ''}`; a.hidden = false; }
       }
       else { $('missing').hidden = false; $('missing-bar').hidden = false; }
     } catch {
@@ -371,9 +374,9 @@ const { doorHref } = Astro.props;
     ta.remove();
     toast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
   }
-  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. ChatGPT·Gemini 대화창에 붙여 넣어 보세요.'));
+  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. 질문까지 담았으니 ChatGPT·Gemini 대화창에 붙여 넣어 보세요.'));
   $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), '목차·점검표만 복사했어요.'));
-  $('outline-d').addEventListener('toggle', () => { $('outline-sum').textContent = ($('outline-d') as HTMLDetailsElement).open ? '목차 접기' : '목차 펼쳐 보기'; });
+  $('outline-d').addEventListener('toggle', () => { $('outline-sum').textContent = ($('outline-d') as HTMLDetailsElement).open ? '목차 접기' : `목차 ${outlineN}개 펼쳐 보기`; });
   $('retry').addEventListener('click', load);
   load();
 </script>

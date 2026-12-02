@@ -6,7 +6,7 @@ export const BADGE_QUOTE = '원문 인용';
 export const BADGE_USUAL = '보통 보는 기준 · 공식 아님';
 
 /** 하단 고정 면책(화면 한 줄, 해요체) — 대필하지 않는다는 뜻은 같고, 복사 글(toAiPrompt)의 core 문장은 그대로 */
-export const NO_GHOSTWRITING_BAR = '틀만 복사는 목차·점검표만, AI용은 AI에게 맡길 글까지 담아요. 원고는 대신 쓰지 않아요.';
+export const NO_GHOSTWRITING_BAR = '원고는 대신 쓰지 않아요.';
 /** core 상수(메모체)를 화면 문장(해요체)으로 — 표시층에서만 바꾼다 */
 export const shownText = (t: string): string => (t === NOT_IN_SOURCE ? '원문에 없어요' : t === JUDGES_NOT_PUBLIC ? '공개하지 않았어요' : t);
 /** 점검표 하나 — 채점표 항목 뒤에 제출 전 항목, 같은 글·겹치는 줄은 한 번만 */

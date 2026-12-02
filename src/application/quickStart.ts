@@ -19,6 +19,27 @@ export const LIBERAL_SUB_SHOWN = '기업·공공기관이 여는 기획·마케�
 
 /** 자격 인용 끝에 붙은 다음 절 꼬리(● 공모 분야 …)를 잘라 낸다 — 첫 글자가 머리표인 짧은 글은 그대로 */
 export const tidyQuote = (q: string): string => {
+  q = q.replace(/^(?:참가|응모|지원|신청|모집)?\s*(?:자격|대상)(?:\s*및\s*인원)?\s*[-:：]\s*/, '');   // 「참가 자격 -」 같은 머리말은 줄 자리를 아껴 뺀다
   const i = q.search(/\s[●○■□▶▷◆◇]\s/);
   return i > 8 ? q.slice(0, i).trim() : q;
 };
+
+const SNIP = 46;
+/** 추천 카드 자격 줄 — 길면 「누구나·제한 없음」 같은 판정 낱말이 남게 그 뒤에서 자른다(앞에서부터 자르면 「자격 맞아요」 근거가 사라진다) */
+export function eligibilitySnippet(q: string): string {
+  if (q.length <= SNIP) return q;
+  const m = /누구나|제한\s*없(?:이|음|다)?/.exec(q);
+  if (m) {
+    const end = m.index + m[0].length;
+    const start = Math.max(0, end - (SNIP - 2));
+    return start > 0 ? `…${q.slice(start, end)}` : q.slice(0, end);
+  }
+  return `${q.slice(0, SNIP - 3)}…`;
+}
+
+/** 틀 화면의 「추천으로」 — 출발 정보(빠른 조건·몇 번째 카드)를 잃지 않는다 */
+export function picksHrefFor(search: string, pickN: string | null): string {
+  const q = new URLSearchParams(search);
+  const base = q.get('m') === 'liberal' ? '/start/picks/?mode=liberal' : '/start/picks/';
+  return pickN && /^\d$/.test(pickN) ? `${base}#pick-${pickN}` : base;
+}

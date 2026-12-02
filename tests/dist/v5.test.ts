@@ -10,7 +10,7 @@ const at = (s: string, id: string) => s.indexOf(`id="${id}"`);
 describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
   const s = page('/start/frame/');
   it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 증거 → 목차 → 점검표 순서', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'h-outline'].map((id) => at(s, id));
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'outline-d', 'review-link'].map((id) => at(s, id));
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });

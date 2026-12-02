@@ -63,7 +63,7 @@ const toastText = async (pg: typeof a) => (await pg.locator('#toast').textConten
 await c.goto(`${base}/team/me/`);
 await c.waitForSelector('#form:not([hidden])');
 check('성별 토글은 기본 꺼짐', !(await c.locator('#gender-on').isChecked()));
-check('성별 칩은 토글 전 숨김', !(await c.locator('#gender-pick').isVisible()));
+check('성별 칩은 토글 전 비활성', await c.locator('#gender-pick .tm-pc').first().isDisabled());
 await c.fill('#nick', '디자이너'); await c.locator('input[name="field"][value="디자인"]').check(); await c.fill('#chat', 'https://open.kakao.com/o/v5Des1'); await c.locator('#consent').check();
 await c.locator('#prefs > summary').click();
 await c.locator('#gender-on').check();
@@ -88,7 +88,7 @@ await a.click('#cta');
 await a.waitForSelector('#cands:not([hidden])');
 const cardText = (await a.locator('#cands').textContent()) ?? '';
 check('후보 카드에 조건 칩(대면·경남·3학년)', ['대면', '경남', '3학년'].every((t) => cardText.includes(t)));
-check('성비 선호를 고른 A에게는 공개 성별 「여」 칩', (await a.locator('#cands .tm-pchip').allTextContents()).includes('여'));
+check('성비 선호를 고른 A에게는 공개 성별 「여」 칩', ((await a.locator('#cands .tm-pchips').first().textContent()) ?? '').split(' · ').includes('여'));
 check('후보 머리에 내 아이디어', ((await a.locator('#idea-line').textContent()) ?? '').includes('동네 소상공인 가격 비교'));
 check('이유에 같은 지역(경남)', cardText.includes('같은 지역(경남)'));
 await a.waitForFunction(() => [...document.images].every((i) => i.complete)).catch(() => {});
