@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildPrepFrame, NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, type Listing } from '@gonggokok/core';
-import { frameBoard, attachKit, kitFor, NO_GHOSTWRITING_BAR, shownText, mergedChecks } from '../src/application/frameBoard.ts';
+import { frameBoard, attachKit, kitFor, NO_GHOSTWRITING_BAR, shownText, mergedChecks, scorecardNotice } from '../src/application/frameBoard.ts';
 
 // SPEC §52 빈칸 1 — 채점표가 준비 틀의 주인공(평가항목 인용 → 주최가 왜 여나 → 심사위원 → 채점표로 점검)
 const L = (o: Partial<Listing> = {}): Listing => ({
@@ -162,4 +162,31 @@ describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
     expect(s).toContain('목차 접기');
     expect(s).toContain("'toggle'");
   });
+});
+
+describe('3회차 r1 — 배지·안내·복사 이름', () => {
+  const s = readFileSync('src/components/StartFrame.astro', 'utf8');
+  it('점검표 첫 행의 「보통 보는 기준」 안내는 체크 항목이 아니라 소제목 아래 한 줄', () => {
+    const sc = ['아래 항목은 보통 보는 기준이에요(공식 아님) — 원문에 평가 기준이 있는지 먼저 확인', '창의성 — 들어갔나'];
+    expect(scorecardNotice(sc)).toEqual({ notice: sc[0], items: [sc[1]] });
+    expect(scorecardNotice(['창의성 — 들어갔나'])).toEqual({ notice: null, items: ['창의성 — 들어갔나'] });
+    expect(s).toContain('id="check-notice"');
+  });
+  it('「원문 인용」 맨 위 배지는 평가 인용이 있을 때만(주최·심사위원 인용만 있으면 띄우지 않는다)', () => {
+    expect(s).toMatch(/\$\('src-top'\)\.hidden = !hasQ/);
+  });
+  it('AI용 복사 이름·토스트·두 복사의 차이 한 줄', () => {
+    expect(s).toContain('AI용으로 복사하기');
+    expect(s).not.toContain('내 AI로 가져가기');
+    expect(s).toContain('ChatGPT·Gemini 대화창에 붙여 넣어 보세요');
+    expect(s).toContain('목차·점검표만 복사했어요');
+    expect(s).toMatch(/「틀만 복사하기」는 목차·점검표만/);
+  });
+  it('후기 틀 입구는 점검표 바로 아래 한 줄 행(chevron)으로', () => {
+    const at = (t: string) => s.indexOf(t);
+    expect(at('id="review-link"')).toBeGreaterThan(at('id="h-check"'));
+    expect(at('id="review-link"')).toBeLessThan(at('id="h-outline"'));
+    expect(s).toMatch(/class="row review-link"/);
+  });
+  it('인용은 길면 3줄로 접고 「더 보기」', () => { expect(s).toContain('id="quote-more"'); expect(s).toMatch(/\.quote\.clamp/); });
 });

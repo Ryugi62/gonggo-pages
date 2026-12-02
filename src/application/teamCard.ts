@@ -22,9 +22,17 @@ export function teamCardText(p: TeamCardParams): string {
     roles: [p.me, ...p.peers],
   });
   // 공고를 못 정했으면 「공고 원문」 줄은 뺀다 — 공고콕 홈을 원문처럼 가리키지 않게
-  if (!p.listing) return text.split('\n').filter((l) => !l.startsWith('공고 원문:')).join('\n');
   const lines = text.split('\n');
-  lines.splice(1, 0, `공고: ${p.listing.name}`);   // 제목 다음 줄에 공고 이름
+  if (!p.listing) return lines.filter((l) => !l.startsWith('공고 원문:')).join('\n');
+  // 공고 이름은 한 번만(제목은 이름 없이), 역할 아래에 아이디어
+  lines[0] = '[공고콕 팀 카드]';
+  lines.splice(1, 0, `공고: ${p.listing.name}`);
+  const ii = lines.findIndex((l) => l.startsWith('아이디어:'));
+  if (ii >= 0) {
+    const [idea] = lines.splice(ii, 1);
+    const last = lines.reduce((n, l, k) => (l.startsWith('- ') ? k : n), -1);
+    lines.splice(last + 1, 0, idea);
+  }
   return lines.join('\n');
 }
 

@@ -51,17 +51,17 @@ import TeamShared from './TeamShared.astro';
       <small class="small">서로 수락한 뒤에만 상대에게 보여요. 수락 전에는 아무도 볼 수 없어요.</small>
     </label>
 
-    <details class="tm-prefs" id="prefs">
+    <details class="tm-prefs" id="prefs" open>
       <summary>팀 조건 <em>(선택)</em></summary>
       <p class="small">{PREFS_NOTE}</p>
       <fieldset class="tm-fs" aria-label="만나는 방식">
         <legend>만나는 방식</legend>
         <div class="tm-pick" role="group" data-key="meet">{MEET_MODES.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
       </fieldset>
-      <fieldset class="tm-fs" aria-label="활동 지역">
-        <legend>활동 지역 <em>(시·도)</em></legend>
+      <details class="tm-reg" id="reg">
+        <summary><span>활동 지역 <em>(시·도)</em></span><b id="region-val">정하지 않음</b></summary>
         <div class="tm-pick" role="group" data-key="region">{REGIONS.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
-      </fieldset>
+      </details>
       <fieldset class="tm-fs" aria-label="학년">
         <legend>학년</legend>
         <div class="tm-pick" role="group" data-key="grade">{GRADES.map((v) => <button class="tm-pc" type="button" aria-pressed="false" data-v={v}>{v}</button>)}</div>
@@ -151,6 +151,12 @@ import TeamShared from './TeamShared.astro';
   .tm-prefs[open] summary::after { transform: rotate(-135deg); }
   .tm-prefs summary em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; }
   .tm-prefs .tm-fs { margin-top: 16px; }
+  .tm-reg { margin-top: 16px; border-top: 1px solid var(--line); }
+  .tm-reg summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 15px; font-weight: 600; color: var(--sub); cursor: pointer; list-style: none; }
+  .tm-reg summary::-webkit-details-marker { display: none; }
+  .tm-reg summary em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .tm-reg summary b { font-size: 15px; color: var(--blue-text); }
+  .tm-reg .tm-pick { padding-bottom: 8px; }
   .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; }
   .tm-pick[hidden] { display: none; }
   .tm-pc { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 22px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -186,8 +192,11 @@ import TeamShared from './TeamShared.astro';
   // 칩은 라디오처럼 하나만, 다시 누르면 해제(전부 선택 칸)
   document.querySelectorAll<HTMLButtonElement>('.tm-pc').forEach((b) => b.addEventListener('click', () => {
     const key = b.closest<HTMLElement>('.tm-pick')!.dataset.key!;
-    setPick(key, b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.v ?? null); touched = true; paint();
+    setPick(key, b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.v ?? null); touched = true;
+    if (key === 'region') { paintRegion(); $<HTMLDetailsElement>('reg').open = false; }   // 고르면 접어 한 줄로
+    paint();
   }));
+  const paintRegion = () => { $('region-val').textContent = pickVal('region') ?? '정하지 않음'; };
   const readPrefs = () => {
     const on = $<HTMLInputElement>('gender-on').checked;
     const gender = on ? pickVal('gender') : null;
@@ -279,7 +288,7 @@ import TeamShared from './TeamShared.astro';
       $<HTMLInputElement>('consent').checked = true;   // 등록 때 이미 동의했다 — 고칠 때마다 다시 누르게 하지 않는다(검수 r13·r15)
       const pf = p.data.prefs ?? {};
       setPick('meet', pf.meet ?? null); setPick('grade', pf.grade ?? null); setPick('mix', pf.mix ?? null); setPick('gender', pf.gender ?? null);
-      setPick('region', pf.region ?? null);
+      setPick('region', pf.region ?? null); paintRegion();
       $<HTMLInputElement>('gender-on').checked = pf.genderPublic === true;
       if (Object.values(pf).some((x) => x)) $<HTMLDetailsElement>('prefs').open = true;
       $('danger').hidden = false;

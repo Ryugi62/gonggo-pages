@@ -74,7 +74,7 @@ describe('§52 AC-266 문과·상경 빠른 조건', () => {
     for (const p of ['/', '/start/']) {
       const s = page(p);
       expect(s).toContain('href="/start/picks/?mode=liberal"');
-      expect(s).toContain('기업·공공기관·대학이 여는');
+      expect(s).toContain('기업·공공기관이 여는');
     }
   });
 });

@@ -92,7 +92,11 @@ describe('팀 API 클라이언트', () => {
       'POST /api/team/blocks', 'POST /api/team/reports', 'DELETE /api/team/profile',
     ]);
   });
-  it('내 프로필이 없으면(404) null로 돌려준다', async () => {
+  it('내 프로필이 없으면 200 {profile:null} → data null(오류 아님)', async () => {
+    const c = createTeamClient(fakeIo(() => ({ status: 200, body: { profile: null } })).io);
+    expect(await c.myProfile()).toEqual({ ok: true, data: null });
+  });
+  it('내 프로필이 없으면(404) null로 돌려준다(옛 서버도 견딘다)', async () => {
     const c = createTeamClient(fakeIo(() => ({ status: 404, body: { error: { code: 'no_profile', message: 'x' } } })).io);
     expect(await c.myProfile()).toEqual({ ok: true, data: null });
   });

@@ -129,7 +129,7 @@ import TeamShared from './TeamShared.astro';
     <h2 id="card-t">지금까지 정한 것 정리</h2>
     <p class="sub" id="card-sub">역할·아이디어를 한 장으로 모았어요. 연락처는 들어 있지 않아요.</p>
     <pre class="tm-card-prev" id="card-prev" tabindex="0" aria-label="팀 카드 미리보기"></pre>
-    <div class="card-acts"><button class="tm-close" id="card-close" type="button">닫기</button><button class="btn secondary" id="card-copy" type="button">팀 카드 복사하기</button></div>
+    <div class="card-acts"><button class="tm-close" id="card-close" type="button">닫기</button><button class="card-main" id="card-copy" type="button">팀 카드 복사하기</button></div>
     <button class="tm-textbtn card-share" id="card-share" type="button">다른 앱으로 공유하기</button>
   </div>
 </div>
@@ -148,6 +148,8 @@ import TeamShared from './TeamShared.astro';
   .card-acts { display: flex; gap: 8px; margin-top: 16px; }
   .card-acts .tm-close { margin-top: 0; flex: none; padding: 0 20px; width: auto; }
   .card-acts #card-copy { flex: 1; }
+  .card-main { min-height: 52px; border: 0; border-radius: 16px; background: var(--btn); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .card-main:active { transform: scale(0.98); }
   .card-share { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 4px; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .card-acts > * { flex: 1; min-height: 52px; }
   #team h1 { margin: 8px 0 4px; }

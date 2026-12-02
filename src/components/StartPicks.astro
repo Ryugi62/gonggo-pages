@@ -99,6 +99,7 @@ const door = appDoor().href;
   .pick .frame { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
   .pick .frame::before { content: ''; order: 2; width: 7px; height: 7px; margin-left: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+  .pick .rv { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--sub); text-decoration: none; }
   .pick .src { position: relative; z-index: 1; min-height: 44px; font-size: 14px; }
   @media (hover: hover) { .pick:hover .t { text-decoration: underline; } }
   .pick:active { background: var(--card); }
@@ -200,7 +201,11 @@ const door = appDoor().href;
         const fr = q<HTMLAnchorElement>('.frame');
         const idx = ol.children.length + 1;
         fr.href = `${c.frameHref}&p=${idx}`;
-        if (usage.framesOpened.includes(c.slug)) fr.textContent = '준비 틀 다시 보기';
+        if (usage.framesOpened.includes(c.slug)) {
+          fr.textContent = '준비 틀 다시 보기';
+          const rv = document.createElement('a'); rv.className = 'rv'; rv.href = `/start/review/?g=${encodeURIComponent(c.slug)}`; rv.textContent = '수상 후기 틀';   // 이미 연 틀이면 후기 틀로 바로
+          q('.burden').after(rv);
+        }
         else if (canOpenFrame(usage, c.slug, 'free', today.slice(0, 7)).ok) {
           fr.textContent = '이 공고 틀 보기';
           // 무료 1개는 예고 없이 쓰지 않는다 — 처음 누를 때 확인(검수 r22)

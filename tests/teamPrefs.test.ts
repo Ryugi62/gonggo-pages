@@ -58,6 +58,8 @@ describe('팀 카드(지금까지 정한 것 정리)', () => {
     const t = teamCardText({ slug: 'a-1', listing, recruit: { title: '', ideaLine: '가격 비교' }, me: { nickname: '새벽개발자', fields: ['개발'] }, peers: [{ nickname: '디자인러', fields: ['디자인'] }], today: '2026-12-02', origin: 'https://gonggo.oaksoo.com' });
     expect(t).toContain('AI 아이디어 공모전');
     expect(t).toContain('공고: AI 아이디어 공모전');
+    expect(t.split('\n')[0]).toBe('[공고콕 팀 카드]');   // 공고 이름은 한 번만
+    expect(t.indexOf('아이디어: 가격 비교')).toBeGreaterThan(t.indexOf('- 디자인러'));   // 역할 아래 아이디어
     expect(t).toContain('2026-12-10 (D-8)');
     expect(t).toContain('아이디어: 가격 비교');
     expect(t).toContain('- 새벽개발자 — 개발');
@@ -134,4 +136,21 @@ describe('검수 r1 — 팀 카드 공고 없으면 「공고 원문」 줄 없�
     const t = teamCardText({ slug: 'a', listing: { name: 'A', url: 'https://ex.org/a', deadline: null }, recruit: { title: '', ideaLine: '' }, me: { nickname: '가나', fields: ['기획'] }, peers: [], today: '2026-12-02', origin: 'https://gonggo.oaksoo.com' });
     expect(t).toContain('공고 원문: https://ex.org/a');
   });
+});
+
+describe('3회차 r1 — 팀 카드 시트·활동 지역', () => {
+  const hub = readFileSync('src/components/TeamHub.astro', 'utf8');
+  const me = readFileSync('src/components/TeamProfile.astro', 'utf8');
+  it('「팀 카드 복사하기」는 채운 파랑 주 버튼', () => {
+    expect(hub).not.toContain('btn secondary" id="card-copy"');
+    expect(hub).toMatch(/\.card-main \{[^}]*background: var\(--btn\)[^}]*color: #fff/);
+  });
+  it('활동 지역 칩 17개는 접힌 한 행(선택값 표시)으로', () => {
+    expect(me).toContain('class="tm-reg"');
+    expect(me).toContain('id="region-val"');
+  });
+});
+
+describe('3회차 r1 — 팀 조건은 열린 채로(성별 스위치가 접힌 안에 숨지 않는다), 지역만 접힘', () => {
+  it('prefs details는 open', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toMatch(/id="prefs" open>/); });
 });

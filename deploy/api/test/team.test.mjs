@@ -184,10 +184,12 @@ describe('차단·신고·삭제', () => {
     assert.ok(!(await call('GET', '/api/team/candidates', T.d)).json.candidates.some((x) => x.id === ids.e), '3건 이상이면 모두에게 숨김');
     assert.equal((await call('POST', '/api/team/reports', T.d, { targetId: ids.e, reason: '없는사유' })).status, 400);
   });
-  it('삭제는 즉시 — 프로필·모집·요청이 사라지고 다시 조회하면 404', async () => {
+  it('삭제는 즉시 — 프로필·모집·요청이 사라지고 다시 조회하면 200 {profile:null}', async () => {
     const d = await call('DELETE', '/api/team/profile', T.b);
     assert.equal(d.status, 200);
-    assert.equal((await call('GET', '/api/team/profile', T.b)).status, 404);
+    const gone = await call('GET', '/api/team/profile', T.b);   // 프로필 없음은 정상 상태 — 404가 아니라 200 {profile:null}
+    assert.equal(gone.status, 200);
+    assert.equal(gone.json.profile, null);
     const raw = JSON.parse(readFileSync(join(dir, 'team.json'), 'utf8'));
     assert.ok(!Object.values(raw.profiles).some((p) => p.nickname === '개발왕'));
     assert.ok(!Object.values(raw.requests).some((r) => r.toId === ids.b || r.fromId === ids.b));

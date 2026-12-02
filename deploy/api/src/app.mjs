@@ -40,7 +40,8 @@ export function createApp({ store, now = Date.now }) {
 
   route('GET', '/health', () => [200, { ok: true }], { auth: false });
 
-  route('GET', '/profile', ({ th }) => [200, { profile: { ...pub(must(th)), chatUrl: must(th).chatUrl, prefs: must(th).prefs ?? parseMatchPrefs(undefined) } }]);
+  // 프로필이 아직 없는 건 정상 상태 — 404가 아니라 200 {profile:null}(브라우저가 오류로 세지 않게)
+  route('GET', '/profile', ({ th }) => { const p = me(th); return [200, { profile: p ? { ...pub(p), chatUrl: p.chatUrl, prefs: p.prefs ?? parseMatchPrefs(undefined) } : null }]; });
   route('POST', '/profile', ({ th, body }) => {
     const v = parseProfile(body);
     const cur = me(th);

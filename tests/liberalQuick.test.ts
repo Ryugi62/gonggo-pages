@@ -74,7 +74,7 @@ describe('검수 r1 — 작은 정리', () => {
 
 import { tidyQuote, LIBERAL_SUB_SHOWN } from '../src/application/quickStart.ts';
 describe('2회차 r1 — 약속 문장·자격 줄', () => {
-  it('빠른 조건 약속은 대학 사업단까지 넓혀 결과와 맞춘다', () => { expect(LIBERAL_SUB_SHOWN).toContain('기업·공공기관·대학'); });
+  it('빠른 조건 약속은 기업·공공기관 먼저(core c99afea와 같다)', () => { expect(LIBERAL_SUB_SHOWN).toBe('기업·공공기관이 여는 기획·마케팅·아이디어 공모부터 볼게요'); });
   it('자격 인용의 다음 절 꼬리(● 공모 분야 …)는 잘라 낸다', () => {
     expect(tidyQuote('참가 자격 - 홍천군 소재 대학 학생 등) ● 공모 분야 : 기획')).toBe('참가 자격 - 홍천군 소재 대학 학생 등)');
     expect(tidyQuote('대학생 누구나')).toBe('대학생 누구나');
@@ -85,4 +85,8 @@ describe('2회차 r1 — 약속 문장·자격 줄', () => {
     expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toContain('LIBERAL_SUB_SHOWN');
     expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('tidyQuote');
   });
+});
+
+describe('3회차 r1 — 이미 연 틀 카드에서 후기 틀로', () => {
+  it('추천 카드에 이미 연 틀이면 「수상 후기 틀」 링크', () => { expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('수상 후기 틀'); });
 });

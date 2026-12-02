@@ -1,5 +1,5 @@
 ---
-// SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 「내 AI로 가져가기」·「틀만 복사」,
+// SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 「AI용으로 복사하기」·「틀만 복사」,
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
 import { NO_GHOSTWRITING_BAR } from '../application/frameBoard.ts';
 interface Props { doorHref: string }
@@ -13,13 +13,14 @@ const { doorHref } = Astro.props;
   <article id="body" hidden>
     <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a></div>
     <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1>
-    <p class="howto">「내 AI로 가져가기」로 복사해 AI 대화창에 붙여 넣고, AI 질문에 답하며 직접 써요.</p></div></div>
+    <p class="howto">「AI용으로 복사하기」는 AI가 질문하며 도와 줄 글까지, 「틀만 복사하기」는 목차·점검표만 복사해요.</p></div></div>
 
     <p class="src-top" id="src-top" hidden><span class="q-badge">원문 인용</span><span class="small" id="src-top-note"></span></p>
 
     <section class="kit" aria-labelledby="h-quote">
       <h2 id="h-quote">평가항목</h2>
-      <blockquote class="quote" id="quote" hidden></blockquote>
+      <blockquote class="quote clamp" id="quote" hidden></blockquote>
+      <button class="tm-textbtn" id="quote-more" type="button" hidden>더 보기</button>
       <p class="sub" id="crit-sub"></p>
       <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer" hidden>출처 원문 보기</a>
       <ol class="crit" id="crit"></ol>
@@ -42,15 +43,17 @@ const { doorHref } = Astro.props;
     <section aria-labelledby="h-check">
       <h2 id="h-check">점검표</h2>
       <p class="sub">채점표 기준으로 한 줄씩 확인해요. 제출하기 전에도 다시 봐요.</p>
+      <p class="small check-notice" id="check-notice" hidden></p>
       <ul class="checks" id="checks"></ul>
     </section>
+
+    <nav class="rows review-row" aria-label="수상 뒤"><a class="row review-link" id="review-link" href="/start/review/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F3C6.png" alt="" width="40" height="40" /><span class="rt"><b>수상했어요 — 후기 틀 만들기</b><span>받은 상을 고르면 블로그에 쓸 뼈대를 드려요</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 
     <section aria-labelledby="h-outline">
       <h2 id="h-outline">목차</h2>
       <details class="outline-d" id="outline-d"><summary id="outline-sum">목차 펼쳐 보기</summary><ol class="outline" id="outline"></ol></details>
     </section>
 
-    <p class="after-links"><a class="review-link" id="review-link" href="/start/review/">수상했어요 — 후기 틀 만들기</a></p>
 
   </article>
 
@@ -86,7 +89,7 @@ const { doorHref } = Astro.props;
   <p class="nogw" id="nogw">{NO_GHOSTWRITING_BAR}</p>
   <div class="bar-acts">
     <button class="copy-md" id="copy-md" type="button">틀만 복사하기</button>
-    <button class="cta" id="copy-ai" type="button">내 AI로 가져가기</button>
+    <button class="cta" id="copy-ai" type="button">AI용으로 복사하기</button>
   </div>
 </div>
 <div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 틀 보기</a><p class="pc-note small">휴대폰의 토스 앱에서 열려요</p></div>
@@ -134,6 +137,10 @@ const { doorHref } = Astro.props;
   .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok-fg); }
   .quote { margin: 12px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text); }
   .quote[hidden], .q-badge[hidden], .kit-src[hidden] { display: none; }
+  .quote.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .check-notice { margin: 4px 0 0; color: var(--muted); }
+  .check-notice[hidden] { display: none; }
+  .review-row { margin-top: 24px; }
   .en-note { margin: 8px 0 0; color: var(--muted); }
   .en-note[hidden] { display: none; }
   .quote + .sub { margin-top: 12px; }
@@ -190,7 +197,7 @@ const { doorHref } = Astro.props;
 </style>
 
 <script>
-  import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks } from '../application/frameBoard.ts';
+  import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -221,12 +228,13 @@ const { doorHref } = Astro.props;
     const c = b.criteria;
     const hasQ = !!c.quote;   // 공식 배점이 아니어도 원문 평가 문장이 있으면 늘 인용·출처
     const q = $('quote'); q.hidden = !hasQ; q.textContent = c.quote ?? '';
+    const qm = $('quote-more'); const long = (c.quote ?? '').length > 110; q.classList.toggle('clamp', long); qm.hidden = !long; qm.textContent = '더 보기';
+    qm.onclick = () => { const open = q.classList.toggle('clamp'); qm.textContent = open ? '더 보기' : '접기'; };
     $('crit-sub').textContent = c.sub;
     const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
     // 「원문 인용」 배지와 영어 안내는 맨 위에 한 번만(세 칸에 반복하지 않는다)
-    const anyQuote = hasQ || !!b.purpose.badge || !!b.judges.badge;
     const anyEn = (hasQ && c.english) || !!b.purpose.english || !!b.judges.english;
-    $('src-top').hidden = !anyQuote;
+    $('src-top').hidden = !hasQ;   // 「원문 인용」 배지는 실제 평가 인용이 있을 때만
     $('src-top-note').textContent = anyEn ? ENGLISH_NOTE : '따옴표 글은 공고 원문 문장이에요';
     const row = (id: string, r: { badge: string | null; text: string; sourceUrl: string | null; cut?: boolean }) => {
       $(id).textContent = r.text;
@@ -238,7 +246,9 @@ const { doorHref } = Astro.props;
     const po = $('purpose-org'); po.textContent = b.purpose.organizer ? `주최: ${b.purpose.organizer}` : '';
     po.hidden = !!b.purpose.badge || !b.purpose.organizer;
     row('judges', b.judges);
-    checkList($('checks'), `gk_check_${f.slug}`, mergedChecks(b.scorecard, f.checklist));
+    const sn = scorecardNotice(b.scorecard);
+    const cn = $('check-notice'); cn.hidden = !sn.notice; cn.textContent = sn.notice ?? '';
+    checkList($('checks'), `gk_check_${f.slug}`, mergedChecks(sn.items, f.checklist));
     $<HTMLAnchorElement>('review-link').href = `/start/review/?g=${encodeURIComponent(f.slug)}`;
   }
 
@@ -349,8 +359,8 @@ const { doorHref } = Astro.props;
     ta.remove();
     toast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
   }
-  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. 내 AI 대화창에 붙여 넣어 보세요.'));
-  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), '준비 틀을 복사했어요.'));
+  $('copy-ai').addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. ChatGPT·Gemini 대화창에 붙여 넣어 보세요.'));
+  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), '목차·점검표만 복사했어요.'));
   $('outline-d').addEventListener('toggle', () => { $('outline-sum').textContent = ($('outline-d') as HTMLDetailsElement).open ? '목차 접기' : '목차 펼쳐 보기'; });
   $('retry').addEventListener('click', load);
   load();

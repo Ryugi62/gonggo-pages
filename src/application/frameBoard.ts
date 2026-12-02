@@ -11,6 +11,11 @@ export const NO_GHOSTWRITING_BAR = '목차·점검표까지 드려요. 원고는
 export const shownText = (t: string): string => (t === NOT_IN_SOURCE ? '원문에 없어요' : t === JUDGES_NOT_PUBLIC ? '공개하지 않았어요' : t);
 /** 점검표 하나 — 채점표 항목 뒤에 제출 전 항목, 같은 글·겹치는 줄은 한 번만 */
 export const mergedChecks = (scorecard: string[], checklist: string[]): string[] => [...new Set([...scorecard, ...dropRepeatedCheck(checklist)])];
+/** 점검표 첫 줄의 「아래 항목은 보통 보는 기준…」은 체크할 일이 아니라 안내 — 항목에서 빼 소제목 아래 한 줄로 */
+export function scorecardNotice(sc: string[]): { notice: string | null; items: string[] } {
+  const i = sc.findIndex((t) => /^아래 항목은 보통 보는 기준/.test(t));
+  return i < 0 ? { notice: null, items: sc } : { notice: sc[i], items: sc.filter((_, k) => k !== i) };
+}
 export const ENGLISH_NOTE = '영어 원문이에요 · 번역 없이 그대로 보여 드려요';   // 독립 앱과 같은 문구
 export const CONTINUE_LABEL = '원문에서 이어 보기';
 /** 한글이 하나도 없으면 영어 원문 */
