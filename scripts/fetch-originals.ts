@@ -32,7 +32,7 @@ await Promise.all([...byHost.entries()].map(async ([, ls]) => {
       const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'ko,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
       if (res.ok) { writeFileSync(out, await res.text()); stat.ok++; } else stat.fail++;
     } catch { stat.fail++; }
-    await sleep(1100);
+    await sleep(Number(process.env.GAP_MS ?? 1100));
   }
 }));
 console.log(JSON.stringify({ open: open.length, ...stat }));
