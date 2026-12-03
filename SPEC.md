@@ -704,3 +704,12 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **시험**: API `deploy/api/test` 37(prefs 16 포함) · 웹 `tests/frameBoard·awardFlow·teamPrefs·liberalQuick`.
 **배포**: 독립 검수 3 통과를 메인이 알린 뒤에만. 서버 먼저(`deploy-team-api.sh`) → 웹(`deploy:aws`). **되돌리는 법**: `git revert`, 서버는 §51 그대로(이전 이미지로 교체).
 **변경 이력**: v1.34 2026-12-02 §52 추가.
+
+## §53 구글 색인 집중 — 마감 상세는 구글에만 noindex (2026-12-03)
+**목적**: 12/3 실측 — 구글 `site:gonggo.oaksoo.com` 0건, Search Console 노출 10/21 854회·클릭 16 → 10/22 216 → 10/27 이후 0, 「크롤링됨-현재 색인 안 됨」 3,104 · 「발견됨-색인 안 됨」 2,236 · 직접 조치·보안 문제·삭제 요청 0, 홈 URL 검사도 「크롤링됨-색인 안 됨」(크롤링 허용·가져오기 성공·색인 허용). 기술 차단이 아니라 **사이트 단위 품질 재평가**: 3,614 상세 중 다수가 마감된 공고이고 본문은 제목·자격 한 줄·마감 + 공통 행. 네이버는 같은 쪽을 정상 색인 중. → 구글이 평가할 쪽을 **열린 공고 상세 + 허브**로 좁힌다. 네이버 노출은 건드리지 않는다.
+**숫자 성공 조건**: (빌드) 마감 상세 100%에 `<meta name="googlebot" content="noindex, follow">`, 열린 상세 0% · `<meta name="robots" content="noindex">`는 마감 상세에 0(네이버 Yeti 유지) · sitemap에 마감 상세 0. (결과, 외부 대기) 2026-12-17 구글 `site:` ≥ 1·콘솔 gonggo 노출 7일 합 > 0, 2026-12-31 색인 gonggo ≥ 100. 미달이면 다음 수단 = 열린 상세 본문 보강(원문 요약·심사 기준·준비물).
+- AC-268: Given 마감된 공고(`isOpen` 거짓) When `/g/<slug>/`를 빌드하면 Then head에 `googlebot` noindex,follow 1줄, `name="robots"` noindex 0. Given 열린 공고 Then googlebot 줄 0.
+- AC-269: Given 빌드 결과 When sitemap.xml을 보면 Then `/g/<slug>/` 항목 = 빌드 시점 열린 공고만. 상세 HTML 파일은 전부 남는다(링크·네이버 착지 유지).
+**비목표**: 상세 본문 보강(다음 수단), 네이버 쪽 변경, 410 처리.
+**되돌리는 법**: `git revert` 후 `deploy:aws`.
+**변경 이력**: v1.35 2026-12-03 §53 추가.

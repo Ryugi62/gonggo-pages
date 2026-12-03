@@ -66,6 +66,6 @@ export function sitePaths(): string[] {
     ...allTags.map((t) => `/t/${t.slug}/`),
     ...allWeeks.map((w) => `/w/${w}/`),
     ...(index.rolling.length ? ['/rolling/'] : []),
-    ...allListings.map((l) => `/g/${l.slug}/`),
+    ...allListings.filter((l) => !l.deadline || isOpen(l, today, nowHM)).map((l) => `/g/${l.slug}/`), // SPEC §53 AC-269 마감 상세는 sitemap 밖(파일은 남김)
   ];
 }

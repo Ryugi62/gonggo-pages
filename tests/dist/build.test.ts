@@ -55,8 +55,25 @@ describe('AC-11 sitemap', () => {
   it('URL 수 = HTML 수 - 404, ≥ 400', () => {
     // SPEC §38 AC-168 — 지난 날짜 쪽(3경로 × 날짜)은 canonical이 새 날짜라 사이트맵에 싣지 않는다
     const kept = (JSON.parse(readFileSync('data/digest-dates.json', 'utf8')) as string[]).length * 3;
-    expect(urls.length).toBe(sitePages.length - 1 - kept);
+    // SPEC §53 AC-269 — 마감 상세(googlebot noindex)는 sitemap 밖
+    const closedDetail = detail.filter((f) => /^dist\/g\/[^/]+\/index\.html$/.test(f) && readFileSync(f, 'utf8').includes('<meta name="googlebot" content="noindex, follow"'));
+    expect(urls.length).toBe(sitePages.length - 1 - kept - closedDetail.length);
     expect(urls.length).toBeGreaterThanOrEqual(400);
+  });
+  it('§53 AC-268 마감 상세만 googlebot noindex, robots noindex 0, sitemap에 없음', () => {
+    const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+    const loc = new Set(urls.map((u) => new URL(u.replace(/<\/?loc>/g, '')).pathname));
+    let nClosed = 0, nOpen = 0;
+    for (const l of data.listings as { slug: string; deadline?: string }[]) {
+      if (!l.deadline || l.deadline === today) continue; // 오늘 마감은 시각에 따라 갈려 건너뜀
+      const page = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
+      const g = page.includes('<meta name="googlebot" content="noindex, follow"');
+      expect(page, l.slug).not.toContain('<meta name="robots" content="noindex"');
+      if (l.deadline < today) { nClosed++; expect(g, l.slug).toBe(true); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(false); }
+      else { nOpen++; expect(g, l.slug).toBe(false); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(true); }
+    }
+    expect(nClosed).toBeGreaterThan(0);
+    expect(nOpen).toBeGreaterThan(0);
   });
   it('sitemap의 모든 경로에 HTML이 있다', () => {
     for (const u of urls) {

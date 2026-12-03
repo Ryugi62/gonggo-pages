@@ -64,7 +64,7 @@ const jsonLd = [
   ...(faq.length ? [faqJsonLd(faq)] : []),
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={closed}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={`/c/${catSlug}/`}>{l.category}</a></nav>
   <h1>{displayTitle(l.name)}</h1>
 

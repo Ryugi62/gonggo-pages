@@ -10,6 +10,8 @@ interface Props {
   path: string;
   jsonLd?: object[];
   noindex?: boolean;
+  /** SPEC §53 — 구글에만 noindex(마감 상세, 네이버 색인은 유지) */
+  googleNoindex?: boolean;
   bottomCta?: { href: string; label: string; external?: boolean; note?: string; attrs?: Record<string, string | undefined> };
   /** canonical 호스트를 바꿀 때(Pro 4장 = AWS 주소, SPEC §12) */
   origin?: string;
@@ -20,7 +22,7 @@ interface Props {
   /** §44 AC-197 — 꼬리말 없는 작업 화면(필터): 고르는 칩과 하단 CTA 사이에 면책 글이 끼지 않게 */
   bare?: boolean;
 }
-const { title, description, path, jsonLd = [], noindex = false, bottomCta, origin, analytics = true, legal = false, bare = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false } = Astro.props;
 // SPEC §43 AC-191 — 하단 CTA가 이미 /check/이거나 /check/ 자신이면 상단 같은 입구를 숨긴다(같은 곳 입구 2개 금지)
 const showCheckLink = !path.startsWith('/check/'); // §46 AC-208 — 상단 링크는 /check/ 자신 말고 모든 화면에 같은 자리(화면마다 있다 없다 하지 않게)
 const canonical = new URL(path, origin ?? Astro.site).href;
@@ -35,6 +37,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
+  {googleNoindex && <meta name="googlebot" content="noindex, follow" />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="ko_KR" />

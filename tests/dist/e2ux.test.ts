@@ -21,11 +21,11 @@ describe('데이터 — dist 상세가 병합 목록 전부(소멸 0)이고 정�
     expect(file.generatedAt > '2026-11-19').toBe(true);
     expect(html(slugs[0])).toContain(`정리 기준일 ${file.generatedAt}`);
   });
-  it('목록·sitemap·llms는 열린 공고만 센다(마감 공고는 sitemap에 URL만)', () => {
+  it('목록·sitemap·llms는 열린 공고만 센다(SPEC §53 — 마감 상세는 sitemap에서도 뺀다)', () => {
     const idx = readFileSync('dist/index.html', 'utf8');
     expect(idx).not.toContain('11월 2일(월) 마감');
     const sm = readFileSync('dist/sitemap.xml', 'utf8');
-    expect((sm.match(/<loc>[^<]*\/g\/[^<]*<\/loc>/g) ?? []).length).toBe(file.listings.length);
+    expect((sm.match(/<loc>[^<]*\/g\/[^<]*<\/loc>/g) ?? []).length).toBe(file.listings.length - closed.length);
   });
 });
 
