@@ -51,8 +51,7 @@ describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
 
 describe('§54 검수 v4 2회차(r1 72·r2 77·r3 69) 반영', () => {
   it('붙여 넣기 안내는 한 문장(PASTE_HINT) — 알림과 버튼 아래 줄이 같은 말, 「공고콕 검색칸」', () => {
-    expect(src).toMatch(/const PASTE_HINT = '[^']*공고콕 검색칸[^']*'/);
-    expect((src.match(/PASTE_HINT/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    // 5회차부터 알림은 「공고 이름을 복사했어요」 한 문장, 붙여 넣기 안내는 버튼 아래 줄 하나뿐
     expect(src).toContain('공고콕 첫 화면이 열려요 · 검색칸에 붙여 넣어 주세요.');   // 3회차 r1·r2: 한 줄에 「공고콕」 한 번
   });
   it('PC는 복사 대신 휴대폰에서 찾을 공고 이름을 화면에 보여 주고, 버튼은 「휴대폰 토스 앱으로 열기」', () => {
@@ -79,4 +78,16 @@ describe('§54 검수 v4 4회차 r3: 조사 오류', () => {
 });
 describe('§54 검수 v4 4회차: PC 안내 조사', () => {
   it('PC 안내도 이름 뒤에 조사를 붙이지 않는다', () => { expect(src).not.toMatch(/<\/b>를 검색해요/); });
+});
+
+describe('§54 검수 v4 5회차(r1 80·r2 82·r3 83) 반영', () => {
+  it('휴대폰에서도 복사될 공고 이름을 화면에 보인다(이름 칸을 처음부터 보임)', () => {
+    expect(src).toMatch(/if \(want\) showNameBox\(want\.name\);/);
+  });
+  it('복사 알림은 한 문장 「공고 이름을 복사했어요」 — 버튼 아래 안내와 같은 말 반복 금지', () => {
+    expect(src).toContain("copy(want.name, '공고 이름을 복사했어요')");
+  });
+  it('두 문 같은 이름: 「무료로 연 틀 다시 보기」', () => {
+    expect(src).toContain('>무료로 연 틀 다시 보기</a>');
+  });
 });
