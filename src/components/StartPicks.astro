@@ -78,9 +78,9 @@ const door = appDoor().href;
   .again { margin-top: 16px; border-top: 1px solid var(--line); }
   .again .row { border-top: 0; }
   .head { display: flex; align-items: center; gap: 8px; }
-  .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--brand-weak); color: var(--brand-text); font-size: 13px; font-weight: 700; }
+  .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--card); color: var(--sub); font-size: 13px; font-weight: 700; }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색, 검수 3회차 r3) */
   .bd.soon { background: var(--no-bg); color: var(--no); }
-  .bd.warn { background: var(--warn-bg); color: var(--warn); } /* §55 G9: 목록과 같은 주황 */
+  .bd.warn { background: var(--warn-bg); color: var(--warn); } /* §55 G9: 목록·앱과 같은 주황(D-1~3) */
   .pick .t { font-size: 17px; line-height: 1.4; margin: 8px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .cat { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .why { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -185,7 +185,7 @@ const door = appDoor().href;
         const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
         const q = <T extends HTMLElement>(s: string) => li.querySelector(s) as T;
         q('.bd').textContent = c.dday;
-        const tone = badgeClassOfDday(c.dday);   // §55 G9: 목록·상세와 같은 경계(D-day·D-1 빨강, D-2~7 주황) — domain/freshness 한 곳
+        const tone = badgeClassOfDday(c.dday);   // §55 G9: 목록·상세와 같은 경계(D-day 빨강, D-1~3 주황 — core) — domain/freshness 한 곳
         if (tone) q('.bd').classList.add(tone);
         li.id = `pick-${ol.children.length + 1}`;
         q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');   // 주최를 위쪽 줄로 합쳐 카드 한 줄 줄임(검수 r18)

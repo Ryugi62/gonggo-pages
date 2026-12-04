@@ -18,8 +18,8 @@ describe('§54 구독 잠김 화면', () => {
     expect(src).toMatch(/OFFER\.headline/);
     expect(src).not.toContain('마감 순으로 낼 만한 공고를 모아 봐요');
   });
-  it('AC-4 약속 머리줄 「구독하면 열리는 것」(§55: 부제와 「토스 앱 공고콕」 반복 제거)', () => {
-    expect(src).toContain('구독하면 열리는 것');
+  it('AC-4 약속 머리줄 = core BENEFITS_HEADING(§55 4회차: 앱과 같은 「구독하면 더해져요」)', () => {
+    expect(src).toContain('{BENEFITS_HEADING}');
     expect(src).not.toContain('id="copy-name"');   // 2회차: 하단 버튼과 같은 일을 하는 글자 버튼은 뺐다
   });
   it('AC-4·AC-5 잠김 보기와 CTA 누름이 계측된다', () => {

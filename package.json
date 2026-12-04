@@ -22,7 +22,8 @@
   "type": "module",
   "dependencies": {
     "@gonggokok/core": "file:../gonggokok/packages/core",
-    "astro": "^7.3.5"
+    "astro": "^7.3.5",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "playwright-core": "^1.63.0",

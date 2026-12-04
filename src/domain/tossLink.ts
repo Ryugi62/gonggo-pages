@@ -1,4 +1,7 @@
-import { APP_HOME_LINK, prepFrameScheme, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
+import { APP_HOME_LINK, carryFromWeb, prepFrameScheme, type PrepCarry, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
+
+/** §55 4회차: 웹 답 → 앱 조건 2개(core 한 곳) — 화면 스크립트는 domain만 가져온다. */
+export { carryFromWeb };
 // SPEC §28·§30 — 토스 앱 미니앱 「공고콕」으로 가는 링크. 순수: 문자열 → 문자열.
 /** 앱인토스 콘솔 「홍보 소재」 공식 단축 링크 — 토스 미설치·PC·딥링크가 안 열릴 때의 폴백이자 앱 홈 */
 export const TOSS_MINIAPP_URL = APP_HOME_LINK; // §55: core appLinks 한 곳
@@ -44,8 +47,8 @@ export function appDoor() {
 }
 
 /** §55 G1·G3 — 잠김 화면 버튼: 앱 번들에 이 공고 준비 틀이 있으면 토스 앱 그 틀로 바로(onelink deep_link_value), 없으면 앱 첫 화면. */
-export function prepFrameLink(slug: string, inAppPrep: ReadonlySet<string>): string {
-  const scheme = inAppPrep.has(slug) ? prepFrameScheme(slug) : null;
+export function prepFrameLink(slug: string, inAppPrep: ReadonlySet<string>, carry: PrepCarry = {}): string {
+  const scheme = inAppPrep.has(slug) ? prepFrameScheme(slug, carry) : null; // §55 4회차: 웹 답 중 같은 뜻 2개(주당 시간·온라인/대면)를 앱으로(검수 3회차 r1·r3)
   return scheme ? tossOpenLink(scheme) : APP_HOME_LINK;
 }
 

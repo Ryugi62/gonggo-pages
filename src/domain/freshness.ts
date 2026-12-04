@@ -1,3 +1,4 @@
+import { ddayToneOfDays } from '@gonggokok/core';
 // SPEC §31 — 데이터 신선도. 순수: 열림 판정·원문 인용에서 마감 시각 읽기.
 import type { PublicListing } from './listing.ts';
 
@@ -49,10 +50,12 @@ export function reconcileDeadlineTime<T extends PublicListing>(l: T): T {
 }
 
 /** SPEC §34 AC-132·§35 AC-142 — 배지 상태. 큰 배지(lg)도 지난 날짜면 「마감됐어요」, 오늘 마감인데 시각이 지났어도 마감 */
-/** SPEC §47 AC-219 — 배지 3단: D-day·D-1 urgent(빨강) · D-2~D-7 warn(주황) · 그 뒤 normal(파랑) · 지남 closed */
+/** SPEC §47 AC-219 → §55 4회차: 배지 3단은 core ddayToneOfDays(앱 AC-549 정본) — D-day urgent(빨강) · D-1~3 warn(주황) · 그 뒤 normal(회색) · 지남 closed */
 export type BadgeTone = 'closed' | 'urgent' | 'warn' | 'normal';
 export function badgeTone(n: number): BadgeTone {
-  return n < 0 ? 'closed' : n <= 1 ? 'urgent' : n <= 7 ? 'warn' : 'normal';
+  if (n < 0) return 'closed';
+  const t = ddayToneOfDays(n); // §55 4회차: 경계는 core 한 곳(앱과 같은 규칙)
+  return t === 'calm' ? 'normal' : t;
 }
 export function badgeState(deadline: string, today: string, large: boolean, time?: string | null, nowHM?: string): { n: number; label: string; closed: boolean; soon: boolean; tone: BadgeTone } {
   const at = (d: string) => Date.parse(`${d}T12:00:00Z`);
@@ -70,7 +73,7 @@ export function deadlineDisplay(l: Pick<PublicListing, 'deadline' | 'deadlineTim
   return l.deadlineTime === '00:00' ? { time: null, note: '마감 시각은 원문에서 확인' } : { time: l.deadlineTime, note: null };
 }
 
-/** §55 G9 — 화면에 쓰인 D-day 글자(「D-day」「D-3」)를 배지 CSS 클래스로. 경계는 badgeTone 한 곳(D-day·D-1 soon · D-2~7 warn). */
+/** §55 G9 — 화면에 쓰인 D-day 글자(「D-day」「D-3」)를 배지 CSS 클래스로. 경계는 badgeTone 한 곳(D-day soon · D-1~3 warn, core 규칙). */
 export function badgeClassOfDday(label: string): '' | 'soon' | 'warn' {
   const m = /^D-(day|\d+)$/.exec(label.trim());
   if (!m) return '';

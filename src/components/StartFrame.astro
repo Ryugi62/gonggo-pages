@@ -2,7 +2,7 @@
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
 import { NO_GHOSTWRITING_BAR } from '../application/frameBoard.ts';
-import { subscriptionOffer, FRAME_COPY_LABEL } from '@gonggokok/core';
+import { subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
 // SPEC §54 구독 메인 v4 — 잠김 화면은 앱 문 결제 블록과 같은 구독 약속(core 한 곳), 가격 숫자 없음.
 const OFFER = subscriptionOffer('web');
@@ -63,8 +63,9 @@ const { doorHref } = Astro.props;
     <p class="lock-name" id="lock-name" hidden></p>
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
     <p class="sub" id="lock-sub">{OFFER.headline}</p>
+    <figure class="lock-qr" id="lock-qr" hidden><div class="qr-img" id="lock-qr-img"></div><figcaption class="small" id="lock-qr-cap">휴대폰 카메라로 찍으면 토스 앱이 열려요</figcaption></figure>
     <div class="gain">
-      <p class="gain-h">구독하면 열리는 것</p>
+      <p class="gain-h">{BENEFITS_HEADING}</p>
       <ul>
         {OFFER.benefits.map((b) => <li>{b}</li>)}
       </ul>
@@ -203,7 +204,7 @@ const { doorHref } = Astro.props;
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }
   .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
-  .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--brand-weak); color: var(--brand-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .cta:active, .copy-md:active, .btn:active { transform: scale(0.98); }
   @media (hover: hover) { .copy-md:hover { background: var(--pressed); } .cta:hover { filter: brightness(1.08); } }
   #locked-bar[hidden], #missing-bar[hidden] { display: none; }
@@ -212,6 +213,8 @@ const { doorHref } = Astro.props;
   .name-box { margin: 16px auto 0; max-width: 680px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; text-align: center; user-select: all; -webkit-user-select: all; }
   .name-box[hidden], .name-label[hidden] { display: none; }
   #locked { padding-bottom: 160px; }   /* §55 3회차: 이름 칸·다시 보기가 하단 고정 바(버튼+안내 줄)에 가리지 않게 */
+  .lock-qr { margin: 16px 0 0; } .lock-qr .qr-img { width: 160px; height: 160px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; } .lock-qr .qr-img svg { display: block; width: 100%; height: 100%; } .lock-qr figcaption { margin-top: 8px; color: var(--sub); }   /* §55 4회차: PC QR */
+  #locked { text-align: left; } #locked img { margin: 0 0 16px; }   /* §55 4회차(3회차 r1): 앱 잠긴 틀 머리와 같은 왼쪽 정렬(토스 Top 꼴) — 같은 잠김 상태 두 배치 금지 */
   .lock-name { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--sub); }   /* §55 2회차: 공고 이름 한 줄 */
   .name-label { margin: 24px auto 0; max-width: 680px; text-align: left; color: var(--sub); }
   .name-box { cursor: pointer; }
@@ -220,7 +223,8 @@ const { doorHref } = Astro.props;
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
-  import { prepFrameLink, WEB_OFFER as OFFER } from '../domain/tossLink.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
+  import { prepFrameLink, carryFromWeb, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
+  import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
@@ -359,11 +363,15 @@ const { doorHref } = Astro.props;
         $('toast').classList.add('low');
         const inAppPrep = new Set<string>(await fetch('/start/app-prep.json').then((x) => (x.ok ? x.json() : [])).catch(() => []));
         const direct = inAppPrep.has(slug);
-        $<HTMLAnchorElement>('locked-bar').querySelector('a')!.href = prepFrameLink(slug, inAppPrep);
+        let carry = {}; try { carry = carryFromWeb(JSON.parse(localStorage.getItem('gk_start') ?? 'null')); } catch { /* 답 없음 */ }
+        const lockHref = prepFrameLink(slug, inAppPrep, carry);
+        $<HTMLAnchorElement>('locked-bar').querySelector('a')!.href = lockHref;   // §55 4회차: 웹 답 2개를 앱 조건 빈 칸으로
         $('m-cta').textContent = direct ? OFFER.cta : OFFER.ctaHome;
         $('m-hint').textContent = direct ? '토스 앱이 열리면 이 공고 준비 틀이 바로 보여요' : '공고콕 첫 화면이 열려요 · 위 이름으로 검색해요';
         const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC 클립보드는 휴대폰에 없다 — PC는 이름을 화면에 보여 준다(검수 v4 2회차 r2·r3)
         if (want) $('pc-name').textContent = `「${want.name}」`;
+        if (isPC) { $('lock-qr-img').innerHTML = qrSvg(lockHref); $('lock-qr').hidden = false; }   // §55 4회차(r1·r2·r3): PC는 같은 링크 QR — 폰 카메라 1번
+        if (isPC && direct) { $('lock-qr-cap').textContent = '휴대폰 카메라로 찍으면 토스 앱에서 이 공고 준비 틀이 열려요'; document.querySelector('#locked-bar .pc-note .pc-only')!.textContent = '위 QR을 휴대폰 카메라로 찍으면 바로 열려요'; }
         if (want && direct) { $('lock-name').textContent = want.name; $('lock-name').hidden = false; }   // §55 2회차(r1·r2): 어느 공고인지 한 줄 — 앱 도착 화면 맨 위 이름과 같은 공고
         const lockedCta = $('locked-bar').querySelector('a');
         // 바로 가는 공고는 이름을 조용히만 복사해 둔다(앱이 첫 화면으로 열려도 붙여 넣을 수 있게, 알림 없음). 첫 화면으로 가는 공고는 §54처럼 복사+알림.

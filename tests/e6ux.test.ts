@@ -8,11 +8,11 @@ import { renderPortfolio } from '../src/portfolio/render.ts';
 
 // SPEC §47 — 검수 6회차(84·82·80) 반영
 describe('AC-219 배지 3단', () => {
-  it('D-day·D-1 urgent, D-2~D-7 warn, 그 뒤 normal, 지남 closed', () => {
+  it('D-day urgent, D-1~3 warn, 그 뒤 normal, 지남 closed — §55 4회차 core 규칙(앱 AC-549)', () => {
     expect(badgeState('2026-12-01', '2026-12-01', false)).toMatchObject({ tone: 'urgent', soon: true });
-    expect(badgeState('2026-12-02', '2026-12-01', false)).toMatchObject({ tone: 'urgent', soon: true });
-    expect(badgeState('2026-12-03', '2026-12-01', false)).toMatchObject({ tone: 'warn', soon: false });
-    expect(badgeState('2026-12-08', '2026-12-01', false)).toMatchObject({ tone: 'warn' });
+    expect(badgeState('2026-12-02', '2026-12-01', false)).toMatchObject({ tone: 'warn', soon: false });
+    expect(badgeState('2026-12-04', '2026-12-01', false)).toMatchObject({ tone: 'warn', soon: false });
+    expect(badgeState('2026-12-05', '2026-12-01', false)).toMatchObject({ tone: 'normal' });
     expect(badgeState('2026-12-09', '2026-12-01', false)).toMatchObject({ tone: 'normal' });
     expect(badgeState('2026-11-30', '2026-12-01', false)).toMatchObject({ tone: 'closed' });
   });
@@ -20,10 +20,10 @@ describe('AC-219 배지 3단', () => {
     const mk = (d: string) => { const c = new Set<string>(); const a: Record<string, string> = { 'data-deadline': d };
       return { c, textContent: '', getAttribute: (k: string) => a[k] ?? null, setAttribute: () => {}, removeAttribute: () => {}, hasAttribute: (k: string) => k in a,
         classList: { contains: (k: string) => c.has(k), toggle: (k: string, on: boolean) => { on ? c.add(k) : c.delete(k); } } }; };
-    const els = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-08', '2026-12-09'].map(mk);
+    const els = ['2026-12-01', '2026-12-02', '2026-12-04', '2026-12-05', '2026-12-09'].map(mk); // §55 4회차: D-day u · D-1 w · D-3 w · D-4 n · D-8 n
     const doc = { querySelectorAll: (s: string) => (s === '[data-deadline]' ? els : []) };
     new Function('document', 'Intl', 'Date', DAY_SCRIPT.replace(/new Date\(\)/g, `new Date('2026-12-01T03:00:00Z')`))(doc, Intl, Date);
-    expect(els.map((e) => (e.c.has('soon') ? 'u' : e.c.has('warn') ? 'w' : 'n'))).toEqual(['u', 'u', 'w', 'w', 'n']);
+    expect(els.map((e) => (e.c.has('soon') ? 'u' : e.c.has('warn') ? 'w' : 'n'))).toEqual(['u', 'w', 'w', 'n', 'n']);
   });
 });
 

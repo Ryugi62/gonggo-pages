@@ -74,11 +74,11 @@ describe('§55 G4 색 토큰 한 곳 — core cssVariables', () => {
 });
 
 describe('§55 G9 D-day 색 한 규칙 — 목록·상세·추천이 같은 경계', () => {
-  it('D-day·D-1 빨강(soon) · D-2~7 주황(warn) · 그 뒤 기본 · 지남 closed', () => {
+  it('D-day 빨강(soon) · D-1~3 주황(warn) · 그 뒤 회색 — core ddayToneOfDays(앱 AC-549 정본, 4회차)', () => {
     expect(badgeClassOfDday('D-day')).toBe('soon');
-    expect(badgeClassOfDday('D-1')).toBe('soon');
-    expect(badgeClassOfDday('D-2')).toBe('warn');
-    expect(badgeClassOfDday('D-7')).toBe('warn');
+    expect(badgeClassOfDday('D-1')).toBe('warn');
+    expect(badgeClassOfDday('D-3')).toBe('warn');
+    expect(badgeClassOfDday('D-4')).toBe('');
     expect(badgeClassOfDday('D-8')).toBe('');
     expect(badgeClassOfDday('상시')).toBe('');
   });
@@ -118,4 +118,40 @@ describe('§55 3회차 — 검수 2회차(79·70·76) 지적', () => {
   });
   it('약속 문장은 core 그대로(마침표 덧붙이지 않음 — 앱과 같은 글자, r3)', () => { expect(s).toContain('<p class="sub" id="lock-sub">{OFFER.headline}</p>'); });
   it('잠김 화면 아래 여백 — 이름 칸이 하단 고정 바에 가리지 않는다(r1·r3)', () => { expect(s).toMatch(/#locked \{ padding-bottom: 1[2-9]\dpx; \}/); });
+});
+
+describe('§55 4회차 — 검수 3회차(r1 74) 지적', () => {
+  it('웹 답(gk_start) 중 같은 뜻 2개가 앱 링크에 실린다(r1·r3 심각도 3)', () => {
+    const u = new URL(prepFrameLink('abc-1', new Set(['abc-1']), { hours: 'mid', place: 'online' }));
+    expect(u.searchParams.get('deep_link_value')).toBe('intoss://gonggokok/prep-frame.html?slug=abc-1&h=mid&p=online');
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toMatch(/carryFromWeb\(JSON\.parse\(localStorage\.getItem\('gk_start'\)/);
+    expect(s).toContain('prepFrameLink(slug, inAppPrep, carry)');
+  });
+  it('혜택 목록 머리 = core BENEFITS_HEADING(앱과 같은 말, r2·r3) · 보조 복사 버튼 = 회색(앱과 같은 색, r2·r3)', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toContain('<p class="gain-h">{BENEFITS_HEADING}</p>');
+    expect(s).not.toContain('구독하면 열리는 것');
+    expect(s).toMatch(/\.copy-md \{[^}]*background: var\(--card\); color: var\(--text\);/);
+  });
+  it('잠김 화면은 앱 잠긴 틀과 같은 왼쪽 정렬(같은 상태 한 배치, r1)', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toMatch(/#locked \{ text-align: left; \} #locked img \{ margin: 0 0 16px; \}/);
+    expect(s.indexOf('#locked { text-align: left; }')).toBeGreaterThan(s.indexOf('.state { text-align: center;'));
+  });
+});
+
+describe('§55 4회차 — PC 잠김 QR(r1·r2·r3)', () => {
+  it('qrSvg: 같은 공고별 링크를 SVG QR로 · 빈 글자는 빈 값', async () => {
+    const { qrSvg } = await import('../src/application/qrSvg.ts');
+    const svg = qrSvg(prepFrameLink('abc-1', new Set(['abc-1'])));
+    expect(svg).toMatch(/^<svg[^>]*viewBox/);
+    expect(svg.length).toBeGreaterThan(500);
+    expect(qrSvg('')).toBe('');
+  });
+  it('잠김 화면: PC에서만 QR 칸을 채운다(같은 href)', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toContain('id="lock-qr"');
+    expect(s).toMatch(/if \(isPC\) \{ \$\('lock-qr-img'\)\.innerHTML = qrSvg\(lockHref\); \$\('lock-qr'\)\.hidden = false; \}/);
+  });
 });
