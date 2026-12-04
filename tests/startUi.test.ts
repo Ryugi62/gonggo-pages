@@ -1,3 +1,4 @@
+import { subscriptionOffer } from '@gonggokok/core';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 
@@ -95,7 +96,9 @@ describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
   it('잠김 화면 제목은 사실만(무료 틀을 다 썼다), 보조 문구는 앱 문이 실제로 가는 곳(앱 첫 화면)에 맞춘다', () => {
     expect(frame()).toContain('무료 틀 1개를 다 썼어요');
     expect(frame()).not.toContain('틀은 토스 앱에서 볼 수 있어요');
-    expect(frame()).toContain('토스 앱 공고콕에서 이 공고를 찾으면');
+    // §54부터 부제는 core subscriptionOffer('web').headline — 「찾으면」 안내(앱 첫 화면으로 감)는 그대로 지킨다
+    expect(frame()).toContain('{OFFER.headline}');
+    expect(subscriptionOffer('web').headline).toContain('토스 앱 공고콕에서 이 공고를 찾으면');
   });
 });
 

@@ -2,6 +2,10 @@
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 「AI용으로 복사하기」·「틀만 복사」,
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
 import { NO_GHOSTWRITING_BAR } from '../application/frameBoard.ts';
+import { subscriptionOffer } from '@gonggokok/core';
+import { planFunnelPath } from '../application/funnel.ts';
+// SPEC §54 구독 메인 v4 — 잠김 화면은 앱 문 결제 블록과 같은 구독 약속(core 한 곳), 가격 숫자 없음.
+const OFFER = subscriptionOffer('web');
 interface Props { doorHref: string }
 const { doorHref } = Astro.props;
 ---
@@ -57,14 +61,12 @@ const { doorHref } = Astro.props;
   <section id="locked" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
-    <p class="sub" id="lock-sub">토스 앱 공고콕에서 이 공고를 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
+    <p class="sub" id="lock-sub">{OFFER.headline}. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
     <p class="lock-acts"><button class="tm-textbtn" id="copy-name" type="button">공고 이름 복사하기</button><a class="reopen" id="reopen" hidden>연 틀 다시 보기</a></p>
     <div class="gain">
-      <p class="gain-h">토스 앱 공고콕에서는</p>
+      <p class="gain-h">토스 앱 공고콕 구독하면</p>
       <ul>
-        <li>공고마다 「나 내도 되나」 자격을 짚어 줘요</li>
-        <li>심사에서 보는 것·준비물을 정리해 줘요</li>
-        <li>마감 순으로 낼 만한 공고를 모아 봐요</li>
+        {OFFER.benefits.map((b) => <li>{b}</li>)}
       </ul>
     </div>
   </section>
@@ -89,7 +91,7 @@ const { doorHref } = Astro.props;
     <button class="cta" id="copy-ai" type="button">AI용으로 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener">토스 앱에서 틀 보기</a><p class="pc-note small">휴대폰의 토스 앱에서 열려요</p></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}>{OFFER.cta}</a><p class="pc-note small">휴대폰의 토스 앱에서 열려요</p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
@@ -206,6 +208,7 @@ const { doorHref } = Astro.props;
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
+  import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
@@ -338,7 +341,8 @@ const { doorHref } = Astro.props;
       else if (res.kind === 'locked') {
         $('locked').hidden = false; $('locked-bar').hidden = false;
         const want = pool.find((l) => l.slug === slug);
-        if (want) $('lock-sub').textContent = `토스 앱 공고콕에서 「${want.name}」을 찾으면 준비 틀을 볼 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.`;
+        if (want) $('lock-sub').textContent = `토스 앱 공고콕에서 「${want.name}」을 찾으면 구독으로 준비 틀을 열 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.`;
+        try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }
         // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16)
         if (want) $('copy-name').onclick = () => copy(want.name, '공고 이름을 복사했어요. 토스 앱에서 붙여 넣어 찾아보세요.');
         else $('copy-name').hidden = true;

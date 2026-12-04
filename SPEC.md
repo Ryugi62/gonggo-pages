@@ -713,3 +713,9 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **비목표**: 상세 본문 보강(다음 수단), 네이버 쪽 변경, 410 처리.
 **되돌리는 법**: `git revert` 후 `deploy:aws`.
 **변경 이력**: v1.35 2026-12-03 §53 추가.
+
+## §54 구독 메인 v4 — 잠김 화면이 구독을 말한다 (2026-12-04)
+기획 ~/jarvis/projects/공고콕-앱인토스-2026/기획안-구독메인-v4-2026-12-04.md · 사용자 12/04 「일단 구독이 메인」.
+- AC-54-1 잠김 화면 부제·혜택 3줄·CTA는 core `subscriptionOffer('web')`(앱 문 결제 블록과 같은 3줄). 머리줄 「토스 앱 공고콕 구독하면」, CTA 「토스 앱에서 구독하기」, 「공고 이름 복사하기」 유지, 부제는 「이 공고를 찾으면」(앱 문 링크는 앱 첫 화면).
+- AC-54-2 가격 숫자 0(11/24 「가격 숨겨」 유지 — 결제·가격은 토스 앱 결제창).
+- AC-54-3 계측: 잠김 화면 보기 `/intent/plan/lock` · CTA 누름 `/intent/plan/door`(메일 구독 `/intent/sub/`와 분리, 기존 nginx `/intent/` 204).
