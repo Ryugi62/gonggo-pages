@@ -11,7 +11,7 @@ const read = (f: string) => readFileSync(f, 'utf8');
 const LEGAL = ['dist/terms/index.html', 'dist/refund/index.html', 'dist/privacy/index.html'];
 const data = JSON.parse(readFileSync('data/listings.json', 'utf8'));
 const open = data.listings.filter((l: any) => !l.deadline || l.deadline >= data.generatedAt);
-const anchors = (h: string) => h.match(/<a\b[^>]*>/g)?.filter((a) => a.includes(`href="${URL_}"`)) ?? [];
+const anchors = (h: string) => h.match(/<a\b[^>]*>/g)?.filter((a) => a.includes('data-intent="/intent/app-card"')) ?? []; // §55 7회차: 상세 문은 공고별(틀·상세·첫 화면) — 문 표식으로 센다
 
 describe('AC-126 열린 상세 전부 문 1개', () => {
   it('열린 상세 100%에 문 링크 1개·속성·문구', () => {
@@ -26,7 +26,7 @@ describe('AC-126 열린 상세 전부 문 1개', () => {
       expect(a[0], f).toContain('rel="noopener"');
       expect(a[0], f).toContain('ping="/intent/app-card"');
       expect(a[0], f).toContain('data-intent="/intent/app-card"');
-      expect(h, f).toContain('토스 앱에서 공고콕 열기');
+      expect(h, f).toMatch(/토스 앱에서 (공고콕 열기|이 공고 준비 틀 열기|이 공고 열기)/); // §55 7회차: core cta·ctaDetail·ctaHome
       n++;
     }
     console.log(`열린 상세 문 링크 ${n}/${open.length}`);
@@ -42,7 +42,7 @@ describe('AC-126 열린 상세 전부 문 1개', () => {
   }, 240_000);
   it('금지 표현 0(문 주변): 제휴·공식·인증·토스 로고', () => {
     const h = read(`dist/g/${open[0].slug}/index.html`);
-    const a = h.match(/<a\b[^>]*href="https:\/\/minion\.toss\.im[^>]*>[\s\S]*?<\/a>/)![0];
+    const a = h.match(/<a\b[^>]*data-intent="\/intent\/app-card"[^>]*>[\s\S]*?<\/a>/)![0];
     expect(a).not.toMatch(/제휴|공식|인증|로고|<img/);
   });
 });

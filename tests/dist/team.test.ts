@@ -34,6 +34,6 @@ describe('§51 /team/ 산출물', () => {
   it('공고마다 앱 문(TossMiniappLink) 유지 — 상세 샘플', () => {
     const slugs = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/\/g\/([^/<]+)\//g)].map((m) => m[1]);
     expect(slugs.length).toBeGreaterThan(0);
-    expect(readFileSync(`dist/g/${slugs[0]}/index.html`, 'utf8')).toContain('minion.toss.im');
+    expect(readFileSync(`dist/g/${slugs[0]}/index.html`, 'utf8')).toMatch(/minion\.toss\.im|toss\.onelink\.me/); // §55 7회차
   });
 });

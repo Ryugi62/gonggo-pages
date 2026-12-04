@@ -14,7 +14,7 @@ const rowDays = (h: string) => [...h.matchAll(/data-row-deadline="([^"]+)"/g)].m
 describe('AC-131 기준일 = 빌드 날', () => {
   it('열린 상세(빌드 날 기준)는 전부 문 1개, 지난 공고는 목록·홈에 행으로 없다', () => {
     let n = 0;
-    for (const l of open) { const h = read(`dist/g/${l.slug}/index.html`); expect((h.match(/href="https:\/\/minion\.toss\.im\/L5iKJAEk"/g) ?? []).length, l.slug).toBe(1); n++; }
+    for (const l of open) { const h = read(`dist/g/${l.slug}/index.html`); expect((h.match(/<a\b[^>]*data-intent="\/intent\/app-card"/g) ?? []).length, l.slug).toBe(1); /* §55 7회차: 공고별 문 */ n++; }
     console.log(`열린 상세(${T}) ${n}건, 문 링크 ${n}건`);
     expect(n).toBeGreaterThan(1500);
   }, 120_000);
