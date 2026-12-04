@@ -20,7 +20,7 @@ describe('§54 구독 잠김 화면', () => {
   });
   it('AC-4 「토스 앱 공고콕 구독하면」 머리줄, 이름 복사 유지', () => {
     expect(src).toContain('토스 앱 공고콕 구독하면');
-    expect(src).toContain('id="copy-name"');
+    expect(src).not.toContain('id="copy-name"');   // 2회차: 하단 버튼과 같은 일을 하는 글자 버튼은 뺐다
   });
   it('AC-4·AC-5 잠김 보기와 CTA 누름이 계측된다', () => {
     expect(src).toMatch(/planFunnelPath\('LOCK'\)/);
@@ -46,5 +46,17 @@ describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
   });
   it('잠김 화면 복사 알림은 하단 버튼 바로 위(약속 목록을 가리지 않게)', () => {
     expect(src).toMatch(/\.toast\.low \{/);
+  });
+});
+
+describe('§54 검수 v4 2회차(r1 72·r2 77·r3 69) 반영', () => {
+  it('붙여 넣기 안내는 한 문장(PASTE_HINT) — 알림과 버튼 아래 줄이 같은 말, 「공고콕 검색칸」', () => {
+    expect(src).toMatch(/const PASTE_HINT = '[^']*공고콕 검색칸[^']*'/);
+    expect((src.match(/PASTE_HINT/g) ?? []).length).toBeGreaterThanOrEqual(3);
+  });
+  it('PC는 복사 대신 휴대폰에서 찾을 공고 이름을 화면에 보여 주고, 버튼은 「휴대폰 토스 앱으로 열기」', () => {
+    expect(src).toContain('휴대폰 토스 앱으로 열기');
+    expect(src).toContain('id="pc-name"');
+    expect(src).toMatch(/if \(!isPC\) void copy\(/);
   });
 });

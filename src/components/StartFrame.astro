@@ -62,7 +62,7 @@ const { doorHref } = Astro.props;
     <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
     <p class="sub" id="lock-sub">{OFFER.headline}. 이미 연 틀은 언제든 다시 볼 수 있어요.</p>
-    <p class="lock-acts"><button class="tm-textbtn" id="copy-name" type="button">공고 이름 복사하기</button><a class="reopen" id="reopen" hidden>연 틀 다시 보기</a></p>
+    <p class="lock-acts"><a class="reopen" id="reopen" hidden>연 틀 다시 보기</a></p>
     <div class="gain">
       <p class="gain-h">토스 앱 공고콕 구독하면</p>
       <ul>
@@ -91,7 +91,7 @@ const { doorHref } = Astro.props;
     <button class="cta" id="copy-ai" type="button">AI용으로 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}>{OFFER.cta}</a><p class="pc-note small"><span class="m-only">공고콕 첫 화면이 열려요 · 검색에 이름을 붙여 넣어 찾아요</span><span class="pc-only">휴대폰의 토스 앱에서 열려요</span></p></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only">{OFFER.cta}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 검색칸에 이름을 붙여 넣어요</span><span class="pc-only">휴대폰 토스 앱 공고콕에서 <b id="pc-name">이 공고</b>를 검색해요</span></p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
@@ -171,7 +171,8 @@ const { doorHref } = Astro.props;
   .reopen[hidden] { display: none; }
   #locked-bar .pc-note { display: block; text-align: center; max-width: 680px; margin: 8px auto 0; }
   #locked-bar .pc-only { display: none; }
-  @media (hover: hover) and (pointer: fine) { #locked-bar .pc-only { display: inline; } #locked-bar .m-only { display: none; } }   /* 검수 v4: 휴대폰에서도 도착 안내(r2·r3) */
+  #locked-bar .cta .pc-only { display: none; }
+  @media (hover: hover) and (pointer: fine) { #locked-bar .pc-only, #locked-bar .cta .pc-only { display: inline; } #locked-bar .m-only { display: none; } }   /* 검수 v4: 휴대폰에서도 도착 안내(r2·r3) */
   .gain { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; }   /* 회색 상자 대신 흰 바탕 목록(검수 r20) */
   #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
   .lock-acts { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0 0; }
@@ -211,6 +212,7 @@ const { doorHref } = Astro.props;
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
   import { planFunnelPath } from '../application/funnel.ts';
+  const PASTE_HINT = '공고콕 검색칸에 붙여 넣어 주세요.';   // §54 2회차: 붙여 넣기 안내는 이 한 문장(알림·버튼 아래 줄)
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
@@ -345,13 +347,13 @@ const { doorHref } = Astro.props;
         const want = pool.find((l) => l.slug === slug);
         if (want) $('lock-sub').textContent = `토스 앱 공고콕에서 「${want.name}」을 찾으면 구독으로 준비 틀을 열 수 있어요. 이미 연 틀은 언제든 다시 볼 수 있어요.`;
         try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }
-        // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16)
-        if (want) $('copy-name').onclick = () => copy(want.name, '공고 이름을 복사했어요. 토스 앱에서 붙여 넣어 찾아보세요.');
+        // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16). §54 2회차: 하단 버튼 하나가 복사+앱 열기, 안내는 PASTE_HINT 한 문장
         $('toast').classList.add('low');
-        // 검수 v4(r1·r3 막힘): 버튼 한 번에 이름 복사 + 토스 앱 열기 — 기본 이동(새 탭)은 막지 않는다
+        const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC 클립보드는 휴대폰에 없다 — PC는 이름을 화면에 보여 준다(검수 v4 2회차 r2·r3)
+        if (want) $('pc-name').textContent = `「${want.name}」`;
+        $('m-hint').textContent = `공고콕 첫 화면이 열려요 · ${PASTE_HINT}`;
         const lockedCta = $('locked-bar').querySelector('a');
-        if (want && lockedCta) lockedCta.addEventListener('click', () => { void copy(want.name, '공고 이름을 복사했어요. 토스 앱 검색에 붙여 넣어 주세요.'); });
-        else $('copy-name').hidden = true;
+        if (want && lockedCta) lockedCta.addEventListener('click', () => { if (!isPC) void copy(want.name, `공고 이름을 복사했어요. ${PASTE_HINT}`); });
         const u = await store.get();
         const first = u.framesOpened[0];
         if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}${new URLSearchParams(location.search).get('m') === 'liberal' ? '&m=liberal' : ''}`; a.hidden = false; }

@@ -120,9 +120,9 @@ describe('§50 7회차 — 6회차 검수(r16) 반영', () => {
     const s = readFileSync('src/components/StartPicks.astro', 'utf8');
     expect(s).toMatch(/<div class="titlerow"><img class="hero"[^>]*width="40"/);
   });
-  it('잠김 화면: 공용 앱 링크로 연 뒤 바로 찾게 「공고 이름 복사하기」', () => {
+  it('잠김 화면: 공용 앱 링크로 연 뒤 바로 찾게 이름 복사 — §54 검수 v4 2회차부터 하단 버튼 하나가 복사+앱 열기(중복 글자 버튼 없음)', () => {
     const s = readFileSync('src/components/StartFrame.astro', 'utf8');
-    expect(s).toContain('id="copy-name"'); expect(s).toContain('공고 이름 복사하기');
+    expect(s).not.toContain('id="copy-name"'); expect(s).toMatch(/lockedCta\.addEventListener\('click'/);
   });
 });
 
@@ -137,7 +137,7 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
   it('자격 인용은 1줄로 접는다', () => { expect(picks()).toMatch(/\.elig \.eq \{[^}]*-webkit-line-clamp: 1/); });
   it('잠김 화면: 회색 상자 대신 흰 바탕 목록, 보조 행동은 글자 버튼', () => {
     expect(frame()).not.toMatch(/\.gain \{[^}]*background: var\(--card\)/);
-    expect(frame()).toContain('class="tm-textbtn" id="copy-name"');
+    expect(frame()).toContain('class="reopen" id="reopen"');
   });
 });
 
