@@ -148,7 +148,7 @@ import TeamShared from './TeamShared.astro';
   .card-acts { display: flex; gap: 8px; margin-top: 16px; }
   .card-acts .tm-close { margin-top: 0; flex: none; padding: 0 20px; width: auto; }
   .card-acts #card-copy { flex: 1; }
-  .card-main { min-height: 52px; border: 0; border-radius: 16px; background: var(--btn); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .card-main { min-height: 52px; border: 0; border-radius: 16px; background: var(--btn); color: var(--on-brand); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .card-main:active { transform: scale(0.98); }
   .card-share { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 4px; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .card-acts > * { flex: 1; min-height: 52px; }
@@ -157,7 +157,7 @@ import TeamShared from './TeamShared.astro';
   .tm-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin-top: 8px; }
   .tm-tab { flex: 1; min-height: 48px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .tm-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
-  .tm-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--no-bg); color: var(--no-fg); font-size: 12px; font-weight: 700; }
+  .tm-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--no-bg); color: var(--no); font-size: 12px; font-weight: 700; }
   .tm-count[hidden] { display: none; }
   .tm-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
   .tm-summary .sub { flex: 1; min-width: 0; font-size: 14px; }
@@ -207,7 +207,7 @@ import TeamShared from './TeamShared.astro';
   .tm-hero { display: block; margin-top: 8px; }
   .tm-steps { list-style: none; margin: 32px 0 0; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 16px; }
   .tm-steps li { display: flex; align-items: flex-start; gap: 12px; }
-  .tm-steps b { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue-weak); color: var(--blue-text); font-size: 14px; }
+  .tm-steps b { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-weak); color: var(--brand-text); font-size: 14px; }
   .tm-steps span { font-size: 16px; font-weight: 600; line-height: 1.5; }
   .tm-steps em { display: block; font-style: normal; font-weight: 400; font-size: 14px; color: var(--sub); }
   .tm-ava { flex: none; width: 40px; height: 40px; }

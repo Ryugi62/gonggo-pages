@@ -18,8 +18,8 @@ describe('§54 구독 잠김 화면', () => {
     expect(src).toMatch(/OFFER\.headline/);
     expect(src).not.toContain('마감 순으로 낼 만한 공고를 모아 봐요');
   });
-  it('AC-4 「토스 앱 공고콕 구독하면」 머리줄, 이름 복사 유지', () => {
-    expect(src).toContain('토스 앱 공고콕 구독하면');
+  it('AC-4 약속 머리줄 「구독하면 열리는 것」(§55: 부제와 「토스 앱 공고콕」 반복 제거)', () => {
+    expect(src).toContain('구독하면 열리는 것');
     expect(src).not.toContain('id="copy-name"');   // 2회차: 하단 버튼과 같은 일을 하는 글자 버튼은 뺐다
   });
   it('AC-4·AC-5 잠김 보기와 CTA 누름이 계측된다', () => {
@@ -33,9 +33,10 @@ describe('§54 구독 잠김 화면', () => {
 });
 
 describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
-  it('버튼 한 번에 이름 복사 + 토스 앱 열기 — 잠김 바 링크 클릭이 공고 이름을 복사한다', () => {
+  it('§55: 버튼 하나 — 앱에 틀이 있으면 「토스 앱에서 이 공고 준비 틀 열기」(그 틀로 바로), 없으면 「토스 앱에서 공고콕 열기」+이름 복사', () => {
     expect(src).toMatch(/lockedCta\.addEventListener\('click'/);
-    expect(subscriptionOffer('web').cta).toBe('이름 복사하고 토스 앱 열기');
+    expect(subscriptionOffer('web').cta).toBe('토스 앱에서 이 공고 준비 틀 열기');
+    expect(subscriptionOffer('web').ctaHome).toBe('토스 앱에서 공고콕 열기');
   });
   it('휴대폰에서도 도착 안내 줄이 보인다(PC 전용 숨김 없음) — 앱 첫 화면 검색 → 상세 「이 공고 준비 틀 보기」', () => {
     expect(src).not.toMatch(/#locked-bar \.pc-note \{ display: none;/);
@@ -52,12 +53,13 @@ describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
 describe('§54 검수 v4 2회차(r1 72·r2 77·r3 69) 반영', () => {
   it('붙여 넣기 안내는 한 문장(PASTE_HINT) — 알림과 버튼 아래 줄이 같은 말, 「공고콕 검색칸」', () => {
     // 5회차부터 알림은 「공고 이름을 복사했어요」 한 문장, 붙여 넣기 안내는 버튼 아래 줄 하나뿐
-    expect(src).toContain('공고콕 첫 화면이 열려요 · 검색칸에 붙여 넣어 주세요.');   // 3회차 r1·r2: 한 줄에 「공고콕」 한 번
+    expect(src).toContain('공고콕 첫 화면이 열려요 · 위 이름으로 검색해요');   // §55: 첫 화면으로 가는 공고만 — 이름 칸이 바로 위에 보인다
+    expect(src).toContain('토스 앱이 열리면 이 공고 준비 틀이 바로 보여요');   // §55: 바로 가는 공고
   });
   it('PC는 복사 대신 휴대폰에서 찾을 공고 이름을 화면에 보여 주고, 버튼은 「휴대폰 토스 앱으로 열기」', () => {
     expect(src).toContain('휴대폰 토스 앱으로 열기');
     expect(src).toContain('id="pc-name"');
-    expect(src).toMatch(/if \(!isPC\) void copy\(/);
+    expect(src).toMatch(/if \(isPC\) return;/);
   });
 });
 
@@ -81,8 +83,8 @@ describe('§54 검수 v4 4회차: PC 안내 조사', () => {
 });
 
 describe('§54 검수 v4 5회차(r1 80·r2 82·r3 83) 반영', () => {
-  it('휴대폰에서도 복사될 공고 이름을 화면에 보인다(이름 칸을 처음부터 보임)', () => {
-    expect(src).toMatch(/if \(want\) showNameBox\(want\.name\);/);
+  it('첫 화면으로 가는 공고는 검색할 이름을 처음부터 보인다 · §55: 그 틀로 바로 가는 공고는 이름 칸 없음', () => {
+    expect(src).toMatch(/if \(want && !direct\) showNameBox\(want\.name\);/);
   });
   it('복사 알림은 한 문장 「공고 이름을 복사했어요」 — 버튼 아래 안내와 같은 말 반복 금지', () => {
     expect(src).toContain("copy(want.name, '공고 이름을 복사했어요')");

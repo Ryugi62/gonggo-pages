@@ -159,23 +159,23 @@ import TeamShared from './TeamShared.astro';
   .tm-reg summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .tm-reg[open] summary::after { transform: rotate(-135deg); }
   .tm-reg summary em { font-style: normal; font-weight: 400; color: var(--muted); }
-  .tm-reg summary b { margin-left: auto; font-size: 15px; color: var(--blue-text); }
+  .tm-reg summary b { margin-left: auto; font-size: 15px; color: var(--brand-text); }
   .tm-reg .tm-pick { padding-bottom: 8px; }
   .tm-pick { display: flex; flex-wrap: wrap; gap: 8px; }
   .tm-pick[hidden] { display: none; }
   .tm-pc { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 22px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .tm-pc[aria-pressed="true"] { background: var(--blue-weak); color: var(--blue-text); border-color: var(--blue); }
+  .tm-pc[aria-pressed="true"] { background: var(--brand-weak); color: var(--brand-text); border-color: var(--brand); }
   .tm-pc:active { transform: scale(0.98); }
-  @media (hover: hover) { .tm-pc:hover { background: var(--card-hover); } }
-  .tm-pc:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  @media (hover: hover) { .tm-pc:hover { background: var(--pressed); } }
+  .tm-pc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .tm-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; min-height: 56px; cursor: pointer; }
   .tm-sw-t b { display: block; font-size: 16px; }
   .tm-sw-t span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--sub); }
   .tm-switch input { flex: none; appearance: none; -webkit-appearance: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
-  .tm-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .tm-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--on-brand); transition: transform .15s; }
   .tm-switch input:checked { background: var(--btn); }
   .tm-switch input:checked::after { transform: translateX(20px); }
-  .tm-switch input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .tm-switch input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   #gender-pick { margin-top: 12px; }
   .tm-pc:disabled { opacity: .4; cursor: not-allowed; }
   .tm-pc:disabled:active { transform: none; }

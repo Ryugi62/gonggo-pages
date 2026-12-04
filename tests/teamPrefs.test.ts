@@ -143,7 +143,7 @@ describe('3회차 r1 — 팀 카드 시트·활동 지역', () => {
   const me = readFileSync('src/components/TeamProfile.astro', 'utf8');
   it('「팀 카드 복사하기」는 채운 파랑 주 버튼', () => {
     expect(hub).not.toContain('btn secondary" id="card-copy"');
-    expect(hub).toMatch(/\.card-main \{[^}]*background: var\(--btn\)[^}]*color: #fff/);
+    expect(hub).toMatch(/\.card-main \{[^}]*background: var\(--btn\)[^}]*color: var\(--on-brand\)/);
   });
   it('활동 지역 칩 17개는 접힌 한 행(선택값 표시)으로', () => {
     expect(me).toContain('class="tm-reg"');

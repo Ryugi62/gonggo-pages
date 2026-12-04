@@ -93,8 +93,8 @@ import { listings } from '../adapters/site/data.ts';
   .seg label { position: relative; }
   .seg input { position: absolute; opacity: 0; inset: 0; }
   .seg span { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; background: var(--card); font-weight: 600; font-size: 15px; cursor: pointer; text-align: center; padding: 0 6px; }
-  .seg input:checked + span { background: var(--btn); color: #fff; } /* 목록 칩(.chip.on)과 같은 채움 */
-  .seg input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .seg input:checked + span { background: var(--btn); color: var(--on-brand); } /* 목록 칩(.chip.on)과 같은 채움 */
+  .seg input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
 </style>
 <script>
   import { type Profile } from '../domain/match.ts';

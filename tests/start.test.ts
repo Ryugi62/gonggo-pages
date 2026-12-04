@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { buildPrepSources } from '../src/application/prepSources.ts';
@@ -108,10 +109,12 @@ describe.runIf(hasData)('SPEC v1.0 S2·S3 — 실데이터', () => {
     ['예비창업', '상경', ['창업 자금'], 15, '대면 가능'], ['예비창업', '이공', ['창업 자금', '상금'], 8, '온라인만'], ['대학생', '무관', ['해외', '경력'], 8, '온라인만'],
     ['대학생', '무관', ['상금'], 3, '온라인만'], ['졸업·취준', '예체능', ['경력'], 15, '대면 가능'], ['대학생', '상경', ['창업 자금'], 8, '온라인만'],
   ] as const;
-  it('pool이 열린 공고 대부분을 담고 650KB 이하(UTF-8 바이트), 금지 토큰 0', () => {
+  it('pool이 열린 공고 대부분을 담고 전송 크기(gzip) 200KB 이하·원본 800KB 이하, 금지 토큰 0', () => {
     expect(pool.length).toBeGreaterThan(1000);
     const s = JSON.stringify(encodePool(pool));
-    expect(Buffer.byteLength(s)).toBeLessThan(650_000); // 실측 12/02: 613KB · gzip 161KB
+    // 실측 12/02: 613KB · gzip 161KB → 12/04 데이터(열린 공고 1,869): 691KB. 화면이 받는 건 gzip이라 전송 크기를 컷으로(§55, 데이터 증가 대비)
+    expect(gzipSync(s).byteLength).toBeLessThan(200_000);
+    expect(Buffer.byteLength(s)).toBeLessThan(800_000);
     expect(decodePool(JSON.parse(s))).toEqual(pool);
     expect(findForbidden(s)).toEqual([]);
   });

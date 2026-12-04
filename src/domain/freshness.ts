@@ -69,3 +69,11 @@ export function deadlineDisplay(l: Pick<PublicListing, 'deadline' | 'deadlineTim
   if (!l.deadline || !l.deadlineTime) return { time: null, note: null };
   return l.deadlineTime === '00:00' ? { time: null, note: '마감 시각은 원문에서 확인' } : { time: l.deadlineTime, note: null };
 }
+
+/** §55 G9 — 화면에 쓰인 D-day 글자(「D-day」「D-3」)를 배지 CSS 클래스로. 경계는 badgeTone 한 곳(D-day·D-1 soon · D-2~7 warn). */
+export function badgeClassOfDday(label: string): '' | 'soon' | 'warn' {
+  const m = /^D-(day|\d+)$/.exec(label.trim());
+  if (!m) return '';
+  const t = badgeTone(m[1] === 'day' ? 0 : Number(m[1]));
+  return t === 'urgent' ? 'soon' : t === 'warn' ? 'warn' : '';
+}

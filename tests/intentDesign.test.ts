@@ -1,0 +1,90 @@
+// §55 의도 설계 판(SPEC 볼트 projects/공고콕-앱인토스-2026/SPEC-의도설계-2026-12-04): 같은 뜻 = 같은 값·같은 말, 첫 사용 과제 T1·T2.
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { APP_HOME_LINK, cssVariables, subscriptionOffer } from '@gonggokok/core';
+import { TOSS_MINIAPP_URL, prepFrameLink } from '../src/domain/tossLink.ts';
+import { badgeClassOfDday } from '../src/domain/freshness.ts';
+
+const read = (p: string) => readFileSync(p, 'utf8');
+const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
+
+describe('§55 G1·G3 웹 → 앱 준비 틀 공고별 링크', () => {
+  it('앱에 준비 틀이 있는 공고면 onelink(deep_link_value = 그 공고 준비 틀 스킴), 없으면 앱 첫 화면 공식 링크', () => {
+    const set = new Set(['abc-1']);
+    const u = new URL(prepFrameLink('abc-1', set));
+    expect(u.host).toBe('toss.onelink.me');
+    expect(u.searchParams.get('deep_link_value')).toBe('intoss://gonggokok/prep-frame.html?slug=abc-1');
+    expect(prepFrameLink('zzz', set)).toBe(APP_HOME_LINK);
+    expect(prepFrameLink('../x', new Set(['../x']))).toBe(APP_HOME_LINK);
+  });
+  it('앱 첫 화면 링크는 core 한 곳', () => { expect(TOSS_MINIAPP_URL).toBe(APP_HOME_LINK); });
+  it('잠김 화면: 공고별 링크·버튼 문구(core cta/ctaHome)를 쓰고, 앱 목록은 /start/app-prep.json에서', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toContain("fetch('/start/app-prep.json')");
+    expect(s).toContain('prepFrameLink(');
+    expect(s).toContain('OFFER.ctaHome');
+    expect(s).not.toContain('검색칸에 붙여 넣어 주세요');
+    expect(subscriptionOffer('web').cta).toBe('토스 앱에서 이 공고 준비 틀 열기');
+  });
+  it('앱 준비 틀 목록 데이터: 비어 있지 않고 전부 웹 공고 slug', () => {
+    const app = JSON.parse(read('data/app-prep-slugs.json')) as string[];
+    const web = new Set((JSON.parse(read('data/listings.json')).listings as { slug: string }[]).map((l) => l.slug));
+    expect(app.length).toBeGreaterThan(100);
+    expect(app.filter((s) => !web.has(s))).toEqual([]);
+    expect(read('src/pages/start/app-prep.json.ts')).toContain('app-prep-slugs.json');
+  });
+});
+
+describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () => {
+  const home = read('src/pages/index.astro');
+  it('홈 하단 고정 CTA = /start/ 「나한테 맞는 공고 3개 받기」(한 화면 한 주 행동)', () => {
+    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: '나한테 맞는 공고 3개 받기' \}\}/);
+  });
+  it('같은 행동 두 번 금지 — 홈 본문에 /start/ 행이 CTA와 겹치지 않는다 · 가격 암시(커피 한 잔) 0', () => {
+    expect(home).not.toContain('<a class="row" href="/start/">');
+    expect(home).not.toContain('커피 한 잔');
+  });
+  it('마감 임박 목록은 본문 행으로 그대로 이어진다(옛 CTA 목적지)', () => { expect(home).toContain("href=\"/c/contest/?d=7\""); });
+});
+
+describe('§55 G4 색 토큰 한 곳 — core cssVariables', () => {
+  const layout = read('src/layouts/Layout.astro');
+  it('Layout :root 변수는 core cssVariables 출력(손으로 쓴 --text: # 정의 0)', () => {
+    expect(layout).toContain("cssVariables('light')");
+    expect(layout).toContain("cssVariables('dark')");
+    expect(layout).not.toMatch(/--text:\s*#/);
+    expect(cssVariables('light')).toContain('--on-brand:#ffffff;');
+  });
+  it('옛 이름(--blue·--card-hover·--ok-fg 등) 0 — 같은 뜻 두 이름 금지', () => {
+    const files = [...walk('src'), ...walk('public').filter((f) => f.endsWith('.css'))].filter((f) => /\.(astro|ts|css)$/.test(f));
+    const bad = files.filter((f) => /var\(--(blue|blue-weak|blue-text|card-hover|ok-fg|no-fg|warn-fg)\)/.test(read(f)));
+    expect(bad).toEqual([]);
+  });
+  it('화면 소스의 hex 0(허용: theme-color 메타·HTML 엔티티 주석)', () => {
+    const bad: string[] = [];
+    for (const f of walk('src').filter((x) => /\.(astro|ts)$/.test(x))) {
+      read(f).split('\n').forEach((line, i) => {
+        if (/theme-color|&#0/.test(line)) return;
+        if (/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![\w-])/.test(line.replace(/https?:\/\/\S+/g, '').replace(/(href|id)=["'{`][^"'}`]*/g, '').replace(/#[a-z][\w-]*/g, ''))) bad.push(`${f}:${i + 1}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('§55 G9 D-day 색 한 규칙 — 목록·상세·추천이 같은 경계', () => {
+  it('D-day·D-1 빨강(soon) · D-2~7 주황(warn) · 그 뒤 기본 · 지남 closed', () => {
+    expect(badgeClassOfDday('D-day')).toBe('soon');
+    expect(badgeClassOfDday('D-1')).toBe('soon');
+    expect(badgeClassOfDday('D-2')).toBe('warn');
+    expect(badgeClassOfDday('D-7')).toBe('warn');
+    expect(badgeClassOfDday('D-8')).toBe('');
+    expect(badgeClassOfDday('상시')).toBe('');
+  });
+  it('추천 카드가 같은 함수를 쓴다(자체 정규식 0)', () => {
+    const s = read('src/components/StartPicks.astro');
+    expect(s).toContain('badgeClassOfDday(');
+    expect(s).not.toMatch(/\/\^D-\(day\|\[0-7\]\)\$\//);
+  });
+});

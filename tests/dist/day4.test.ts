@@ -57,7 +57,7 @@ describe('AC-152·155 고정 바·read', () => {
     const h = read(`dist/g/${c.slug}/read/index.html`);
     expect(h.indexOf('class="rd-closed"')).toBeGreaterThan(h.indexOf('class="rc"'));
     expect(h).toContain('form-open');
-    expect(h).toMatch(/focus-visible\{outline:2px solid var\(--blue\)/);
+    expect(h).toMatch(/focus-visible\{outline:2px solid var\(--brand\)/);
   });
 });
 

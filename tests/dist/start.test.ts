@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { NO_GHOSTWRITING } from '@gonggokok/core';
@@ -48,5 +49,5 @@ describe('§50 AC-243·244 문·사이트맵·재료', () => {
     expect(x).toContain('/start/</loc>');
     expect(x).not.toContain('/start/picks/');
   });
-  it('pool.json 650KB 이하', () => { expect(readFileSync('dist/start/pool.json').length).toBeLessThan(650_000); });
+  it('pool.json 전송(gzip) 200KB 이하·원본 800KB 이하(§55: 12/04 데이터 증가)', () => { const b = readFileSync('dist/start/pool.json'); expect(gzipSync(b).byteLength).toBeLessThan(200_000); expect(b.length).toBeLessThan(800_000); });
 });

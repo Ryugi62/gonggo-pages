@@ -37,8 +37,8 @@ describe('AC-126 열린 상세 전부 문 1개', () => {
     const s = readdirSync('dist/g').filter((f) => existsSync(`dist/g/${f}/read/index.html`)).slice(0, 400);
     for (const f of [...s.map((x) => `dist/g/${x}/read/index.html`), 'dist/index.html', 'dist/pro/index.html']) expect(anchors(read(f)).length, f).toBe(1);
   }, 120_000);
-  it('공고별 딥링크 0 — data-intoss·intoss:// 전수', () => {
-    for (const f of text) { const s = read(f); expect(s.includes('data-intoss') || s.includes('intoss://'), f).toBe(false); }
+  it('공고별 딥링크는 HTML에 0 — data-intoss·intoss:// 전수(§55: 잠김 화면 스크립트 _astro/*.js가 실행 때만 만든다)', () => {
+    for (const f of text.filter((x) => !/^dist\/_astro\/.*\.js$/.test(x))) { const s = read(f); expect(s.includes('data-intoss') || s.includes('intoss://'), f).toBe(false); }
   }, 240_000);
   it('금지 표현 0(문 주변): 제휴·공식·인증·토스 로고', () => {
     const h = read(`dist/g/${open[0].slug}/index.html`);

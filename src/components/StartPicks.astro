@@ -78,16 +78,17 @@ const door = appDoor().href;
   .again { margin-top: 16px; border-top: 1px solid var(--line); }
   .again .row { border-top: 0; }
   .head { display: flex; align-items: center; gap: 8px; }
-  .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--blue-weak); color: var(--blue-text); font-size: 13px; font-weight: 700; }
-  .bd.soon { background: var(--no-bg); color: var(--no-fg); }
+  .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--brand-weak); color: var(--brand-text); font-size: 13px; font-weight: 700; }
+  .bd.soon { background: var(--no-bg); color: var(--no); }
+  .bd.warn { background: var(--warn-bg); color: var(--warn); } /* §55 G9: 목록과 같은 주황 */
   .pick .t { font-size: 17px; line-height: 1.4; margin: 8px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .cat { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .why { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .why li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.5; color: var(--sub); }
   .why li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
-  .vd.ok { background: var(--ok-bg); color: var(--ok-fg); }
-  .vd.unk { background: var(--warn-bg); color: var(--warn-fg); }
+  .vd.ok { background: var(--ok-bg); color: var(--ok); }
+  .vd.unk { background: var(--warn-bg); color: var(--warn); }
   .elig { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
   .elig .vd { flex: none; }
   .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
@@ -97,7 +98,7 @@ const door = appDoor().href;
   .pick .pfoot .frame { align-self: flex-end; }
   .burden { margin: 0; min-width: 0; }
   .pick .acts { display: inline-flex; align-items: center; gap: 12px; flex: none; }
-  .pick .frame { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue-text); text-decoration: none; }
+  .pick .frame { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--brand-text); text-decoration: none; }
   .pick .frame::after { content: ''; position: absolute; inset: 0; }
   .pick .frame::before { content: ''; order: 2; width: 7px; height: 7px; margin-left: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
   .pick .src { position: relative; z-index: 1; min-height: 44px; font-size: 14px; }
@@ -113,7 +114,7 @@ const door = appDoor().href;
   .fs-panel .sub { margin: 0 0 4px; }
   .fs-acts { display: flex; gap: 8px; margin-top: 20px; }
   .fs-acts > * { flex: 1; min-height: 52px; }
-  .fs-yes { border: 0; border-radius: 16px; background: var(--btn); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .fs-yes { border: 0; border-radius: 16px; background: var(--btn); color: var(--on-brand); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .fs-yes:active { transform: scale(0.98); }
   .fs-no { border: 0; border-radius: 16px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .src { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 4px; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
@@ -129,6 +130,7 @@ const door = appDoor().href;
 </style>
 
 <script>
+  import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine, tidyQuote, eligibilitySnippet } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, parseUsage, canOpenFrame, type ListingSource, type Conditions } from '../application/startFlow.ts';
 
@@ -183,7 +185,7 @@ const door = appDoor().href;
         const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
         const q = <T extends HTMLElement>(s: string) => li.querySelector(s) as T;
         q('.bd').textContent = c.dday;
-        const tone = /^D-(day|[0-7])$/.test(c.dday) ? 'soon' : '';   // 임박(7일 이내)만 빨강, 나머지는 파랑 한 가지(검수 gk9a)
+        const tone = badgeClassOfDday(c.dday);   // §55 G9: 목록·상세와 같은 경계(D-day·D-1 빨강, D-2~7 주황) — domain/freshness 한 곳
         if (tone) q('.bd').classList.add(tone);
         li.id = `pick-${ol.children.length + 1}`;
         q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');   // 주최를 위쪽 줄로 합쳐 카드 한 줄 줄임(검수 r18)

@@ -1,6 +1,7 @@
+import { APP_HOME_LINK, prepFrameScheme, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
 // SPEC §28·§30 — 토스 앱 미니앱 「공고콕」으로 가는 링크. 순수: 문자열 → 문자열.
 /** 앱인토스 콘솔 「홍보 소재」 공식 단축 링크 — 토스 미설치·PC·딥링크가 안 열릴 때의 폴백이자 앱 홈 */
-export const TOSS_MINIAPP_URL = 'https://minion.toss.im/L5iKJAEk';
+export const TOSS_MINIAPP_URL = APP_HOME_LINK; // §55: core appLinks 한 곳
 export const TOSS_MINIAPP_COPY = {
   title: '토스 앱에서 마감 임박 공고를 한눈에 봐요',
   sub: '공고 마감과 AI 사용 규정을 토스 앱 미니앱 공고콕에서 볼 수 있어요.',
@@ -41,3 +42,12 @@ export function appDoor() {
     intent: APP_DOOR_PING,
   } as const;
 }
+
+/** §55 G1·G3 — 잠김 화면 버튼: 앱 번들에 이 공고 준비 틀이 있으면 토스 앱 그 틀로 바로(onelink deep_link_value), 없으면 앱 첫 화면. */
+export function prepFrameLink(slug: string, inAppPrep: ReadonlySet<string>): string {
+  const scheme = inAppPrep.has(slug) ? prepFrameScheme(slug) : null;
+  return scheme ? tossOpenLink(scheme) : APP_HOME_LINK;
+}
+
+/** §55 — 웹 구독 약속(core 한 곳). 화면 스크립트는 domain만 import한다(AC-64) — 여기서 넘긴다. */
+export const WEB_OFFER = subscriptionOffer('web');

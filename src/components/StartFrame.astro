@@ -63,7 +63,7 @@ const { doorHref } = Astro.props;
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
     <p class="sub" id="lock-sub">{OFFER.headline}.</p>
     <div class="gain">
-      <p class="gain-h">토스 앱 공고콕 구독하면</p>
+      <p class="gain-h">구독하면 열리는 것</p>
       <ul>
         {OFFER.benefits.map((b) => <li>{b}</li>)}
       </ul>
@@ -93,7 +93,7 @@ const { doorHref } = Astro.props;
     <button class="cta" id="copy-ai" type="button">AI용으로 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only">{OFFER.cta}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 검색칸에 붙여 넣어 주세요.</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only" id="m-cta">{OFFER.ctaHome}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 위 이름으로 검색해요</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
@@ -108,8 +108,8 @@ const { doorHref } = Astro.props;
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   .s1 { height: 32px; width: 60%; } .s2 { height: 240px; } .s3 { height: 160px; }
   @keyframes pulse { 50% { opacity: .5; } }
-  .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--blue-weak); color: var(--blue-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
-  .src-badge.default { background: var(--warn-bg); color: var(--warn-fg); }
+  .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--brand-weak); color: var(--brand-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
+  .src-badge.default { background: var(--warn-bg); color: var(--warn); }
   #title { font-size: 22px; margin-top: 8px; }
   .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
   #body section { margin-top: 32px; }
@@ -120,7 +120,7 @@ const { doorHref } = Astro.props;
   .crit > li:first-child { border-top: 0; }
   .ch { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .ch b { font-size: 17px; }
-  .w { flex: none; font-size: 15px; font-weight: 700; color: var(--blue-text); }
+  .w { flex: none; font-size: 15px; font-weight: 700; color: var(--brand-text); }
   .ev { list-style: none; margin: 8px 0 0; padding: 0; }
   .ev li { position: relative; padding-left: 20px; font-size: 15px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
   .ev li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
@@ -132,10 +132,10 @@ const { doorHref } = Astro.props;
   .checks li:first-child label { border-top: 0; }
   .checks input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; }
   .checks input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
-  .checks input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .checks input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .kit-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .kit-h h2 { margin: 0; }
-  .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok-fg); }
+  .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok); }
   .quote { margin: 12px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text); }
   .quote[hidden], .q-badge[hidden], .kit-src[hidden] { display: none; }
   .crit-weight { margin: 4px 0 0; color: var(--muted); }
@@ -156,7 +156,7 @@ const { doorHref } = Astro.props;
   .outline-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .outline-d[open] summary::after { transform: rotate(-135deg); }
   .outline-d { margin-top: 24px; border-top: 1px solid var(--line); }
-  .outline-d summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--blue-text); cursor: pointer; }
+  .outline-d summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--brand-text); cursor: pointer; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
   .src-top { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; }
@@ -167,7 +167,7 @@ const { doorHref } = Astro.props;
   #body .kit { margin-top: 24px; }
   #body .kit:first-of-type { margin-top: 24px; }
   .after-links { margin: 32px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
-  .review-link { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--blue-text); }
+  .review-link { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--brand-text); }
   .state { text-align: center; padding: 32px 0; }
   .reopen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; font-size: 15px; font-weight: 600; text-decoration: none; }
   .reopen[hidden] { display: none; }
@@ -178,13 +178,13 @@ const { doorHref } = Astro.props;
   .gain { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; }   /* 회색 상자 대신 흰 바탕 목록(검수 r20) */
   #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
   .lock-acts { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0 0; }
-  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--blue-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   @media (hover: hover) { .tm-textbtn:hover { text-decoration: underline; } }
   .tm-textbtn[hidden] { display: none; }
   .gain-h { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
   .gain ul { margin: 0; padding: 0; list-style: none; }
   .gain li { position: relative; padding: 8px 0 8px 24px; font-size: 15px; line-height: 1.5; }
-  .gain li::before { content: ''; position: absolute; left: 4px; top: 14px; width: 12px; height: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }   /* 검수 v4: 앱 결제 블록과 같은 체크 표시 */
+  .gain li::before { content: ''; position: absolute; left: 4px; top: 14px; width: 12px; height: 6px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }   /* 검수 v4: 앱 결제 블록과 같은 체크 표시 */
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; }
   .state .btn { margin-top: 12px; }
@@ -202,21 +202,22 @@ const { doorHref } = Astro.props;
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }
   .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
-  .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--blue-weak); color: var(--blue-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--brand-weak); color: var(--brand-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .cta:active, .copy-md:active, .btn:active { transform: scale(0.98); }
-  @media (hover: hover) { .copy-md:hover { background: var(--card-hover); } .cta:hover { filter: brightness(1.08); } }
+  @media (hover: hover) { .copy-md:hover { background: var(--pressed); } .cta:hover { filter: brightness(1.08); } }
   #locked-bar[hidden], #missing-bar[hidden] { display: none; }
-  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: #333d4b; color: #fff; font-size: 15px; text-align: center; z-index: 40; }
+  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
   .toast[hidden] { display: none; }
   .name-box { margin: 16px auto 0; max-width: 680px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; text-align: center; user-select: all; -webkit-user-select: all; }
   .name-box[hidden], .name-label[hidden] { display: none; }
-  .name-label { margin: 24px auto 0; max-width: 680px; text-align: left; color: var(--sub, #6b7684); }
+  .name-label { margin: 24px auto 0; max-width: 680px; text-align: left; color: var(--sub); }
   .name-box { cursor: pointer; }
   .toast.low { bottom: calc(120px + env(safe-area-inset-bottom)); }   /* 검수 v4 r3: 잠김 화면에선 하단 버튼 바로 위 — 약속 목록을 가리지 않게 */
 </style>
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
+  import { prepFrameLink, WEB_OFFER as OFFER } from '../domain/tossLink.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
@@ -351,15 +352,21 @@ const { doorHref } = Astro.props;
         $('locked').hidden = false; $('locked-bar').hidden = false;
         const want = pool.find((l) => l.slug === slug);
         try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }
-        // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16). §54 2회차: 하단 버튼 하나가 복사+앱 열기, 붙여 넣기 안내는 버튼 아래 줄 하나
+        // §55 G3: 앱 번들에 이 공고 준비 틀이 있으면 버튼 하나로 토스 앱 그 틀에 바로(검색·붙여넣기 0). 없으면 앱 첫 화면 + 이름 표시(§54 그대로).
         $('toast').classList.add('low');
+        const inAppPrep = new Set<string>(await fetch('/start/app-prep.json').then((x) => (x.ok ? x.json() : [])).catch(() => []));
+        const direct = inAppPrep.has(slug);
+        $<HTMLAnchorElement>('locked-bar').querySelector('a')!.href = prepFrameLink(slug, inAppPrep);
+        $('m-cta').textContent = direct ? OFFER.cta : OFFER.ctaHome;
+        $('m-hint').textContent = direct ? '토스 앱이 열리면 이 공고 준비 틀이 바로 보여요' : '공고콕 첫 화면이 열려요 · 위 이름으로 검색해요';
         const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC 클립보드는 휴대폰에 없다 — PC는 이름을 화면에 보여 준다(검수 v4 2회차 r2·r3)
         if (want) $('pc-name').textContent = `「${want.name}」`;
         const lockedCta = $('locked-bar').querySelector('a');
-        if (want && lockedCta) lockedCta.addEventListener('click', () => { if (!isPC) void copy(want.name, '공고 이름을 복사했어요').then((ok) => { if (!ok) showNameBox(want.name); }); });
+        // 바로 가는 공고는 이름을 조용히만 복사해 둔다(앱이 첫 화면으로 열려도 붙여 넣을 수 있게, 알림 없음). 첫 화면으로 가는 공고는 §54처럼 복사+알림.
+        if (want && lockedCta) lockedCta.addEventListener('click', () => { if (isPC) return; if (direct) { try { void navigator.clipboard?.writeText(want.name).catch(() => {}); } catch { /* 복사 못 해도 링크가 그 틀로 간다 */ } return; } void copy(want.name, '공고 이름을 복사했어요').then((ok) => { if (!ok) showNameBox(want.name); }); });
         // 검수 v4 3회차(r1·r3): 복사가 안 되면 돌아왔을 때 이름을 바로 고를 수 있게(user-select: all)
         function showNameBox(name: string) { const b = $('name-box'); b.textContent = name; b.hidden = false; $('name-label').hidden = false; $('name-box').onclick = () => { void copy(name, '공고 이름을 복사했어요'); }; }
-        if (want) showNameBox(want.name);   // 5회차(r1·r2·r3): 휴대폰에서도 무엇이 복사되는지 보인다
+        if (want && !direct) showNameBox(want.name);   // 5회차(r1·r2·r3): 첫 화면으로 가는 공고는 검색할 이름이 보인다 · §55: 바로 가는 공고는 이름 칸 없음
         const u = await store.get();
         const first = u.framesOpened[0];
         if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}${new URLSearchParams(location.search).get('m') === 'liberal' ? '&m=liberal' : ''}`; a.hidden = false; }

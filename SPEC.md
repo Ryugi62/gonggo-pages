@@ -725,3 +725,12 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - 검수 v4 4회차 r3: AC-54-12 부제에 공고 이름+「을」 붙이던 줄 삭제(받침 없는 이름에서 조사 오류) — 부제는 core 문장 「이 공고를 찾으면」 그대로.
 - 검수 v4 5회차(80·82·83, 막힘 0) 반영: AC-54-13 이름 칸 처음부터 보임(휴대폰) · 복사 알림 「공고 이름을 복사했어요」 한 문장 · 「무료로 연 틀 다시 보기」(앱과 같은 이름).
 - 검수 v4 6회차(83·84·82, 막힘 0) 반영: AC-54-14 순서 부제→약속 3줄→이름표+이름 칸(누르면 복사)→다시 보기.
+
+## §55 의도 설계 판 — 같은 뜻 같은 값·같은 말, 웹→앱 준비 틀 1탭 (2026-12-04)
+정본: 볼트 projects/공고콕-앱인토스-2026/SPEC-의도설계-2026-12-04 · 감사 UX-의도감사-2026-12-04. §33 「공고별 딥링크 0」·§54 「이름 복사 → 앱 검색」을 대체한다(근거: 공식 단축 링크의 onelink 꼴 실측 + SDK getTossShareLinkV1의 deep_link_value 교체, 실기기 도착은 사람 몫 1회).
+- G3 잠김 화면: 앱 번들 준비 틀 후보(`data/app-prep-slugs.json` ← `scripts/app-prep-slugs.ts`, `/start/app-prep.json`)에 있는 공고면 버튼 「토스 앱에서 이 공고 준비 틀 열기」 = core `tossOpenLink(prepFrameScheme(slug))`, 없으면 「토스 앱에서 공고콕 열기」 + 이름 칸(§54).
+- G4 토큰: Layout `:root`는 core `cssVariables('light'|'dark')` 출력 · 옛 이름(--blue·--card-hover·--ok-fg·--no-fg·--warn-fg) 0 · 화면 소스 hex 0(theme-color 메타 제외).
+- G8 홈: 하단 고정 CTA = `/start/` 「나한테 맞는 공고 3개 받기」(T1 이동 3) · 가격 암시 0 · 마감 임박 전체는 목록 아래 행.
+- G9 D-day 색: 추천 카드도 `badgeClassOfDday`(domain/freshness, badgeTone 경계).
+- 추천 풀 크기 컷: gzip ≤200KB·원본 ≤800KB(12/04 데이터 691KB).
+- 시험: tests/intentDesign.test.ts.

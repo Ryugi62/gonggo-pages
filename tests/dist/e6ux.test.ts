@@ -63,8 +63,9 @@ describe('§48 산출물', () => {
     expect(d).not.toMatch(/<p class="cq"[^>]*><span class="ck">/);
   });
   it('AC-223 필터 위치 줄 없음', () => { expect(filter).not.toContain('<nav class="crumb"'); });
-  it('AC-224 홈 CTA = 같은 조건 목록', () => {
-    expect(home).toMatch(/<a class="cta" href="\/c\/contest\/\?d=7">마감 임박 공모전 모두 보기<\/a>/);
+  it('AC-224 → §55 T1: 홈 고정 CTA = 추천(/start/), 마감 임박 전체 목록은 목록 아래 행', () => {
+    expect(home).toMatch(/<a class="cta" href="\/start\/">나한테 맞는 공고 3개 받기<\/a>/);
+    expect(home).toMatch(/<a class="row" href="\/c\/contest\/\?d=7">/);
     expect(home).toContain('마감 임박 공모전</h2>');
     const soon = [...home.matchAll(/<li data-row-deadline="[^"]*" data-group="soon"[\s\S]*?<\/li>/g)].map((m) => m[0]);
     expect(soon.length).toBeGreaterThan(0);

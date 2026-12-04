@@ -19,13 +19,13 @@ const perDay = new Map<string, number>();
 const soon = index.sorted.filter((l) => l.deadline && soonDays.has(l.deadline) && l.category === '공모전' && isGeneralAudience(l) && (perDay.set(l.deadline, (perDay.get(l.deadline) ?? 0) + 1), perDay.get(l.deadline)! <= 12));
 const hist: Record<string, number> = {};
 for (const l of listings) if (l.deadline) { const k = `${l.deadline}${deadlineTimeOf(l.deadlineTime) ? ` ${deadlineTimeOf(l.deadlineTime)}` : ''}`; hist[k] = (hist[k] ?? 0) + 1; } // 날짜(+시각)별 수 — DAY_SCRIPT가 오늘 지난 만큼 뺀다
-// §48 AC-224 — 홈 마감 임박 = 공모전·일반 대상, 하단 CTA는 같은 조건 목록(/c/contest/?d=7). /check/는 상단 링크가 맡는다
+// §55 T1 — 홈 하단 CTA = 추천(/start/, 첫 사용 과제 「내 조건 맞는 공고 → 준비 틀」 이동 3). 마감 임박 전체 목록(/c/contest/?d=7)은 목록 아래 행. /check/는 상단 링크가 맡는다
 const title = `${SITE_NAME} — 공모전·해커톤·지원사업 자격·마감·상금 정리`;
 const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 나이·학생·지역만 고르면 낼 수 있는 공고를 골라 드려요.`;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/`, inLanguage: 'ko-KR' }];
 ---
-<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/c/contest/?d=7', label: '마감 임박 공모전 모두 보기' }}>
+<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: '나한테 맞는 공고 3개 받기' }}>
   <section style="margin-top:0">
     <p class="sub" style="margin:0">지금 접수 중인 공고</p>
     <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>
@@ -33,7 +33,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 
   {/* SPEC v1.0 AC-43 — 추천·준비 틀 문 */}
   <section class="rows start-door" aria-label="맞춤 추천">
-    <a class="row" href="/start/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="40" height="40" /><span class="rt"><b>나한테 맞는 공고 3개 받기</b><span>커피 한 잔 값으로, 이번 공모전 준비를 시작해요.</span></span><Chevron /></a>
     <a class="row" href={LIBERAL_QUICK_HREF}><img class="ic" src="https://static.toss.im/3d-emojis/u1F393.png" alt="" width="40" height="40" /><span class="rt"><b>{LIBERAL_ARTS.label} 빠른 조건</b><span>{LIBERAL_SUB_SHOWN}</span></span><Chevron /></a>
     <a class="row" href="/team/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F91D.png" alt="" width="40" height="40" /><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
   </section>
@@ -41,6 +40,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   <section aria-labelledby="soon-h" style="margin-top:24px">
     <h2 id="soon-h">마감 임박 공모전</h2>
     <ListingList items={soon} group="soon" cap={5} />
+    <div class="rows"><a class="row" href="/c/contest/?d=7"><span class="rt"><b>마감 임박 공모전 모두 보기</b><span>7일 안에 마감하는 공모전</span></span><Chevron /></a></div>
   </section>
 
   <section class="rows" aria-label="포트폴리오 준비">

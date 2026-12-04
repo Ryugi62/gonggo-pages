@@ -60,7 +60,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('고정 문안: 홈 문(추천 화면 하단의 떠 있는 반복은 검수 r1·r2로 뺌), 가격 숫자 없음', () => {
     const line = '커피 한 잔 값으로, 이번 공모전 준비를 시작해요.';
     expect(src('StartPicks.astro')).not.toContain(line);
-    expect(readFileSync('src/pages/index.astro', 'utf8')).toContain(line);
+    expect(readFileSync('src/pages/index.astro', 'utf8')).not.toContain(line);   // §55: 홈도 가격 암시 0 — 추천 입구는 하단 고정 CTA 「나한테 맞는 공고 3개 받기」
     expect(line).not.toMatch(/\d/);
   });
   it('하단 고정 바는 단색 + 위 1px 선(비침 없음)', () => {
@@ -76,7 +76,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   });
   it('선택 표시 통일: 지역 칩도 연파랑 채움만(테두리 없음), 「무관」 대신 「상관없음」', () => {
     const s = src('StartConditions.astro');
-    expect(s).toMatch(/\.rchip input:checked \+ span \{[^}]*background: var\(--blue-weak\)/);
+    expect(s).toMatch(/\.rchip input:checked \+ span \{[^}]*background: var\(--brand-weak\)/);
     expect(s).not.toMatch(/\.rchip input:checked \+ span \{[^}]*box-shadow/);
     expect(s).toContain("f === '무관' ? '상관없음' : f");
   });
@@ -98,7 +98,7 @@ describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
     expect(frame()).not.toContain('틀은 토스 앱에서 볼 수 있어요');
     // §54부터 부제는 core subscriptionOffer('web').headline — 「찾으면」 안내(앱 첫 화면으로 감)는 그대로 지킨다
     expect(frame()).toContain('{OFFER.headline}');
-    expect(subscriptionOffer('web').headline).toContain('토스 앱 공고콕에서 이 공고를 찾으면');
+    expect(subscriptionOffer('web').headline).toContain('토스 앱 공고콕에서 구독하면');
   });
 });
 
@@ -203,7 +203,7 @@ describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => 
 describe('§50 14회차 — 13회차 검수 반영', () => {
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
   it('점검표 체크 칸에 항목 이름(화면 읽기 도구가 「on」으로 읽지 않게)', () => { expect(frame()).toContain("input.setAttribute('aria-label', t)"); });
-  it('출처 배지는 자격 배지(초록)와 다른 색', () => { expect(frame()).toMatch(/\.src-badge \{[^}]*background: var\(--blue-weak\)/); });
+  it('출처 배지는 자격 배지(초록)와 다른 색', () => { expect(frame()).toMatch(/\.src-badge \{[^}]*background: var\(--brand-weak\)/); });
   it('잠김 화면 보조 행동은 세로 정렬', () => { expect(frame()).toMatch(/\.lock-acts \{[^}]*flex-direction: column/); });
 });
 
