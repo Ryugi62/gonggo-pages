@@ -52,11 +52,22 @@ describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
 describe('§54 검수 v4 2회차(r1 72·r2 77·r3 69) 반영', () => {
   it('붙여 넣기 안내는 한 문장(PASTE_HINT) — 알림과 버튼 아래 줄이 같은 말, 「공고콕 검색칸」', () => {
     expect(src).toMatch(/const PASTE_HINT = '[^']*공고콕 검색칸[^']*'/);
-    expect((src.match(/PASTE_HINT/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect((src.match(/PASTE_HINT/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    expect(src).toContain('공고콕 첫 화면이 열려요 · 검색칸에 붙여 넣어 주세요.');   // 3회차 r1·r2: 한 줄에 「공고콕」 한 번
   });
   it('PC는 복사 대신 휴대폰에서 찾을 공고 이름을 화면에 보여 주고, 버튼은 「휴대폰 토스 앱으로 열기」', () => {
     expect(src).toContain('휴대폰 토스 앱으로 열기');
     expect(src).toContain('id="pc-name"');
     expect(src).toMatch(/if \(!isPC\) void copy\(/);
+  });
+});
+
+describe('§54 검수 v4 3회차(r1 71·r2 73·r3 78) 반영', () => {
+  it('복사가 실패하면 공고 이름을 고를 수 있는 칸으로 보여 준다(웹을 떠난 뒤 알림만 뜨지 않게)', () => {
+    expect(src).toContain('id="name-box"');
+    expect(src).toMatch(/if \(!ok\) showNameBox\(/);
+  });
+  it('부제와 「연 틀 다시 보기」가 같은 말을 두 번 하지 않는다', () => {
+    expect(src).not.toContain('이미 연 틀은 언제든 다시 볼 수 있어요');
   });
 });
