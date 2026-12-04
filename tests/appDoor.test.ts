@@ -6,9 +6,9 @@ import { countAppCardClicks, countAppCardBySurface, surfaceOf, countLandings } f
 // SPEC §33 AC-126~129
 describe('AC-126 문 appDoor', () => {
   const d = appDoor();
-  it('href는 첫 화면 공식 링크, 문구는 「토스에서 공고콕 써보기」', () => {
+  it('href는 첫 화면 공식 링크, 문구는 「토스 앱에서 공고콕 열기」', () => {
     expect(d.href).toBe(TOSS_MINIAPP_URL);
-    expect(d.label).toBe('토스에서 공고콕 써보기');
+    expect(d.label).toBe('토스 앱에서 공고콕 열기');
   });
   it('토스 로고·제휴·공식·인증 표현 0, 딥링크 없음', () => {
     const all = JSON.stringify(d);

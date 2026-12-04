@@ -98,7 +98,7 @@ describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
     expect(frame()).not.toContain('틀은 토스 앱에서 볼 수 있어요');
     // §54부터 부제는 core subscriptionOffer('web').headline — 「찾으면」 안내(앱 첫 화면으로 감)는 그대로 지킨다
     expect(frame()).toContain('{OFFER.headline}');
-    expect(subscriptionOffer('web').headline).toContain('토스 앱 공고콕에서 구독하면');
+    expect(subscriptionOffer('web').headline).toBe('구독하면 모든 공고의 준비 틀이 열려요');   // §55 2회차: 두 문 같은 약속(core PROMISE_HEADLINE)
   });
 });
 

@@ -177,7 +177,7 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
     expect(s).toMatch(/hasQ \? '원문 인용'/);
   });
   it('AI용 복사 이름·토스트·두 복사의 차이 한 줄', () => {
-    expect(s).toContain('AI용으로 복사하기');
+    expect(s).toContain('FRAME_COPY_LABEL.secondary');   // §55 2회차: 두 문 같은 글자(core)
     expect(s).not.toContain('내 AI로 가져가기');
     expect(s).toContain('ChatGPT·Gemini 대화창에 붙여 넣어 보세요');
     expect(s).toContain('목차·점검표만 복사했어요');

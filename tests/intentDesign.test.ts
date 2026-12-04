@@ -88,3 +88,25 @@ describe('§55 G9 D-day 색 한 규칙 — 목록·상세·추천이 같은 경�
     expect(s).not.toMatch(/\/\^D-\(day\|\[0-7\]\)\$\//);
   });
 });
+
+describe('§55 2회차 — 검수 1회차(68·65·77) 공통 지적', () => {
+  it('잠김 화면에 어느 공고인지 이름 한 줄(r1·r2) — 스크립트가 채운다', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toContain('id="lock-name"');
+    expect(s).toMatch(/\$\('lock-name'\)\.textContent = want\.name/);
+  });
+  it('틀 복사 버튼 한 쌍 — 앱과 같은 글자·같은 순서(왼쪽 보조 AI 점검, 오른쪽 주 틀 복사, r3)', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toContain('FRAME_COPY_LABEL.secondary');
+    expect(s).toContain('FRAME_COPY_LABEL.primary');
+    expect(s.indexOf('FRAME_COPY_LABEL.secondary')).toBeLessThan(s.indexOf('FRAME_COPY_LABEL.primary'));
+    expect(s).not.toContain('AI용으로 복사하기');
+  });
+  it('홈 첫 화면은 마감 임박 목록이 먼저 — 다른 길(문과 빠른 조건·팀원)은 목록 뒤(r1·r2: 같은 과업 두 입구)', () => {
+    const home = read('src/pages/index.astro');
+    expect(home.indexOf('id="soon-h"')).toBeLessThan(home.indexOf('start-door'));
+  });
+  it('앱 문 글자는 core ctaHome 「토스 앱에서 공고콕 열기」 한 가지(r3)', () => {
+    expect(read('src/domain/tossLink.ts')).toMatch(/label: WEB_OFFER\.ctaHome/);
+  });
+});

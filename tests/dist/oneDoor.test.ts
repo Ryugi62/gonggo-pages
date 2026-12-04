@@ -26,7 +26,7 @@ describe('AC-126 열린 상세 전부 문 1개', () => {
       expect(a[0], f).toContain('rel="noopener"');
       expect(a[0], f).toContain('ping="/intent/app-card"');
       expect(a[0], f).toContain('data-intent="/intent/app-card"');
-      expect(h, f).toContain('토스에서 공고콕 써보기');
+      expect(h, f).toContain('토스 앱에서 공고콕 열기');
       n++;
     }
     console.log(`열린 상세 문 링크 ${n}/${open.length}`);
@@ -85,7 +85,7 @@ describe('AC-130 가격 숨김', () => {
   }, 240_000);
   it('/pro/는 200(파일 있음) · 앱 문 1개 · 폼·표·스크립트 0', () => {
     const h = read('dist/pro/index.html');
-    expect(h).toContain('토스에서 공고콕 써보기');
+    expect(h).toContain('토스 앱에서 공고콕 열기');
     expect(h).not.toMatch(/<form|<table|<input|id="pro"|api\/pro-request/);
     expect(h).not.toMatch(/<script(?![^>]*(application\/ld\+json|is:inline))[^>]*src=/);
   });

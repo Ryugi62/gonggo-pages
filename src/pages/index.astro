@@ -31,17 +31,19 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>
   </section>
 
-  {/* SPEC v1.0 AC-43 — 추천·준비 틀 문 */}
-  <section class="rows start-door" aria-label="맞춤 추천">
-    <a class="row" href={LIBERAL_QUICK_HREF}><img class="ic" src="https://static.toss.im/3d-emojis/u1F393.png" alt="" width="40" height="40" /><span class="rt"><b>{LIBERAL_ARTS.label} 빠른 조건</b><span>{LIBERAL_SUB_SHOWN}</span></span><Chevron /></a>
-    <a class="row" href="/team/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F91D.png" alt="" width="40" height="40" /><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
-  </section>
 
   <section aria-labelledby="soon-h" style="margin-top:24px">
     <h2 id="soon-h">마감 임박 공모전</h2>
     <ListingList items={soon} group="soon" cap={5} />
     <div class="rows"><a class="row" href="/c/contest/?d=7"><span class="rt"><b>마감 임박 공모전 모두 보기</b><span>7일 안에 마감하는 공모전</span></span><Chevron /></a></div>
   </section>
+
+  {/* SPEC v1.0 AC-43 — 다른 길(§55 2회차: 첫 화면은 마감 임박 목록, 추천은 고정 버튼 하나) */}
+  <section class="rows start-door" aria-label="맞춤 추천">
+    <a class="row" href={LIBERAL_QUICK_HREF}><img class="ic" src="https://static.toss.im/3d-emojis/u1F393.png" alt="" width="40" height="40" /><span class="rt"><b>{LIBERAL_ARTS.label} 빠른 조건</b><span>{LIBERAL_SUB_SHOWN}</span></span><Chevron /></a>
+    <a class="row" href="/team/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F91D.png" alt="" width="40" height="40" /><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
+  </section>
+
 
   <section class="rows" aria-label="포트폴리오 준비">
     <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>

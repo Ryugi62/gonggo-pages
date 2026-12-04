@@ -65,7 +65,7 @@ describe('AC-100·106 토스 앱 링크 — 앱에 있는 공고는 딥링크, �
     const cta = h.match(/<a\b[^>]*class="cta"[^>]*>[^<]*/)![0];
     expect(cta).toContain('원문 공고 보기'); // SPEC §34: read 하단 CTA = 원문, 문은 본문 행 1개
     expect(minionAnchors(h).length).toBe(1);
-    expect(h).toContain('토스에서 공고콕 써보기');
+    expect(h).toContain('토스 앱에서 공고콕 열기');
   });
 });
 

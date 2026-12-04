@@ -35,7 +35,7 @@ export const APP_DOOR_PING = '/intent/app-card';
 export function appDoor() {
   return {
     href: TOSS_MINIAPP_URL,
-    label: '토스에서 공고콕 써보기',
+    label: WEB_OFFER.ctaHome, // §55 2회차: 앱 문 글자 한 가지(core)
     sub: '마감 임박 공고를 앱에서도 봐요',
     pcNote: '휴대폰의 토스 앱에서 열려요',
     ping: APP_DOOR_PING,
