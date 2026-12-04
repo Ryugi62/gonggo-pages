@@ -31,3 +31,20 @@ describe('§54 구독 잠김 화면', () => {
     expect([o.headline, ...o.benefits, o.cta].join(' ')).not.toMatch(/\d[\d,]*\s*원|₩/);
   });
 });
+
+describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
+  it('버튼 한 번에 이름 복사 + 토스 앱 열기 — 잠김 바 링크 클릭이 공고 이름을 복사한다', () => {
+    expect(src).toMatch(/lockedCta\.addEventListener\('click'/);
+    expect(subscriptionOffer('web').cta).toBe('이름 복사하고 토스 앱 열기');
+  });
+  it('휴대폰에서도 도착 안내 줄이 보인다(PC 전용 숨김 없음) — 앱 첫 화면 검색 → 상세 「이 공고 준비 틀 보기」', () => {
+    expect(src).not.toMatch(/#locked-bar \.pc-note \{ display: none;/);
+    expect(src).toContain('공고콕 첫 화면이 열려요');
+  });
+  it('약속 3줄은 체크 표시(앱 결제 블록과 같은 모양)', () => {
+    expect(src).toMatch(/\.gain li::before \{[^}]*rotate\(-45deg\)/);
+  });
+  it('잠김 화면 복사 알림은 하단 버튼 바로 위(약속 목록을 가리지 않게)', () => {
+    expect(src).toMatch(/\.toast\.low \{/);
+  });
+});

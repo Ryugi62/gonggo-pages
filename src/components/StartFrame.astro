@@ -91,7 +91,7 @@ const { doorHref } = Astro.props;
     <button class="cta" id="copy-ai" type="button">AI용으로 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}>{OFFER.cta}</a><p class="pc-note small">휴대폰의 토스 앱에서 열려요</p></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}>{OFFER.cta}</a><p class="pc-note small"><span class="m-only">공고콕 첫 화면이 열려요 · 검색에 이름을 붙여 넣어 찾아요</span><span class="pc-only">휴대폰의 토스 앱에서 열려요</span></p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
@@ -169,8 +169,9 @@ const { doorHref } = Astro.props;
   .state { text-align: center; padding: 32px 0; }
   .reopen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; font-size: 15px; font-weight: 600; text-decoration: none; }
   .reopen[hidden] { display: none; }
-  #locked-bar .pc-note { display: none; text-align: center; max-width: 680px; margin: 8px auto 0; }
-  @media (hover: hover) and (pointer: fine) { #locked-bar .pc-note { display: block; } }
+  #locked-bar .pc-note { display: block; text-align: center; max-width: 680px; margin: 8px auto 0; }
+  #locked-bar .pc-only { display: none; }
+  @media (hover: hover) and (pointer: fine) { #locked-bar .pc-only { display: inline; } #locked-bar .m-only { display: none; } }   /* 검수 v4: 휴대폰에서도 도착 안내(r2·r3) */
   .gain { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; }   /* 회색 상자 대신 흰 바탕 목록(검수 r20) */
   #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
   .lock-acts { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0 0; }
@@ -180,7 +181,7 @@ const { doorHref } = Astro.props;
   .gain-h { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
   .gain ul { margin: 0; padding: 0; list-style: none; }
   .gain li { position: relative; padding: 8px 0 8px 24px; font-size: 15px; line-height: 1.5; }
-  .gain li::before { content: ''; position: absolute; left: 4px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  .gain li::before { content: ''; position: absolute; left: 4px; top: 14px; width: 12px; height: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }   /* 검수 v4: 앱 결제 블록과 같은 체크 표시 */
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; }
   .state .btn { margin-top: 12px; }
@@ -204,6 +205,7 @@ const { doorHref } = Astro.props;
   #locked-bar[hidden], #missing-bar[hidden] { display: none; }
   .toast { position: fixed; left: 20px; right: 20px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: #333d4b; color: #fff; font-size: 15px; text-align: center; z-index: 40; }
   .toast[hidden] { display: none; }
+  .toast.low { bottom: calc(120px + env(safe-area-inset-bottom)); }   /* 검수 v4 r3: 잠김 화면에선 하단 버튼 바로 위 — 약속 목록을 가리지 않게 */
 </style>
 
 <script>
@@ -345,6 +347,10 @@ const { doorHref } = Astro.props;
         try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }
         // 공용 앱 링크는 공고별로 열리지 않아 — 이름을 복사해 앱에서 바로 찾게(검수 r16)
         if (want) $('copy-name').onclick = () => copy(want.name, '공고 이름을 복사했어요. 토스 앱에서 붙여 넣어 찾아보세요.');
+        $('toast').classList.add('low');
+        // 검수 v4(r1·r3 막힘): 버튼 한 번에 이름 복사 + 토스 앱 열기 — 기본 이동(새 탭)은 막지 않는다
+        const lockedCta = $('locked-bar').querySelector('a');
+        if (want && lockedCta) lockedCta.addEventListener('click', () => { void copy(want.name, '공고 이름을 복사했어요. 토스 앱 검색에 붙여 넣어 주세요.'); });
         else $('copy-name').hidden = true;
         const u = await store.get();
         const first = u.framesOpened[0];
