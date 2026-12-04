@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { APP_HOME_LINK, cssVariables, subscriptionOffer } from '@gonggokok/core';
-import { TOSS_MINIAPP_URL, prepFrameLink } from '../src/domain/tossLink.ts';
+import { TOSS_MINIAPP_URL, prepFrameLink, appDoorFor, appDoor, LOCK_SUB_NO_PREP } from '../src/domain/tossLink.ts';
 import { badgeClassOfDday } from '../src/domain/freshness.ts';
 
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -200,5 +200,21 @@ describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
     expect(read('src/pages/index.astro')).toContain('PICKS_ENTRY_LABEL');
     expect(read('src/components/StartFrame.astro')).toContain('토스 앱에서 구독하면 이 공고 준비 틀이 바로 열려요');
     expect(read('src/components/StartPicks.astro')).not.toContain("'잠긴 틀 보기'");
+  });
+});
+
+describe('§55 7회차 — 검수 6회차 r1·r2', () => {
+  it('앱에 틀이 없는 공고의 잠김 부제는 지킬 수 있는 말(모든 공고 약속 대신)', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toMatch(/if \(!prepDirect\) \$\('lock-sub'\)\.textContent = direct \? LOCK_SUB_NO_PREP\.detail : LOCK_SUB_NO_PREP\.home;/);
+    expect(LOCK_SUB_NO_PREP.home).not.toContain('모든 공고');
+  });
+  it('웹 공고 상세 앱 문 = 공고별(틀 → 상세 → 첫 화면), 상세 페이지가 slug를 넘긴다', () => {
+    const p = appDoorFor('a', new Set(['a']), new Set(['a']));
+    expect(new URL(p.href).searchParams.get('deep_link_value')).toBe('intoss://gonggokok/prep-frame.html?slug=a');
+    const d = appDoorFor('b', new Set(), new Set(['b']));
+    expect(new URL(d.href).searchParams.get('deep_link_value')).toBe('intoss://gonggokok/p/b.html');
+    expect(appDoorFor('c', new Set(), new Set()).href).toBe(appDoor().href);
+    expect(read('src/pages/g/[slug].astro')).toContain('<TossMiniappLink slug={l.slug} />');
   });
 });

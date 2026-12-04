@@ -47,6 +47,17 @@ export function appDoor() {
 }
 
 /** §55 G1·G3 — 잠김 화면 버튼: 앱 번들에 이 공고 준비 틀이 있으면 토스 앱 그 틀로 바로(onelink deep_link_value), 없으면 앱 첫 화면. */
+/** §55 7회차(검수 6회차 r1 심각도 3): 앱에 이 공고 준비 틀이 없을 때 잠김 화면 부제 — 「모든 공고의 준비 틀이 열려요」는 이 공고에선 지킬 수 없는 약속이다. */
+export const LOCK_SUB_NO_PREP = { detail: '이 공고 준비 틀은 아직 앱에 없어요. 앱에서 이 공고 정보는 바로 볼 수 있어요', home: '이 공고 준비 틀은 아직 앱에 없어요. 앱에서 다른 공고 준비 틀을 볼 수 있어요' } as const;
+
+/** §55 7회차(검수 6회차 r2): 공고 하나의 앱 문 — 준비 틀이 앱에 있으면 그 틀, 상세만 있으면 그 공고, 없으면 appDoor() 그대로. */
+export function appDoorFor(slug: string, inAppPrep: ReadonlySet<string>, inAppDetail: ReadonlySet<string>) {
+  const base = appDoor();
+  if (inAppPrep.has(slug)) return { ...base, href: prepFrameLink(slug, inAppPrep), label: WEB_OFFER.cta, sub: '토스 앱에서 이 공고 준비 틀이 바로 열려요' } as const;
+  if (inAppDetail.has(slug)) return { ...base, href: prepFrameLink(slug, new Set(), {}, inAppDetail), label: WEB_OFFER.ctaDetail, sub: '토스 앱에서 이 공고가 바로 열려요' } as const;
+  return base;
+}
+
 export function prepFrameLink(slug: string, inAppPrep: ReadonlySet<string>, carry: PrepCarry = {}, inAppDetail: ReadonlySet<string> = new Set()): string {
   // §55 4회차: 웹 답 중 같은 뜻 2개(주당 시간·온라인/대면)를 앱으로(검수 3회차 r1·r3) · 준비 틀이 없어도 앱에 상세가 있으면 그 공고로(검수 4회차 r1)
   const scheme = inAppPrep.has(slug) ? prepFrameScheme(slug, carry) : inAppDetail.has(slug) ? appDetailScheme(slug) : null;

@@ -143,7 +143,7 @@ import { PICKS_ENTRY_LABEL } from '@gonggokok/core';
   {/* §45 AC-202 — 문(토스)+읽는 법은 핵심 정보·비슷한 공고 뒤 맨 아래 */}
   <section class="rows door" aria-label="더 보기">
     <a class="row" href="/start/"><span class="rt"><b>{PICKS_ENTRY_LABEL}</b><span>조건 5개만 고르면 준비 틀까지 드려요</span></span><Chevron /></a>
-    <TossMiniappLink />
+    <TossMiniappLink slug={l.slug} />
     {readCard && (
       <a class="row" href={`/g/${l.slug}/read/`}>
         <span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>공고가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span>
