@@ -77,3 +77,6 @@ describe('§54 검수 v4 4회차 r3: 조사 오류', () => {
     expect(src).not.toMatch(/」을 찾으면/);
   });
 });
+describe('§54 검수 v4 4회차: PC 안내 조사', () => {
+  it('PC 안내도 이름 뒤에 조사를 붙이지 않는다', () => { expect(src).not.toMatch(/<\/b>를 검색해요/); });
+});

@@ -92,7 +92,7 @@ const { doorHref } = Astro.props;
     <button class="cta" id="copy-ai" type="button">AI용으로 복사하기</button>
   </div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only">{OFFER.cta}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 검색칸에 붙여 넣어 주세요.</span><span class="pc-only">휴대폰 토스 앱 공고콕에서 <b id="pc-name">이 공고</b>를 검색해요</span></p></div>
+<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only">{OFFER.cta}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 검색칸에 붙여 넣어 주세요.</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
