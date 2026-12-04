@@ -39,7 +39,7 @@ describe('§55 G1·G3 웹 → 앱 준비 틀 공고별 링크', () => {
 describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () => {
   const home = read('src/pages/index.astro');
   it('홈 하단 고정 CTA = /start/ 「나한테 맞는 공고 3개 받기」(한 화면 한 주 행동)', () => {
-    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: '나한테 맞는 공고 3개 받기' \}\}/);
+    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: PICKS_ENTRY_LABEL \}\}/); // 6회차: core 한 말
   });
   it('같은 행동 두 번 금지 — 홈 본문에 /start/ 행이 CTA와 겹치지 않는다 · 가격 암시(커피 한 잔) 0', () => {
     expect(home).not.toContain('<a class="row" href="/start/">');
@@ -187,5 +187,18 @@ describe('§55 5회차 — 검수 4회차 r1·r3', () => {
     expect([...AUTO_ADVANCE_STEPS].sort()).toEqual(['field', 'hours']);
     const s = read('src/components/StartConditions.astro');
     expect(s).toMatch(/AUTO_ADVANCE_STEPS\.has\(step\)\) setTimeout/);
+  });
+});
+
+describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
+  it('자동 넘김 질문은 안 골랐을 때 「다음」 대신 안내 한 줄', () => {
+    const s = read('src/components/StartConditions.astro');
+    expect(s).toContain('id="auto-hint"');
+    expect(s).toMatch(/btn\.hidden = auto; \$\('auto-hint'\)\.hidden = !auto;/);
+  });
+  it('추천 입구 = core PICKS_ENTRY_LABEL · 잠김 힌트는 도착 화면 그대로(구독하면 열린다) · 추천 카드 「잠긴」 말 0', () => {
+    expect(read('src/pages/index.astro')).toContain('PICKS_ENTRY_LABEL');
+    expect(read('src/components/StartFrame.astro')).toContain('토스 앱에서 구독하면 이 공고 준비 틀이 바로 열려요');
+    expect(read('src/components/StartPicks.astro')).not.toContain("'잠긴 틀 보기'");
   });
 });

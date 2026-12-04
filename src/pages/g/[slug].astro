@@ -63,6 +63,7 @@ const jsonLd = [
   },
   ...(faq.length ? [faqJsonLd(faq)] : []),
 ];
+import { PICKS_ENTRY_LABEL } from '@gonggokok/core';
 ---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={closed}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={`/c/${catSlug}/`}>{l.category}</a></nav>
@@ -141,7 +142,7 @@ const jsonLd = [
 
   {/* §45 AC-202 — 문(토스)+읽는 법은 핵심 정보·비슷한 공고 뒤 맨 아래 */}
   <section class="rows door" aria-label="더 보기">
-    <a class="row" href="/start/"><span class="rt"><b>나한테 맞는 공고 3개 받기</b><span>조건 5개만 고르면 준비 틀까지 드려요</span></span><Chevron /></a>
+    <a class="row" href="/start/"><span class="rt"><b>{PICKS_ENTRY_LABEL}</b><span>조건 5개만 고르면 준비 틀까지 드려요</span></span><Chevron /></a>
     <TossMiniappLink />
     {readCard && (
       <a class="row" href={`/g/${l.slug}/read/`}>

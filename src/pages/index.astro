@@ -2,6 +2,7 @@
 import { LIBERAL_ARTS } from '../application/startFlow.ts';
 import { LIBERAL_QUICK_HREF, LIBERAL_SUB_SHOWN } from '../application/quickStart.ts';
 import Layout from '../layouts/Layout.astro';
+import { PICKS_ENTRY_LABEL } from '@gonggokok/core';
 import ListingList from '../components/ListingList.astro';
 import TossMiniappLink from '../components/TossMiniappLink.astro';
 import Chevron from '../components/Chevron.astro';
@@ -25,7 +26,7 @@ const description = `지금 접수 중인 공모전·해커톤·지원사업 ${l
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/`, inLanguage: 'ko-KR' }];
 ---
-<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: '나한테 맞는 공고 3개 받기' }}>
+<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: PICKS_ENTRY_LABEL }}>
   <section style="margin-top:0">
     <p class="sub" style="margin:0">지금 접수 중인 공고</p>
     <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>

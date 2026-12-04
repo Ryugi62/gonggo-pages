@@ -52,7 +52,7 @@ describe('§50 검수 3회차 반영 규칙', () => {
 describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('「토스 앱에서 틀 보기」 라벨은 앱 문 링크로 바로 간다(이름=결과)', () => {
     const s = src('StartPicks.astro');
-    expect(s).toContain("fr.textContent = '잠긴 틀 보기'");   // 13회차: 무료 소진 뒤는 잠김 화면(이름 복사·앱 안내)을 거친다 — 이름=결과
+    expect(s).toContain("fr.textContent = '구독하고 준비 틀 보기'");   // 13회차: 무료 소진 뒤는 잠김 화면(이름 복사·앱 안내)을 거친다 — 이름=결과
   });
   it('추천 요약 줄(#toc)과 카드 중복 없음 — 카드 하나로', () => {
     expect(src('StartPicks.astro')).not.toContain('id="toc"');

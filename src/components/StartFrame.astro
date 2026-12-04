@@ -371,7 +371,7 @@ const { doorHref } = Astro.props;
         const lockHref = prepFrameLink(slug, inAppPrep, carry, inAppDetail);
         $<HTMLAnchorElement>('locked-bar').querySelector('a')!.href = lockHref;   // §55 4회차: 웹 답 2개를 앱 조건 빈 칸으로
         $('m-cta').textContent = prepDirect ? OFFER.cta : direct ? OFFER.ctaDetail : OFFER.ctaHome;
-        $('m-hint').textContent = prepDirect ? '토스 앱이 열리면 이 공고 준비 틀이 바로 보여요' : direct ? '토스 앱이 열리면 이 공고가 바로 보여요' : '공고콕 첫 화면이 열려요 · 위 이름으로 검색해요';
+        $('m-hint').textContent = prepDirect ? '토스 앱에서 구독하면 이 공고 준비 틀이 바로 열려요' : direct ? '토스 앱이 열리면 이 공고가 바로 보여요' : '공고콕 첫 화면이 열려요 · 위 이름으로 검색해요';
         const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC 클립보드는 휴대폰에 없다 — PC는 이름을 화면에 보여 준다(검수 v4 2회차 r2·r3)
         if (want) $('pc-name').textContent = `「${want.name}」`;
         if (isPC) { $('lock-qr-img').innerHTML = qrSvg(lockHref); $('lock-qr').hidden = false; $('locked-bar').hidden = true; }   // §55 4회차(r1·r2·r3): PC는 같은 링크 QR — 폰 카메라 1번 · PC에서 눌러도 폰이 안 열리는 버튼·같은 안내 두 번은 없앤다(4회차 r2)
