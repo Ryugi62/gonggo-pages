@@ -21,7 +21,7 @@ describe('§55 G1·G3 웹 → 앱 준비 틀 공고별 링크', () => {
   it('앱 첫 화면 링크는 core 한 곳', () => { expect(TOSS_MINIAPP_URL).toBe(APP_HOME_LINK); });
   it('잠김 화면: 공고별 링크·버튼 문구(core cta/ctaHome)를 쓰고, 앱 목록은 /start/app-prep.json에서', () => {
     const s = read('src/components/StartFrame.astro');
-    expect(s).toContain("fetch('/start/app-prep.json')");
+    expect(s).toContain("getSet('/start/app-prep.json')");
     expect(s).toContain('prepFrameLink(');
     expect(s).toContain('OFFER.ctaHome');
     expect(s).not.toContain('검색칸에 붙여 넣어 주세요');
@@ -126,13 +126,13 @@ describe('§55 4회차 — 검수 3회차(r1 74) 지적', () => {
     expect(u.searchParams.get('deep_link_value')).toBe('intoss://gonggokok/prep-frame.html?slug=abc-1&h=mid&p=online');
     const s = read('src/components/StartFrame.astro');
     expect(s).toMatch(/carryFromWeb\(JSON\.parse\(localStorage\.getItem\('gk_start'\)/);
-    expect(s).toContain('prepFrameLink(slug, inAppPrep, carry)');
+    expect(s).toContain('prepFrameLink(slug, inAppPrep, carry, inAppDetail)');
   });
   it('혜택 목록 머리 = core BENEFITS_HEADING(앱과 같은 말, r2·r3) · 보조 복사 버튼 = 회색(앱과 같은 색, r2·r3)', () => {
     const s = read('src/components/StartFrame.astro');
     expect(s).toContain('<p class="gain-h">{BENEFITS_HEADING}</p>');
     expect(s).not.toContain('구독하면 열리는 것');
-    expect(s).toMatch(/\.copy-md \{[^}]*background: var\(--card\); color: var\(--text\);/);
+    expect(s).toMatch(/\.copy-md \{[^}]*background: var\(--card\); color: var\(--sub\);[^}]*font-weight: 600;/); // 4회차 r2: 앱 회색 보조 버튼 글자와 같게
   });
   it('잠김 화면은 앱 잠긴 틀과 같은 왼쪽 정렬(같은 상태 한 배치, r1)', () => {
     const s = read('src/components/StartFrame.astro');
@@ -152,6 +152,31 @@ describe('§55 4회차 — PC 잠김 QR(r1·r2·r3)', () => {
   it('잠김 화면: PC에서만 QR 칸을 채운다(같은 href)', () => {
     const s = read('src/components/StartFrame.astro');
     expect(s).toContain('id="lock-qr"');
-    expect(s).toMatch(/if \(isPC\) \{ \$\('lock-qr-img'\)\.innerHTML = qrSvg\(lockHref\); \$\('lock-qr'\)\.hidden = false; \}/);
+    expect(s).toMatch(/if \(isPC\) \{ \$\('lock-qr-img'\)\.innerHTML = qrSvg\(lockHref\); \$\('lock-qr'\)\.hidden = false; \$\('locked-bar'\)\.hidden = true; \}/);
+  });
+});
+
+describe('§55 4회차 — 검수 4회차 r1', () => {
+  it('준비 틀이 없어도 앱에 상세가 있는 공고 → 앱 그 공고 상세(onelink p/<slug>.html) · 둘 다 없으면 앱 첫 화면', () => {
+    const u = new URL(prepFrameLink('d-1', new Set(), {}, new Set(['d-1'])));
+    expect(u.searchParams.get('deep_link_value')).toBe('intoss://gonggokok/p/d-1.html');
+    expect(prepFrameLink('z-1', new Set(), {}, new Set(['d-1']))).toBe(APP_HOME_LINK);
+    expect(subscriptionOffer('web').ctaDetail).toBe('토스 앱에서 이 공고 열기');
+  });
+  it('잠김 화면은 앱 상세 목록을 /start/app-detail.json에서 받고(준비 틀 공고 빼고), 버튼 글자 3갈래', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toContain("getSet('/start/app-detail.json')");
+    expect(s).toContain('OFFER.ctaDetail');
+    const ep = read('src/pages/start/app-detail.json.ts');
+    expect(ep).toContain('app-slugs.json');
+    expect(ep).toContain('!inPrep.has(s)');
+  });
+});
+
+describe('§55 4회차 — 검수 4회차 r2', () => {
+  it('혜택 3줄 체크 = 연파랑 원 안 체크(앱과 한 모양)', () => {
+    const s = read('src/components/StartFrame.astro');
+    expect(s).toMatch(/\.gain li::before \{[^}]*border-radius: 50%; background: var\(--brand-weak\);/);
+    expect(s).toMatch(/\.gain li::after \{/);
   });
 });

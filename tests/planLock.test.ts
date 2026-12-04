@@ -43,7 +43,7 @@ describe('§54 검수 v4 1회차(r1 63·r3 64 막힘) 반영', () => {
     expect(src).toContain('공고콕 첫 화면이 열려요');
   });
   it('약속 3줄은 체크 표시(앱 결제 블록과 같은 모양)', () => {
-    expect(src).toMatch(/\.gain li::before \{[^}]*rotate\(-45deg\)/);
+    expect(src).toMatch(/\.gain li::after \{[^}]*rotate\(-45deg\)/); // §55 4회차: 원 안 체크(::before 원 + ::after 체크)
   });
   it('잠김 화면 복사 알림은 하단 버튼 바로 위(약속 목록을 가리지 않게)', () => {
     expect(src).toMatch(/\.toast\.low \{/);

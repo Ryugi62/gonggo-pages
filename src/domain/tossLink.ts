@@ -1,4 +1,4 @@
-import { APP_HOME_LINK, carryFromWeb, prepFrameScheme, type PrepCarry, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
+import { APP_HOME_LINK, appDetailScheme, carryFromWeb, prepFrameScheme, type PrepCarry, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
 
 /** §55 4회차: 웹 답 → 앱 조건 2개(core 한 곳) — 화면 스크립트는 domain만 가져온다. */
 export { carryFromWeb };
@@ -47,8 +47,9 @@ export function appDoor() {
 }
 
 /** §55 G1·G3 — 잠김 화면 버튼: 앱 번들에 이 공고 준비 틀이 있으면 토스 앱 그 틀로 바로(onelink deep_link_value), 없으면 앱 첫 화면. */
-export function prepFrameLink(slug: string, inAppPrep: ReadonlySet<string>, carry: PrepCarry = {}): string {
-  const scheme = inAppPrep.has(slug) ? prepFrameScheme(slug, carry) : null; // §55 4회차: 웹 답 중 같은 뜻 2개(주당 시간·온라인/대면)를 앱으로(검수 3회차 r1·r3)
+export function prepFrameLink(slug: string, inAppPrep: ReadonlySet<string>, carry: PrepCarry = {}, inAppDetail: ReadonlySet<string> = new Set()): string {
+  // §55 4회차: 웹 답 중 같은 뜻 2개(주당 시간·온라인/대면)를 앱으로(검수 3회차 r1·r3) · 준비 틀이 없어도 앱에 상세가 있으면 그 공고로(검수 4회차 r1)
+  const scheme = inAppPrep.has(slug) ? prepFrameScheme(slug, carry) : inAppDetail.has(slug) ? appDetailScheme(slug) : null;
   return scheme ? tossOpenLink(scheme) : APP_HOME_LINK;
 }
 
