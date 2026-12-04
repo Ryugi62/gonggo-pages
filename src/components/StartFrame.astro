@@ -62,14 +62,15 @@ const { doorHref } = Astro.props;
     <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
     <p class="sub" id="lock-sub">{OFFER.headline}.</p>
-    <p class="lock-acts"><a class="reopen" id="reopen" hidden>무료로 연 틀 다시 보기</a></p>
-    <p class="name-box" id="name-box" hidden></p>
     <div class="gain">
       <p class="gain-h">토스 앱 공고콕 구독하면</p>
       <ul>
         {OFFER.benefits.map((b) => <li>{b}</li>)}
       </ul>
     </div>
+    <p class="name-label small" id="name-label" hidden>토스 앱에서 검색할 이름 · 누르면 복사돼요</p>
+    <p class="name-box" id="name-box" hidden></p>
+    <p class="lock-acts"><a class="reopen" id="reopen" hidden>무료로 연 틀 다시 보기</a></p>
   </section>
 
   <section id="missing" class="state" hidden>
@@ -208,7 +209,9 @@ const { doorHref } = Astro.props;
   .toast { position: fixed; left: 20px; right: 20px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: #333d4b; color: #fff; font-size: 15px; text-align: center; z-index: 40; }
   .toast[hidden] { display: none; }
   .name-box { margin: 16px auto 0; max-width: 680px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; text-align: center; user-select: all; -webkit-user-select: all; }
-  .name-box[hidden] { display: none; }
+  .name-box[hidden], .name-label[hidden] { display: none; }
+  .name-label { margin: 24px auto 0; max-width: 680px; text-align: left; color: var(--sub, #6b7684); }
+  .name-box { cursor: pointer; }
   .toast.low { bottom: calc(120px + env(safe-area-inset-bottom)); }   /* 검수 v4 r3: 잠김 화면에선 하단 버튼 바로 위 — 약속 목록을 가리지 않게 */
 </style>
 
@@ -355,7 +358,7 @@ const { doorHref } = Astro.props;
         const lockedCta = $('locked-bar').querySelector('a');
         if (want && lockedCta) lockedCta.addEventListener('click', () => { if (!isPC) void copy(want.name, '공고 이름을 복사했어요').then((ok) => { if (!ok) showNameBox(want.name); }); });
         // 검수 v4 3회차(r1·r3): 복사가 안 되면 돌아왔을 때 이름을 바로 고를 수 있게(user-select: all)
-        function showNameBox(name: string) { const b = $('name-box'); b.textContent = name; b.hidden = false; }
+        function showNameBox(name: string) { const b = $('name-box'); b.textContent = name; b.hidden = false; $('name-label').hidden = false; $('name-box').onclick = () => { void copy(name, '공고 이름을 복사했어요'); }; }
         if (want) showNameBox(want.name);   // 5회차(r1·r2·r3): 휴대폰에서도 무엇이 복사되는지 보인다
         const u = await store.get();
         const first = u.framesOpened[0];

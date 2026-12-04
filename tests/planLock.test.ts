@@ -91,3 +91,16 @@ describe('§54 검수 v4 5회차(r1 80·r2 82·r3 83) 반영', () => {
     expect(src).toContain('>무료로 연 틀 다시 보기</a>');
   });
 });
+
+describe('§54 검수 v4 6회차(r1 83·r2 84) 반영', () => {
+  it('순서: 부제 → 구독 약속 3줄 → 이름표+이름 칸 → 다시 보기(맨 아래)', () => {
+    const i = (s: string) => src.indexOf(s);
+    expect(i('class="gain"')).toBeGreaterThan(i('id="lock-sub"'));
+    expect(i('id="name-box"')).toBeGreaterThan(i('class="gain"'));
+    expect(i('id="reopen"')).toBeGreaterThan(i('id="name-box"'));
+    expect(src).toContain('토스 앱에서 검색할 이름');
+  });
+  it('이름 칸을 누르면 복사된다', () => {
+    expect(src).toMatch(/\$\('name-box'\)\.onclick = /);
+  });
+});
