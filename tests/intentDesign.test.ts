@@ -110,3 +110,12 @@ describe('§55 2회차 — 검수 1회차(68·65·77) 공통 지적', () => {
     expect(read('src/domain/tossLink.ts')).toMatch(/label: WEB_OFFER\.ctaHome/);
   });
 });
+
+describe('§55 3회차 — 검수 2회차(79·70·76) 지적', () => {
+  const s = read('src/components/StartFrame.astro');
+  it('앱에 없는 공고는 이름을 이름 칸 한 곳에만(이름 두 번 금지, r3) · 바로 가는 공고는 이름 줄', () => {
+    expect(s).toMatch(/if \(want && direct\) \{ \$\('lock-name'\)\.textContent = want\.name; \$\('lock-name'\)\.hidden = false; \}/);
+  });
+  it('약속 문장은 core 그대로(마침표 덧붙이지 않음 — 앱과 같은 글자, r3)', () => { expect(s).toContain('<p class="sub" id="lock-sub">{OFFER.headline}</p>'); });
+  it('잠김 화면 아래 여백 — 이름 칸이 하단 고정 바에 가리지 않는다(r1·r3)', () => { expect(s).toMatch(/#locked \{ padding-bottom: 1[2-9]\dpx; \}/); });
+});
