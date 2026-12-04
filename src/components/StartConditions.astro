@@ -120,7 +120,7 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
 </style>
 
 <script>
-  import { START_STEPS, canAdvance, progressText, type Answers, type StepKey } from '../application/startFlow.ts';
+  import { START_STEPS, canAdvance, progressText, AUTO_ADVANCE_STEPS, AUTO_ADVANCE_MS, type Answers, type StepKey } from '../application/startFlow.ts';
 
   const KEY = 'gk_start';
   const steps = START_STEPS.map((s) => s.key);
@@ -172,7 +172,12 @@ const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해
     if (scroll) window.scrollTo(0, 0);
   }
 
-  document.querySelectorAll('#start input, #start select').forEach((el) => el.addEventListener('change', () => { read(); paint(false); }));
+  document.querySelectorAll('#start input, #start select').forEach((el) => el.addEventListener('change', () => {
+    read(); paint(false);
+    // §55 5회차: 라디오 한 묶음 질문은 고르면 바로 다음(고른 표시가 보이도록 잠깐 뒤)
+    const step = steps[i];
+    if ((el as HTMLInputElement).type === 'radio' && AUTO_ADVANCE_STEPS.has(step)) setTimeout(() => { if (steps[i] === step) $<HTMLButtonElement>('next').click(); }, AUTO_ADVANCE_MS);
+  }));
   $('age').addEventListener('input', () => { read(); });
 
   $('next').addEventListener('click', () => {

@@ -180,3 +180,12 @@ describe('§55 4회차 — 검수 4회차 r2', () => {
     expect(s).toMatch(/\.gain li::after \{/);
   });
 });
+
+describe('§55 5회차 — 검수 4회차 r1·r3', () => {
+  it('라디오 한 묶음 질문(전공 계열·주당 시간)은 고르면 바로 다음 — 상황(나이 칸)·목표(여러 개)·마지막(지역)은 그대로', async () => {
+    const { AUTO_ADVANCE_STEPS } = await import('../src/application/startFlow.ts');
+    expect([...AUTO_ADVANCE_STEPS].sort()).toEqual(['field', 'hours']);
+    const s = read('src/components/StartConditions.astro');
+    expect(s).toMatch(/AUTO_ADVANCE_STEPS\.has\(step\)\) setTimeout/);
+  });
+});
