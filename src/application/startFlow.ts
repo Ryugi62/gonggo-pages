@@ -29,7 +29,10 @@ export function toCoreListing(l: PublicListing, p?: PrepSource): CoreListing {
 
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게 */
 export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string): CoreListing[] {
-  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => toCoreListing(l, prep[l.slug]));
+  // 같은 출처 주소끼리 모아 둔다 — 전송(gzip)이 비슷한 글을 한 창에서 접는다(§55, 추천은 slug 동률 규칙이라 순서와 무관)
+  const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => toCoreListing(l, prep[l.slug]))
+    .sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
 }
 
 /** 오늘(KST) YYYY-MM-DD — 화면 스크립트가 날짜 계산을 직접 하지 않게(AC-64) */

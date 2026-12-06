@@ -6,6 +6,7 @@ import { quoteAddsInfo, tidyQuote } from '../../src/domain/displayText.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { findInternalJudgement } from '../../src/domain/privacy.ts';
 import { isAudition } from '../../src/domain/topic.ts';
+import { index as idx } from '../../src/adapters/site/data.ts';
 
 // SPEC §32 — 토스 UX 3회차 kill(평균 69.7 < 75) 발동: 상세 전면 교체(r1 대안) · 읽는 법 화면 · 목록 첫 화면 · 내부 메모 0
 const file = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { generatedAt: string; listings: any[] };
@@ -84,11 +85,15 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   });
   it('마감 상세의 비슷한 공고는 열린 공고 3건, 열린 상세는 5건 — 모두 열린 공고', () => {
     const openSlugs = new Set(open.map((l) => l.slug));
+    let thin = 0;
     for (const l of pick(closed, 15)) {
       const links = [...detail(l.slug).matchAll(/class="row" href="\/g\/([^/]+)\/"/g)].map((m) => m[1]);
-      expect(links.length, l.slug).toBe(3);
+      // §37 AC-167: 분류·주제어가 겹치는 열린 공고가 3건 안 되면 채우지 않는다 — 기대 건수 = 화면과 같은 색인 함수의 답(최대 3). 표본 15건 중 3건 미만은 3건까지만 허용
+      expect(links.length, l.slug).toBe(idx.related(l as any, 3).length);
+      if (links.length < 3) thin++;
       for (const s of links) expect(openSlugs.has(s), `${l.slug}→${s}`).toBe(true);
     }
+    expect(thin).toBeLessThanOrEqual(3);
   });
 });
 

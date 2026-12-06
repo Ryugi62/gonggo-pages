@@ -118,6 +118,14 @@ describe.runIf(hasData)('SPEC v1.0 S2·S3 — 실데이터', () => {
     expect(decodePool(JSON.parse(s))).toEqual(pool);
     expect(findForbidden(s)).toEqual([]);
   });
+  it('pool은 같은 출처 주소끼리 모여 있다(gzip이 비슷한 글을 한 창에서 접도록) — 열린 공고·내용은 그대로, 추천은 순서와 무관', () => {
+    const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+    const urls = pool.map((l) => key(l.url));
+    expect(urls).toEqual([...urls].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
+    const shuffled = [...pool].reverse();
+    const c = answersToConditions({ status: '대학생', field: '이공', goals: ['상금'], hours: 8, mode: '온라인만' })!;
+    expect(recommend(shuffled, c, today).map((r) => r.url)).toEqual(recommend(pool, c, today).map((r) => r.url));
+  });
   for (const [status, field, goals, hours, mode] of samples) {
     it(`조건 ${status}·${field}·${goals.join('+')}·주${hours}h·${mode} → 3개, 이유≥2·근거·부담·원문`, () => {
       const r = recommend(pool, answersToConditions({ status, field, goals: [...goals], hours, mode })!, today);
