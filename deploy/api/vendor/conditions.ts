@@ -15,6 +15,8 @@ export interface Conditions {
   /** 시도(서울·경남…), 모르면 null */
   region: string | null;
   mode: Mode;
+  /** 직장인(재직 중) — status는 「졸업·취준」으로 두고 이 표시로 갈린다. 「미취업자 전용」 공고는 안 맞고 「재직자 전용」은 맞는다. 없으면 재직 중이 아님 */
+  employed?: true;
 }
 
 export const STATUSES: Status[] = ['대학생', '졸업·취준', '예비창업', '기창업'];
@@ -37,5 +39,5 @@ export function parseConditions(v: unknown): Conditions | null {
   if (typeof o.hoursPerWeek !== 'number' || o.hoursPerWeek <= 0) return null;
   const age = typeof o.age === 'number' && o.age > 0 && o.age < 100 ? o.age : null;
   const region = typeof o.region === 'string' && REGIONS.includes(o.region) ? o.region : null;
-  return { status: o.status as Status, age, field: o.field as Field, goals: o.goals as Goal[], hoursPerWeek: o.hoursPerWeek, region, mode: o.mode as Mode };
+  return { status: o.status as Status, age, field: o.field as Field, goals: o.goals as Goal[], hoursPerWeek: o.hoursPerWeek, region, mode: o.mode as Mode, ...(o.employed === true && o.status === '졸업·취준' ? { employed: true as const } : {}) };
 }

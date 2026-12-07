@@ -14,7 +14,18 @@ export const ORIGINS = [
   'https://gonggo.oaksoo.com',
 ];
 
-export const DEFAULT_MODEL = 'gemini-2.5-flash';
+/**
+ * 모델 대체 사슬 — 429(한도)·503(과부하)·404(없음)·시한 초과면 다음 모델. 순서는 상수(2026-12-07 19:3x 실측):
+ * 3.1-flash-lite 200 정상 · 2.5-flash 일일 한도 소진(429, 한도가 풀리면 되살아남) · 3.5-flash 503 · 3.5-flash-lite·flash-lite-latest 429 · 3.8-flash 503·응답 지연.
+ * 2.5-flash-lite는 신규 사용자 404라 넣지 않는다. 한 모델 장애가 초안 전체를 끊지 않게 하는 게 목적(SPEC-AI초안맛보기 §1 5초 안 표시).
+ */
+export const MODEL_CHAIN = ['gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash'];
+export const DEFAULT_MODEL = MODEL_CHAIN[0];
+/** 모델 하나를 기다리는 최대 — 응답이 없는 모델이 사슬 전체 시간을 먹지 않게 */
+export const ATTEMPT_MS = 8_000;
+/** 한도·과부하로 막힌 모델을 건너뛰는 시간(404는 하루) */
+export const SKIP_MS = 5 * 60_000;
+const NEXT_STATUS = new Set([429, 503, 500, 502, 504]);
 /** 화면 시한 5초 − 왕복·렌더 여유 0.5초 = 서버가 기다리는 최대. 못 끝나면 준비 틀 신호를 주고 뒤에서 계속 만든다. */
 export const WAIT_MS = 4500;
 /** 뒤에서 계속 만드는 호출의 최대 시간(첫 생성이 5초를 넘어도 다음 요청이 캐시를 맞히게) */
@@ -29,8 +40,10 @@ export const FAIL_COOLDOWN_MS = 60_000;
 const fallback = (reason, status = 200, extra = {}) => ({ status, json: { fallback: 'frame', reason, ...extra } });
 const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || DEFAULT_MODEL, now = Date.now, waitMs = WAIT_MS, rpm = RPM, dailyCap = DAILY_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS }) {
+export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, dailyCap = DAILY_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
   mkdirSync(cacheDir, { recursive: true });
+  const chain = model ? [model, ...MODEL_CHAIN.filter((m) => m !== model)] : MODEL_CHAIN;
+  const skipUntil = new Map();  // 모델 → 이 시각까지 건너뜀
   const hits = new Map();       // ip → [시각…] (최근 1분)
   const inflight = new Map();   // slug → Promise<{ok, sections}|{fail}>
   const failedAt = new Map();   // slug → { at, reason }
@@ -38,9 +51,9 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
 
   const cacheFile = (slug) => join(cacheDir, `${slug}.json`);
   const readCache = (slug) => { try { return JSON.parse(readFileSync(cacheFile(slug), 'utf8')); } catch { return null; } };
-  const writeCache = (slug, sections) => {
+  const writeCache = (slug, sections, usedModel) => {
     const tmp = `${cacheFile(slug)}.tmp`;
-    writeFileSync(tmp, JSON.stringify({ sections, model, at: now() }));
+    writeFileSync(tmp, JSON.stringify({ sections, model: usedModel, at: now() }));
     renameSync(tmp, cacheFile(slug));
   };
 
@@ -60,21 +73,47 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     day.n += 1; return true;
   }
 
-  async function callGemini(prompt) {
+  /** 모델 하나에 1회 — { text } | { next: true }(다음 모델로) | { stop: true }(요청 자체 문제, 넘기지 않음) */
+  async function callModel(m, prompt, signal) {
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), llmTimeoutMs);
+    const timer = setTimeout(() => ctl.abort(), attemptMs);
+    const onOuter = () => ctl.abort();
+    signal.addEventListener('abort', onOuter);
     try {
-      const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 2000, thinkingConfig: { thinkingBudget: 0 } } }),
-        signal: ctl.signal,
-      });
-      if (!res.ok) return null;
+      const res = await Promise.race([
+        fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 2000, thinkingConfig: { thinkingBudget: 0 } } }),
+          signal: ctl.signal,
+        }),
+        new Promise((_, rej) => ctl.signal.addEventListener('abort', () => rej(new Error('timeout')))),
+      ]);
+      if (!res.ok) {
+        if (res.status === 404) { skipUntil.set(m, now() + 24 * 3600_000); return { next: true }; }
+        if (NEXT_STATUS.has(res.status)) { skipUntil.set(m, now() + skipMs); return { next: true }; }
+        return { stop: true };
+      }
       const j = await res.json();
       const text = (j?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
-      return text || null;
-    } catch { return null; } finally { clearTimeout(timer); }
+      return text ? { text } : { next: true };
+    } catch { skipUntil.set(m, now() + skipMs); return { next: true }; } finally { clearTimeout(timer); signal.removeEventListener('abort', onOuter); }
+  }
+
+  /** 사슬을 차례로 — 처음 성공한 모델의 글과 이름. 전부 실패면 null */
+  async function callGemini(prompt) {
+    const all = new AbortController();
+    const timer = setTimeout(() => all.abort(), llmTimeoutMs);
+    try {
+      const live = chain.filter((m) => (skipUntil.get(m) ?? 0) <= now());
+      for (const m of live.length ? live : chain) {
+        if (all.signal.aborted) break;
+        const r = await callModel(m, prompt, all.signal);
+        if (r.text) return { text: r.text, model: m };
+        if (r.stop) break;
+      }
+      return null;
+    } finally { clearTimeout(timer); }
   }
 
   /** 생성 1회 — 검사 통과분만 캐시. 반환: { sections } | { fail: reason } */
@@ -82,16 +121,16 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const frame = { criteria: e.criteria, purpose: e.purpose, source: e.source };
     const prompt = draftPrompt(e.l, frame);
     if (!prompt) return { fail: 'no_criteria' };
-    const text = await callGemini(prompt);
-    if (!text) return { fail: 'llm_error' };
-    const parsed = parseDraft(text, frame);
+    const got = await callGemini(prompt);
+    if (!got) return { fail: 'llm_error' };
+    const parsed = parseDraft(got.text, frame);
     if (!parsed.ok) return { fail: 'bad_format' };
     if (draftViolations(parsed, e.l).length) return { fail: 'violation' };
-    writeCache(slug, parsed.sections);
-    return { sections: parsed.sections };
+    writeCache(slug, parsed.sections, got.model);
+    return { sections: parsed.sections, model: got.model };
   }
 
-  const okBody = (slug, sections, full) => ({ status: 200, json: { ok: true, slug, preview: draftPreview({ sections }), headings: sections.map((s) => s.heading), ...(full ? { sections } : {}) } });
+  const okBody = (slug, sections, full, usedModel) => ({ status: 200, json: { ok: true, slug, preview: draftPreview({ sections }), headings: sections.map((s) => s.heading), ...(usedModel ? { model: usedModel } : {}), ...(full ? { sections } : {}) } });
 
   async function handle({ slug, ip = 'unknown', full = false }) {
     if (typeof slug !== 'string' || !/^[a-z0-9-]{1,60}$/.test(slug)) return fallback('unknown_slug', slug === undefined || slug === '' ? 400 : 404);
@@ -102,7 +141,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const gate = draftGate(e.l, { criteria: e.criteria ?? [], source: e.source });
     if (gate) return fallback(gate);
     const cached = readCache(slug);
-    if (cached?.sections?.length) return okBody(slug, cached.sections, full);
+    if (cached?.sections?.length) return okBody(slug, cached.sections, full, cached.model);
     const f = failedAt.get(slug);
     if (f && now() - f.at < failCooldownMs) return fallback(f.reason);
     if (!apiKey) return fallback('llm_error');
@@ -116,7 +155,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const late = new Promise((r) => { timer = setTimeout(() => r({ fail: 'warming' }), waitMs); });
     const r = await Promise.race([job, late]);
     clearTimeout(timer);
-    return r.sections ? okBody(slug, r.sections, full) : fallback(r.fail);
+    return r.sections ? okBody(slug, r.sections, full, r.model) : fallback(r.fail);
   }
 
   return { handle, cached: (slug) => existsSync(cacheFile(slug)) };
