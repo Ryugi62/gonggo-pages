@@ -1,11 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { allListings } from '../src/adapters/site/data.ts';
 import kit from '../data/kit.json';
+import { readFileSync } from 'node:fs';
 
 // 12/08 미니앱 3회차 검수 막힘: 원문이 AI를 금지한 공고에 「AI 규정 없음」 배지 — 자료 입구가 core applyAiBan을 거친다(세 문 같은 판정)
 describe('금지 원문이 있는 공고는 웹 전체에서 AI 사용 금지', () => {
   it('한국극작가협회 신춘문예(2027-fabe4dda)는 FORBIDDEN', () => {
     expect(allListings.find((l) => l.slug === '2027-fabe4dda')?.aiUse).toBe('FORBIDDEN');
+  });
+  it('상세 금지 배지 글자는 core AI_LABEL(세 문 같은 글자) — 문 쪽 「AI 초안 사용 불가」 0', () => {
+    const src = readFileSync('src/pages/g/[slug].astro', 'utf8');
+    expect(src).not.toContain('AI 초안 사용 불가');
+    expect(src).toContain('AI_LABEL.FORBIDDEN');
   });
   it('kit에 금지 원문이 있는 공고는 하나도 빠짐없이 FORBIDDEN', () => {
     const ban = Object.entries(kit as Record<string, { aiBanQuote?: string | null }>).filter(([, v]) => v?.aiBanQuote).map(([s]) => s);

@@ -107,15 +107,16 @@ describe('AC-12 검색 등록 소유확인', () => {
 
 describe('Pro §5 조항 판독 블록', () => {
   const pageOf = (slug: string) => readFileSync(`dist/g/${slug}/index.html`, 'utf8');
-  it('§5-1 AI 금지 공고: 첫 화면 「AI 초안 사용 불가」 배지 + 원문 인용 그대로', () => {
+  it('§5-1 AI 금지 공고: 첫 화면 「AI 사용 금지」 배지(core AI_LABEL, 12/08 세 문 같은 글자) + 원문 인용 그대로', () => {
     const l = data.listings.find((x: any) => x.aiUse === 'FORBIDDEN');
     const page = pageOf(l.slug);
-    expect(page).toContain('AI 초안 사용 불가');
+    const badge = '<p class="badge no" style="margin-top:16px">AI 사용 금지</p>';
+    expect(page).toContain(badge);
     const q = l.clauses.find((c: any) => c.kind === 'ORIGINALITY_PLEDGE' || c.kind === 'AI_USE').quote;
     expect(page).toContain(q.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').slice(0, 20));
     // 배지가 D-day 카드보다 앞(첫 화면)
-    expect(page.indexOf('AI 초안 사용 불가')).toBeGreaterThan(page.indexOf('class="hero-d"'));
-    expect(page.indexOf('AI 초안 사용 불가')).toBeLessThan(page.indexOf('누가 낼 수 있나요?', page.indexOf('<body')));
+    expect(page.indexOf(badge)).toBeGreaterThan(page.indexOf('class="hero-d"'));
+    expect(page.indexOf(badge)).toBeLessThan(page.indexOf('누가 낼 수 있나요?', page.indexOf('<body')));
   });
   it('§5-2 AI 문장 없는 공고: 단정하지 않는 문구, 「허용」 표시 없음', () => {
     const l = data.listings.find((x: any) => x.aiUse === 'UNSTATED' && clausesFound(x)); // §35: 못 찾은 조항 줄은 숨김
