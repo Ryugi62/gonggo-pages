@@ -73,7 +73,7 @@ export function parseDraft(text: string, frame: PrepFrame): ParsedDraft {
 
 const AWARD_RE = /최우수상|우수상|장려상|특별상|금상|은상|동상|대상(?=을|를|\s*수상)|수상|입상|당선|우승/g;
 /** 기관명 꼴 — 접미(대학교·공사·재단·협회·연구소·은행·전자 …)가 붙은 이름과 ㈜·(주) 이름. 낱말 사전이 아니라 꼴이라 놓치는 이름이 있다(알려진 한계). */
-const ORG_RE = /(?:㈜|\(주\)|주식회사)\s*[가-힣A-Za-z0-9]{2,}|[가-힣A-Za-z0-9]{2,}(?:대학교|대학원|공사|공단|재단|협회|진흥원|연구원|연구소|위원회|은행|학회|전자|제약|건설|증권|카드|생명|화재|텔레콤|모터스)/g;
+const ORG_RE = /(?<![가-힣A-Za-z0-9])(?:㈜|\(주\)|주식회사)\s*[가-힣A-Za-z0-9]{2,}|[가-힣A-Za-z0-9]{2,}(?:주식회사|대학교|대학원|공사|공단|재단|협회|진흥원|연구원|연구소|위원회|은행|학회|전자|제약|건설|증권|카드|생명|화재|텔레콤|모터스)/g;
 const NUMBER_PATTERNS: ReadonlyArray<{ kind: string; re: RegExp }> = [
   { kind: '연도', re: /(?:19|20)\d{2}\s*년/g },
   { kind: '금액', re: /\d+(?:\.\d+)?\s*(?:천만|백만|만|억|천)?\s*원/g },
@@ -87,6 +87,8 @@ const intsOf = (s: string): string[] => s.match(/\d+/g) ?? [];
 export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing): string[] {
   const src = sourceText(l).replace(/,/g, '');
   const srcNums = new Set(intsOf(src));
+  // 원문이 「`26년」·「'26」처럼 두 자리로 쓴 해(24~29)를 네 자리로 풀어 쓴 것은 지어낸 연도가 아니다
+  for (const m of src.matchAll(/(?<!\d)(2[4-9])\s*년|['`’‘]\s*(\d{2})(?!\d)/g)) srcNums.add(`20${m[1] ?? m[2]}`);
   const out: string[] = [];
   for (const sec of draft.sections) {
     const body = sec.body.split(MY_EXPERIENCE).join(' ').replace(/(\d),(?=\d{3})/g, '$1');
