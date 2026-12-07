@@ -104,7 +104,9 @@ const dice = (a: string, b: string): number => {
 /** 같은 대회인가(여러 사이트에 올라온 같은 공고) — ① 둘 다 contestKey가 있으면 그것으로 ② 아니면 같은 마감 + 주최가 정확히 한쪽만 비고(둘 다 비면 신춘문예처럼 이름만 닮은 별개 공고) + 괄호를 뗀 이름의 숫자열(회차·연도) 같고 3자리 이상 + 2글자 겹침(Dice) ≥0.6. 미니앱 단위121 판정을 세 문 한 벌로 올림. */
 export function sameContest(a: ContestLike, b: ContestLike): boolean {
   const ka = contestKey(a.name, a.organizer), kb = contestKey(b.name, b.organizer);
-  if (ka && kb) return ka === kb;
+  // 이름 앞 [머리표]와 주최 표기(해커온/HACK:ON)만 다르고 이름 본문·마감이 같으면 같은 대회(12/08 웹 10회차 r1)
+  const body = (n: string) => contestKey(n.replace(/^\s*\[[^\]]*\]\s*/, ''), 'xx')!;
+  if (ka && kb) return ka === kb || (!!a.deadline && a.deadline === b.deadline && body(a.name) === body(b.name));
   if (!a.deadline || a.deadline !== b.deadline || !a.organizer === !b.organizer) return false;
   const x = squashName(a.name), y = squashName(b.name);
   const dx = x.replace(/\D/g, ''), dy = y.replace(/\D/g, '');
