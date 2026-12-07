@@ -31,11 +31,11 @@ describe('U5 찾기 — 칩 ≤5 · 검색 · 순서', () => {
     expect(FIND_CHIPS.map((c) => c.label)).toEqual([SCREEN_COPY.find.chipAll, SCREEN_COPY.find.chipContest, SCREEN_COPY.find.chipSupport]);
     expect(FIND_CHIPS.length + 1).toBeLessThanOrEqual(5);
   });
-  it('전체는 마감 지난 것을 뺀 마감 임박순, 상시는 맨 뒤', () => {
-    expect(findRows(rows, q(), TODAY).map((l) => l.slug)).toEqual(['c2', 's1', 'c1', 'r1']);
+  it('전체는 마감 지난 것을 뺀 마감 임박순, 상시는 뒤 — 기본 목록은 한글 제목 학생용(공모전·대외활동·해커톤)이 먼저, 지원사업은 그 뒤(core 12/08)', () => {
+    expect(findRows(rows, q(), TODAY).map((l) => l.slug)).toEqual(['c2', 'c1', 'r1', 's1']);
   });
-  it('순서 토글 = 마감 늦은 순(상시는 여전히 맨 뒤)', () => {
-    expect(findRows(rows, q({ sort: 'late' }), TODAY).map((l) => l.slug)).toEqual(['c1', 's1', 'c2', 'r1']);
+  it('순서 토글 = 마감 늦은 순(상시는 여전히 학생용 안 맨 뒤, 지원사업은 그 뒤)', () => {
+    expect(findRows(rows, q({ sort: 'late' }), TODAY).map((l) => l.slug)).toEqual(['c1', 'c2', 'r1', 's1']);
   });
   it('공모전 칩은 공모전만(해커톤은 전체에만, 12/07 재검수), 지원사업 칩은 지원사업만', () => {
     expect(findRows(rows, q({ chip: 'contest' }), TODAY).map((l) => l.slug)).toEqual(['c1']);
@@ -152,7 +152,7 @@ describe('U5 찾기 화면 소스', () => {
 describe('U5 상세 소스', () => {
   const g = read('src/pages/g/[slug].astro');
   it('주 버튼 = picksCta() 하나, 원문은 글자 링크 detail.source, 저장 토글, 팀 대회만 팀원 찾기', () => {
-    expect(g).toContain('picksCta(');
+    expect(g).toContain('ctaFor(');
     expect(g).toContain('<DetailFit');
     expect(g).toContain('isTeamContest');
     const d = read('src/components/DetailFit.astro');

@@ -2,11 +2,27 @@
 // SPEC §52 빈칸 6 — 수상 후기 틀: 수상명 고르기 → 뼈대 미리보기 → 복사. 문장은 이용자가 직접 쓰고, 올리는 것도 직접.
 import { AWARD_CHOICES, CUSTOM_AWARD, AWARD_CUSTOM_MAX } from '../application/awardFlow.ts';
 import { SITE_URL } from '../infrastructure/config.ts';
+import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 ---
 <div id="review" data-origin={SITE_URL}>
   <div class="topline"><a class="back" href="/start/picks/" id="back">준비 틀로</a></div>
 
   <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div></div>
+
+  <!-- 공고 없이 열리면(내 정보 「수상했어요」) 먼저 한 과업: 어느 대회에서 받았는지 고른다 — 이 기기에서 연 대회·저장한 대회(최근순) + 찾기 검색 -->
+  <section id="pick" hidden>
+    <div class="f-titlerow"><img class="f-hero" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" /><div class="f-tt"><h1>어느 대회에서 받았나요?</h1>
+      <p class="howto">고르면 그 대회의 후기 틀을 만들어요</p></div></div>
+    <div class="find-search pk-search"><input id="pk-input" type="search" enterkeyhint="search" autocomplete="off" placeholder={SCREEN_COPY.find.search} aria-label={SCREEN_COPY.find.search} /></div>
+    <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
+    <ul class="rows pk-list" id="pk-list"></ul>
+    <p class="sub" id="pk-none" hidden>검색 결과가 없어요. 다른 이름으로 찾아 보세요.</p>
+    <section id="pk-empty" class="state" hidden>
+      <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+      <h2>아직 고를 대회가 없어요</h2>
+      <p class="sub">대회를 찾아 준비 틀을 열어 보면 여기에 모여요.</p>
+    </section>
+  </section>
 
   <article id="body" hidden>
     <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F3C6.png" alt="" width="40" height="40" /><div class="f-tt"><h1>어떤 상을 받았어요?</h1>
@@ -41,7 +57,7 @@ import { SITE_URL } from '../infrastructure/config.ts';
   <section id="missing" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
     <h2>이 공고를 찾지 못했어요</h2>
-    <p class="sub">추천에서 공고를 골라 준비 틀부터 열어 주세요.</p>
+    <p class="sub">마감됐거나 목록에 없어요. 상을 받은 다른 대회를 골라 주세요.</p>
   </section>
   <section id="err" class="state" role="alert" hidden>
     <h2>후기 틀을 불러오지 못했어요</h2>
@@ -52,6 +68,7 @@ import { SITE_URL } from '../infrastructure/config.ts';
 
 <div class="cta-bar frame-bar" id="bar" hidden><div class="bar-acts one"><button class="cta" id="copy" type="button" disabled>후기 틀 복사하기</button></div></div>
 <div class="cta-bar" id="alt-bar" hidden><a class="cta" id="alt-cta" href="/start/picks/">추천 보기</a></div>
+<div class="cta-bar" id="pick-empty-bar" hidden><a class="cta" href="/find/">대회 찾아보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
@@ -88,6 +105,13 @@ import { SITE_URL } from '../infrastructure/config.ts';
   .bar-acts.one { display: block; max-width: 680px; margin: 0 auto; }
   .bar-acts.one .cta { width: 100%; height: 48px; border: 0; font-family: inherit; cursor: pointer; }
   .bar-acts.one .cta:disabled { opacity: .4; cursor: not-allowed; }
+  #pick[hidden], #pk-none[hidden], #pk-empty[hidden], #pick-empty-bar[hidden] { display: none; }
+  #pick .find-search { margin-top: 24px; }
+  #pick .find-search input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
+  #pk-h { margin: 32px 0 0; font-size: 17px; }
+  .pk-list { margin-top: 8px; }
+  #pk-none { margin-top: 24px; }
+  #review ~ #pick-empty-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   #review ~ .cta-bar.frame-bar, #review ~ #alt-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   #review ~ .frame-bar[hidden], #review ~ #alt-bar[hidden] { display: none; }
   #review ~ .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
@@ -97,7 +121,10 @@ import { SITE_URL } from '../infrastructure/config.ts';
 <script>
   import { attachKit } from '../application/frameBoard.ts';
   import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
-  import { CUSTOM_AWARD, resolveAward, reviewDraft } from '../application/awardFlow.ts';
+  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf } from '../application/awardFlow.ts';
+  import { cleanTitle } from '../application/findFlow.ts';
+  import { cardMeta } from '../application/picksNav.ts';
+  import { parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const slug = new URLSearchParams(location.search).get('g') ?? '';
@@ -108,11 +135,14 @@ import { SITE_URL } from '../infrastructure/config.ts';
     get: async () => { try { return parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)); } catch { return parseUsage(null, today.slice(0, 7)); } },
     set: async (u) => { try { localStorage.setItem(UKEY, JSON.stringify(u)); } catch { /* 저장 실패해도 보기는 된다 */ } },
   };
-  const backHref = `/start/frame/?g=${encodeURIComponent(slug)}`;
+  // 뒤로 글자는 실제 돌아갈 곳과 같다 — 공고 없이 열렸으면 「내 정보로」, 대회 고르기에서 왔으면 「대회 고르기로」, 아니면 「준비 틀로」
+  const back = reviewBackOf(slug, new URLSearchParams(location.search).get('from'));
+  const backHref = back.href;
   $<HTMLAnchorElement>('back').href = backHref;
+  $('back').textContent = back.label;
   $<HTMLAnchorElement>('back').addEventListener('click', (e) => {
     const from = document.referrer.replace(location.origin, '');
-    if (/^\/start\/frame\//.test(from) && history.length > 1) { e.preventDefault(); history.back(); }
+    if (/^\/(?:start\/frame|me|start\/review)\//.test(from) && history.length > 1) { e.preventDefault(); history.back(); }
   });
 
   let frame: import('../application/startFlow.ts').PrepFrame | null = null;
@@ -145,11 +175,45 @@ import { SITE_URL } from '../infrastructure/config.ts';
   $('aw-input').addEventListener('input', paint);
   $('copy').addEventListener('click', () => text && copy(text));
 
+  /** 공고 없이 열림 — 「어느 대회에서 받았나요?」 한 과업. 연 대회(최근순)·저장한 대회, 검색하면 전체에서 고른다. 고르면 그 대회의 후기 틀 */
+  function showPicker(pool: ReturnType<typeof decodePool>) {
+    let opened: string[] = [];
+    let saved: string[] = [];
+    try { opened = parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)).framesOpened; } catch { opened = []; }
+    try { saved = parseSaved(localStorage.getItem(SAVED_KEY)); } catch { saved = []; }
+    const input = $<HTMLInputElement>('pk-input');
+    const draw = () => {
+      const q = input.value;
+      const items = awardCandidates(pool, opened, saved, q);
+      const none = !q.trim() && items.length === 0;
+      $('pk-empty').hidden = !none; $('pick-empty-bar').hidden = !none;
+      document.querySelector<HTMLElement>('#pick .find-search')!.hidden = none; $('pk-h').hidden = none;
+      $('pk-none').hidden = !(q.trim() && items.length === 0);
+      $('pk-h').textContent = q.trim() ? '찾은 대회' : '최근 연 대회·저장한 대회';
+      $('pk-list').replaceChildren(...items.map((l) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.className = 'row'; a.href = `/start/review/?g=${encodeURIComponent(l.slug)}&from=pick`;
+        const rt = document.createElement('span'); rt.className = 'rt';
+        const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
+        const m = document.createElement('span'); m.textContent = cardMeta(l);
+        rt.append(b, m); a.append(rt);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'go'); svg.setAttribute('width', '24'); svg.setAttribute('height', '24'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M9 5l7 7-7 7'); svg.append(p); a.append(svg);
+        li.append(a); return li;
+      }));
+    };
+    input.addEventListener('input', draw);
+    $('pick').hidden = false;
+    draw();
+  }
+
   async function load() {
     $('err').hidden = true; $('skeleton').hidden = false;
     try {
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
+      if (!slug) { const all = decodePool(await r.json()); $('skeleton').hidden = true; showPicker(all); return; }
       const kitRes = await fetch('/start/kit.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
       const pool = attachKit(decodePool(await r.json()), kitRes);
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
@@ -164,7 +228,8 @@ import { SITE_URL } from '../infrastructure/config.ts';
         const locked = res.kind === 'locked';
         $(locked ? 'locked' : 'missing').hidden = false;
         $('alt-bar').hidden = false;
-        $<HTMLAnchorElement>('alt-cta').href = locked ? '/start/picks/' : '/start/picks/';
+        $<HTMLAnchorElement>('alt-cta').href = locked ? '/start/picks/' : '/start/review/';   // 못 찾았으면 다른 대회 고르기로
+        if (!locked) $('alt-cta').textContent = '대회 고르기';
       }
     } catch { $('skeleton').hidden = true; $('err').hidden = false; }
   }

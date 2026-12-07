@@ -1,9 +1,11 @@
 ---
 // U4 구독 결정(화면명세 §5) — 3D 🎫 1개 → 제목 subscribe.title(가격 숫자 0, 「커피 한 잔 값」) → 모바일은 하단 고정 주 버튼 = 토스 앱 이어받기 링크, PC는 같은 링크 QR.
 // 웹은 결제 0 — 결제는 토스 앱에서 끝난다. 글자는 전부 core SCREEN_COPY(subscribe·prep.webCta), 이 파일에 한국어 낱말을 새로 쓰지 않는다.
-import { SCREEN_COPY } from '@gonggokok/core';
+import { SCREEN_COPY, SUBSCRIPTION_BENEFITS, DRAFT_SUBSCRIPTION_BENEFITS } from '@gonggokok/core';
 import { DRAFT_ON, subscribeTitle } from '../application/draftFlow.ts';
 const SUB = SCREEN_COPY.subscribe;
+// 무엇이 열리는지 — 미니앱·어플과 같은 core 목록(초안 켜짐이면 초안 쪽). 가격·결제 글자는 없다(웹은 가격 숨김)
+const BENEFITS = DRAFT_ON ? DRAFT_SUBSCRIPTION_BENEFITS : SUBSCRIPTION_BENEFITS;
 const CTA = SCREEN_COPY.prep.webCta ?? '';
 ---
 <div id="sub-decision">
@@ -11,6 +13,9 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
   <div id="sd-body">
     <img class="sd-hero" src="https://static.toss.im/3d-emojis/u1F3AB.png" alt="" width="96" height="96" />
     <h1 id="sd-title">{subscribeTitle(DRAFT_ON)}</h1>
+    <ul class="sd-benefits" aria-label="구독하면 열려요">
+      {BENEFITS.map((b) => <li>{b}</li>)}
+    </ul>
     <p class="sub" id="sd-note">{SUB.webNote}</p>
     <figure class="sd-qr" id="sd-qr" hidden><div class="qr-img" id="sd-qr-img"></div><figcaption class="small">{SUB.webQr}</figcaption></figure>
     <p class="sd-link"><a id="sd-link" href="/start/picks/">{SUB.link}</a></p>
@@ -26,7 +31,10 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
   #sd-body { text-align: center; }
   .sd-hero { display: block; margin: 0 auto 24px; }
   #sd-title { margin: 0; white-space: pre-line; }
-  #sd-note { margin: 16px 0 0; }
+  #sd-note { margin: 24px 0 0; }
+  .sd-benefits { list-style: none; margin: 24px 0 0; padding: 0; text-align: left; border-top: 1px solid var(--line); }
+  .sd-benefits li { position: relative; padding: 16px 0 16px 36px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
+  .sd-benefits li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233182f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/20px no-repeat; }
   .sd-qr { margin: 24px 0 0; }
   .sd-qr .qr-img { margin: 0 auto; width: 176px; height: 176px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; }
   .sd-qr .qr-img svg { display: block; width: 100%; height: 100%; }

@@ -25,6 +25,10 @@ export const isCutQuote = (t: string): boolean => /(…|\.\.\.)\s*$/.test(t);
 /** 제출 전 점검표에서 채점표로 점검과 겹치는 줄(증거 1개 이상)을 뺀다 */
 export const dropRepeatedCheck = (items: string[]): string[] => items.filter((t) => !/^평가항목마다 증거가/.test(t));
 
+/** 「더 보기」 안 절 — 원문이 없는 절은 「원문에 없어요」만 남으니 절째 숨긴다(주최 이름이 있으면 목적 절은 이름만 보인다, 6회차 r1) */
+export const moreSections = (b: { purpose: { badge: string | null; organizer: string | null }; judges: { badge: string | null } }): { purpose: boolean; judges: boolean } =>
+  ({ purpose: !!b.purpose.badge || !!b.purpose.organizer, judges: !!b.judges.badge });
+
 export interface QuoteRow { badge: string | null; text: string; sourceUrl: string | null; english?: boolean; cut?: boolean }
 export interface FrameBoard {
   criteria: { official: boolean; badge: string; quote: string | null; sourceUrl: string; sub: string; english: boolean; cut: boolean; weightNote: string | null };

@@ -28,8 +28,8 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   });
   it('첫 화면·추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
     expect(src('src/pages/index.astro')).toContain('homeTitle(DRAFT_ON)');
-    expect(src('src/components/StartPicks.astro')).toContain('picksCta(DRAFT_ON)');
-    expect(src('src/pages/g/[slug].astro')).toContain('picksCta(DRAFT_ON)');
+    expect(src('src/components/StartPicks.astro')).toContain('ctaFor(aiUses[i]');
+    expect(src('src/pages/g/[slug].astro')).toContain('ctaFor(l.aiUse, DRAFT_ON)');
   });
   it('구독 화면은 켜짐이면 subscribeTitle을 쓴다', () => {
     expect(src('src/components/StartSubscribeDecision.astro')).toContain('subscribeTitle(DRAFT_ON)');

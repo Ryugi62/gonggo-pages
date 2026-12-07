@@ -41,6 +41,19 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   import { DETAIL_COPY, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
+  import { freeNoticeFor, DRAFT_ON } from '../application/draftFlow.ts';
+  import { parseUsage, kstToday } from '../application/startFlow.ts';
+
+  // 무료 초안 예고 — 주 버튼 바로 아래 한 줄. 무료 1개를 아직 안 썼고 AI 금지가 아닐 때만 보인다(쓴 뒤엔 숨김)
+  const notice = document.getElementById('cta-free-notice');
+  if (notice) {
+    try {
+      const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
+      const usage = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7));
+      const text = l ? freeNoticeFor({ draft: DRAFT_ON, aiUse: l.aiUse, opened: usage.framesOpened, slug: l.slug }) : null;
+      if (text) { notice.textContent = text; notice.hidden = false; }
+    } catch { /* 이 기기 기록을 못 읽으면 예고를 보이지 않는다 */ }
+  }
 
   const line = document.getElementById('fit-line');
   const btn = document.getElementById('save-btn') as HTMLButtonElement | null;

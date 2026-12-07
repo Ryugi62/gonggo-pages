@@ -15,7 +15,7 @@ interface Props {
   noindex?: boolean;
   /** SPEC §53 — 구글에만 noindex(마감 상세, 네이버 색인은 유지) */
   googleNoindex?: boolean;
-  bottomCta?: { href: string; label: string; external?: boolean; note?: string; attrs?: Record<string, string | undefined> };
+  bottomCta?: { href: string; label: string; external?: boolean; note?: string; below?: string; attrs?: Record<string, string | undefined> };
   /** canonical 호스트를 바꿀 때(Pro 4장 = AWS 주소, SPEC §12) */
   origin?: string;
   /** Vercel 분석 스크립트 — AWS 빌드엔 없다(정식 주소는 va → 같은 출처 /intent/ 비콘, SPEC §13 R4) */
@@ -87,6 +87,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <div class={`cta-bar${bottomCta.note ? ' has-note' : ''}`}>
       {bottomCta.note && <p class="pc-note small">{bottomCta.note}</p>}
       <a class="cta" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
+      {bottomCta.below && <p class="cta-below" id="cta-free-notice" data-notice={bottomCta.below} hidden></p>}
       {bottomLink && <a class="cta-link" href={bottomLink.href}>{bottomLink.label}</a>}
     </div>
   )}
@@ -109,6 +110,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
   body.has-cta { padding-bottom: 92px; }
+  body.has-cta:has(.cta-below:not([hidden])) { padding-bottom: 120px; }
   body.has-link { padding-bottom: 148px; }
   .cta-link { display: flex; justify-content: center; align-items: center; min-height: 44px; max-width: 680px; margin: 4px auto 0; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
   body:has(.cta-link) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
@@ -224,6 +226,11 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .row .rt span.pc-note { display: none; }
   @media (min-width: 960px) { .row .rt span.pc-note { display: inline; } p.pc-note { display: block; margin: 0 0 4px; } .cta-bar p.pc-note { max-width: 680px; margin: 0 auto 8px; text-align: center; } }
   .tile:active, .row:active, .item:active, .btn:active, .cta:active, .to-top:active, .chip:active { transform: scale(0.98); }
+  .d-hero { display: block; margin: 16px 0 12px; }   /* 상세 맨 위 그래픽 1개 40px(6회차 r1) */
+  .item:active, .tile:active { background: var(--pressed); }   /* 6회차 r1: 눌림은 배경 한 단계 어둡게 */
+  .item, .tile, .row { cursor: pointer; }
+  .cta-below { max-width: 680px; margin: 8px auto 0; text-align: center; font-size: 13px; line-height: 1.4; color: var(--muted); }   /* 주 버튼 아래 보조 글자(무료 초안 예고) */
+  .cta-below[hidden] { display: none; }
   .row:active .rt b { color: var(--brand-text); }
   .row:active { background: var(--card); outline: 8px solid var(--card); border-radius: 4px; border-top-color: var(--card); }
   @media (hover: hover) {

@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { SCREEN_COPY, EMPTY_STATE, buildScreenCopy } from '@gonggokok/core';
-import { findRows, sortChipLabel, activeFilterCount, parseFind, serializeFind, FIND_PAGE, cleanTitle, type FindQuery } from '../src/application/findFlow.ts';
+import { FILTER_DUES, FILTER_CATEGORIES, findRows, sortChipLabel, activeFilterCount, parseFind, serializeFind, FIND_PAGE, cleanTitle, type FindQuery } from '../src/application/findFlow.ts';
 import { nextPickStart } from '../src/application/picksNav.ts';
 import { lockedCtaHref, banQuoteLine, draftView } from '../src/application/draftFlow.ts';
 import { infoRows } from '../src/application/detailFit.ts';
@@ -77,7 +77,8 @@ describe('4 준비 화면', () => {
   });
   it('제목은 말줄임 대신 줄바꿈(그림을 제목 위로 올려 폭을 다 쓴다)', () => {
     expect(frame).toMatch(/#title, #draft-title \{[^}]*white-space: normal/);
-    expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*(?:text-overflow|line-clamp)/);
+    expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*text-overflow/);   // 말줄임 한 줄 0 — 6회차 r1: core titleNameFull을 최대 2줄(line-clamp 2)로 감싼다
+    expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*line-clamp: (?:1|3|4|5)\b/);
     expect(frame).toMatch(/\.f-titlerow \{[^}]*flex-direction: column/);
   });
   it('복사 알림은 copyDone·frameCopyDone 두 글자만 · 알림은 하단 CTA 바로 위', () => {
@@ -116,7 +117,7 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
   it('보조 = 저장 + detail.source, 주 버튼은 하단 1개(detail.cta = picksCta)', () => {
     expect(detailFit).toContain('DETAIL_COPY.source');
     expect(detailFit).toContain('id="save-btn"');
-    expect(detail).toContain('picksCta(DRAFT_ON)');
+    expect(detail).toContain('ctaFor(l.aiUse, DRAFT_ON)');
   });
   it('맞는 대회 카드에 상세로 가는 셰브론 1개', () => {
     expect((picks.match(/class="go"/g) ?? []).length).toBe(1);
@@ -161,7 +162,8 @@ describe('6 찾기 — 순서·필터', () => {
     expect(f).toContain('data-reset');
     expect(f).toContain('bottomCta');
     expect(f).toContain('마감 범위');
-    for (const k of ['이번 주', '이번 달', '공모전', '지원사업', '대외활동']) expect(src('src/application/findFlow.ts')).toContain(k);
+    const labels = [...FILTER_DUES, ...FILTER_CATEGORIES].map((x) => x.label);   // 12/08: 선택지는 core findRules 한 곳 — 문 쪽은 다시 내보내기만
+    for (const k of ['이번 주', '이번 달', '공모전', '지원사업', '대외활동']) expect(labels).toContain(k);
     expect(find).toContain('href="/find/filter/"');
     expect(find).toContain('flt-badge');
     expect(find).not.toMatch(/data-sheet|role="dialog"/);

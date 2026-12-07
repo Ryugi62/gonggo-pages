@@ -30,7 +30,7 @@ describe('§50 검수 2회차 반영 규칙', () => {
     expect(s).not.toContain('이 기기에만 저장돼요.');
   });
   it('카드 버튼은 「이 공고 틀 보기」 — 무료는 1개뿐이라 3장 모두 「무료」라 쓰지 않고 위쪽 한 줄에만(7회차 r20)', () => {
-    expect(src('StartPicks.astro')).toContain('picksCta(');   // U3b: 카드 옆 버튼 대신 하단 고정 주 버튼 하나(core 글자)
+    expect(src('StartPicks.astro')).toContain('ctaFor(');   // U3b: 카드 옆 버튼 대신 하단 고정 주 버튼 하나(core 글자)
     expect(src('StartPicks.astro')).not.toContain('무료로 이 틀 보기');
   });
   it('준비 틀 사용법(두 복사의 차이)은 제목 아래가 아니라 하단 고정 바 한 줄로 합침(4회차 r1 — 평가항목이 첫 화면에)', () => {
@@ -181,7 +181,8 @@ describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => 
   });
   it('준비 틀 하단 버튼 높이 48(덮는 면적 줄임), 틀 화면 3D 그래픽 1개', () => {
     expect(frame()).toContain('.bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }');
-    expect(frame()).toContain('u1F4DD.png');
+    expect(frame()).toContain('SCREEN_GRAPHIC.frame');   // 12/08: 그래픽 주소는 core SCREEN_GRAPHIC(A 📝·B 🚫·C 📑) 한 곳, 40px 하나
+    expect(frame()).toContain('width="40" height="40"');
   });
 });
 

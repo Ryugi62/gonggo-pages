@@ -1,6 +1,6 @@
 // SPEC §52 빈칸 6 — 수상했어요 → 후기 틀. 판단·문장은 core buildAwardReview, 여기는 수상명 고르기·링크 만들기만.
 // 뼈대만 만들고 문장은 이용자가 직접 쓴다. 게시도 이용자가 직접(공고콕이 대신 올리지 않는다).
-import { buildAwardReview, type PrepFrame } from '@gonggokok/core';
+import { buildAwardReview, matchesQuery, type PrepFrame } from '@gonggokok/core';
 
 export const CUSTOM_AWARD = '직접 입력';
 export const AWARD_CHOICES = ['대상', '최우수상', '우수상', '장려상', '입선', CUSTOM_AWARD] as const;
@@ -12,6 +12,26 @@ export function resolveAward(choice: string | null, custom: string): string | nu
   if (choice !== CUSTOM_AWARD) return choice;
   const t = [...custom.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()].slice(0, AWARD_CUSTOM_MAX).join('').trim();
   return t || null;
+}
+
+interface AwardPick { slug: string; name: string; organizer?: string | null; category: string; deadline: string | null }
+/** 「어느 대회에서 받았나요?」 후보 — 검색어가 없으면 이 기기에서 연 대회(최근순) → 저장한 대회(중복·풀에 없는 것 제외), 있으면 풀 전체에서 core 검색 규칙(matchesQuery)으로 */
+export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30): T[] {
+  const q = query.trim();
+  if (q) return pool.filter((l) => matchesQuery(l.name, q, l.organizer)).slice(0, limit);
+  const bySlug = new Map(pool.map((l) => [l.slug, l] as const));
+  const order = [...[...opened].reverse(), ...saved];
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const s of order) { const l = bySlug.get(s); if (l && !seen.has(s)) { seen.add(s); out.push(l); } }
+  return out.slice(0, limit);
+}
+
+/** 후기 틀 화면 뒤로 — 실제로 돌아갈 곳과 같은 글자(공고 없이 열렸으면 내 정보, 고르기에서 왔으면 고르기, 아니면 준비 틀) */
+export function reviewBackOf(slug: string, from?: string | null): { label: string; href: string } {
+  if (!slug) return { label: '내 정보로', href: '/me/' };
+  if (from === 'pick') return { label: '대회 고르기로', href: '/start/review/' };
+  return { label: '준비 틀로', href: `/start/frame/?g=${encodeURIComponent(slug)}` };
 }
 
 /** 블로그에 붙여도 # 기호가 안 남게 — 제목은 그대로, 절 머리는 ■ */

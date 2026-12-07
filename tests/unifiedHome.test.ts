@@ -54,7 +54,7 @@ describe('U3b 맞는 대회 = 카드 1장 + 옆으로 넘김 + 주 버튼 하나
     expect(s).toContain('id="dots"');
   });
   it('하단 고정 주 버튼은 core picksCta() 하나', () => {
-    expect(s).toContain('picksCta(');
+    expect(s).toContain('ctaFor(');   // 12/08: 공고 하나에 붙는 주 버튼은 core ctaFor(picksCta의 AI 금지 대응)
     expect(s).not.toContain(picksCta());
     expect(s).toContain('id="pick-cta"');
   });

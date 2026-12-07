@@ -2,7 +2,7 @@
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
 import { copyNote, DRAFT_ON } from '../application/draftFlow.ts';
-import { subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, NO_ANSWERS } from '@gonggokok/core';
+import { subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
 // SPEC §54 구독 메인 v4 — 잠김 화면은 앱 문 결제 블록과 같은 구독 약속(core 한 곳), 가격 숫자 없음.
 const OFFER = subscriptionOffer('web');
@@ -16,7 +16,7 @@ const { doorHref } = Astro.props;
 
   <!-- U4 초안 맛보기(꺼짐이면 숨김) — A 초안·B AI 금지·C 실패가 같은 자리, 주 버튼은 아래 #draft-cta 하나 -->
   <section id="draft" hidden>
-    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="draft-title"></h1></div></div>
+    <div class="f-titlerow"><img class="f-hero" id="draft-hero" src={SCREEN_GRAPHIC.draft} alt="" width="40" height="40" /><div class="f-tt"><h1 id="draft-title"></h1></div></div>
     <p class="sub" id="draft-note" hidden></p>
     <p class="draft-line" id="draft-line" hidden></p>
     <p class="ban-quote" id="draft-ban" hidden></p>
@@ -29,7 +29,7 @@ const { doorHref } = Astro.props;
   </section>
 
   <article id="body" hidden>
-    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1></div></div>
+    <div class="f-titlerow"><img class="f-hero" id="body-hero" src={SCREEN_GRAPHIC.frame} alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1></div></div>
     <p class="sub" id="title-note" hidden></p>
     <p class="title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
@@ -48,14 +48,14 @@ const { doorHref } = Astro.props;
     </section>
 
     <details class="more-d" id="more-d"><summary id="more-sum">더 보기</summary>
-    <section class="kit" aria-labelledby="h-purpose">
+    <section class="kit" id="sec-purpose" aria-labelledby="h-purpose">
       <h2 id="h-purpose">주최가 왜 여나요</h2>
       <p class="quote-line" id="purpose"></p>
       <a class="kit-src" id="purpose-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
       <p class="sub" id="purpose-org" hidden></p>
     </section>
 
-    <section class="kit" aria-labelledby="h-judges">
+    <section class="kit" id="sec-judges" aria-labelledby="h-judges">
       <h2 id="h-judges">심사위원</h2>
       <ul class="judge-list" id="judges-list" hidden></ul>
       <p class="quote-line" id="judges"></p>
@@ -82,8 +82,8 @@ const { doorHref } = Astro.props;
 
   <section id="locked" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
-    <p class="lock-name" id="lock-name" hidden></p>
     <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
+    <p class="lock-name" id="lock-name" hidden></p>
     <p class="sub" id="lock-sub">{OFFER.headline}</p>
     <figure class="lock-qr" id="lock-qr" hidden><div class="qr-img" id="lock-qr-img"></div><figcaption class="small" id="lock-qr-cap">휴대폰 카메라로 찍으면 토스 앱이 열려요</figcaption></figure>
     <div class="gain">
@@ -143,7 +143,9 @@ const { doorHref } = Astro.props;
   @keyframes pulse { 50% { opacity: .5; } }
   .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--brand-weak); color: var(--brand-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
   .src-badge.default { background: var(--warn-bg); color: var(--warn); }
-  #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }   /* 대회명은 말줄임 대신 줄바꿈(5회차 r1) — 그림을 제목 위로 올려 폭을 다 쓴다 */
+  #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }   /* 대회명은 core titleNameFull을 최대 2줄로 — 넘치면 2줄째 끝만 줄임(6회차 r1) */
+  .more-d section[hidden] { display: none; }
+  .more-d section { margin-top: 32px; }   /* 절 사이·「목차」 제목 위 ≥24px — 위 글에 붙지 않게(6회차 r1) */
   .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
   #body section { margin-top: 32px; }
   #body h2 { margin-bottom: 4px; }
@@ -273,7 +275,8 @@ const { doorHref } = Astro.props;
   #locked { padding-bottom: 160px; }   /* §55 3회차: 이름 칸·다시 보기가 하단 고정 바(버튼+안내 줄)에 가리지 않게 */
   .lock-qr { margin: 16px 0 0; } .lock-qr .qr-img { width: 160px; height: 160px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; } .lock-qr .qr-img svg { display: block; width: 100%; height: 100%; } .lock-qr figcaption { margin-top: 8px; color: var(--sub); }   /* §55 4회차: PC QR */
   #locked { text-align: left; } #locked img { margin: 0 0 16px; }   /* §55 4회차(3회차 r1): 앱 잠긴 틀 머리와 같은 왼쪽 정렬(토스 Top 꼴) — 같은 잠김 상태 두 배치 금지 */
-  .lock-name { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--sub); }   /* §55 2회차: 공고 이름 한 줄 */
+  .lock-name { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: var(--sub); }   /* 제목 아래 한 줄(6회차 r1: 메타가 제목 위로 올라가지 않게) */
+  #locked .lock-name[hidden] { display: none; }   /* §55 2회차: 공고 이름 한 줄 */
   .name-label { margin: 24px auto 0; max-width: 680px; text-align: left; color: var(--sub); }
   .name-box { cursor: pointer; }
   .toast.low { bottom: calc(120px + env(safe-area-inset-bottom)); }   /* 검수 v4 r3: 잠김 화면에선 하단 버튼 바로 위 — 약속 목록을 가리지 않게 */
@@ -284,8 +287,8 @@ const { doorHref } = Astro.props;
   import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
-  import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
-  import { DRAFT_ON, continueHref, copyDone, frameCopyDone, lockedCtaHref, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
+  import { heroOf, DRAFT_ON, continueHref, copyDone, frameCopyDone, lockedCtaHref, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -330,7 +333,10 @@ const { doorHref } = Astro.props;
       $(id).classList.toggle('quoted', !!r.badge);
       const src = $<HTMLAnchorElement>(`${id}-src`); src.hidden = !(r.cut && r.sourceUrl); if (r.sourceUrl) src.href = r.sourceUrl;
     };
+    const shownSec = moreSections(b);   // 원문이 없어 「원문에 없어요」뿐인 절은 절째 숨긴다
+    $('sec-purpose').hidden = !shownSec.purpose; $('sec-judges').hidden = !shownSec.judges;
     row('purpose', b.purpose);
+    $('purpose').hidden = !b.purpose.badge;   // 목적 글이 없으면 주최 이름만 남긴다
     const po = $('purpose-org'); po.textContent = b.purpose.organizer ? `주최: ${b.purpose.organizer}` : '';
     po.hidden = !!b.purpose.badge || !b.purpose.organizer;
     row('judges', b.judges);
@@ -411,6 +417,7 @@ const { doorHref } = Astro.props;
   function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null, extra: { ban: string | null; url: string | null }) {
     const show = (id: string, on: boolean) => { $(id).hidden = !on; };
     $('draft').hidden = false;
+    $<HTMLImageElement>('draft-hero').src = heroOf(v.state); $<HTMLImageElement>('body-hero').src = heroOf(v.state);   // 상태마다 그래픽 1개(A 📝 · B 🚫 · C 📑)
     $('draft-title').textContent = v.title;
     // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
     show('draft-note', !!v.note && v.state !== 'A'); $('draft-note').textContent = v.note ?? '';
@@ -473,7 +480,7 @@ const { doorHref } = Astro.props;
   async function load() {
     $('err').hidden = true;
     $('skeleton').hidden = false;
-    if (!slug) { $('skeleton').hidden = true; $('no-answers').hidden = false; $('no-answers-bar').hidden = false; return; }   // 공고 없이 열었다 = 답 없이 들어옴 — 「없어요」 대신 질문으로(웹 검수3 r1)
+    if (!slug) { location.replace('/start/picks/'); return; }   // 공고 없이 열었다(빈 g) — 답을 했어도 「질문에 답하세요」가 뜨던 길 대신 맞는 대회로(6회차 r1). 답이 없으면 추천 화면이 질문으로 안내한다
     try {
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));

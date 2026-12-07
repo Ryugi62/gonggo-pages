@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, DRAFT_COPY, DRAFT_READY, titleName, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
+  buildScreenCopy, DRAFT_COPY, DRAFT_READY, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -90,8 +90,8 @@ const fill = (s: string | undefined, name: string): string => (s ?? '').replace(
 export function draftView(o: { ready: boolean; name: string; allowed: boolean; free: boolean; result: DraftResult | null; lockedFrame?: readonly string[] }): DraftView | null {
   if (!o.ready) return null;
   const copy = buildScreenCopy(true).prep;
-  // 제목의 {name} 자리는 core titleName(괄호·부제 뗌, 24자) — 세 문이 같은 이름
-  const shown = titleName(o.name);
+  // 제목의 {name} 자리는 core titleNameFull(괄호·부제 뗌, 말줄임 없음) — 화면이 CSS로 최대 2줄(세 문 같은 규칙, 6회차 r1)
+  const shown = titleNameFull(o.name);
   // 무료 1개를 쓴 뒤 B·C도 잠긴 꼴 — 잠김 줄 + 잠긴 항목 제목(맛보기 A와 같은 자리)
   const locked = !o.free && o.lockedFrame?.length ? { lockLine: DRAFT_LOCK_LINE, lockedHeadings: [...o.lockedFrame] } : null;
   // 웹 잠김 주 버튼 = prep.webCta(「토스 앱에서 이어서 보기」) — 웹은 구독이 안 된다(5회차 r1). 구독 결정 화면 주 버튼과 글자가 같아지므로
@@ -112,6 +112,16 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   const lockedHeadings = r.headings.filter((h) => h !== r.preview.heading);
   return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, lockLine: lockedHeadings.length ? DRAFT_LOCK_LINE : null, cta: subscribe };
 }
+
+/** 공고 하나에 붙는 주 버튼 글자 — core ctaFor(AI 금지 공고는 초안을 만들지 않으니 준비 시작하기). 번들 스크립트가 쓰도록 다시 내보낸다 */
+export { ctaFor } from '@gonggokok/core';
+
+/** 준비 화면 맨 위 그래픽 1개 — A 📝 · B 🚫 · C 📑, 초안 없이 열린 틀(null)도 📑. 주소는 core SCREEN_GRAPHIC 한 곳 */
+export const heroOf = (state: DraftState | null): string => (state === 'A' ? SCREEN_GRAPHIC.draft : state === 'B' ? SCREEN_GRAPHIC.ban : SCREEN_GRAPHIC.frame);
+
+/** 무료 초안 예고 — 공고 하나에 붙는 주 버튼 아래 한 줄. 초안 켜짐·AI 금지 아님·무료 1개를 아직 안 썼을 때만(쓴 뒤엔 숨기고 준비 화면이 잠김 꼴을 보인다) */
+export const freeNoticeFor = (o: { draft: boolean; aiUse: string; opened: readonly string[]; slug: string }): string | null =>
+  o.draft && o.aiUse !== 'FORBIDDEN' && o.opened.length === 0 ? DRAFT_COPY.draftFreeNotice : null;
 
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
 export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
