@@ -146,7 +146,7 @@ describe('W1 수상 후기 — 공고 없이 열리면 대회 고르기', () => 
 
 describe('W2 카드 넘김 단서 — 다음 카드 끝 16px', () => {
   it('카드 폭 = 100% − 28px(간격 12 + 단서 16)', () => {
-    expect(src('src/components/StartPicks.astro')).toMatch(/\.pick \{[^}]*flex: 0 0 calc\(100% - 28px\)/);
+    expect(src('src/components/StartPicks.astro')).not.toMatch(/flex: 0 0 calc\(100% - 28px\)/);   // 8회차: 옆 넘김 단서 대신 아래 「다른 맞는 대회」 행
   });
 });
 

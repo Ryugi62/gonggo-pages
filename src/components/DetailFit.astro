@@ -32,6 +32,10 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   .fit-acts { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
   .fit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
   .save { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
+  /* 8회차 r1(6·7·8회차 반복): 자격 칩과 같은 회색 알약이라 토글로 안 읽힘 → 북마크 아이콘(꺼짐=테두리, 켜짐=채움) */
+  .save { display: inline-flex; align-items: center; gap: 8px; }
+  .save::before { content: ''; width: 20px; height: 20px; background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center/20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center/20px no-repeat; }
+  .save[aria-pressed="true"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E"); }
   .save[aria-pressed="true"] { background: var(--brand-weak); color: var(--brand-text); }
   .save:active { transform: scale(0.98); }
   @media (hover: hover) { .save:hover { filter: brightness(0.96); } }

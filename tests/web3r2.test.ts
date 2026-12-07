@@ -118,7 +118,8 @@ describe('7 찾기 목록 — core listRows', () => {
 describe('8 추천 카드 넘김 점', () => {
   it('누르는 넓이 ≥44px', () => {
     const p = src('src/components/StartPicks.astro');
-    expect(p).toMatch(/\.dots button \{[^}]*width: 44px; height: 44px/);
+    expect(p).not.toContain('.dots button');   // 8회차: 점 자체를 뺐다 — 누르는 행(#more-list .row)은 min-height로 맡는다
+    expect(p).toContain('#more-list .row');
   });
 });
 

@@ -91,7 +91,7 @@ describe('5회차 — 추천 카드 한 장 = 행동 1개, 아랫줄은 두 행'
   const s = readFileSync('src/components/StartPicks.astro', 'utf8');
   it('카드에 후기 링크를 두지 않는다(틀 화면 맨 끝 한 줄로만)', () => { expect(s).not.toContain('수상 후기 틀'); expect(s).not.toContain("className = 'rv'"); });
   it('준비 부담 줄 / 행동 줄 두 행(390폭에서 줄바꿈 0)', () => {
-    expect(s).toMatch(/\.cards \{[^}]*scroll-snap-type: x mandatory/);   // U3b: 카드 1장씩 옆으로 넘김, 행동은 하단 고정 한 개
+    expect(s).not.toMatch(/scroll-snap-type/);   // 8회차: 카드 1장 + 아래 「다른 맞는 대회」 행, 행동은 하단 고정 한 개
   });
 });
 

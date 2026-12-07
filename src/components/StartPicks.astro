@@ -1,5 +1,5 @@
 ---
-// 세 문 통일 U3b(명세 §3) — 맞는 대회 = 카드 1장 크게(이름·맞는 이유 한 줄·마감) + 옆으로 넘김(scroll-snap) + 점 3 + 하단 고정 주 버튼 하나(core picksCta()).
+// 세 문 통일 U3b(명세 §3) — 맞는 대회 = 카드 1장 크게(이름·맞는 이유 한 줄·마감) + 아래 「다른 맞는 대회」 행(8회차: 옆 넘김·점 0) + 점 3 + 하단 고정 주 버튼 하나(core picksCta()).
 // 무료 확인 시트는 없앴다(누름 +1) — 무료·잠김 판정은 준비 틀 화면이 맡는다. 답이 없거나 못 찾으면 /start/로 쫓지 않고 빈·오류 공통 꼴(그림+한 줄+버튼).
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, ctaFor, NO_ANSWERS } from '@gonggokok/core';
 import { appDoor } from '../domain/tossLink.ts';
@@ -17,11 +17,6 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   <div id="skeleton" aria-hidden="true"><div class="sk"></div></div>
 
   <ol class="cards" id="cards" aria-label={PICKS.title} hidden></ol>
-  <div class="pager" id="pager" hidden>
-    <button class="arr" id="prev" type="button" aria-label="이전 대회"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="dots" id="dots" role="group" aria-label="대회 고르기"></div>
-    <button class="arr" id="next" type="button" aria-label="다음 대회"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
   <p class="small widen" id="widen" hidden></p>
   <section id="more-picks" aria-labelledby="more-h" hidden>
     <h2 id="more-h">다른 맞는 대회</h2>
@@ -68,18 +63,19 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   #more-picks[hidden] { display: none; }
   #more-h { font-size: 18px; margin: 0; }
   #more-list { margin-top: 8px; list-style: none; padding: 0; }
-  #more-list .row { cursor: pointer; transition: background-color .15s ease; }
+  #more-list .row { min-height: 48px; cursor: pointer; transition: background-color .15s ease; }
   #more-list .row:active { background: var(--card); }
   @media (hover: hover) { #more-list .row:hover { background: var(--card); } }
   .widen { margin: 16px 0 0; }
   .sk { height: 200px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
-  /* 옆으로 넘김 — 카드 한 장이 90%, 다음 카드 끝이 살짝 보여 넘길 수 있다는 걸 알린다 */
-  .cards { list-style: none; margin: 24px 0 0; padding: 0; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-  .cards::-webkit-scrollbar { display: none; }
-  .pick { position: relative; flex: 0 0 calc(100% - 28px); min-width: 0; scroll-snap-align: center; padding: 40px 24px 48px; border-radius: 20px; background: var(--card); cursor: pointer; transition: background-color .15s ease, transform .1s ease; }   /* 폭 = 100% − (간격 12 + 다음 카드 단서 16) — 다음 카드 끝이 16px 보인다(6회차 r1) */
+  /* 세 문 한 꼴(8회차 r1) — 지금 고른 대회 카드 1장, 나머지는 아래 「다른 맞는 대회」 행. 옆 넘김·점·다음 카드 조각 0 */
+  .cards { list-style: none; margin: 24px 0 0; padding: 0; }
+  .cards[hidden] { display: none; }
+  .pick[hidden] { display: none; }
+  .pick { position: relative; padding: 40px 24px 48px; border-radius: 20px; background: var(--card); cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
   .pick:active { background: var(--pressed); transform: scale(0.99); }
-  @media (hover: hover) { .pick:hover { background: var(--pressed); } }
+  @media (hover: hover) { .pick:hover { background: var(--line); } }   /* 한 단계 옅은 배경(grey200) — 진한 회색은 꺼진 것처럼 보였다 */
   .head { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .bd { flex: none; display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--bg); color: var(--sub); font-size: 13px; font-weight: 700; }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색) */
   .bd.soon { background: var(--no-bg); color: var(--no); }
@@ -96,24 +92,10 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
   .vd.ok { background: var(--ok-bg); color: var(--ok); }
   .vd.unk { background: var(--warn-bg); color: var(--warn); }
-  .pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
-  .pager[hidden] { display: none; }
-  .dots { display: flex; justify-content: center; }
-  /* 점 = 누르는 버튼(눌림 영역 44 — 웹 검수3 r1) — 보이는 점 8은 ::before */
-  .dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-  .dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color .15s ease, transform .15s ease; }
-  .dots button.on::before { background: var(--btn); transform: scale(1.25); }
-  .dots button:focus-visible, .arr:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
-  /* 좌우 화살표 — 마우스·큰 화면에서만(손가락은 밀어서 넘긴다) */
-  .arr { display: none; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--sub); cursor: pointer; }
-  .arr:disabled { opacity: .3; cursor: default; }
-  .arr:active { transform: scale(0.96); }
-  @media (min-width: 768px) { .arr { display: grid; } }
-  @media (hover: hover) { .arr:not(:disabled):hover { background: var(--card); } }
   .cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 12px; }
   #empty-bar[hidden], #pick-bar[hidden], #no-answers-bar[hidden] { display: none; }
   .btn:active { transform: scale(0.98); }
-  @media (hover: hover) { .btn.secondary:hover { filter: brightness(0.96); } .pick .t a:hover { text-decoration: underline; } }
+  @media (hover: hover) { .btn.secondary:hover { filter: brightness(0.96); } }
   .state { text-align: center; padding: 32px 0; }
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.5; }
@@ -125,7 +107,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
-  import { stepPick, cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
+  import { cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
   import { ctaLabelFor, freeNoticeFor, titleNameFull, DRAFT_ON } from '../application/draftFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -176,42 +158,12 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     cta.textContent = ctaLabelFor(free);
     const note = freeNoticeFor(free);
     const nb = $('pick-note'); nb.textContent = note ?? ''; nb.hidden = !note;
-    $('dots').querySelectorAll('button').forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    $<HTMLButtonElement>('prev').disabled = i <= 0;
-    $<HTMLButtonElement>('next').disabled = i >= hrefs.length - 1;
+    [...$('cards').children].forEach((c, k) => { (c as HTMLElement).hidden = k !== i; });   // 지금 고른 대회 카드 1장만
     $<HTMLAnchorElement>('pick-cta').href = hrefs[i] ?? '/start/';
     try { sessionStorage.setItem('gk_picks_i', String(i)); } catch { /* 무시 */ }
   };
-  // 어느 카드가 가운데인지 — 맨 끝에 닿았으면 마지막, 아니면 카드 폭 단위(가장자리에서 중앙 맞춤이 막혀도 같은 답)
-  const indexAt = (ol: HTMLElement) => {
-    const items = [...ol.children] as HTMLElement[];
-    if (ol.scrollLeft + ol.clientWidth >= ol.scrollWidth - 4) return items.length - 1;
-    const mid = ol.scrollLeft + ol.clientWidth / 2;
-    let best = 0;
-    items.forEach((el, k) => { if (Math.abs(el.offsetLeft - ol.offsetLeft + el.offsetWidth / 2 - mid) < Math.abs(items[best].offsetLeft - ol.offsetLeft + items[best].offsetWidth / 2 - mid)) best = k; });
-    return best;
-  };
-
-  // 점·화살표·←/→ 키로 그 카드로 — 주 버튼 주소도 같은 자리에서 바뀐다(setActive). 옆으로 밀면 scroll 쪽이 같은 setActive를 부른다.
-  const goTo = (i: number) => {
-    const ol = $('cards');
-    const el = ol.children[i] as HTMLElement | undefined;
-    if (!el) return;
-    setActive(i);
-    const left = el.offsetLeft - ol.offsetLeft - (ol.clientWidth - el.offsetWidth) / 2;
-    ol.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  $('prev').addEventListener('click', () => goTo(active - 1));
-  $('next').addEventListener('click', () => goTo(active + 1));
-  document.addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || $('cards').hidden) return;
-    const t = e.target as HTMLElement | null;
-    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-    const k = stepPick(active, e.key, hrefs.length);
-    if (k === null) return;
-    e.preventDefault();
-    if (k !== active) goTo(k);
-  });
+  // 「다른 맞는 대회」 행을 누르면 그 대회가 카드로 올라온다 — 주 주 버튼 주소도 같은 자리에서 바뀐다(setActive). 같은 3건으로 가는 길은 이 하나뿐.
+  const goTo = (i: number) => { if (!$('cards').children[i]) return; setActive(i); };
 
   async function load() {
     $('err').hidden = true;
@@ -229,9 +181,6 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       $('skeleton').hidden = true;
       const ol = $('cards');
       ol.replaceChildren();
-      const dots = $('dots');
-      dots.replaceChildren();
-      const pager = $('pager');
       hrefs.length = 0; aiUses.length = 0; slugs.length = 0; names.length = 0; ddays.length = 0;
       const tpl = $<HTMLTemplateElement>('card-tpl');
       const usedWhy = new Set<string>();
@@ -256,25 +205,15 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
         aiUses.push(r.listing.aiUse); slugs.push(c.slug); names.push(titleNameFull(c.title)); ddays.push(c.dday);
         hrefs.push(`${c.frameHref}&p=${idx}${quick ? '&m=liberal' : ''}`);   // 틀에서 「추천으로」가 빠른 조건을 잃지 않게
         ol.append(li);
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', `${idx}번째 대회`);
-        const at = idx - 1;
-        dot.addEventListener('click', () => goTo(at));
-        dots.append(dot);
       }
       ol.hidden = false;
-      pager.hidden = recs.length < 2;
       $('pick-bar').hidden = false;
       if (recs.length < 3) { $('widen').textContent = `조건에 꼭 맞는 대회가 ${recs.length}개예요. 질문을 다시 고르면 더 찾아요.`; $('widen').hidden = false; }
       let start = 0;
       try { start = Math.min(Number(sessionStorage.getItem('gk_picks_i') ?? '0') || 0, recs.length - 1); } catch { /* 처음 */ }
       const after = new URLSearchParams(location.search).get('after');   // 구독 화면 「다른 대회 먼저 볼게요」 — 잠긴 카드의 다음 카드로(마지막이면 첫 카드)
       if (after !== null) start = nextPickStart(Number(after), recs.length);
-      if (start > 0) (ol.children[start] as HTMLElement).scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' as ScrollBehavior });   // 뒤로 오면 보던 카드
-      setActive(start);
-      let tick = 0;
-      ol.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { const k = indexAt(ol); if (k !== active) setActive(k); }); }, { passive: true });
+      setActive(start);   // 뒤로 오면 보던 카드
     } catch {
       $('skeleton').hidden = true;
       $('err').hidden = false;

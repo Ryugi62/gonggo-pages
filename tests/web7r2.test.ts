@@ -34,16 +34,15 @@ describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () =
 
 describe('2 잠긴 맛보기 → 구독 결정 → 토스 앱', () => {
   const copy = buildScreenCopy(true).prep;
-  it('잠긴 맛보기 주 버튼은 prep.cta, 구독 결정 화면 주 버튼만 prep.webCta — 같은 글자 연달아 0', () => {
+  it('잠긴 맛보기 주 버튼은 prep.webCta(8회차 r1 SPEC 47줄) — 구독 결정 화면 주 버튼도 webCta지만 모바일은 건너뛰어 연달아 0', () => {
     const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: { kind: 'ok', preview: { heading: 'h', text: 't', truncated: true }, headings: ['h', 'x'] } })!;
-    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.cta });
-    expect(copy.cta).not.toBe(copy.webCta);
+    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.webCta });
     expect(src('src/components/StartSubscribeDecision.astro')).toContain('SCREEN_COPY.prep.webCta');
   });
-  it('준비 화면 잠김 버튼은 구독 결정 화면으로만 간다(새 창 직행 0)', () => {
+  it('준비 화면 잠김 버튼: 모바일은 토스 앱 이어받기(새 창), PC는 구독 결정(QR)', () => {
     const f = src('src/components/StartFrame.astro');
-    expect(f).not.toContain('lockedCtaHref');
-    expect(f).not.toMatch(/cta\.target = '_blank'/);
+    expect(f).toContain('lockedCtaHref');
+    expect(f).toMatch(/cta\.target = '_blank'/);
   });
   it('가격·결제·SUBSCRIBE_LABEL 노출 0', () => {
     expect(src('src/components/StartSubscribeDecision.astro')).not.toMatch(/SUBSCRIBE_LABEL|\d+,\d{3}원/);

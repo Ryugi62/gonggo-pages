@@ -51,11 +51,11 @@ describe('3 웹 잠김 CTA = prep.webCta', () => {
   it('맛보기 잠김 주 버튼 글자는 prep.webCta', () => {
     const copy = buildScreenCopy(true).prep;
     const v = draftView({ ready: true, name: '대회', allowed: true, free: false, result: { kind: 'ok', preview: { heading: 'h', text: 't', truncated: false }, headings: ['h', 'x'] } });
-    expect(v!.cta).toEqual({ kind: 'subscribe', label: copy.cta });   // 7회차 r1: 잠긴 맛보기는 prep.cta로 구독 결정 화면을 거친다
-    expect(v!.cta.label).toBe('구독하고 나머지 보기');
+    expect(v!.cta).toEqual({ kind: 'subscribe', label: copy.webCta });   // 8회차 r1: SPEC 47줄 — 웹 잠김 주 버튼은 webCta
+    expect(v!.cta.label).toBe('토스 앱에서 이어서 보기');
   });
-  it('구독 결정 화면 주 버튼만 webCta(토스 앱 이어받기) — 같은 글자 버튼이 연달아 나오지 않는다', () => {
-    expect(frame).not.toContain('lockedCtaHref');
+  it('모바일은 바로 이어받기(lockedCtaHref), PC는 구독 결정 화면(QR) — 혜택 목록은 잠김 화면 안에', () => {
+    expect(frame).toContain('lockedCtaHref');
     expect(readFileSync('src/components/StartSubscribeDecision.astro', 'utf8')).toContain('SCREEN_COPY.prep.webCta');
   });
 });

@@ -93,7 +93,7 @@ describe('5 맞는 대회', () => {
     expect(picks).toMatch(/\.pick \{[^}]*position: relative/);
   });
   it('옆 카드 단서 16px — 카드 폭 100% − 28px(간격 12 + 단서 16, 웹 6회차 r1 W2가 4회차 「조각 0」를 뒤집음)', () => {
-    expect(picks).toMatch(/\.pick \{[^}]*flex: 0 0 calc\(100% - 28px\)/);
+    expect(picks).not.toMatch(/flex: 0 0 calc\(100% - 28px\)/);   // 8회차: 다음 카드 조각 0 — 카드는 한 장 가득
   });
   it('답 없이 들어오면 제목도 NO_ANSWERS.title', () => {
     expect(picks).toContain('NO_ANSWERS.title');

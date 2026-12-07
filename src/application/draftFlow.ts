@@ -96,9 +96,9 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   const shown = titleNameFull(o.name);
   // 무료 1개를 쓴 뒤 B·C도 잠긴 꼴 — 잠김 줄 + 잠긴 항목 제목(맛보기 A와 같은 자리)
   const locked = !o.free && o.lockedFrame?.length ? { lockLine: DRAFT_LOCK_LINE, lockedHeadings: [...o.lockedFrame] } : null;
-  // 웹 잠김 주 버튼 = prep.cta(「구독하고 나머지 보기」) → 구독 결정 화면(혜택 목록) → 거기 주 버튼 prep.webCta(「토스 앱에서 이어서 보기」)가 이어받는다
-  // (7회차 r1: 가치 설명 없이 밖으로 나가지 않는다 · 두 화면 주 버튼 글자가 달라 같은 글자 연달아 0)
-  const subscribe = { kind: 'subscribe', label: copy.cta ?? null } as const;
+  // 웹 잠김 주 버튼 = prep.webCta(「토스 앱에서 이어서 보기」) — SPEC 정본, 웹은 구독이 안 된다(8회차 r1: 9회차 「구독하고 나머지 보기」 경유는 되돌림).
+  // 가치 설명은 잠김 화면 안 혜택 목록(DRAFT_SUBSCRIPTION_BENEFITS)이 주 버튼 위에서 맡는다. 구독 결정 화면은 PC QR·내 정보 구독 행 길.
+  const subscribe = { kind: 'subscribe', label: copy.webCta ?? null } as const;
   const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null, lockLine: null };
   if (!o.allowed) {
     return { ...empty, ...locked, state: 'B', title: fill(copy.title, shown), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
@@ -114,6 +114,9 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   const lockedHeadings = r.headings.filter((h) => h !== r.preview.heading);
   return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, lockLine: lockedHeadings.length ? DRAFT_LOCK_LINE : null, cta: subscribe };
 }
+
+/** 웹 잠김 주 버튼 도착지 — 모바일은 바로 토스 앱 이어받기, PC는 폰이 안 열리므로 구독 결정(QR) 화면 */
+export const lockedCtaHref = (o: { isPC: boolean; decisionHref: string; continueHref: string }): string => (o.isPC ? o.decisionHref : o.continueHref);
 
 /** 준비 화면 맨 위 그래픽 1개 — A 📝 · B 🚫 · C 📑, 초안 없이 열린 틀(null)도 📑. 주소는 core SCREEN_GRAPHIC 한 곳 */
 export const heroOf = (state: DraftState | null): string => (state === 'A' ? SCREEN_GRAPHIC.draft : state === 'B' ? SCREEN_GRAPHIC.ban : SCREEN_GRAPHIC.frame);

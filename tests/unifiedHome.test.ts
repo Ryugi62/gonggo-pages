@@ -48,10 +48,10 @@ describe('U2 첫 화면 = 제목 + 주 버튼 + 글자 링크 + 머리줄 「내
 
 describe('U3b 맞는 대회 = 카드 1장 + 옆으로 넘김 + 주 버튼 하나', () => {
   const s = read('src/components/StartPicks.astro');
-  it('scroll-snap 가로 넘김 + 점', () => {
-    expect(s).toMatch(/scroll-snap-type:\s*x mandatory/);
-    expect(s).toMatch(/scroll-snap-align:\s*center/);
-    expect(s).toContain('id="dots"');
+  it('카드 1장 + 아래 「다른 맞는 대회」 행(8회차: 가로 넘김·점 뺌)', () => {
+    expect(s).not.toMatch(/scroll-snap-type/);
+    expect(s).not.toContain('id="dots"');
+    expect(s).toContain('id="more-picks"');
   });
   it('하단 고정 주 버튼은 core picksCta() 하나', () => {
     expect(s).toContain('ctaFor(');   // 12/08: 공고 하나에 붙는 주 버튼은 core ctaFor(picksCta의 AI 금지 대응)

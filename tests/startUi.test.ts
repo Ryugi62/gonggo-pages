@@ -42,7 +42,7 @@ describe('§50 검수 2회차 반영 규칙', () => {
 
 describe('§50 검수 3회차 반영 규칙', () => {
   it('추천 위치 복원은 즉시 이동(부드러운 스크롤 중 측정되면 위치를 잃는다 — walk 726→600)', () => {
-    expect(src('StartPicks.astro')).toContain("behavior: 'instant'");
+    expect(src('StartPicks.astro')).not.toContain('scrollTo({ left');   // 8회차: 옆 넘김이 없어 위치 복원은 보던 카드를 바로 켠다(setActive)
   });
   it('지역 칩 선택은 주 색 면이 아니다(주 색은 하단 CTA 하나)', () => {
     expect(src('StartConditions.astro')).not.toMatch(/\.rchip input:checked \+ span \{[^}]*background: var\(--btn\)/);
@@ -190,7 +190,8 @@ describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => 
   const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
   it('(15회차에서 바뀜) 카드 하단은 준비 부담과 틀 보기 한 줄', () => {
-    expect(picks()).toContain('class="dots"');   // U3b: 카드 아래는 점, 행동은 하단 고정 버튼
+    expect(picks()).not.toContain('class="dots"');   // 8회차: 카드 아래는 점 대신 「다른 맞는 대회」 행, 행동은 하단 고정 버튼
+    expect(picks()).toContain('id="more-picks"');
   });
   it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
   it('준비 틀 제목 줄은 제목만(안내문 없음)', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1><\/div><\/div>/); });

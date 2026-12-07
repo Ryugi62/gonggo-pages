@@ -75,7 +75,7 @@ describe('draftView — 같은 자리 세 상태, 주 버튼 1개', () => {
     expect(v.note).toBe(copy.draftNote);
     expect(v.body).toBe('앞부분…');
     expect(v.lockedHeadings).toEqual(['문제 정의', '실행 계획']);
-    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.cta });   // 웹 잠김 주 버튼 = prep.cta → 구독 결정 화면 → 거기 주 버튼 webCta(7회차 r1)
+    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.webCta });   // 웹 잠김 주 버튼 = prep.webCta(SPEC 정본, 8회차 r1 — 9회차의 prep.cta 경유는 되돌림)
     expect(v.showFrame).toBe(false);
     expect(v.forbiddenLine).toBeNull();
   });
@@ -98,7 +98,7 @@ describe('draftView — 같은 자리 세 상태, 주 버튼 1개', () => {
     expect(v.title).toBe(buildScreenCopy(true).prep.title!.replace('{name}', '해커톤 A'));
     expect(v.forbiddenLine).toBe(copy.draftForbidden);
     expect(v.showFrame).toBe(true);
-    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.cta });   // 웹 잠김 주 버튼 = prep.cta → 구독 결정 화면 → 거기 주 버튼 webCta(7회차 r1)
+    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.webCta });   // 웹 잠김 주 버튼 = prep.webCta(SPEC 정본, 8회차 r1 — 9회차의 prep.cta 경유는 되돌림)
     expect(draftView({ ...base, allowed: false, free: true, result: null })!.cta.kind).toBe('frame');
   });
   it('C 실패·시한 초과 — draftFailTitle·틀 앞부분·주 버튼(오류 공통 꼴 아님)', () => {
@@ -107,7 +107,7 @@ describe('draftView — 같은 자리 세 상태, 주 버튼 1개', () => {
     expect(v.title).toBe(copy.draftFailTitle!.replace('{name}', '해커톤 A'));
     expect(v.showFrame).toBe(true);
     expect(v.forbiddenLine).toBeNull();
-    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.cta });   // 웹 잠김 주 버튼 = prep.cta → 구독 결정 화면 → 거기 주 버튼 webCta(7회차 r1)
+    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.webCta });   // 웹 잠김 주 버튼 = prep.webCta(SPEC 정본, 8회차 r1 — 9회차의 prep.cta 경유는 되돌림)
     expect(draftView({ ...base, free: true, result: { kind: 'fallback', reason: 'x' } })!.cta.kind).toBe('frame');
   });
   it('대필 고지: core 상수는 그대로, 초안 화면 하단 바는 기존 짧은 문장(준비 틀 화면 시험 v5가 긴 문장을 막는다)', () => {

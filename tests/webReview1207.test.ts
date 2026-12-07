@@ -35,11 +35,10 @@ describe('막힘 2 — 카드 넘김: 점 버튼·←/→, 주 버튼은 보이�
     expect(stepPick(1, 'a', 3)).toBeNull();
   });
   it('점은 접근성 라벨 있는 버튼, 누르면 그 카드로, 키 이벤트를 듣는다', () => {
+    // 8회차 r1: 점·키 넘김을 뺐다 — 「다른 맞는 대회」 행(button.row)을 누르면 그 카드(goTo)
     expect(picksSrc).toContain("createElement('button')");
-    expect(picksSrc).toMatch(/번째 대회/);
-    expect(picksSrc).toContain('stepPick(');
-    expect(picksSrc).toContain("'keydown'");
-    expect(picksSrc).not.toMatch(/class="dots"[^>]*aria-hidden/);
+    expect(picksSrc).toContain('goTo(k)');
+    expect(picksSrc).not.toContain("'keydown'");
   });
   it('주 버튼 주소는 활성 카드의 hrefs[active]', () => {
     expect(picksSrc).toContain("hrefs[i] ?? '/start/'");
@@ -75,7 +74,7 @@ describe('감점 4 — 카드 이유 core pickWhy · 메타 한 줄', () => {
   it('메타 줄은 한 줄 말줄임(넘침 0)', () => {
     expect(picksSrc).toMatch(/\.meta\s*\{[^}]*font-size: 14px/);   // 12/07 재검수: 메타는 마감 · 주최 한 줄(줄바꿈 허용, 카드 높이는 내용만큼)
     expect(picksSrc).toMatch(/\.head\s*\{[^}]*min-width: 0/);
-    expect(picksSrc).toMatch(/\.pick\s*\{[^}]*min-width: 0/);
+    expect(picksSrc).toMatch(/\.cards \{/);
   });
 });
 

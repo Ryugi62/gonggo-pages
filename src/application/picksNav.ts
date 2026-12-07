@@ -18,6 +18,18 @@ export function nextPickStart(after: number, n: number): number {
   return after >= n ? 0 : after;
 }
 
+/** 준비 화면 「이전으로」 — 같은 사이트 앞 기록이 있으면 기록 되감기(상세·맞는 대회·찾기 어디서 왔든 온 곳으로), 구독 결정에서 왔으면 기록을 바꿔 이동(고리 0), 앞 기록이 없을 때만 링크(맞는 대회·질문). referrerPath = 같은 출처일 때 경로, 아니면 '' */
+export function prepBackAction(referrerPath: string, historyLength: number): 'back' | 'replace' | 'link' {
+  if (!referrerPath || historyLength <= 1) return 'link';
+  return /^\/start\/(?:frame|subscribe)\//.test(referrerPath) ? 'replace' : 'back';
+}
+
+/** 「이전으로」 글자 — 기록으로 돌아가면 이전으로, 링크로 가면 실제 도착지(답이 있으면 맞는 대회, 없으면 질문) */
+export function prepBackLabel(action: 'back' | 'replace' | 'link', answered: boolean): string {
+  if (action === 'back') return '이전으로';
+  return answered ? '맞는 대회로' : '질문으로';
+}
+
 /** 추천 위 조건 줄 — 질문 3개로 고른 것(상황·분야·목표)만. 묻지 않은 시간·방식은 싣지 않는다(12/07 r1·r2) */
 export function conditionLine(c: { status: string; field: string; goals: readonly string[] }): string {
   return [c.status, c.field === '무관' ? '전공 상관없음' : c.field, c.goals.join('·')].filter(Boolean).join(' · ');
