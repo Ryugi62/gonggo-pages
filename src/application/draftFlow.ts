@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, DRAFT_COPY, DRAFT_READY, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
+  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -94,9 +94,9 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   const shown = titleNameFull(o.name);
   // 무료 1개를 쓴 뒤 B·C도 잠긴 꼴 — 잠김 줄 + 잠긴 항목 제목(맛보기 A와 같은 자리)
   const locked = !o.free && o.lockedFrame?.length ? { lockLine: DRAFT_LOCK_LINE, lockedHeadings: [...o.lockedFrame] } : null;
-  // 웹 잠김 주 버튼 = prep.webCta(「토스 앱에서 이어서 보기」) — 웹은 구독이 안 된다(5회차 r1). 구독 결정 화면 주 버튼과 글자가 같아지므로
-  // 모바일은 구독 결정을 건너뛰고 바로 이어받기로 간다(lockedCtaHref) — 같은 글자 버튼이 연달아 두 화면에 나오지 않는다
-  const subscribe = { kind: 'subscribe', label: copy.webCta ?? null } as const;
+  // 웹 잠김 주 버튼 = prep.cta(「구독하고 나머지 보기」) → 구독 결정 화면(혜택 목록) → 거기 주 버튼 prep.webCta(「토스 앱에서 이어서 보기」)가 이어받는다
+  // (7회차 r1: 가치 설명 없이 밖으로 나가지 않는다 · 두 화면 주 버튼 글자가 달라 같은 글자 연달아 0)
+  const subscribe = { kind: 'subscribe', label: copy.cta ?? null } as const;
   const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null, lockLine: null };
   if (!o.allowed) {
     return { ...empty, ...locked, state: 'B', title: fill(copy.title, shown), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
@@ -113,15 +113,22 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, lockLine: lockedHeadings.length ? DRAFT_LOCK_LINE : null, cta: subscribe };
 }
 
-/** 공고 하나에 붙는 주 버튼 글자 — core ctaFor(AI 금지 공고는 초안을 만들지 않으니 준비 시작하기). 번들 스크립트가 쓰도록 다시 내보낸다 */
-export { ctaFor } from '@gonggokok/core';
-
 /** 준비 화면 맨 위 그래픽 1개 — A 📝 · B 🚫 · C 📑, 초안 없이 열린 틀(null)도 📑. 주소는 core SCREEN_GRAPHIC 한 곳 */
 export const heroOf = (state: DraftState | null): string => (state === 'A' ? SCREEN_GRAPHIC.draft : state === 'B' ? SCREEN_GRAPHIC.ban : SCREEN_GRAPHIC.frame);
 
-/** 무료 초안 예고 — 공고 하나에 붙는 주 버튼 아래 한 줄. 초안 켜짐·AI 금지 아님·무료 1개를 아직 안 썼을 때만(쓴 뒤엔 숨기고 준비 화면이 잠김 꼴을 보인다) */
-export const freeNoticeFor = (o: { draft: boolean; aiUse: string; opened: readonly string[]; slug: string }): string | null =>
-  o.draft && o.aiUse !== 'FORBIDDEN' && o.opened.length === 0 ? DRAFT_COPY.draftFreeNotice : null;
+type FreeState = { draft: boolean; aiUse: string; opened: readonly string[]; slug: string };
+/** 무료 초안 1개를 다른 대회에 이미 썼다 — 이 대회는 앞부분만 열린다(이 대회를 쓴 것이면 그대로 열림) */
+const usedElsewhere = (o: FreeState): boolean => o.opened.length > 0 && !o.opened.includes(o.slug);
+
+/** 공고 하나의 주 버튼 글자 — core ctaFor(aiUse, 초안 켜짐, 무료를 다른 대회에 씀). 눌러야 잠긴 걸 아는 길 0 */
+export const ctaLabelFor = (o: FreeState): string => ctaFor(o.aiUse, o.draft, usedElsewhere(o));
+
+/** 주 버튼 아래 보조 글자 — 안 썼으면 예고(draftFreeNotice), 다른 대회에 썼으면 잠김 이유(draftLocked). 초안 꺼짐·AI 금지·이 대회에 쓴 것이면 null */
+export const freeNoticeFor = (o: FreeState): string | null => {
+  if (!o.draft || o.aiUse === 'FORBIDDEN') return null;
+  if (o.opened.length === 0) return DRAFT_COPY.draftFreeNotice;
+  return usedElsewhere(o) ? DRAFT_COPY.draftLocked : null;
+};
 
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
 export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
@@ -169,9 +176,6 @@ export function continueHref(o: { slug: string; answers: unknown; freeUsed: stri
   const enc = encodeContinue({ to: 'prep', slug: o.slug, answers: parseAnswers(o.answers), freeUsed: o.freeUsed });
   return enc ? tossOpenLink(enc) : o.fallback;
 }
-
-/** 웹 잠김 주 버튼 도착지 — 모바일은 바로 토스 앱 이어받기, PC는 폰이 안 열리므로 구독 결정(QR) 화면 */
-export const lockedCtaHref = (o: { isPC: boolean; decisionHref: string; continueHref: string }): string => (o.isPC ? o.decisionHref : o.continueHref);
 
 /** B 화면 근거 한 줄 — 「원문: “…”」. 금지 문장은 kit.aiBanQuote, 없으면 공고의 AI 조항 인용(aiUse). 길면 120자에서 자른다 */
 export function banQuoteLine(q: string | null | undefined): string | null {

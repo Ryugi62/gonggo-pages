@@ -107,7 +107,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.5; }
   .state .btn { margin-top: 24px; }
-  body:has(#pick-bar:not([hidden])), body:has(#empty-bar:not([hidden])), body:has(#no-answers-bar:not([hidden])) { padding-bottom: 92px; }
+  body:has(#pick-bar:not([hidden])), body:has(#empty-bar:not([hidden])), body:has(#no-answers-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 */
 </style>
 
 <script>
@@ -116,7 +116,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
   import { stepPick, cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
   import { cleanTitle } from '../application/findFlow.ts';
-  import { ctaFor, freeNoticeFor, DRAFT_ON } from '../application/draftFlow.ts';
+  import { ctaLabelFor, freeNoticeFor, DRAFT_ON } from '../application/draftFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   let ans: Record<string, unknown> = {};
@@ -141,8 +141,9 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   const setActive = (i: number) => {
     active = i;
     const cta = $<HTMLAnchorElement>('pick-cta');
-    cta.textContent = ctaFor(aiUses[i] ?? 'UNSTATED', DRAFT_ON);
-    const note = freeNoticeFor({ draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '' });
+    const free = { draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '' };   // 무료를 다른 대회에 썼으면 버튼 글자·보조 글자가 잠김 쪽으로(눌러야 아는 길 0)
+    cta.textContent = ctaLabelFor(free);
+    const note = freeNoticeFor(free);
     const nb = $('pick-note'); nb.textContent = note ?? ''; nb.hidden = !note;
     $('dots').querySelectorAll('button').forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     $<HTMLButtonElement>('prev').disabled = i <= 0;

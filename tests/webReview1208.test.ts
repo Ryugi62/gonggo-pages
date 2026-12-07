@@ -17,8 +17,8 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   it('맛보기 주 버튼은 webCta — 구독 화면 주 버튼과 같은 글자라 모바일은 구독 결정을 건너뛰고 바로 이어받기(5회차 r1)', () => {
     const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: ok })!;
     expect(v.cta.kind).toBe('subscribe');
-    expect(v.cta.label).toBe(copy.prep.webCta);
-    expect(src('src/components/StartFrame.astro')).toContain('lockedCtaHref(');
+    expect(v.cta.label).toBe(copy.prep.cta);   // 7회차 r1: 잠긴 맛보기 → prep.cta → 구독 결정 → webCta
+    expect(src('src/components/StartFrame.astro')).not.toContain('lockedCtaHref');
     expect(src('src/components/StartSubscribeDecision.astro')).toContain('SCREEN_COPY.prep.webCta');
   });
   it('구독 제목: 초안이 켜지면 「모든 준비 틀」 대신 「나머지 초안 항목」, 꺼짐이면 core 그대로', () => {
@@ -28,7 +28,7 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   });
   it('첫 화면·추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
     expect(src('src/pages/index.astro')).toContain('homeTitle(DRAFT_ON)');
-    expect(src('src/components/StartPicks.astro')).toContain('ctaFor(aiUses[i]');
+    expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(free)');
     expect(src('src/pages/g/[slug].astro')).toContain('ctaFor(l.aiUse, DRAFT_ON)');
   });
   it('구독 화면은 켜짐이면 subscribeTitle을 쓴다', () => {

@@ -86,7 +86,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   {bottomCta && (
     <div class={`cta-bar${bottomCta.note ? ' has-note' : ''}`}>
       {bottomCta.note && <p class="pc-note small">{bottomCta.note}</p>}
-      <a class="cta" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
+      <a class="cta" id="cta-main" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
       {bottomCta.below && <p class="cta-below" id="cta-free-notice" data-notice={bottomCta.below} hidden></p>}
       {bottomLink && <a class="cta-link" href={bottomLink.href}>{bottomLink.label}</a>}
     </div>
@@ -109,9 +109,9 @@ const ogImage = new URL('/og.png', Astro.site).href;
   body:has(.cta-bar) .to-top { bottom: calc(88px + env(safe-area-inset-bottom)); }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
-  body.has-cta { padding-bottom: 92px; }
-  body.has-cta:has(.cta-below:not([hidden])) { padding-bottom: 120px; }
-  body.has-link { padding-bottom: 148px; }
+  body.has-cta { padding-bottom: 116px; }   /* 하단 고정 바 높이 + 24 — 푸터가 바에 가리지 않게(7회차 r1) */
+  body.has-cta:has(.cta-below:not([hidden])) { padding-bottom: 144px; }
+  body.has-link { padding-bottom: 172px; }
   .cta-link { display: flex; justify-content: center; align-items: center; min-height: 44px; max-width: 680px; margin: 4px auto 0; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
   body:has(.cta-link) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
   a { color: var(--brand-text); }
@@ -217,7 +217,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   li[data-top] .row { border-top: 0; } /* 걸러서 첫 보이는 행 위의 선 제거(§36 AC-153) */
   h2 + .rows, h2 + ul.rows { margin-top: 0; } /* 제목 → 행 간격 통일 */
   .ql { display: block; }
-  body.has-note { padding-bottom: 132px; }
+  body.has-note { padding-bottom: 156px; }
   .cta-bar.has-note { background: var(--bg); } /* 안내 글이 푸터와 겹치지 않게 불투명(§36 AC-152) */
   body.form-open .cta-bar { display: none; } /* 폼이 열려 있는 동안 채운 파란 버튼은 폼 것 하나(§36 AC-155) */
   .chip.on { background: var(--btn); color: var(--on-brand); }

@@ -52,11 +52,11 @@ describe('7 무료 초안 예고 — 쓰기 전·금지 아닌 공고만', () =>
   it('아직 안 썼고 금지가 아니면 core draftFreeNotice 한 줄', () => {
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBe(DRAFT_COPY.draftFreeNotice);
   });
-  it('초안 꺼짐·AI 금지·이미 씀(이 대회든 다른 대회든)이면 null', () => {
+  it('초안 꺼짐·AI 금지·이 대회에 이미 씀이면 null, 다른 대회에 썼으면 draftLocked(7회차 r1)', () => {
     expect(freeNoticeFor({ draft: false, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBeNull();
+    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked);
   });
   it('카드·상세 화면에 예고 자리가 있다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('pick-note');

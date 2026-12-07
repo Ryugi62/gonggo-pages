@@ -288,7 +288,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, DRAFT_ON, continueHref, copyDone, frameCopyDone, lockedCtaHref, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, DRAFT_ON, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -459,18 +459,7 @@ const { doorHref } = Astro.props;
     cta.textContent = v.cta.label ?? '';
     if (v.cta.kind === 'subscribe') {
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}`;
-      cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
-      void (async () => {
-        const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
-        const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);
-        const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
-        const usage = parseUsage(read('gk_usage'), today.slice(0, 7));
-        const now = prepFrameLink(slug, inAppPrep, carryFromWeb(read('gk_start')), inAppDetail);
-        const go = continueHref({ slug, answers: read('gk_intake'), freeUsed: usage.framesOpened[0] ?? null, fallback: now });
-        const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;
-        cta.href = lockedCtaHref({ isPC, decisionHref: decision, continueHref: go });
-        if (!isPC) { cta.target = '_blank'; cta.rel = 'noopener'; }
-      })();
+      cta.href = decision;   // 잠긴 맛보기 → 구독 결정 화면(혜택 목록) → 거기 주 버튼이 토스 앱으로 이어받는다(7회차 r1) — 여기서 밖으로 바로 나가지 않는다
       return;
     }
     cta.removeAttribute('href');
