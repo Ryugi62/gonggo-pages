@@ -108,6 +108,11 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
     expect(detail).not.toContain('hero-d');
     expect(detail + detailFit).not.toContain('구독 미리 보기');
   });
+  it('자격 행은 아래 인용이 있으면 인용을 되풀이하지 않고, 마감 상세는 배지 하나만 「마감됐어요」', () => {
+    expect(detail).toContain('const eligShort = !elig &&');
+    expect(detail).toContain('l.deadline && !closed ? dDayLabel');
+    expect(detailFit).toContain('fit-badge no">마감됐어요');
+  });
   it('보조 = 저장 + detail.source, 주 버튼은 하단 1개(detail.cta = picksCta)', () => {
     expect(detailFit).toContain('DETAIL_COPY.source');
     expect(detailFit).toContain('id="save-btn"');

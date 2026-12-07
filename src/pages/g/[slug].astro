@@ -78,9 +78,9 @@ import { tidyQuote as snipTidy, eligibilitySnippet } from '../../application/qui
 const coreL = toCoreListing(l);
 const fit0 = fitView(coreL, null);
 // 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
-const eligShort = (elig ?? fit0.quote) && snipTidy(plainQuote((elig ?? fit0.quote)!)).length >= 10 && !/기타$/.test((elig ?? fit0.quote)!) ? eligibilitySnippet(snipTidy(plainQuote((elig ?? fit0.quote)!))) : null;
+const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
-const rows = infoRows({ deadlineText: l.deadline ? `${deadlineText} 마감` : null, ddayLabel: l.deadline ? (closed ? '마감됐어요' : dDayLabel(l.deadline, today)) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
+const rows = infoRows({ deadlineText: l.deadline ? `${deadlineText} 마감` : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
 const team = !closed && isTeamContest(l);---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={closed}>
   <BackLine fallback={openCat} />

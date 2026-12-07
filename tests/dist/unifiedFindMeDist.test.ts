@@ -92,16 +92,16 @@ describe('U5 상세 실물', () => {
 
 describe('U6 내 정보·404 실물', () => {
   const m = pageOf('/me/');
-  it('행: 저장한 대회(첫 줄) → 내 상황·관심 분야 → 구독 → 알림 → 해지 방법 + 대필 안 함 한 줄(전문 그대로)', () => {
-    const at = ['savedRow', 'answersRow', 'subRow', 'alertRow', 'cancelRow'].map((k) => m.indexOf(SCREEN_COPY.me[k]!));
+  it('행: 저장한 대회(첫 줄) → 내 상황·관심 분야 → 구독 → 해지 방법 + 대필 안 함 한 줄(전문 그대로) — 알림 행은 기능이 생길 때까지 숨김(5회차)', () => {
+    const at = ['savedRow', 'answersRow', 'subRow', 'cancelRow'].map((k) => m.indexOf(SCREEN_COPY.me[k]!));
     expect(at.every((i) => i > 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     expect(m).toContain(NO_GHOSTWRITING);   // 웹 검수3 r1: 세 문 같은 글자 — core NO_GHOSTWRITING 바이트 그대로
     expect(m).not.toContain(NO_GHOSTWRITING_BAR);
   });
-  it('알림은 웹에서 실제로 되는 것(캘린더)만 말하고 푸시를 약속하지 않는다', () => {
-    expect(m).toContain('웹은 알림을 보내지 않아요');
-    expect(m).toContain('href="/c/contest/cal/"');
+  it('알림 약속 0 — 행·안내문이 없다(5회차: 보내지 않는 기능은 숨긴다)', () => {
+    expect(m).not.toContain(SCREEN_COPY.me.alertRow!);
+    expect(m).not.toContain('알림을 보내지');
   });
   it('저장이 비면 공통 빈 꼴(3D + 한 줄 + 나한테 맞는 대회 보기)', () => {
     expect(m).toContain(EMPTY_STATE.emoji);

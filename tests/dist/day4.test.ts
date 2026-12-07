@@ -16,10 +16,10 @@ describe('AC-150 00:00 = 시각 없음', () => {
     const z = open.find((l: any) => l.deadline === T && l.deadlineTime === '00:00');
     if (!z) return;
     const h = read(`dist/g/${z.slug}/index.html`);
-    const hero = h.match(/<section class="hero-d"[\s\S]*?<\/section>/)![0];
+    const hero = h.match(/<ul class="info-rows"[\s\S]*?<\/ul>/)![0];   // 5회차: 정보 행 3줄
     expect(hero).not.toContain('data-deadline-time');
     expect(hero).toContain('D-day');
-    expect(h).toMatch(/class="cta"[^>]*>원문 공고 보기</);
+    expect(h).toMatch(/class="cta"[^>]*>이 대회로 /);   // 12/07부터 주 버튼은 picksCta(원문은 글자 링크)
   });
   it('모든 00:00 행·배지에 시각 속성이 없다', () => {
     const z = data.listings.filter((l: any) => l.deadlineTime === '00:00' && existsSync(`dist/g/${l.slug}/index.html`)).slice(0, 60);

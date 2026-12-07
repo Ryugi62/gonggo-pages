@@ -58,7 +58,7 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
     for (const l of pick(closed, 20)) {
       const t = text(detail(l.slug));
       expect((t.match(/마감됐어요/g) ?? []).length, l.slug).toBe(1);
-      expect((detail(l.slug).match(/class="bd lg/g) ?? []).length, l.slug).toBe(1);
+      expect((detail(l.slug).match(/class="fit-badge no">마감됐어요/g) ?? []).length, l.slug).toBe(1);   // 5회차: 판정 자리의 배지 1개
     }
   });
   it('하단 고정 버튼 1개: 열림 = picksCta(이 대회로 …), 마감 = 지금 낼 수 있는 공고 보기', () => {

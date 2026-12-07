@@ -25,7 +25,7 @@ describe('AC-142·143 마감 시각·원문 길', () => {
     const z = open.find((l: any) => l.deadlineTime === '00:00' && existsSync(`dist/g/${l.slug}/index.html`));
     expect(z).toBeTruthy();
     const h = read(`dist/g/${z.slug}/index.html`);
-    const heroRaw = h.match(/<section class="hero-d"[\s\S]*?<\/section>/)![0];
+    const heroRaw = h.match(/<ul class="info-rows"[\s\S]*?<\/ul>/)![0];   // 5회차: 마감 배지·날짜는 정보 행 3줄로
     expect(heroRaw).not.toContain('data-deadline-time'); // §36 AC-150: 00:00은 시각 없음 — 속성도 없다
     const hero = heroRaw.replace(/<[^>]+>/g, ' ');
     expect(hero).not.toContain('00:00');

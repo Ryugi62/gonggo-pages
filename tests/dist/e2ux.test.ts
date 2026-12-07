@@ -154,7 +154,7 @@ describe('마감 시각 — 원문 인용과 대조', () => {
       if (!t) continue;
       n++;
       const h = body(html(s));
-      expect(h, s).toMatch(new RegExp(`class="hd-t"><b>[^<]*${t}`));
+      expect(h, s).toMatch(new RegExp(`class="iv">[^<]*${t}`));   // 5회차: 마감 정보 행 값
       expect(l.deadlineTime, s).toBe(t);
     }
     expect(n).toBeGreaterThan(0);

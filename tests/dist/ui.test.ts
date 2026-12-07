@@ -44,9 +44,9 @@ describe('SPEC §8 UI 수용기준 — 자동 검사 가능 항목', () => {
   });
   it('6 숫자 먼저: 상세 첫 카드 = D-n(.big ≥28px)', () => {
     const s = read(pages.detail);
-    const card = s.indexOf('class="hero-d"');
+    const card = s.indexOf('class="info-rows"');   // 5회차: 판정 배지 → 정보 행 3줄(마감 날짜 · D-n)
     expect(card).toBeGreaterThan(0);
-    expect(s.slice(card, card + 300)).toMatch(/class="bd lg/); // 회색 큰 글자 대신 Badge(11/22 검수)
+    expect(s.slice(card, card + 400)).toMatch(/class="iv">[^<]*(?:D-|마감)/);
     expect(css(s)).toMatch(/\.bd\{[^}]*border-radius:8px/);
   });
   it('6 /pro는 앱 안내 + 문 1개(SPEC §33, 가격 카드 폐지)', () => {
