@@ -4,6 +4,7 @@
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, ctaFor, NO_ANSWERS } from '@gonggokok/core';
 import { appDoor } from '../domain/tossLink.ts';
 import { DRAFT_ON } from '../application/draftFlow.ts';
+import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
 const door = appDoor().href;
 const PICKS = SCREEN_COPY.picks;
@@ -29,7 +30,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   </section>
 
   <section id="no-answers" class="state" hidden>
-    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <img src={EMPTY_GRAPHIC.noAnswers} alt="" width="96" height="96" />
     <h2>{NO_ANSWERS.line}</h2>
   </section>
 

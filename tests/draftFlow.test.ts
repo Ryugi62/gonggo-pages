@@ -112,7 +112,7 @@ describe('draftView — 같은 자리 세 상태, 주 버튼 1개', () => {
   });
   it('대필 고지: core 상수는 그대로, 초안 화면 하단 바는 기존 짧은 문장(준비 틀 화면 시험 v5가 긴 문장을 막는다)', () => {
     expect(NO_GHOSTWRITING).toBe('준비 목차·증거 목록·점검표를 제공합니다. 제출용 완성 원고를 대신 쓰거나 제출하지 않습니다.');
-    expect(readFileSync('src/components/StartFrame.astro', 'utf8')).toContain('<p class="nogw">{copyNote(DRAFT_ON)}</p>\n  <div class="bar-acts one">');   // 웹 검수3 r1: 복사 바 옆 한 줄 = core prep.copyNote
+    expect(readFileSync('src/components/StartFrame.astro', 'utf8')).toContain('<p class="nogw" id="draft-nogw">{copyNote(DRAFT_ON)}</p>\n  <div class="bar-acts one">');   // 웹 검수3 r1: 복사 바 옆 한 줄 = core prep.copyNote
   });
 });
 

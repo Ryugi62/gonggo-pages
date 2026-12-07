@@ -4,6 +4,7 @@
 import Chevron from './Chevron.astro';
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING, ME_CANCEL_NOTE } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
 import { SAVED_KEY } from '../application/savedFlow.ts';
+import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 
 const ME = SCREEN_COPY.me;
 const SAVED = SCREEN_COPY.saved;
@@ -17,7 +18,7 @@ import BackLine from './BackLine.astro';
   <p class="sub" id="saved-order" hidden>{SAVED.order}</p>
   <ul class="rel rows" id="saved-list" aria-live="polite"></ul>
   <div class="state" id="saved-empty" hidden>
-    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <img src={EMPTY_GRAPHIC.noSaved} alt="" width="96" height="96" />
     <p class="line">{SAVED.empty}</p>
   </div>
   <div class="state" id="saved-err" role="alert" hidden>

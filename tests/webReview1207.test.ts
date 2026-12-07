@@ -98,6 +98,6 @@ describe('감점 6 — 빈 상태 그림은 core EMPTY_STATE', () => {
     expect(frameSrc).toContain('EMPTY_STATE');
     const missing = frameSrc.slice(frameSrc.indexOf('id="missing"'), frameSrc.indexOf('id="err"'));
     expect(missing).not.toContain('3d-emojis');
-    expect(missing).toContain('EMPTY_STATE.emoji');
+    expect(missing).toContain('EMPTY_GRAPHIC.missing');   // 9회차 r1: 우체통 돌려쓰기 금지 — 뜻마다 다른 그림(emptyGraphics.ts 한 곳)
   });
 });

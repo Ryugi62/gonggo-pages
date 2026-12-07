@@ -4,6 +4,7 @@
 import { copyNote, DRAFT_ON } from '../application/draftFlow.ts';
 import { DRAFT_SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
+import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 // SPEC §54 구독 메인 v4 — 잠김 화면은 앱 문 결제 블록과 같은 구독 약속(core 한 곳), 가격 숫자 없음.
 const OFFER = subscriptionOffer('web');
 interface Props { doorHref: string }
@@ -20,7 +21,7 @@ const { doorHref } = Astro.props;
     <p class="sub" id="draft-note" hidden></p>
     <p class="draft-line" id="draft-line" hidden></p>
     <p class="ban-quote" id="draft-ban" hidden></p>
-    <article class="draft-text" id="draft-text" hidden><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
+    <article class="draft-text" id="draft-text" hidden><p class="ms-label">초안 원고</p><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
     <div id="draft-full" hidden></div>
     <ol class="crit" id="draft-front" hidden></ol>
     <p class="sub draft-lockline" id="draft-lockline" hidden></p>
@@ -99,12 +100,12 @@ const { doorHref } = Astro.props;
   </section>
 
   <section id="missing" class="state" hidden>
-    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <img src={EMPTY_GRAPHIC.missing} alt="" width="96" height="96" />
     <h2 id="missing-title">이 공고는 마감됐거나 목록에 없어요</h2>
   </section>
 
   <section id="no-answers" class="state" hidden>
-    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <img src={EMPTY_GRAPHIC.noAnswers} alt="" width="96" height="96" />
     <h2>{NO_ANSWERS.line}</h2>
   </section>
 
@@ -123,7 +124,7 @@ const { doorHref } = Astro.props;
   </div>
 </div>
 <div class="cta-bar frame-bar" id="draft-bar" hidden>
-  <p class="nogw">{copyNote(DRAFT_ON)}</p>
+  <p class="nogw" id="draft-nogw">{copyNote(DRAFT_ON)}</p>
   <div class="bar-acts one"><a class="cta" id="draft-cta" href="#" role="button"></a></div>
 </div>
 <div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only" id="m-cta">{OFFER.ctaHome}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 위 이름으로 검색해요</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
@@ -237,6 +238,9 @@ const { doorHref } = Astro.props;
   .draft-line { margin: 12px 0 0; font-size: 17px; line-height: 1.5; font-weight: 700; color: var(--warn); }
   .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   .draft-text { padding-bottom: 16px; }
+  .ms-label { margin: 0 0 8px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--muted); }
+  .ms { display: block; margin-top: 4px; padding-left: 12px; border-left: 3px solid var(--line); }
+  .draft-text .rows .lab, #draft-full .rows .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
   .draft-text h2, #draft-full h2 { margin: 0 0 8px; font-size: 17px; }
   .draft-text .rows p, #draft-full .rows p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
   .draft-text .rows p:first-child, #draft-full .rows p:first-child { margin-top: 0; }
@@ -294,7 +298,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, DRAFT_LOCK_LINE, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -420,7 +424,7 @@ const { doorHref } = Astro.props;
     box.replaceChildren(...draftRowsOf(body).map((r) => {
       const p = document.createElement('p');
       if (r.label) { const b = document.createElement('b'); b.className = 'lab'; b.textContent = r.label; p.append(b); }
-      p.append(document.createTextNode(r.text));
+      const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = r.text; p.append(ms);   // 원고 문장은 안내 줄과 다른 블록(왼쪽 선)
       return p;
     }));
   }
@@ -439,9 +443,10 @@ const { doorHref } = Astro.props;
     const preview = !!v.body;
     show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; paintRows($('draft-rows'), v.body ?? '');
     const full = $('draft-full'); full.replaceChildren();
+    if (v.sections.length) { const ml = document.createElement('p'); ml.className = 'ms-label'; ml.textContent = '초안 원고'; full.append(ml); }
     for (const s of v.sections) { const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading; const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body); sec.append(h, rows); full.append(sec); }
     show('draft-full', v.sections.length > 0);
-    show('draft-lockline', !!v.lockLine); $('draft-lockline').textContent = v.lockLine ?? '';   // 왜 잠겼는지 한 줄(무료 1개를 썼다)
+    show('draft-lockline', false);   // 잠김 이유(draftLocked)는 버튼 바로 위 한 곳에서만(9회차 r1: 같은 말 세 번 0)
     const locks = $('draft-locks'); locks.replaceChildren(...v.lockedHeadings.map(li)); show('draft-locks', v.lockedHeadings.length > 0);
     const fr = $('draft-front'); fr.replaceChildren();
     if (front && v.showFrame) for (const c of front) {
@@ -472,6 +477,7 @@ const { doorHref } = Astro.props;
     if (v.cta.kind === 'subscribe') {
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
+      $('draft-nogw').textContent = DRAFT_LOCK_LINE;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유(본인 경험 줄은 열린 초안 쪽만)
       show('draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
         const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));

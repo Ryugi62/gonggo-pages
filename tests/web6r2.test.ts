@@ -56,7 +56,7 @@ describe('7 무료 초안 예고 — 쓰기 전·금지 아닌 공고만', () =>
     expect(freeNoticeFor({ draft: false, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked);
+    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBeNull();   // 9회차: 잠김 이유는 준비 화면 한 곳
   });
   it('카드·상세 화면에 예고 자리가 있다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('pick-note');

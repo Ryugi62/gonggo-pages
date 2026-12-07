@@ -2,6 +2,7 @@
 // SPEC §52 빈칸 6 — 수상 후기 틀: 수상명 고르기 → 뼈대 미리보기 → 복사. 문장은 이용자가 직접 쓰고, 올리는 것도 직접.
 import { AWARD_CHOICES, CUSTOM_AWARD, AWARD_CUSTOM_MAX } from '../application/awardFlow.ts';
 import { SITE_URL } from '../infrastructure/config.ts';
+import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 ---
 <div id="review" data-origin={SITE_URL}>
@@ -11,14 +12,14 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 
   <!-- 공고 없이 열리면(내 정보 「수상했어요」) 먼저 한 과업: 어느 대회에서 받았는지 고른다 — 이 기기에서 연 대회·저장한 대회(최근순) + 찾기 검색 -->
   <section id="pick" hidden>
-    <div class="f-titlerow"><img class="f-hero" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" /><div class="f-tt"><h1>어느 대회에서 받았나요?</h1>
+    <div class="f-titlerow" id="pk-hero"><img class="f-hero" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" /><div class="f-tt"><h1>어느 대회에서 받았나요?</h1>
       <p class="howto">고르면 그 대회의 후기 틀을 만들어요</p></div></div>
     <div class="find-search pk-search"><input id="pk-input" type="search" enterkeyhint="search" autocomplete="off" placeholder={SCREEN_COPY.find.search} aria-label={SCREEN_COPY.find.search} /></div>
     <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
     <ul class="rows pk-list" id="pk-list"></ul>
     <p class="sub" id="pk-none" hidden>검색 결과가 없어요. 다른 이름으로 찾아 보세요.</p>
     <section id="pk-empty" class="state" hidden>
-      <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+      <img src={EMPTY_GRAPHIC.noAward} alt="" width="96" height="96" />
       <h2>아직 고를 대회가 없어요</h2>
       <p class="sub">대회를 찾아 준비 틀을 열어 보면 여기에 모여요.</p>
     </section>
@@ -79,6 +80,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   #review .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   #review .s1 { height: 32px; width: 60%; } #review .s2 { height: 240px; }
   @keyframes pulse { 50% { opacity: .5; } }
+  #review #pk-hero[hidden] { display: none; }
   #review .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
   #review .f-tt { flex: 1; min-width: 0; }
   #review .f-titlerow h1 { margin: 0; font-size: 22px; }
@@ -187,6 +189,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
       const items = awardCandidates(pool, opened, saved, q);
       const none = !q.trim() && items.length === 0;
       $('pk-empty').hidden = !none; $('pick-empty-bar').hidden = !none;
+      $('pk-hero').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개)
       document.querySelector<HTMLElement>('#pick .find-search')!.hidden = none; $('pk-h').hidden = none;
       $('pk-none').hidden = !(q.trim() && items.length === 0);
       $('pk-h').textContent = q.trim() ? '찾은 대회' : '최근 연 대회·저장한 대회';

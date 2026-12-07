@@ -131,8 +131,7 @@ export const ctaLabelFor = (o: FreeState): string => ctaFor(o.aiUse, o.draft, us
 /** 주 버튼 아래 보조 글자 — 안 썼으면 예고(draftFreeNotice), 다른 대회에 썼으면 잠김 이유(draftLocked). 초안 꺼짐·AI 금지·이 대회에 쓴 것이면 null */
 export const freeNoticeFor = (o: FreeState): string | null => {
   if (!o.draft || o.aiUse === 'FORBIDDEN') return null;
-  if (o.opened.length === 0) return DRAFT_COPY.draftFreeNotice;
-  return usedElsewhere(o) ? DRAFT_COPY.draftLocked : null;
+  return o.opened.length === 0 ? DRAFT_COPY.draftFreeNotice : null;   // 잠김 이유(draftLocked)는 준비 화면 버튼 위 한 곳만(9회차 r1)
 };
 
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
