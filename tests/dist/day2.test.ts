@@ -60,7 +60,7 @@ describe('AC-132·133 배지 스크립트·여백', () => {
   it('상세 CTA에 마감 전환 속성', () => {
     const h = read(`dist/g/${open.find((l: any) => l.deadline)!.slug}/index.html`);
     expect(h).toMatch(/data-closed-href="\/c\/[a-z-]+\/"/);
-    expect(h).toContain('data-closed-label="지금 낼 수 있는 공고 보기"');
+    expect(h).toContain('data-closed-label="지금 낼 수 있는 대회 보기"');
   });
   it('main.wrap 여백 규칙', () => {
     expect(read('dist/index.html')).toMatch(/main\.wrap\{padding-top:24px;padding-bottom:32px\}/);

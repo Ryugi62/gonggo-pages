@@ -3,8 +3,8 @@ import type { PublicListing } from './listing.ts';
 import { formatDate } from './format.ts';
 import { aiUseSentence } from './searchLanding.ts';
 
-export function deadlineLabel(l: Pick<PublicListing, 'deadline' | 'deadlineTime'>): string | null {
-  return l.deadline ? `${formatDate(l.deadline)}${l.deadlineTime ? ` ${l.deadlineTime}` : ''}` : null;
+export function deadlineLabel(l: Pick<PublicListing, 'deadline' | 'deadlineTime'>, today?: string): string | null {
+  return l.deadline ? `${formatDate(l.deadline, today)}${l.deadlineTime ? ` ${l.deadlineTime}` : ''}` : null;
 }
 
 /** 2문장: 무슨 공고인지 + AI 사용 판독(기존 문장 그대로) */

@@ -35,7 +35,7 @@ describe('해외 필터 산출물', () => {
       const m = h.match(/id="ab-h"[\s\S]*?<\/section>/);
       if (!m) continue;
       n++;
-      const w = m[0].match(/「([^」]+)」가 공고에 있어요/);
+      const w = m[0].match(/「([^」]+)」가 원문에 있어요/);
       expect(w, s).toBeTruthy();
     }
     expect(n).toBeGreaterThanOrEqual(1);

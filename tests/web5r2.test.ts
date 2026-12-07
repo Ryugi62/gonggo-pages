@@ -181,9 +181,9 @@ describe('7 글자·꼴 정리', () => {
     expect(conds).not.toMatch(/\.opt \{[^}]*border-radius: 16px/);
     expect(conds).toMatch(/\.opt:active/);
   });
-  it('구독 🎫 가운데 정렬', () => {
-    expect(sub).toMatch(/\.sd-hero \{[^}]*margin: 0 auto 24px/);
-    expect(sub).toMatch(/#sd-body \{ text-align: center/);
+  it('구독 🎫 제목 위 왼쪽 40(12회차: 첫 화면만 96 가운데, 나머지 화면은 제목 위 왼쪽 40)', () => {
+    expect(sub).toMatch(/\.sd-hero \{[^}]*margin: 0 0 12px/);
+    expect(sub).toMatch(/#sd-body \{ text-align: left/);
   });
   it('cleanTitle은 core cleanName 하나 — 문 쪽 임시 이모지 걷기 0', () => {
     expect(src('src/application/findFlow.ts')).not.toContain('Extended_Pictographic');

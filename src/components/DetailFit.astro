@@ -7,7 +7,7 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
   {closed ? <p class="fit-badge no">마감됐어요</p> : <p class="fit-badge unk" id="fit-line">{line}</p>}
-  <ul class="info-rows" aria-label="공고 정보">
+  <ul class="info-rows" aria-label="대회 정보">
     {rows.map((r) => <li class="irow"><span class="il">{r.label}</span><span class="iv">{r.value}</span></li>)}
   </ul>
   <div class="fit-acts">

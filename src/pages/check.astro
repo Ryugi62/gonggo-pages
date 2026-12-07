@@ -144,7 +144,7 @@ import { listings } from '../adapters/site/data.ts';
       const t = document.createElement('b');
       t.textContent = r.n;
       const m = document.createElement('span');
-      m.textContent = [r.c, r.d ? `${formatDate(r.d)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · ');
+      m.textContent = [r.c, r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · ');
       box.append(t, m);
       a.append(d, box);
       li.append(a);

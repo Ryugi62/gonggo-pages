@@ -36,12 +36,12 @@ import BackLine from './BackLine.astro';
 
 <div class="notice" role="note" aria-label="초안 쓰임"><p class="notice-h" id="ghost-context">{GHOSTWRITING_CONTEXT}</p><p class="small" id="no-ghost">{NO_GHOSTWRITING}</p></div>
 
-<div class="cta-bar" id="saved-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
+<div class="cta-bar" id="saved-bar"><a class="cta" id="me-cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 <script is:inline define:vars={{ key: SAVED_KEY }}>
   // 첫 그림 전에 자리를 먼저 잡는다(스켈레톤 or 빈 꼴) — 목록이 늦게 들어와 화면이 밀리지 않게. 위 요소가 모두 그려진 뒤에 돈다
   (function(){var n=0;try{var v=JSON.parse(localStorage.getItem(key)||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
   if(n>0){var ul=document.getElementById('saved-list');for(var i=0;i<Math.min(n,5);i++){var li=document.createElement('li');li.className='sk-row';li.setAttribute('aria-hidden','true');ul.appendChild(li)}}
-  else{document.getElementById('saved-empty').hidden=false;document.getElementById('saved-bar').hidden=false}})();
+  else{document.getElementById('saved-empty').hidden=false}})();
 </script>
 
 <style is:global>
@@ -52,8 +52,8 @@ import BackLine from './BackLine.astro';
   .sk-row::before { content: ''; flex: 1; height: 48px; border-radius: 12px; background: var(--card); animation: sk 1.2s ease-in-out infinite; }
   @keyframes sk { 50% { opacity: .5; } }
   #saved-order { margin-top: 4px; font-size: 14px; }
-  #saved-empty { padding: 8px 0 0; margin-bottom: 24px; }   /* 11회차: 빈 상태가 아래 메뉴를 밀지 않게 작게 — 그림 72, 메뉴는 첫 화면 위쪽 */
-  #saved-empty img { width: 72px; height: 72px; margin-bottom: 8px; }
+  #saved-empty { padding: 8px 0 0; margin-bottom: 24px; }   /* 빈 상태 그래픽은 세 문 한 규칙 — 가운데 96 */
+  #saved-empty img { margin-bottom: 8px; }
   details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
   details.cancel > summary { min-height: 64px; color: var(--text); font-size: 16px; font-weight: 700; }
   details.cancel p { margin: 0 0 16px; }
@@ -66,17 +66,21 @@ import BackLine from './BackLine.astro';
   .notice { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
   .notice-h { margin: 0 0 4px; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--sub); }   /* 11회차: 해요체 맥락 한 줄이 라벨 「안내」 자리를 맡는다 */
   #no-ghost { margin: 0; color: var(--muted); }
-  body:has(#saved-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 — PC에서도 푸터 정정 요청 줄이 가리지 않게 */
+  body:has(#saved-bar) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 — PC에서도 푸터 정정 요청 줄이 가리지 않게 */
 </style>
 
 <script>
   import { parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
   import { decodePool, kstToday } from '../application/startFlow.ts';
+  import { meCtaFor } from '../application/returning.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { dDayLabel, formatDate } from '../domain/format.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const empty = () => { $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; $('saved-bar').hidden = false; };
+  const empty = () => { $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
+  // 주 버튼은 늘 하나(화면마다 1) — 답이 있으면 바로 맞는 대회, 없으면 질문으로
+  const me = meCtaFor((() => { try { return localStorage.getItem('gk_intake'); } catch { return null; } })());
+  const cta = $<HTMLAnchorElement>('me-cta'); cta.textContent = me.label; cta.href = me.href;
 
   async function load() {
     $('saved-err').hidden = true;
@@ -99,9 +103,9 @@ import BackLine from './BackLine.astro';
         const m = document.createElement('span'); m.textContent = [l.category, l.deadline ? `${formatDate(l.deadline, today)} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
         rt.append(b, m); a.append(bd, rt); li.append(a); return li;
       }));
-      $('saved-empty').hidden = true; $('saved-bar').hidden = true; $('saved-order').hidden = false;
+      $('saved-empty').hidden = true; $('saved-order').hidden = false;
     } catch {
-      $('saved-order').hidden = true; $('saved-empty').hidden = true; $('saved-bar').hidden = true; $('saved-err').hidden = false;
+      $('saved-order').hidden = true; $('saved-empty').hidden = true; $('saved-err').hidden = false;
     }
   }
   void load();

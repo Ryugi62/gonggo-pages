@@ -47,7 +47,7 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
     for (const s of pick(closed, 40)) {
       const h = html(s);
       const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400);
-      expect(bar, s).toContain('지금 낼 수 있는 공고 보기');
+      expect(bar, s).toContain('지금 낼 수 있는 대회 보기');
       expect(bar, s).toMatch(/href="\/(c\/[^"]*\/)?"/);
       expect(bar, s).not.toContain('원문 공고 보기');
       expect(h, s).not.toContain('/cal/g/');

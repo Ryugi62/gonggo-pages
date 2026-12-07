@@ -18,6 +18,16 @@ export {
   findQueryToSearch, findQueryFromSearch, serializeFind, parseFind, FIND_PAGE, FIND_AUTO, FIND_SORT_LINE, findRows,
 } from '@gonggokok/core';
 export type { FindChip, FindSort, FindDue, FindQuery } from '@gonggokok/core';
+import { FIND_CHIPS as CHIPS, FILTER_CATEGORIES as CATS, FILTER_DUES as DUES, type FindQuery as Query, type FindChip as Chip, type FindDue as Due } from '@gonggokok/core';
+
+/** 필터 페이지에서 고른 값 중 결과 위 칩(전체·공모전·지원사업)에 없는 것(대외활동·해커톤·마감 범위)을 한 칸에 합쳐 켠다 — 칩 3 + 순서 1 + 이 칸 1 = 5(브리프 1: ≤5).
+ *  보이는 칩이 켜지는 분류는 그 칩이 맡는다. 누르면 clear 값만 풀린다(웹 11회차 장부: 필터 뒤 칩 안 켜짐) */
+export function appliedChip(q: Query): { label: string; clear: { chip?: Chip; due?: Due } } | null {
+  const hiddenCat = q.chip !== 'all' && !CHIPS.some((c) => c.id === q.chip) ? CATS.find((c) => c.id === q.chip)?.label ?? null : null;
+  const dueOn = q.due && q.due !== 'all' ? DUES.find((d) => d.id === q.due)?.label ?? null : null;
+  if (!hiddenCat && !dueOn) return null;
+  return { label: [hiddenCat, dueOn].filter(Boolean).join(' · '), clear: { ...(hiddenCat ? { chip: 'all' as Chip } : {}), ...(dueOn ? { due: 'all' as Due } : {}) } };
+}
 
 const TEAM_JOIN = /팀|\d\s*인\s*(?:이내|이하)|teams?\b|members/i;
 /** 근로자·고용 인원 문장의 「5인 이상」은 참가 팀 크기가 아니다 */

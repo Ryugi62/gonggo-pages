@@ -111,7 +111,7 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
   });
   it('첫 화면 그래픽은 남는 높이의 가운데, 내 정보 빈 상태는 작게', () => {
     expect(src('src/pages/index.astro')).toMatch(/\.home-art \{[^}]*margin: auto/);
-    expect(src('src/components/MeScreen.astro')).toMatch(/#saved-empty img \{ width: 72px/);
+    expect(src('src/components/MeScreen.astro')).not.toMatch(/#saved-empty img \{[^}]*width: 72px/);   // 12회차: 빈 상태는 세 문 한 규칙 — 가운데 96
   });
 });
 

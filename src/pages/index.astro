@@ -18,7 +18,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 <Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: HOME.cta! }} bottomLink={{ href: '/find/', label: HOME.link! }} headerAction={{ href: '/me/', label: HEADER_ICON.label }}>
   <section class="home-hero">
     <h1 class="home-title">{homeTitle(DRAFT_ON)}</h1>
-    <img class="home-art" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="120" height="120" />
+    <img class="home-art" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="96" height="96" />
   </section>
 
   {/* 크롤 허브 — 첫 화면 높이(844) 밖의 평범한 구역(접힘 아님: 접힌 안은 눌러 볼 수 없어 walk가 못 누름으로 셌다). 분류·대상·주별·포트폴리오·토스 앱 주소의 내부 링크 유지. 팀원 찾기는 팀 대회 상세로 옮겼다(의도표 6) */}
@@ -27,11 +27,11 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <div class="rows" style="margin-top:8px">
       <a class="row" href="/find/"><span class="rt"><b>{SCREEN_COPY.find.title}</b><span>마감 임박 공모전과 모든 분류를 한곳에서</span></span><Chevron /></a>
       {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
-      {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 공고</span></span><Chevron /></a>}
-      <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 공고와 마감 주별 목록이 있어요</span></span><Chevron /></a>
+      {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 대회</span></span><Chevron /></a>}
+      <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 대회와 마감 주별 목록이 있어요</span></span><Chevron /></a>
       <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
     </div>
-    <h2 style="margin-top:24px">누구를 위한 공고인가요</h2>
+    <h2 style="margin-top:24px">누구를 위한 대회인가요</h2>
     <ul class="chips">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
     <div class="rows door" style="margin-top:16px"><TossMiniappLink /></div>
   </section>
@@ -41,12 +41,23 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.hidden=e[0].isIntersecting}).observe(m)})();
 </script>
 
+<script>
+  // 돌아온 사용자 지름길(세 문 같은 꼴) — 답이 이 기기에 있으면 주 버튼이 바로 맞는 대회로, 글자 링크가 「답 고치기」(질문 1부터). 없으면 위 글자 그대로
+  import { returningShortcut } from '../application/returning.ts';
+  try {
+    const s = returningShortcut(localStorage.getItem('gk_intake'));
+    const cta = document.querySelector<HTMLAnchorElement>('.cta-bar .cta');
+    const link = document.querySelector<HTMLAnchorElement>('.cta-bar .cta-link');
+    if (s && cta && link) { cta.textContent = s.cta; cta.href = s.href; link.textContent = s.link.label; link.href = s.link.href; }
+  } catch { /* 저장소를 못 읽으면 질문부터 */ }
+</script>
+
 <style is:global>
   /* 첫 화면 — 머리줄 아래 첫 화면 높이를 채워 접힌 영역이 844 밖에서 시작한다(57 머리줄 + 24 여백) */
   /* 8회차 r1: 제목은 머리줄 바로 아래(위 220px 빈 띠 0), 그래픽은 그 아래 가운데에 크게 — 토스 온보딩 꼴 */
   .home-hero { margin-top: 0; min-height: calc(100vh - 81px); min-height: calc(100dvh - 81px - 148px); display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; }
   .home-title { margin: 0; font-size: 28px; line-height: 1.4; white-space: pre-line; }
-  .home-art { display: block; width: 200px; height: 200px; margin: auto; align-self: center; }   /* 11회차: 남는 높이의 가운데에 — 제목 아래·버튼 위 빈 곳이 한쪽에 몰리지 않게 */
+  .home-art { display: block; width: 96px; height: 96px; margin: auto; align-self: center; }   /* 11회차: 남는 높이의 가운데에 — 제목 아래·버튼 위 빈 곳이 한쪽에 몰리지 않게 */
   .home-more { margin-top: 96px; }
   .home-more h2 { margin: 0; }
   @media (min-width: 960px) { .home-title { font-size: 32px; } }

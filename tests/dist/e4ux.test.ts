@@ -63,7 +63,7 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   });
   it('하단 고정 버튼 1개: 열림 = picksCta(이 대회로 …), 마감 = 지금 낼 수 있는 공고 보기', () => {
     for (const l of pick(open, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(new RegExp(`class="cta"[^>]*>${picksCta()}<`)); }
-    for (const l of pick(closed, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>지금 낼 수 있는 공고 보기</); }
+    for (const l of pick(closed, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>지금 낼 수 있는 대회 보기</); }
   });
   it('읽는 법 행: 읽는 법 화면이 있는 공고에만 1개, 오디션·장학엔 0(행도 화면도)', () => {
     for (const l of pick(withRead, 20)) {

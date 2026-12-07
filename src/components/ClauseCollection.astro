@@ -33,7 +33,7 @@ const jsonLd = [
             <li>
               <span class="ck">{it.label}</span>
               <a href={`/g/${it.listing.slug}/`}>{it.listing.name}</a>
-              <span class="small"> · {it.listing.deadline ? `${formatDate(it.listing.deadline)} 마감` : '상시 모집'}</span>
+              <span class="small"> · {it.listing.deadline ? `${formatDate(it.listing.deadline, generatedAt)} 마감` : '상시 모집'}</span>
               <q>{it.quote}</q>
               <span class="small">{generatedAt} 판독 · <a href={it.listing.url} target="_blank" rel="noopener">원문 공고</a></span>
             </li>

@@ -33,14 +33,14 @@ const closed = !!l.deadline && !isOpen(l, today, nowHM);
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const related = closed ? index.related(l, 3, anchor) : [];
 const dispTime = deadlineDisplay(l);
-const deadlineText = l.deadline ? `${formatDate(l.deadline)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
+const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
 const facts = axisFacts(l, today);
 const site = Astro.site!.href.replace(/\/$/, '');
 const calEvent = closed ? null : deadlineEvent(l, site);
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${categorySlug(l.category)}/` : '/';
 const cta = closed
-  ? { href: openCat, label: '지금 낼 수 있는 공고 보기' }
-  : { href: l.url, label: '원문 공고 보기', external: true, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 공고 보기' } };
+  ? { href: openCat, label: '지금 낼 수 있는 대회 보기' }
+  : { href: l.url, label: '원문 공고 보기', external: true, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
 ---
 <Layout title={`${title} — ${l.name}`} description={`${l.name}를 읽을 때 볼 4칸 — 니즈·평가 전략·맞춤 아이디어·완성도.`} path={`/g/${l.slug}/read/`} noindex bottomCta={cta}>
   <nav class="crumb back" aria-label="위치"><a href={`/g/${l.slug}/`} data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px"><path d="M15 5l-7 7 7 7"/></svg>공고 상세로 돌아가기</a></nav>

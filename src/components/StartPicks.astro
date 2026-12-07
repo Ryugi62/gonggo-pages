@@ -21,7 +21,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   <p class="small widen" id="widen" hidden></p>
   <section id="more-picks" aria-labelledby="more-h" hidden>
     <h2 id="more-h">다른 맞는 대회</h2>
-    <ul class="rows rel" id="more-list"></ul>
+    <ul class="rows rel" id="more-list" data-row-action={PICKS.rowAction}></ul>
   </section>
 
   <section id="empty" class="state" hidden>
@@ -67,6 +67,9 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   #more-list .row { min-height: 48px; cursor: pointer; transition: background-color .15s ease; }
   #more-list .row:active { background: var(--card); }
   @media (hover: hover) { #more-list .row:hover { background: var(--card); } }
+  #more-list .row-act { flex: none; margin-left: 12px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .15s ease; }
+  #more-list .row:active .row-act { color: var(--text); }
+  @media (hover: hover) { #more-list .row:hover .row-act { color: var(--brand-text); } }
   .widen { margin: 16px 0 0; }
   .sk { height: 200px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
@@ -112,6 +115,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { ctaLabelFor, freeNoticeFor, titleNameFull, DRAFT_ON } from '../application/draftFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const rowAction = $('more-list').dataset.rowAction ?? '';
   let ans: Record<string, unknown> = {};
   try { ans = JSON.parse(localStorage.getItem('gk_start') ?? '{}') ?? {}; } catch { ans = {}; }
   const quick = quickFromSearch(location.search);   // 「문과·상경」 빠른 조건 — 질문 답 없이 바로
@@ -145,7 +149,8 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const tone = badgeClassOfDday(ddays[k] ?? ''); if (tone) bd.classList.add(tone);
       const rt = document.createElement('span'); rt.className = 'rt';
       const t = document.createElement('b'); t.textContent = n; rt.append(t);
-      b.append(bd, rt);
+      const act = document.createElement('span'); act.className = 'row-act'; act.textContent = rowAction;   // 오른쪽 회색 글자 — 카드 꺾쇠(=상세로)와 동작이 달라 글자로 가른다(미니앱 r1)
+      b.append(bd, rt, act);
       b.addEventListener('click', () => { goTo(k); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       li.append(b); ul.append(li);
     });

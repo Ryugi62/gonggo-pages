@@ -86,8 +86,8 @@ describe('§54 검수 v4 5회차(r1 80·r2 82·r3 83) 반영', () => {
   it('첫 화면으로 가는 공고는 검색할 이름을 처음부터 보인다 · §55: 그 틀로 바로 가는 공고는 이름 칸 없음', () => {
     expect(src).toMatch(/if \(want && !direct\) showNameBox\(want\.name\);/);
   });
-  it('복사 알림은 한 문장 「공고 이름을 복사했어요」 — 버튼 아래 안내와 같은 말 반복 금지', () => {
-    expect(src).toContain("copy(want.name, '공고 이름을 복사했어요')");
+  it('복사 알림은 한 문장 「대회 이름을 복사했어요」(12회차: 화면 글자는 대회) — 버튼 아래 안내와 같은 말 반복 금지', () => {
+    expect(src).toContain("copy(want.name, '대회 이름을 복사했어요')");
   });
   it('두 문 같은 이름: 「무료로 연 틀 다시 보기」', () => {
     expect(src).toContain('>무료로 연 틀 다시 보기</a>');
