@@ -9,15 +9,16 @@ const at = (s: string, id: string) => s.indexOf(`id="${id}"`);
 
 describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
   const s = page('/start/frame/');
-  it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 증거 → 목차 → 점검표 순서', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'outline-d', 'review-link'].map((id) => at(s, id));
+  it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 목차 순서', () => {
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'h-outline'].map((id) => at(s, id));
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
-  it('대필 금지 문장 고정, 후기 링크, 아직 noindex', () => {
+  it('대필 금지 문장 고정, 아직 noindex — 후기 링크는 준비 화면 한 과업(12/08 9ad915f)으로 「내 정보」에만', () => {
     expect(s).toContain('원고는 대신 쓰지 않아요');
     expect(s).not.toContain('제공합니다');
-    expect(s).toContain('수상했어요 — 후기 틀 만들기');
+    expect(s).not.toContain('수상했어요 — 후기 틀 만들기');
+    expect(page('/me/')).toContain('수상했어요 — 후기 틀 만들기');
     expect(s).toContain('<meta name="robots" content="noindex"');
   });
 });
@@ -26,11 +27,13 @@ describe('§52 AC-261 /start/kit.json', () => {
   it('빌드 때 만든 정적 파일 — 인용이 있는 열린 공고만, 출처 주소가 있고 금지 토큰 0', () => {
     expect(existsSync('dist/start/kit.json')).toBe(true);
     const raw = readFileSync('dist/start/kit.json', 'utf8');
-    const kit = JSON.parse(raw) as Record<string, { criteriaQuote: string | null; purposeQuote: string | null; judgesQuote: string | null; source: string }>;
+    const kit = JSON.parse(raw) as Record<string, { criteriaQuote: string | null; purposeQuote: string | null; judgesQuote: string | null; aiBanQuote?: string | null; criteriaVerified?: { agree: boolean } | null; source: string }>;
     const keys = Object.keys(kit);
     expect(keys.length).toBeGreaterThan(0);
     for (const k of keys) {
-      expect(kit[k].criteriaQuote || kit[k].purposeQuote || kit[k].judgesQuote).toBeTruthy();
+      // AI 금지 원문만 있는 공고도 싣는다 — B 상태 「이 대회는 AI 사용이 금지돼 있어요」의 근거(레이드 71b9)
+      // 교차 확인 불일치(agree=false)만 있는 항목도 싣는다 — core prepFrame이 규칙 판독의 거짓 「공식」을 끄는 근거
+      expect(kit[k].criteriaQuote || kit[k].purposeQuote || kit[k].judgesQuote || kit[k].aiBanQuote || kit[k].criteriaVerified).toBeTruthy();
       expect(kit[k].source).toMatch(/^https?:\/\//);
     }
     expect(findForbidden(raw)).toEqual([]);

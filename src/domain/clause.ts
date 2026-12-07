@@ -169,10 +169,15 @@ const normQuote = (t: string) => t.replace(/…$/, '').replace(/\s+/g, ' ').trim
 export function dedupeClauses<T extends { kind: string; quote: string }>(clauses: T[], eligibilityQuote: string | null): T[] {
   const eq = eligibilityQuote ? normQuote(eligibilityQuote) : '';
   if (!eq) return clauses;
-  return clauses.filter((c) => {
-    if (c.kind === 'AI_USE') return true;
+  const head = eq.slice(0, 40);
+  return clauses.flatMap((c) => {
+    if (c.kind === 'AI_USE') return [c];
     const q = normQuote(c.quote);
-    return !(q.startsWith(eq.slice(0, 40)) || eq.startsWith(q.slice(0, 40)));
+    if (q.startsWith(head) || eq.startsWith(q.slice(0, 40))) return [];
+    const at = q.indexOf(head); // 앞말 + 자격 원문 꼴: 겹친 부분부터 잘라 앞말 원문만 남긴다(12/08)
+    if (at < 0) return [c];
+    const pre = q.slice(0, at).replace(/[\s\-–·:※☞,]+$/, '').trim();
+    return pre.length >= 10 ? [{ ...c, quote: pre }] : [];
   });
 }
 
