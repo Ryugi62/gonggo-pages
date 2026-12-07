@@ -14,6 +14,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   <BackLine fallback="/start/" />
   <h1 id="h1" data-no-answers={NO_ANSWERS.title}>{PICKS.title}</h1>
   <p class="sub" id="cond-line">&nbsp;</p>
+  <a class="redo" id="redo" href="/start/?q=1" hidden>{PICKS.redo}</a>
 
   <div id="skeleton" aria-hidden="true"><div class="sk"></div></div>
 
@@ -59,6 +60,11 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   /* 템플릿 복제 뒤 스크립트가 만드는 줄에도 붙게 전역 — /start/picks/에만 쓰인다 */
   #picks h1 { margin-top: 8px; }
   #cond-line { font-size: 14px; margin-top: 4px; }
+  /* 「답 고치기」 — 토스 텍스트 버튼(밑줄 없음, 파란 글자, 터치 44). 첫 화면 누를 것 ≤3이라 돌아온 사용자의 답 고치기 길은 여기에 둔다 */
+  .redo { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--brand-text); text-decoration: none; transition: opacity .15s ease; }
+  .redo[hidden] { display: none; }
+  .redo:active { opacity: .6; }
+  @media (hover: hover) { .redo:hover { opacity: .8; } }
   .widen[hidden] { display: none; }
   #more-picks { margin-top: 24px; }
   #more-picks[hidden] { display: none; }
@@ -69,7 +75,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   @media (hover: hover) { #more-list .row:hover { background: var(--card); } }
   #more-list .row-act { flex: none; display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; font-size: 13px; font-weight: 600; color: var(--brand-text); transition: opacity .15s ease; }   /* 파란 글자 버튼 꼴(토스 텍스트 버튼) — 행 이름은 말줄임 없이 두 줄까지 */
   #more-list .row:active .row-act { opacity: .6; }
-  @media (hover: hover) { #more-list .row:hover .row-act { text-decoration: underline; } }
+  @media (hover: hover) { #more-list .row:hover .row-act { opacity: .8; } }
   .widen { margin: 16px 0 0; }
   .sk { height: 200px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
@@ -113,6 +119,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
   import { cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
   import { ctaLabelFor, freeNoticeFor, titleNameFull, DRAFT_ON } from '../application/draftFlow.ts';
+  import { hasAnswers } from '../application/returning.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const rowAction = $('more-list').dataset.rowAction ?? '';
@@ -123,6 +130,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   let intakeRaw: unknown = null;
   try { intakeRaw = JSON.parse(localStorage.getItem('gk_intake') ?? 'null'); } catch { intakeRaw = null; }
   const intake = parseAnswers(intakeRaw);   // 질문 3개에 고른 값(없거나 깨졌으면 null)
+  { const redo = $('redo'); try { redo.hidden = quick !== null && quick !== undefined ? true : !hasAnswers(localStorage.getItem('gk_intake')); } catch { redo.hidden = true; } }   // 답이 이 기기에 있을 때만 「답 고치기」(→ 질문 1)
 
 
   // 답이 없거나 추천이 비면 /start/로 쫓지 않는다(뒤로 가기 고리) — 빈 꼴 한 장: 그림 + 한 줄 + 「나한테 맞는 대회 보기」

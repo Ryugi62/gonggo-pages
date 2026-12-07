@@ -17,7 +17,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 ---
 <Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: HOME.cta! }} bottomLink={{ href: '/find/', label: HOME.link! }} headerAction={{ href: '/me/', label: HEADER_ICON.label }}>
   <section class="home-hero">
-    <h1 class="home-title">{homeTitle(DRAFT_ON)}</h1>
+    <div class="home-head"><h1 class="home-title">{homeTitle(DRAFT_ON)}</h1><p class="home-sub">{HOME.sub}</p></div>
     <img class="home-art" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="96" height="96" />
   </section>
 
@@ -42,13 +42,12 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 </script>
 
 <script>
-  // 돌아온 사용자 지름길(세 문 같은 꼴) — 답이 이 기기에 있으면 주 버튼이 바로 맞는 대회로, 글자 링크가 「답 고치기」(질문 1부터). 없으면 위 글자 그대로
+  // 돌아온 사용자 지름길(세 문 같은 꼴) — 답이 이 기기에 있으면 주 버튼이 바로 맞는 대회로(누를 것 ≤3: 「답 고치기」는 맞는 대회 화면에). 없으면 위 글자 그대로
   import { returningShortcut } from '../application/returning.ts';
   try {
     const s = returningShortcut(localStorage.getItem('gk_intake'));
     const cta = document.querySelector<HTMLAnchorElement>('.cta-bar .cta');
-    const link = document.querySelector<HTMLAnchorElement>('.cta-bar .cta-link');
-    if (s && cta && link) { cta.textContent = s.cta; cta.href = s.href; link.textContent = s.link.label; link.href = s.link.href; }
+    if (s && cta) { cta.textContent = s.cta; cta.href = s.href; }
   } catch { /* 저장소를 못 읽으면 질문부터 */ }
 </script>
 
@@ -56,6 +55,8 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   /* 첫 화면 — 머리줄 아래 첫 화면 높이를 채워 접힌 영역이 844 밖에서 시작한다(57 머리줄 + 24 여백) */
   /* 8회차 r1: 제목은 머리줄 바로 아래(위 220px 빈 띠 0), 그래픽은 그 아래 가운데에 크게 — 토스 온보딩 꼴 */
   .home-hero { margin-top: 0; min-height: calc(100vh - 81px); min-height: calc(100dvh - 81px); display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; }
+  .home-head { display: flex; flex-direction: column; gap: 12px; }
+  .home-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--sub); }   /* 제목 아래 보조 한 줄(누를 것 아님) */
   .home-title { margin: 0; font-size: 28px; line-height: 1.4; white-space: pre-line; }
   .home-art { display: block; width: 96px; height: 96px; margin: auto; align-self: center; }   /* 11회차: 남는 높이의 가운데에 — 제목 아래·버튼 위 빈 곳이 한쪽에 몰리지 않게 */
   .home-more { margin-top: 96px; }

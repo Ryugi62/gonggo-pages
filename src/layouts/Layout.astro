@@ -177,7 +177,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 32px; color: var(--muted); font-size: 13px; }
   .foot p { margin: 0 0 8px; }
   .foot strong { color: var(--sub); }
-  .foot a { color: var(--muted); }
+  .foot a { color: var(--muted); text-decoration: none; }   /* 보조 글자 링크는 토스 텍스트 버튼 — 밑줄 0, 호버는 색으로 */
   .foot a.fix { display: inline-flex; align-items: center; min-height: 44px; } /* 터치 44(§37 AC-163) */
   /* Badge(TDS) — D-day·마감 상태. D-day 빨강 · D-3까지 주황 · 그 뒤 회색(§55 G9, core ddayToneOfDays = 앱 AC-549) · 마감 흐린 회색 */
   .bd { display: inline-flex; justify-content: center; align-items: center; flex: none; min-width: 56px; white-space: nowrap; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; background: var(--card); color: var(--sub); }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색, 검수 3회차 r3) */
@@ -240,7 +240,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     .row:hover .go { transform: translateX(4px); }
     .btn.secondary:hover { filter: brightness(0.96); }
     .cta:hover { filter: brightness(0.92); }
-    .cta-link:hover { color: var(--text); text-decoration: underline; }
+    .cta-link:hover { color: var(--text); }
     .to-top:hover { background: var(--card); }
     .chip:hover { filter: brightness(0.95); }
   }
@@ -288,7 +288,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .cal-addr input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
   .cal-addr .btn { flex: none; width: auto; min-height: 48px; padding: 0 16px; }
   main.wrap { min-height: calc(100vh - 57px); min-height: calc(100dvh - 57px); box-sizing: border-box; } /* §48 AC-225 꼬리말은 늘 첫 화면 아래에서 시작 */
-  @media (hover: hover) { .top nav a:hover, .foot a:hover { text-decoration: underline; } .brand:hover { color: var(--brand-text); } } /* §48 AC-226 */
+  @media (hover: hover) { .top nav a:hover, .foot a:hover { color: var(--text); } .brand:hover { color: var(--brand-text); } } /* §48 AC-226 */
   html { scroll-padding-top: 64px; } /* §47 AC-216 상단바 높이 — 돌아온 행이 상단바 밑에 가리지 않게 */
   @media (min-width: 960px) { h1 { font-size: 28px; } }
   /* 빈·오류 공통 꼴(명세 §11) — 3D 하나 + 한 줄 + 버튼 하나. 찾기·내 정보·404·맞는 대회가 같은 모양 */

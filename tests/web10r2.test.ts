@@ -16,7 +16,7 @@ describe('1 C(초안 없음)에서 잠김 이유는 준비 틀 말', () => {
     expect(DRAFT_LOCK_FRAME_LINE).toBe('구독하면 나머지 준비 틀 항목이 열려요');
     expect(DRAFT_LOCK_FRAME_LINE).not.toContain('초안');
     const s = frame();
-    expect(s).toContain('DRAFT_LOCK_FRAME_LINE');
+    expect(s).toContain('prepLockLineFor');   // 13회차: B는 이 상수, C는 core draftFailLocked, A는 비움(prepLockLineFor)
     expect(s).toContain('SUBSCRIPTION_BENEFITS');
     expect(s).toContain('id="draft-benefits-frame"');
     expect(s).toMatch(/&k=f/);

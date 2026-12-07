@@ -10,9 +10,9 @@ const src = (p: string) => readFileSync(p, 'utf8');
 const ANS = JSON.stringify({ situation: 'student', interest: 'it', goal: 'prize' });
 
 describe('1 돌아온 사용자 지름길(미니앱 85d7eba와 같은 꼴)', () => {
-  it('답이 저장돼 있으면 「내 맞는 대회 보기」 → 질문 없이 맞는 대회, 글자 링크 「답 고치기」 → 질문 1부터', () => {
+  it('답이 저장돼 있으면 「내 맞는 대회 보기」 → 질문 없이 맞는 대회(13회차: 「답 고치기」 링크는 맞는 대회 화면으로 옮김)', () => {
     const s = returningShortcut(ANS);
-    expect(s).toEqual({ cta: '내 맞는 대회 보기', href: '/start/picks/', link: { label: '답 고치기', href: '/start/?q=1' } });
+    expect(s).toEqual({ cta: '내 맞는 대회 보기', href: '/start/picks/' });
     expect(RETURN_CTA).toBe('내 맞는 대회 보기');
     expect(RETURN_FIX_LINK).toBe('답 고치기');
   });

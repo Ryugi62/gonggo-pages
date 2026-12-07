@@ -223,7 +223,7 @@ const { doorHref } = Astro.props;
   #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
   .lock-acts { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0 0; }
   .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  @media (hover: hover) { .tm-textbtn:hover { text-decoration: underline; } }
+  @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
   .tm-textbtn[hidden] { display: none; }
   .gain-h { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
   .gain ul { margin: 0; padding: 0; list-style: none; }
@@ -308,7 +308,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, DRAFT_BLOCK_LABEL, DRAFT_LOCK_LINE, DRAFT_LOCK_FRAME_LINE, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, DRAFT_BLOCK_LABEL, prepLockLineFor, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -500,7 +500,7 @@ const { doorHref } = Astro.props;
       const frameOnly = v.state !== 'A';
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
-      $('draft-nogw').textContent = frameOnly ? DRAFT_LOCK_FRAME_LINE : DRAFT_LOCK_LINE;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유(본인 경험 줄은 열린 초안 쪽만)
+      const nogw = prepLockLineFor(v.state); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
       show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
         const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));

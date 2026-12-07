@@ -32,7 +32,7 @@ describe('2 잠긴 화면 이유 — B·C도', () => {
     const rest = ['해결 방식', '기대 효과'];
     for (const o of [{ allowed: false, result: null }, { allowed: true, result: fail }] as const) {
       const v = draftView({ ready: true, name: 'X', free: false, lockedFrame: rest, ...o })!;
-      expect(v.lockLine).toBe(DRAFT_LOCK_LINE);
+      expect(v.lockLine).toBe(o.allowed ? buildScreenCopy(true).prep.draftFailLocked : DRAFT_LOCK_LINE);   // 13회차: C(초안 없는 대회)는 draftFailLocked, B는 draftLocked 그대로
       expect(v.lockedHeadings).toEqual(rest);
       const open = draftView({ ready: true, name: 'X', free: true, lockedFrame: rest, ...o })!;
       expect(open.lockLine).toBeNull();

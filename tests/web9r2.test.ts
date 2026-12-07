@@ -20,7 +20,7 @@ describe('3 잠김 화면 버튼 위 줄은 버튼의 결과', () => {
   it('구독 꼴 하단 바 보조 줄은 core draftLocked로 바꾼다(본인 경험 줄은 열린 초안 쪽만)', () => {
     const s = frame();
     expect(s).toContain('id="draft-nogw"');
-    expect(s).toMatch(/draft-nogw'\)\.textContent = frameOnly \? DRAFT_LOCK_FRAME_LINE : DRAFT_LOCK_LINE/);   // 10회차: 초안이 없는 길은 준비 틀 말
+    expect(s).toMatch(/draft-nogw'\)\.textContent = nogw \?\? ''/);   // 13회차: A 비움(맞는 대회 쪽 한 곳) · B 준비 틀 말 · C draftFailLocked — prepLockLineFor
   });
 });
 

@@ -56,7 +56,7 @@ describe('2 잠긴 초안 이유 한 줄', () => {
   it('화면이 잠긴 목록 위에 줄을 그린다', () => {
     const f = src('src/components/StartFrame.astro');
     expect(f).toContain('id="draft-lockline"');
-    expect(f).toContain('DRAFT_LOCK_LINE');   // 9회차: 이유 줄은 버튼 바로 위 draft-nogw 한 곳(lockline 칸은 숨김)
+    expect(f).toContain('prepLockLineFor');   // 13회차: 상수 대신 상태별 줄(A 비움·B·C) 한 함수. 9회차: 이유 줄은 버튼 바로 위 draft-nogw 한 곳(lockline 칸은 숨김)
   });
 });
 

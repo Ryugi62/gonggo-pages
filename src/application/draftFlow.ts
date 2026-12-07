@@ -99,7 +99,9 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   // 제목의 {name} 자리는 core titleNameFull(괄호·부제 뗌, 말줄임 없음) — 화면이 CSS로 최대 2줄(세 문 같은 규칙, 6회차 r1)
   const shown = titleNameFull(o.name);
   // 무료 1개를 쓴 뒤 B·C도 잠긴 꼴 — 잠김 줄 + 잠긴 항목 제목(맛보기 A와 같은 자리)
-  const locked = !o.free && o.lockedFrame?.length ? { lockLine: DRAFT_LOCK_LINE, lockedHeadings: [...o.lockedFrame] } : null;
+  const lockedBase = !o.free && o.lockedFrame?.length ? { lockedHeadings: [...o.lockedFrame] } : null;
+  const locked = lockedBase ? { ...lockedBase, lockLine: DRAFT_LOCK_LINE } : null;
+  const lockedC = lockedBase ? { ...lockedBase, lockLine: DRAFT_COPY.draftFailLocked ?? DRAFT_LOCK_LINE } : null;   // 초안이 없는 대회(C)는 초안을 약속하지 않는 잠김 줄(12/08 어플 9회차 r1)
   // 웹 잠김 주 버튼 = prep.webCta(「토스 앱에서 이어서 보기」) — SPEC 정본, 웹은 구독이 안 된다(8회차 r1: 9회차 「구독하고 나머지 보기」 경유는 되돌림).
   // 가치 설명은 잠김 화면 안 혜택 목록(DRAFT_SUBSCRIPTION_BENEFITS)이 주 버튼 위에서 맡는다. 구독 결정 화면은 PC QR·내 정보 구독 행 길.
   const subscribe = { kind: 'subscribe', label: copy.webCta ?? null } as const;
@@ -109,7 +111,7 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   }
   const r = o.result;
   if (!r || r.kind !== 'ok') {
-    return { ...empty, ...locked, state: 'C', title: fill(copy.draftFailTitle, shown), note: copy.draftFailNote ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
+    return { ...empty, ...lockedC, state: 'C', title: fill(copy.draftFailTitle, shown), note: copy.draftFailNote ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
   }
   // 무료를 쓴 뒤(free=false) 도착하는 A는 앞부분뿐 — 제목도 「초안 맛보기예요」(웹 11회차 r1: 버튼은 「준비 시작하기」인데 제목이 「초안이에요」)
   const title = o.free ? fill(copy.draftTitle, shown) : `${shown} ${DRAFT_LOCKED_STATUS}`;
@@ -149,6 +151,9 @@ export const DRAFT_LOCK_FRAME_LINE = '구독하면 나머지 준비 틀 항목�
 
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
 export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
+/** 준비 화면 구독 주 버튼 위 한 줄 — A는 null(같은 문장 「무료 초안은 다른 대회에 썼어요…」를 맞는 대회·상세 주 버튼 아래가 이미 말했다, 한 곳만) · B는 준비 틀 말 · C는 core draftFailLocked */
+export const prepLockLineFor = (state: DraftState): string | null =>
+  state === 'A' ? null : state === 'B' ? DRAFT_LOCK_FRAME_LINE : (DRAFT_COPY.draftFailLocked ?? DRAFT_LOCK_FRAME_LINE);
 /** 잠긴 맛보기 화면 제목 끝말 — 열린 초안의 「초안이에요」와 구분 */
 export const DRAFT_LOCKED_STATUS = '초안 맛보기예요';
 

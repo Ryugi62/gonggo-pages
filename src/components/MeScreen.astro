@@ -31,7 +31,7 @@ import BackLine from './BackLine.astro';
   <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
   <a class="row" href="/start/subscribe/"><span class="rt"><b>{ME.subRow}</b><span>{ME.subOff}</span></span><Chevron /></a>
   <a class="row" href="/start/review/"><span class="rt"><b>수상했어요 — 후기 틀 만들기</b><span>받은 상을 고르면 블로그에 쓸 뼈대를 드려요</span></span><Chevron /></a>
-  <details class="cancel"><summary>{ME.cancelRow}</summary><p class="sub">{ME_CANCEL_NOTE}</p></details>
+  <details class="cancel"><summary>{ME.cancelRow}</summary><p>{ME_CANCEL_NOTE}</p></details>
 </div>
 
 <div class="notice" role="note" aria-label="초안 쓰임"><p class="notice-h" id="ghost-context">{GHOSTWRITING_CONTEXT}</p><p class="small" id="no-ghost">{NO_GHOSTWRITING}</p></div>
@@ -56,7 +56,7 @@ import BackLine from './BackLine.astro';
   #saved-empty img { margin-bottom: 8px; }
   details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
   details.cancel > summary { min-height: 64px; color: var(--text); font-size: 16px; font-weight: 700; }
-  details.cancel p { margin: 0 0 16px; }
+  details.cancel p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--text); }   /* 눌러서 펼친 한 곳만 — 행 목록 사이에 회색 여러 줄 본문을 두지 않는다 */
   /* 펼침 표시 — 닫힘은 아래 방향, 펼치면 위(오른쪽 화살표는 「이동」이라 쓰지 않는다) */
   details.cancel > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
   details.cancel > summary::-webkit-details-marker { display: none; }
