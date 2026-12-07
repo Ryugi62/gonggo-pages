@@ -3,8 +3,7 @@
 // 로그인·개인 저장 없음: 저장하는 건 공고별 초안 캐시(slug 키)뿐.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { draftAllowed } from '../vendor/aiUse.ts';
-import { draftPrompt, parseDraft, draftViolations, draftPreview } from '../vendor/aiDraft.ts';
+import { draftPrompt, parseDraft, draftViolations, draftPreview, draftGate } from '../vendor/aiDraft.ts';
 
 /** 허용 Origin — 앱인토스 미니앱(공식 server-api.md: 실서비스 https://<appName>.apps.tossmini.com, SDK cli: .web / .private-web 꼴도 함께) + 웹 입구 정식 주소. appName은 miniApp.ts 가안 gonggokok. */
 export const ORIGINS = [
@@ -80,7 +79,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
 
   /** 생성 1회 — 검사 통과분만 캐시. 반환: { sections } | { fail: reason } */
   async function generate(slug, e) {
-    const frame = { criteria: e.criteria, purpose: e.purpose };
+    const frame = { criteria: e.criteria, purpose: e.purpose, source: e.source };
     const prompt = draftPrompt(e.l, frame);
     if (!prompt) return { fail: 'no_criteria' };
     const text = await callGemini(prompt);
@@ -99,8 +98,9 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     if (rateLimited(ip)) return fallback('rate_limited', 429, { error: { code: 'rate_limited', message: '잠시 뒤에 다시 해 주세요' } });
     const e = inputs[slug];
     if (!e) return fallback('unknown_slug', 404);
-    if (!draftAllowed(e.l)) return fallback('ai_forbidden');
-    if (!e.criteria?.length) return fallback('no_criteria');
+    // 금지 → ai_forbidden · 평가항목 없음 → no_criteria · 급부 지원(장려금·대출·수수료 환급) → not_writing — 판정은 core 한 곳(draftGate)
+    const gate = draftGate(e.l, { criteria: e.criteria ?? [], source: e.source });
+    if (gate) return fallback(gate);
     const cached = readCache(slug);
     if (cached?.sections?.length) return okBody(slug, cached.sections, full);
     const f = failedAt.get(slug);

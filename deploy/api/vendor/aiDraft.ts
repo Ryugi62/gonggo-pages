@@ -1,30 +1,69 @@
 // AI 초안 맛보기(SPEC-AI초안맛보기) — 순수 규칙만. LLM 호출·키·fetch는 core 밖(서버)이 한다.
-// 초안은 「본인 경험으로 바꿔 쓰는 뼈대 예시」로만 쓴다 — 제출용 완성 원고가 아니다(NO_GHOSTWRITING 유지).
+// 초안은 「본인 경험으로 바꿔 쓰는 뼈대」로만 쓴다 — 제출용 완성 원고가 아니다(NO_GHOSTWRITING 유지).
+// 항목마다 「쓸 것 → 넣을 근거 → [내 경험] 자리 예시 문장(≤2)」. 1인칭 완성 단락은 만들지도, 통과시키지도 않는다.
 // 위반이면 서버·판정이 준비 틀로 내려앉는다(허위 수상·수치·기관명 0이 성공 조건).
 import type { Listing } from './listing.ts';
-import type { PrepFrame } from './prepFrame.ts';
+import type { Criterion, PrepFrame } from './prepFrame.ts';
 import { draftAllowed } from './aiUse.ts';
 
 /** 개인 경험이 들어갈 자리 표식 — 프롬프트·검사·미리보기가 같은 글자를 쓴다 */
 export const MY_EXPERIENCE = '[내 경험]';
-/** 첫 항목 최소 글자 수(성공 조건) */
-export const DRAFT_FIRST_MIN_CHARS = 200;
+/** 첫 항목 최소 글자 수 — 뼈대 꼴(쓸 것·근거·예시 3줄)이 줄글 200자가 아니라서 90자(SPEC §1의 ≥200자는 뼈대 꼴과 어긋남) */
+export const DRAFT_FIRST_MIN_CHARS = 90;
 /** 맛보기 앞부분 글자 수 — 첫 항목 본문 앞 200자 */
 export const DRAFT_PREVIEW_CHARS = 200;
+/** 항목 안의 줄 이름 — 프롬프트·검사가 같은 글자를 쓴다 */
+export const DRAFT_LABELS = { want: '쓸 것', evidence: '넣을 근거', example: '예시 문장' } as const;
+/** 예시 문장 최대 개수 */
+export const DRAFT_MAX_EXAMPLES = 2;
 
 export interface DraftSection { heading: string; body: string; }
 export interface ParsedDraft { sections: DraftSection[]; ok: boolean; reasons: string[]; }
+export type DraftGate = 'ai_forbidden' | 'not_writing' | 'no_criteria';
+
+/** 초안 목차 = 원문에 나온 순서. 화면의 평가항목은 배점순이라 pos(원문 순서)로 되돌린다. pos가 없으면 받은 순서 그대로. */
+export function draftCriteria(frame: { criteria: Criterion[] }): Criterion[] {
+  const list = frame.criteria;
+  if (!list.every((c) => typeof c.pos === 'number')) return list;
+  return [...list].sort((a, b) => a.pos! - b.pos!);
+}
+
+// ── 지원 유형: 신청서·계획서를 쓰는 게 본질이 아닌 공고 ────────────────
+/** 돈·혜택을 받는 이름(장려금·대출·수수료 환급·바우처·이용권…) */
+const BENEFIT_RE = /장려금|지원금|바우처|환급|수수료|대출|융자|보증|이용권|쿠폰|수당|급여|인센티브|이차보전|직불|직접지불|보험료|감면|캐시백|할인/;
+/** 경쟁 심사가 아닌 심사 문장(선착순·요건 확인·심사 없음…) */
+const NONCOMP_RE = /선착순|심사\s*없|심사\s*해당\s*없|점수\s*(?:심사\s*)?없|경쟁\s*심사\s*아|자격\s*충족\s*시|요건\s*심사|서류\s*검토|신청서\s*검토|등록형|추첨/;
+/** 사람이 계획서를 평가한다는 말 — 있으면 쓸 글이 있는 공고 */
+const COMPETITIVE_RE = /심사위원|평가위원|면접|발표|대면|현장실사|배점\s*평가|사업계획서|계획서\s*평가|프레젠테이션|PT\b/;
+
+/** 장려금·대출·수수료 환급·바우처처럼 요건만 맞으면 받는 지원(신청서·계획서 작성이 본질이 아님). 공식 평가항목이 있거나 계획서를 심사하면 false. */
+export function notWritingSupport(l: Pick<Listing, 'name' | 'category' | 'judging'>, officialCriteria: boolean): boolean {
+  if (officialCriteria || l.category !== '지원사업') return false;
+  const judging = l.judging ?? '';
+  if (COMPETITIVE_RE.test(judging)) return false;
+  return BENEFIT_RE.test(l.name) || NONCOMP_RE.test(judging);
+}
+
+/** 초안을 만들어도 되나 — null이면 만든다. 서버·프롬프트·내보내기가 같은 판정을 쓴다. frame.source는 buildPrepFrame의 값('공식'이면 평가항목이 원문). */
+export function draftGate(l: Pick<Listing, 'aiUse' | 'name' | 'category' | 'judging'>, frame: { criteria: unknown[]; source?: string }): DraftGate | null {
+  if (!draftAllowed(l)) return 'ai_forbidden';
+  if (!frame.criteria.length) return 'no_criteria';
+  if (notWritingSupport(l, frame.source === '공식')) return 'not_writing';
+  return null;
+}
 
 /** 초안이 근거로 삼을 수 있는 원문 — 프롬프트에 실제로 들어가는 칸과 같다(이름·주최·자격·평가 문장·주제) */
 const sourceText = (l: Listing): string => [l.name, l.organizer, l.eligibilityQuote, l.judging, l.kit?.criteriaQuote, l.kit?.purposeQuote].filter(Boolean).join('\n');
 
-/** 서버가 LLM에 보낼 글. 초안 금지 공고·평가항목 없음이면 빈 글(부르지 않는다 — 준비 틀로 내려앉음). */
+/** 서버가 LLM에 보낼 글. 초안 금지·준비 틀 대상 공고·평가항목 없음이면 빈 글(부르지 않는다 — 준비 틀로 내려앉음). */
 export function draftPrompt(l: Listing, frame: PrepFrame): string {
-  if (!draftAllowed(l) || !frame.criteria.length) return '';
+  if (draftGate(l, frame)) return '';
+  const crit = draftCriteria(frame);
   const excerpt = [
     `- 대회 이름: ${l.name}`,
     ...(l.organizer ? [`- 주최: ${l.organizer}`] : []),
-    `- 평가항목: ${frame.criteria.map((c) => (c.weight !== null ? `${c.name}(${c.weight})` : c.name)).join(', ')}`,
+    `- 평가항목(원문 순서): ${crit.map((c) => (c.weight !== null ? `${c.name}(${c.weight})` : c.name)).join(', ')}`,
+    ...crit.filter((c) => c.evidence?.length).map((c) => `  · ${c.name} — 넣을 근거 후보: ${c.evidence.slice(0, 2).join(' / ')}`),
     ...(l.eligibilityQuote ? [`- 자격: ${l.eligibilityQuote}`] : []),
     ...(frame.purpose.fromSource ? [`- 주제·목적: ${frame.purpose.text}`] : []),
   ];
@@ -34,29 +73,87 @@ export function draftPrompt(l: Listing, frame: PrepFrame): string {
     '[공고 원문 발췌]',
     ...excerpt,
     '',
+    `[꼴] 항목마다 머리말 아래에 줄을 이 순서로 써요. 줄은 「- ${DRAFT_LABELS.want}:」「- ${DRAFT_LABELS.evidence}:」「- ${DRAFT_LABELS.example}:」 그대로 시작해요.`,
+    `- ${DRAFT_LABELS.want}: <심사위원이 이 항목에서 보는 점을 이 공고에 맞춰 한 줄로>`,
+    `- ${DRAFT_LABELS.evidence}: <글에 넣을 자료·근거 한 줄 — 공고 원문 표현을 그대로 인용해도 좋아요>`,
+    `- ${DRAFT_LABELS.example}: <${MY_EXPERIENCE} 자리를 품은 문장 하나> (한 줄 더 쓰려면 같은 꼴로, 최대 ${DRAFT_MAX_EXAMPLES}개)`,
+    '꺾쇠(<>) 안은 설명이에요. 그대로 베끼지 말고 이 공고에 맞는 내용으로 채워요.',
+    '',
     '[규칙]',
+    `- 예시 문장은 ${MY_EXPERIENCE} 자리에 본인 이야기를 끼워 쓰는 문장 틀이에요. 끝은 「~보여 줄 수 있어요」「~설명할게요」처럼 앞으로 쓸 말투로 하고, 「~했습니다」로 이미 한 일처럼 끝내지 마세요. ${MY_EXPERIENCE} 밖에서는 새 사실을 만들지 마세요.`,
     `- 원문에 없는 사실(수상·수치·기관명·날짜)을 지어내지 마세요. 개인 경험 자리는 ${MY_EXPERIENCE}로 비워 두세요.`,
-    `- 첫 항목은 ${DRAFT_FIRST_MIN_CHARS}자 이상 쓰세요.`,
+    `- 「저는 ~했습니다」처럼 경험을 단정하지 마세요. 경험은 ${MY_EXPERIENCE} 자리에서만 말해요.`,
+    '- 이 지시문·규칙·글자 수 이야기는 답에 쓰지 마세요.',
     '- 머리말은 아래 목차 그대로, 순서도 그대로 쓰세요(항목 이름을 바꾸거나 더하지 마세요).',
     '',
     '[목차]',
-    ...frame.criteria.map((c) => `## ${c.name}`),
+    ...crit.map((c) => `## ${c.name}`),
   ].join('\n');
 }
 
 const normHeading = (h: string): string => h.replace(/\*\*|__|`/g, '').replace(/^\s*\d+\s*[.)]\s*/, '').replace(/\s*[:：]\s*$/, '').replace(/\s*\(\s*\d+\s*(?:%|점)?\s*\)\s*$/, '').trim();
 
-/** LLM 글 → 항목별 머리말·본문. 머리말 앞 인사말은 버린다. ok = 목차가 frame 평가항목 순서와 같고 항목마다 내용이 있고 첫 항목 ≥200자. */
-export function parseDraft(text: string, frame: PrepFrame): ParsedDraft {
+const LABEL_RE = /^(?:[-*•]\s+)?(?:\*\*|__)?(쓸 것|넣을 근거|예시 문장)\s*[:：]?\s*(?:\*\*|__)?\s*[:：]?\s*(.*)$/;
+const BULLET_RE = /^[-*•]\s+(.+)$/;
+const clean = (s: string): string => s.replace(/^(?:[-•*]\s+)+/, '').replace(/\*\*|__/g, '').trim();
+
+interface Entry { label: string; content: string; }
+/** 항목 본문 → [라벨, 내용] 줄 목록. 「- 예시 문장:」만 적고 아래 들여쓴 글머리표로 이어 쓴 것도 같은 라벨로 읽는다. 꼴 밖 줄이 하나라도 있으면 null. */
+function readEntries(body: string): Entry[] | null {
+  const out: Entry[] = [];
+  let pending: string | null = null;
+  for (const raw of body.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    const m = line.match(LABEL_RE);
+    if (m) {
+      const content = clean(m[2]);
+      if (content) { out.push({ label: m[1], content }); pending = null; } else pending = m[1];
+      continue;
+    }
+    const b = pending ? line.match(BULLET_RE) : null;
+    if (b && pending) { out.push({ label: pending, content: clean(b[1]) }); continue; }
+    return null;
+  }
+  return pending && !out.some((e) => e.label === pending) ? null : out;
+}
+
+/** 모든 줄이 뼈대 꼴이면 「- 이름: 내용」 한 꼴로 맞춘다(굵은 글씨·겹친 「- 」·이어 쓴 글머리표 정리). 꼴 밖 줄이 있으면 그대로 둔다(검사가 잡는다). */
+function canonicalBody(body: string): string {
+  const entries = readEntries(body);
+  return entries?.length ? entries.map((e) => `- ${e.label}: ${e.content}`).join('\n') : body;
+}
+
+/** 항목 본문 한 칸의 뼈대 꼴 검사 — 이유 목록(빈 배열이면 꼴이 맞다) */
+function shapeReasons(sections: DraftSection[]): string[] {
+  const noLabel: string[] = [], stray: string[] = [], tooMany: string[] = [], noSlot: string[] = [];
+  for (const s of sections) {
+    const entries = readEntries(s.body);
+    if (!entries) { stray.push(s.heading); continue; }
+    const of = (label: string) => entries.filter((e) => e.label === label);
+    if (!of(DRAFT_LABELS.want).length || !of(DRAFT_LABELS.evidence).length || !of(DRAFT_LABELS.example).length) noLabel.push(s.heading);
+    if (of(DRAFT_LABELS.example).length > DRAFT_MAX_EXAMPLES) tooMany.push(s.heading);
+    if (of(DRAFT_LABELS.example).some((e) => !e.content.includes(MY_EXPERIENCE))) noSlot.push(s.heading);
+  }
+  const out: string[] = [];
+  if (noLabel.length) out.push(`${DRAFT_LABELS.want}·${DRAFT_LABELS.evidence}·${DRAFT_LABELS.example}이 모두 있어야 해요: ${noLabel.join(', ')}`);
+  if (tooMany.length) out.push(`${DRAFT_LABELS.example}은 ${DRAFT_MAX_EXAMPLES}개까지예요: ${tooMany.join(', ')}`);
+  if (noSlot.length) out.push(`${DRAFT_LABELS.example}에 ${MY_EXPERIENCE} 자리가 있어야 해요: ${noSlot.join(', ')}`);
+  if (stray.length) out.push(`꼴 밖 문장이 있어요(${DRAFT_LABELS.want}·${DRAFT_LABELS.evidence}·${DRAFT_LABELS.example} 줄만 써요): ${stray.join(', ')}`);
+  return out;
+}
+
+/** LLM 글 → 항목별 머리말·본문. 머리말 앞 인사말은 버린다. ok = 목차가 원문 순서와 같고 항목마다 뼈대 꼴(쓸 것·넣을 근거·예시 문장 ≤2, 예시마다 [내 경험])이고 첫 항목이 충분히 길다. */
+export function parseDraft(text: string, frame: Pick<PrepFrame, 'criteria'>): ParsedDraft {
   const sections: DraftSection[] = [];
   for (const line of text.split(/\r?\n/)) {
     const m = line.match(/^#{1,4}\s+(.+?)\s*$/);
     if (m) sections.push({ heading: normHeading(m[1]), body: '' });
     else if (sections.length) { const s = sections[sections.length - 1]; s.body = s.body ? `${s.body}\n${line}` : line; }
   }
-  for (const s of sections) s.body = s.body.trim();
+  for (const s of sections) s.body = canonicalBody(s.body.trim());
   const reasons: string[] = [];
-  const expected = frame.criteria.map((c) => normHeading(c.name));
+  const expected = draftCriteria(frame).map((c) => normHeading(c.name));
   const seq = sections.map((s) => s.heading);
   if (!sections.length) reasons.push('머리말이 없어요');
   else if (seq.join('\u0000') !== expected.join('\u0000')) {
@@ -67,11 +164,12 @@ export function parseDraft(text: string, frame: PrepFrame): ParsedDraft {
   }
   const empty = sections.filter((s) => !s.body).map((s) => s.heading);
   if (empty.length) reasons.push(`내용이 빈 항목: ${empty.join(', ')}`);
+  else if (sections.length) reasons.push(...shapeReasons(sections));
   if (sections.length && sections[0].body.length < DRAFT_FIRST_MIN_CHARS) reasons.push(`첫 항목이 ${DRAFT_FIRST_MIN_CHARS}자보다 짧아요`);
   return { sections, ok: !reasons.length, reasons };
 }
 
-const AWARD_RE = /최우수상|우수상|장려상|특별상|금상|은상|동상|대상(?=을|를|\s*수상)|수상|입상|당선|우승/g;
+const AWARD_RE = /최우수상|우수상|장려상|특별상|금상|은상|동상|대상(?=[을를]\s*(?:받|수상|차지|거머)|\s*수상)|수상|입상|당선|우승/g;
 /** 기관명 꼴 — 접미(대학교·공사·재단·협회·연구소·은행·전자 …)가 붙은 이름과 ㈜·(주) 이름. 낱말 사전이 아니라 꼴이라 놓치는 이름이 있다(알려진 한계). */
 const ORG_RE = /(?<![가-힣A-Za-z0-9])(?:㈜|\(주\)|주식회사)\s*[가-힣A-Za-z0-9]{2,}|[가-힣A-Za-z0-9]{2,}(?:주식회사|대학교|대학원|공사|공단|재단|협회|진흥원|연구원|연구소|위원회|은행|학회|전자|제약|건설|증권|카드|생명|화재|텔레콤|모터스)/g;
 const NUMBER_PATTERNS: ReadonlyArray<{ kind: string; re: RegExp }> = [
@@ -83,7 +181,13 @@ const NUMBER_PATTERNS: ReadonlyArray<{ kind: string; re: RegExp }> = [
 ];
 const intsOf = (s: string): string[] => s.match(/\d+/g) ?? [];
 
-/** 원문에 없는 숫자(연도·금액·%·순위·날짜)·수상 낱말·기관명 꼴. 「[내 경험]」과 원문에 있는 것은 허용. 빈 배열이면 통과. */
+/** 지시문·규칙이 답에 새어 나온 문구와 글자 수 표기(「200자 이상」·「(223자)」·「[규칙 …]」·「이하 생략」) — 원문에 같은 말이 있으면 인용이라 허용 */
+const LEAK_RE = /\[\s*(?:규칙|목차|꼴|공고 원문)[^\]]*\]|규칙\s*(?:준수|충족)|\(\s*\d+\s*자\s*\)|\d+\s*자\s*(?:이상|이내|내외|정도)|글자\s*수|이하\s*생략/g;
+/** 자리표시 [내 경험] 밖에서 경험을 단정하는 문장 — 「저는 ~했습니다」·「경험을 축적」·「직접 목격」꼴 */
+const FIRST_PERSON_RE = /(?<![가-힣])(?:저는|제가|저희(?:는|가)?|우리(?:는|가)|나는|내가)\s.*[았었였했]/;
+const ASSERT_EXPERIENCE_RE = /경험(?:을|이)\s*(?:축적|쌓|풍부|보유)|직접\s*(?:\S+\s+){0,3}(?:목격|체험|겪|돌보)/;
+
+/** 원문에 없는 숫자(연도·금액·%·순위·날짜)·수상 낱말·기관명 꼴, 규칙 문구·글자 수 새어 나옴, 자리표시 밖 경험 단정. 「[내 경험]」과 원문에 있는 것은 허용. 빈 배열이면 통과. */
 export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing): string[] {
   const src = sourceText(l).replace(/,/g, '');
   const srcNums = new Set(intsOf(src));
@@ -95,6 +199,12 @@ export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing
     for (const { kind, re } of NUMBER_PATTERNS) for (const m of body.matchAll(re)) if (intsOf(m[0]).some((n) => !srcNums.has(n))) out.push(`원문에 없는 ${kind}: ${m[0].trim()}`);
     for (const m of body.matchAll(AWARD_RE)) if (!src.includes(m[0])) out.push(`원문에 없는 수상 낱말: ${m[0]}`);
     for (const m of body.matchAll(ORG_RE)) if (!src.includes(m[0].replace(/^(?:㈜|\(주\)|주식회사)\s*/, '')) && !src.includes(m[0])) out.push(`원문에 없는 기관명: ${m[0]}`);
+    for (const m of sec.body.matchAll(LEAK_RE)) if (!src.includes(m[0])) out.push(`규칙 문구·글자 수 표기: ${m[0].trim()}`);
+    for (const line of sec.body.split('\n')) if (/^[-*•]?\s*예시 문장\s*[:：].*[았었였했](?:습니다|어요|다)[.]?\s*$/.test(line)) out.push(`예시 문장이 이미 한 일처럼 끝나요: ${line.replace(/^[-*•]?\s*예시 문장\s*[:：]\s*/, '').slice(0, 24)}`);
+    for (const sentence of sec.body.split(/(?<=[.!?。])\s+|\n/)) {
+      if (!sentence.trim() || sentence.includes(MY_EXPERIENCE)) continue;
+      if (FIRST_PERSON_RE.test(sentence) || ASSERT_EXPERIENCE_RE.test(sentence)) out.push(`자리표시 밖 경험 단정: ${sentence.trim().slice(0, 24)}`);
+    }
   }
   return [...new Set(out)];
 }

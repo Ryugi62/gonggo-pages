@@ -10,7 +10,9 @@ import { createDraftService, ORIGINS } from '../src/draft.mjs';
 
 // SPEC-AI초안맛보기 §2 — 초안 경로: 금지 공고 LLM 0 · 캐시 · 속도 제한 · 위반·시한 초과는 준비 틀 신호 · CORS.
 const KEY = 'test-key-not-real-1234';
-const BODY_OK = (first = '가'.repeat(260)) => `## 창의성\n${first} [내 경험]\n## 실현가능성\n${'나'.repeat(120)} [내 경험]`;
+// 뼈대 꼴 — 항목마다 쓸 것 · 넣을 근거 · 예시 문장([내 경험] 자리). 첫 항목은 맛보기 200자를 넘기도록 pad로 늘린다.
+const SK = (n, pad = '') => `- 쓸 것: 심사위원이 ${n}에서 보는 점을 한 줄로 적어요 ${pad}\n- 넣을 근거: 공고 원문 표현 한 군데와 내 자료 한 가지\n- 예시 문장: [내 경험]에서 겪은 일을 한 문장으로 풀어요`;
+const BODY_OK = (pad = '가'.repeat(200)) => `## 창의성\n${SK('창의성', pad)}\n## 실현가능성\n${SK('실현가능성')}`;
 const ok = (text) => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) });
 
 const inputs = {
@@ -18,6 +20,10 @@ const inputs = {
   'a-2': { l: { name: '두번째 공모전', organizer: '서울', eligibilityQuote: '누구나', judging: '창의성 50 실현가능성 50', aiUse: 'ALLOWED', kit: null }, criteria: [{ name: '창의성', weight: 50 }, { name: '실현가능성', weight: 50 }], purpose: { text: '', fromSource: false } },
   'f-1': { l: { name: '금지 공모전', aiUse: 'FORBIDDEN' }, criteria: [{ name: '창의성', weight: 50 }], purpose: { text: '', fromSource: false } },
   'n-1': { l: { name: '평가항목 없는 공모전', aiUse: 'UNSTATED' }, criteria: [], purpose: { text: '', fromSource: false } },
+  // 급부 지원(장려금) — 신청서·계획서가 본질이 아니라 초안 대신 준비 틀(not_writing)
+  'w-1': { l: { name: '아이돌보는 아빠장려금 지원', category: '지원사업', organizer: '고용노동부', eligibilityQuote: '누구나', judging: null, aiUse: 'UNSTATED', kit: null }, source: '분류 기본', criteria: [{ name: '사업 타당성', weight: null, pos: 0, evidence: [] }], purpose: { text: '', fromSource: false } },
+  // 화면은 배점순(실현가능성 먼저)이지만 초안 목차는 원문 순서(pos) — 창의성 먼저
+  'p-1': { l: { name: '순서 시험 공모전', category: '공모전', organizer: '제주', eligibilityQuote: '누구나', judging: '창의성 30 실현가능성 50', aiUse: 'UNSTATED', kit: null }, source: '공식', criteria: [{ name: '실현가능성', weight: 50, pos: 1, evidence: ['실행 일정표(주 단위)'] }, { name: '창의성', weight: 30, pos: 0, evidence: ['비교표 한 장'] }], purpose: { text: '', fromSource: false } },
 };
 
 let dir, calls, clock, fetchImpl, svc, base, srv;
@@ -79,6 +85,39 @@ describe('초안 경로', () => {
     assert.equal(r.status, 200);
     assert.deepEqual({ fallback: r.json.fallback, reason: r.json.reason }, { fallback: 'frame', reason: 'ai_forbidden' });
     assert.equal(calls.length, 0);
+  });
+
+  it('급부 지원(장려금·대출·수수료 환급)은 LLM 0회 + not_writing 준비 틀 신호', async () => {
+    const r = await get('s=w-1');
+    assert.equal(r.status, 200);
+    assert.deepEqual({ fallback: r.json.fallback, reason: r.json.reason }, { fallback: 'frame', reason: 'not_writing' });
+    assert.equal(calls.length, 0);
+  });
+
+  it('목차는 원문 순서(pos) — 프롬프트·검사 모두, 근거 후보가 프롬프트에 실린다', async () => {
+    const order = (n) => `## 창의성\n${SK('창의성')}\n## 실현가능성\n${SK('실현가능성')}`;
+    await stop();
+    await boot({ fetchImpl: async (url, init) => { calls.push({ url, init }); return ok(order()); } });
+    const r = await get('s=p-1');
+    assert.equal(r.json.ok, true);
+    assert.equal(r.json.headings.join(), '창의성,실현가능성');
+    const prompt = JSON.parse(calls[0].init.body).contents[0].parts[0].text;
+    assert.ok(prompt.indexOf('## 창의성') < prompt.indexOf('## 실현가능성'));
+    assert.ok(prompt.includes('실행 일정표(주 단위)'));
+    assert.ok(!/\d+\s*자(?!리)/.test(prompt), '지시문에 글자 수가 없다');
+  });
+
+  it('뼈대 꼴이 아닌 줄글·규칙 문구가 새어 나온 글·자리표시 밖 경험 단정은 준비 틀', async () => {
+    for (const [text, reason] of [
+      ['## 창의성\n' + '가'.repeat(260) + ' [내 경험]\n## 실현가능성\n' + '나'.repeat(120), 'bad_format'],
+      [BODY_OK('[규칙 준수를 위해 200자 이상으로 작성된 뼈대 예시입니다]'), 'violation'],
+      [BODY_OK('저는 3년간 동아리를 운영했습니다.'), 'violation'],
+    ]) {
+      await stop();
+      await boot({ fetchImpl: async () => ok(text) });
+      assert.equal((await get('s=a-1')).json.reason, reason, text.slice(0, 40));
+      assert.equal(readdirSync(dir).filter((f) => f === 'a-1.json').length, 0);
+    }
   });
 
   it('평가항목 없는 공고·모르는 공고·slug 없음', async () => {
@@ -184,18 +223,22 @@ describe('초안 입력·vendor', () => {
   it('빌드가 만든 data/draft-input.json — 항목 꼴·금지 공고 표시·프롬프트 생성', async () => {
     const f = new URL('../data/draft-input.json', import.meta.url);
     if (!existsSync(f)) return;
-    const { draftPrompt } = await import('../vendor/aiDraft.ts');
-    const { draftAllowed } = await import('../vendor/aiUse.ts');
+    const { draftPrompt, draftGate } = await import('../vendor/aiDraft.ts');
     const all = JSON.parse(readFileSync(f, 'utf8'));
     const keys = Object.keys(all);
     assert.ok(keys.length > 100, `항목 ${keys.length}`);
-    let usable = 0;
+    let usable = 0, notWriting = 0;
     for (const [slug, e] of Object.entries(all)) {
       assert.match(slug, /^[a-z0-9-]+$/);
-      if (!draftAllowed(e.l) || !e.criteria.length) continue;
-      assert.ok(draftPrompt(e.l, { criteria: e.criteria, purpose: e.purpose }).length > 50, slug);
+      const gate = draftGate(e.l, { criteria: e.criteria, source: e.source });
+      if (gate === 'not_writing') { notWriting++; assert.equal(draftPrompt(e.l, { criteria: e.criteria, purpose: e.purpose, source: e.source }), '', slug); continue; }
+      if (gate) continue;
+      const p = draftPrompt(e.l, { criteria: e.criteria, purpose: e.purpose, source: e.source });
+      assert.ok(p.length > 50 && p.includes('쓸 것') && p.includes('[내 경험]'), slug);
+      assert.ok(e.criteria.every((c) => typeof c.pos === 'number' && Array.isArray(c.evidence)), `${slug}: pos·evidence`);
       usable++;
     }
     assert.ok(usable > 50, `초안 가능 ${usable}`);
+    assert.ok(notWriting > 30, `준비 틀만(급부 지원) ${notWriting}`);
   });
 });
