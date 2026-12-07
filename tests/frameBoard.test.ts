@@ -59,6 +59,10 @@ describe('attachKit — data/kit.json을 pool에 붙인다', () => {
     const kit = { a: KIT, b: { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: 'x' }, old: KIT };
     expect(Object.keys(kitFor(kit, ['a', 'b']))).toEqual(['a']);
   });
+  it('kitFor — 인용이 없어도 교차 확인 결과(criteriaVerified)가 있으면 내보낸다(없으면 화면이 규칙 판독으로 되돌아가 공식을 되살린다)', () => {
+    const kit = { a: { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: 'x', criteriaVerified: { agree: false, items: [] } } };
+    expect(kitFor(kit as never, ['a']).a.criteriaVerified).toEqual({ agree: false, items: [] });
+  });
   it('실제 data/kit.json은 형식이 맞고 인용마다 출처 주소가 있다', () => {
     const kit = JSON.parse(readFileSync('data/kit.json', 'utf8')) as Record<string, { source: string }>;
     const keys = Object.keys(kit);

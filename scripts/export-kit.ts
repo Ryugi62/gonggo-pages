@@ -7,6 +7,7 @@ import { extractKit, type KitQuotes } from '@gonggokok/core';
 import { pageText } from './export-kit-lib.ts';
 import { sanitizeQuote } from '../src/domain/extract.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
+import { mergeVerifiedIntoKit, type VerifiedFile } from './criteria-verify-lib.ts';
 
 const today = process.env.TODAY ?? new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const all = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { slug: string; url: string; rolling: boolean; deadline: string | null }[];
@@ -29,7 +30,11 @@ for (const l of open) {
   const q = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url };
   if (q.criteriaQuote || q.purposeQuote || q.judgesQuote) out[l.slug] = q;
 }
-const text = JSON.stringify(out);
+// 평가항목 교차 확인 결과(data/criteria-verified.json — verify-criteria.ts가 만든다)는 이 파일을 다시 써도 잃지 않게 합친다
+const verified = existsSync('data/criteria-verified.json') ? (JSON.parse(readFileSync('data/criteria-verified.json', 'utf8')) as VerifiedFile) : {};
+const urlOf = Object.fromEntries(all.map((l) => [l.slug, l.url]));
+const merged = mergeVerifiedIntoKit(out, verified, urlOf);
+const text = JSON.stringify(merged);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }
 writeFileSync('data/kit.json', text + '\n');

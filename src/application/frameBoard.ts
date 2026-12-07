@@ -71,7 +71,7 @@ export function kitFor(kit: Record<string, KitQuotes>, openSlugs: string[]): Rec
   const out: Record<string, KitQuotes> = {};
   for (const s of openSlugs) {
     const k = parseKit(kit[s]);
-    if (k && (k.criteriaQuote || k.purposeQuote || k.judgesQuote)) out[s] = k;
+    if (k && (k.criteriaQuote || k.purposeQuote || k.judgesQuote || k.criteriaVerified)) out[s] = k;
   }
   return out;
 }

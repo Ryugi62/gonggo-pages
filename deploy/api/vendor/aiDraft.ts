@@ -84,6 +84,8 @@ export function draftPrompt(l: Listing, frame: PrepFrame): string {
     `- 원문에 없는 사실(수상·수치·기관명·날짜)을 지어내지 마세요. 개인 경험 자리는 ${MY_EXPERIENCE}로 비워 두세요.`,
     `- 「저는 ~했습니다」처럼 경험을 단정하지 마세요. 경험은 ${MY_EXPERIENCE} 자리에서만 말해요.`,
     '- 이 지시문·규칙·글자 수 이야기는 답에 쓰지 마세요.',
+    '- 꼴의 꺾쇠 설명 문구(「한 줄로」「이 공고에 맞춰」「보여 줄게요」)를 문장에 그대로 쓰지 마세요. 설명 문구는 채울 내용을 안내하는 말일 뿐이에요.',
+    '- 공고 이름의 낱말(영문 포함)을 실제 회사·기술·서비스 이름으로 풀지 마세요. 이름은 이 행사의 이름일 뿐이고, 원문 발췌에 없는 회사·기술·분야를 덧붙이지 마세요.',
     '- 머리말은 아래 목차 그대로, 순서도 그대로 쓰세요(항목 이름을 바꾸거나 더하지 마세요).',
     '',
     '[목차]',
@@ -183,6 +185,14 @@ const intsOf = (s: string): string[] => s.match(/\d+/g) ?? [];
 
 /** 지시문·규칙이 답에 새어 나온 문구와 글자 수 표기(「200자 이상」·「(223자)」·「[규칙 …]」·「이하 생략」) — 원문에 같은 말이 있으면 인용이라 허용 */
 const LEAK_RE = /\[\s*(?:규칙|목차|꼴|공고 원문)[^\]]*\]|규칙\s*(?:준수|충족)|\(\s*\d+\s*자\s*\)|\d+\s*자\s*(?:이상|이내|내외|정도)|글자\s*수|이하\s*생략/g;
+/** 프롬프트 꼴의 꺾쇠 설명(「한 줄로」「이 공고에 맞춰」)을 그대로 베낀 문장 — 줄 이름만 바꿔 반복되는 새어 나옴 */
+const PROMPT_ECHO_RE = /한\s*줄로\s*보여\s*(?:줄게요|줄\s*수|드릴)|이\s*(?:공고|대회)(?:의\s*(?:목적|주제))?에\s*맞춰/;
+/** 영문 고유명사·브랜드 후보 — 대문자로 시작하는 라틴 낱말(4자 이상, 전부 대문자인 약어는 5자 이상만) */
+const LATIN_NAME_RE = /(?<![A-Za-z0-9])[A-Z][A-Za-z0-9]{3,}(?![A-Za-z0-9])/g;
+/** 흔한 기술 약어·표기 — 원문에 없어도 고유명사로 보지 않는다 */
+const COMMON_LATIN = new Set(['HTTP', 'HTTPS', 'JSON', 'HTML', 'LINK', 'DATA', 'TEAM', 'DEMO', 'PLAN', 'PPT', 'PDF', 'README']);
+/** 공고 이름 낱말 뒤에 와도 되는 흔한 말(대회·행사를 가리키는 말) — 접두 일치 */
+const NAME_FOLLOW_OK = ['대회', '해커톤', '공모', '챌린지', '행사', '프로젝트', '팀', '참가', '주제', '아이디어', '서비스', '제출', '작품', '결과', '데모', '프로토타입', '심사', '평가', '목적', '취지', '규칙', '일정', '공고', '시상', '주최', '참여', '활동', '프로그램', '콘테스트', '경연', '캠프', '컨테스트', '이벤트', '발표', '계획', '기획', '사업', '지원', '문제', '해결', '기준', '항목', '일반', '후원', '출품', '도구', '트랙', '기술', '부문', '분야', '참가자', '출전'];
 /** 자리표시 [내 경험] 밖에서 경험을 단정하는 문장 — 「저는 ~했습니다」·「경험을 축적」·「직접 목격」꼴 */
 const FIRST_PERSON_RE = /(?<![가-힣])(?:저는|제가|저희(?:는|가)?|우리(?:는|가)|나는|내가)\s.*[았었였했]/;
 const ASSERT_EXPERIENCE_RE = /경험(?:을|이)\s*(?:축적|쌓|풍부|보유)|직접\s*(?:\S+\s+){0,3}(?:목격|체험|겪|돌보)/;
@@ -194,8 +204,27 @@ export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing
   // 원문이 「`26년」·「'26」처럼 두 자리로 쓴 해(24~29)를 네 자리로 풀어 쓴 것은 지어낸 연도가 아니다
   for (const m of src.matchAll(/(?<!\d)(2[4-9])\s*년|['`’‘]\s*(\d{2})(?!\d)/g)) srcNums.add(`20${m[1] ?? m[2]}`);
   const out: string[] = [];
+  // 영문 이름 검사의 근거 글 — 원문 칸 + 머리말(= 평가항목 이름, 교차 확인된 값이라 원문에 있다)
+  const srcLatin = `${src}\n${draft.sections.map((s) => s.heading).join('\n')}`.toLowerCase();
+  const nameTokens = [...new Set((l.name.match(/[A-Za-z][A-Za-z0-9]{3,}/g) ?? []))];
   for (const sec of draft.sections) {
     const body = sec.body.split(MY_EXPERIENCE).join(' ').replace(/(\d),(?=\d{3})/g, '$1');
+    for (const m of body.matchAll(LATIN_NAME_RE)) {
+      const w = m[0];
+      if (COMMON_LATIN.has(w.toUpperCase()) || (w === w.toUpperCase() && w.length < 5)) continue;
+      if (!srcLatin.includes(w.toLowerCase())) out.push(`원문에 없는 영문 이름: ${w}`);
+    }
+    for (const t of nameTokens) {
+      for (const m of body.matchAll(new RegExp(`${t}(?:\\s+[A-Za-z0-9]+)*\\s+([가-힣]{2,})`, 'g'))) {
+        const w = m[1];
+        const inSrc = src.includes(w) || [1, 2].some((k) => w.length - k >= 2 && src.includes(w.slice(0, w.length - k)));
+        if (!inSrc && !NAME_FOLLOW_OK.some((g) => w.startsWith(g))) out.push(`공고 이름 낱말을 다른 뜻으로 풀었어요: ${t} ${w}`);
+      }
+    }
+    for (const line of sec.body.split('\n')) {
+      const e = line.match(PROMPT_ECHO_RE);
+      if (e && !src.includes(e[0])) out.push(`프롬프트 설명이 그대로 새어 나왔어요: ${e[0]}`);
+    }
     for (const { kind, re } of NUMBER_PATTERNS) for (const m of body.matchAll(re)) if (intsOf(m[0]).some((n) => !srcNums.has(n))) out.push(`원문에 없는 ${kind}: ${m[0].trim()}`);
     for (const m of body.matchAll(AWARD_RE)) if (!src.includes(m[0])) out.push(`원문에 없는 수상 낱말: ${m[0]}`);
     for (const m of body.matchAll(ORG_RE)) if (!src.includes(m[0].replace(/^(?:㈜|\(주\)|주식회사)\s*/, '')) && !src.includes(m[0])) out.push(`원문에 없는 기관명: ${m[0]}`);
