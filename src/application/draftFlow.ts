@@ -1,0 +1,127 @@
+// U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
+// 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
+import {
+  buildScreenCopy, DRAFT_READY, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed,
+  type PrepFrame, type Usage, type Listing,
+} from '@gonggokok/core';
+
+export const DRAFT_API = '/api/team/draft';
+/** 화면 시한(서버는 4.5초 — 왕복·렌더 여유 0.5초) */
+export const DRAFT_TIMEOUT_MS = 5000;
+/** 이어받기 링크 스위치(SPEC-세문통일 §4-9): 앱 -25 출시 전에는 꺼짐 → 지금 쓰는 앱 링크. 켜기는 판정 통과 뒤 메인이 한 줄로 */
+export const CONTINUE_LINK_ON = false;
+/** 이 화면에서만 쓰는 한 줄 — core에 키가 없어 여기 모은다(보고: prep.copyDone 후보) */
+export const DRAFT_WEB_LINES = { copied: '초안을 복사했어요' } as const;
+
+const SLUG = /^[A-Za-z0-9_-]{1,80}$/;
+
+/** 초안 판정이 켜졌는가 — core DRAFT_READY, 또는 시험 빌드의 빌드 시점 값(PUBLIC_DRAFT_FORCE=1, 실서비스 빌드에는 없다) */
+export const draftOn = (ready: boolean = DRAFT_READY, force?: string): boolean => ready || force === '1';
+
+export interface DraftSection { heading: string; body: string }
+export type DraftResult =
+  | { kind: 'ok'; preview: { heading: string; text: string; truncated: boolean }; headings: string[]; sections?: DraftSection[] }
+  | { kind: 'fallback'; reason: string };
+
+export interface DraftResponse { ok: boolean; status: number; json(): Promise<unknown> }
+export type DraftFetch = (url: string, init: { signal: AbortSignal }) => Promise<DraftResponse>;
+
+const isSections = (v: unknown): v is DraftSection[] => Array.isArray(v) && v.every((s) => s && typeof s.heading === 'string' && typeof s.body === 'string');
+
+/** 서버 경로 GET 하나 — 시한을 넘기거나 어떤 오류든 fallback(C). 던지지 않는다. */
+export async function loadDraft(slug: string, full: boolean, fetchImpl: DraftFetch, timeoutMs: number = DRAFT_TIMEOUT_MS): Promise<DraftResult> {
+  if (!SLUG.test(slug)) return { kind: 'fallback', reason: 'bad_slug' };
+  const ctl = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<DraftResult>((resolve) => { timer = setTimeout(() => { ctl.abort(); resolve({ kind: 'fallback', reason: 'timeout' }); }, timeoutMs); });
+  const url = `${DRAFT_API}?s=${encodeURIComponent(slug)}${full ? '&full=1' : ''}`;
+  const run = (async (): Promise<DraftResult> => {
+    try {
+      const r = await fetchImpl(url, { signal: ctl.signal });
+      const b = (await r.json()) as Record<string, unknown> | null;
+      if (b && typeof b === 'object' && b.fallback) return { kind: 'fallback', reason: typeof b.reason === 'string' ? b.reason : 'frame' };
+      if (!r.ok || !b || b.ok !== true) return { kind: 'fallback', reason: `http_${r.status}` };
+      const p = b.preview as { heading?: unknown; text?: unknown; truncated?: unknown } | undefined;
+      if (!p || typeof p.heading !== 'string' || typeof p.text !== 'string' || !p.text || !Array.isArray(b.headings)) return { kind: 'fallback', reason: 'bad_format' };
+      return {
+        kind: 'ok', preview: { heading: p.heading, text: p.text, truncated: p.truncated === true }, headings: b.headings.filter((h): h is string => typeof h === 'string'),
+        ...(full && isSections(b.sections) && b.sections.length ? { sections: b.sections } : {}),
+      };
+    } catch { return { kind: 'fallback', reason: ctl.signal.aborted ? 'timeout' : 'network' }; }
+  })();
+  try { return await Promise.race([run, late]); } finally { clearTimeout(timer); }
+}
+
+/** AI 금지 공고인가의 반대 — core 판정 한 곳(금지면 서버를 부르지 않는다) */
+export const isDraftAllowed = (l: Pick<Listing, 'aiUse'>): boolean => draftAllowed(l);
+
+/** 무료 1개 — core canOpenFree 한 곳(웹에서 연 것은 usage.framesOpened) */
+export const canOpenFreeFor = (u: Pick<Usage, 'framesOpened'>, slug: string): boolean => canOpenFree({ opened: u.framesOpened, fromWeb: null, paid: false }, slug);
+
+export type DraftState = 'A' | 'B' | 'C';
+export interface DraftView {
+  state: DraftState;
+  title: string;
+  /** A만: 「본인 경험으로 바꿔 쓰는 뼈대 예시예요」 */
+  note: string | null;
+  /** A 맛보기: 앞부분 한 항목의 제목·본문 */
+  heading: string | null;
+  body: string | null;
+  /** A 전체(무료 1개 안): 전체 항목 */
+  sections: DraftSection[];
+  /** A 맛보기: 잠김 줄 — 아직 못 보는 항목 제목들 */
+  lockedHeadings: string[];
+  /** B: 「이 대회는 AI 사용이 금지돼 있어요」 */
+  forbiddenLine: string | null;
+  /** B·C: 준비 틀 앞부분을 같은 자리에 보인다 */
+  showFrame: boolean;
+  /** 주 버튼 1개 — subscribe=구독 결정으로 · copy=초안 복사 · frame=이미 열린 준비 틀 화면의 복사 바가 주 버튼 */
+  cta: { kind: 'subscribe' | 'copy' | 'frame'; label: string | null };
+}
+
+const fill = (s: string | undefined, name: string): string => (s ?? '').replace('{name}', name);
+
+/** 세 상태 판정. 꺼짐이면 null(지금 준비 틀 꼴). allowed=false면 서버를 부르지 않았으므로 result는 쓰지 않는다. */
+export function draftView(o: { ready: boolean; name: string; allowed: boolean; free: boolean; result: DraftResult | null }): DraftView | null {
+  if (!o.ready) return null;
+  const copy = buildScreenCopy(true).prep;
+  const subscribe = { kind: 'subscribe', label: copy.webCta ?? null } as const;
+  const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null };
+  if (!o.allowed) {
+    return { ...empty, state: 'B', title: fill(copy.title, o.name), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
+  }
+  const r = o.result;
+  if (!r || r.kind !== 'ok') {
+    return { ...empty, state: 'C', title: fill(copy.draftFailTitle, o.name), showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
+  }
+  const base = { ...empty, state: 'A' as const, title: fill(copy.draftTitle, o.name), note: copy.draftNote ?? null, showFrame: false };
+  if (o.free && r.sections?.length) {
+    return { ...base, sections: r.sections, cta: { kind: 'copy', label: copy.copyCta ?? null } };
+  }
+  const lockedHeadings = r.headings.filter((h) => h !== r.preview.heading);
+  return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, cta: subscribe };
+}
+
+/** 「초안 복사하기」가 클립보드에 넣는 글 — 뼈대 예시 한 줄 + 항목별 제목·본문 */
+export function draftCopyText(name: string, sections: readonly DraftSection[]): string {
+  const note = buildScreenCopy(true).prep.draftNote ?? '';
+  return [`${name}`, note, '', ...sections.flatMap((s) => [`## ${s.heading}`, s.body, ''])].join('\n').trimEnd();
+}
+
+/** B·C·잠김 화면의 「준비 틀 앞부분」 — 평가항목 앞 2개와 항목당 증거 앞 2개 */
+export function frameFront(f: Pick<PrepFrame, 'criteria'>): { name: string; weight: number | null; evidence: string[] }[] {
+  return f.criteria.slice(0, 2).map((c) => ({ name: c.name, weight: c.weight, evidence: c.evidence.slice(0, 2) }));
+}
+
+/** 잠긴 사람(무료 1개 사용)에게 보이는 틀 앞부분 — 열기 기록을 남기지 않고 core 틀 빌더로 만든다 */
+export const frameFrontOf = (l: Listing, today: string) => frameFront(buildPrepFrame(l, today));
+
+/** 화면이 쓰는 켜짐 값 — 실서비스는 core DRAFT_READY 그대로 */
+export const DRAFT_ON: boolean = draftOn(DRAFT_READY, (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.PUBLIC_DRAFT_FORCE);
+
+/** 구독 결정의 앱 이어받기 링크 — 스위치 꺼짐이면 지금 쓰는 앱 링크(fallback) 그대로 */
+export function continueHref(o: { slug: string; answers: unknown; freeUsed: string | null; fallback: string; on?: boolean }): string {
+  if (!(o.on ?? CONTINUE_LINK_ON)) return o.fallback;
+  const enc = encodeContinue({ to: 'prep', slug: o.slug, answers: parseAnswers(o.answers), freeUsed: o.freeUsed });
+  return enc ? tossOpenLink(enc) : o.fallback;
+}

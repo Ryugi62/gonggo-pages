@@ -1,0 +1,65 @@
+---
+// U4 구독 결정(화면명세 §5) — 3D 🎫 1개 → 제목 subscribe.title(가격 숫자 0, 「커피 한 잔 값」) → 모바일은 하단 고정 주 버튼 = 토스 앱 이어받기 링크, PC는 같은 링크 QR.
+// 웹은 결제 0 — 결제는 토스 앱에서 끝난다. 글자는 전부 core SCREEN_COPY(subscribe·prep.webCta), 이 파일에 한국어 낱말을 새로 쓰지 않는다.
+import { SCREEN_COPY } from '@gonggokok/core';
+const SUB = SCREEN_COPY.subscribe;
+const CTA = SCREEN_COPY.prep.webCta ?? '';
+---
+<div id="sub-decision">
+  <div class="topline"><a class="back" href="/start/picks/" id="back">이전으로</a></div>
+  <div id="sd-body">
+    <img class="sd-hero" src="https://static.toss.im/3d-emojis/u1F3AB.png" alt="" width="96" height="96" />
+    <h1 id="sd-title">{SUB.title}</h1>
+    <p class="sub" id="sd-note">{SUB.webNote}</p>
+    <figure class="sd-qr" id="sd-qr" hidden><div class="qr-img" id="sd-qr-img"></div><figcaption class="small">{SUB.webQr}</figcaption></figure>
+    <p class="sd-link"><a id="sd-link" href="/start/picks/">{SUB.link}</a></p>
+  </div>
+</div>
+<div class="cta-bar" id="sd-bar"><a class="cta" id="sd-cta" href="#" target="_blank" rel="noopener">{CTA}</a></div>
+
+<style is:global>
+  #sub-decision { padding-bottom: 120px; }
+  #sub-decision .topline { min-height: 44px; display: flex; align-items: center; margin-bottom: 16px; }
+  #sub-decision .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
+  #sub-decision .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
+  #sd-body { text-align: left; }
+  .sd-hero { display: block; margin: 0 0 24px; }
+  #sd-title { margin: 0; white-space: pre-line; }
+  #sd-note { margin: 16px 0 0; }
+  .sd-qr { margin: 24px 0 0; }
+  .sd-qr .qr-img { width: 176px; height: 176px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; }
+  .sd-qr .qr-img svg { display: block; width: 100%; height: 100%; }
+  .sd-qr figcaption { margin-top: 8px; color: var(--sub); }
+  .sd-qr[hidden] { display: none; }
+  .sd-link { margin: 24px 0 0; }
+  .sd-link a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  #sd-bar[hidden] { display: none; }
+  @media (hover: hover) { #sd-cta:hover { filter: brightness(1.08); } }
+</style>
+
+<script>
+  import { prepFrameLink, carryFromWeb } from '../domain/tossLink.ts';
+  import { qrSvg } from '../application/qrSvg.ts';
+  import { continueHref } from '../application/draftFlow.ts';
+  import { planFunnelPath } from '../application/funnel.ts';
+  import { parseUsage, kstToday } from '../application/startFlow.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const slug = new URLSearchParams(location.search).get('g') ?? '';
+  const today = kstToday();
+  const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
+  const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
+
+  async function init() {
+    const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);
+    const usage = parseUsage(read('gk_usage'), today.slice(0, 7));
+    const now = prepFrameLink(slug, inAppPrep, carryFromWeb(read('gk_start')), inAppDetail);   // 지금 쓰는 앱 링크(이어받기 스위치 꺼짐일 때 그대로)
+    const href = continueHref({ slug, answers: read('gk_intake'), freeUsed: usage.framesOpened[0] ?? null, fallback: now });
+    const cta = $<HTMLAnchorElement>('sd-cta'); cta.href = href;
+    $<HTMLAnchorElement>('back').href = slug ? `/start/frame/?g=${encodeURIComponent(slug)}` : '/start/picks/';
+    const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC는 폰이 안 열리는 버튼 대신 같은 링크 QR
+    if (isPC) { $('sd-qr-img').innerHTML = qrSvg(href); $('sd-qr').hidden = false; $('sd-bar').hidden = true; }
+    try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }
+  }
+  void init();
+</script>

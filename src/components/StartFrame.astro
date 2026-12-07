@@ -14,6 +14,17 @@ const { doorHref } = Astro.props;
 
   <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div></div>
 
+  <!-- U4 초안 맛보기(꺼짐이면 숨김) — A 초안·B AI 금지·C 실패가 같은 자리, 주 버튼은 아래 #draft-cta 하나 -->
+  <section id="draft" hidden>
+    <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="draft-title"></h1></div></div>
+    <p class="sub" id="draft-note" hidden></p>
+    <p class="draft-line" id="draft-line" hidden></p>
+    <article class="draft-text" id="draft-text" hidden><h2 id="draft-h"></h2><p id="draft-p"></p></article>
+    <div id="draft-full" hidden></div>
+    <ul class="draft-locks" id="draft-locks" aria-label="잠긴 항목" hidden></ul>
+    <ol class="crit" id="draft-front" hidden></ol>
+  </section>
+
   <article id="body" hidden>
     <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a></div>
     <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1></div></div>
@@ -94,6 +105,10 @@ const { doorHref } = Astro.props;
     <button class="copy-md" id="copy-ai" type="button">{FRAME_COPY_LABEL.secondary}</button>
     <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
   </div>
+</div>
+<div class="cta-bar frame-bar" id="draft-bar" hidden>
+  <p class="nogw">{NO_GHOSTWRITING_BAR}</p>
+  <div class="bar-acts one"><a class="cta" id="draft-cta" href="#" role="button"></a></div>
 </div>
 <div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only" id="m-cta">{OFFER.ctaHome}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 위 이름으로 검색해요</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
@@ -195,6 +210,21 @@ const { doorHref } = Astro.props;
   /* 하단 바는 단색 + 위 1px 선 — Layout의 그라데이션 바와 같은 우선순위라 한 겹 더 좁힌다(검수 r10·r11: 본문 글자 비침) */
   .cta-bar.frame-bar, .cta-bar#locked-bar, .cta-bar#missing-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   .frame-bar[hidden] { display: none; }
+  /* U4 초안 맛보기 — 회색 상자 없이 여백·Border로 구분, 글자 3단(제목>본문>보조) */
+  #draft[hidden], #draft [hidden], .f-titlerow[hidden] { display: none; }
+  #draft h1 { font-size: 22px; margin: 0; }
+  #draft .sub { margin: 16px 0 0; }
+  .draft-line { margin: 16px 0 0; font-size: 15px; font-weight: 600; color: var(--warn); }
+  .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .draft-text { padding-bottom: 16px; }
+  .draft-text h2, #draft-full h2 { margin: 0 0 8px; font-size: 17px; }
+  .draft-text p, #draft-full p { margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-line; }
+  .draft-locks { list-style: none; margin: 0; padding: 0; }
+  .draft-locks li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .draft-locks li::before { content: ''; flex: none; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/16px no-repeat; }
+  #draft-front { margin-top: 24px; }
+  .bar-acts.one { grid-template-columns: 1fr; }
+  #draft-bar .cta { display: flex; align-items: center; justify-content: center; text-decoration: none; }
   .gain-h + ul { margin-top: 0; }
   .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
   .f-titlerow .f-tt { flex: 1; min-width: 0; }
@@ -228,6 +258,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
+  import { DRAFT_ON, DRAFT_WEB_LINES, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -343,6 +374,41 @@ const { doorHref } = Astro.props;
     $('bar').hidden = false;
   }
 
+  /** U4 — 세 상태가 같은 자리. B·C는 틀 앞부분(열린 사람은 아래 틀 전체), A는 초안만. 주 버튼은 #draft-cta 하나(열린 B·C는 틀 복사 바가 주 버튼) */
+  function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null) {
+    const show = (id: string, on: boolean) => { $(id).hidden = !on; };
+    $('draft').hidden = false;
+    $('draft-title').textContent = v.title;
+    show('draft-note', !!v.note); $('draft-note').textContent = v.note ?? '';
+    show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';
+    const preview = !!v.body;
+    show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; $('draft-p').textContent = v.body ?? '';
+    const full = $('draft-full'); full.replaceChildren();
+    for (const s of v.sections) { const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading; const p = document.createElement('p'); p.textContent = s.body; sec.append(h, p); full.append(sec); }
+    show('draft-full', v.sections.length > 0);
+    const locks = $('draft-locks'); locks.replaceChildren(...v.lockedHeadings.map(li)); show('draft-locks', v.lockedHeadings.length > 0);
+    const fr = $('draft-front'); fr.replaceChildren();
+    if (front && v.showFrame) for (const c of front) {
+      const item = document.createElement('li'); const head = document.createElement('div'); head.className = 'ch';
+      const b = document.createElement('b'); b.textContent = c.name; head.append(b);
+      if (c.weight !== null) { const w = document.createElement('span'); w.className = 'w'; w.textContent = `${c.weight}점`; head.append(w); }
+      const ev = document.createElement('ul'); ev.className = 'ev'; c.evidence.forEach((e) => ev.append(li(e))); item.append(head, ev); fr.append(item);
+    }
+    show('draft-front', fr.childElementCount > 0);
+    if (f) {   // 열린 사람: A는 초안만(틀은 숨김), B·C는 틀 전체가 아래에 — 제목만 이 화면 글자로
+      $('body').hidden = v.state === 'A';
+      $('title').textContent = v.title;
+      if (v.state !== 'A') ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
+    }
+    const cta = $<HTMLAnchorElement>('draft-cta');
+    if (v.cta.kind === 'frame') { $('draft-bar').hidden = true; $('bar').hidden = false; return; }
+    $('bar').hidden = true; $('draft-bar').hidden = false;
+    cta.textContent = v.cta.label ?? '';
+    if (v.cta.kind === 'subscribe') { cta.href = `/start/subscribe/?g=${encodeURIComponent(slug)}`; return; }
+    cta.removeAttribute('href');
+    cta.addEventListener('click', (e) => { e.preventDefault(); void copy(draftCopyText(name, v.sections), DRAFT_WEB_LINES.copied); });
+  }
+
   async function load() {
     $('err').hidden = true;
     $('skeleton').hidden = false;
@@ -353,9 +419,20 @@ const { doorHref } = Astro.props;
       const pool = attachKit(decodePool(await r.json()), kitRes);
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       organizer = pool.find((l) => l.slug === slug)?.organizer ?? null;
+      // U4: 초안이 켜졌으면 서버 경로를 한 번(AI 금지 공고는 0번) — 5초 안에 못 받으면 C로 내려앉는다. 꺼짐이면 아래 기존 흐름 그대로.
+      const wantL = pool.find((l) => l.slug === slug);
+      let dv: DraftView | null = null;
+      if (DRAFT_ON && wantL) {
+        const free = canOpenFreeFor(await store.get(), slug);
+        const allowed = isDraftAllowed(wantL);
+        const result = allowed ? await loadDraft(slug, free, (u, init) => fetch(u, init)) : null;
+        dv = draftView({ ready: true, name: wantL.name, allowed, free, result });
+      }
       const res = await openFrame(src, store, slug, today, 'free');
       $('skeleton').hidden = true;
-      if (res.kind === 'opened') render(res.frame);
+      if (dv && wantL && res.kind === 'opened') { render(res.frame); paintDraft(dv, null, wantL.name, res.frame); }
+      else if (dv && wantL && res.kind === 'locked') paintDraft(dv, frameFrontOf(wantL, today), wantL.name, null);
+      else if (res.kind === 'opened') render(res.frame);
       else if (res.kind === 'locked') {
         $('locked').hidden = false; $('locked-bar').hidden = false;
         const want = pool.find((l) => l.slug === slug);
