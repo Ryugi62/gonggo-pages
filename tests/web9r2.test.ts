@@ -12,7 +12,7 @@ describe('2 초안 원고는 안내 줄과 다른 블록', () => {
     const s = frame();
     expect(s).toContain("className = 'ms'");
     expect(s).toMatch(/\.ms \{[^}]*border-left: 3px solid/);
-    expect(s).toContain('초안 원고');
+    expect(s).toContain('DRAFT_BLOCK_LABEL');   // 12회차 14: 라벨 글자는 core draftBlockLabel(「예시 문장」)
   });
 });
 

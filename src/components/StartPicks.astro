@@ -67,9 +67,9 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   #more-list .row { min-height: 48px; cursor: pointer; transition: background-color .15s ease; }
   #more-list .row:active { background: var(--card); }
   @media (hover: hover) { #more-list .row:hover { background: var(--card); } }
-  #more-list .row-act { flex: none; margin-left: 12px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .15s ease; }
-  #more-list .row:active .row-act { color: var(--text); }
-  @media (hover: hover) { #more-list .row:hover .row-act { color: var(--brand-text); } }
+  #more-list .row-act { flex: none; display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; font-size: 13px; font-weight: 600; color: var(--brand-text); transition: opacity .15s ease; }   /* 파란 글자 버튼 꼴(토스 텍스트 버튼) — 행 이름은 말줄임 없이 두 줄까지 */
+  #more-list .row:active .row-act { opacity: .6; }
+  @media (hover: hover) { #more-list .row:hover .row-act { text-decoration: underline; } }
   .widen { margin: 16px 0 0; }
   .sk { height: 200px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }

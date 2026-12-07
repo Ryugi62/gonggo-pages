@@ -1,7 +1,7 @@
 ---
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
-import { copyNote, DRAFT_ON } from '../application/draftFlow.ts';
+import { copyNote, DRAFT_ON, DRAFT_BLOCK_LABEL } from '../application/draftFlow.ts';
 import { DRAFT_SUBSCRIPTION_BENEFITS, SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
 import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
@@ -22,7 +22,7 @@ const { doorHref } = Astro.props;
     <p class="sub" id="draft-note" hidden></p>
     <p class="draft-line" id="draft-line" hidden></p>
     <p class="ban-quote" id="draft-ban" hidden></p>
-    <article class="draft-text" id="draft-text" hidden><p class="ms-label">초안 원고</p><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
+    <article class="draft-text" id="draft-text" hidden><p class="ms-label">{DRAFT_BLOCK_LABEL}</p><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
     <div id="draft-full" hidden></div>
     <ol class="crit" id="draft-front" hidden></ol>
     <p class="sub draft-lockline" id="draft-lockline" hidden></p>
@@ -243,7 +243,7 @@ const { doorHref } = Astro.props;
   .draft-line { margin: 12px 0 0; font-size: 17px; line-height: 1.5; font-weight: 700; color: var(--warn); }
   .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   .draft-text { padding-bottom: 16px; }
-  /* 「초안 원고」 라벨은 원고 블록 머리에만 — 제목 줄에 붙지 않게 블록 위 선 안으로(10회차 r1) */
+  /* 원고 블록 라벨(DRAFT_BLOCK_LABEL)은 원고 블록 머리에만 — 제목 줄에 붙지 않게 블록 위 선 안으로(10회차 r1) */
   #draft-full { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   #draft-full[hidden] { display: none; }
   #draft-full section { margin: 0; padding-top: 0; border-top: 0; }
@@ -308,7 +308,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, DRAFT_LOCK_LINE, DRAFT_LOCK_FRAME_LINE, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, DRAFT_BLOCK_LABEL, DRAFT_LOCK_LINE, DRAFT_LOCK_FRAME_LINE, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -464,7 +464,7 @@ const { doorHref } = Astro.props;
     const preview = !!v.body;
     show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; paintRows($('draft-rows'), v.body ?? '');
     const full = $('draft-full'); full.replaceChildren();
-    if (v.sections.length) { const ml = document.createElement('p'); ml.className = 'ms-label'; ml.textContent = '초안 원고'; full.append(ml); }
+    if (v.sections.length) { const ml = document.createElement('p'); ml.className = 'ms-label'; ml.textContent = DRAFT_BLOCK_LABEL; full.append(ml); }
     for (const s of v.sections) { const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading; const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body); sec.append(h, rows); full.append(sec); }
     show('draft-full', v.sections.length > 0);
     show('draft-lockline', false);   // 잠김 이유(draftLocked)는 버튼 바로 위 한 곳에서만(9회차 r1: 같은 말 세 번 0)

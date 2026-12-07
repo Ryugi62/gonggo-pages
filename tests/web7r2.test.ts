@@ -16,7 +16,7 @@ describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () =
   });
   it('이 대회에 쓴 것이면 그대로 열린다 — 잠금 글자 0', () => {
     const o = { draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' };
-    expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, false));
+    expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, false, true));   // 12회차 14: 바로 이 대회에 썼으면 「이 대회 초안 다시 보기」
     expect(freeNoticeFor(o)).toBeNull();
   });
   it('안 썼으면 예고, 금지·꺼짐이면 보조 글자 0', () => {

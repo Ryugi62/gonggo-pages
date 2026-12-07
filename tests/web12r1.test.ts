@@ -34,7 +34,10 @@ describe('2 맞는 대회 「다른 맞는 대회」 행 — 오른쪽 「바꿔
     expect(SCREEN_COPY.picks.rowAction).toBe('바꿔 보기');
     const s = src('src/components/StartPicks.astro');
     expect(s).toMatch(/rowAction/);
-    expect(s).toMatch(/\.row-act[^{]*\{[^}]*color: var\(--muted\)/);
+    // 세 문 결정(14): 회색 작은 글자가 아니라 파란 글자 버튼 꼴(13px 600, 토스 텍스트 버튼), 행 이름은 말줄임 없이 두 줄 허용
+    expect(s).toMatch(/#more-list \.row-act \{[^}]*font-size: 13px; font-weight: 600; color: var\(--brand-text\)/);
+    expect(s).not.toMatch(/#more-list[^{]*\{[^}]*text-overflow: ellipsis|#more-list[^{]*\{[^}]*white-space: nowrap/);
+    expect(s).toMatch(/\.row-act[^{]*\{[^}]*min-height: 44px/);
     expect(s).toMatch(/\.row-act:active|\.row:active \.row-act/);
     const rowFn = s.slice(s.indexOf('const paintMore'), s.indexOf('const setActive'));
     expect(rowFn).not.toMatch(/<svg|Chevron|class="go"/);
@@ -48,6 +51,20 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
     expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, true));
     expect(ctaLabelFor(o)).toBe('이 대회 첫 항목만 보기');
     expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked);
+  });
+  it('무료를 바로 이 대회에 쓴 채 돌아오면 「이 대회 초안 다시 보기」(core ctaFor 4번째 인자), AI 금지·초안 꺼짐은 그대로', () => {
+    const here = { draft: true, aiUse: 'UNSTATED', opened: ['this'], slug: 'this' };
+    expect(ctaLabelFor(here)).toBe(ctaFor('UNSTATED', true, false, true));
+    expect(ctaLabelFor(here)).toBe('이 대회 초안 다시 보기');
+    expect(freeNoticeFor(here)).toBeNull();
+    expect(ctaLabelFor({ ...here, aiUse: 'FORBIDDEN' })).toBe('이 대회로 준비 시작하기');
+    expect(ctaLabelFor({ ...here, draft: false })).not.toBe('이 대회 초안 다시 보기');
+  });
+  it('원고 블록 라벨은 core DRAFT_COPY.draftBlockLabel — 화면에 직접 쓴 「초안 원고」 0', () => {
+    expect(DRAFT_COPY.draftBlockLabel).toBe('예시 문장');
+    const s = src('src/components/StartFrame.astro');
+    expect(s).not.toMatch(/>초안 원고<|= '초안 원고'/);
+    expect(s).toContain('DRAFT_BLOCK_LABEL');
   });
   it('맞는 대회·상세 둘 다 같은 함수로 글자와 한 줄을 채우고, 세 번째 별칭이 없다', () => {
     for (const p of ['src/components/StartPicks.astro', 'src/components/DetailFit.astro']) {

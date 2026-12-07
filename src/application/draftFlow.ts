@@ -132,7 +132,10 @@ type FreeState = { draft: boolean; aiUse: string; opened: readonly string[]; slu
 const usedElsewhere = (o: FreeState): boolean => o.opened.length > 0 && !o.opened.includes(o.slug);
 
 /** 공고 하나의 주 버튼 글자 — core ctaFor(aiUse, 초안 켜짐, 무료를 다른 대회에 씀). 눌러야 잠긴 걸 아는 길 0 */
-export const ctaLabelFor = (o: FreeState): string => ctaFor(o.aiUse, o.draft, usedElsewhere(o));
+export const ctaLabelFor = (o: FreeState): string => ctaFor(o.aiUse, o.draft, usedElsewhere(o), o.opened.includes(o.slug));   // 4번째: 무료를 바로 이 대회에 썼다 → 「이 대회 초안 다시 보기」
+
+/** 원고 블록 머리 라벨 — core DRAFT_COPY.draftBlockLabel(「예시 문장」), 화면에 직접 쓴 글자 0 */
+export const DRAFT_BLOCK_LABEL: string = DRAFT_COPY.draftBlockLabel ?? '';
 
 /** 주 버튼 아래 보조 글자 — 안 썼으면 예고(draftFreeNotice), 다른 대회에 썼으면 잠김 이유(draftLocked). 초안 꺼짐·AI 금지·이 대회에 쓴 것이면 null */
 export const freeNoticeFor = (o: FreeState): string | null => {
