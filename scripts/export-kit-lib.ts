@@ -9,6 +9,28 @@ export function pageText(raw: string): string {
   return decodeTwice(pageText0(raw));
 }
 
+/** AI 금지 판독용 원문 글자 — 본문(pageText) + HTML 스크립트 속 긴 JSON 문자열을 줄 단위로(core aiBanQuote가 줄바꿈을 문장 경계로 쓴다). JSON 원문은 pageText 그대로. */
+export function ruleText(raw: string): string {
+  const body = pageText(raw);
+  const lines: string[] = [];
+  if (raw.trimStart().startsWith('{')) {
+    // JSON 원문 — 본문 칸 밖(규칙·요건 칸)의 긴 문자열도 줄 단위로
+    const walk = (v: unknown): void => {
+      if (typeof v === 'string') { if (v.length >= 40) lines.push(...decodeTwice(v).split(/\n+|<\/(?:p|li|div|h\d)>|<br\s*\/?>/i).map((x) => textOf(x)).filter(Boolean)); }
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+    };
+    try { walk(JSON.parse(raw)); } catch { return body; }
+    return lines.length ? `${body}\n${lines.join('\n')}` : body;
+  }
+  for (const sc of raw.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) {
+    for (const m of sc[1].matchAll(/"((?:[^"\\]|\\.){40,})"/g)) {
+      try { lines.push(...decodeTwice(JSON.parse(`"${m[1]}"`)).split(/\n+/).map((x: string) => textOf(x)).filter(Boolean)); } catch { /* 깨진 문자열 */ }
+    }
+  }
+  return lines.length ? `${body}\n${lines.join('\n')}` : body;
+}
+
 function pageText0(raw: string): string {
   const t = raw.trimStart();
   if (t.startsWith('{')) {

@@ -63,6 +63,10 @@ describe('attachKit — data/kit.json을 pool에 붙인다', () => {
     const kit = { a: { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: 'x', criteriaVerified: { agree: false, items: [] } } };
     expect(kitFor(kit as never, ['a']).a.criteriaVerified).toEqual({ agree: false, items: [] });
   });
+  it('kitFor — 인용이 없어도 원문 AI 금지 문장(aiBanQuote)이 있으면 내보낸다(세 문이 초안을 막고 금지 한 줄을 보이게, 12/07 판정 4회차)', () => {
+    const kit = { a: { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: 'x', aiBanQuote: 'The use of AI is strictly prohibited.' } };
+    expect(kitFor(kit as never, ['a']).a.aiBanQuote).toBe('The use of AI is strictly prohibited.');
+  });
   it('실제 data/kit.json은 형식이 맞고 인용마다 출처 주소가 있다', () => {
     const kit = JSON.parse(readFileSync('data/kit.json', 'utf8')) as Record<string, { source: string }>;
     const keys = Object.keys(kit);

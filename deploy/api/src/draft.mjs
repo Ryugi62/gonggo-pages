@@ -149,7 +149,8 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const gate = draftGate(e.l, { criteria: e.criteria ?? [], source: e.source });
     if (gate) return fallback(gate);
     const cached = readCache(slug);
-    if (cached?.sections?.length) return okBody(slug, cached.sections, full, cached.model);
+    // 캐시도 꺼낼 때 지금 검사로 다시 — 만든 뒤 강화된 검사(4회차 판정: 프롬프트 설명 새어 나옴)에 걸리는 옛 초안은 버리고 새로 만든다
+    if (cached?.sections?.length && !draftViolations(cached, e.l).length) return okBody(slug, cached.sections, full, cached.model);
     const f = failedAt.get(slug);
     if (f && now() - f.at < failCooldownMs) return fallback(f.reason);
     if (!apiKey) return fallback('llm_error');

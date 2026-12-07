@@ -57,6 +57,16 @@ describe('초안 경로', () => {
     assert.ok(!r.text.includes(KEY));
   });
 
+  // 12/07 판정 4회차: 캐시는 만들 때 한 번만 검사돼 뒤에 강화된 검사(프롬프트 설명 새어 나옴)에 걸리는 옛 초안이 계속 나갔다 → 꺼낼 때 지금 검사로 다시
+  it('옛 캐시가 지금 검사(draftViolations)에 걸리면 내보내지 않고 새로 만든다', async () => {
+    const { writeFileSync } = await import('node:fs');
+    writeFileSync(join(dir, 'a-1.json'), JSON.stringify({ sections: [{ heading: '창의성', body: '- 쓸 것: 2031년 대상 수상 경력과 777만원 상금을 적어요\n- 예시 문장: [내 경험]' }, { heading: '실현가능성', body: '- 쓸 것: 일정' }] }));
+    const r = await get('s=a-1&full=1');
+    assert.equal(calls.length, 1, '옛 캐시를 버리고 LLM 1회');
+    assert.equal(r.json.ok, true);
+    assert.ok(!JSON.stringify(r.json).includes('777만원'));
+  });
+
   it('같은 공고 두 번째는 캐시 — LLM 0회, 같은 앞부분, 새 서비스(재시작)에서도 파일에서', async () => {
     const a = await get('s=a-1'); const b = await get('s=a-1');
     assert.equal(calls.length, 1);

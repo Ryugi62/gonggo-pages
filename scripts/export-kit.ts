@@ -3,8 +3,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { extractKit, type KitQuotes } from '@gonggokok/core';
-import { pageText } from './export-kit-lib.ts';
+import { extractKit, aiBanQuote, type KitQuotes } from '@gonggokok/core';
+import { pageText, ruleText } from './export-kit-lib.ts';
 import { sanitizeQuote } from '../src/domain/extract.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { mergeVerifiedIntoKit, type VerifiedFile } from './criteria-verify-lib.ts';
@@ -26,9 +26,12 @@ for (const l of open) {
   const f = join('.cache/orig', `${sha(l.url)}.html`);
   if (!existsSync(f)) continue;
   read++;
-  const k = extractKit(pageText(readFileSync(f, 'utf8')), l.url);
-  const q = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url };
-  if (q.criteriaQuote || q.purposeQuote || q.judgesQuote) out[l.slug] = q;
+  const raw = readFileSync(f, 'utf8');
+  const k = extractKit(pageText(raw), l.url);
+  // AI 전면 금지 문장은 본문 밖(스크립트·JSON 다른 칸)에도 있어 줄 단위 원문 글자(ruleText)로 읽는다 — 12/07 판정 4회차 26건
+  const ban = clean(aiBanQuote(ruleText(raw)));
+  const q: KitQuotes = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url, ...(ban ? { aiBanQuote: ban } : {}) };
+  if (q.criteriaQuote || q.purposeQuote || q.judgesQuote || ban) out[l.slug] = q;
 }
 // 평가항목 교차 확인 결과(data/criteria-verified.json — verify-criteria.ts가 만든다)는 이 파일을 다시 써도 잃지 않게 합친다
 const verified = existsSync('data/criteria-verified.json') ? (JSON.parse(readFileSync('data/criteria-verified.json', 'utf8')) as VerifiedFile) : {};

@@ -1,6 +1,6 @@
 // v5 빈칸 1 — 채점표 원문 글자 읽기(scripts/export-kit-lib.ts). 메인 세션 소유 시험.
 import { describe, expect, it } from 'vitest';
-import { decodeTwice, pageText } from '../scripts/export-kit-lib.ts';
+import { decodeTwice, pageText, ruleText } from '../scripts/export-kit-lib.ts';
 
 describe('채점표 원문 글자 읽기', () => {
   it('unstop 공개 API JSON은 details 본문을 글자로 읽는다', () => {
@@ -18,5 +18,21 @@ describe('채점표 원문 글자 읽기', () => {
   });
   it('깨진 JSON은 빈 글자', () => {
     expect(pageText('{broken')).toBe('');
+  });
+});
+
+// 12/07 판정 4회차: AI 금지 문장이 본문 추출에 안 잡히고 원문 HTML 속 내장 데이터(스크립트 JSON 문자열)에만 있던 공고(Codevirus) — 금지 판독용 글자는 줄 단위로 둘 다
+describe('ruleText — AI 금지 판독용 원문 글자(본문 + 스크립트 속 긴 문자열, 줄바꿈 보존)', () => {
+  it('스크립트 JSON 문자열 속 규칙 줄을 줄바꿈과 함께 꺼낸다', () => {
+    const raw = '<html><body><p>Overview</p><script>self.__d={"rules":"Copying is not allowed.\\nAI tools not allowed for prompting.\\nSubmit on time please, everyone."}</script></body></html>';
+    const t = ruleText(raw);
+    expect(t).toContain('Overview');
+    expect(t.split('\n')).toContain('AI tools not allowed for prompting.');
+  });
+  it('JSON 원문(unstop)은 본문 + 다른 칸의 긴 문자열까지(Gyantrix: 금지 문장이 details 밖 칸에 있었다)', () => {
+    const j = JSON.stringify({ data: { competition: { title: 'T', details: '<p>Rules</p>', overall_prizes: '', regnRequirements: { rules: '<li><p>Use of Google, AI tools, external assistance, or communication with other participants is <strong>strictly prohibited</strong>.</p></li>' } } } });
+    const t = ruleText(j);
+    expect(t).toContain(pageText(j));
+    expect(t.split('\n').some((x) => x.includes('AI tools') && x.includes('strictly prohibited'))).toBe(true);
   });
 });

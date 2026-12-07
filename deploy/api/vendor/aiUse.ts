@@ -41,5 +41,40 @@ export const aiBadgeAll = (raw: string, detail = false): { label: string; color:
   return { label: v === 'UNSTATED' && detail ? AI_DETAIL_UNSTATED : AI_LABEL[v], color: v === 'ALLOWED' ? 'green' : v === 'FORBIDDEN' ? 'red' : 'elephant' };
 };
 
-/** 초안은 AI 사용이 금지된 공고에서만 막는다 — 허용·규정 없음은 만든다(규정 없음에서 막으면 거의 모든 공고가 막힌다). */
-export const draftAllowed = (l: Pick<Listing, 'aiUse'>): boolean => badgeOf(l.aiUse).verdict !== 'FORBIDDEN';
+// ── 원문 전문의 AI 금지 문장(12/07 판정 4회차: 원문 전면 금지인데 aiUse 「규정 없음」 26건) ──
+// 조항 판독은 메모 속 인용만 본다 → 원문 전문을 읽는 kit 단계가 이 함수로 금지 문장 하나를 싣는다. 부분 허용(비율·「~만으로」·완전 생성물만)은 금지로 보지 않는다.
+const AI_TOKEN = /(?<![A-Za-z])AI(?![a-z])|인공지능|ChatGPT|챗\s*GPT|\bLLMs?\b|생성형/i;
+const BAN_VERB = /prohibited|not\s+(?:allowed|permitted|accepted)|disqualif|불가|금지|(?:제출|접수|출품|사용|활용)할\s*수\s*없|심사\s*(?:대상\s*)?(?:에서\s*)?제외|허용되지\s*않/i;
+// 부분 허용(비율·「~만으로」·단독·완전 생성물만)·특정 용도만(실존 인물 얼굴·목소리 합성)·조건부(미신고·과다·검토 없이)·질문 글(후기 Q&A)은 전면 금지가 아니다
+const PARTIAL_MARK = /\d+\s*%|이내|만을|만으로|단순|단독|\bonly\b|\bfully\b|\bentirely\b|\bsolely\b|\babove\b|unverified|\bdumps?\b|\bunless\b|\bwithout\b|overuse|undeclared|declar|subject\s+to|우대|불이익|가능|\bmay\s+use\b|명시|얼굴|목소리|실존\s*인물|하나요|인가요|\baccount\b/i;
+/** 금지 낱말과 AI 낱말 사이 최대 거리(글자) — 긴 문단 속 먼 낱말끼리 엮이지 않게 */
+const NEAR = 120;
+
+/** 한 문장(또는 긴 문단의 창)이 전면 금지인가 — 「AI … 금지」 꼴: AI 낱말이 금지 낱말 앞 NEAR 안(뒤에 오는 AI는 20자 안만: 「분석 불가 … AI를 활용한 영상 제작」 오판 방지) */
+function isBan(s: string): boolean {
+  if (PARTIAL_MARK.test(s)) return false;
+  const ais = [...s.matchAll(new RegExp(AI_TOKEN.source, 'gi'))].map((m) => m.index ?? 0);
+  return [...s.matchAll(new RegExp(BAN_VERB.source, 'gi'))].some((v) => ais.some((a) => { const d = (v.index ?? 0) - a; return d >= 0 ? d <= NEAR : -d <= 20; }));
+}
+const clip = (s: string): string => (s.length > 200 ? `${s.slice(0, 199)}…` : s);
+
+/** 원문 글자 → AI 전면 금지 문장 하나(원문 그대로, ≤200자). 없으면 null — 지어내지 않는다. 줄바꿈·글머리표도 문장 경계다.
+ *  마침표 없이 이어지는 긴 문단(본문 추출이 줄바꿈을 지운 규칙 목록)은 금지 낱말마다 앞 140자·뒤 60자 창으로 읽는다. */
+export function aiBanQuote(text: string): string | null {
+  const sentences = text.split(/\n+|\s[•●▶■◆]\s|(?<=[.。!?\]])\s+/);
+  for (const raw of sentences) {
+    const s = raw.replace(/\s+/g, ' ').trim();
+    if (!s) continue;
+    if (s.length <= 300) { if (isBan(s)) return clip(s); continue; }
+    for (const v of s.matchAll(new RegExp(BAN_VERB.source, 'gi'))) {
+      const at = v.index ?? 0;
+      const w = s.slice(Math.max(0, at - 140), at + v[0].length + 60).trim();
+      if (isBan(w)) return clip(w);
+    }
+  }
+  return null;
+}
+
+/** 초안은 AI 사용이 금지된 공고에서만 막는다 — 허용·규정 없음은 만든다(규정 없음에서 막으면 거의 모든 공고가 막힌다). 원문 전문의 금지 문장(kit.aiBanQuote)도 금지로 본다. */
+export const draftAllowed = (l: Pick<Listing, 'aiUse'> & { kit?: { aiBanQuote?: string | null } | null }): boolean =>
+  badgeOf(l.aiUse).verdict !== 'FORBIDDEN' && !l.kit?.aiBanQuote;

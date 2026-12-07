@@ -20,7 +20,8 @@ const pool = ext.listings;
 const out: Record<string, unknown> = {};
 let usable = 0, forbidden = 0, notWriting = 0;
 for (const l of pool) {
-  if (!draftAllowed(l)) { out[l.slug] = { l: { name: l.name, aiUse: l.aiUse }, criteria: [], purpose: { text: '', fromSource: false } }; forbidden++; continue; }
+  // 원문 금지 문장(kit.aiBanQuote)으로 막힌 공고도 서버 입력엔 FORBIDDEN — 서버 관문(draftGate)은 이 입력의 aiUse만 본다
+  if (!draftAllowed(l)) { out[l.slug] = { l: { name: l.name, aiUse: 'FORBIDDEN' }, criteria: [], purpose: { text: '', fromSource: false } }; forbidden++; continue; }
   const f = buildPrepFrame(l, today);
   out[l.slug] = {
     l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote } : null },
