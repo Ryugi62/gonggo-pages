@@ -35,6 +35,42 @@ export function parseGeminiNames(text: string): string[] | null {
   } catch { return null; }
 }
 
+/** 서버(deploy/api/src/draft.mjs MODEL_CHAIN)와 같은 순서 — 429·503·404면 다음 모델 */
+export const EXTRACT_CHAIN: string[] = ['gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash'];
+type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal: AbortSignal }) => Promise<{ ok: boolean; status: number; json: () => Promise<unknown> }>;
+export interface ChainOpts { attemptMs?: number; rounds?: number; sleep?: (ms: number) => Promise<void>; chain?: string[]; maxOutputTokens?: number }
+
+/** 모델 사슬로 한 번 묻는다 — 성공한 모델의 이름 배열과 모델 이름. 전부 실패(또는 요청 자체가 틀림)면 null. rounds>1이면 전부 막힌 뒤 쉬었다 다시. */
+export async function extractViaChain(key: string, prompt: string, fetchImpl: FetchLike, o: ChainOpts = {}): Promise<{ names: string[]; model: string } | null> {
+  const { attemptMs = 60_000, rounds = 1, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), chain = EXTRACT_CHAIN, maxOutputTokens = 1500 } = o;
+  for (let round = 0; round < rounds; round++) {
+    if (round > 0) await sleep(4000 * round);
+    for (const m of chain) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), attemptMs);
+      try {
+        const res = await Promise.race([
+          fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0, maxOutputTokens, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } }),
+            signal: ctl.signal,
+          }),
+          new Promise<never>((_, rej) => ctl.signal.addEventListener('abort', () => rej(new Error('timeout')))),
+        ]);
+        if (!res.ok) {
+          if (res.status === 404 || res.status === 429 || res.status >= 500) continue;
+          return null;   // 400·401·403 — 요청·키 문제, 모델을 바꿔도 같다
+        }
+        const j = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+        const names = parseGeminiNames((j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join(''));
+        if (names) return { names, model: m };
+      } catch { /* 시간 초과·네트워크 — 다음 모델 */ } finally { clearTimeout(timer); }
+    }
+  }
+  return null;
+}
+
 export interface VerifyResult { file: VerifiedFile; calls: number; failed: number }
 
 /** 후보 전부 → 결과 파일. prev에 같은 원문 지문의 추출이 있으면 호출하지 않고 대조만 다시 한다. */

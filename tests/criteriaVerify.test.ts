@@ -95,3 +95,32 @@ describe('mergeVerifiedIntoKit', () => {
     expect(out.old.criteriaVerified).toBeUndefined();
   });
 });
+
+// 모델 대체 사슬 — 서버(deploy/api/src/draft.mjs)와 같은 순서·같은 규칙(429·503·404면 다음)
+describe('extractViaChain', () => {
+  const res = (status: number, text = '') => ({ ok: status === 200, status, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) });
+  const modelOf = (url: string) => /models\/([^:]+):/.exec(url)![1];
+  it('429→503→404 건너뛰고 성공한 모델의 이름 배열을 낸다, 호출한 모델 순서 기록', async () => {
+    const { extractViaChain, EXTRACT_CHAIN } = await import('../scripts/criteria-verify-lib.ts');
+    const seen: string[] = [];
+    const [a, b, c, d] = EXTRACT_CHAIN;
+    const fetchImpl = async (url: string) => { const m = modelOf(url); seen.push(m); return m === a ? res(429) : m === b ? res(503) : m === c ? res(404) : res(200, '["Impact","Design"]'); };
+    const r = await extractViaChain('k', 'p', fetchImpl as never, { attemptMs: 200, sleep: async () => {} });
+    expect(r).toEqual({ names: ['Impact', 'Design'], model: d });
+    expect(seen).toEqual([a, b, c, d]);
+  });
+  it('전부 실패면 null, 400은 넘기지 않는다', async () => {
+    const { extractViaChain, EXTRACT_CHAIN } = await import('../scripts/criteria-verify-lib.ts');
+    const seen: string[] = [];
+    expect(await extractViaChain('k', 'p', (async (u: string) => { seen.push(modelOf(u)); return res(503); }) as never, { attemptMs: 200, sleep: async () => {} })).toBeNull();
+    expect(seen).toEqual(EXTRACT_CHAIN);
+    const seen2: string[] = [];
+    expect(await extractViaChain('k', 'p', (async (u: string) => { seen2.push(modelOf(u)); return res(400); }) as never, { attemptMs: 200, sleep: async () => {} })).toBeNull();
+    expect(seen2).toHaveLength(1);
+  });
+  it('모델이 JSON 아닌 글을 내면 다음 모델로(빈 답과 구분: [] 는 정상 답)', async () => {
+    const { extractViaChain, EXTRACT_CHAIN } = await import('../scripts/criteria-verify-lib.ts');
+    const fetchImpl = async (u: string) => (modelOf(u) === EXTRACT_CHAIN[0] ? res(200, 'sorry') : res(200, '[]'));
+    expect(await extractViaChain('k', 'p', fetchImpl as never, { attemptMs: 200, sleep: async () => {} })).toEqual({ names: [], model: EXTRACT_CHAIN[1] });
+  });
+});

@@ -8,7 +8,8 @@ const official = Object.entries(all).filter(([, e]) => e.source === '공식');
 
 describe('draft-input 공식 표시 확신 관문', () => {
   it('공식 표시 공고가 있다(전부 내려가지 않았다)', () => {
-    expect(official.length).toBeGreaterThan(60);
+    // 교차 확인(12/07 4차) 뒤 97 → 52: 규칙 판독과 원문 대조 추출이 같은 공고만 공식. 한국어 요약 vs 영어 원문 꼴(약 14건)은 분류 기본으로 내려갔다.
+    expect(official.length).toBeGreaterThanOrEqual(50);
   });
   it('비항목 낱말(Weighted·Round Details·Team Size)과 이름 중복이 없다', () => {
     for (const [slug, e] of official) {
@@ -25,9 +26,9 @@ describe('draft-input 공식 표시 확신 관문', () => {
       if (ws.length) expect(ws.reduce((a, b) => a + b, 0), slug).toBe(100);
     }
   });
-  it('2회차 불일치 고정값: #10 Arthchakra·#11 Arbiter는 공식이 아니고 #6 LightHouse는 6항목', () => {
+  it('2회차 불일치 고정값: #10 Arthchakra·#11 Arbiter는 공식이 아니고, #6 LightHouse는 교차 확인에서 한국어 요약 ≠ 영어 원문이라 분류 기본(4항목)으로 내려간다', () => {
     expect(all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933'].source).toBe('분류 기본');
     expect(all['arbiter-hacks-v1-7990693d'].source).toBe('분류 기본');
-    expect(all['lighthouse-hackathon-08fdfa79'].criteria.map((c) => c.name)).toEqual(['혁신성', '에이전트 능력·자율성', '기술 깊이', '실제 영향', '사용성', '발표']);
+    expect(all['lighthouse-hackathon-08fdfa79'].source).toBe('분류 기본');
   });
 });

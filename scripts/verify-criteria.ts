@@ -15,10 +15,9 @@ import { LISTINGS_PATH, buildDay } from '../src/infrastructure/config.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { extendKitFromOriginals, readOriginal } from './criteria-originals.ts';
 import { pageText } from './export-kit-lib.ts';
-import { verifyAll, mergeVerifiedIntoKit, parseGeminiNames, EXTRACT_PROMPTS, type Candidate, type VerifiedFile } from './criteria-verify-lib.ts';
+import { verifyAll, mergeVerifiedIntoKit, extractViaChain, EXTRACT_PROMPTS, type Candidate, type VerifiedFile } from './criteria-verify-lib.ts';
 
 const OUT = 'data/criteria-verified.json';
-const MODEL = 'gemini-2.5-flash';
 const MAX_CHARS = 150_000;
 const readJson = <T>(p: string, d: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : d);
 
@@ -28,25 +27,13 @@ function geminiKey(): string {
   return line.slice('GEMINI_API_KEY='.length).trim().replace(/^["']|["']$/g, '');
 }
 
+const modelsUsed: Record<string, number> = {};
+// 모델 대체 사슬(서버와 같은 순서) — 429·503·404면 다음 모델, 전부 막히면 쉬었다 최대 3바퀴
 async function extractWithGemini(key: string, text: string, variant: number): Promise<string[] | null> {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 90_000);
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: EXTRACT_PROMPTS[variant](text.slice(0, MAX_CHARS)) }] }], generationConfig: { temperature: 0, maxOutputTokens: 1500, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } }),
-        signal: ctl.signal,
-      });
-      if (res.status === 429 || res.status >= 500) { await new Promise((r) => setTimeout(r, 4000 * (attempt + 1))); continue; }
-      if (!res.ok) return null;
-      const j = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-      const out = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
-      return parseGeminiNames(out);
-    } catch { /* 시간 초과·네트워크 — 한 번 더 */ } finally { clearTimeout(timer); }
-  }
-  return null;
+  const r = await extractViaChain(key, EXTRACT_PROMPTS[variant](text.slice(0, MAX_CHARS)), fetch as never, { attemptMs: 60_000, rounds: 3 });
+  if (!r) return null;
+  modelsUsed[r.model] = (modelsUsed[r.model] ?? 0) + 1;
+  return r.names;
 }
 
 const today = buildDay();
@@ -109,4 +96,4 @@ writeFileSync('data/kit.json', JSON.stringify(merged) + '\n');
 const agree = Object.values(file).filter((e) => e.agree).length;
 const reasons: Record<string, number> = {};
 for (const e of Object.values(file)) for (const r of e.reasons) reasons[r] = (reasons[r] ?? 0) + 1;
-console.log(JSON.stringify({ candidates: cands.length, calls, httpCalls, failed, agree, disagree: cands.length - agree, reasons, seconds: Number(secs), model: MODEL }));
+console.log(JSON.stringify({ candidates: cands.length, calls, httpCalls, failed, agree, disagree: cands.length - agree, reasons, seconds: Number(secs), models: modelsUsed }));
