@@ -22,7 +22,7 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
     expect(src('src/components/StartSubscribeDecision.astro')).toContain('SCREEN_COPY.prep.webCta');
   });
   it('구독 제목: 초안이 켜지면 「모든 준비 틀」 대신 「나머지 초안 항목」, 꺼짐이면 core 그대로', () => {
-    expect(subscribeTitle(true)).toContain('나머지 초안 항목');
+    expect(subscribeTitle(true)).toContain('나머지 초안');
     expect(subscribeTitle(true)).not.toContain('준비 틀');
     expect(subscribeTitle(false)).toBe(SCREEN_COPY.subscribe.title);
   });

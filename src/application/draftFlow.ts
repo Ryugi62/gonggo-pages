@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, DRAFT_READY, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
+  buildScreenCopy, DRAFT_COPY, DRAFT_READY, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -106,14 +106,11 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, lockLine: lockedHeadings.length ? DRAFT_LOCK_LINE : null, cta: subscribe };
 }
 
-/** 잠긴 항목 위 이유 한 줄 — core에 없는 글자(문 쪽 새 글자 1줄, 메인에 core 이전 요청) */
-export const DRAFT_LOCK_LINE = '무료 초안은 1개예요 · 나머지 항목은 구독하면 열려요';
+/** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
+export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
 
-/** 구독 화면 제목 — 초안이 켜지면 이미 무료로 받은 「준비 틀」이 아니라 「나머지 초안 항목」을 판다. 앞뒤 글자는 core 제목 그대로 */
-export const subscribeTitle = (draft: boolean): string => {
-  const t = buildScreenCopy(draft).subscribe.title;
-  return draft ? t.replace('모든 준비 틀', '나머지 초안 항목') : t;
-};
+/** 구독 화면 제목 — 초안이 켜지면 「나머지 초안」을 판다. 글자는 core buildScreenCopy 정본 */
+export const subscribeTitle = (draft: boolean): string => buildScreenCopy(draft).subscribe.title;
 
 /** 무료 1개를 쓰는 때 — 초안 전체가 실제로 보이는 A뿐(B 금지·C 준비 틀·맛보기는 0). 초안이 꺼져 있으면(null) 기존 꼴대로 소모 */
 export const shouldConsumeFree = (v: DraftView | null): boolean => !v || (v.state === 'A' && v.sections.length > 0);
