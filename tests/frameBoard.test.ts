@@ -84,9 +84,9 @@ describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
-  it('준비 틀 아래 「수상했어요 — 후기 틀 만들기」 링크', () => {
-    expect(s).toContain('수상했어요 — 후기 틀 만들기');
-    expect(s).toContain('/start/review/');
+  it('후기 틀 링크는 준비 틀에서 내 정보로 옮겼다(4회차 r1, 한 화면 한 과업)', () => {
+    expect(s).not.toContain('수상했어요 — 후기 틀 만들기');
+    expect(readFileSync('src/components/MeScreen.astro', 'utf8')).toContain('/start/review/');
   });
   it('복사 바 옆 한 줄은 core prep.copyNote(하단 고정 바)', () => {
     expect(s).toContain('{copyNote(DRAFT_ON)}');
@@ -167,8 +167,8 @@ describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
     expect(s).not.toContain('id="judges-badge"');
     expect(s).not.toContain('id="purpose-en"');
   });
-  it('목차는 펼치면 「목차 접기」로 바뀐다', () => {
-    expect(s).toContain('목차 접기');
+  it('「더 보기」는 펼치면 「접기」로 바뀐다(목차·점검표가 그 안)', () => {
+    expect(s).toContain("? '접기' : '더 보기'");
     expect(s).toContain("'toggle'");
   });
 });
@@ -192,8 +192,8 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
     expect(s).toMatch(/질문까지 담았으니 ChatGPT·Gemini 대화창에 붙여 넣어 보세요/);   // 두 복사의 차이는 누를 때 토스트로
     expect(s).not.toContain('class="howto"');   // 제목 아래 설명 두 줄은 하단 한 줄로 합침
   });
-  it('후기 틀 입구는 한 줄 행(chevron)', () => {
-    expect(s).toMatch(/class="row review-link"/);
+  it('후기 틀 입구는 내 정보의 한 줄 행(chevron)', () => {
+    expect(readFileSync('src/components/MeScreen.astro', 'utf8')).toMatch(/<a class="row" href="\/start\/review\/">[\s\S]*<Chevron \/>/);
   });
   it('인용은 길면 3줄로 접고 「더 보기」', () => { expect(s).toContain('id="quote-more"'); expect(s).toMatch(/\.quote\.clamp/); });
 });
@@ -220,11 +220,10 @@ describe('4회차 r1 — 배점 안내·심사위원 사람별', () => {
 
 describe('5회차 — 틀 화면 순서·심사위원 원문', () => {
   const s = readFileSync('src/components/StartFrame.astro', 'utf8');
-  it('후기 틀 입구는 목차 아래 맨 끝, 목차는 펼침 행(제목 없이 「목차 N개 펼쳐 보기」)', () => {
+  it('목차는 「더 보기」 안(평가항목 뒤)', () => {
     const at = (t: string) => s.indexOf(t);
-    expect(at('id="review-link"')).toBeGreaterThan(at('id="outline-d"'));
-    expect(s).not.toContain('id="h-outline"');
-    expect(s).toMatch(/목차 \$\{[^}]*\}개 펼쳐 보기/);
+    expect(at('id="outline"')).toBeGreaterThan(at('id="more-d"'));
+    expect(at('id="more-d"')).toBeGreaterThan(at('id="crit"'));
   });
   it('못 나눈 심사위원은 「원문 그대로」+원문 링크', () => { expect(s).toContain('원문에서 심사위원 보기'); });
 });

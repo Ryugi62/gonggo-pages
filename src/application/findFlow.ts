@@ -1,6 +1,9 @@
 // U5 찾기(화면명세 §7) — 검색칸 + 칩 한 줄(전체·공모전·지원사업) + 순서 토글의 순수 규칙, 팀 대회 판별.
 // 화면 글자는 core SCREEN_COPY.find. 이 파일은 DOM을 모른다(목록은 열린 공고 pool 그대로).
-import { SCREEN_COPY, judgeEligibility, type Listing, type Conditions } from '@gonggokok/core';
+import { SCREEN_COPY, judgeEligibility, cleanName, type Listing, type Conditions } from '@gonggokok/core';
+
+/** 카드·목록 제목 — core cleanName 한 곳(꼬리표·마감 괄호·이모지 걷음). 상세 화면 제목은 원문 이름 그대로 */
+export const cleanTitle = (name: string): string => cleanName(name.replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}]/gu, ' ').replace(/\s{2,}/g, ' ').trim() || name);   // 이모지·국기가 맨 앞이면 core의 앞 꼬리표 걷기가 못 닿는다 — 먼저 걷고 넘긴다
 
 // 번들 스크립트는 domain·application만 import한다(AC-64) — 화면이 쓰는 core 글자·판정·타입은 여기서 한 번 더 내보낸다
 export const FIND_COPY = SCREEN_COPY.find;
@@ -39,6 +42,21 @@ export function findQueryFromSearch(search: string): Partial<FindQuery> {
   if (s === 'soon' || s === 'late') out.sort = s;
   if (t) out.text = t;
   return out;
+}
+
+/** 상세에서 뒤로 올 때 되살릴 상태 — 검색어·칩·순서·불러온 개수·스크롤 위치를 한 묶음으로(sessionStorage 값) */
+export function serializeFind(s: FindQuery & { shown: number }, y: number): string {
+  return JSON.stringify({ text: s.text, chip: s.chip, sort: s.sort, shown: s.shown, y });
+}
+export function parseFind(raw: string | null): { state: FindQuery & { shown: number }; y: number | null } | null {
+  if (!raw) return null;
+  let s: Record<string, unknown> | null;
+  try { s = JSON.parse(raw); } catch { return null; }
+  if (!s || typeof s !== 'object') return null;
+  const chip: FindChip = s.chip === 'contest' || s.chip === 'support' ? s.chip : 'all';
+  const sort: FindSort = s.sort === 'late' ? 'late' : 'soon';
+  const shown = typeof s.shown === 'number' ? Math.max(FIND_PAGE, Math.min(s.shown, 5000)) : FIND_PAGE;
+  return { state: { text: typeof s.text === 'string' ? s.text : '', chip, sort, shown }, y: typeof s.y === 'number' ? s.y : null };
 }
 
 /** 한 번에 그리는 행 수 — 서버가 먼저 그리는 앞부분과 스크롤로 이어 붙이는 단위가 같다 */

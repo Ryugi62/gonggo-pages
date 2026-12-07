@@ -28,7 +28,8 @@ const SAVED = SCREEN_COPY.saved;
   <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
   <a class="row" href="/start/subscribe/"><span class="rt"><b>{ME.subRow}</b><span>{ME.subOff}</span></span><Chevron /></a>
   <a class="row" href="/c/contest/cal/"><span class="rt"><b>{ME.alertRow}</b><span>웹은 알림을 보내지 않아요. 마감일은 캘린더로 받을 수 있어요</span></span><Chevron /></a>
-  <details class="cancel"><summary>{ME.cancelRow}<Chevron /></summary><p class="sub">해지는 구독을 시작한 토스 앱에서 해요. 웹에서는 결제하지 않아서 웹에서 해지할 것은 없어요.</p></details>
+  <a class="row" href="/start/review/"><span class="rt"><b>수상했어요 — 후기 틀 만들기</b><span>받은 상을 고르면 블로그에 쓸 뼈대를 드려요</span></span><Chevron /></a>
+  <details class="cancel"><summary>{ME.cancelRow}</summary><p class="sub">해지는 구독을 시작한 토스 앱에서 해요. 웹에서는 결제하지 않아서 웹에서 해지할 것은 없어요.</p></details>
 </div>
 
 <p class="small" id="no-ghost">{NO_GHOSTWRITING}</p>
@@ -53,6 +54,11 @@ const SAVED = SCREEN_COPY.saved;
   details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
   details.cancel > summary { min-height: 64px; color: var(--text); font-size: 16px; font-weight: 700; }
   details.cancel p { margin: 0 0 16px; }
+  /* 펼침 표시 — 닫힘은 아래 방향, 펼치면 위(오른쪽 화살표는 「이동」이라 쓰지 않는다) */
+  details.cancel > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
+  details.cancel > summary::-webkit-details-marker { display: none; }
+  details.cancel > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
+  details.cancel[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   #no-ghost { margin-top: 32px; }
   body:has(#saved-bar:not([hidden])) { padding-bottom: 92px; }
 </style>

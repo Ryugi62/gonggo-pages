@@ -115,7 +115,7 @@ describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
 describe('§50 7회차 — 6회차 검수(r16) 반영', () => {
   it('추천 머리: 그림은 제목 줄 안(40px)으로 — 첫 화면에 카드 2장 버튼까지', () => {
     const s = readFileSync('src/components/StartPicks.astro', 'utf8');
-    expect(s).toContain('<h1 id="h1">');   // U3b: 제목 줄은 core picks.title 한 줄(그림은 빈·오류 꼴에서만)
+    expect(s).toContain('<h1 id="h1" data-no-answers={NO_ANSWERS.title}>{PICKS.title}</h1>');   // U3b: 제목 줄은 core picks.title 한 줄(그림은 빈·오류 꼴에서만)
   });
   it('잠김 화면: 공용 앱 링크로 연 뒤 바로 찾게 이름 복사 — §54 검수 v4 2회차부터 하단 버튼 하나가 복사+앱 열기(중복 글자 버튼 없음)', () => {
     const s = readFileSync('src/components/StartFrame.astro', 'utf8');
