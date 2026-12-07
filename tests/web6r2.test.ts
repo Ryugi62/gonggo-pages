@@ -136,7 +136,11 @@ describe('W1 수상 후기 — 공고 없이 열리면 대회 고르기', () => 
     expect(s).not.toContain('이 공고를 찾지 못했어요</h2>\n    <p class="sub">추천에서');
   });
   it('빈 g의 준비 화면은 질문 대신 맞는 대회로 돌려보낸다', () => {
-    expect(src('src/components/StartFrame.astro')).toContain("location.replace('/start/picks/')");
+    const s = src('src/components/StartFrame.astro');   // 이동 대신 같은 화면에 맞는 대회 버튼(바로 이동하면 뒤로 가기가 이 화면으로 못 돌아온다 — walk 실측)
+    expect(s).toContain('answered');
+    expect(s).toContain('id="missing-title"');
+    expect(s).toContain('<a class="cta" href="/start/picks/">{EMPTY_STATE.cta}</a>');
+    expect(s).not.toContain("location.replace('/start/picks/'); return; }   // 공고 없이");
   });
 });
 
