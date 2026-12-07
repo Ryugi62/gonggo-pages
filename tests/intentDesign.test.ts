@@ -38,7 +38,7 @@ describe('§55 G1·G3 웹 → 앱 준비 틀 공고별 링크', () => {
 
 describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () => {
   const home = read('src/pages/index.astro');
-  const find = read('src/pages/find/index.astro');
+  const find = read('src/components/FindScreen.astro');
   it('홈 하단 고정 CTA = /start/ core 첫 화면 주 버튼(한 화면 한 주 행동) — U2 세 문 통일: 글자는 SCREEN_COPY.home.cta', () => {
     expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: HOME\.cta! \}\}/);
   });
@@ -46,7 +46,7 @@ describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () =
     expect(home).not.toContain('<a class="row" href="/start/">');
     expect(home).not.toContain('커피 한 잔');
   });
-  it('마감 임박 목록은 본문 행으로 그대로 이어진다(옛 CTA 목적지)', () => { expect(find).toContain("href=\"/c/contest/?d=7\""); });
+  it('마감 임박 목록은 찾기 목록의 기본 순서로 이어진다(U5: 칩·순서 토글이 옛 「모두 보기」 행을 대신한다)', () => { expect(find).toContain('FIND_SORT_LINE'); expect(find).toContain('id="list-wrap"'); });
 });
 
 describe('§55 G4 색 토큰 한 곳 — core cssVariables', () => {
@@ -104,8 +104,9 @@ describe('§55 2회차 — 검수 1회차(68·65·77) 공통 지적', () => {
     expect(s).not.toContain('AI용으로 복사하기');
   });
   it('홈 첫 화면은 마감 임박 목록이 먼저 — 다른 길(문과 빠른 조건·팀원)은 목록 뒤(r1·r2: 같은 과업 두 입구)', () => {
-    const home = read('src/pages/find/index.astro');   // U2: 옛 첫 화면 목록은 /find/로 옮겼다
-    expect(home.indexOf('id="soon-h"')).toBeLessThan(home.indexOf('start-door'));
+    const home = read('src/components/FindScreen.astro');   // U2: 옛 첫 화면 목록은 /find/로 옮겼고 U5가 검색·칩을 얹었다
+    expect(home.indexOf('id="list-wrap"')).toBeLessThan(home.indexOf('find-more'));
+    expect(home).not.toContain('start-door');
   });
   it('앱 문 글자는 core ctaHome 「토스 앱에서 공고콕 열기」 한 가지(r3)', () => {
     expect(read('src/domain/tossLink.ts')).toMatch(/label: WEB_OFFER\.ctaHome/);

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { picksCta } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
@@ -60,8 +61,8 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       expect((detail(l.slug).match(/class="bd lg/g) ?? []).length, l.slug).toBe(1);
     }
   });
-  it('하단 고정 버튼 1개: 열림 = 원문 공고 보기, 마감 = 지금 낼 수 있는 공고 보기', () => {
-    for (const l of pick(open, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>원문 공고 보기</); }
+  it('하단 고정 버튼 1개: 열림 = picksCta(이 대회로 …), 마감 = 지금 낼 수 있는 공고 보기', () => {
+    for (const l of pick(open, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(new RegExp(`class="cta"[^>]*>${picksCta()}<`)); }
     for (const l of pick(closed, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>지금 낼 수 있는 공고 보기</); }
   });
   it('읽는 법 행: 읽는 법 화면이 있는 공고에만 1개, 오디션·장학엔 0(행도 화면도)', () => {

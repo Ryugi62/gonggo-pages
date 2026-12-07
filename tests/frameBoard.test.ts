@@ -117,7 +117,7 @@ describe('검수 r1·r2 — 영어 인용·잘린 인용·화면 조건', () => 
     expect(s).toMatch(/id="src-badge"><\/span>/);
   });
   it('인용 블록 아래 안내 문장 위 간격', () => { expect(s).toMatch(/\.quote \+ \.sub[^}]*margin-top: 12px|\.quote-gap/); });
-  it('홈 빠른 조건 아이콘은 열리는 이모지(u1F393)', () => { expect(readFileSync('src/pages/find/index.astro', 'utf8')).toContain('u1F393.png'); });
+  it('빠른 조건 행은 찾기에서 내렸다(U5: 한 화면 한 과업 — 추천 입구는 첫 화면 주 버튼 하나)', () => { expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toContain('u1F393.png'); });
 });
 
 describe('검수 r2 — 「원문 없음」 같은 빈 표시는 인용이 아니다', () => {

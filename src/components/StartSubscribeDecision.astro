@@ -6,7 +6,7 @@ const SUB = SCREEN_COPY.subscribe;
 const CTA = SCREEN_COPY.prep.webCta ?? '';
 ---
 <div id="sub-decision">
-  <div class="topline"><a class="back" href="/start/picks/" id="back">이전으로</a></div>
+  <div class="topline"><a class="back" href="/start/picks/" id="back">{SUB.back}</a></div>
   <div id="sd-body">
     <img class="sd-hero" src="https://static.toss.im/3d-emojis/u1F3AB.png" alt="" width="96" height="96" />
     <h1 id="sd-title">{SUB.title}</h1>

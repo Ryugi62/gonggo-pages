@@ -25,12 +25,10 @@ describe('AC-131 기준일 = 빌드 날', () => {
   });
   it('찾기(옛 홈): 마감 임박 여유 행(7일×12, 앞 10만 남기는 cap), 총수 속성, 주별 칩은 접힘 안에 DOM 유지', () => {
     const h = read('dist/find/index.html');   // 세 문 통일 U2: 옛 홈 목록은 /find/로
-    const soonRows = h.match(/<li data-row-deadline="([\d-]+)" data-group="soon"/g) ?? [];
-    expect(soonRows.length).toBeGreaterThanOrEqual(40);
-    expect(soonRows.length).toBeLessThanOrEqual(84);
-    expect(new Set(soonRows.map((r) => r.match(/\d{4}-\d{2}-\d{2}/)![0])).size).toBeGreaterThanOrEqual(5); // 날이 지나도 다음 날 행이 올라온다
-    expect(h).toContain('data-cap="5"'); // §37: 앞 5행만
-    expect(h).toMatch(/data-hist="[^"]+" data-total="\d+"/);
+    // U5: 찾기는 서버가 마감 임박 앞 30행을 먼저 그리고(group="find") 스크립트가 pool.json으로 이어받는다 — 옛 7일×12 여유 행·cap·총수 속성은 없다
+    const soonRows = h.match(/<li data-row-deadline="([\d-]+)" data-group="find"/g) ?? [];
+    expect(soonRows.length).toBe(30);
+    expect(h).toContain('id="count"');
     expect(read('dist/week/index.html')).toMatch(/<details class="fold"[^>]*>\s*<summary>마감 주별로 보기/); // §37: 주별 칩은 /week/ 접힘으로
   });
   it('빈 주·태그·분류 주소도 200 + 빈 상태 한 줄', () => {

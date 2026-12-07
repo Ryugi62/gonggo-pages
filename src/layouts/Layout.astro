@@ -3,7 +3,7 @@ import { SITE_NAME, REPO_URL, IS_AWS } from '../infrastructure/config.ts';
 import { generatedAt } from '../adapters/site/data.ts';
 import LegalFooter from '../components/LegalFooter.astro';
 import { DAY_SCRIPT } from '../infrastructure/dayScript.ts';
-import { cssVariables } from '@gonggokok/core';
+import { cssVariables, HEADER_ICON } from '@gonggokok/core';
 // §55 G4: 색·라운드·모션 변수는 core designTokens 한 곳(앱 문과 같은 값, 글자 대비 4.5:1 시험) — 여기서 손으로 쓰지 않는다
 const TOKENS = `:root{${cssVariables('light')}color-scheme:light dark;}@media (prefers-color-scheme:dark){:root{${cssVariables('dark')}}}`;
 
@@ -30,8 +30,8 @@ interface Props {
   bottomLink?: { href: string; label: string };
 }
 const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink } = Astro.props;
-// SPEC §43 AC-191 — 하단 CTA가 이미 /check/이거나 /check/ 자신이면 상단 같은 입구를 숨긴다(같은 곳 입구 2개 금지)
-const showCheckLink = !path.startsWith('/check/'); // §46 AC-208 — 상단 링크는 /check/ 자신 말고 모든 화면에 같은 자리(화면마다 있다 없다 하지 않게)
+// 세 문 통일 「빼거나 옮기는 것 1」 — 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(HEADER_ICON, 필터 화면 같은 bare·내 정보 자신 제외). 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐고 /check/ 주소는 그대로 열려 있다.
+const action = headerAction ?? (bare || path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
 const canonical = new URL(path, origin ?? Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 ---
@@ -66,11 +66,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
 <body class={`${bottomCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}${bottomLink ? ' has-link' : ''}`.trim()}>
   <header class="top">
     <div class="wrap top-in">
-      {headerAction
+      {path === '/'
         ? <span class="brand"><span class="dot" aria-hidden="true"></span>{SITE_NAME}</span>
         : <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}><span class="dot" aria-hidden="true"></span>{SITE_NAME}</a>}
-      {headerAction && <nav aria-label="주요 메뉴"><a href={headerAction.href}>{headerAction.label}</a></nav>}
-      {!headerAction && showCheckLink && !bare && <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>}
+      {action && <nav aria-label="주요 메뉴"><a href={action.href}>{action.label}</a></nav>}
     </div>
   </header>
   <main class="wrap">
@@ -285,4 +284,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
   @media (hover: hover) { .top nav a:hover, .foot a:hover { text-decoration: underline; } .brand:hover { color: var(--brand-text); } } /* §48 AC-226 */
   html { scroll-padding-top: 64px; } /* §47 AC-216 상단바 높이 — 돌아온 행이 상단바 밑에 가리지 않게 */
   @media (min-width: 960px) { h1 { font-size: 28px; } }
+  /* 빈·오류 공통 꼴(명세 §11) — 3D 하나 + 한 줄 + 버튼 하나. 찾기·내 정보·404·맞는 대회가 같은 모양 */
+  .state { text-align: center; padding: 48px 0 24px; }
+  .state img { display: block; margin: 0 auto 16px; }
+  .state h1, .state h2, .state p.line { margin: 0 0 8px; font-size: 18px; line-height: 1.5; font-weight: 700; }
+  .state .btn { margin-top: 24px; }
+  .state[hidden] { display: none; }
 </style>

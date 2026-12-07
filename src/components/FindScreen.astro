@@ -1,0 +1,150 @@
+---
+// U5 대회 찾기(명세 §7) — 검색칸 → 칩 한 줄(전체·공모전·지원사업 + 순서) → 목록 행(내 조건 맞아요 배지). 주 버튼 없음(행이 행동).
+// 필터 화면·시트·모달 0. 4화면 넘으면 Layout 공용 「맨 위로」, 상세에서 돌아오면 검색·칩·순서·스크롤 위치 유지(sessionStorage).
+// 서버가 마감 임박 앞 30행을 먼저 그려 두고(검색 노출·JS 전), 스크립트가 열린 공고 전체(pool.json)로 이어받는다. 글자는 core.
+import Chevron from './Chevron.astro';
+import RelatedRows from './RelatedRows.astro';
+import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE } from '@gonggokok/core';
+import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE } from '../application/findFlow.ts';
+import { index, listings, categories, tags } from '../adapters/site/data.ts';
+
+const FIND = SCREEN_COPY.find;
+const first = index.sorted.slice(0, FIND_PAGE);
+---
+<h1 style="margin-top:0">{FIND.title}</h1>
+<div class="find-search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={FIND.search} aria-label={FIND.search} /></div>
+<div class="find-chips" role="group" aria-label={FIND.title}>
+  {FIND_CHIPS.map((c, i) => <button type="button" class={`chip gray${i === 0 ? ' on' : ''}`} data-chip={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
+  <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}>{FIND.chipSort}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
+</div>
+<p class="sub find-count"><span id="count">{listings.length}</span>건 · <span id="order-line">{FIND_SORT_LINE.soon}</span></p>
+
+<div id="list-wrap"><RelatedRows items={first} group="find" /></div>
+<div id="sentinel" aria-hidden="true"></div>
+
+<section class="state" id="empty" hidden>
+  <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+  <p class="line">{SCREEN_COPY.picks.empty}</p>
+</section>
+<div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
+<section class="state" id="err" role="alert" hidden>
+  <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+  <p class="line">{ERROR_LINE}</p>
+  <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
+</section>
+
+{/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 접힌 영역(첫 화면 높이 밖). 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}
+<details class="find-more">
+  <summary>분류별로 보기<Chevron /></summary>
+  <div class="rows" style="margin-top:8px">
+    {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
+    {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 공고</span></span><Chevron /></a>}
+    <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 공고와 마감 주별 목록이 있어요</span></span><Chevron /></a>
+  </div>
+  <ul class="chips" style="margin-top:16px">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
+</details>
+
+<style is:global>
+  .find-search { margin-top: 16px; }
+  .find-search input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; }
+  .find-search input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
+  .find-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .find-chips .chip.sort { gap: 4px; margin-left: auto; }
+  .find-chips .chip.on { background: var(--btn); color: var(--on-brand); }
+  .find-count { margin-top: 16px; font-size: 14px; }
+  #list-wrap > .rel { margin-top: 8px; }
+  #list-wrap .row .rt span.fit { color: var(--brand-text); font-weight: 600; }
+  #sentinel { height: 1px; }
+  .find-more { margin-top: 32px; }
+  body:has(#empty-bar:not([hidden])) { padding-bottom: 92px; }
+</style>
+
+<script>
+  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, findRows, isFit, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { decodePool, answersToConditions, kstToday } from '../application/startFlow.ts';
+  import { badgeClassOfDday } from '../domain/freshness.ts';
+  import { dDayLabel } from '../domain/format.ts';
+
+  const KEY = 'gk_find';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const today = kstToday();
+  let pool: Listing[] | null = null;
+  let cond: Conditions | null = null;
+  try { cond = answersToConditions(JSON.parse(localStorage.getItem('gk_start') ?? 'null') ?? {}); } catch { cond = null; }
+  const st: FindQuery & { shown: number } = { text: '', chip: 'all', sort: 'soon', shown: FIND_PAGE };
+  let result: Listing[] = [];
+
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ text: st.text, chip: st.chip, sort: st.sort, shown: st.shown, y: window.scrollY })); } catch { /* 무시 */ } };
+  const restore = (): number | null => {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+      if (!s) return null;
+      if (typeof s.text === 'string') st.text = s.text;
+      if (['all', 'contest', 'support'].includes(s.chip)) st.chip = s.chip as FindChip;
+      if (s.sort === 'soon' || s.sort === 'late') st.sort = s.sort as FindSort;
+      if (typeof s.shown === 'number') st.shown = Math.max(FIND_PAGE, Math.min(s.shown, 5000));
+      return typeof s.y === 'number' ? s.y : null;
+    } catch { return null; }
+  };
+
+  function rowOf(l: Listing): HTMLLIElement {
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.className = 'row'; a.href = `/g/${l.slug}/`;
+    const bd = document.createElement('span'); bd.className = 'bd';
+    const label = l.deadline ? dDayLabel(l.deadline, today) : '상시';
+    bd.textContent = label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
+    const rt = document.createElement('span'); rt.className = 'rt';
+    const b = document.createElement('b'); b.textContent = l.name;
+    const m = document.createElement('span');
+    m.textContent = [l.category, l.deadline ? `${l.deadline.slice(5).replace('-', '월 ')}일 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+    rt.append(b, m);
+    if (cond && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = FIND_COPY.mine!; rt.append(f); }
+    a.append(bd, rt); li.append(a); return li;
+  }
+
+  function paint() {
+    result = findRows(pool!, st, today);
+    $('count').textContent = String(result.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    $('order-line').textContent = FIND_SORT_LINE[st.sort];
+    $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
+    document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => { const on = c.dataset.chip === st.chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+    $<HTMLInputElement>('q').value = st.text;
+    $('empty').hidden = result.length > 0;
+    $('empty-bar').hidden = result.length > 0;
+    const ul = document.createElement('ul'); ul.className = 'rel rows'; ul.dataset.rows = 'find';
+    ul.append(...result.slice(0, st.shown).map(rowOf));
+    $('list-wrap').replaceChildren(ul);
+  }
+
+  function more() {
+    if (!pool || st.shown >= result.length) return;
+    const ul = $('list-wrap').querySelector('ul')!;
+    const from = ul.children.length; st.shown = Math.min(from + FIND_PAGE, result.length);
+    ul.append(...result.slice(from, st.shown).map(rowOf));
+  }
+
+  const apply = () => { st.shown = FIND_PAGE; paint(); save(); };
+  let tick = 0;
+  let watching = false;
+
+  async function load() {
+    $('err').hidden = true;
+    try {
+      const r = await fetch('/start/pool.json');
+      if (!r.ok) throw new Error(String(r.status));
+      pool = decodePool(await r.json());
+    } catch { $('err').hidden = false; return; }
+    const y = restore();
+    paint();
+    if (y !== null && y > 0) window.scrollTo(0, y);
+    if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }
+  }
+
+  $<HTMLInputElement>('q').addEventListener('input', (e) => { st.text = (e.target as HTMLInputElement).value; if (pool) apply(); });
+  document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => c.addEventListener('click', () => { st.chip = c.dataset.chip as FindChip; if (pool) apply(); }));
+  $('sort').addEventListener('click', () => { st.sort = st.sort === 'soon' ? 'late' : 'soon'; if (pool) apply(); });
+  $('retry').addEventListener('click', () => void load());
+  window.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(save); }, { passive: true });
+  window.addEventListener('pagehide', save);
+  void load();
+</script>

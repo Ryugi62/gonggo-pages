@@ -41,7 +41,7 @@ describe('화면 소스', () => {
   it('/start/ 첫 단계와 홈에 빠른 조건 행(LIBERAL_ARTS 문안)', () => {
     // 세 문 통일 U3: 질문 화면에서는 빠른 조건 행을 뺀다(화면엔 목적 하나). 홈 행은 U2에서 판정
     expect(readFileSync('src/components/StartConditions.astro', 'utf8')).not.toContain('LIBERAL_QUICK_HREF');
-    expect(readFileSync('src/pages/find/index.astro', 'utf8')).toContain('LIBERAL_QUICK_HREF');
+    expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toContain('LIBERAL_QUICK_HREF');   // U5: 찾기는 직접 찾기 하나 — 두 번째 추천 입구를 내렸다(주소 /start/picks/?mode=liberal은 그대로)
   });
   it('추천 화면은 빠른 조건이면 liberalArts 옵션으로 추천하고 조건 줄에 문과·상경', () => {
     const s = readFileSync('src/components/StartPicks.astro', 'utf8');
@@ -82,7 +82,7 @@ describe('2회차 r1 — 약속 문장·자격 줄', () => {
     expect(tidyQuote('모집 대상 및 인원 - 대학생')).toBe('대학생');
   });
   it('홈·시작 화면 행이 넓힌 문장을 쓴다', () => {
-    expect(readFileSync('src/pages/find/index.astro', 'utf8')).toContain('LIBERAL_SUB_SHOWN');
+    expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toContain('LIBERAL_SUB_SHOWN');
     expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('tidyQuote');
   });
 });

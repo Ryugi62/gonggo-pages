@@ -1,14 +1,11 @@
 ---
-// 세 문 통일 U2 — 머리줄 「내 정보」가 가는 곳(막다른 링크 0). 행 5개 완성판(저장한 대회·구독·알림)은 내 정보 단위가 채운다 — 지금은 질문 다시 보기 하나만.
+// U6 내 정보 — 머리줄 「내 정보」가 가는 곳. 화면 본체는 MeScreen 컴포넌트(번들 스크립트는 domain·application만, AC-64).
 import Layout from '../../layouts/Layout.astro';
-import Chevron from '../../components/Chevron.astro';
+import MeScreen from '../../components/MeScreen.astro';
 import { SCREEN_COPY } from '@gonggokok/core';
 
 const ME = SCREEN_COPY.me;
 ---
-<Layout title={`${ME.title} | 공고콕`} description="고른 답을 다시 고를 수 있어요." path="/me/" noindex>
-  <h1 style="margin-top:0">{ME.title}</h1>
-  <div class="rows">
-    <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
-  </div>
+<Layout title={`${ME.title} | 공고콕`} description="저장한 대회와 고른 답을 한곳에서 봐요." path="/me/" noindex>
+  <MeScreen />
 </Layout>

@@ -1,0 +1,69 @@
+---
+// U5 상세 판정 — 「내 조건이면 낼 수 있어요」 한 줄 + 원문 한 줄 근거 + 원문 글자 링크 + 저장 토글. 첫 화면 높이 안에 보인다.
+// 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 글자는 전부 core.
+import { DETAIL_COPY } from '../application/detailFit.ts';
+interface Props { line: string; quote: string | null; sourceUrl: string; slug: string; data: string }
+const { line, quote, sourceUrl, slug, data } = Astro.props;
+---
+<section class="fit" aria-label="내 조건 확인" id="fit">
+  <div class="fit-top">
+    <p class="fit-line" id="fit-line">{line}</p>
+    <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>
+  </div>
+  {quote && <p class="fit-quote" id="fit-quote">“{quote}”</p>}
+  <p class="fit-src"><a class="tl" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></p>
+  <script type="application/json" id="fit-data" set:html={data}></script>
+</section>
+
+<style is:global>
+  /* 판정 줄 — 첫 화면에 보이는 핵심 한 줄. 회색 상자 없이 여백으로 구분 */
+  .fit { margin-top: 16px; }
+  .fit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .fit-line { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 700; }
+  .fit-line.ok { color: var(--ok); }
+  .fit-line.no { color: var(--no); }
+  .fit-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
+  .fit-src { margin: 0; }
+  .save { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
+  .save[aria-pressed="true"] { background: var(--brand-weak); color: var(--brand-text); }
+  .save:active { transform: scale(0.98); }
+  @media (hover: hover) { .save:hover { filter: brightness(0.96); } }
+</style>
+
+<script>
+  import { DETAIL_COPY, fitView, type Listing } from '../application/detailFit.ts';
+  import { answersToConditions } from '../application/startFlow.ts';
+  import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
+
+  const line = document.getElementById('fit-line');
+  const btn = document.getElementById('save-btn') as HTMLButtonElement | null;
+  const data = document.getElementById('fit-data');
+  if (line && data) {
+    try {
+      const l = JSON.parse(data.textContent ?? 'null') as Listing | null;
+      const ans = JSON.parse(localStorage.getItem('gk_start') ?? 'null');
+      const c = ans ? answersToConditions(ans) : null;
+      if (l && c) {
+        const v = fitView(l, c);
+        line.textContent = v.line;
+        line.classList.toggle('ok', v.verdict === '맞음');
+        line.classList.toggle('no', v.verdict === '안 맞음');
+      }
+    } catch { /* 조건을 못 읽으면 처음 글자 그대로 */ }
+  }
+  if (btn) {
+    const slug = btn.dataset.slug ?? '';
+    const paint = () => {
+      let on = false;
+      try { on = parseSaved(localStorage.getItem(SAVED_KEY)).includes(slug); } catch { on = false; }
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? DETAIL_COPY.saved! : DETAIL_COPY.save!;
+    };
+    paint();
+    btn.addEventListener('click', () => {
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(toggleSaved(parseSaved(localStorage.getItem(SAVED_KEY)), slug))); } catch { /* 저장 못 해도 화면은 그대로 */ }
+      paint();
+    });
+    window.addEventListener('pageshow', paint);
+  }
+</script>

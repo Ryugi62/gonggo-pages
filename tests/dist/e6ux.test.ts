@@ -16,15 +16,16 @@ describe('§47 목록 머리', () => {
     expect(list).toContain('data-head-lead');
     expect(read('dist/t/student/index.html')).toMatch(/<nav class="crumb"[^>]*><a href="\/">홈<\/a> › <span aria-current="page">/);
   });
-  it('AC-212 구독·필터 같은 모양(아이콘+글자)', () => {
+  it('AC-212 → U5: 목록 머리는 구독(캘린더) 하나만, 필터 화면 입구는 뺐다(주소 /c/<분류>/filter/는 열림 유지)', () => {
     const acts = list.match(/<span class="head-acts">([\s\S]*?)<\/span>\s*<\/div>/)![1];
-    expect((acts.match(/<a class="flt-btn"/g) ?? []).length).toBe(2);
-    expect((acts.match(/<svg/g) ?? []).length).toBe(2);
+    expect((acts.match(/<a class="flt-btn"/g) ?? []).length).toBe(1);
+    expect(acts).not.toContain('/filter/');
+    expect((acts.match(/<svg/g) ?? []).length).toBe(1);
   });
   it('AC-221 목록·홈에 /check/ 하단 CTA 없음, 홈 CTA는 마감 임박 모두 보기', () => {
     expect(list).not.toMatch(/class="cta[^"]*"[^>]*href="\/check\/"/);
     expect(read('dist/t/student/index.html')).not.toMatch(/<a class="cta[^"]*" href="\/check\/"/);
-    expect(read('dist/find/index.html')).toContain('마감 임박 공모전 모두 보기');   // 세 문 통일 U2: 옛 홈 목록은 /find/
+    expect(read('dist/find/index.html')).toContain('id="list-wrap"');   // U5: 찾기 기본 목록이 마감 임박순(옛 「모두 보기」 행은 칩·순서 토글로 대신)
     expect(home).not.toContain('<b>마감 임박 전체 보기</b>');
   });
 });
@@ -66,11 +67,8 @@ describe('§48 산출물', () => {
   it('AC-224 → §55 T1: 홈 고정 CTA = 추천(/start/), 마감 임박 전체 목록은 목록 아래 행', () => {
     expect(home).toMatch(/<a class="cta" href="\/start\/">나한테 맞는 대회 보기<\/a>/);   // 세 문 통일 U2: core home.cta
     const find = read('dist/find/index.html');
-    expect(find).toMatch(/<a class="row" href="\/c\/contest\/\?d=7">/);
-    expect(find).toContain('마감 임박 공모전</h2>');
-    const soon = [...find.matchAll(/<li data-row-deadline="[^"]*" data-group="soon"[\s\S]*?<\/li>/g)].map((m) => m[0]);
-    expect(soon.length).toBeGreaterThan(0);
-    expect(soon.every((r) => r.includes('공모전 ·'))).toBe(true);
+    const soon = [...find.matchAll(/<li data-row-deadline="[^"]*" data-group="find"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    expect(soon.length).toBe(30);   // U5: 마감 임박순 앞 30행이 서버에 있다(공모전만이 아니라 전체 칩 기본)
   });
   it('AC-228 읽는 법 행 문구', () => {
     const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');

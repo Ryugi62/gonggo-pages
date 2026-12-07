@@ -1,8 +1,11 @@
 ---
+// U6 빈·오류 공통 꼴(명세 §11) — 3D 하나 + 한 줄 + 하단 주 버튼 「나한테 맞는 대회 보기」. 글자는 core EMPTY_STATE.
 import Layout from '../layouts/Layout.astro';
+import { EMPTY_STATE } from '@gonggokok/core';
 ---
-<Layout title="페이지를 찾지 못했어요 | 공고콕" description="마감되어 내려간 공고일 수 있어요." path="/404/" noindex>
-  <h1>페이지를 찾지 못했어요</h1>
-  <p class="sub">마감되어 내려간 공고일 수 있어요.</p>
-  <p><a class="btn primary" href="/">접수 중인 공고 보기</a></p>
+<Layout title="페이지를 찾지 못했어요 | 공고콕" description="마감되어 내려간 공고일 수 있어요." path="/404/" noindex bottomCta={{ href: '/start/', label: EMPTY_STATE.cta }}>
+  <section class="state">
+    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <h1>페이지를 찾지 못했어요. 마감되어 내려간 공고일 수 있어요.</h1>
+  </section>
 </Layout>

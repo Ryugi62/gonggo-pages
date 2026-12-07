@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { picksCta } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -9,7 +10,8 @@ const file = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { generat
 const T = buildDay(); // SPEC §34: 열림 판정 기준일 = 빌드 날
 const by = new Map(file.listings.map((l) => [l.slug, l]));
 const html = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');
-const body = (h: string) => h.slice(h.indexOf('<body')).replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
+// U5: 첫 화면 판정 아래 「원문 한 줄 근거」(fit-quote, ≤46자 발췌)는 본문 반복 검사에서 뺀다 — 아래 「누가 낼 수 있나요?」 인용 전문은 FAQ·SEO 때문에 그대로 둔다(발췌 ≤46자 + 전문)
+const body = (h: string) => h.slice(h.indexOf('<body')).replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<p class="fit-quote"[^>]*>[\s\S]*?<\/p>/g, '');
 const slugs = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).sort();
 const closed = slugs.filter((s) => by.get(s)?.deadline && !isOpenAt(by.get(s), T, buildTime()));
 const open = slugs.filter((s) => by.get(s) && isOpen(by.get(s), T, buildTime()));
@@ -63,10 +65,11 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
       if (h.includes('id="clauses"')) expect(h.indexOf('id="clauses"'), s).toBeGreaterThan(rel);
     }
   });
-  it('열린 상세: 주 버튼은 원문 공고 보기, 비슷한 공고는 열린 것만', () => {
+  it('열린 상세: 주 버튼은 picksCta(이 대회로 …), 원문은 글자 링크, 비슷한 공고는 열린 것만', () => {
     for (const s of pick(open, 40)) {
       const h = html(s);
-      expect(h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400), s).toContain('원문 공고 보기');
+      expect(h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400), s).toContain(picksCta());
+      expect(h, s).toContain('공고 원문 보기');
       const sec = h.slice(h.indexOf('id="rel-h"'));
       const rows = [...sec.slice(0, sec.indexOf('</ul>')).matchAll(/href="\/g\/([^/"]+)\/"/g)].map((m) => m[1]);
       for (const r of rows) expect(isOpen(by.get(r), T), `${s} → ${r}`).toBe(true);
@@ -159,9 +162,9 @@ describe('마감 시각 — 원문 인용과 대조', () => {
 });
 
 describe('문구 — 해요체·상대 표현', () => {
-  it('상단 「내가 낼 수 있나요?」(반말 없음)', () => {
+  it('머리줄 오른쪽은 「내 정보」(U6: 옛 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐다, 반말 없음)', () => {
     const h = html(slugs[0]);
-    expect(h).toContain('내가 낼 수 있나요?');
+    expect(h).toContain('<nav aria-label="주요 메뉴"><a href="/me/">내 정보</a></nav>');
     expect(h).not.toContain('내가 낼 수 있나?');
   });
   it('동의 문구에 지난 날짜(2026-11-21) 없음 — 상대 표현', () => {

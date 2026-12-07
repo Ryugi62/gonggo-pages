@@ -10,10 +10,11 @@ export const DRAFT_API = '/api/team/draft';
 export const DRAFT_TIMEOUT_MS = 5000;
 /** 이어받기 링크 스위치(SPEC-세문통일 §4-9): 앱 -25 출시 전에는 꺼짐 → 지금 쓰는 앱 링크. 켜기는 판정 통과 뒤 메인이 한 줄로 */
 export const CONTINUE_LINK_ON = false;
-/** 이 화면에서만 쓰는 한 줄 — core에 키가 없어 여기 모은다(보고: prep.copyDone 후보) */
-export const DRAFT_WEB_LINES = { copied: '초안을 복사했어요' } as const;
 
-const SLUG = /^[A-Za-z0-9_-]{1,80}$/;
+/** 「초안을 복사했어요」 — core prep.copyDone(초안이 켜진 글자 묶음에서) */
+export const copyDone: string = buildScreenCopy(true).prep.copyDone ?? '';
+
+const SLUG =/^[A-Za-z0-9_-]{1,80}$/;
 
 /** 초안 판정이 켜졌는가 — core DRAFT_READY, 또는 시험 빌드의 빌드 시점 값(PUBLIC_DRAFT_FORCE=1, 실서비스 빌드에는 없다) */
 export const draftOn = (ready: boolean = DRAFT_READY, force?: string): boolean => ready || force === '1';

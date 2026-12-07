@@ -258,7 +258,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
-  import { DRAFT_ON, DRAFT_WEB_LINES, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, type DraftView } from '../application/draftFlow.ts';
+  import { DRAFT_ON, copyDone, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -406,7 +406,7 @@ const { doorHref } = Astro.props;
     cta.textContent = v.cta.label ?? '';
     if (v.cta.kind === 'subscribe') { cta.href = `/start/subscribe/?g=${encodeURIComponent(slug)}`; return; }
     cta.removeAttribute('href');
-    cta.addEventListener('click', (e) => { e.preventDefault(); void copy(draftCopyText(name, v.sections), DRAFT_WEB_LINES.copied); });
+    cta.addEventListener('click', (e) => { e.preventDefault(); void copy(draftCopyText(name, v.sections), copyDone); });
   }
 
   async function load() {

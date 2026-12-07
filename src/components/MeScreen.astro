@@ -1,0 +1,88 @@
+---
+// U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 4개(내 상황·관심 분야 / 구독 / 알림 / 해지 방법) + 대필 안 함 한 줄.
+// 주 버튼은 저장이 비었을 때 공통 꼴의 「나한테 맞는 대회 보기」 하나뿐. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 알림·해지는 지금 실제로 되는 것만.
+import Chevron from './Chevron.astro';
+import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING } from '@gonggokok/core';
+import { SAVED_KEY } from '../application/savedFlow.ts';
+
+const ME = SCREEN_COPY.me;
+const SAVED = SCREEN_COPY.saved;
+---
+<h1 style="margin-top:0">{ME.title}</h1>
+
+<section aria-labelledby="saved-h" id="saved" data-key={SAVED_KEY} style="margin-top:24px">
+  <h2 id="saved-h" style="margin:0">{ME.savedRow}</h2>
+  <p class="sub" id="saved-order" hidden>{SAVED.order}</p>
+  <ul class="rel rows" id="saved-list" aria-live="polite"></ul>
+  <div class="state" id="saved-empty" hidden>
+    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <p class="line">{SAVED.empty}</p>
+  </div>
+  <div class="state" id="saved-err" role="alert" hidden>
+    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <p class="line">{ERROR_LINE}</p>
+    <button class="btn secondary block" id="saved-retry" type="button">다시 불러오기</button>
+  </div>
+</section>
+
+<div class="rows">
+  <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
+  <a class="row" href="/start/subscribe/"><span class="rt"><b>{ME.subRow}</b></span><Chevron /></a>
+  <a class="row" href="/c/contest/cal/"><span class="rt"><b>{ME.alertRow}</b><span>웹은 알림을 보내지 않아요. 마감일은 캘린더로 받을 수 있어요</span></span><Chevron /></a>
+  <details class="cancel"><summary>{ME.cancelRow}<Chevron /></summary><p class="sub">해지는 구독을 시작한 토스 앱에서 해요. 웹에서는 결제하지 않아서 웹에서 해지할 것은 없어요.</p></details>
+</div>
+
+<p class="small" id="no-ghost">{NO_GHOSTWRITING}</p>
+
+<div class="cta-bar" id="saved-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
+
+<style is:global>
+  #saved-list { margin-top: 8px; }
+  #saved-list:empty { display: none; }
+  #saved-order { margin-top: 4px; font-size: 14px; }
+  #saved-empty { padding-top: 24px; }
+  details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
+  details.cancel > summary { min-height: 64px; color: var(--text); font-size: 16px; font-weight: 700; }
+  details.cancel p { margin: 0 0 16px; }
+  #no-ghost { margin-top: 32px; }
+  body:has(#saved-bar:not([hidden])) { padding-bottom: 92px; }
+</style>
+
+<script>
+  import { parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
+  import { decodePool, kstToday } from '../application/startFlow.ts';
+  import { badgeClassOfDday } from '../domain/freshness.ts';
+  import { dDayLabel } from '../domain/format.ts';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const empty = () => { $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; $('saved-bar').hidden = false; };
+
+  async function load() {
+    $('saved-err').hidden = true;
+    const slugs = parseSaved(localStorage.getItem(SAVED_KEY));
+    if (!slugs.length) { empty(); return; }
+    try {
+      const r = await fetch('/start/pool.json');
+      if (!r.ok) throw new Error(String(r.status));
+      const rows = savedRows(slugs, decodePool(await r.json()));
+      if (!rows.length) { empty(); return; }
+      const today = kstToday();
+      $('saved-list').replaceChildren(...rows.map((l) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.className = 'row'; a.href = `/g/${l.slug}/`;
+        const bd = document.createElement('span'); bd.className = 'bd';
+        const label = l.deadline ? dDayLabel(l.deadline, today) : '상시';
+        bd.textContent = label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
+        const rt = document.createElement('span'); rt.className = 'rt';
+        const b = document.createElement('b'); b.textContent = l.name;
+        const m = document.createElement('span'); m.textContent = [l.category, l.deadline ? `${l.deadline.slice(5).replace('-', '월 ')}일 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+        rt.append(b, m); a.append(bd, rt); li.append(a); return li;
+      }));
+      $('saved-empty').hidden = true; $('saved-bar').hidden = true; $('saved-order').hidden = false;
+    } catch {
+      $('saved-order').hidden = true; $('saved-empty').hidden = true; $('saved-bar').hidden = true; $('saved-err').hidden = false;
+    }
+  }
+  void load();
+  $('saved-retry').addEventListener('click', () => void load());
+</script>

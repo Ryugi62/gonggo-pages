@@ -33,8 +33,8 @@ describe('U2 첫 화면 = 제목 + 주 버튼 + 글자 링크 + 머리줄 「내
   });
   it('/find/가 있고 옛 목록(마감 임박)을 보인다 · 사이트맵에 들어 있다', () => {
     expect(existsSync('src/pages/find/index.astro')).toBe(true);
-    const find = read('src/pages/find/index.astro');
-    expect(find).toContain('id="soon-h"');
+    const find = read('src/components/FindScreen.astro');   // U5: 본체는 FindScreen(검색칸·칩·목록, 기본 순서 = 마감 임박)
+    expect(find).toContain('id="list-wrap"');
     expect(find).toContain('SCREEN_COPY.find');
     expect(sitePaths()).toContain('/find/');
   });

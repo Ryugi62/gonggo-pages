@@ -31,17 +31,19 @@ describe('§42 AC-184 상세', () => {
   });
 });
 describe('§43 산출물', () => {
-  it('AC-190 분류 목록에 필터 링크 1개, 필터 페이지는 noindex + 하단 「N건 보기」', () => {
+  it('AC-190 → U5: 분류 목록에서 필터 화면 링크는 뺐고(0), 필터 페이지 주소는 열림 유지 — noindex + 하단 「N건 보기」', () => {
     const h = read('dist/c/contest/index.html');
-    expect((h.match(/data-filter-link="\/c\/contest\/filter\/"/g) ?? []).length).toBe(1);
+    expect((h.match(/data-filter-link="\/c\/contest\/filter\/"/g) ?? []).length).toBe(0);
+    expect(h).not.toContain('href="/c/contest/filter/"');
     const f = read('dist/c/contest/filter/index.html');
     expect(f).toContain('<meta name="robots" content="noindex"');
     expect(f).toMatch(/<a class="cta" href="\/c\/contest\/"[^>]*data-apply[^>]*>[\d,]+건 보기<\/a>/);
     expect(f).toContain('data-reset');
     expect(f).toMatch(/data-opt-due="7"/);
   });
-  it('AC-191→§46 AC-208 상단 링크는 /check/ 자신만 없음, 홈·상세는 같은 자리', () => {
-    expect((read('dist/check/index.html').match(/aria-label="주요 메뉴"/g) ?? []).length).toBe(0);
+  it('AC-191→§46 AC-208 → U6: 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(/check/ 링크는 머리줄에서 뺌), 홈·상세는 같은 자리', () => {
+    expect(read('dist/check/index.html')).toContain('<nav aria-label="주요 메뉴"><a href="/me/">내 정보</a></nav>');
+    expect(read('dist/me/index.html')).not.toContain('aria-label="주요 메뉴"');
     expect(read('dist/index.html')).toContain('aria-label="주요 메뉴"');
     expect(read('dist/g/2026-21fb3eb1/index.html')).toContain('aria-label="주요 메뉴"');
   });

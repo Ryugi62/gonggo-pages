@@ -69,10 +69,9 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
   });
   it('찾기(옛 홈, §37 AC-161): 마감 임박 5행+전체 보기, 숫자 없는 분류·대상, 캘린더·주별 칩은 /week/로', () => {
     const h = read('dist/find/index.html');   // 세 문 통일 U2
-    expect(h).toContain('마감 임박 공모전 모두 보기'); // §47 AC-221 하단 CTA
-    expect(h).toContain('data-cap="5"');
+    expect(h).toContain('id="list-wrap"'); // U5: 마감 임박 순서가 기본 목록(「모두 보기」 행은 칩·순서 토글로 대신)
     expect(h).not.toContain('구독 주소');
-    expect((h.match(/href="\/w\/[\d-]+\/"/g) ?? []).length).toBeLessThanOrEqual(1); // 「마감 임박 전체 보기」 행 하나뿐 — 주별 칩은 없다
+    expect((h.match(/href="\/w\/[\d-]+\/"/g) ?? []).length).toBe(0); // 주별 칩은 없다
     expect(text(h.slice(h.indexOf('분류별로 보기'), h.indexOf('주별로 보기 · 캘린더'))).trim()).not.toMatch(/\d/); // 타일·칩에 낡을 수 있는 숫자 없음
     const w = read('dist/week/index.html');
     expect(w).toMatch(/\d{4}년 \d+월 \d+일 ~/);
