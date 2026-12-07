@@ -1,10 +1,11 @@
 ---
 // 찾기 전체 화면 필터 본체(토스 UX 브리프 1, 웹 검수5 r1) — 마감 범위(이번 주·이번 달·전체) · 분류(전체·공모전·지원사업·대외활동) → 하단 고정 「N건 보기」(Layout bottomCta, id=apply), 초기화, 뒤로 가기 = 찾기.
 // 고른 값은 찾기 화면이 쓰는 sessionStorage(gk_find)에 그대로 넣고 돌아간다 — 검색어·순서·스크롤 위치는 건드리지 않는다. 시트·모달 0.
-import { SCREEN_COPY } from '@gonggokok/core';
+import BackLine from './BackLine.astro';
 import { FILTER_CATEGORIES, FILTER_DUES } from '../application/findFlow.ts';
 ---
-<div class="flt-head"><span class="flt-ttl"><a class="flt-back" href="/find/" id="back" aria-label={`${SCREEN_COPY.find.title}로 돌아가기`}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7"/></svg></a><h1>필터</h1></span><button type="button" class="flt-reset" data-reset>초기화</button></div>
+<BackLine fallback="/find/" id="back" manual />
+<div class="flt-head"><h1>필터</h1><button type="button" class="flt-reset" data-reset>초기화</button></div>
 <section class="flt" aria-labelledby="f-due">
   <h2 id="f-due">마감 범위</h2>
   <ul class="chips" role="radiogroup" aria-labelledby="f-due">{FILTER_DUES.map((o) => <li><button type="button" class="chip gray" role="radio" data-due={o.id} aria-checked="false">{o.label}</button></li>)}</ul>
@@ -16,8 +17,7 @@ import { FILTER_CATEGORIES, FILTER_DUES } from '../application/findFlow.ts';
 
 <style is:global>
   .flt-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
-  .flt-ttl { display: inline-flex; align-items: center; gap: 4px; }
-  .flt-ttl h1 { margin: 0; font-size: 22px; }
+  .flt-head h1 { margin: 0; }
   .flt { margin-top: 32px; }
   .flt h2 { margin: 0 0 12px; font-size: 17px; }
   .flt .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }

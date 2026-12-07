@@ -67,18 +67,18 @@ describe('4 구독 흐름 고리 제거', () => {
   });
   it('화면 안 뒤로 글자는 「이전으로」 한 가지', () => {
     const frame = src('src/components/StartFrame.astro');
-    expect(frame).toContain('{SCREEN_COPY.subscribe.back}</a>');
+    expect(frame).toContain('<BackLine fallback="/start/picks/" id="back" manual />');   // 10회차: 글자는 BackLine(BACK_LABEL) 한 곳
     expect(frame).not.toContain('>추천으로</a>');
     const cond = src('src/components/StartConditions.astro');
     expect(cond).not.toContain('이전 질문');
-    expect(cond).toContain('SCREEN_COPY.subscribe.back');
+    expect(cond).toContain('<BackLine');
   });
 });
 
 describe('3 찾기 — 상태 유지·목록 정리', () => {
   const L = (o: object) => ({ slug: 's', name: '이름', category: '공모전', deadline: '2026-12-30', organizer: '주최', clauses: [], ...o }) as never;
   it('공모전 칩에서 해커톤을 뺀다(분류 그대로 — 전체에는 있다)', () => {
-    expect(chipOfListing({ category: '해커톤' })).toBe('all');
+    expect(chipOfListing({ category: '해커톤' })).toBe('hackathon');   // core 37a32c6: 해커톤은 자기 분류 칩(공모전 칩에는 여전히 없다)
     expect(chipOfListing({ category: '공모전' })).toBe('contest');
     expect(chipOfListing({ category: '지원사업' })).toBe('support');
   });

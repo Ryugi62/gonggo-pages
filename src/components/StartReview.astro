@@ -1,12 +1,13 @@
 ---
 // SPEC §52 빈칸 6 — 수상 후기 틀: 수상명 고르기 → 뼈대 미리보기 → 복사. 문장은 이용자가 직접 쓰고, 올리는 것도 직접.
+import BackLine from './BackLine.astro';
 import { AWARD_CHOICES, CUSTOM_AWARD, AWARD_CUSTOM_MAX } from '../application/awardFlow.ts';
 import { SITE_URL } from '../infrastructure/config.ts';
 import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 ---
 <div id="review" data-origin={SITE_URL}>
-  <div class="topline"><a class="back" href="/start/picks/" id="back">준비 틀로</a></div>
+  <BackLine fallback="/start/picks/" id="back" manual />
 
   <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div></div>
 
@@ -74,9 +75,6 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 
 <style is:global>
   #review { padding-bottom: 120px; }
-  #review .topline { min-height: 44px; display: flex; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
-  #review .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
-  #review .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
   #review .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   #review .s1 { height: 32px; width: 60%; } #review .s2 { height: 240px; }
   @keyframes pulse { 50% { opacity: .5; } }

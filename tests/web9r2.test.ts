@@ -20,13 +20,13 @@ describe('3 잠김 화면 버튼 위 줄은 버튼의 결과', () => {
   it('구독 꼴 하단 바 보조 줄은 core draftLocked로 바꾼다(본인 경험 줄은 열린 초안 쪽만)', () => {
     const s = frame();
     expect(s).toContain('id="draft-nogw"');
-    expect(s).toMatch(/draft-nogw'\)\.textContent = DRAFT_LOCK_LINE/);
+    expect(s).toMatch(/draft-nogw'\)\.textContent = frameOnly \? DRAFT_LOCK_FRAME_LINE : DRAFT_LOCK_LINE/);   // 10회차: 초안이 없는 길은 준비 틀 말
   });
 });
 
 describe('4 무료 초안 안내는 한 번씩만', () => {
   it('다른 대회에 쓴 뒤 맞는 대회 버튼 아래에는 안내를 또 쓰지 않는다(잠김 이유는 준비 화면 한 곳)', () => {
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBeNull();
+    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked);   // 10회차 r1: 바뀐 이유를 버튼 아래에서 한 번 말한다
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBe(DRAFT_COPY.draftFreeNotice);
   });
 });

@@ -34,7 +34,7 @@ import BackLine from './BackLine.astro';
   <details class="cancel"><summary>{ME.cancelRow}</summary><p class="sub">{ME_CANCEL_NOTE}</p></details>
 </div>
 
-<p class="small" id="no-ghost">{NO_GHOSTWRITING}</p>
+<div class="notice" role="note" aria-label="안내"><p class="notice-h">안내</p><p class="small" id="no-ghost">{NO_GHOSTWRITING}</p></div>
 
 <div class="cta-bar" id="saved-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 <script is:inline define:vars={{ key: SAVED_KEY }}>
@@ -61,7 +61,10 @@ import BackLine from './BackLine.astro';
   details.cancel > summary::-webkit-details-marker { display: none; }
   details.cancel > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
   details.cancel[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
-  #no-ghost { margin-top: 32px; }
+  /* 10회차 r1: 합니다체 고지가 해요체 안내 밑에 섞이지 않게 — 위 구분선 + 라벨 「안내」, 글자는 그대로(바이트) */
+  .notice { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .notice-h { margin: 0 0 4px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--muted); }
+  #no-ghost { margin: 0; color: var(--muted); }
   body:has(#saved-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 — PC에서도 푸터 정정 요청 줄이 가리지 않게 */
 </style>
 

@@ -182,7 +182,7 @@ describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => 
   it('준비 틀 하단 버튼 높이 48(덮는 면적 줄임), 틀 화면 3D 그래픽 1개', () => {
     expect(frame()).toContain('.bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }');
     expect(frame()).toContain('SCREEN_GRAPHIC.frame');   // 12/08: 그래픽 주소는 core SCREEN_GRAPHIC(A 📝·B 🚫·C 📑) 한 곳, 40px 하나
-    expect(frame()).toContain('width="40" height="40"');
+    expect(frame()).toContain('width={HERO_PX} height={HERO_PX}');   // 10회차: 한 상수(HERO_PX = 40)
   });
 });
 
@@ -194,7 +194,7 @@ describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => 
     expect(picks()).toContain('id="more-picks"');
   });
   it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
-  it('준비 틀 제목 줄은 제목만(안내문 없음)', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><\/h1><\/div><\/div>/); });
+  it('준비 틀 제목 줄은 제목만(안내문 없음)', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"><\/span><span class="f-ts" id="title-status"><\/span><\/h1><\/div><\/div>/); });   // 10회차: 이름 줄 + 상태 줄
 });
 
 describe('§50 14회차 — 13회차 검수 반영', () => {

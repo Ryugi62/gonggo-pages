@@ -21,10 +21,10 @@ describe('1 막힘 — 준비 화면 「이전으로」는 온 곳으로', () =>
     expect(prepBackAction('', 1)).toBe('link');
     expect(prepBackAction('/g/x/', 1)).toBe('link');
   });
-  it('글자는 실제 갈 곳과 같다 — 기록으로 돌아가면 이전으로, 아니면 맞는 대회로(답이 없으면 질문)', () => {
+  it('글자는 한 가지 「이전으로」(10회차: 도착지가 달라도 글자는 같다, 도착지는 주소가 맡는다)', () => {
     expect(prepBackLabel('back', true)).toBe('이전으로');
-    expect(prepBackLabel('link', true)).toBe('맞는 대회로');
-    expect(prepBackLabel('link', false)).toBe('질문으로');
+    expect(prepBackLabel('link', true)).toBe('이전으로');
+    expect(prepBackLabel('link', false)).toBe('이전으로');
   });
   it('화면이 판정 함수를 부른다', () => {
     const s = src('src/components/StartFrame.astro');

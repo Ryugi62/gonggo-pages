@@ -41,7 +41,7 @@ describe('U5 찾기 — 칩 ≤5 · 검색 · 순서', () => {
     expect(findRows(rows, q({ chip: 'contest' }), TODAY).map((l) => l.slug)).toEqual(['c1']);
     expect(findRows(rows, q({ chip: 'support' }), TODAY).map((l) => l.slug)).toEqual(['s1']);
     expect(chipOfListing(L({ category: '대외활동' }))).toBe('activity');   // 5회차: 필터 페이지 분류에 대외활동(결과 위 칩은 그대로 3개)
-    expect(chipOfListing(L({ category: '해커톤' }))).toBe('all');
+    expect(chipOfListing(L({ category: '해커톤' }))).toBe('hackathon');   // core 37a32c6: 필터 분류에 해커톤
   });
   it('검색칸은 이름·주최를 공백 없이 대소문자 무시로 찾는다', () => {
     expect(findRows(rows, q({ text: '코드 재단' }), TODAY).map((l) => l.slug)).toEqual(['c2']);
@@ -120,7 +120,7 @@ describe('정리 — 임시 글자 교체', () => {
     expect(buildScreenCopy(true).prep.copyDone).toBe('초안을 복사했어요');
     expect(SCREEN_COPY.subscribe.back).toBe('이전으로');
     expect(read('src/components/StartSubscribeDecision.astro')).not.toContain('>이전으로<');
-    expect(read('src/components/StartSubscribeDecision.astro')).toContain('SUB.back');
+    expect(read('src/components/StartSubscribeDecision.astro')).toContain('<BackLine');   // 10회차: 뒤로 글자는 BackLine(BACK_LABEL) 한 곳
     expect(read('src/components/StartFrame.astro')).toContain('copyDone');
   });
 });

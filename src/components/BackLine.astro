@@ -1,11 +1,13 @@
 ---
 // 뒤로 가는 줄 — 어느 화면이나 본문 맨 위 왼쪽 같은 자리(웹 검수5 r1: 질문·준비·구독에만 있고 추천·찾기·상세에는 없어 자리가 달랐다).
 // 이 사이트 안에서 왔으면 기록을 한 칸 되감고(목록 위치·칩 유지), 검색·공유 링크로 바로 열었으면 fallback 주소로 간다. 글자는 core subscribe.back.
-import { SCREEN_COPY } from '@gonggokok/core';
-interface Props { fallback: string }
-const { fallback } = Astro.props;
+// 글자는 한 가지(BACK_LABEL) — 구분선 없음. manual = 화면 스크립트가 클릭을 직접 처리, dataBack = 분류 필터 쪽 스크립트가 주소·클릭을 맡는다.
+import { BACK_LABEL } from '../application/picksNav.ts';
+interface Props { fallback: string; id?: string; manual?: boolean; dataBack?: boolean }
+const { fallback, id, manual = false, dataBack = false } = Astro.props;
+const marks: Record<string, string> = manual ? {} : dataBack ? { 'data-back': '' } : { 'data-back-line': '' };
 ---
-<div class="bl"><a class="bl-a" href={fallback} data-back-line>{SCREEN_COPY.subscribe.back}</a></div>
+<div class="bl"><a class="bl-a" href={fallback} id={id} {...marks}>{BACK_LABEL}</a></div>
 
 <style is:global>
   .bl { display: flex; align-items: center; min-height: 44px; margin: 0 0 8px; }

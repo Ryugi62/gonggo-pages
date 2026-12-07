@@ -1,6 +1,7 @@
 // SPEC §52 빈칸 6 — 수상했어요 → 후기 틀. 판단·문장은 core buildAwardReview, 여기는 수상명 고르기·링크 만들기만.
 // 뼈대만 만들고 문장은 이용자가 직접 쓴다. 게시도 이용자가 직접(공고콕이 대신 올리지 않는다).
 import { buildAwardReview, matchesQuery, type PrepFrame } from '@gonggokok/core';
+import { BACK_LABEL } from './picksNav.ts';
 
 export const CUSTOM_AWARD = '직접 입력';
 export const AWARD_CHOICES = ['대상', '최우수상', '우수상', '장려상', '입선', CUSTOM_AWARD] as const;
@@ -29,9 +30,9 @@ export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened:
 
 /** 후기 틀 화면 뒤로 — 실제로 돌아갈 곳과 같은 글자(공고 없이 열렸으면 내 정보, 고르기에서 왔으면 고르기, 아니면 준비 틀) */
 export function reviewBackOf(slug: string, from?: string | null): { label: string; href: string } {
-  if (!slug) return { label: '내 정보로', href: '/me/' };
-  if (from === 'pick') return { label: '대회 고르기로', href: '/start/review/' };
-  return { label: '준비 틀로', href: `/start/frame/?g=${encodeURIComponent(slug)}` };
+  if (!slug) return { label: BACK_LABEL, href: '/me/' };
+  if (from === 'pick') return { label: BACK_LABEL, href: '/start/review/' };
+  return { label: BACK_LABEL, href: `/start/frame/?g=${encodeURIComponent(slug)}` };
 }
 
 /** 블로그에 붙여도 # 기호가 안 남게 — 제목은 그대로, 절 머리는 ■ */

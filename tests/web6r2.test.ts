@@ -56,7 +56,7 @@ describe('7 무료 초안 예고 — 쓰기 전·금지 아닌 공고만', () =>
     expect(freeNoticeFor({ draft: false, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBeNull();   // 9회차: 잠김 이유는 준비 화면 한 곳
+    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked);   // 10회차: 바뀐 버튼 이유를 버튼 아래에서 한 번
   });
   it('카드·상세 화면에 예고 자리가 있다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('pick-note');
@@ -75,7 +75,7 @@ describe('3 준비 화면 제목 — 말줄임 없이 최대 2줄', () => {
   });
   it('제목은 CSS line-clamp 2', () => {
     const s = src('src/components/StartFrame.astro');
-    expect(s).toMatch(/#title, #draft-title \{[^}]*-webkit-line-clamp: 2/);
+    expect(s).toMatch(/\.f-tn \{[^}]*display: block/);   // 10회차: 말줄임 대신 이름 줄(24자) + 상태 줄
   });
 });
 
@@ -124,9 +124,9 @@ describe('W1 수상 후기 — 공고 없이 열리면 대회 고르기', () => 
     expect(awardCandidates(pool, [], [], '해커톤').map((l) => l.slug)).toEqual(['b']);
   });
   it('뒤로 글자는 실제 돌아갈 곳과 같다', () => {
-    expect(reviewBackOf('')).toEqual({ label: '내 정보로', href: '/me/' });
-    expect(reviewBackOf('a', 'pick')).toEqual({ label: '대회 고르기로', href: '/start/review/' });
-    expect(reviewBackOf('a')).toEqual({ label: '준비 틀로', href: '/start/frame/?g=a' });
+    expect(reviewBackOf('')).toEqual({ label: '이전으로', href: '/me/' });   // 10회차: 글자는 한 가지, 도착지는 주소가 맡는다
+    expect(reviewBackOf('a', 'pick')).toEqual({ label: '이전으로', href: '/start/review/' });
+    expect(reviewBackOf('a')).toEqual({ label: '이전으로', href: '/start/frame/?g=a' });
   });
   it('화면에 고르기 단계·빈 상태·「대회 찾아보기」가 있다', () => {
     const s = src('src/components/StartReview.astro');
@@ -170,7 +170,7 @@ describe('6 눌림·올림 반응', () => {
     expect(l).toMatch(/\.item:active[^{]*\{[^}]*background: var\(--pressed\)/);
     expect(l).toMatch(/\.item, \.tile[^{]*\{[^}]*cursor: pointer|cursor: pointer[^}]*\.item/s);
     const p = src('src/components/StartPicks.astro');
-    expect(p).toMatch(/\.pick:active \{[^}]*background: var\(--pressed\)/);
+    expect(p).toMatch(/\.pick:active \{[^}]*background: var\(--card\)/);   // 10회차: 흰 바탕 카드의 눌림은 한 단계 회색
     expect(p).toMatch(/\.pick:hover/);
   });
 });

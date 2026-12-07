@@ -7,7 +7,15 @@ export const DETAIL_COPY = SCREEN_COPY.detail;
 /** 상세 정보 행 이름 3개 — 판정 배지 아래 ListRow 한 꼴(웹 검수5 r1). core에 키가 없어 문 쪽 한 곳 */
 export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', prize: '상금' } as const;
 const NO_PRIZE = '공고 원문에 없어요';
-const ELIG_FALLBACK = '원문에서 확인해 주세요';
+export const ELIG_FALLBACK = '원문에서 확인해 주세요';
+
+const squash = (s: string): string => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
+/** 상세 부제 — 제목(titleNameFull)과 겹치면 생략(웹 10회차 r1: 부제가 제목을 그대로 반복). 겹침 = 한쪽이 다른 쪽을 품음 */
+export function subtitleOf(shown: string, original: string): string | null {
+  const a = squash(shown); const b = squash(original);
+  if (!b || a === b || b.includes(a) || a.includes(b)) return null;
+  return original;
+}
 
 /** 정보 행 3줄 — 마감(날짜 · D-day) · 자격(분류 칩 → 한국어 한 줄 → 안내) · 상금. 영어 원문 인용은 자격 값에 싣지 않는다 */
 export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligLine?: string | null; prize?: string | null }): { label: string; value: string }[] {

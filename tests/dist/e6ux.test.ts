@@ -32,7 +32,7 @@ describe('§47 목록 머리', () => {
 
 describe('§47 필터·구독·상세', () => {
   it('AC-217 필터 뒤로 버튼·물음표·index.html 정규화', () => {
-    expect(filter).toMatch(/class="flt-back"[^>]*data-back/);
+    expect(filter).toMatch(/class="bl-a"[^>]*data-back/);   // 10회차: 필터 머리도 다른 화면과 같은 「이전으로」 줄
     expect(filter).toContain('누가 낼 수 있나요?');
     expect(filter).toMatch(/index\\\.html\$/);
   });

@@ -131,8 +131,12 @@ export const ctaLabelFor = (o: FreeState): string => ctaFor(o.aiUse, o.draft, us
 /** 주 버튼 아래 보조 글자 — 안 썼으면 예고(draftFreeNotice), 다른 대회에 썼으면 잠김 이유(draftLocked). 초안 꺼짐·AI 금지·이 대회에 쓴 것이면 null */
 export const freeNoticeFor = (o: FreeState): string | null => {
   if (!o.draft || o.aiUse === 'FORBIDDEN') return null;
-  return o.opened.length === 0 ? DRAFT_COPY.draftFreeNotice : null;   // 잠김 이유(draftLocked)는 준비 화면 버튼 위 한 곳만(9회차 r1)
+  if (o.opened.length === 0) return DRAFT_COPY.draftFreeNotice;
+  return usedElsewhere(o) ? DRAFT_COPY.draftLocked : null;   // 10회차 r1: 버튼 글자가 「준비 시작하기」로 바뀐 이유를 버튼 바로 아래에서 말한다(준비 화면 안의 잠김 줄은 따로 한 곳)
 };
+
+/** C·B(초안 없는 길)에서 잠김 이유 — 초안을 약속하지 않고 준비 틀 말로(웹 10회차 r1 −2: 위 「초안이 없어」와 아래 「나머지 항목」이 어긋났다) */
+export const DRAFT_LOCK_FRAME_LINE = '구독하면 나머지 준비 틀 항목이 열려요';
 
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
 export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;

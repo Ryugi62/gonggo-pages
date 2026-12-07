@@ -2,22 +2,23 @@
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
 import { copyNote, DRAFT_ON } from '../application/draftFlow.ts';
-import { DRAFT_SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
+import { DRAFT_SUBSCRIPTION_BENEFITS, SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
-import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
+import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
+import BackLine from './BackLine.astro';
 // SPEC §54 구독 메인 v4 — 잠김 화면은 앱 문 결제 블록과 같은 구독 약속(core 한 곳), 가격 숫자 없음.
 const OFFER = subscriptionOffer('web');
 interface Props { doorHref: string }
 const { doorHref } = Astro.props;
 ---
 <div id="frame">
-  <div class="topline"><a class="back" href="/start/picks/" id="back">{SCREEN_COPY.subscribe.back}</a></div>
+  <BackLine fallback="/start/picks/" id="back" manual />
 
   <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div><div class="sk s2"></div><div class="sk s2"></div></div>
 
   <!-- U4 초안 맛보기(꺼짐이면 숨김) — A 초안·B AI 금지·C 실패가 같은 자리, 주 버튼은 아래 #draft-cta 하나 -->
   <section id="draft" hidden>
-    <div class="f-titlerow"><img class="f-hero" id="draft-hero" src={SCREEN_GRAPHIC.draft} alt="" width="40" height="40" /><div class="f-tt"><h1 id="draft-title"></h1></div></div>
+    <div class="f-titlerow"><img class="f-hero" id="draft-hero" src={SCREEN_GRAPHIC.draft} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
     <p class="sub" id="draft-note" hidden></p>
     <p class="draft-line" id="draft-line" hidden></p>
     <p class="ban-quote" id="draft-ban" hidden></p>
@@ -27,11 +28,12 @@ const { doorHref } = Astro.props;
     <p class="sub draft-lockline" id="draft-lockline" hidden></p>
     <ul class="draft-locks" id="draft-locks" aria-label="잠긴 항목" hidden></ul>
     <ul class="draft-benefits" id="draft-benefits" aria-label="앱에서 열려요" hidden>{DRAFT_SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
+    <ul class="draft-benefits" id="draft-benefits-frame" aria-label="앱에서 열려요" hidden>{SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
     <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener" hidden>{SCREEN_COPY.detail.source}</a></p>
   </section>
 
   <article id="body" hidden>
-    <div class="f-titlerow"><img class="f-hero" id="body-hero" src={SCREEN_GRAPHIC.frame} alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1></div></div>
+    <div class="f-titlerow"><img class="f-hero" id="body-hero" src={SCREEN_GRAPHIC.frame} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"></span><span class="f-ts" id="title-status"></span></h1></div></div>
     <p class="sub" id="title-note" hidden></p>
     <p class="title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
@@ -135,17 +137,19 @@ const { doorHref } = Astro.props;
 <style is:global>
   /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
   #frame { padding-bottom: 184px; }
-  .topline { min-height: 44px; display: flex; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
   .howto { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
   .badge-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
-  .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   .s1 { height: 32px; width: 60%; } .s2 { height: 104px; }   /* 제목 줄 + 항목 3줄 — 아래가 비지 않는 높이 */
   @keyframes pulse { 50% { opacity: .5; } }
   .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--brand-weak); color: var(--brand-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
   .src-badge.default { background: var(--warn-bg); color: var(--warn); }
-  #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }   /* 대회명은 core titleNameFull을 최대 2줄로 — 넘치면 2줄째 끝만 줄임(6회차 r1) */
+  #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }
+  /* 10회차 r1: 이름 줄(core titleName 24자)과 상태 줄을 나눠 상태가 2줄 말줄임에 잘리지 않는다 */
+  .f-tn { display: block; }
+  .f-ts { display: block; }
+  .f-ts:empty { display: none; }
+  .f-hero { width: 40px; height: 40px; display: block; }
   .more-d section[hidden] { display: none; }
   .more-d section { margin-top: 32px; }   /* 절 사이·「목차」 제목 위 ≥24px — 위 글에 붙지 않게(6회차 r1) */
   .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -238,6 +242,11 @@ const { doorHref } = Astro.props;
   .draft-line { margin: 12px 0 0; font-size: 17px; line-height: 1.5; font-weight: 700; color: var(--warn); }
   .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   .draft-text { padding-bottom: 16px; }
+  /* 「초안 원고」 라벨은 원고 블록 머리에만 — 제목 줄에 붙지 않게 블록 위 선 안으로(10회차 r1) */
+  #draft-full { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  #draft-full[hidden] { display: none; }
+  #draft-full section { margin: 0; padding-top: 0; border-top: 0; }
+  #draft-full section + section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
   .ms-label { margin: 0 0 8px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--muted); }
   .ms { display: block; margin-top: 4px; padding-left: 12px; border-left: 3px solid var(--line); }
   .draft-text .rows .lab, #draft-full .rows .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -293,12 +302,12 @@ const { doorHref } = Astro.props;
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
-  import { prepBackAction, prepBackLabel } from '../application/picksNav.ts';
+  import { prepBackAction, prepBackLabel, prepTitleParts } from '../application/picksNav.ts';
   import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, DRAFT_LOCK_LINE, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, DRAFT_LOCK_LINE, DRAFT_LOCK_FRAME_LINE, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -327,6 +336,13 @@ const { doorHref } = Astro.props;
     if (backAct === 'back') { e.preventDefault(); history.back(); }
     else if (backAct === 'replace') { e.preventDefault(); location.replace(picksHref); }
   });
+
+  /** 제목 = 이름 줄 + 상태 줄(둘 다 늘 보인다) */
+  function paintTitle(h: HTMLElement, nameText: string, status: string) {
+    const n = document.createElement('span'); n.className = 'f-tn'; n.id = `${h.id}-name`; n.textContent = nameText;
+    const t = document.createElement('span'); t.className = 'f-ts'; t.id = `${h.id}-status`; t.textContent = status;
+    h.replaceChildren(n, t);
+  }
 
   function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }
 
@@ -394,7 +410,7 @@ const { doorHref } = Astro.props;
   function render(f: PrepFrame) {
     frame = f;
     const badge = $('src-badge');
-    $('title').textContent = titleNameFull(f.title);
+    paintTitle($('title'), titleNameFull(f.title), '');
     $<HTMLAnchorElement>('orig').href = f.url;   // 글자는 core detail.source(마크업)
     paintBoard(f);
     const crit = $('crit');
@@ -434,7 +450,8 @@ const { doorHref } = Astro.props;
     const show = (id: string, on: boolean) => { $(id).hidden = !on; };
     $('draft').hidden = false;
     $<HTMLImageElement>('draft-hero').src = heroOf(v.state); $<HTMLImageElement>('body-hero').src = heroOf(v.state);   // 상태마다 그래픽 1개(A 📝 · B 🚫 · C 📑)
-    $('draft-title').textContent = v.title;
+    const tp = prepTitleParts(name, v.title.replace(titleNameFull(name), '{name}'));   // 이름 줄 + 상태 줄(10회차 r1: 상태 말이 말줄임에 잘리던 결함)
+    paintTitle($('draft-title'), tp.name, tp.status);
     // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
     show('draft-note', !!v.note && v.state !== 'A'); $('draft-note').textContent = v.note ?? '';
     show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
@@ -458,7 +475,7 @@ const { doorHref } = Astro.props;
     show('draft-front', fr.childElementCount > 0);
     if (f) {   // 열린 사람: A는 초안만(틀은 숨김), B·C는 틀 전체가 아래에 — 제목만 이 화면 글자로
       $('body').hidden = v.state === 'A';
-      $('title').textContent = v.title;
+      paintTitle($('title'), tp.name, tp.status);
       if (v.state !== 'A') {
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
         show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이
@@ -475,10 +492,12 @@ const { doorHref } = Astro.props;
     $('bar').hidden = true; $('draft-bar').hidden = false;
     cta.textContent = v.cta.label ?? '';
     if (v.cta.kind === 'subscribe') {
-      const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}`;
+      // 10회차 r1(−2): 초안이 없는 길(B·C)은 초안을 약속하지 않는다 — 잠김 줄·혜택·구독 제목 모두 준비 틀 말(k=f)
+      const frameOnly = v.state !== 'A';
+      const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
-      $('draft-nogw').textContent = DRAFT_LOCK_LINE;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유(본인 경험 줄은 열린 초안 쪽만)
-      show('draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
+      $('draft-nogw').textContent = frameOnly ? DRAFT_LOCK_FRAME_LINE : DRAFT_LOCK_LINE;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유(본인 경험 줄은 열린 초안 쪽만)
+      show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
         const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
         const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);

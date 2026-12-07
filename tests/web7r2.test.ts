@@ -8,11 +8,11 @@ import { freeNoticeFor, ctaLabelFor, draftView } from '../src/application/draftF
 const src = (p: string) => readFileSync(p, 'utf8');
 
 describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () => {
-  it('다른 대회에 썼으면 주 버튼은 ctaFor(…, true)이고 보조 글자는 없다(잠김 이유는 준비 화면 한 곳, 9회차)', () => {
+  it('다른 대회에 썼으면 주 버튼은 ctaFor(…, true)이고 바로 아래 이유 한 줄은 draftLocked(10회차 r1)', () => {
     const o = { draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' };
     expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, true));
     expect(ctaLabelFor(o)).not.toBe(ctaFor('UNSTATED', true, false));
-    expect(freeNoticeFor(o)).toBeNull();
+    expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked);
   });
   it('이 대회에 쓴 것이면 그대로 열린다 — 잠금 글자 0', () => {
     const o = { draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' };

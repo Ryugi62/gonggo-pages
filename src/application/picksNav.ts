@@ -1,4 +1,5 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
+import { titleName } from '@gonggokok/core';
 import { formatDate } from '../domain/format.ts';
 
 /** ←/→/Home/End로 옮길 카드 번호. 끝에서 멈추고, 다른 키는 null(아무 일 없음). */
@@ -24,10 +25,17 @@ export function prepBackAction(referrerPath: string, historyLength: number): 'ba
   return /^\/start\/(?:frame|subscribe)\//.test(referrerPath) ? 'replace' : 'back';
 }
 
-/** 「이전으로」 글자 — 기록으로 돌아가면 이전으로, 링크로 가면 실제 도착지(답이 있으면 맞는 대회, 없으면 질문) */
-export function prepBackLabel(action: 'back' | 'replace' | 'link', answered: boolean): string {
-  if (action === 'back') return '이전으로';
-  return answered ? '맞는 대회로' : '질문으로';
+/** 화면 안 뒤로 줄 글자 — 어느 화면이나 한 글자(웹 10회차 r1: 「이전으로」·「질문으로」·「내 정보로」가 섞였다). 실제 도착지는 주소가 맡는다 */
+export const BACK_LABEL = '이전으로';
+
+/** 뒤로 줄 글자 — 도착지가 달라도 글자는 한 가지(BACK_LABEL) */
+export function prepBackLabel(_action: 'back' | 'replace' | 'link', _answered: boolean): string {
+  return BACK_LABEL;
+}
+
+/** 준비 화면 제목 — 이름 줄(core titleName, 24자 상한)과 상태 줄(「초안이에요」·「준비 틀이에요」)을 나눠 상태가 말줄임에 잘리지 않게 */
+export function prepTitleParts(name: string, template: string): { name: string; status: string } {
+  return { name: titleName(name), status: template.replace('{name}', '').replace(/\s+/g, ' ').trim() };
 }
 
 /** 추천 위 조건 줄 — 질문 3개로 고른 것(상황·분야·목표)만. 묻지 않은 시간·방식은 싣지 않는다(12/07 r1·r2) */

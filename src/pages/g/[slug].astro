@@ -70,7 +70,7 @@ import { DRAFT_ON } from '../../application/draftFlow.ts';
 import DetailFit from '../../components/DetailFit.astro';
 import BackLine from '../../components/BackLine.astro';
 import { toCoreListing } from '../../application/startFlow.ts';
-import { fitView, infoRows } from '../../application/detailFit.ts';
+import { fitView, infoRows, subtitleOf, ELIG_FALLBACK } from '../../application/detailFit.ts';
 import { plainQuote } from '../../application/listClean.ts';
 import { isTeamContest } from '../../application/findFlow.ts';
 import { tidyQuote as snipTidy, eligibilitySnippet } from '../../application/quickStart.ts';
@@ -82,14 +82,16 @@ const fit0 = fitView(coreL, null);
 const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
 const rows = infoRows({ deadlineText: l.deadline ? `${deadlineText} 마감` : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
+const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹치면 부제 생략(10회차 r1)
+const infoShown = rows.filter((r) => r.value !== ELIG_FALLBACK);   // 자격을 모르는 칸은 위 배지가 이미 「한 번 더 확인」을 말한다 — 같은 뜻 두 번 0
 const team = !closed && isTeamContest(l);---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={closed}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" />
   <h1>{shownName}</h1>
-  {shownName !== displayTitle(l.name) && <p class="d-orig small">{displayTitle(l.name)}</p>}
+  {subtitle && <p class="d-orig small">{subtitle}</p>}
 
-  <DetailFit line={fit0.line} rows={rows} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit line={fit0.line} rows={infoShown} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {l.aiUse === 'FORBIDDEN' && <p class="badge no" style="margin-top:16px">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="badge ok" style="margin-top:16px">원문에 AI 활용 가능 문장이 있어요</p>}
 

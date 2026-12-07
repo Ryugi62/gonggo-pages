@@ -1,12 +1,11 @@
 ---
 // 세 문 통일 U3(SPEC-세문통일 2026-12-07) — 나에 대해: 한 화면 한 질문 × 3(core INTAKE_QUESTIONS 한 벌), 고르면 바로 다음(주 버튼 없음),
 // 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만. 질문·선택지 글자는 core에서만 꺼낸다(세 문 글자 차이 0).
-import { INTAKE_QUESTIONS, INTAKE_NOTE, SCREEN_COPY } from '../application/startFlow.ts';
+import { INTAKE_QUESTIONS, INTAKE_NOTE } from '../application/startFlow.ts';
+import BackLine from './BackLine.astro';
 ---
 <div id="start" data-steps={INTAKE_QUESTIONS.length}>
-  <div class="topline">
-    <button class="back" id="back" type="button">{SCREEN_COPY.subscribe.back}</button>
-  </div>
+  <BackLine fallback="/" id="back" manual />
 
   {INTAKE_QUESTIONS.map((q, n) => (
     <form class="step" data-step={q.key} hidden={n > 0} onsubmit="return false">
@@ -23,10 +22,6 @@ import { INTAKE_QUESTIONS, INTAKE_NOTE, SCREEN_COPY } from '../application/start
 
 <style>
   #start { padding-bottom: 48px; }
-  .topline { display: flex; align-items: center; min-height: 48px; }
-  .back { min-height: 44px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; }
-  .back[hidden] { visibility: hidden; display: inline-flex; }
-  .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
   .step-n { margin: 24px 0 0; font-size: 15px; font-weight: 700; color: var(--brand-text); }
   .step h1 { margin: 8px 0 32px; }
   .opts { display: flex; flex-direction: column; }
@@ -63,7 +58,6 @@ import { INTAKE_QUESTIONS, INTAKE_NOTE, SCREEN_COPY } from '../application/start
   function paint(scroll = true) {
     document.querySelectorAll<HTMLElement>('.step').forEach((el) => (el.hidden = el.dataset.step !== steps[i]));
     (document.querySelector('.privacy') as HTMLElement).hidden = i !== 0;
-    $('back').hidden = i === 0;
     if (scroll) window.scrollTo(0, 0);
   }
 
@@ -94,7 +88,8 @@ import { INTAKE_QUESTIONS, INTAKE_NOTE, SCREEN_COPY } from '../application/start
     if (el.name === step) setTimeout(advance, AUTO_ADVANCE_MS, step);
   }));
 
-  $('back').addEventListener('click', () => history.back());
+  // 첫 질문의 뒤로는 첫 화면(링크 그대로), 둘째 질문부터는 앞 질문(기록 되감기) — 자리는 늘 같다
+  $('back').addEventListener('click', (e) => { if (i > 0) { e.preventDefault(); history.back(); } });
   window.addEventListener('popstate', () => { i = Math.max(0, Math.min(steps.length - 1, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1)); paint(); });
   if (i > 0) history.replaceState({ q: i }, '', `${BASE}?q=${i + 1}`);
   paint(false);
