@@ -53,7 +53,7 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
       const free = l ? { draft: DRAFT_ON, aiUse: l.aiUse, opened: usage.framesOpened, slug: l.slug } : null;
       const text = free ? freeNoticeFor(free) : null;
       if (text) { notice.textContent = text; notice.hidden = false; }
-      const main = document.getElementById('cta-main');
+      const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
       // 마감된 공고는 dayScript가 글자를 바꾼다 — 그때(data-closed-href가 적용된 뒤)는 건드리지 않는다
       if (free && main && main.getAttribute('href')?.startsWith('/start/frame/')) main.textContent = ctaLabelFor(free);
     } catch { /* 이 기기 기록을 못 읽으면 예고를 보이지 않는다 */ }

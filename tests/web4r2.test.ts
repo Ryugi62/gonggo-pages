@@ -16,8 +16,8 @@ describe('1 카드·목록 제목 — core cleanName', () => {
     expect(cleanTitle('[데이콘] 건강 AI 경진대회 (~12/21)')).toBe('건강 AI 경진대회');
     expect(cleanTitle('🥟 [한입중국어] 크루 모집 🇨🇳 ✨ (한입중국어)')).not.toMatch(/\[|🥟|✨/);
   });
-  it('맞는 대회 카드·찾기 행이 cleanTitle을 쓰고 2줄에서 말줄임', () => {
-    expect(picks).toContain('cleanTitle(');
+  it('맞는 대회 카드는 titleNameFull(7회차 r1, 카드·상세·준비 같은 이름)·찾기 행은 cleanTitle을 쓰고 2줄에서 말줄임', () => {
+    expect(picks).toContain('titleNameFull(');
     expect(picks).toMatch(/\.pick \.t \{[^}]*-webkit-line-clamp: 2/);
     expect(find).toContain('cleanTitle(');
     expect(find).toMatch(/#list-wrap \.row \.rt b \{[^}]*-webkit-line-clamp: 2/);

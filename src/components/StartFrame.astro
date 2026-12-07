@@ -288,7 +288,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, DRAFT_ON, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, DRAFT_ON, titleNameFull, copyDone, frameCopyDone, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -378,7 +378,7 @@ const { doorHref } = Astro.props;
   function render(f: PrepFrame) {
     frame = f;
     const badge = $('src-badge');
-    $('title').textContent = f.title;
+    $('title').textContent = titleNameFull(f.title);
     $<HTMLAnchorElement>('orig').href = f.url;   // 글자는 core detail.source(마크업)
     paintBoard(f);
     const crit = $('crit');

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { picksCta } from '@gonggokok/core';
+import { picksCta, titleNameFull } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
@@ -77,7 +77,7 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   it('URL·제목·자격 본문·구조화 데이터 유지(소멸 0)', () => {
     for (const l of pick(all, 40)) {
       const h = detail(l.slug);
-      expect(h, l.slug).toContain(`<h1>${astroEsc(l.name)}`.slice(0, 8));
+      expect(h, l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}`.slice(0, 8));   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
       expect(h, l.slug).toContain('application/ld+json');
       if (clausesFound(l) || l.eligibilityQuote) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만
       if (l.eligibilityQuote && quoteAddsInfo(tidyQuote(l.eligibilityQuote), l.tags ?? [])) expect(h, l.slug).toContain('<blockquote'); // §42 AC-184: 칩과 같은 낱말뿐인 인용(예: 「대학생」)은 숨긴다

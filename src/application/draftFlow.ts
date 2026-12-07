@@ -6,6 +6,8 @@ import {
 } from '@gonggokok/core';
 
 export const DRAFT_API = '/api/team/draft';
+/** 카드·상세·준비 제목이 쓰는 공고 이름 한 규칙 — core titleNameFull(세 문 같은 이름) */
+export { titleNameFull };
 /** 화면 시한(서버는 4.5초 — 왕복·렌더 여유 0.5초) */
 export const DRAFT_TIMEOUT_MS = 5000;
 /** 이어받기 링크 스위치(SPEC-세문통일 §4-9): 앱 -25 출시 전에는 꺼짐 → 지금 쓰는 앱 링크. 켜기는 판정 통과 뒤 메인이 한 줄로 */

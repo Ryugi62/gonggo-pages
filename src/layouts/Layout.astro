@@ -86,7 +86,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   {bottomCta && (
     <div class={`cta-bar${bottomCta.note ? ' has-note' : ''}`}>
       {bottomCta.note && <p class="pc-note small">{bottomCta.note}</p>}
-      <a class="cta" id="cta-main" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
+      <a class="cta" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
       {bottomCta.below && <p class="cta-below" id="cta-free-notice" data-notice={bottomCta.below} hidden></p>}
       {bottomLink && <a class="cta-link" href={bottomLink.href}>{bottomLink.label}</a>}
     </div>

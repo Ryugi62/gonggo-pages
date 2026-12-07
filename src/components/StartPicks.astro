@@ -23,6 +23,10 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     <button class="arr" id="next" type="button" aria-label="다음 대회"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <p class="small widen" id="widen" hidden></p>
+  <section id="more-picks" aria-labelledby="more-h" hidden>
+    <h2 id="more-h">다른 맞는 대회</h2>
+    <ul class="rows rel" id="more-list"></ul>
+  </section>
 
   <section id="empty" class="state" hidden>
     <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
@@ -60,6 +64,13 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   #picks h1 { margin-top: 8px; }
   #cond-line { font-size: 14px; margin-top: 4px; }
   .widen[hidden] { display: none; }
+  #more-picks { margin-top: 24px; }
+  #more-picks[hidden] { display: none; }
+  #more-h { font-size: 18px; margin: 0; }
+  #more-list { margin-top: 8px; list-style: none; padding: 0; }
+  #more-list .row { cursor: pointer; transition: background-color .15s ease; }
+  #more-list .row:active { background: var(--card); }
+  @media (hover: hover) { #more-list .row:hover { background: var(--card); } }
   .widen { margin: 16px 0 0; }
   .sk { height: 200px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
@@ -115,8 +126,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
   import { stepPick, cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
-  import { cleanTitle } from '../application/findFlow.ts';
-  import { ctaLabelFor, freeNoticeFor, DRAFT_ON } from '../application/draftFlow.ts';
+  import { ctaLabelFor, freeNoticeFor, titleNameFull, DRAFT_ON } from '../application/draftFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   let ans: Record<string, unknown> = {};
@@ -137,9 +147,30 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   const slugs: string[] = [];
   let opened: string[] = [];
   try { opened = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7)).framesOpened; } catch { opened = []; }
+  const names: string[] = [];
+  const ddays: string[] = [];
   let active = 0;
+  // 카드 아래 빈 자리 — 지금 카드가 아닌 나머지 맞는 대회를 짧은 행(이름·마감 배지)으로. 누르면 그 카드로 간다(more 목록 → goTo)
+  const paintMore = (cur: number) => {
+    const ul = $('more-list');
+    ul.replaceChildren();
+    names.forEach((n, k) => {
+      if (k === cur) return;
+      const li = document.createElement('li');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'row';
+      const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = ddays[k] ?? '';
+      const tone = badgeClassOfDday(ddays[k] ?? ''); if (tone) bd.classList.add(tone);
+      const rt = document.createElement('span'); rt.className = 'rt';
+      const t = document.createElement('b'); t.textContent = n; rt.append(t);
+      b.append(bd, rt);
+      b.addEventListener('click', () => { goTo(k); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+      li.append(b); ul.append(li);
+    });
+    $('more-picks').hidden = ul.childElementCount === 0;
+  };
   const setActive = (i: number) => {
     active = i;
+    paintMore(i);
     const cta = $<HTMLAnchorElement>('pick-cta');
     const free = { draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '' };   // 무료를 다른 대회에 썼으면 버튼 글자·보조 글자가 잠김 쪽으로(눌러야 아는 길 0)
     cta.textContent = ctaLabelFor(free);
@@ -201,7 +232,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const dots = $('dots');
       dots.replaceChildren();
       const pager = $('pager');
-      hrefs.length = 0; aiUses.length = 0; slugs.length = 0;
+      hrefs.length = 0; aiUses.length = 0; slugs.length = 0; names.length = 0; ddays.length = 0;
       const tpl = $<HTMLTemplateElement>('card-tpl');
       const usedWhy = new Set<string>();
       for (const r of recs) {
@@ -216,13 +247,13 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
         const why1 = pickWhy(c.reasons, cond.goals, usedWhy) ?? pickWhy(c.reasons, cond.goals, new Set());
         q('.meta').textContent = cardMeta(r.listing);   // 마감 · 주최 한 줄(분야·상금은 이유 줄이 말한다)
         const name = q<HTMLAnchorElement>('.name');
-        name.textContent = cleanTitle(c.title);
+        name.textContent = titleNameFull(c.title);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull)
         name.href = `/g/${c.slug}/`;
         if (why1) { const w = document.createElement('li'); w.textContent = why1; q('.why').append(w); }
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         const idx = ol.children.length + 1;
-        aiUses.push(r.listing.aiUse); slugs.push(c.slug);
+        aiUses.push(r.listing.aiUse); slugs.push(c.slug); names.push(titleNameFull(c.title)); ddays.push(c.dday);
         hrefs.push(`${c.frameHref}&p=${idx}${quick ? '&m=liberal' : ''}`);   // 틀에서 「추천으로」가 빠른 조건을 잃지 않게
         ol.append(li);
         const dot = document.createElement('button');

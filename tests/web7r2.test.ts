@@ -28,7 +28,7 @@ describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () =
   it('카드·상세 화면이 ctaLabelFor로 글자를 바꾼다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(');
     expect(src('src/components/DetailFit.astro')).toContain('ctaLabelFor(');
-    expect(src('src/layouts/Layout.astro')).toContain('id="cta-main"');
+    expect(src('src/components/DetailFit.astro')).toContain(".cta-bar > a.cta");
   });
 });
 
@@ -57,6 +57,33 @@ describe('3 하단 고정 바 — 본문·푸터 아래 여백이 바 높이(92)
       const s = src(f);
       for (const m of s.matchAll(/(?:body[^{}<>]*\{[^}]*)padding-bottom: (\d+)px/g)) expect(Number(m[1]), `${f}: ${m[0]}`).toBeGreaterThanOrEqual(116);
     }
+  });
+});
+
+describe('5 세 문 같은 꼴 — 카드·상세·준비 제목이 같은 이름(core titleNameFull)', () => {
+  it('카드·상세 제목·준비 제목 모두 titleNameFull, 상세엔 원문 이름 보조 한 줄', () => {
+    expect(src('src/components/StartPicks.astro')).toContain('titleNameFull(c.title)');
+    const g = src('src/pages/g/[slug].astro');
+    expect(g).toContain('titleNameFull(l.name)');
+    expect(g).toContain('d-orig');
+    expect(src('src/components/StartFrame.astro')).toContain('titleNameFull(f.title)');
+  });
+  it('준비 틀 소제목·글머리: 맛보기·열린 틀·잠긴 틀이 같은 ol.crit·.ch·.ev 한 꼴(한 화면 한 컴포넌트)', () => {
+    const f = src('src/components/StartFrame.astro');
+    expect(f).toContain('<ol class="crit" id="draft-front"');
+    expect(f).toContain('<ol class="crit" id="crit"');
+  });
+});
+
+describe('5③ 맞는 대회 카드 아래 — 나머지 맞는 대회 짧은 행(이름·마감 배지, 누르면 그 카드로)', () => {
+  const p = src('src/components/StartPicks.astro');
+  it('행 목록 자리가 있고 setActive가 다시 그리며 눌림은 goTo로 간다', () => {
+    expect(p).toContain('id="more-picks"');
+    expect(p).toContain('paintMore(');
+    expect(p).toMatch(/more.*goTo\(|goTo\(.*more/s);
+  });
+  it('행은 ListRow 꼴(.row·.rt·.bd) — 새 컴포넌트 0', () => {
+    expect(p).toContain("className = 'row'");
   });
 });
 

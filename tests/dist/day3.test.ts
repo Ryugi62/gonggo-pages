@@ -117,6 +117,6 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
   it('check: 결과 행은 목록 행 부품, 푸터가 CTA에 안 가림', () => {
     const h = read('dist/check/index.html');
     expect(h).toContain('<ul class="rel rows" id="out"');
-    expect(css(h)).toMatch(/body:has\(\.cta-bar\)\{padding-bottom:92px/);
+    expect(css(h)).toMatch(/body:has\(\.cta-bar\)\{padding-bottom:116px/);
   });
 });
