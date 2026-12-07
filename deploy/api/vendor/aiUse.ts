@@ -20,6 +20,12 @@ export function badgeOf(raw: string): AiBadge {
   return { verdict, label: LABELS[verdict] };
 }
 
+/** 원문에서 AI 금지 문장을 찾은 공고(kit.aiBanQuote)는 aiUse를 FORBIDDEN으로 맞춘다 — 세 문 자료 입구가 이것 하나를 거친다(12/08 검수 막힘: 금지 공고에 「규정 없음」 배지). 입력은 바꾸지 않는다. */
+export function applyAiBan<T extends { slug: string; aiUse: string }>(listings: T[], kit: Record<string, { aiBanQuote?: string | null } | undefined> | null | undefined): T[] {
+  if (!kit) return listings;
+  return listings.map((l) => (l.aiUse !== 'FORBIDDEN' && kit[l.slug]?.aiBanQuote ? { ...l, aiUse: 'FORBIDDEN' } : l));
+}
+
 /** 배지는 허용·금지일 때만 그린다(명시 없음은 거의 모든 공고라 정보가 없다). 정보 행은 대신 이 보조 글자 한 줄. */
 export const AI_UNSTATED_NOTE = '공고에 AI 규정이 안 적혀 있어요';
 export const aiBadgeLabel = (raw: string): string | null => { const v = badgeOf(raw).verdict; return v === 'UNSTATED' ? null : AI_LABEL[v]; };
