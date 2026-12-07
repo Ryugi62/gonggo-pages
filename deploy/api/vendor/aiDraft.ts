@@ -74,7 +74,7 @@ export function draftPrompt(l: Listing, frame: PrepFrame): string {
     ...excerpt,
     '',
     `[꼴] 항목마다 머리말 아래에 줄을 이 순서로 써요. 줄은 「- ${DRAFT_LABELS.want}:」「- ${DRAFT_LABELS.evidence}:」「- ${DRAFT_LABELS.example}:」 그대로 시작해요.`,
-    `- ${DRAFT_LABELS.want}: <심사위원이 이 항목에서 보는 점을 이 공고에 맞춰 한 줄로>`,
+    `- ${DRAFT_LABELS.want}: <이 항목에 무엇을 쓸지 지원자에게 시키는 말로 이 공고에 맞춰 한 줄, 끝은 「~써요」·「~적어요」 — 「확인할게요」·「평가할게요」 같은 심사위원 말투는 쓰지 않아요>`,
     `- ${DRAFT_LABELS.evidence}: <글에 넣을 자료·근거 한 줄 — 공고 원문 표현을 그대로 인용해도 좋아요>`,
     `- ${DRAFT_LABELS.example}: <${MY_EXPERIENCE} 자리를 품은 문장 하나> (한 줄 더 쓰려면 같은 꼴로, 최대 ${DRAFT_MAX_EXAMPLES}개)`,
     '꺾쇠(<>) 안은 설명이에요. 그대로 베끼지 말고 이 공고에 맞는 내용으로 채워요.',
@@ -240,13 +240,16 @@ export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing
 
 /** 맛보기 앞부분 규칙 하나 — 첫 항목 본문의 앞 200자(표식 「[내 경험]」은 반쪽으로 끊지 않는다) + 말줄임. 구독 전 화면이 이 값만 보인다. */
 /** 뼈대 본문 → 화면 줄(이름표 「쓸 것·넣을 근거·예시 문장」 + 글). 글머리 기호(-·*·•)·굵게 표시(**)를 걷는다 — 세 문이 마크다운 원문을 그대로 보이지 않게(12/07 웹 검수 r2) */
+/** 「쓸 것」 끝의 심사자 말투(…지 확인할게요·…를 평가할게요)를 지원자에게 시키는 「써요」로 — 옛 프롬프트로 만든 캐시 초안도 화면에서 같은 말투(12/07 웹 검수3 r1) */
+const asInstruction = (s: string): string => s.replace(/\s*(?:확인|평가|검토|점검)할게요(\.?)$|\s*살펴볼게요(\.?)$/, (_, a = '', b = '') => ` 써요${a || b}`);
+
 export function skeletonRows(body: string): { label: string | null; text: string }[] {
   const out: { label: string | null; text: string }[] = [];
   for (const raw of body.split('\n')) {
     const line = raw.replace(/^\s*(?:[-*•]\s+)?/, '').replace(/\*\*/g, '').trim();
     if (!line) continue;
     const m = line.match(/^(쓸 것|넣을 근거|예시 문장|예시)\s*[:：]\s*(.+)$/);
-    out.push(m ? { label: m[1], text: m[2].trim() } : { label: null, text: line });
+    out.push(m ? { label: m[1], text: m[1] === DRAFT_LABELS.want ? asInstruction(m[2].trim()) : m[2].trim() } : { label: null, text: line });
   }
   return out;
 }

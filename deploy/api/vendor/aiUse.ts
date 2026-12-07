@@ -83,6 +83,28 @@ export function contestKey(name: string, organizer: string | null | undefined): 
   return org.length >= 2 && core.length >= 6 ? `${org}|${core}` : null;
 }
 
+type ContestLike = { name: string; organizer?: string | null; deadline?: string | null };
+const squashName = (n: string): string => n.normalize('NFC').replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+const bigrams = (s: string): string[] => Array.from({ length: Math.max(0, s.length - 1) }, (_, i) => s.slice(i, i + 2));
+const dice = (a: string, b: string): number => {
+  const x = bigrams(a), y = bigrams(b);
+  if (!x.length || !y.length) return 0;
+  const pool = new Map<string, number>();
+  for (const g of y) pool.set(g, (pool.get(g) ?? 0) + 1);
+  let hit = 0;
+  for (const g of x) { const n = pool.get(g) ?? 0; if (n > 0) { hit++; pool.set(g, n - 1); } }
+  return (2 * hit) / (x.length + y.length);
+};
+/** 같은 대회인가(여러 사이트에 올라온 같은 공고) — ① 둘 다 contestKey가 있으면 그것으로 ② 아니면 같은 마감 + 주최가 정확히 한쪽만 비고(둘 다 비면 신춘문예처럼 이름만 닮은 별개 공고) + 괄호를 뗀 이름의 숫자열(회차·연도) 같고 3자리 이상 + 2글자 겹침(Dice) ≥0.6. 미니앱 단위121 판정을 세 문 한 벌로 올림. */
+export function sameContest(a: ContestLike, b: ContestLike): boolean {
+  const ka = contestKey(a.name, a.organizer), kb = contestKey(b.name, b.organizer);
+  if (ka && kb) return ka === kb;
+  if (!a.deadline || a.deadline !== b.deadline || !a.organizer === !b.organizer) return false;
+  const x = squashName(a.name), y = squashName(b.name);
+  const dx = x.replace(/\D/g, ''), dy = y.replace(/\D/g, '');
+  return dx === dy && dx.length >= 3 && dice(x, y) >= 0.6;
+}
+
 /** 초안은 AI 사용이 금지된 공고에서만 막는다 — 허용·규정 없음은 만든다(규정 없음에서 막으면 거의 모든 공고가 막힌다). 원문 전문의 금지 문장(kit.aiBanQuote)도 금지로 본다. */
 export const draftAllowed = (l: Pick<Listing, 'aiUse'> & { kit?: { aiBanQuote?: string | null } | null }): boolean =>
   badgeOf(l.aiUse).verdict !== 'FORBIDDEN' && !l.kit?.aiBanQuote;
