@@ -101,12 +101,12 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
   }
 
   /** 사슬을 차례로 — 처음 성공한 모델의 글과 이름. 전부 실패면 null */
-  async function callGemini(prompt) {
+  async function callGemini(prompt, exclude = []) {
     const all = new AbortController();
     const timer = setTimeout(() => all.abort(), llmTimeoutMs);
     try {
-      const live = chain.filter((m) => (skipUntil.get(m) ?? 0) <= now());
-      for (const m of live.length ? live : chain) {
+      const live = chain.filter((m) => !exclude.includes(m) && (skipUntil.get(m) ?? 0) <= now());
+      for (const m of live.length || exclude.length ? live : chain) {
         if (all.signal.aborted) break;
         const r = await callModel(m, prompt, all.signal);
         if (r.text) return { text: r.text, model: m };
@@ -121,13 +121,21 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const frame = { criteria: e.criteria, purpose: e.purpose, source: e.source };
     const prompt = draftPrompt(e.l, frame);
     if (!prompt) return { fail: 'no_criteria' };
-    const got = await callGemini(prompt);
-    if (!got) return { fail: 'llm_error' };
-    const parsed = parseDraft(got.text, frame);
-    if (!parsed.ok) return { fail: 'bad_format' };
-    if (draftViolations(parsed, e.l).length) return { fail: 'violation' };
-    writeCache(slug, parsed.sections, got.model);
-    return { sections: parsed.sections, model: got.model };
+    // 형식 불합격·위반이면 사슬의 다음 모델로 딱 1회만 다시(공고당 응답 받는 호출 최대 2회) —
+    // 12/07 실측: 3.1-flash-lite 한 모델로는 표본 3개가 한 번에 안 통과(violation·bad_format이 확률로 섞임). 2회가 상한인 이유는 비용·시한: 공고 1건 약 0.001달러×2, 두 번째 호출이 waitMs(4.5초)를 넘으면 뒤에서 캐시를 채운다.
+    const tried = [];
+    let fail = 'llm_error';
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const got = await callGemini(prompt, tried);
+      if (!got) return { fail: attempt === 0 ? 'llm_error' : fail };
+      tried.push(got.model);
+      const parsed = parseDraft(got.text, frame);
+      if (!parsed.ok) { fail = 'bad_format'; continue; }
+      if (draftViolations(parsed, e.l).length) { fail = 'violation'; continue; }
+      writeCache(slug, parsed.sections, got.model);
+      return { sections: parsed.sections, model: got.model };
+    }
+    return { fail };
   }
 
   const okBody = (slug, sections, full, usedModel) => ({ status: 200, json: { ok: true, slug, preview: draftPreview({ sections }), headings: sections.map((s) => s.heading), ...(usedModel ? { model: usedModel } : {}), ...(full ? { sections } : {}) } });

@@ -88,6 +88,27 @@ describe('모델 대체 사슬', () => {
     assert.equal(r.json.model, M1);
     assert.deepEqual(seen, [M0, M1]);
   });
+  const text = (t) => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: t }] } }] }) });
+  it('형식 불합격(bad_format)이면 다음 모델로 1회 재시도 — 성공 모델이 기록된다', async () => {
+    const { svc, seen } = boot({ [M0]: text('그냥 줄글이에요'), [M1]: okRes });
+    const r = await svc.handle({ slug: 'a-1' });
+    assert.equal(r.json.ok, true);
+    assert.equal(r.json.model, M1);
+    assert.deepEqual(seen, [M0, M1]);
+  });
+  it('재시도도 불합격이면 거기서 끝 — 공고당 LLM 응답 호출 최대 2회, 준비 틀', async () => {
+    const { svc, seen } = boot({ [M0]: text('줄글 하나'), [M1]: text('줄글 둘'), [M2]: okRes });
+    const r = await svc.handle({ slug: 'a-1' });
+    assert.equal(r.json.fallback, 'frame');
+    assert.equal(r.json.reason, 'bad_format');
+    assert.deepEqual(seen, [M0, M1]);
+  });
+  it('한도(429)로 건너뛴 호출은 재시도 횟수에 안 든다', async () => {
+    const { svc, seen } = boot({ [M0]: err(429), [M1]: text('줄글'), [M2]: okRes });
+    const r = await svc.handle({ slug: 'a-1' });
+    assert.equal(r.json.model, M2);
+    assert.deepEqual(seen, [M0, M1, M2]);
+  });
   it('GEMINI_MODEL로 정한 모델이 있으면 사슬 맨 앞에 둔다', async () => {
     const { svc, seen } = boot({ 'gemini-x': okRes }, { model: 'gemini-x' });
     const r = await svc.handle({ slug: 'a-1' });
