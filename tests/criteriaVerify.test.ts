@@ -16,6 +16,14 @@ describe('verifyAll', () => {
     expect(file.a.verified).toEqual({ agree: true, items: [{ name: 'Impact', weight: null }, { name: 'Creativity', weight: null }, { name: 'Execution', weight: null }] });
     expect(file.b.verified).toEqual({ agree: false, items: [] });
   });
+  it('규칙이 한국어 요약이면 원문 이름 정본(core e85e360) — 다른 규칙 후보가 그대로 맞으면 그쪽이 먼저', async () => {
+    const extract = async () => ['Impact', 'Creativity', 'Execution'];
+    const { file } = await verifyAll([cand('k', TEXT, rule('영향력', '창의성', '실행'))], {}, extract);
+    expect(file.k.verified).toEqual({ agree: true, items: [{ name: 'Impact', weight: null }, { name: 'Creativity', weight: null }, { name: 'Execution', weight: null }] });
+    const both = await verifyAll([cand('m', TEXT, rule('영향력', '창의성', '실행'), [{ name: 'Impact', weight: 30, pos: 0 }, { name: 'Creativity', weight: 30, pos: 1 }, { name: 'Execution', weight: 40, pos: 2 }])], {}, extract);
+    expect(both.file.m.verified.items.map((x) => x.weight)).toEqual([30, 30, 40]);
+    expect(both.file.m.rule).toEqual(['Impact', 'Creativity', 'Execution']);
+  });
   it('원문이 같으면 캐시로 다시 안 부르고, 원문이 바뀌면 다시 부른다', async () => {
     let calls = 0;
     const extract = async () => { calls++; return ['Impact', 'Creativity', 'Execution']; };

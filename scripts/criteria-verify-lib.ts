@@ -94,9 +94,11 @@ export async function verifyAll(cands: Candidate[], prev: VerifiedFile, extract:
       else { calls++; raw = await extract(c.text!).catch(() => null); }
       if (!raw) { failed++; file[c.slug] = entry(c.rules[0], ['llm_failed']); continue; }
       const v = validateExtracted(raw, c.text!);
-      const hit = v.ok ? c.rules.map((r) => crossCheckCriteria(r, v.items)).findIndex((x) => x.agree) : -1;
+      // 그대로 맞는 규칙 후보가 먼저, 없으면 규칙이 요약·번역인 후보(원문을 넘겨 core가 판단 — 12/07 결정)
+      const exact = v.ok ? c.rules.findIndex((r) => crossCheckCriteria(r, v.items).agree) : -1;
+      const hit = exact >= 0 ? exact : v.ok ? c.rules.findIndex((r) => crossCheckCriteria(r, v.items, c.text!).agree) : -1;
       const rule = c.rules[Math.max(hit, 0)];
-      const verified = hit >= 0 ? crossCheckCriteria(rule, v.items) : NO;
+      const verified = hit >= 0 ? crossCheckCriteria(rule, v.items, exact >= 0 ? undefined : c.text!) : NO;
       file[c.slug] = { h, raw, items: v.items, reasons: v.reasons, rule: rule.map((x) => x.name), agree: verified.agree, verified };
     }
   };
