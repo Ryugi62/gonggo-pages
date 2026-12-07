@@ -11,7 +11,7 @@ export {
   parseConditions, parseUsage, emptyUsage, canOpenFrame, FREE_LIMITS, encodePool, decodePool,
   NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, buildAwardReview, LIBERAL_ARTS, isLiberalArtsPick, liberalArtsConditions,
   MEET_MODES, MIX_PREFS, GRADES, GENDERS, GENDER_CONSENT, PREFS_NOTE, parseMatchPrefs, publicPrefs, IDEA_LINE_LABEL, IDEA_LINE_MAX, ideaLineProblem, toTeamCard,
-  START_STEPS, canAdvance, answersToConditions, progressText, pickCard, frameSourceLabel, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS,
+  START_STEPS, canAdvance, answersToConditions, progressText, pickCard, pickWhy, frameSourceLabel, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS,
   INTAKE_QUESTIONS, intakeToConditions, parseAnswers, SCREEN_COPY, TAPS_TO_PREP, HEADER_ICON, EMPTY_STATE, INTAKE_NOTE,
 } from '@gonggokok/core';
 export type { IntakeAnswers } from '@gonggokok/core';

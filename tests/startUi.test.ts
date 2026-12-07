@@ -107,7 +107,7 @@ describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
     expect(cond()).toContain('INTAKE_QUESTIONS.map');
   });
   it('추천 카드: 위쪽 줄에 상금이 있으면 「상금 최고」 이유 줄은 빼고, 주최는 위쪽 줄로 합친다', () => {
-    expect(picks()).toContain("!(r.listing.prize && s.startsWith('상금 최고'))");
+    expect(picks()).toContain('metaLine(r.listing, why1)');   // 12/07: 이유 거르기·상금 빼기는 core pickWhy·picksNav.metaLine 한 곳
     expect(picks()).not.toContain('<p class="meta small"></p>');
   });
 });
@@ -127,7 +127,7 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
   const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
   it('맞는 이유는 1줄, D-n과 겹치는 「마감까지」 줄은 빼고, 준비 부담은 짧게', () => {
-    expect(picks()).toContain("!s.startsWith('마감까지')");
+    expect(picks()).not.toContain("startsWith('마감까지')");   // 12/07: 거르기는 core pickWhy(NOT_WHY)가 맡는다
     expect(picks()).toContain('const why1 = ');   // 이유는 1줄(11회차: 카드끼리 겹치지 않게 고름)
     expect(picks()).not.toContain('.burden');   // U3b: 카드는 이름·이유 한 줄·마감만 — 준비 부담은 준비 틀에서
   });
@@ -167,7 +167,7 @@ describe('§50 11회차 — 10회차 검수 반영', () => {
   const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
   it('시트가 없으니 뒤로 가기 기록을 더 쌓지 않는다', () => { expect(picks()).not.toContain('history.pushState'); });
   it('맞는 이유는 카드끼리 겹치지 않게 고르고, 판정 방식 괄호는 숨긴다', () => {
-    expect(picks()).toContain('usedWhy'); expect(picks()).toContain("replace(/\\s*\\((이름|자격 문장)에 [^)]*\\)$/, '')");
+    expect(picks()).toContain('usedWhy'); expect(picks()).toContain('pickWhy(');   // 괄호 제거도 core pickWhy 안
   });
   it('카드 아랫줄 글자는 잘리지 않는다(12회차: 말줄임 대신 줄바꿈)', () => { expect(picks()).not.toMatch(/\.burden \{[^}]*white-space: nowrap/); });
   it('조건 선택 상자도 흰 바탕+테두리', () => { expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toMatch(/\.opt \{[^}]*border: 1px solid var\(--line\)[^}]*background: var\(--bg\)/); });

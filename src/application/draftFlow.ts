@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, DRAFT_READY, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed,
+  buildScreenCopy, DRAFT_READY, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -102,6 +102,15 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   const lockedHeadings = r.headings.filter((h) => h !== r.preview.heading);
   return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, cta: subscribe };
 }
+
+/** 무료 1개를 쓰는 때 — 초안 전체가 실제로 보이는 A뿐(B 금지·C 준비 틀·맛보기는 0). 초안이 꺼져 있으면(null) 기존 꼴대로 소모 */
+export const shouldConsumeFree = (v: DraftView | null): boolean => !v || (v.state === 'A' && v.sections.length > 0);
+
+/** AI 점검 복사 버튼 — AI 금지 공고(B)에서는 없다(금지 공고에서 AI를 권하면 실격 위험) */
+export const showAiCopy = (v: DraftView | null): boolean => !v || v.state !== 'B';
+
+/** 초안 본문 → 「이름표 + 글」 줄 — core skeletonRows 한 곳(「- 쓸 것:」·「**」 원문 노출 0) */
+export const draftRowsOf = (body: string): { label: string | null; text: string }[] => skeletonRows(body);
 
 /** 「초안 복사하기」가 클립보드에 넣는 글 — 뼈대 예시 한 줄 + 항목별 제목·본문 */
 export function draftCopyText(name: string, sections: readonly DraftSection[]): string {

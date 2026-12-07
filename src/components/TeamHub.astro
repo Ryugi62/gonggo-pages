@@ -3,6 +3,7 @@
 // 판단(순위)은 서버가 core rankCandidates로 한다. 이 화면은 보여 주고 누르게만 한다. 오픈채팅 링크는 수락 뒤 응답에만 들어 있다.
 import { TEAM_FIELDS, TEAM_LIMITS, REPORT_REASONS } from '../domain/teamForm.ts';
 import { IDEA_LINE_LABEL } from '../application/startFlow.ts';
+import { EMPTY_STATE } from '@gonggokok/core';
 const FIELD_SUB: Record<string, string> = { 기획: '아이디어·서비스 설계', 디자인: 'UI·그래픽·브랜딩', 개발: '웹·앱·AI 구현', 영상: '촬영·편집·모션', 마케팅: '홍보·콘텐츠·성장', 발표: '피칭·발표 자료', 데이터: '분석·수집·정리', 글쓰기: '기획서·카피·보고서' };
 import TeamShared from './TeamShared.astro';
 ---
@@ -62,7 +63,7 @@ import TeamShared from './TeamShared.astro';
       <div id="in-sk" class="tm-skwrap" aria-hidden="true"><div class="tm-sk"></div></div>
       <ol class="tm-cards" id="inbox" hidden></ol>
       <section class="tm-state" id="in-empty" hidden>
-        <img src="https://static.toss.im/3d-emojis/u1F4EC.png" alt="" width="96" height="96" />
+        <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
         <h2>받은 요청이 아직 없어요</h2>
         <p class="sub">누가 요청하면 여기서 수락하거나 거절할 수 있어요.</p>
         <button class="tm-link" id="in-go" type="button">후보 보러 가기</button>

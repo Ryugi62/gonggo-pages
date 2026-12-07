@@ -14,7 +14,11 @@ const CTA = picksCta();
   <div id="skeleton" aria-hidden="true"><div class="sk"></div></div>
 
   <ol class="cards" id="cards" aria-label={PICKS.title} hidden></ol>
-  <div class="dots" id="dots" aria-hidden="true" hidden></div>
+  <div class="pager" id="pager" hidden>
+    <button class="arr" id="prev" type="button" aria-label="이전 대회"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dots" id="dots" role="group" aria-label="대회 고르기"></div>
+    <button class="arr" id="next" type="button" aria-label="다음 대회"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
   <p class="small widen" id="widen" hidden></p>
 
   <section id="empty" class="state" hidden>
@@ -52,9 +56,9 @@ const CTA = picksCta();
   /* 옆으로 넘김 — 카드 한 장이 90%, 다음 카드 끝이 살짝 보여 넘길 수 있다는 걸 알린다 */
   .cards { list-style: none; margin: 16px 0 0; padding: 0; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   .cards::-webkit-scrollbar { display: none; }
-  .pick { flex: 0 0 90%; scroll-snap-align: center; padding: 24px 20px; border-radius: 20px; background: var(--card); min-height: 320px; display: flex; flex-direction: column; }
-  .head { display: flex; align-items: center; gap: 8px; }
-  .bd { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--bg); color: var(--sub); font-size: 13px; font-weight: 700; }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색) */
+  .pick { flex: 0 0 90%; min-width: 0; scroll-snap-align: center; padding: 24px 20px; border-radius: 20px; background: var(--card); min-height: 320px; display: flex; flex-direction: column; }
+  .head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bd { flex: none; display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--bg); color: var(--sub); font-size: 13px; font-weight: 700; }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색) */
   .bd.soon { background: var(--no-bg); color: var(--no); }
   .bd.warn { background: var(--warn-bg); color: var(--warn); } /* §55 G9: 목록·앱과 같은 주황(D-1~3) */
   .pick .t { font-size: 22px; line-height: 1.4; margin: 16px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
@@ -69,10 +73,20 @@ const CTA = picksCta();
   .elig { display: flex; align-items: center; gap: 8px; margin: auto 0 0; padding-top: 16px; font-size: 14px; line-height: 1.55; color: var(--sub); }
   .elig .vd { flex: none; }
   .elig .eq { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
-  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
-  .dots[hidden] { display: none; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color .15s ease, transform .15s ease; }
-  .dots i.on { background: var(--btn); transform: scale(1.25); }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+  .pager[hidden] { display: none; }
+  .dots { display: flex; justify-content: center; }
+  /* 점 = 누르는 버튼(눌림 영역 32) — 안의 점 8은 ::before */
+  .dots button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color .15s ease, transform .15s ease; }
+  .dots button.on::before { background: var(--btn); transform: scale(1.25); }
+  .dots button:focus-visible, .arr:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+  /* 좌우 화살표 — 마우스·큰 화면에서만(손가락은 밀어서 넘긴다) */
+  .arr { display: none; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--sub); cursor: pointer; }
+  .arr:disabled { opacity: .3; cursor: default; }
+  .arr:active { transform: scale(0.96); }
+  @media (min-width: 768px) { .arr { display: grid; } }
+  @media (hover: hover) { .arr:not(:disabled):hover { background: var(--card); } }
   .cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 12px; }
   #empty-bar[hidden], #pick-bar[hidden] { display: none; }
   .btn:active { transform: scale(0.98); }
@@ -87,7 +101,8 @@ const CTA = picksCta();
 <script>
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine, tidyQuote, eligibilitySnippet } from '../application/quickStart.ts';
-  import { decodePool, recommendFor, answersToConditions, pickCard, kstToday, type ListingSource, type Conditions } from '../application/startFlow.ts';
+  import { decodePool, recommendFor, answersToConditions, pickCard, pickWhy, kstToday, type ListingSource, type Conditions } from '../application/startFlow.ts';
+  import { stepPick, metaLine } from '../application/picksNav.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   let ans: Record<string, unknown> = {};
@@ -105,7 +120,9 @@ const CTA = picksCta();
   let active = 0;
   const setActive = (i: number) => {
     active = i;
-    $('dots').querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i));
+    $('dots').querySelectorAll('button').forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    $<HTMLButtonElement>('prev').disabled = i <= 0;
+    $<HTMLButtonElement>('next').disabled = i >= hrefs.length - 1;
     $<HTMLAnchorElement>('pick-cta').href = hrefs[i] ?? '/start/';
     try { sessionStorage.setItem('gk_picks_i', String(i)); } catch { /* 무시 */ }
   };
@@ -118,6 +135,27 @@ const CTA = picksCta();
     items.forEach((el, k) => { if (Math.abs(el.offsetLeft - ol.offsetLeft + el.offsetWidth / 2 - mid) < Math.abs(items[best].offsetLeft - ol.offsetLeft + items[best].offsetWidth / 2 - mid)) best = k; });
     return best;
   };
+
+  // 점·화살표·←/→ 키로 그 카드로 — 주 버튼 주소도 같은 자리에서 바뀐다(setActive). 옆으로 밀면 scroll 쪽이 같은 setActive를 부른다.
+  const goTo = (i: number) => {
+    const ol = $('cards');
+    const el = ol.children[i] as HTMLElement | undefined;
+    if (!el) return;
+    setActive(i);
+    const left = el.offsetLeft - ol.offsetLeft - (ol.clientWidth - el.offsetWidth) / 2;
+    ol.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  $('prev').addEventListener('click', () => goTo(active - 1));
+  $('next').addEventListener('click', () => goTo(active + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || $('cards').hidden) return;
+    const t = e.target as HTMLElement | null;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    const k = stepPick(active, e.key, hrefs.length);
+    if (k === null) return;
+    e.preventDefault();
+    if (k !== active) goTo(k);
+  });
 
   async function load() {
     $('err').hidden = true;
@@ -137,6 +175,7 @@ const CTA = picksCta();
       ol.replaceChildren();
       const dots = $('dots');
       dots.replaceChildren();
+      const pager = $('pager');
       hrefs.length = 0;
       const tpl = $<HTMLTemplateElement>('card-tpl');
       const usedWhy = new Set<string>();
@@ -148,14 +187,13 @@ const CTA = picksCta();
         const tone = badgeClassOfDday(c.dday);   // §55 G9: 목록·상세와 같은 경계(core) — domain/freshness 한 곳
         if (tone) q('.bd').classList.add(tone);
         li.id = `pick-${ol.children.length + 1}`;
-        q('.cat').textContent = [r.listing.category, r.listing.prize, r.listing.organizer].filter(Boolean).join(' · ');
+        // 맞는 이유 한 줄 — core pickWhy 한 곳(목표 순서·앞 카드와 다른 말·판정 방식 괄호 제거). 다 쓰였어도 한 줄은 둔다
+        const why1 = pickWhy(c.reasons, cond.goals, usedWhy) ?? pickWhy(c.reasons, cond.goals, new Set());
+        q('.cat').textContent = metaLine(r.listing, why1);
         const name = q<HTMLAnchorElement>('.name');
         name.textContent = c.title;
         name.href = `/g/${c.slug}/`;
-        // 맞는 이유 한 줄 — 앞 카드와 같은 문장은 피하고, 판정 방식 괄호는 숨긴다(검수 gk10b)
-        const whys = c.reasons.filter((s) => !s.startsWith('자격 조건') && !s.startsWith('마감까지') && !(r.listing.prize && s.startsWith('상금 최고'))).map((s) => s.replace(/\s*\((이름|자격 문장)에 [^)]*\)$/, ''));
-        const why1 = whys.find((s) => !usedWhy.has(s)) ?? whys[0] ?? c.reasons.find((s) => !s.startsWith('마감까지'))?.replace(/\s*\((이름|자격 문장)에 [^)]*\)$/, '');   // 걸러내고 남은 게 없어도 맞는 이유 한 줄은 늘 둔다(카드 1장 = 이름·이유·마감)
-        if (why1) { usedWhy.add(why1); const w = document.createElement('li'); w.textContent = why1; q('.why').append(w); }
+        if (why1) { const w = document.createElement('li'); w.textContent = why1; q('.why').append(w); }
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         const quote = c.quote && tidyQuote(c.quote).length >= 10 && !/기타$/.test(c.quote) ? c.quote : null;
@@ -163,10 +201,15 @@ const CTA = picksCta();
         const idx = ol.children.length + 1;
         hrefs.push(`${c.frameHref}&p=${idx}${quick ? '&m=liberal' : ''}`);   // 틀에서 「추천으로」가 빠른 조건을 잃지 않게
         ol.append(li);
-        dots.append(document.createElement('i'));
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${idx}번째 대회`);
+        const at = idx - 1;
+        dot.addEventListener('click', () => goTo(at));
+        dots.append(dot);
       }
       ol.hidden = false;
-      dots.hidden = recs.length < 2;
+      pager.hidden = recs.length < 2;
       $('pick-bar').hidden = false;
       if (recs.length < 3) { $('widen').textContent = `조건에 꼭 맞는 대회가 ${recs.length}개예요. 질문을 다시 고르면 더 찾아요.`; $('widen').hidden = false; }
       let start = 0;
