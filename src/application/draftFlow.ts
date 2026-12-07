@@ -18,6 +18,10 @@ export const copyDone: string = buildScreenCopy(true).prep.copyDone ?? '';
 /** 「틀을 복사했어요」 — core prep.frameCopyDone(마침표·「만」 없는 같은 꼴, 5회차 r1) */
 export const frameCopyDone: string = buildScreenCopy(true).prep.frameCopyDone ?? '';
 
+/** 복사 직후 알림에 다음 행동 한 마디를 붙인다(웹 11회차 장부: 복사하고 나면 무엇을 할지 모르는 끝) — 앞말은 core 복사 완료 글자 그대로 */
+export const COPY_NEXT = { draft: '이제 본인 경험으로 바꿔 써 보세요', frame: '이제 문서에 붙여 칸을 채워 보세요', ai: '이제 AI에 붙여 넣어 점검받아 보세요' } as const;
+export const copyToast = (done: string, kind: keyof typeof COPY_NEXT): string => `${done.replace(/[.。]$/, '')} · ${COPY_NEXT[kind]}`;
+
 const SLUG =/^[A-Za-z0-9_-]{1,80}$/;
 
 /** 초안 판정이 켜졌는가 — core DRAFT_READY, 또는 시험 빌드의 빌드 시점 값(PUBLIC_DRAFT_FORCE=1, 실서비스 빌드에는 없다) */

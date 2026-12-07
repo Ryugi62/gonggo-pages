@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { GHOSTWRITING_CONTEXT, NO_GHOSTWRITING, type Listing } from '@gonggokok/core';
 import { formatDate } from '../src/domain/format.ts';
 import { cardMeta, prepTitleParts, prepBackHref } from '../src/application/picksNav.ts';
-import { draftView, DRAFT_LOCKED_STATUS } from '../src/application/draftFlow.ts';
+import { draftView, DRAFT_LOCKED_STATUS, copyToast } from '../src/application/draftFlow.ts';
 import { awardCandidates, reviewFrameOf } from '../src/application/awardFlow.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
@@ -94,6 +94,24 @@ describe('6 머리줄 「내 정보」는 모든 화면 · 링크 진입 뒤로'
     expect(prepBackHref({ act: 'link', slug: '', answered: true, picksHref: '/start/picks/' })).toBe('/start/picks/');
     expect(prepBackHref({ act: 'back', slug: 'a', answered: false, picksHref: '/start/picks/' })).toBe('/start/picks/');
     expect(src('src/components/StartFrame.astro')).toContain('prepBackHref');
+  });
+});
+
+describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳', () => {
+  it('복사 알림 = core 완료 글자 + 다음 행동 한 마디', () => {
+    expect(copyToast('초안을 복사했어요', 'draft')).toBe('초안을 복사했어요 · 이제 본인 경험으로 바꿔 써 보세요');
+    expect(copyToast('틀을 복사했어요.', 'frame')).toBe('틀을 복사했어요 · 이제 문서에 붙여 칸을 채워 보세요');
+    expect(src('src/components/StartFrame.astro')).toContain("copyToast(frameCopyDone, 'frame')");
+  });
+  it('상세 저장은 배경 없는 글자 도구(원문 링크와 같은 무게)', () => {
+    expect(src('src/components/DetailFit.astro')).toMatch(/\.save \{[^}]*background: transparent/);
+  });
+  it('경고색은 금지 줄 하나만(「공식 아님」 배지는 회색)', () => {
+    expect(src('src/components/StartFrame.astro')).toMatch(/\.src-badge\.default \{ background: var\(--card\)/);
+  });
+  it('첫 화면 그래픽은 남는 높이의 가운데, 내 정보 빈 상태는 작게', () => {
+    expect(src('src/pages/index.astro')).toMatch(/\.home-art \{[^}]*margin: auto/);
+    expect(src('src/components/MeScreen.astro')).toMatch(/#saved-empty img \{ width: 72px/);
   });
 });
 
