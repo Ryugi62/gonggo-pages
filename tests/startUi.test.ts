@@ -24,6 +24,11 @@ describe('§50 검수 2회차 반영 규칙', () => {
   it('질문 화면에 기본 select 없음(세 문 통일 U3: 지역은 묻지 않는다)', () => {
     expect(src('StartConditions.astro')).not.toContain('<select');
   });
+  it('저장 안내 한 줄은 core INTAKE_NOTE(세 문 글자 차이 0, 직접 문자열 금지)', () => {
+    const s = src('StartConditions.astro');
+    expect(s).toContain('{INTAKE_NOTE}');
+    expect(s).not.toContain('이 기기에만 저장돼요.');
+  });
   it('카드 버튼은 「이 공고 틀 보기」 — 무료는 1개뿐이라 3장 모두 「무료」라 쓰지 않고 위쪽 한 줄에만(7회차 r20)', () => {
     expect(src('StartPicks.astro')).toContain('picksCta(');   // U3b: 카드 옆 버튼 대신 하단 고정 주 버튼 하나(core 글자)
     expect(src('StartPicks.astro')).not.toContain('무료로 이 틀 보기');
