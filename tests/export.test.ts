@@ -114,6 +114,12 @@ describe('추출 잡음 제거', () => {
     expect(extractPrize('시상규모 0만원', '')).toBeNull();
     expect(extractPrize('$2 in prizes', '')).toBeNull();
   });
+  it('1만 만원 이상은 억으로 읽기 좋게(12/07 세 문 화면 「상금 10000만원」)', () => {
+    expect(extractPrize('시상규모 10000만원', '')).toBe('시상규모 1억원');
+    expect(extractPrize('시상규모 15,000만원', '')).toBe('시상규모 1억 5,000만원');
+    expect(extractPrize('총상금 2500만원', '')).toBe('총상금 2500만원');
+    expect(extractPrize('시상규모 1억 2천만원', '')).toBeNull();   // 「천」 꼴은 KRW 정규식 밖 — 지금처럼 다른 길(없음)
+  });
   it('스크래핑 잔여물 제거', () => {
     expect(cleanName('아이쿠스 2026 겨울 이집트 드리머즈 3기 모집N새글')).toBe('아이쿠스 2026 겨울 이집트 드리머즈 3기 모집');
   });

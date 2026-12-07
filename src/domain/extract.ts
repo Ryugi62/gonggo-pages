@@ -52,9 +52,9 @@ const KRW = '([\\d,.]+\\s*(?:억\\s*)?(?:[\\d,.]+\\s*)?만?\\s*원)';
 export function extractPrize(why: string, note: string): string | null {
   for (const src of [why, note]) {
     let m = src.match(new RegExp(`시상\\s*규모\\s*(?:\\(총\\))?\\s*${KRW}`));
-    if (m && nonZero(m[1])) return ok(`시상규모 ${m[1].replace(/\s+/g, '')}`);
+    if (m && nonZero(m[1])) return ok(`시상규모 ${tidyKrw(m[1].replace(/\s+/g, ''))}`);
     m = src.match(new RegExp(`총\\s*상금\\s*[:：]?\\s*${KRW}`));
-    if (m && nonZero(m[1])) return ok(`총상금 ${m[1].replace(/\s+/g, '')}`);
+    if (m && nonZero(m[1])) return ok(`총상금 ${tidyKrw(m[1].replace(/\s+/g, ''))}`);
     m = src.match(/\$\s?([\d,]+)\s*\+?\s*in (?:cash )?prizes/i);
     if (m && Number(m[1].replace(/,/g, '')) >= 100) return ok(`$${m[1]} 상금`);
   }
@@ -62,6 +62,16 @@ export function extractPrize(why: string, note: string): string | null {
 }
 
 const nonZero = (amt: string) => /[1-9]/.test(amt);
+
+/** 「10000만원」처럼 만 단위가 1만을 넘는 금액 → 「1억원」·「1억 5,000만원」(원문 숫자 그대로 바꿔 읽기만) */
+function tidyKrw(amt: string): string {
+  const m = amt.match(/^([\d,]+)만원$/);
+  if (!m) return amt;
+  const man = Number(m[1].replace(/,/g, ''));
+  if (!Number.isFinite(man) || man < 10000) return amt;
+  const eok = Math.floor(man / 10000), rest = man % 10000;
+  return rest ? `${eok}억 ${rest.toLocaleString('en-US')}만원` : `${eok}억원`;
+}
 
 function ok(s: string): string | null {
   return isClean(s) ? s : null;
