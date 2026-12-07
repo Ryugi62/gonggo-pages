@@ -239,6 +239,18 @@ export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing
 }
 
 /** 맛보기 앞부분 규칙 하나 — 첫 항목 본문의 앞 200자(표식 「[내 경험]」은 반쪽으로 끊지 않는다) + 말줄임. 구독 전 화면이 이 값만 보인다. */
+/** 뼈대 본문 → 화면 줄(이름표 「쓸 것·넣을 근거·예시 문장」 + 글). 글머리 기호(-·*·•)·굵게 표시(**)를 걷는다 — 세 문이 마크다운 원문을 그대로 보이지 않게(12/07 웹 검수 r2) */
+export function skeletonRows(body: string): { label: string | null; text: string }[] {
+  const out: { label: string | null; text: string }[] = [];
+  for (const raw of body.split('\n')) {
+    const line = raw.replace(/^\s*(?:[-*•]\s+)?/, '').replace(/\*\*/g, '').trim();
+    if (!line) continue;
+    const m = line.match(/^(쓸 것|넣을 근거|예시 문장|예시)\s*[:：]\s*(.+)$/);
+    out.push(m ? { label: m[1], text: m[2].trim() } : { label: null, text: line });
+  }
+  return out;
+}
+
 export function draftPreview(d: Pick<ParsedDraft, 'sections'>): { heading: string; text: string; truncated: boolean } {
   const s = d.sections[0];
   if (!s) return { heading: '', text: '', truncated: false };
