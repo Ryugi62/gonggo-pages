@@ -17,9 +17,10 @@ describe('§42 산출물', () => {
     expect(h).toMatch(/<a class="cta" href="#[a-z]+"[^>]*data-pf-template[^>]*>작성 양식 복사하기<\/a>/);
   });
   it('AC-185 웹은 토스 3D 이모지 없음', () => {
+    // 세 문 통일 U2: 첫 화면은 3D 1개가 명세(화면당 그래픽 1개)라 이 시험 대상에서 뺐다
     // 홈의 추천·팀 문(§50 start-door 줄)은 문 그림이라 예외 — 그 밖 자리엔 없다
     const noDoor = (h: string) => h.replace(/<section class="rows start-door"[\s\S]*?<\/section>/, '');
-    for (const p of ['dist/portfolio/index.html', 'dist/portfolio/university/index.html', 'dist/index.html']) expect(noDoor(read(p))).not.toContain('static.toss.im');
+    for (const p of ['dist/portfolio/index.html', 'dist/portfolio/university/index.html']) expect(noDoor(read(p))).not.toContain('static.toss.im');
   });
 });
 describe('§42 AC-184 상세', () => {

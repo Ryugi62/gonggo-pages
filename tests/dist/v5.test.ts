@@ -71,7 +71,7 @@ describe('§52 AC-263·264 팀 조건·아이디어 한 줄', () => {
 
 describe('§52 AC-266 문과·상경 빠른 조건', () => {
   it('홈에 링크 1행(세 문 통일 U3: /start/ 질문 화면에서는 뺐다 — 화면엔 목적 하나)', () => {
-    const s = page('/');
+    const s = page('/find/');   // 세 문 통일 U2: 옛 홈 행은 /find/로
     expect(s).toContain('href="/start/picks/?mode=liberal"');
     expect(s).toContain('기업·공공기관이 여는');
     expect(page('/start/')).not.toContain('href="/start/picks/?mode=liberal"');

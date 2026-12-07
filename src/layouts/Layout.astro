@@ -24,8 +24,12 @@ interface Props {
   legal?: boolean;
   /** §44 AC-197 — 꼬리말 없는 작업 화면(필터): 고르는 칩과 하단 CTA 사이에 면책 글이 끼지 않게 */
   bare?: boolean;
+  /** 세 문 통일 U2 — 첫 화면 머리줄: 오른쪽 「내 정보」 하나(HEADER_ICON), 로고는 링크가 아니다(누를 것 ≤3) */
+  headerAction?: { href: string; label: string };
+  /** 하단 고정 주 버튼 아래 글자 링크 하나(첫 화면) */
+  bottomLink?: { href: string; label: string };
 }
-const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink } = Astro.props;
 // SPEC §43 AC-191 — 하단 CTA가 이미 /check/이거나 /check/ 자신이면 상단 같은 입구를 숨긴다(같은 곳 입구 2개 금지)
 const showCheckLink = !path.startsWith('/check/'); // §46 AC-208 — 상단 링크는 /check/ 자신 말고 모든 화면에 같은 자리(화면마다 있다 없다 하지 않게)
 const canonical = new URL(path, origin ?? Astro.site).href;
@@ -59,11 +63,14 @@ const ogImage = new URL('/og.png', Astro.site).href;
     : <script is:inline>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>}
   {analytics && !IS_AWS && <script is:inline defer src="/_vercel/insights/script.js"></script>}
 </head>
-<body class={`${bottomCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}`.trim()}>
+<body class={`${bottomCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}${bottomLink ? ' has-link' : ''}`.trim()}>
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}><span class="dot" aria-hidden="true"></span>{SITE_NAME}</a>
-      {showCheckLink && !bare && <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>}
+      {headerAction
+        ? <span class="brand"><span class="dot" aria-hidden="true"></span>{SITE_NAME}</span>
+        : <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}><span class="dot" aria-hidden="true"></span>{SITE_NAME}</a>}
+      {headerAction && <nav aria-label="주요 메뉴"><a href={headerAction.href}>{headerAction.label}</a></nav>}
+      {!headerAction && showCheckLink && !bare && <nav aria-label="주요 메뉴"><a href="/check/">내가 낼 수 있나요?</a></nav>}
     </div>
   </header>
   <main class="wrap">
@@ -81,6 +88,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <div class={`cta-bar${bottomCta.note ? ' has-note' : ''}`}>
       {bottomCta.note && <p class="pc-note small">{bottomCta.note}</p>}
       <a class="cta" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
+      {bottomLink && <a class="cta-link" href={bottomLink.href}>{bottomLink.label}</a>}
     </div>
   )}
   <button type="button" class="to-top" aria-label="맨 위로" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -102,6 +110,9 @@ const ogImage = new URL('/og.png', Astro.site).href;
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
   body.has-cta { padding-bottom: 92px; }
+  body.has-link { padding-bottom: 148px; }
+  .cta-link { display: flex; justify-content: center; align-items: center; min-height: 44px; max-width: 680px; margin: 4px auto 0; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
+  body:has(.cta-link) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
   a { color: var(--brand-text); }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
   .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -223,6 +234,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     .row:hover .go { transform: translateX(4px); }
     .btn.secondary:hover { filter: brightness(0.96); }
     .cta:hover { filter: brightness(0.92); }
+    .cta-link:hover { color: var(--text); text-decoration: underline; }
     .to-top:hover { background: var(--card); }
     .chip:hover { filter: brightness(0.95); }
   }

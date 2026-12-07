@@ -38,14 +38,15 @@ describe('§55 G1·G3 웹 → 앱 준비 틀 공고별 링크', () => {
 
 describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () => {
   const home = read('src/pages/index.astro');
-  it('홈 하단 고정 CTA = /start/ 「나한테 맞는 공고 3개 받기」(한 화면 한 주 행동)', () => {
-    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: PICKS_ENTRY_LABEL \}\}/); // 6회차: core 한 말
+  const find = read('src/pages/find/index.astro');
+  it('홈 하단 고정 CTA = /start/ core 첫 화면 주 버튼(한 화면 한 주 행동) — U2 세 문 통일: 글자는 SCREEN_COPY.home.cta', () => {
+    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: HOME\.cta! \}\}/);
   });
   it('같은 행동 두 번 금지 — 홈 본문에 /start/ 행이 CTA와 겹치지 않는다 · 가격 암시(커피 한 잔) 0', () => {
     expect(home).not.toContain('<a class="row" href="/start/">');
     expect(home).not.toContain('커피 한 잔');
   });
-  it('마감 임박 목록은 본문 행으로 그대로 이어진다(옛 CTA 목적지)', () => { expect(home).toContain("href=\"/c/contest/?d=7\""); });
+  it('마감 임박 목록은 본문 행으로 그대로 이어진다(옛 CTA 목적지)', () => { expect(find).toContain("href=\"/c/contest/?d=7\""); });
 });
 
 describe('§55 G4 색 토큰 한 곳 — core cssVariables', () => {
@@ -103,7 +104,7 @@ describe('§55 2회차 — 검수 1회차(68·65·77) 공통 지적', () => {
     expect(s).not.toContain('AI용으로 복사하기');
   });
   it('홈 첫 화면은 마감 임박 목록이 먼저 — 다른 길(문과 빠른 조건·팀원)은 목록 뒤(r1·r2: 같은 과업 두 입구)', () => {
-    const home = read('src/pages/index.astro');
+    const home = read('src/pages/find/index.astro');   // U2: 옛 첫 화면 목록은 /find/로 옮겼다
     expect(home.indexOf('id="soon-h"')).toBeLessThan(home.indexOf('start-door'));
   });
   it('앱 문 글자는 core ctaHome 「토스 앱에서 공고콕 열기」 한 가지(r3)', () => {
@@ -195,7 +196,7 @@ describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
     expect(s).not.toContain('id="auto-hint"');
   });
   it('추천 입구 = core PICKS_ENTRY_LABEL · 잠김 힌트는 도착 화면 그대로(구독하면 열린다) · 추천 카드 「잠긴」 말 0', () => {
-    expect(read('src/pages/index.astro')).toContain('PICKS_ENTRY_LABEL');
+    expect(read('src/pages/index.astro')).toContain('SCREEN_COPY.home');   // U2: 입구 글자 = core 첫 화면 주 버튼
     expect(read('src/components/StartFrame.astro')).toContain('토스 앱에서 구독하면 이 공고 준비 틀이 바로 열려요');
     expect(read('src/components/StartPicks.astro')).not.toContain("'잠긴 틀 보기'");
   });

@@ -52,6 +52,7 @@ export function sitePaths(): string[] {
   return [
     '/',
     '/check/',
+    '/find/', // 세 문 통일 U2 — 첫 화면에서 옮겨 온 대회 찾기(마감 임박 목록·분류)
     '/start/', // SPEC v1.0 — 맞춤 추천 입구(추천·준비 틀 화면은 noindex)
     '/team/', // SPEC §51 — 팀원 찾기(내 프로필 /team/me/ 는 noindex)
     portfolioPath(),

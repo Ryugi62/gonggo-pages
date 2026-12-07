@@ -23,8 +23,8 @@ describe('AC-131 기준일 = 빌드 날', () => {
       for (const d of rowDays(read(f))) expect(d >= T, `${f} ${d}`).toBe(true);
     }
   });
-  it('홈: 마감 임박 여유 행(7일×12, 앞 10만 남기는 cap), 총수 속성, 주별 칩은 접힘 안에 DOM 유지', () => {
-    const h = read('dist/index.html');
+  it('찾기(옛 홈): 마감 임박 여유 행(7일×12, 앞 10만 남기는 cap), 총수 속성, 주별 칩은 접힘 안에 DOM 유지', () => {
+    const h = read('dist/find/index.html');   // 세 문 통일 U2: 옛 홈 목록은 /find/로
     const soonRows = h.match(/<li data-row-deadline="([\d-]+)" data-group="soon"/g) ?? [];
     expect(soonRows.length).toBeGreaterThanOrEqual(40);
     expect(soonRows.length).toBeLessThanOrEqual(84);

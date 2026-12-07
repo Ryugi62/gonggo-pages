@@ -24,7 +24,7 @@ describe('§47 목록 머리', () => {
   it('AC-221 목록·홈에 /check/ 하단 CTA 없음, 홈 CTA는 마감 임박 모두 보기', () => {
     expect(list).not.toMatch(/class="cta[^"]*"[^>]*href="\/check\/"/);
     expect(read('dist/t/student/index.html')).not.toMatch(/<a class="cta[^"]*" href="\/check\/"/);
-    expect(home).toContain('마감 임박 공모전 모두 보기');
+    expect(read('dist/find/index.html')).toContain('마감 임박 공모전 모두 보기');   // 세 문 통일 U2: 옛 홈 목록은 /find/
     expect(home).not.toContain('<b>마감 임박 전체 보기</b>');
   });
 });
@@ -64,10 +64,11 @@ describe('§48 산출물', () => {
   });
   it('AC-223 필터 위치 줄 없음', () => { expect(filter).not.toContain('<nav class="crumb"'); });
   it('AC-224 → §55 T1: 홈 고정 CTA = 추천(/start/), 마감 임박 전체 목록은 목록 아래 행', () => {
-    expect(home).toMatch(/<a class="cta" href="\/start\/">나한테 맞는 공고 3개 받기<\/a>/);
-    expect(home).toMatch(/<a class="row" href="\/c\/contest\/\?d=7">/);
-    expect(home).toContain('마감 임박 공모전</h2>');
-    const soon = [...home.matchAll(/<li data-row-deadline="[^"]*" data-group="soon"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    expect(home).toMatch(/<a class="cta" href="\/start\/">나한테 맞는 대회 보기<\/a>/);   // 세 문 통일 U2: core home.cta
+    const find = read('dist/find/index.html');
+    expect(find).toMatch(/<a class="row" href="\/c\/contest\/\?d=7">/);
+    expect(find).toContain('마감 임박 공모전</h2>');
+    const soon = [...find.matchAll(/<li data-row-deadline="[^"]*" data-group="soon"[\s\S]*?<\/li>/g)].map((m) => m[0]);
     expect(soon.length).toBeGreaterThan(0);
     expect(soon.every((r) => r.includes('공모전 ·'))).toBe(true);
   });

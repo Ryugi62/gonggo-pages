@@ -41,7 +41,7 @@ describe('화면 소스', () => {
   it('/start/ 첫 단계와 홈에 빠른 조건 행(LIBERAL_ARTS 문안)', () => {
     // 세 문 통일 U3: 질문 화면에서는 빠른 조건 행을 뺀다(화면엔 목적 하나). 홈 행은 U2에서 판정
     expect(readFileSync('src/components/StartConditions.astro', 'utf8')).not.toContain('LIBERAL_QUICK_HREF');
-    expect(readFileSync('src/pages/index.astro', 'utf8')).toContain('LIBERAL_QUICK_HREF');
+    expect(readFileSync('src/pages/find/index.astro', 'utf8')).toContain('LIBERAL_QUICK_HREF');
   });
   it('추천 화면은 빠른 조건이면 liberalArts 옵션으로 추천하고 조건 줄에 문과·상경', () => {
     const s = readFileSync('src/components/StartPicks.astro', 'utf8');
@@ -65,8 +65,7 @@ describe('검수 r1·r2 — 빠른 조건 줄', () => {
 describe('검수 r1 — 작은 정리', () => {
   it('무료 틀 시트 「무료 틀 쓰기」는 채운 파랑 주 버튼', () => {
     const s = readFileSync('src/components/StartPicks.astro', 'utf8');
-    expect(s).not.toContain('btn secondary fs-yes');
-    expect(s).toMatch(/\.fs-yes \{[^}]*background: var\(--btn\)[^}]*color: var\(--on-brand\)/);
+    expect(s).not.toContain('fs-yes');   // U3b: 무료 확인 시트를 없앴다
   });
   it('등록하기가 꺼진 이유를 한 줄로', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain('id="save-hint"'); });
   it('후보 카드 이유 줄은 칩과 겹치지 않게 한 줄로 합친다', () => { expect(readFileSync('src/components/TeamHub.astro', 'utf8')).toContain("whys.join(' · ')"); });
@@ -83,7 +82,7 @@ describe('2회차 r1 — 약속 문장·자격 줄', () => {
     expect(tidyQuote('모집 대상 및 인원 - 대학생')).toBe('대학생');
   });
   it('홈·시작 화면 행이 넓힌 문장을 쓴다', () => {
-    expect(readFileSync('src/pages/index.astro', 'utf8')).toContain('LIBERAL_SUB_SHOWN');
+    expect(readFileSync('src/pages/find/index.astro', 'utf8')).toContain('LIBERAL_SUB_SHOWN');
     expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('tidyQuote');
   });
 });
@@ -92,8 +91,7 @@ describe('5회차 — 추천 카드 한 장 = 행동 1개, 아랫줄은 두 행'
   const s = readFileSync('src/components/StartPicks.astro', 'utf8');
   it('카드에 후기 링크를 두지 않는다(틀 화면 맨 끝 한 줄로만)', () => { expect(s).not.toContain('수상 후기 틀'); expect(s).not.toContain("className = 'rv'"); });
   it('준비 부담 줄 / 행동 줄 두 행(390폭에서 줄바꿈 0)', () => {
-    expect(s).toMatch(/\.pick \.pfoot \{[^}]*flex-direction: column/);
-    expect(s).toMatch(/\.pick \.frame \{[^}]*white-space: nowrap/);
+    expect(s).toMatch(/\.cards \{[^}]*scroll-snap-type: x mandatory/);   // U3b: 카드 1장씩 옆으로 넘김, 행동은 하단 고정 한 개
   });
 });
 

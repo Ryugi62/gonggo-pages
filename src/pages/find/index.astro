@@ -1,0 +1,68 @@
+---
+// 세 문 통일 U2 — 옛 첫 화면(마감 임박 목록·분류·태그·주별·팀원·포트폴리오·토스 링크)이 옮겨 온 「대회 찾기」(명세 §7, 검색칸·칩·정렬은 U5가 얹는다).
+// 주소(/c/·/t/·/w/·/week/·/team/·/portfolio/)는 그대로고, 첫 화면에서 빠진 내부 링크는 여기와 첫 화면 푸터 접힘 두 곳이 받는다.
+import { LIBERAL_ARTS } from '../../application/startFlow.ts';
+import { LIBERAL_QUICK_HREF, LIBERAL_SUB_SHOWN } from '../../application/quickStart.ts';
+import Layout from '../../layouts/Layout.astro';
+import { SCREEN_COPY } from '@gonggokok/core';
+import ListingList from '../../components/ListingList.astro';
+import TossMiniappLink from '../../components/TossMiniappLink.astro';
+import Chevron from '../../components/Chevron.astro';
+import { index, listings, categories, tags, today } from '../../adapters/site/data.ts';
+import { deadlineTimeOf } from '../../domain/freshness.ts';
+import { isGeneralAudience } from '../../domain/listingQuality.ts';
+import { SITE_NAME } from '../../infrastructure/config.ts';
+
+const FIND = SCREEN_COPY.find;
+// 마감 임박 = 앞 10행만 보이게 하되, 오늘부터 7일 동안 날짜마다 12행씩 여유로 싣는다 — 빌드 뒤 날이 지나면 지난 행을 걷고 다음 날 행이 올라온다(DAY_SCRIPT data-cap, 하루에 37건이 끝나는 날도 있어 앞 40행만으로는 3일을 못 버틴다)
+const soonDays = new Set(Array.from({ length: 7 }, (_, i) => new Date(Date.parse(`${today}T12:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10)));
+const perDay = new Map<string, number>();
+const soon = index.sorted.filter((l) => l.deadline && soonDays.has(l.deadline) && l.category === '공모전' && isGeneralAudience(l) && (perDay.set(l.deadline, (perDay.get(l.deadline) ?? 0) + 1), perDay.get(l.deadline)! <= 12));
+const hist: Record<string, number> = {};
+for (const l of listings) if (l.deadline) { const k = `${l.deadline}${deadlineTimeOf(l.deadlineTime) ? ` ${deadlineTimeOf(l.deadlineTime)}` : ''}`; hist[k] = (hist[k] ?? 0) + 1; } // 날짜(+시각)별 수 — DAY_SCRIPT가 오늘 지난 만큼 뺀다
+const title = `${FIND.title} — ${SITE_NAME} 공모전·해커톤·지원사업 자격·마감·상금 정리`;
+const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 나이·학생·지역만 고르면 낼 수 있는 공고를 골라 드려요.`;
+const site = Astro.site!.href.replace(/\/$/, '');
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: FIND.title, url: `${site}/find/`, inLanguage: 'ko-KR' }];
+---
+<Layout title={title} description={description} path="/find/" jsonLd={jsonLd}>
+  <h1 style="margin-top:0">{FIND.title}</h1>
+  <section style="margin-top:8px">
+    <p class="sub" style="margin:0">지금 접수 중인 공고</p>
+    <div class="big"><span data-hist={JSON.stringify(hist)} data-total={String(listings.length)}>{String(listings.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>건</div>
+  </section>
+
+  <section aria-labelledby="soon-h" style="margin-top:24px">
+    <h2 id="soon-h">마감 임박 공모전</h2>
+    <ListingList items={soon} group="soon" cap={5} />
+    <div class="rows"><a class="row" href="/c/contest/?d=7"><span class="rt"><b>마감 임박 공모전 모두 보기</b><span>7일 안에 마감하는 공모전</span></span><Chevron /></a></div>
+  </section>
+
+  <section class="rows start-door" aria-label="맞춤 추천">
+    <a class="row" href={LIBERAL_QUICK_HREF}><img class="ic" src="https://static.toss.im/3d-emojis/u1F393.png" alt="" width="40" height="40" /><span class="rt"><b>{LIBERAL_ARTS.label} 빠른 조건</b><span>{LIBERAL_SUB_SHOWN}</span></span><Chevron /></a>
+    <a class="row" href="/team/"><img class="ic" src="https://static.toss.im/3d-emojis/u1F91D.png" alt="" width="40" height="40" /><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
+  </section>
+
+  <section class="rows" aria-label="포트폴리오 준비">
+    <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
+  </section>
+
+  <section class="rows door" aria-label="토스 앱"><TossMiniappLink /></section>
+
+  <section>
+    <h2>분류별로 보기</h2>
+    <div class="rows" style="margin-top:8px">
+      {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
+      {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 공고</span></span><Chevron /></a>}
+    </div>
+  </section>
+
+  <section>
+    <h2>누구를 위한 공고인가요</h2>
+    <ul class="chips">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
+  </section>
+
+  <section class="rows">
+    <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 공고와 마감 주별 목록이 있어요</span></span><Chevron /></a>
+  </section>
+</Layout>

@@ -67,8 +67,8 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
     expect(h).toMatch(/li\[data-top\] \.row\{border-top:0\}/);
     expect(h).toMatch(/h2\s?\+\s?\.rows/);
   });
-  it('홈(§37 AC-161): 마감 임박 5행+전체 보기, 숫자 없는 분류·대상, 캘린더·주별 칩은 /week/로', () => {
-    const h = read('dist/index.html');
+  it('찾기(옛 홈, §37 AC-161): 마감 임박 5행+전체 보기, 숫자 없는 분류·대상, 캘린더·주별 칩은 /week/로', () => {
+    const h = read('dist/find/index.html');   // 세 문 통일 U2
     expect(h).toContain('마감 임박 공모전 모두 보기'); // §47 AC-221 하단 CTA
     expect(h).toContain('data-cap="5"');
     expect(h).not.toContain('구독 주소');

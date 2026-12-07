@@ -29,7 +29,7 @@ describe('U3 질문 3개 — core 한 벌', () => {
     const s = cond();
     expect(s).toContain("'gk_intake'");
     expect(s).toContain('intakeToConditions(');
-    const c = intakeToConditions({ situation: 'student', interest: 'it', business: 'none' });
+    const c = intakeToConditions({ situation: 'student', interest: 'it', goal: 'prize' });
     const legacy = { status: c.status, field: c.field, goals: c.goals, hours: c.hoursPerWeek, mode: c.mode, region: '', age: '' };
     expect(answersToConditions(legacy)).toEqual(c);
   });
