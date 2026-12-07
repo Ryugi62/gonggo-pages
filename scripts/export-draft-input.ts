@@ -12,8 +12,11 @@ const prep = JSON.parse(readFileSync('data/prep.json', 'utf8'));
 const today = buildDay();
 const allListings = readListings(LISTINGS_PATH).listings;
 import { findForbidden } from '../src/domain/privacy.ts';
+import { extendKitFromOriginals } from './criteria-originals.ts';
 
-const pool = attachKit(buildPool(allListings, prep as never, today), kit as never);
+// 잘린 평가 인용(kit.json은 ≤300자 …)은 이미 가진 원문(.cache/orig)으로 다시 읽는다 — 서버 입력에만 쓰고 kit.json은 그대로
+const ext = extendKitFromOriginals(attachKit(buildPool(allListings, prep as never, today), kit as never));
+const pool = ext.listings;
 const out: Record<string, unknown> = {};
 let usable = 0, forbidden = 0, notWriting = 0;
 for (const l of pool) {
@@ -35,4 +38,4 @@ const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }
 mkdirSync('deploy/api/data', { recursive: true });
 writeFileSync('deploy/api/data/draft-input.json', text + '\n');
-console.log(`draft-input: ${pool.length}건 · 초안 가능 ${usable} · 준비 틀만(급부 지원 not_writing) ${notWriting} · AI 금지 ${forbidden} · ${(statSync('deploy/api/data/draft-input.json').size / 1024).toFixed(0)}KB`);
+console.log(`draft-input: ${pool.length}건 · 원문 재판독 ${ext.count}건 · 초안 가능 ${usable} · 준비 틀만(급부 지원 not_writing) ${notWriting} · AI 금지 ${forbidden} · ${(statSync('deploy/api/data/draft-input.json').size / 1024).toFixed(0)}KB`);

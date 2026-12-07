@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { buildPrepSources } from '../src/application/prepSources.ts';
 import { buildPool, encodePool, decodePool, toCoreListing, pickCard, START_STEPS, answersToConditions, canAdvance, frameSourceLabel, NO_GHOSTWRITING, recommend, buildPrepFrame, hasOfficialCriteria } from '../src/application/startFlow.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
+import { criteriaConfidence } from '@gonggokok/core';
 import type { PublicListing } from '../src/domain/listing.ts';
 
 const base = (o: Partial<PublicListing> = {}): PublicListing => ({
@@ -142,7 +143,8 @@ describe.runIf(hasData)('SPEC v1.0 S2·S3 — 실데이터', () => {
     let official = 0;
     for (const l of pool) {
       const f = buildPrepFrame(l, today);
-      expect(f.source === '공식').toBe(hasOfficialCriteria(l.judging));
+      // 확신 관문(12/07): 평가 문장이 읽혀도 잘림·배점 합≠100·비항목 낱말이면 공식으로 내세우지 않는다 — 공식이면 읽히는 문장에서, 아니면 관문이 막은 것
+      expect(f.source === '공식').toBe(hasOfficialCriteria(l.judging) && criteriaConfidence(l.judging).ok);
       if (f.source === '공식') official++;
       expect(f.criteria.length).toBeGreaterThan(0);
     }

@@ -193,8 +193,8 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
 describe('4회차 r1 — 배점 안내·심사위원 사람별', () => {
   it('배점 합이 100 미만이면 평가항목 머리에 안내 한 줄(core weightCoverage)', () => {
     const f = buildPrepFrame(L({ kit: { ...KIT, criteriaQuote: 'Innovation (25 points) Technical (25 points)' } }), '2026-12-02');
-    const c = frameBoard(f, null).criteria;
-    expect(c.weightNote).toContain('50/100');
+    // 확신 관문(12/07): 배점 합이 100이 아니면 공식으로 내세우지 않는다 → 분류 기본(안내 한 줄은 합이 100인 공식에는 필요 없다)
+    expect(f.source).toBe('분류 기본');
     const g = buildPrepFrame(L({ kit: KIT }), '2026-12-02');
     expect(frameBoard(g, null).criteria.weightNote).toBeNull();
     expect(readFileSync('src/components/StartFrame.astro', 'utf8')).toContain('id="crit-weight"');
