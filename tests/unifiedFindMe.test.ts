@@ -92,6 +92,12 @@ describe('U5 상세 판정 — 내 조건이면 낼 수 있어요 + 원문 한 �
     expect(v.verdict).toBe('맞음');
     expect(v.line).toBe(SCREEN_COPY.detail.fit);
   });
+  it('안 맞음인데 원문 자격 문장이 없으면 안 맞는다고 단정하지 않고 확인해 달라고만 한다', () => {
+    const c = { ...cond, status: '예비창업' } as unknown as Conditions;
+    const v = fitView(L({ eligibilityQuote: null, constraints: { ...base.constraints, studentOnly: true, business: ['사업자'] } }), c);
+    if (v.verdict === '안 맞음') expect(v.line).toBe(SCREEN_COPY.detail.check);
+    expect(v.line).not.toContain('원문에 자격 문장 없음');
+  });
   it('원문 자격 문장이 없으면 quote는 null', () => {
     expect(fitView(L({ eligibilityQuote: null }), null).quote).toBeNull();
   });

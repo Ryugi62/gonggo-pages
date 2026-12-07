@@ -25,11 +25,13 @@ describe('U2 첫 화면 = 제목 + 주 버튼 + 글자 링크 + 머리줄 「내
     expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/'/);
     expect(home).toMatch(/bottomLink=\{\{ href: '\/find\/'/);
   });
-  it('옛 목록·분류·태그·주별·팀원·포트폴리오·토스 링크는 첫 화면 본문에서 빠지고 접힌 영역(details)에 있다', () => {
+  it('옛 목록·분류·태그·주별·포트폴리오·토스 링크는 첫 화면 높이 밖의 허브 구역(접힘 아님)에 있고, 팀원 찾기는 팀 대회 상세로 옮겼다', () => {
     expect(home).not.toContain('id="soon-h"');
     expect(home).not.toContain('<ListingList');
-    expect(home).toContain('<details');
-    for (const k of ['categories', 'tags', '/week/', '/team/', '/portfolio/']) expect(home, k).toContain(k);
+    expect(home).toContain('class="home-more"');
+    expect(home).not.toContain('<details');
+    for (const k of ['categories', 'tags', '/week/', '/portfolio/']) expect(home, k).toContain(k);
+    expect(home).not.toContain('/team/');
   });
   it('/find/가 있고 옛 목록(마감 임박)을 보인다 · 사이트맵에 들어 있다', () => {
     expect(existsSync('src/pages/find/index.astro')).toBe(true);
@@ -72,7 +74,10 @@ describe('walk 12/07 — 앞에 슬래시가 겹친 주소(//start/)로 들어�
   it('질문 화면은 pathname 앞 슬래시를 하나로 줄여 pushState 한다', () => {
     expect(read('src/components/StartConditions.astro')).toMatch(/location\.pathname\.replace\(\/\^\\\/\{2,\}\/, '\/'\)/);
   });
-  it('주 버튼이 열린 접힘 영역에 덮여 못 누르지 않는다 — 접힘이 열리면 하단 고정 바를 접는다', () => {
-    expect(read('src/pages/index.astro')).toContain('.home-more[open]');
+  it('주 버튼이 허브 행을 덮어 못 누르지 않는다 — 허브 구역이 화면에 들어오면 하단 고정 바를 접는다(IntersectionObserver)', () => {
+    const h = read('src/pages/index.astro');
+    expect(h).toContain('IntersectionObserver');
+    expect(h).toMatch(/b\.hidden=e\[0\]\.isIntersecting/);
+    expect(h).not.toContain('<details');
   });
 });

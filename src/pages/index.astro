@@ -20,30 +20,32 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <img class="home-art" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="120" height="120" />
   </section>
 
-  {/* 크롤 허브 — 첫 화면 높이(844) 밖의 접힌 영역. details 안 링크도 크롤러가 읽는다(분류·대상·주별·팀원·포트폴리오·토스 앱 주소 유지) */}
-  <details class="home-more">
-    <summary>분류별로 보기</summary>
+  {/* 크롤 허브 — 첫 화면 높이(844) 밖의 평범한 구역(접힘 아님: 접힌 안은 눌러 볼 수 없어 walk가 못 누름으로 셌다). 분류·대상·주별·포트폴리오·토스 앱 주소의 내부 링크 유지. 팀원 찾기는 팀 대회 상세로 옮겼다(의도표 6) */}
+  <section class="home-more" aria-labelledby="more-h">
+    <h2 id="more-h">분류별로 보기</h2>
     <div class="rows" style="margin-top:8px">
       <a class="row" href="/find/"><span class="rt"><b>{SCREEN_COPY.find.title}</b><span>마감 임박 공모전과 모든 분류를 한곳에서</span></span><Chevron /></a>
       {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
       {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 공고</span></span><Chevron /></a>}
       <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 공고와 마감 주별 목록이 있어요</span></span><Chevron /></a>
-      <a class="row" href="/team/"><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
       <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
     </div>
     <h2 style="margin-top:24px">누구를 위한 공고인가요</h2>
     <ul class="chips">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
     <div class="rows door" style="margin-top:16px"><TossMiniappLink /></div>
-  </details>
+  </section>
 </Layout>
+<script is:inline>
+  // 첫 화면 주 버튼(하단 고정 바)은 첫 화면에서만 — 아래 허브 행을 훑을 땐 바가 행을 덮지 않게 접는다(walk 12/07: 주 버튼에 가려 못 누름 경고 2의 원인은 접힘 안 행과 이 바였다)
+  (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.hidden=e[0].isIntersecting}).observe(m)})();
+</script>
 
 <style is:global>
   /* 첫 화면 — 머리줄 아래 첫 화면 높이를 채워 접힌 영역이 844 밖에서 시작한다(57 머리줄 + 24 여백) */
   .home-hero { margin-top: 0; min-height: calc(100vh - 81px); min-height: calc(100dvh - 81px - 148px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; }
   .home-title { margin: 0; font-size: 28px; line-height: 1.4; white-space: pre-line; }
   .home-art { display: block; width: 120px; height: 120px; }
-  .home-more { margin-top: 148px; }
-  /* 접힘을 열어 분류·태그를 훑는 동안엔 하단 고정 바가 행을 덮지 않게 접는다(walk 12/07: 못 누름 2) */
-  body:has(.home-more[open]) .cta-bar { display: none; }
+  .home-more { margin-top: 160px; }
+  .home-more h2 { margin: 0; }
   @media (min-width: 960px) { .home-title { font-size: 32px; } }
 </style>

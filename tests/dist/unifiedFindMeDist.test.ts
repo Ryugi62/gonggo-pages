@@ -47,7 +47,9 @@ describe('U5 찾기 실물', () => {
     expect((f.match(/data-group="find"/g) ?? []).length).toBe(30);
   });
   it('분류·대상·주별 내부 링크는 접힌 「분류별로 보기」에 남는다', () => {
-    expect(f).toContain('<details class="find-more">');
+    expect(f).toContain('<section class="find-more"');
+    expect(f).not.toContain('<details');
+    expect(f).toContain('id="more-btn"');
     expect(f).toContain('href="/c/contest/"');
     expect(f).toContain('href="/week/"');
   });

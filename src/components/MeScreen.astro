@@ -24,7 +24,6 @@ const SAVED = SCREEN_COPY.saved;
     <button class="btn secondary block" id="saved-retry" type="button">다시 불러오기</button>
   </div>
 </section>
-
 <div class="rows">
   <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
   <a class="row" href="/start/subscribe/"><span class="rt"><b>{ME.subRow}</b></span><Chevron /></a>
@@ -35,10 +34,20 @@ const SAVED = SCREEN_COPY.saved;
 <p class="small" id="no-ghost">{NO_GHOSTWRITING}</p>
 
 <div class="cta-bar" id="saved-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
+<script is:inline define:vars={{ key: SAVED_KEY }}>
+  // 첫 그림 전에 자리를 먼저 잡는다(스켈레톤 or 빈 꼴) — 목록이 늦게 들어와 화면이 밀리지 않게. 위 요소가 모두 그려진 뒤에 돈다
+  (function(){var n=0;try{var v=JSON.parse(localStorage.getItem(key)||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
+  if(n>0){var ul=document.getElementById('saved-list');for(var i=0;i<Math.min(n,5);i++){var li=document.createElement('li');li.className='sk-row';li.setAttribute('aria-hidden','true');ul.appendChild(li)}}
+  else{document.getElementById('saved-empty').hidden=false;document.getElementById('saved-bar').hidden=false}})();
+</script>
 
 <style is:global>
   #saved-list { margin-top: 8px; }
   #saved-list:empty { display: none; }
+  .sk-row { height: 80px; display: flex; align-items: center; border-top: 1px solid var(--line); }
+  .sk-row:first-child { border-top: 0; }
+  .sk-row::before { content: ''; flex: 1; height: 48px; border-radius: 12px; background: var(--card); animation: sk 1.2s ease-in-out infinite; }
+  @keyframes sk { 50% { opacity: .5; } }
   #saved-order { margin-top: 4px; font-size: 14px; }
   #saved-empty { padding-top: 24px; }
   details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
@@ -52,7 +61,7 @@ const SAVED = SCREEN_COPY.saved;
   import { parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
   import { decodePool, kstToday } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
-  import { dDayLabel } from '../domain/format.ts';
+  import { dDayLabel, formatDate } from '../domain/format.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const empty = () => { $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; $('saved-bar').hidden = false; };
@@ -75,7 +84,7 @@ const SAVED = SCREEN_COPY.saved;
         bd.textContent = label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
         const rt = document.createElement('span'); rt.className = 'rt';
         const b = document.createElement('b'); b.textContent = l.name;
-        const m = document.createElement('span'); m.textContent = [l.category, l.deadline ? `${l.deadline.slice(5).replace('-', '월 ')}일 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+        const m = document.createElement('span'); m.textContent = [l.category, l.deadline ? `${formatDate(l.deadline)} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
         rt.append(b, m); a.append(bd, rt); li.append(a); return li;
       }));
       $('saved-empty').hidden = true; $('saved-bar').hidden = true; $('saved-order').hidden = false;

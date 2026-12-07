@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 // SPEC §51 — 팀원 찾기 산출물(npm run build 뒤)
 const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
@@ -30,7 +30,13 @@ describe('§51 /team/ 산출물', () => {
     for (const k of ['id="consent"', 'id="del-sheet"', '받지 않아요', 'https://open.kakao.com/o/…']) expect(me).toContain(k);
     expect(me).not.toMatch(/type="(tel|email)"/);
   });
-  it('홈에 팀원 찾기 문 1행', () => { expect(page('/')).toContain('href="/team/"'); });
+  it('팀원 찾기 문은 팀 대회 상세로 옮겼다(의도표 6, U5) — 홈·찾기에는 없고 /team/ 주소·사이트맵은 그대로', () => {
+    expect(page('/')).not.toContain('href="/team/"');
+    expect(page('/find/')).not.toContain('href="/team/"');
+    expect(readFileSync('dist/sitemap.xml', 'utf8')).toContain('<loc>https://gonggo.oaksoo.com/team/</loc>');
+    const withTeam = readdirSync('dist/g').filter((d) => existsSync(`dist/g/${d}/index.html`) && readFileSync(`dist/g/${d}/index.html`, 'utf8').includes('aria-label="팀원"'));
+    expect(withTeam.length).toBeGreaterThanOrEqual(10);
+  });
   it('공고마다 앱 문(TossMiniappLink) 유지 — 상세 샘플', () => {
     const slugs = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/\/g\/([^/<]+)\//g)].map((m) => m[1]);
     expect(slugs.length).toBeGreaterThan(0);

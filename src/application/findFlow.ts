@@ -24,6 +24,8 @@ export const chipOfListing = (l: Pick<Listing, 'category'>): FindChip => (l.cate
 
 /** 한 번에 그리는 행 수 — 서버가 먼저 그리는 앞부분과 스크롤로 이어 붙이는 단위가 같다 */
 export const FIND_PAGE = 30;
+/** 스크롤로 저절로 이어 붙이는 행 수 한계 — 그 뒤는 「더 보기」 버튼 */
+export const FIND_AUTO = 90;
 /** 순서 토글의 현재 상태 한 줄 — 앞의 것은 core(saved.order)와 같은 글자. 「최신순」은 데이터에 등록일이 없어(실측 0/4,047) 마감 먼 순으로 대신한다 */
 export const FIND_SORT_LINE: Readonly<Record<FindSort, string>> = { soon: SCREEN_COPY.saved.order!, late: '마감이 먼 순서예요' };
 

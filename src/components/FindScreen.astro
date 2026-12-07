@@ -33,16 +33,18 @@ const first = index.sorted.slice(0, FIND_PAGE);
   <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
 </section>
 
-{/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 접힌 영역(첫 화면 높이 밖). 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}
-<details class="find-more">
-  <summary>분류별로 보기<Chevron /></summary>
+<button type="button" class="btn secondary block" id="more-btn" hidden>더 보기</button>
+
+{/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 구역(목록 아래). 접힘으로 두면 눌러 볼 수 없는 링크가 되어 평범한 구역으로 둔다. 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}
+<section class="find-more" aria-labelledby="cat-h">
+  <h2 id="cat-h">분류별로 보기</h2>
   <div class="rows" style="margin-top:8px">
     {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
     {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 공고</span></span><Chevron /></a>}
     <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 공고와 마감 주별 목록이 있어요</span></span><Chevron /></a>
   </div>
   <ul class="chips" style="margin-top:16px">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
-</details>
+</section>
 
 <style is:global>
   .find-search { margin-top: 16px; }
@@ -53,17 +55,20 @@ const first = index.sorted.slice(0, FIND_PAGE);
   .find-chips .chip.on { background: var(--btn); color: var(--on-brand); }
   .find-count { margin-top: 16px; font-size: 14px; }
   #list-wrap > .rel { margin-top: 8px; }
-  #list-wrap .row .rt span.fit { color: var(--brand-text); font-weight: 600; }
+  #list-wrap .row .rt span.fit { display: inline; margin: 0; color: var(--brand-text); font-weight: 600; }
   #sentinel { height: 1px; }
+  #more-btn { margin-top: 16px; }
+  #more-btn[hidden] { display: none; }
   .find-more { margin-top: 32px; }
+  .find-more h2 { margin: 0; }
   body:has(#empty-bar:not([hidden])) { padding-bottom: 92px; }
 </style>
 
 <script>
-  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, findRows, isFit, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
-  import { dDayLabel } from '../domain/format.ts';
+  import { dDayLabel, formatDate } from '../domain/format.ts';
 
   const KEY = 'gk_find';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -96,9 +101,9 @@ const first = index.sorted.slice(0, FIND_PAGE);
     const rt = document.createElement('span'); rt.className = 'rt';
     const b = document.createElement('b'); b.textContent = l.name;
     const m = document.createElement('span');
-    m.textContent = [l.category, l.deadline ? `${l.deadline.slice(5).replace('-', '월 ')}일 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+    m.textContent = [l.category, l.deadline ? `${formatDate(l.deadline)} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+    if (cond && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; m.append(f); }   // 같은 줄 끝에 붙여 행 높이가 안 바뀐다
     rt.append(b, m);
-    if (cond && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = FIND_COPY.mine!; rt.append(f); }
     a.append(bd, rt); li.append(a); return li;
   }
 
@@ -114,13 +119,17 @@ const first = index.sorted.slice(0, FIND_PAGE);
     const ul = document.createElement('ul'); ul.className = 'rel rows'; ul.dataset.rows = 'find';
     ul.append(...result.slice(0, st.shown).map(rowOf));
     $('list-wrap').replaceChildren(ul);
+    syncMore();
   }
 
+  // 스크롤로 자동 이어 붙이는 건 FIND_AUTO행까지 — 그 뒤는 「더 보기」 버튼(끝없이 늘면 아래 꼬리말·분류 링크에 영영 닿지 못한다)
+  const syncMore = () => { $('more-btn').hidden = !(pool && st.shown < result.length && st.shown >= FIND_AUTO); };
   function more() {
     if (!pool || st.shown >= result.length) return;
     const ul = $('list-wrap').querySelector('ul')!;
     const from = ul.children.length; st.shown = Math.min(from + FIND_PAGE, result.length);
     ul.append(...result.slice(from, st.shown).map(rowOf));
+    syncMore();
   }
 
   const apply = () => { st.shown = FIND_PAGE; paint(); save(); };
@@ -137,12 +146,13 @@ const first = index.sorted.slice(0, FIND_PAGE);
     const y = restore();
     paint();
     if (y !== null && y > 0) window.scrollTo(0, y);
-    if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }
+    if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && st.shown < FIND_AUTO) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }
   }
 
   $<HTMLInputElement>('q').addEventListener('input', (e) => { st.text = (e.target as HTMLInputElement).value; if (pool) apply(); });
   document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => c.addEventListener('click', () => { st.chip = c.dataset.chip as FindChip; if (pool) apply(); }));
   $('sort').addEventListener('click', () => { st.sort = st.sort === 'soon' ? 'late' : 'soon'; if (pool) apply(); });
+  $('more-btn').addEventListener('click', () => { more(); save(); });
   $('retry').addEventListener('click', () => void load());
   window.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(save); }, { passive: true });
   window.addEventListener('pagehide', save);
