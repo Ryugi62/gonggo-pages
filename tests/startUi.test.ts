@@ -21,10 +21,8 @@ describe('§50 화면 소스 규칙', () => {
 });
 
 describe('§50 검수 2회차 반영 규칙', () => {
-  it('지역은 기본 select가 아니라 칩(선택지와 같은 결)', () => {
-    const s = src('StartConditions.astro');
-    expect(s).not.toContain('<select id="region"');
-    expect(s).toContain('name="region"');
+  it('질문 화면에 기본 select 없음(세 문 통일 U3: 지역은 묻지 않는다)', () => {
+    expect(src('StartConditions.astro')).not.toContain('<select');
   });
   it('카드 버튼은 「이 공고 틀 보기」 — 무료는 1개뿐이라 3장 모두 「무료」라 쓰지 않고 위쪽 한 줄에만(7회차 r20)', () => {
     expect(src('StartPicks.astro')).toContain("'이 공고 틀 보기'");
@@ -66,7 +64,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('하단 고정 바는 단색 + 위 1px 선(비침 없음)', () => {
     expect(src('StartFrame.astro')).toMatch(/\.cta-bar\.frame-bar[^{]*\{[^}]*background: var\(--bg\);[^}]*border-top: 1px solid var\(--line\)/);
     expect(src('StartPicks.astro')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\)/);
-    expect(src('StartConditions.astro')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\)/);
+    // 세 문 통일 U3: 질문 화면은 고르면 바로 넘어가 하단 바가 없다(tests/unifiedStart.test.ts)
   });
   it('틀 첫 화면: 사용법은 파란 상자 없이 보조 글자, 원문 보기는 배지 줄', () => {
     const s = src('StartFrame.astro');
@@ -74,11 +72,8 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
     expect(s).not.toMatch(/\.howto \{[^}]*background/);
     expect(s).toMatch(/class="badge-line"[^>]*><span class="src-badge"[^>]*><\/span><a class="orig"/);
   });
-  it('선택 표시 통일: 지역 칩도 연파랑 채움만(테두리 없음), 「무관」 대신 「상관없음」', () => {
-    const s = src('StartConditions.astro');
-    expect(s).toMatch(/\.rchip input:checked \+ span \{[^}]*background: var\(--brand-weak\)/);
-    expect(s).not.toMatch(/\.rchip input:checked \+ span \{[^}]*box-shadow/);
-    expect(s).toContain("f === '무관' ? '상관없음' : f");
+  it('선택 표시: 고른 줄은 연파랑 채움(세 문 통일 U3 — 「무관」은 core 선택지 「아직 모르겠어요」)', () => {
+    expect(src('StartConditions.astro')).toMatch(/\.opt:has\(input:checked\) \{[^}]*background: var\(--brand-weak\)/);
   });
   it('「추천으로」는 추천에서 왔으면 뒤로, 잠김→연 틀에서 왔으면 기록을 바꿔 이동', () => {
     expect(src('StartFrame.astro')).toContain('location.replace(picksHref)');
@@ -105,9 +100,8 @@ describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
 describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
   const cond = () => readFileSync('src/components/StartConditions.astro', 'utf8');
   const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
-  it('조건 5/5: 지역 칩은 접힌 한 줄(details) 안 — 첫 화면 컨트롤 ≤8', () => {
-    expect(cond()).toMatch(/<details class="regions"[^>]*>[\s\S]*<summary/);
-    expect(cond()).toContain('name="region"');
+  it('질문 화면 컨트롤 ≤8(세 문 통일 U3: 한 질문 선택지 ≤5 + 뒤로)', () => {
+    expect(cond()).toContain('INTAKE_QUESTIONS.map');
   });
   it('추천 카드: 위쪽 줄에 상금이 있으면 「상금 최고」 이유 줄은 빼고, 주최는 위쪽 줄로 합친다', () => {
     expect(picks()).toContain("!(r.listing.prize && s.startsWith('상금 최고'))");

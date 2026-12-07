@@ -8,16 +8,16 @@ const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
 
 describe('§50 AC-240 /start/ 내 조건', () => {
   const s = page('/start/');
-  it('질문 5단계가 한 화면씩(첫 단계만 보임)', () => {
-    expect((s.match(/class="step"/g) ?? []).length).toBe(5);
-    expect((s.match(/data-step="[a-z]+" hidden/g) ?? []).length).toBe(4);
+  it('질문 3개가 한 화면씩(첫 질문만 보임) — 세 문 통일 U3', () => {
+    expect((s.match(/class="step"/g) ?? []).length).toBe(3);
+    expect((s.match(/data-step="[a-z]+" hidden/g) ?? []).length).toBe(2);
   });
   it('선택지 표시는 24px 보이는 입력(투명 입력으로 덮지 않는다 — 실제 조작 막힘 「켜진 버튼 흐림」)', () => {
     expect(s).toMatch(/\.opt(?:\[[^\]]*\])? input(?:\[[^\]]*\])?\{[^}]*appearance:none[^}]*width:24px/);
     expect(s).not.toMatch(/\.opt(?:\[[^\]]*\])? input(?:\[[^\]]*\])?\{[^}]*opacity:0/);
   });
-  it('하단 고정 「다음」 1개, 답은 기기에만 안내', () => {
-    expect((s.match(/id="next"/g) ?? []).length).toBe(1);
+  it('「다음」 버튼 0(고르면 바로 다음), 답은 기기에만 안내', () => {
+    expect((s.match(/id="next"/g) ?? []).length).toBe(0);
     expect(s).toContain('이 기기에만 저장돼요');
   });
 });

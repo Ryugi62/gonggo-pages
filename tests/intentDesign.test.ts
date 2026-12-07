@@ -182,19 +182,17 @@ describe('§55 4회차 — 검수 4회차 r2', () => {
 });
 
 describe('§55 5회차 — 검수 4회차 r1·r3', () => {
-  it('라디오 한 묶음 질문(전공 계열·주당 시간)은 고르면 바로 다음 — 상황(나이 칸)·목표(여러 개)·마지막(지역)은 그대로', async () => {
-    const { AUTO_ADVANCE_STEPS } = await import('../src/application/startFlow.ts');
-    expect([...AUTO_ADVANCE_STEPS].sort()).toEqual(['field', 'hours']);
+  it('세 문 통일 U3: 질문 3개 모두 고르면 바로 다음(5회차의 두 질문만 → 전부)', () => {
     const s = read('src/components/StartConditions.astro');
-    expect(s).toMatch(/AUTO_ADVANCE_STEPS\.has\(step\)\) setTimeout/);
+    expect(s).toMatch(/setTimeout\(advance, AUTO_ADVANCE_MS, step\)/);
   });
 });
 
 describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
-  it('자동 넘김 질문은 안 골랐을 때 「다음」 대신 안내 한 줄', () => {
+  it('세 문 통일 U3: 질문 화면에 꺼진 「다음」·안내 줄 없음(고르면 바로 넘어감)', () => {
     const s = read('src/components/StartConditions.astro');
-    expect(s).toContain('id="auto-hint"');
-    expect(s).toMatch(/btn\.hidden = auto; \$\('auto-hint'\)\.hidden = !auto;/);
+    expect(s).not.toContain('id="next"');
+    expect(s).not.toContain('id="auto-hint"');
   });
   it('추천 입구 = core PICKS_ENTRY_LABEL · 잠김 힌트는 도착 화면 그대로(구독하면 열린다) · 추천 카드 「잠긴」 말 0', () => {
     expect(read('src/pages/index.astro')).toContain('PICKS_ENTRY_LABEL');

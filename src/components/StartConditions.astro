@@ -1,203 +1,99 @@
 ---
-// SPEC v1.0 AC-40 — 내 조건: 한 화면 한 질문(5단계), 하단 고정 「다음」, 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만.
-import { START_STEPS, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS, LIBERAL_ARTS } from '../application/startFlow.ts';
-import { LIBERAL_QUICK_HREF, LIBERAL_SUB_SHOWN } from '../application/quickStart.ts';
-const FIELD_SUB: Record<string, string> = { '인문·사회': '문학·정책·교육·관광', 상경: '창업·금융·마케팅', 이공: '개발·AI·환경·안전', 예체능: '디자인·영상·음악·미술', 무관: '어떤 주제든 볼게요' };
-const STATUS_SUB: Record<string, string> = { 대학생: '대학(원) 재학·휴학 중', '졸업·취준': '졸업했거나 취업 준비 중', 예비창업: '사업자 등록 전, 창업 준비 중' };
-const GOAL_SUB: Record<string, string> = { 상금: '상금이 큰 공모전·해커톤', 경력: '이력서·포트폴리오에 쓸 경험', '창업 자금': '지원사업·창업 대회', 해외: '해외·국제 대회' };
+// 세 문 통일 U3(SPEC-세문통일 2026-12-07) — 나에 대해: 한 화면 한 질문 × 3(core INTAKE_QUESTIONS 한 벌), 고르면 바로 다음(주 버튼 없음),
+// 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만. 질문·선택지 글자는 core에서만 꺼낸다(세 문 글자 차이 0).
+import { INTAKE_QUESTIONS } from '../application/startFlow.ts';
 ---
-<div id="start" data-steps={START_STEPS.length}>
+<div id="start" data-steps={INTAKE_QUESTIONS.length}>
   <div class="topline">
     <button class="back" id="back" type="button">이전 질문</button>
-    <p class="small" id="progress" aria-live="polite">1 / {START_STEPS.length}</p>
   </div>
-  <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
 
-  <form class="step" data-step="status" onsubmit="return false">
-    <h1>{START_STEPS[0].title}</h1>
-    <p class="sub">{START_STEPS[0].sub}</p>
-    <nav class="rows quick-row" aria-label="빠른 조건"><a class="row" href={LIBERAL_QUICK_HREF}><span class="rt"><b>{LIBERAL_ARTS.label}이면 바로 보기</b><span>{LIBERAL_SUB_SHOWN}</span></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
-    <div class="opts" role="radiogroup" aria-label="지금 상황">
-      {STATUSES.map((s) => <label class="opt"><span class="ot"><b>{s}</b><span>{STATUS_SUB[s]}</span></span><input type="radio" name="status" value={s} /></label>)}
-    </div>
-    <label class="age">
-      <span>만 나이 <em>(선택)</em></span>
-      <input id="age" type="number" inputmode="numeric" min="14" max="99" placeholder="예: 23" />
-    </label>
-  </form>
-
-  <form class="step" data-step="field" hidden onsubmit="return false">
-    <h1>{START_STEPS[1].title}</h1>
-    <p class="sub">{START_STEPS[1].sub}</p>
-    <div class="opts" role="radiogroup" aria-label="전공 계열">
-      {FIELDS.map((f) => <label class="opt"><span class="ot"><b>{f === '무관' ? '상관없음' : f}</b><span>{FIELD_SUB[f]}</span></span><input type="radio" name="field" value={f} /></label>)}
-    </div>
-  </form>
-
-  <form class="step" data-step="goals" hidden onsubmit="return false">
-    <h1>{START_STEPS[2].title}</h1>
-    <p class="sub">{START_STEPS[2].sub}</p>
-    <div class="opts" aria-label="얻고 싶은 것">
-      {GOALS.map((g) => <label class="opt multi"><span class="ot"><b>{g}</b><span>{GOAL_SUB[g]}</span></span><input type="checkbox" name="goals" value={g} /></label>)}
-    </div>
-  </form>
-
-  <form class="step" data-step="hours" hidden onsubmit="return false">
-    <h1>{START_STEPS[3].title}</h1>
-    <p class="sub">{START_STEPS[3].sub}</p>
-    <div class="opts" role="radiogroup" aria-label="주당 시간">
-      {HOURS.map((h) => <label class="opt"><span class="ot"><b>{h.label}</b></span><input type="radio" name="hours" value={String(h.value)} /></label>)}
-    </div>
-  </form>
-
-  <form class="step" data-step="place" hidden onsubmit="return false">
-    <h1>{START_STEPS[4].title}</h1>
-    <p class="sub">{START_STEPS[4].sub}</p>
-    <div class="opts" role="radiogroup" aria-label="참여 방식">
-      {MODES.map((m) => <label class="opt"><span class="ot"><b>{m}</b><span>{m === '온라인만' ? '대면 심사·행사가 있는 공고는 빼요' : '오프라인 본선·행사도 괜찮아요'}</span></span><input type="radio" name="mode" value={m} /></label>)}
-    </div>
-    <details class="regions" id="regions">
-      <summary><span class="rs-l">사는 지역 <em>(선택)</em></span><span class="rs-v" id="region-val">상관없음</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="rgrid" role="radiogroup" aria-label="사는 지역">
-        <label class="rchip"><input type="radio" name="region" value="" checked /><span>상관없음</span></label>
-        {REGIONS.map((r) => <label class="rchip"><input type="radio" name="region" value={r} /><span>{r}</span></label>)}
+  {INTAKE_QUESTIONS.map((q, n) => (
+    <form class="step" data-step={q.key} hidden={n > 0} onsubmit="return false">
+      <p class="step-n" aria-live="polite">{n + 1} / {INTAKE_QUESTIONS.length}</p>
+      <h1>{q.title}</h1>
+      <div class="opts" role="radiogroup" aria-label={q.title}>
+        {q.options.map((o) => <label class="opt"><span class="ot"><b>{o.label}</b></span><input type="radio" name={q.key} value={o.value} /></label>)}
       </div>
-    </details>
-  </form>
+    </form>
+  ))}
 
   <p class="small privacy">고른 값은 이 기기에만 저장돼요.</p>
 </div>
-<div class="cta-bar"><p class="auto-hint small" id="auto-hint" hidden>고르면 바로 다음 질문으로 넘어가요</p><button class="cta" id="next" type="button" disabled>다음</button></div>
 
 <style>
-  #start { padding-bottom: 96px; }
-  .topline { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
-  .topline p { margin: 0; }
-  .back { min-height: 44px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  #start { padding-bottom: 48px; }
+  .topline { display: flex; align-items: center; min-height: 48px; }
+  .back { min-height: 44px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--sub); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; }
   .back[hidden] { visibility: hidden; display: inline-flex; }
-  .back { display: inline-flex; align-items: center; }
   .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
-  .bar { height: 4px; border-radius: 4px; background: var(--card); overflow: hidden; margin-bottom: 16px; }
-  .bar span { display: block; height: 100%; width: 20%; background: var(--btn); border-radius: 4px; transition: width .25s ease; }
-  .step h1 { margin: 8px 0 4px; }
-  .step .sub { margin-bottom: 24px; }
-  .opts { display: flex; flex-direction: column; gap: 8px; }
-  .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+  .step-n { margin: 24px 0 0; font-size: 15px; font-weight: 700; color: var(--brand-text); }
+  .step h1 { margin: 8px 0 32px; }
+  .opts { display: flex; flex-direction: column; gap: 12px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
   .opt:active { transform: scale(0.98); }
   @media (hover: hover) { .opt:not(:has(input:checked)):hover { background: var(--card); } }
   .opt input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
-  .opt.multi input { border-radius: 8px; }
   .opt input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
   .ot { flex: 1; min-width: 0; }
   .ot b { display: block; font-size: 17px; line-height: 1.4; }
-  .ot span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
   .opt:has(input:checked) { background: var(--brand-weak); border-color: var(--brand); }
   .opt:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .age { display: block; margin-top: 24px; }
-  .age > span { display: block; font-weight: 600; font-size: 15px; color: var(--sub); margin-bottom: 8px; }
-  .age em { font-style: normal; font-weight: 400; color: var(--muted); }
-  .age input, .age select { width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 17px; padding: 0 16px; font-family: inherit; }
   .privacy { margin-top: 24px; }
-  /* 지역은 접힌 한 줄 — 5단계 첫 화면 컨트롤을 20개에서 3개로(검수 r16·r18). 자격(지역 거주 공고)에 쓰여 단계는 그대로 둔다 */
-  .regions { margin: 24px 0 0; border-top: 1px solid var(--line); }
-  .regions summary { display: flex; align-items: center; gap: 8px; min-height: 56px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; color: var(--sub); }
-  .regions summary::-webkit-details-marker { display: none; }
-  .regions .rs-l { flex: 1; }
-  .regions .rs-v { color: var(--text); }
-  .regions summary svg { flex: none; transition: transform .15s ease; }
-  .regions[open] summary svg { transform: rotate(180deg); }
-  .regions .rgrid { padding-bottom: 8px; }
-  .regions em { font-style: normal; font-weight: 400; color: var(--muted); }
-  .rgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .rchip { position: relative; }
-  .rchip input { position: absolute; inset: 0; margin: 0; appearance: none; -webkit-appearance: none; border-radius: 999px; cursor: pointer; }
-  .rchip span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 600; pointer-events: none; position: relative; }
-  .rchip input:checked + span { background: var(--brand-weak); color: var(--brand-text); }
-  .rchip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 12px; }
-  .cta:disabled { background: var(--line); color: var(--muted); cursor: default; }
-  .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
-  .auto-hint { margin: 0; padding: 14px 0; text-align: center; color: var(--sub); }
-  #next[hidden], .auto-hint[hidden] { display: none; }
 </style>
 
 <script>
-  import { START_STEPS, canAdvance, progressText, AUTO_ADVANCE_STEPS, AUTO_ADVANCE_MS, type Answers, type StepKey } from '../application/startFlow.ts';
+  import { INTAKE_QUESTIONS, intakeToConditions, parseAnswers, AUTO_ADVANCE_MS, type IntakeAnswers } from '../application/startFlow.ts';
 
-  const KEY = 'gk_start';
-  const steps = START_STEPS.map((s) => s.key);
+  const KEY = 'gk_intake';
+  const LEGACY = 'gk_start'; // 추천·준비 틀 화면이 읽는 조건 — 같은 엔진(core recommend)에 같은 조건이 가게 답에서 만든다
+  const steps = INTAKE_QUESTIONS.map((q) => q.key);
+  const BASE = location.pathname; // 들어온 주소 그대로(/start/·/start/index.html) — 주소를 바꿔 쓰면 뒤로 가기가 어긋난다(walk 12/07)
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  let a: Answers = {};
+  let a: Partial<IntakeAnswers> = {};
   try { a = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; } catch { a = {}; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch { /* 저장소가 막혀도 진행 */ } };
 
-  // 저장된 답을 화면에 되살린다(다시 들어와도 앞 답 유지)
-  const check = (name: string, v: string) => { const el = document.querySelector(`input[name="${name}"][value="${v}"]`) as HTMLInputElement | null; if (el) el.checked = true; };
-  if (a.status) check('status', a.status);
-  if (a.field) check('field', a.field);
-  (a.goals ?? []).forEach((g) => check('goals', g));
-  if (a.hours) check('hours', String(a.hours));
-  if (a.mode) check('mode', a.mode);
-  $<HTMLInputElement>('age').value = a.age ?? '';
-  check('region', a.region ?? '');
-  const paintRegion = () => { $('region-val').textContent = (document.querySelector('input[name="region"]:checked') as HTMLInputElement | null)?.value || '상관없음'; };
-  paintRegion();
-  document.querySelectorAll('input[name="region"]').forEach((el) => el.addEventListener('change', paintRegion));
+  for (const k of steps) { const v = a[k]; if (v) { const el = document.querySelector(`input[name="${k}"][value="${v}"]`) as HTMLInputElement | null; if (el) el.checked = true; } }
 
   let i = Math.max(0, Math.min(steps.length - 1, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1) || 0);
-  // 앞 질문이 비어 있으면 그 질문부터
-  for (let k = 0; k < i; k++) if (!canAdvance(steps[k], a)) { i = k; break; }
-
-  function read() {
-    const radio = (n: string) => (document.querySelector(`input[name="${n}"]:checked`) as HTMLInputElement | null)?.value;
-    a.status = radio('status');
-    a.field = radio('field');
-    a.goals = [...document.querySelectorAll<HTMLInputElement>('input[name="goals"]:checked')].map((x) => x.value);
-    const h = radio('hours');
-    a.hours = h ? Number(h) : undefined;
-    a.mode = radio('mode');
-    a.age = $<HTMLInputElement>('age').value.trim();
-    a.region = radio('region') ?? '';
-    save();
-  }
+  for (let k = 0; k < i; k++) if (!a[steps[k]]) { i = k; break; } // 앞 질문이 비어 있으면 그 질문부터
 
   function paint(scroll = true) {
     document.querySelectorAll<HTMLElement>('.step').forEach((el) => (el.hidden = el.dataset.step !== steps[i]));
     (document.querySelector('.privacy') as HTMLElement).hidden = i !== 0;
-    $('progress').textContent = progressText(i);
-    $('bar-fill').style.width = `${((i + 1) / steps.length) * 100}%`;
     $('back').hidden = i === 0;
-    const last = i === steps.length - 1;
-    const btn = $<HTMLButtonElement>('next');
-    btn.textContent = last ? '추천 3개 받기' : '다음';
-    btn.disabled = !canAdvance(steps[i] as StepKey, a);
-    // §55 6회차(검수 5회차 r1·r2·r3): 고르면 넘어가는 질문은 아직 안 골랐을 때 「다음」 대신 안내 한 줄(꺼진 버튼을 기다리지 않게) — 되돌아와 이미 골랐으면 「다음」
-    const auto = AUTO_ADVANCE_STEPS.has(steps[i]) && !canAdvance(steps[i] as StepKey, a);
-    btn.hidden = auto; $('auto-hint').hidden = !auto;
     if (scroll) window.scrollTo(0, 0);
   }
 
-  document.querySelectorAll('#start input, #start select').forEach((el) => el.addEventListener('change', () => {
-    read(); paint(false);
-    // §55 5회차: 라디오 한 묶음 질문은 고르면 바로 다음(고른 표시가 보이도록 잠깐 뒤)
-    const step = steps[i];
-    if ((el as HTMLInputElement).type === 'radio' && AUTO_ADVANCE_STEPS.has(step)) setTimeout(() => { if (steps[i] === step) $<HTMLButtonElement>('next').click(); }, AUTO_ADVANCE_MS);
-  }));
-  $('age').addEventListener('input', () => { read(); });
+  function finish() {
+    const full = parseAnswers(a);
+    if (!full) return;
+    const c = intakeToConditions(full);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(full));
+      localStorage.setItem(LEGACY, JSON.stringify({ status: c.status, field: c.field, goals: c.goals, hours: c.hoursPerWeek, mode: c.mode, region: '', age: '' }));
+    } catch { /* 저장소가 막혀도 진행 — 추천 화면이 다시 묻는다 */ }
+    location.href = '/start/picks/';
+  }
 
-  $('next').addEventListener('click', () => {
-    read();
-    if (!canAdvance(steps[i] as StepKey, a)) return;
-    if (i === steps.length - 1) { location.href = '/start/picks/'; return; }
+  function advance(from: string) {
+    if (steps[i] !== from || !a[steps[i]]) return; // 빠르게 두 번 눌러도 한 칸만
+    if (i === steps.length - 1) { finish(); return; }
     i++;
-    history.pushState({ q: i }, '', `/start/?q=${i + 1}`);
+    history.pushState({ q: i }, '', `${BASE}?q=${i + 1}`);
     paint();
-  });
+  }
+
+  document.querySelectorAll<HTMLInputElement>('#start input[type="radio"]').forEach((el) => el.addEventListener('change', () => {
+    (a as Record<string, string>)[el.name] = el.value;
+    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch { /* 진행 */ }
+    const step = steps[i];
+    // 고른 표시가 보이도록 잠깐 뒤 다음 질문으로(따로 「다음」 없음)
+    if (el.name === step) setTimeout(advance, AUTO_ADVANCE_MS, step);
+  }));
+
   $('back').addEventListener('click', () => history.back());
-  window.addEventListener('popstate', () => {
-    i = Math.max(0, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1);
-    paint();
-  });
-  history.replaceState({ q: i }, '', i === 0 ? '/start/' : `/start/?q=${i + 1}`);
+  window.addEventListener('popstate', () => { i = Math.max(0, Math.min(steps.length - 1, Number(new URLSearchParams(location.search).get('q') ?? '1') - 1)); paint(); });
+  if (i > 0) history.replaceState({ q: i }, '', `${BASE}?q=${i + 1}`);
   paint(false);
 </script>
