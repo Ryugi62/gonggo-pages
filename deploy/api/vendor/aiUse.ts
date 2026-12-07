@@ -75,6 +75,14 @@ export function aiBanQuote(text: string): string | null {
   return null;
 }
 
+/** 같은 대회 열쇠 — 여러 사이트에 올라온 같은 대회(원문마다 금지 문장 유무가 다름)를 엮어 금지를 형제 공고에도 적용한다.
+ *  주최(괄호 앞)와 이름 핵심(상금 꼬리·「공모전/공모/대회」·기호·띄어쓰기 제거)이 모두 같아야 한다. 주최가 없거나 핵심이 6자 미만이면 null(엮지 않는다). 회차 숫자는 남긴다. */
+export function contestKey(name: string, organizer: string | null | undefined): string | null {
+  const org = (organizer ?? '').replace(/\(.*$/, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+  const core = name.replace(/[,·|].*?(?:총\s*)?상금.*$/, '').replace(/공모전|공모|경진대회|대회|contest|competition/gi, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+  return org.length >= 2 && core.length >= 6 ? `${org}|${core}` : null;
+}
+
 /** 초안은 AI 사용이 금지된 공고에서만 막는다 — 허용·규정 없음은 만든다(규정 없음에서 막으면 거의 모든 공고가 막힌다). 원문 전문의 금지 문장(kit.aiBanQuote)도 금지로 본다. */
 export const draftAllowed = (l: Pick<Listing, 'aiUse'> & { kit?: { aiBanQuote?: string | null } | null }): boolean =>
   badgeOf(l.aiUse).verdict !== 'FORBIDDEN' && !l.kit?.aiBanQuote;

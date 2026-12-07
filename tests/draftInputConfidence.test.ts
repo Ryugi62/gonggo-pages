@@ -26,6 +26,13 @@ describe('draft-input 공식 표시 확신 관문', () => {
       if (ws.length) expect(ws.reduce((a, b) => a + b, 0), slug).toBe(100);
     }
   });
+  // 12/07 판정 4회차: 원문 AI 전면 금지인데 「규정 없음」으로 초안이 나간 공고들 + 같은 대회 다른 사이트 공고(추천 1순위였던 링커리어 쪽)
+  it('원문 AI 금지 공고와 그 형제 공고는 서버 입력에서 금지(생성 0)', () => {
+    for (const s of ['1-b0768d84', 'g-4a7ae667', 'arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933', 'yesm-econmotion-reel-making-competition-e88a7556', 'crackhunt-fc201d6b', 'verilog-verse-ace4290c', 'gyantrix-b4df4786', 'codevirus-infinity-26-6dd4c4c7']) {
+      if (!all[s]) continue;   // 마감으로 빠진 공고
+      expect(all[s].l.aiUse, s).toBe('FORBIDDEN');
+    }
+  });
   it('2회차 불일치 고정값: #10 Arthchakra는 원문 AI 전면 금지(판정 4회차) → 금지, #11 Arbiter는 공식 아님, #6 LightHouse는 규칙이 한국어 요약이라 원문 영어 이름(원문 순서)으로 공식(core e85e360)', () => {
     expect(all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933'].l.aiUse).toBe('FORBIDDEN');
     expect(all['arbiter-hacks-v1-7990693d'].source).toBe('분류 기본');
