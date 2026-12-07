@@ -41,12 +41,6 @@ const kitFile = readJson<Record<string, KitQuotes>>('data/kit.json', {});
 const pool0 = attachKit(buildPool(readListings(LISTINGS_PATH).listings, readJson('data/prep.json', {}) as never, today), kitFile as never);
 const urlOf: Record<string, string> = Object.fromEntries(pool0.map((l) => [l.slug, l.url]));
 
-if (process.argv.includes('--apply-only')) {
-  const merged = mergeVerifiedIntoKit(kitFile, readJson<VerifiedFile>(OUT, {}), urlOf);
-  writeFileSync('data/kit.json', JSON.stringify(merged) + '\n');
-  console.log(`kit.json에 교차 확인 ${Object.keys(readJson<VerifiedFile>(OUT, {})).length}건 합침(호출 없음)`);
-  process.exit(0);
-}
 
 const ext = extendKitFromOriginals(pool0).listings;
 const bySlug = new Map(ext.map((l) => [l.slug, l]));
@@ -57,6 +51,16 @@ for (const base of pool0) {
   if (!altsFull.length && !ruleCriteriaAlternatives(base).length) continue;   // 규칙이 항목을 못 읽으면 어차피 공식이 아니다(분류 기본) — 호출할 이유 없음
   const raw = readOriginal(base.url);
   cands.push({ slug: base.slug, text: raw ? pageText(raw) : null, rules: altsFull.map((cs) => cs.map((c) => ({ name: c.name, weight: c.weight }))) });
+}
+// 대조 대기 후보 = 규칙이 항목을 읽은 공고 전부 — 결과 파일에 없으면 kit에 「공식 아님」으로(확인 없이 공식이 되는 길 0)
+const pending = cands.map((c) => c.slug);
+
+if (process.argv.includes('--apply-only')) {
+  const done = readJson<VerifiedFile>(OUT, {});
+  const merged = mergeVerifiedIntoKit(kitFile, done, urlOf, pending);
+  writeFileSync('data/kit.json', JSON.stringify(merged) + '\n');
+  console.log(`kit.json에 교차 확인 ${Object.keys(done).length}건 합침 · 대조 대기 ${pending.filter((s) => !done[s]).length}건은 공식 아님(호출 없음)`);
+  process.exit(0);
 }
 const prev = readJson<VerifiedFile>(OUT, {});
 const key = geminiKey();
@@ -87,11 +91,14 @@ const text = JSON.stringify(Object.fromEntries(okEntries), null, 0);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }
 writeFileSync(OUT, text + '\n');
+// 실패한 공고는 결과 파일에 안 남고(다음 실행에서 다시 호출) kit에서는 「공식 아님」(pending) — 옛 판단(실패 = kit 그대로)은 대조 안 된 새 후보가 규칙만으로 공식이 되는 길이었다
+const okFile = Object.fromEntries(okEntries) as VerifiedFile;
+const merged = mergeVerifiedIntoKit(kitFile, okFile, urlOf, pending);
 if (failed > 0) {
-  console.error(JSON.stringify({ stopped: 'llm_failed', failed, saved: okEntries.length, note: 'kit.json 그대로 — 한도가 풀린 뒤 같은 명령을 다시 돌리면 실패한 공고만 호출한다' }));
+  writeFileSync('data/kit.json', JSON.stringify(merged) + '\n');
+  console.error(JSON.stringify({ stopped: 'llm_failed', failed, saved: okEntries.length, note: '실패분은 kit에서 공식 아님 — 한도가 풀린 뒤 같은 명령을 다시 돌리면 실패한 공고만 호출한다' }));
   process.exit(2);
 }
-const merged = mergeVerifiedIntoKit(kitFile, file, urlOf);
 writeFileSync('data/kit.json', JSON.stringify(merged) + '\n');
 const agree = Object.values(file).filter((e) => e.agree).length;
 const reasons: Record<string, number> = {};

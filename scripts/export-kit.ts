@@ -29,7 +29,9 @@ for (const l of open) {
   const raw = readFileSync(f, 'utf8');
   const k = extractKit(pageText(raw), l.url);
   // AI 전면 금지 문장은 본문 밖(스크립트·JSON 다른 칸)에도 있어 줄 단위 원문 글자(ruleText)로 읽는다 — 12/07 판정 4회차 26건
-  const ban = clean(aiBanQuote(ruleText(raw)));
+  // 금지 문장은 화면 인용이 아니라 초안을 막는 신호 — 인용 정리(sanitizeQuote)에 걸려 버려지면 막지 못한다(Crackhunt·Verilog Verse), 개인정보 금지 토큰 검사만
+  const banRaw = aiBanQuote(ruleText(raw));
+  const ban = banRaw && !findForbidden(banRaw).length ? banRaw : null;
   const q: KitQuotes = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url, ...(ban ? { aiBanQuote: ban } : {}) };
   if (q.criteriaQuote || q.purposeQuote || q.judgesQuote || ban) out[l.slug] = q;
 }

@@ -107,15 +107,16 @@ export async function verifyAll(cands: Candidate[], prev: VerifiedFile, extract:
 }
 
 /** kit.json({slug: 칸})에 교차 확인 값을 합친다 — 칸이 없는 공고는 인용 없는 칸을 만들고, 이번 결과에 없는 옛 값은 걷는다 */
-export function mergeVerifiedIntoKit(kit: Record<string, KitQuotes>, verified: VerifiedFile, urlOf: Record<string, string>): Record<string, KitQuotes> {
+export function mergeVerifiedIntoKit(kit: Record<string, KitQuotes>, verified: VerifiedFile, urlOf: Record<string, string>, pending: string[] = []): Record<string, KitQuotes> {
   const out: Record<string, KitQuotes> = {};
   for (const [slug, k] of Object.entries(kit)) {
     const { criteriaVerified: _drop, ...rest } = k;
     out[slug] = rest;
   }
-  for (const [slug, e] of Object.entries(verified)) {
-    out[slug] = { ...(out[slug] ?? { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: urlOf[slug] ?? '' }), criteriaVerified: e.verified };
-  }
+  const blank = (slug: string): KitQuotes => out[slug] ?? { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: urlOf[slug] ?? '' };
+  for (const [slug, e] of Object.entries(verified)) out[slug] = { ...blank(slug), criteriaVerified: e.verified };
+  // 대조 대기 후보(호출 실패·한도) — 확인 없이 규칙만으로 공식이 되지 않게 불일치로 싣는다(다음 실행에서 대조되면 바뀐다)
+  for (const slug of pending) if (!verified[slug]) out[slug] = { ...blank(slug), criteriaVerified: NO };
   return out;
 }
 

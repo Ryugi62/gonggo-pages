@@ -26,9 +26,10 @@ describe('draft-input 공식 표시 확신 관문', () => {
       if (ws.length) expect(ws.reduce((a, b) => a + b, 0), slug).toBe(100);
     }
   });
-  it('2회차 불일치 고정값: #10 Arthchakra·#11 Arbiter는 공식이 아니고, #6 LightHouse는 교차 확인에서 한국어 요약 ≠ 영어 원문이라 분류 기본(4항목)으로 내려간다', () => {
-    expect(all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933'].source).toBe('분류 기본');
+  it('2회차 불일치 고정값: #10 Arthchakra는 원문 AI 전면 금지(판정 4회차) → 금지, #11 Arbiter는 공식 아님, #6 LightHouse는 규칙이 한국어 요약이라 원문 영어 이름(원문 순서)으로 공식(core e85e360)', () => {
+    expect(all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933'].l.aiUse).toBe('FORBIDDEN');
     expect(all['arbiter-hacks-v1-7990693d'].source).toBe('분류 기본');
-    expect(all['lighthouse-hackathon-08fdfa79'].source).toBe('분류 기본');
+    expect(all['lighthouse-hackathon-08fdfa79'].source).toBe('공식');
+    expect(all['lighthouse-hackathon-08fdfa79'].criteria.map((c: { name: string }) => c.name).slice(0, 3)).toEqual(['Innovation', 'agentic capability and autonomy', 'technical depth']);
   });
 });

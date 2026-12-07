@@ -102,6 +102,15 @@ describe('mergeVerifiedIntoKit', () => {
     expect(out.n).toEqual({ criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: 'https://n.example/1', criteriaVerified: { agree: false, items: [] } });
     expect(out.old.criteriaVerified).toBeUndefined();
   });
+  // 12/07: 하루 한도로 대조 못 한 새 후보 3건이 규칙만으로 「공식」이 됐다(officialSync 불변식 위반) → 대조 대기 후보는 공식 아님으로 싣는다
+  it('대조 대기(pending) 후보는 결과가 없어도 criteriaVerified=불일치로 — 확인 없이 공식이 되는 길 0', () => {
+    const kit = { p: { criteriaQuote: 'q', purposeQuote: null, judgesQuote: null, source: 'u' } };
+    const out = mergeVerifiedIntoKit(kit, { a: v(true) }, { q: 'https://q.example' }, ['p', 'q', 'a']);
+    expect(out.p.criteriaVerified).toEqual({ agree: false, items: [] });
+    expect(out.p.criteriaQuote).toBe('q');
+    expect(out.q.criteriaVerified).toEqual({ agree: false, items: [] });
+    expect(out.a.criteriaVerified?.agree).toBe(true, '결과가 있는 후보는 결과 그대로');
+  });
 });
 
 // 모델 대체 사슬 — 서버(deploy/api/src/draft.mjs)와 같은 순서·같은 규칙(429·503·404면 다음)
