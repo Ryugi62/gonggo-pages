@@ -2,6 +2,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { rankCandidates, publicPrefs } from '../vendor/team.ts';
 import { parseMatchPrefs } from '../vendor/team.ts';
+import { ORIGINS } from './draft.mjs';
 import { LIMITS, isInvalid, parseProfile, parseRecruit, parseRequest, parseTarget, parseReport } from './validate.mjs';
 
 const PREFIX = '/api/team';
@@ -13,7 +14,7 @@ const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10)
 class HttpError extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
 const E = (status, code, message) => new HttpError(status, code, message);
 
-export function createApp({ store, now = Date.now }) {
+export function createApp({ store, now = Date.now, draft = null }) {
   const db = store.db;
   const me = (th) => Object.values(db.profiles).find((p) => p.th === th) ?? null;
   const reporters = (id) => new Set(db.reports.filter((r) => r.target === id).map((r) => r.by ?? Symbol())).size;
@@ -174,14 +175,34 @@ export function createApp({ store, now = Date.now }) {
   }
 
   return async function handle(req, res) {
-    const send = (status, json) => {
+    // CORS — 초안 경로만 열린다(미니앱·웹 입구 Origin 목록 밖은 헤더 없음 = 브라우저가 막는다)
+    const origin = req.headers.origin;
+    const cors = (path) => (path === `${PREFIX}/draft` && ORIGINS.includes(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : {});
+    const send = (status, json, path = '') => {
       const b = JSON.stringify(json);
-      res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-length': Buffer.byteLength(b) });
+      res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-length': Buffer.byteLength(b), ...cors(path) });
       res.end(b);
     };
     try {
       const url = new URL(req.url, 'http://x');
       const path = url.pathname.replace(/\/+$/, '');
+      if (path === `${PREFIX}/draft`) {
+        if (req.method === 'OPTIONS') {
+          res.writeHead(204, { ...cors(path), 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', 'content-length': 0 });
+          return res.end();
+        }
+        if (req.method !== 'GET' && req.method !== 'POST') return send(405, err('method', '지원하지 않는 요청이에요'), path);
+        if (!draft) return send(503, { fallback: 'frame', reason: 'llm_error' }, path);
+        const body = req.method === 'POST' ? await readBody(req) : undefined;
+        const q = url.searchParams;
+        // 속도 제한 키 = X-Forwarded-For 첫 값(nginx가 넘김, 없으면 소켓 주소)
+        const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
+        // full=1(전체 초안)은 서버가 막지 않는다 — 「무료 1개·구독」 판정은 로그인 없는 서버가 알 수 없어 문(화면) 쪽 몫(SPEC-세문통일 무료 1개)
+        const slug = body?.slug ?? q.get('s') ?? undefined;
+        const full = body?.full === true || q.get('full') === '1';
+        const r = await draft.handle({ slug, ip, full });
+        return send(r.status, r.json, path);
+      }
       let hit = null;
       for (const r of routes) { const m = r.re.exec(path); if (m && r.method === req.method) { hit = { r, params: m.slice(1) }; break; } }
       if (!hit) { await readBody(req).catch(() => {}); return send(404, err('not_found', '없는 주소예요')); }

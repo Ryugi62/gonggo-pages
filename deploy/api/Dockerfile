@@ -4,7 +4,8 @@ WORKDIR /app
 COPY package.json ./
 COPY src ./src
 COPY vendor ./vendor
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=8090 TEAM_DATA=/data/team.json
+COPY data ./data
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=8090 TEAM_DATA=/data/team.json DRAFT_CACHE=/data/draft-cache
 USER node
 EXPOSE 8090
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:8090/api/team/health || exit 1

@@ -1,5 +1,5 @@
 // 조건 — 이용자가 넣은 값. 기기 밖으로 보내지 않는다.
-export type Status = '대학생' | '졸업·취준' | '예비창업';
+export type Status = '대학생' | '졸업·취준' | '예비창업' | '기창업';
 export type Field = '인문·사회' | '상경' | '이공' | '예체능' | '무관';
 export type Goal = '상금' | '경력' | '창업 자금' | '해외';
 export type Mode = '온라인만' | '대면 가능';
@@ -17,7 +17,7 @@ export interface Conditions {
   mode: Mode;
 }
 
-export const STATUSES: Status[] = ['대학생', '졸업·취준', '예비창업'];
+export const STATUSES: Status[] = ['대학생', '졸업·취준', '예비창업', '기창업'];
 export const FIELDS: Field[] = ['인문·사회', '상경', '이공', '예체능', '무관'];
 export const GOALS: Goal[] = ['상금', '경력', '창업 자금', '해외'];
 export const HOURS: { label: string; value: number }[] = [
