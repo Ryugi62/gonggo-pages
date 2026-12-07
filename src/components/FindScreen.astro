@@ -5,17 +5,22 @@
 import Chevron from './Chevron.astro';
 import RelatedRows from './RelatedRows.astro';
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE } from '@gonggokok/core';
-import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE } from '../application/findFlow.ts';
-import { index, listings, categories, tags } from '../adapters/site/data.ts';
+import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE, findRows, sortChipLabel } from '../application/findFlow.ts';
+import { index, listings, categories, tags, today as buildToday } from '../adapters/site/data.ts';
+import BackLine from './BackLine.astro';
 
 const FIND = SCREEN_COPY.find;
-const first = index.sorted.slice(0, FIND_PAGE);
+const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday).slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(오늘 마감은 맨 뒤)
 ---
+<BackLine fallback="/" />
 <h1 style="margin-top:0">{FIND.title}</h1>
-<div class="find-search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={FIND.search} aria-label={FIND.search} /></div>
+<div class="find-search">
+  <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={FIND.search} aria-label={FIND.search} />
+  <a class="flt-btn find-flt" id="flt" href="/find/filter/" aria-label="필터"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="flt-badge" id="flt-badge" hidden>0</span></a>
+</div>
 <div class="find-chips" role="group" aria-label={FIND.title}>
   {FIND_CHIPS.map((c, i) => <button type="button" class={`chip gray${i === 0 ? ' on' : ''}`} data-chip={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
-  <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}>{FIND.chipSort}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
+  <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}><span id="sort-label">{sortChipLabel('soon')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
 </div>
 <p class="sub find-count"><span id="count">{listings.length}</span>건 · <span id="order-line">{FIND_SORT_LINE.soon}</span></p>
 
@@ -47,8 +52,9 @@ const first = index.sorted.slice(0, FIND_PAGE);
 </section>
 
 <style is:global>
-  .find-search { margin-top: 16px; }
-  .find-search input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; }
+  .find-search { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .find-flt { flex: none; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; }
+  .find-search input { flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; }
   .find-search input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
   .find-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .find-chips .chip.sort { gap: 4px; margin-left: auto; }
@@ -68,7 +74,7 @@ const first = index.sorted.slice(0, FIND_PAGE);
 </style>
 
 <script>
-  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { dDayLabel, formatDate } from '../domain/format.ts';
@@ -79,7 +85,7 @@ const first = index.sorted.slice(0, FIND_PAGE);
   let pool: Listing[] | null = null;
   let cond: Conditions | null = null;
   try { cond = answersToConditions(JSON.parse(localStorage.getItem('gk_start') ?? 'null') ?? {}); } catch { cond = null; }
-  const st: FindQuery & { shown: number } = { text: '', chip: 'all', sort: 'soon', shown: FIND_PAGE };
+  const st: FindQuery & { shown: number } = { text: '', chip: 'all', sort: 'soon', due: 'all', shown: FIND_PAGE };
   let result: Listing[] = [];
 
   // 되살리기 전에는 저장하지 않는다 — 브라우저가 스크롤을 먼저 되돌리며 낸 scroll 이벤트가 기본값으로 저장 값을 덮어쓰던 결함(12/08 4회차 r1, 2,400px에서 재현)
@@ -91,7 +97,7 @@ const first = index.sorted.slice(0, FIND_PAGE);
     try { raw = sessionStorage.getItem(KEY); } catch { raw = null; }
     const p = parseFind(raw);
     if (!p) return null;
-    st.text = p.state.text; st.chip = p.state.chip; st.sort = p.state.sort; st.shown = p.state.shown;
+    st.text = p.state.text; st.chip = p.state.chip; st.sort = p.state.sort; st.due = p.state.due ?? 'all'; st.shown = p.state.shown;
     return p.y;
   };
   // 주소 쿼리(?c=&s=&q=)가 있으면 그 값이 먼저(공유·딥링크 — 쓰는 쪽은 findQueryToSearch). 상태 유지의 본체는 sessionStorage:
@@ -119,6 +125,9 @@ const first = index.sorted.slice(0, FIND_PAGE);
     $('count').textContent = String(result.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     $('order-line').textContent = FIND_SORT_LINE[st.sort];
     $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
+    $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
+    const n = activeFilterCount(st); const fb = $('flt-badge'); fb.hidden = n === 0; fb.textContent = String(n);   // 필터 페이지에서 고른 조건 수
+    $('flt').setAttribute('aria-label', n ? `필터 · ${n}개 적용` : '필터');
     document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => { const on = c.dataset.chip === st.chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
     $<HTMLInputElement>('q').value = st.text;
     $('empty').hidden = result.length > 0;

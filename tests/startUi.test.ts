@@ -78,7 +78,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
     expect(s).toMatch(/class="badge-line"[^>]*><span class="src-badge"[^>]*><\/span><a class="orig"/);
   });
   it('선택 표시: 고른 줄은 연파랑 채움(세 문 통일 U3 — 「무관」은 core 선택지 「아직 모르겠어요」)', () => {
-    expect(src('StartConditions.astro')).toMatch(/\.opt:has\(input:checked\) \{[^}]*background: var\(--brand-weak\)/);
+    expect(src('StartConditions.astro')).toMatch(/\.opt:has\(input:checked\) b \{[^}]*color: var\(--brand-text\)/);   // 5회차: 보기는 ListRow 꼴 — 고른 줄은 글자색+체크
   });
   it('「추천으로」는 추천에서 왔으면 뒤로, 잠김→연 틀에서 왔으면 기록을 바꿔 이동', () => {
     expect(src('StartFrame.astro')).toContain('location.replace(picksHref)');
@@ -170,7 +170,7 @@ describe('§50 11회차 — 10회차 검수 반영', () => {
     expect(picks()).toContain('usedWhy'); expect(picks()).toContain('pickWhy(');   // 괄호 제거도 core pickWhy 안
   });
   it('카드 아랫줄 글자는 잘리지 않는다(12회차: 말줄임 대신 줄바꿈)', () => { expect(picks()).not.toMatch(/\.burden \{[^}]*white-space: nowrap/); });
-  it('조건 선택 상자도 흰 바탕+테두리', () => { expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toMatch(/\.opt \{[^}]*border: 1px solid var\(--line\)[^}]*background: var\(--bg\)/); });
+  it('조건 선택 상자도 흰 바탕+테두리', () => { expect(readFileSync('src/components/StartConditions.astro', 'utf8')).toMatch(/\.opt \{[^}]*border-top: 1px solid var\(--line\)/); });   // 5회차: 상자 대신 구분선 행
 });
 
 describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => {

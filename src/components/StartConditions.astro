@@ -29,15 +29,17 @@ import { INTAKE_QUESTIONS, INTAKE_NOTE, SCREEN_COPY } from '../application/start
   .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
   .step-n { margin: 24px 0 0; font-size: 15px; font-weight: 700; color: var(--brand-text); }
   .step h1 { margin: 8px 0 32px; }
-  .opts { display: flex; flex-direction: column; gap: 12px; }
-  .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
-  .opt:active { transform: scale(0.98); }
-  @media (hover: hover) { .opt:not(:has(input:checked)):hover { background: var(--card); } }
+  .opts { display: flex; flex-direction: column; }
+  /* 보기 = ListRow 꼴 — 구분선 행, 제목(h1)과 같은 왼쪽 선에서 시작, 눌림·호버 반응은 행 둘레 8px 배경(Layout .row와 같은 방식) */
+  .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 16px 0; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; transition: background-color .15s ease; -webkit-tap-highlight-color: transparent; }
+  .opt:first-child { border-top: 0; }
+  .opt:active { background: var(--card); outline: 8px solid var(--card); border-radius: 4px; border-top-color: var(--card); }
+  @media (hover: hover) { .opt:not(:has(input:checked)):hover { background: var(--card); outline: 8px solid var(--card); border-radius: 4px; border-top-color: var(--card); } }
   .opt input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
   .opt input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
   .ot { flex: 1; min-width: 0; }
   .ot b { display: block; font-size: 17px; line-height: 1.4; }
-  .opt:has(input:checked) { background: var(--brand-weak); border-color: var(--brand); }
+  .opt:has(input:checked) b { color: var(--brand-text); }
   .opt:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
   .privacy { margin-top: 24px; }
 </style>

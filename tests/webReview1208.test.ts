@@ -14,11 +14,11 @@ const ok: DraftResult = { kind: 'ok', preview: { heading: '문제 정의', text:
 
 describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   const copy = buildScreenCopy(true);
-  it('맛보기 주 버튼은 구독 화면 주 버튼(webCta)과 다른 글자 — 같은 글자 버튼을 두 번 누르지 않는다', () => {
+  it('맛보기 주 버튼은 webCta — 구독 화면 주 버튼과 같은 글자라 모바일은 구독 결정을 건너뛰고 바로 이어받기(5회차 r1)', () => {
     const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: ok })!;
     expect(v.cta.kind).toBe('subscribe');
-    expect(v.cta.label).toBe(copy.prep.cta);
-    expect(v.cta.label).not.toBe(copy.prep.webCta);
+    expect(v.cta.label).toBe(copy.prep.webCta);
+    expect(src('src/components/StartFrame.astro')).toContain('lockedCtaHref(');
     expect(src('src/components/StartSubscribeDecision.astro')).toContain('SCREEN_COPY.prep.webCta');
   });
   it('구독 제목: 초안이 켜지면 「모든 준비 틀」 대신 「나머지 초안 항목」, 꺼짐이면 core 그대로', () => {
@@ -135,7 +135,8 @@ describe('6 상세 — 주 버튼 1 + 보조(저장·원문)', () => {
     expect(d).toMatch(/<details class="more-door">[\s\S]*<TossMiniappLink slug=\{l\.slug\} \/>[\s\S]*<\/details>/);
   });
   it('자격 인용은 한 번만(아래 인용이 있으면 위 판정 줄에는 싣지 않는다) · 이모지는 걷는다', () => {
-    expect(d).toContain('const fitQuote = !elig &&');
+    expect(d).not.toContain('fitQuote');   // 5회차: 판정 아래 인용 대신 정보 행(자격은 분류·한국어 한 줄)
+    expect(d).toContain('eligShort');
     expect(d).toContain('plainQuote(');
   });
 });

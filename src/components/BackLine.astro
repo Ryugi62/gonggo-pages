@@ -1,0 +1,23 @@
+---
+// 뒤로 가는 줄 — 어느 화면이나 본문 맨 위 왼쪽 같은 자리(웹 검수5 r1: 질문·준비·구독에만 있고 추천·찾기·상세에는 없어 자리가 달랐다).
+// 이 사이트 안에서 왔으면 기록을 한 칸 되감고(목록 위치·칩 유지), 검색·공유 링크로 바로 열었으면 fallback 주소로 간다. 글자는 core subscribe.back.
+import { SCREEN_COPY } from '@gonggokok/core';
+interface Props { fallback: string }
+const { fallback } = Astro.props;
+---
+<div class="bl"><a class="bl-a" href={fallback} data-back-line>{SCREEN_COPY.subscribe.back}</a></div>
+
+<style is:global>
+  .bl { display: flex; align-items: center; min-height: 44px; margin: 0 0 8px; }
+  .bl-a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .bl-a::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
+  @media (hover: hover) { .bl-a:hover { color: var(--text); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-back-line]').forEach((a) => a.addEventListener('click', (e) => {
+    let same = false;
+    try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  }));
+</script>

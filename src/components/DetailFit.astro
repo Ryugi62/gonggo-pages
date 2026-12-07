@@ -1,29 +1,36 @@
 ---
-// U5 상세 판정 — 「내 조건이면 낼 수 있어요」 한 줄 + 원문 한 줄 근거 + 원문 글자 링크 + 저장 토글. 첫 화면 높이 안에 보인다.
-// 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 글자는 전부 core.
+// U5 상세 새 꼴(웹 검수5 r1) — 판정 배지 → 정보 행 3줄(마감·자격·상금, ListRow 하나 꼴) → 보조(저장 · 공고 원문 보기). 주 버튼은 하단 고정 1개(detail.cta, 페이지가 맡는다).
+// 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
 import { DETAIL_COPY } from '../application/detailFit.ts';
-interface Props { line: string; quote: string | null; sourceUrl: string; slug: string; data: string }
-const { line, quote, sourceUrl, slug, data } = Astro.props;
+interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean }
+const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
-  <div class="fit-top">
-    <p class="fit-line" id="fit-line">{line}</p>
-    <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>
+  {closed ? <p class="fit-badge no">마감됐어요</p> : <p class="fit-badge unk" id="fit-line">{line}</p>}
+  <ul class="info-rows" aria-label="공고 정보">
+    {rows.map((r) => <li class="irow"><span class="il">{r.label}</span><span class="iv">{r.value}</span></li>)}
+  </ul>
+  <div class="fit-acts">
+    {!closed && <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>}
+    <a class="tl fit-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a>
   </div>
-  {quote && <p class="fit-quote" id="fit-quote">“{quote}”</p>}
-  <p class="fit-src"><a class="tl" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></p>
   <script type="application/json" id="fit-data" set:html={data}></script>
 </section>
 
 <style is:global>
-  /* 판정 줄 — 첫 화면에 보이는 핵심 한 줄. 회색 상자 없이 여백으로 구분 */
+  /* 판정 배지 → 정보 행 3줄 → 보조. 회색 상자·띠 없이 구분선 행(ListRow) */
   .fit { margin-top: 16px; }
-  .fit-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .fit-line { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 700; }
-  .fit-line.ok { color: var(--ok); }
-  .fit-line.no { color: var(--no); }
-  .fit-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
-  .fit-src { margin: 0; }
+  .fit-badge { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; font-weight: 700; }
+  .fit-badge.unk { background: var(--warn-bg); color: var(--warn); }
+  .fit-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .fit-badge.no { background: var(--no-bg); color: var(--no); }
+  .info-rows { list-style: none; margin: 16px 0 0; padding: 0; }
+  .irow { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .irow:first-child { border-top: 0; }
+  .il { flex: none; width: 56px; font-size: 15px; color: var(--muted); }
+  .iv { flex: 1; min-width: 0; font-size: 16px; line-height: 1.5; font-weight: 600; text-align: right; }
+  .fit-acts { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
+  .fit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
   .save { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
   .save[aria-pressed="true"] { background: var(--brand-weak); color: var(--brand-text); }
   .save:active { transform: scale(0.98); }
@@ -48,6 +55,7 @@ const { line, quote, sourceUrl, slug, data } = Astro.props;
         line.textContent = v.line;
         line.classList.toggle('ok', v.verdict === '맞음');
         line.classList.toggle('no', v.verdict === '안 맞음');
+        line.classList.toggle('unk', v.verdict !== '맞음' && v.verdict !== '안 맞음');
       }
     } catch { /* 조건을 못 읽으면 처음 글자 그대로 */ }
   }

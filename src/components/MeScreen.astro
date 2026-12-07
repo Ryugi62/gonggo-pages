@@ -1,13 +1,15 @@
 ---
-// U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 4개(내 상황·관심 분야 / 구독 / 알림 / 해지 방법) + 대필 안 함 한 줄.
-// 주 버튼은 저장이 비었을 때 공통 꼴의 「나한테 맞는 대회 보기」 하나뿐. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 알림·해지는 지금 실제로 되는 것만.
+// U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 3개(내 상황·관심 분야 / 구독 / 해지 방법) + 후기 틀 행 + 대필 안 함 한 줄.
+// 주 버튼은 저장이 비었을 때 공통 꼴의 「나한테 맞는 대회 보기」 하나뿐. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 보내지 않는 기능의 행은 그 기능이 생길 때까지 숨긴다(5회차 r1).
 import Chevron from './Chevron.astro';
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
 import { SAVED_KEY } from '../application/savedFlow.ts';
 
 const ME = SCREEN_COPY.me;
 const SAVED = SCREEN_COPY.saved;
+import BackLine from './BackLine.astro';
 ---
+<BackLine fallback="/" />
 <h1 style="margin-top:0">{ME.title}</h1>
 
 <section aria-labelledby="saved-h" id="saved" data-key={SAVED_KEY} style="margin-top:24px">
@@ -27,7 +29,6 @@ const SAVED = SCREEN_COPY.saved;
 <div class="rows">
   <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
   <a class="row" href="/start/subscribe/"><span class="rt"><b>{ME.subRow}</b><span>{ME.subOff}</span></span><Chevron /></a>
-  <a class="row" href="/c/contest/cal/"><span class="rt"><b>{ME.alertRow}</b><span>웹은 알림을 보내지 않아요. 마감일은 캘린더로 받을 수 있어요</span></span><Chevron /></a>
   <a class="row" href="/start/review/"><span class="rt"><b>수상했어요 — 후기 틀 만들기</b><span>받은 상을 고르면 블로그에 쓸 뼈대를 드려요</span></span><Chevron /></a>
   <details class="cancel"><summary>{ME.cancelRow}</summary><p class="sub">해지는 구독을 시작한 토스 앱에서 해요. 웹에서는 결제하지 않아서 웹에서 해지할 것은 없어요.</p></details>
 </div>

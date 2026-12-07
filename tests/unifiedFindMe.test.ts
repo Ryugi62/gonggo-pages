@@ -40,7 +40,8 @@ describe('U5 찾기 — 칩 ≤5 · 검색 · 순서', () => {
   it('공모전 칩은 공모전만(해커톤은 전체에만, 12/07 재검수), 지원사업 칩은 지원사업만', () => {
     expect(findRows(rows, q({ chip: 'contest' }), TODAY).map((l) => l.slug)).toEqual(['c1']);
     expect(findRows(rows, q({ chip: 'support' }), TODAY).map((l) => l.slug)).toEqual(['s1']);
-    expect(chipOfListing(L({ category: '대외활동' }))).toBe('all');
+    expect(chipOfListing(L({ category: '대외활동' }))).toBe('activity');   // 5회차: 필터 페이지 분류에 대외활동(결과 위 칩은 그대로 3개)
+    expect(chipOfListing(L({ category: '해커톤' }))).toBe('all');
   });
   it('검색칸은 이름·주최를 공백 없이 대소문자 무시로 찾는다', () => {
     expect(findRows(rows, q({ text: '코드 재단' }), TODAY).map((l) => l.slug)).toEqual(['c2']);
@@ -169,7 +170,7 @@ describe('U5 상세 소스', () => {
 describe('U6 내 정보·404 소스', () => {
   const m = read('src/components/MeScreen.astro');
   it('행 5개 글자는 core me 키 · NO_GHOSTWRITING 전문 한 줄은 core import', () => {
-    for (const k of ['savedRow', 'answersRow', 'subRow', 'alertRow', 'cancelRow']) expect(m, k).toContain(`ME.${k}`);
+    for (const k of ['savedRow', 'answersRow', 'subRow', 'cancelRow']) expect(m, k).toContain(`ME.${k}`);   // alertRow는 알림이 생길 때까지 숨긴다(5회차 r1)
     expect(m).toContain('NO_GHOSTWRITING');
     expect(m).not.toContain(NO_GHOSTWRITING);
   });

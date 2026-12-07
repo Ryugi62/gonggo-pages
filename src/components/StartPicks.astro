@@ -4,11 +4,13 @@
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, picksCta, NO_ANSWERS } from '@gonggokok/core';
 import { appDoor } from '../domain/tossLink.ts';
 import { DRAFT_ON } from '../application/draftFlow.ts';
+import BackLine from './BackLine.astro';
 const door = appDoor().href;
 const PICKS = SCREEN_COPY.picks;
 const CTA = picksCta(DRAFT_ON);
 ---
 <div id="picks" data-door={door}>
+  <BackLine fallback="/start/" />
   <h1 id="h1" data-no-answers={NO_ANSWERS.title}>{PICKS.title}</h1>
   <p class="sub" id="cond-line">&nbsp;</p>
 
@@ -47,6 +49,7 @@ const CTA = picksCta(DRAFT_ON);
   <li class="pick">
     <div class="head"><span class="bd"></span><span class="vd"></span></div>
     <h2 class="t"><a class="name"></a></h2>
+    <svg class="go" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <ul class="why"></ul>
     <p class="meta small"></p>
   </li>
@@ -72,6 +75,7 @@ const CTA = picksCta(DRAFT_ON);
   .pick .t a { color: var(--text); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
   .pick .t a::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }   /* 카드 어디를 눌러도 상세로 */
   .meta { margin: 32px 0 0; color: var(--sub); font-size: 14px; line-height: 1.55; }   /* 마감 · 주최 한 줄 — 카드 높이는 내용만큼 */
+  .pick .go { position: absolute; top: 40px; right: 20px; color: var(--muted); pointer-events: none; }   /* 카드를 누르면 상세로 간다는 단서 — 셰브론 1개 */
   .why:empty { display: none; }
   .why { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .why li { position: relative; padding-left: 16px; font-size: 18px; line-height: 1.5; color: var(--text); }
@@ -108,7 +112,7 @@ const CTA = picksCta(DRAFT_ON);
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, type ListingSource, type Conditions } from '../application/startFlow.ts';
-  import { stepPick, cardMeta, conditionLine } from '../application/picksNav.ts';
+  import { stepPick, cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
   import { cleanTitle } from '../application/findFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -221,6 +225,8 @@ const CTA = picksCta(DRAFT_ON);
       if (recs.length < 3) { $('widen').textContent = `조건에 꼭 맞는 대회가 ${recs.length}개예요. 질문을 다시 고르면 더 찾아요.`; $('widen').hidden = false; }
       let start = 0;
       try { start = Math.min(Number(sessionStorage.getItem('gk_picks_i') ?? '0') || 0, recs.length - 1); } catch { /* 처음 */ }
+      const after = new URLSearchParams(location.search).get('after');   // 구독 화면 「다른 대회 먼저 볼게요」 — 잠긴 카드의 다음 카드로(마지막이면 첫 카드)
+      if (after !== null) start = nextPickStart(Number(after), recs.length);
       if (start > 0) (ol.children[start] as HTMLElement).scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' as ScrollBehavior });   // 뒤로 오면 보던 카드
       setActive(start);
       let tick = 0;

@@ -3,6 +3,21 @@ import { SCREEN_COPY, eligibilityEvidence, cleanQuote, type Listing, type Condit
 
 // 번들 스크립트는 domain·application만 import한다(AC-64) — 화면이 쓰는 core 글자·타입은 여기서 한 번 더 내보낸다
 export const DETAIL_COPY = SCREEN_COPY.detail;
+
+/** 상세 정보 행 이름 3개 — 판정 배지 아래 ListRow 한 꼴(웹 검수5 r1). core에 키가 없어 문 쪽 한 곳 */
+export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', prize: '상금' } as const;
+const NO_PRIZE = '공고 원문에 없어요';
+const ELIG_FALLBACK = '원문에서 확인해 주세요';
+
+/** 정보 행 3줄 — 마감(날짜 · D-day) · 자격(분류 칩 → 한국어 한 줄 → 안내) · 상금. 영어 원문 인용은 자격 값에 싣지 않는다 */
+export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligLine?: string | null; prize?: string | null }): { label: string; value: string }[] {
+  const eligLine = o.eligLine && /[가-힣]/.test(o.eligLine) && o.eligLine.length <= 48 ? o.eligLine : null;
+  return [
+    { label: DETAIL_ROW_LABELS.deadline, value: o.deadlineText ? (o.ddayLabel ? `${o.deadlineText} · ${o.ddayLabel}` : o.deadlineText) : '상시 모집' },
+    { label: DETAIL_ROW_LABELS.eligibility, value: o.tags.length ? o.tags.join(' · ') : eligLine ?? ELIG_FALLBACK },
+    { label: DETAIL_ROW_LABELS.prize, value: o.prize?.trim() || NO_PRIZE },
+  ];
+}
 export type { Listing, Conditions };
 
 export interface FitView {

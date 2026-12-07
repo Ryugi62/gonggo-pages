@@ -67,13 +67,13 @@ describe('3 준비 화면 로딩 — 스켈레톤(제목 줄 + 항목 3줄)', ()
 describe('4 찾기 — 복원·맨 위로', () => {
   it('상태 직렬화·복원(검색어·칩·순서·불러온 개수·위치)', () => {
     const raw = serializeFind({ text: 'AI', chip: 'contest', sort: 'late', shown: 90 }, 2392);
-    expect(parseFind(raw)).toEqual({ state: { text: 'AI', chip: 'contest', sort: 'late', shown: 90 }, y: 2392 });
+    expect(parseFind(raw)).toEqual({ state: { text: 'AI', chip: 'contest', sort: 'late', due: 'all', shown: 90 }, y: 2392 });   // 마감 범위(due)는 5회차에서 더해졌다
   });
   it('깨진 값·범위 밖은 안전하게', () => {
     expect(parseFind(null)).toBeNull();
     expect(parseFind('{x')).toBeNull();
     const p = parseFind(JSON.stringify({ text: 3, chip: 'zzz', sort: 'x', shown: 1, y: 'a' }))!;
-    expect(p.state).toEqual({ text: '', chip: 'all', sort: 'soon', shown: FIND_PAGE });
+    expect(p.state).toEqual({ text: '', chip: 'all', sort: 'soon', due: 'all', shown: FIND_PAGE });
     expect(p.y).toBeNull();
   });
   it('되살리기 전에는 저장하지 않는다(기본값 덮어쓰기 방지) · 브라우저 자동 복원 끔', () => {

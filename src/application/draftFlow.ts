@@ -13,6 +13,8 @@ export const CONTINUE_LINK_ON = false;
 
 /** 「초안을 복사했어요」 — core prep.copyDone(초안이 켜진 글자 묶음에서) */
 export const copyDone: string = buildScreenCopy(true).prep.copyDone ?? '';
+/** 「틀을 복사했어요」 — core prep.frameCopyDone(마침표·「만」 없는 같은 꼴, 5회차 r1) */
+export const frameCopyDone: string = buildScreenCopy(true).prep.frameCopyDone ?? '';
 
 const SLUG =/^[A-Za-z0-9_-]{1,80}$/;
 
@@ -92,8 +94,9 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   const shown = titleName(o.name);
   // 무료 1개를 쓴 뒤 B·C도 잠긴 꼴 — 잠김 줄 + 잠긴 항목 제목(맛보기 A와 같은 자리)
   const locked = !o.free && o.lockedFrame?.length ? { lockLine: DRAFT_LOCK_LINE, lockedHeadings: [...o.lockedFrame] } : null;
-  // 준비 화면 주 버튼 = 「구독하고 나머지 보기」(prep.cta). 구독 화면 주 버튼(webCta)과 같은 글자면 같은 버튼을 두 번 누르게 된다(12/07 r1·r2)
-  const subscribe = { kind: 'subscribe', label: copy.cta ?? null } as const;
+  // 웹 잠김 주 버튼 = prep.webCta(「토스 앱에서 이어서 보기」) — 웹은 구독이 안 된다(5회차 r1). 구독 결정 화면 주 버튼과 글자가 같아지므로
+  // 모바일은 구독 결정을 건너뛰고 바로 이어받기로 간다(lockedCtaHref) — 같은 글자 버튼이 연달아 두 화면에 나오지 않는다
+  const subscribe = { kind: 'subscribe', label: copy.webCta ?? null } as const;
   const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null, lockLine: null };
   if (!o.allowed) {
     return { ...empty, ...locked, state: 'B', title: fill(copy.title, shown), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
@@ -156,3 +159,15 @@ export function continueHref(o: { slug: string; answers: unknown; freeUsed: stri
   const enc = encodeContinue({ to: 'prep', slug: o.slug, answers: parseAnswers(o.answers), freeUsed: o.freeUsed });
   return enc ? tossOpenLink(enc) : o.fallback;
 }
+
+/** 웹 잠김 주 버튼 도착지 — 모바일은 바로 토스 앱 이어받기, PC는 폰이 안 열리므로 구독 결정(QR) 화면 */
+export const lockedCtaHref = (o: { isPC: boolean; decisionHref: string; continueHref: string }): string => (o.isPC ? o.decisionHref : o.continueHref);
+
+/** B 화면 근거 한 줄 — 「원문: “…”」. 금지 문장은 kit.aiBanQuote, 없으면 공고의 AI 조항 인용(aiUse). 길면 120자에서 자른다 */
+export function banQuoteLine(q: string | null | undefined): string | null {
+  const t = (q ?? '').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  return `원문: “${t.length > 120 ? `${t.slice(0, 119).trimEnd()}…` : t}”`;
+}
+export const banQuoteOf = (l: { kit?: { aiBanQuote?: string | null } | null; clauses?: readonly { kind: string; quote: string }[] }): string | null =>
+  banQuoteLine(l.kit?.aiBanQuote ?? l.clauses?.find((c) => c.kind === 'AI_USE')?.quote ?? null);

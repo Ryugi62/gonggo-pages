@@ -12,6 +12,12 @@ export function stepPick(i: number, key: string, n: number): number | null {
   return null;
 }
 
+/** 구독 화면 「다른 대회 먼저 볼게요」 — 방금 잠긴 카드(1부터 p)의 다음 카드. 0부터 센 번호를 돌려주고, 마지막이면 첫 카드(0). 모르면 0 */
+export function nextPickStart(after: number, n: number): number {
+  if (n < 1 || !Number.isFinite(after) || after < 1) return 0;
+  return after >= n ? 0 : after;
+}
+
 /** 추천 위 조건 줄 — 질문 3개로 고른 것(상황·분야·목표)만. 묻지 않은 시간·방식은 싣지 않는다(12/07 r1·r2) */
 export function conditionLine(c: { status: string; field: string; goals: readonly string[] }): string {
   return [c.status, c.field === '무관' ? '전공 상관없음' : c.field, c.goals.join('·')].filter(Boolean).join(' · ');

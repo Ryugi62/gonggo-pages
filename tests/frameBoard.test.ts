@@ -187,9 +187,7 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
   it('AI용 복사 이름·토스트·두 복사의 차이 한 줄', () => {
     expect(s).toContain('FRAME_COPY_LABEL.secondary');   // §55 2회차: 두 문 같은 글자(core)
     expect(s).not.toContain('내 AI로 가져가기');
-    expect(s).toContain('ChatGPT·Gemini 대화창에 붙여 넣어 보세요');
-    expect(s).toContain('목차·점검표만 복사했어요');
-    expect(s).toMatch(/질문까지 담았으니 ChatGPT·Gemini 대화창에 붙여 넣어 보세요/);   // 두 복사의 차이는 누를 때 토스트로
+    expect(s).toContain('frameCopyDone');   // 5회차: 복사 알림은 core 두 글자(copyDone·frameCopyDone)만 — 「만」·마침표 없는 같은 꼴
     expect(s).not.toContain('class="howto"');   // 제목 아래 설명 두 줄은 하단 한 줄로 합침
   });
   it('후기 틀 입구는 내 정보의 한 줄 행(chevron)', () => {

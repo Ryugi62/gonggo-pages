@@ -19,18 +19,21 @@ const { doorHref } = Astro.props;
     <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="draft-title"></h1></div></div>
     <p class="sub" id="draft-note" hidden></p>
     <p class="draft-line" id="draft-line" hidden></p>
+    <p class="ban-quote" id="draft-ban" hidden></p>
     <article class="draft-text" id="draft-text" hidden><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
     <div id="draft-full" hidden></div>
     <ol class="crit" id="draft-front" hidden></ol>
     <p class="sub draft-lockline" id="draft-lockline" hidden></p>
     <ul class="draft-locks" id="draft-locks" aria-label="잠긴 항목" hidden></ul>
+    <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener" hidden>{SCREEN_COPY.detail.source}</a></p>
   </section>
 
   <article id="body" hidden>
     <div class="f-titlerow"><img class="f-hero" src="https://static.toss.im/3d-emojis/u1F4DD.png" alt="" width="40" height="40" /><div class="f-tt"><h1 id="title"></h1></div></div>
     <p class="sub" id="title-note" hidden></p>
     <p class="title-forbid" id="title-forbid" hidden></p>
-    <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">원문 보기</a></div>
+    <p class="ban-quote" id="title-ban" hidden></p>
+    <div class="badge-line"><span class="src-badge" id="src-badge"></span><a class="orig" id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a></div>
 
     <section class="kit" aria-labelledby="h-quote">
       <h2 id="h-quote">평가항목</h2>
@@ -97,7 +100,6 @@ const { doorHref } = Astro.props;
   <section id="missing" class="state" hidden>
     <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
     <h2>이 공고는 마감됐거나 목록에 없어요</h2>
-    <p class="sub">추천에서 다른 공고를 골라 주세요.</p>
   </section>
 
   <section id="no-answers" class="state" hidden>
@@ -124,7 +126,7 @@ const { doorHref } = Astro.props;
   <div class="bar-acts one"><a class="cta" id="draft-cta" href="#" role="button"></a></div>
 </div>
 <div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only" id="m-cta">{OFFER.ctaHome}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 위 이름으로 검색해요</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
-<div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">추천 보기</a></div>
+<div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">{EMPTY_STATE.cta}</a></div>
 <div class="cta-bar" id="no-answers-bar" hidden><a class="cta" href="/start/">{NO_ANSWERS.cta}</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
@@ -141,7 +143,7 @@ const { doorHref } = Astro.props;
   @keyframes pulse { 50% { opacity: .5; } }
   .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--brand-weak); color: var(--brand-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
   .src-badge.default { background: var(--warn-bg); color: var(--warn); }
-  #title { font-size: 22px; margin-top: 8px; }
+  #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }   /* 대회명은 말줄임 대신 줄바꿈(5회차 r1) — 그림을 제목 위로 올려 폭을 다 쓴다 */
   .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
   #body section { margin-top: 32px; }
   #body h2 { margin-bottom: 4px; }
@@ -168,7 +170,7 @@ const { doorHref } = Astro.props;
   .kit-h h2 { margin: 0; }
   .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok); }
   .quote { margin: 12px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text); }
-  .quote[hidden], .q-badge[hidden], .kit-src[hidden] { display: none; }
+  .quote[hidden], .q-badge[hidden], .kit-src[hidden], .orig[hidden] { display: none; }
   .crit-weight { margin: 4px 0 0; color: var(--muted); }
   .crit-weight[hidden], .judge-list[hidden], .orig-label[hidden] { display: none; }
   .orig-label { margin: 4px 0 0; color: var(--muted); }
@@ -228,7 +230,6 @@ const { doorHref } = Astro.props;
   .frame-bar[hidden] { display: none; }
   /* U4 초안 맛보기 — 회색 상자 없이 여백·Border로 구분, 글자 3단(제목>본문>보조) */
   #draft[hidden], #draft [hidden], .f-titlerow[hidden] { display: none; }
-  #draft h1 { font-size: 22px; margin: 0; }
   #draft .sub { margin: 16px 0 0; }
   .draft-line { margin: 12px 0 0; font-size: 17px; line-height: 1.5; font-weight: 700; color: var(--warn); }
   .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -237,6 +238,9 @@ const { doorHref } = Astro.props;
   .draft-text .rows p, #draft-full .rows p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
   .draft-text .rows p:first-child, #draft-full .rows p:first-child { margin-top: 0; }
   .rows .lab { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }   /* 이름표(쓸 것·넣을 근거·예시 문장) — 보조 단 */
+  .ban-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); }   /* B 근거 — 금지 강조 줄 아래 원문 한 줄(보조 단) */
+  .ban-quote[hidden], .draft-srcrow:has(#draft-src[hidden]) { display: none; }
+  .draft-srcrow { margin: 16px 0 0; }
   .draft-lockline { margin: 24px 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
   .draft-lockline[hidden] { display: none; }
   .draft-locks { list-style: none; margin: 0; padding: 0; }
@@ -246,10 +250,10 @@ const { doorHref } = Astro.props;
   .bar-acts.one { grid-template-columns: 1fr; }
   #draft-bar .cta { display: flex; align-items: center; justify-content: center; text-decoration: none; }
   .gain-h + ul { margin-top: 0; }
-  .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
-  .f-titlerow .f-tt { flex: 1; min-width: 0; }
+  .f-titlerow { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .f-titlerow .f-tt { width: 100%; min-width: 0; }
   .f-titlerow h1 { margin: 0; }
-  .f-hero { flex: none; margin-top: 2px; }
+  .f-hero { flex: none; }
   .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }   /* 하단 바 높이 줄임(검수 gk10a) */
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
@@ -262,7 +266,7 @@ const { doorHref } = Astro.props;
   #copy-ai { margin-top: 8px; padding: 0; }
   #title-note { margin: 16px 0 0; }
   #title-note[hidden] { display: none; }
-  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(176px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
+  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
   .toast[hidden] { display: none; }
   .name-box { margin: 16px auto 0; max-width: 680px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; text-align: center; user-select: all; -webkit-user-select: all; }
   .name-box[hidden], .name-label[hidden] { display: none; }
@@ -281,7 +285,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice } from '../application/frameBoard.ts';
-  import { DRAFT_ON, copyDone, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { DRAFT_ON, continueHref, copyDone, frameCopyDone, lockedCtaHref, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -369,7 +373,7 @@ const { doorHref } = Astro.props;
     frame = f;
     const badge = $('src-badge');
     $('title').textContent = f.title;
-    $<HTMLAnchorElement>('orig').href = f.url;
+    $<HTMLAnchorElement>('orig').href = f.url;   // 글자는 core detail.source(마크업)
     paintBoard(f);
     const crit = $('crit');
     crit.replaceChildren();
@@ -404,11 +408,14 @@ const { doorHref } = Astro.props;
   }
 
   /** U4 — 세 상태가 같은 자리. B·C는 틀 앞부분(열린 사람은 아래 틀 전체), A는 초안만. 주 버튼은 #draft-cta 하나(열린 B·C는 틀 복사 바가 주 버튼) */
-  function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null) {
+  function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null, extra: { ban: string | null; url: string | null }) {
     const show = (id: string, on: boolean) => { $(id).hidden = !on; };
     $('draft').hidden = false;
     $('draft-title').textContent = v.title;
-    show('draft-note', !!v.note); $('draft-note').textContent = v.note ?? '';
+    // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
+    show('draft-note', !!v.note && v.state !== 'A'); $('draft-note').textContent = v.note ?? '';
+    show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
+    const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
     show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';
     const preview = !!v.body;
     show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; paintRows($('draft-rows'), v.body ?? '');
@@ -432,8 +439,10 @@ const { doorHref } = Astro.props;
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
         show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이
         show('draft-line', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
+        show('draft-ban', false);
         const tn = $('title-note'); tn.textContent = v.note ?? ''; tn.hidden = !v.note;
         const tf = $('title-forbid'); tf.textContent = v.forbiddenLine ?? ''; tf.hidden = !v.forbiddenLine;
+        const tb = $('title-ban'); tb.textContent = extra.ban ?? ''; tb.hidden = !extra.ban || !v.forbiddenLine;   // 금지 강조 줄 아래 원문 근거 한 줄
       }
     }
     if (!showAiCopy(v)) { $('copy-ai').remove(); $('copy-md').parentElement!.classList.add('one'); }   // 막힘 1: AI 금지(B)엔 AI 점검 버튼·안내가 없다 — 「틀 복사하기」만
@@ -441,7 +450,22 @@ const { doorHref } = Astro.props;
     if (v.cta.kind === 'frame') { $('draft-bar').hidden = true; $('bar').hidden = false; return; }
     $('bar').hidden = true; $('draft-bar').hidden = false;
     cta.textContent = v.cta.label ?? '';
-    if (v.cta.kind === 'subscribe') { cta.href = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}`; return; }
+    if (v.cta.kind === 'subscribe') {
+      const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}`;
+      cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
+      void (async () => {
+        const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
+        const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);
+        const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
+        const usage = parseUsage(read('gk_usage'), today.slice(0, 7));
+        const now = prepFrameLink(slug, inAppPrep, carryFromWeb(read('gk_start')), inAppDetail);
+        const go = continueHref({ slug, answers: read('gk_intake'), freeUsed: usage.framesOpened[0] ?? null, fallback: now });
+        const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;
+        cta.href = lockedCtaHref({ isPC, decisionHref: decision, continueHref: go });
+        if (!isPC) { cta.target = '_blank'; cta.rel = 'noopener'; }
+      })();
+      return;
+    }
     cta.removeAttribute('href');
     cta.addEventListener('click', (e) => { e.preventDefault(); void copy(draftCopyText(name, v.sections), copyDone); });
   }
@@ -470,8 +494,9 @@ const { doorHref } = Astro.props;
       const readOnlyStore: UsageStore = { get: store.get, set: async () => {} };
       const res = await openFrame(src, shouldConsumeFree(dv) ? store : readOnlyStore, slug, today, 'free');
       $('skeleton').hidden = true;
-      if (dv && wantL && res.kind === 'opened') { render(res.frame); paintDraft(dv, null, wantL.name, res.frame); }
-      else if (dv && wantL && res.kind === 'locked') paintDraft(dv, frameFrontOf(wantL, today), wantL.name, null);
+      const extra = { ban: dv?.state === 'B' && wantL ? banQuoteOf(wantL) : null, url: wantL?.url ?? null };
+      if (dv && wantL && res.kind === 'opened') { render(res.frame); paintDraft(dv, null, wantL.name, res.frame, extra); }
+      else if (dv && wantL && res.kind === 'locked') paintDraft(dv, frameFrontOf(wantL, today), wantL.name, null, extra);
       else if (res.kind === 'opened') render(res.frame);
       else if (res.kind === 'locked') {
         $('locked').hidden = false; $('locked-bar').hidden = false;
@@ -517,6 +542,9 @@ const { doorHref } = Astro.props;
     const t = $('toast');
     t.textContent = msg;
     t.hidden = false;
+    // 알림은 하단 CTA 바로 위 — 보이는 하단 바 높이 위에 얹는다(5회차 r1: 본문 가운데에 떠서 글을 가렸다)
+    const bar = document.querySelector<HTMLElement>('.cta-bar:not([hidden])');
+    t.style.bottom = `calc(${(bar?.offsetHeight ?? 88) + 8}px + env(safe-area-inset-bottom))`;
     clearTimeout(timer);
     timer = window.setTimeout(() => (t.hidden = true), 2400);
   }
@@ -534,8 +562,8 @@ const { doorHref } = Astro.props;
     toast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
     return ok;
   }
-  document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), '복사했어요. 질문까지 담았으니 ChatGPT·Gemini 대화창에 붙여 넣어 보세요.'));
-  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), '목차·점검표만 복사했어요.'));
+  document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), frameCopyDone));
+  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), frameCopyDone));
   $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? '접기' : '더 보기'; });
   $('retry').addEventListener('click', load);
   load();

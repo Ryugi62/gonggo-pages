@@ -1,0 +1,72 @@
+---
+// 찾기 전체 화면 필터 본체(토스 UX 브리프 1, 웹 검수5 r1) — 마감 범위(이번 주·이번 달·전체) · 분류(전체·공모전·지원사업·대외활동) → 하단 고정 「N건 보기」(Layout bottomCta, id=apply), 초기화, 뒤로 가기 = 찾기.
+// 고른 값은 찾기 화면이 쓰는 sessionStorage(gk_find)에 그대로 넣고 돌아간다 — 검색어·순서·스크롤 위치는 건드리지 않는다. 시트·모달 0.
+import { SCREEN_COPY } from '@gonggokok/core';
+import { FILTER_CATEGORIES, FILTER_DUES } from '../application/findFlow.ts';
+---
+<div class="flt-head"><span class="flt-ttl"><a class="flt-back" href="/find/" id="back" aria-label={`${SCREEN_COPY.find.title}로 돌아가기`}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7"/></svg></a><h1>필터</h1></span><button type="button" class="flt-reset" data-reset>초기화</button></div>
+<section class="flt" aria-labelledby="f-due">
+  <h2 id="f-due">마감 범위</h2>
+  <ul class="chips" role="radiogroup" aria-labelledby="f-due">{FILTER_DUES.map((o) => <li><button type="button" class="chip gray" role="radio" data-due={o.id} aria-checked="false">{o.label}</button></li>)}</ul>
+</section>
+<section class="flt" aria-labelledby="f-cat">
+  <h2 id="f-cat">분류</h2>
+  <ul class="chips" role="radiogroup" aria-labelledby="f-cat">{FILTER_CATEGORIES.map((o) => <li><button type="button" class="chip gray" role="radio" data-cat={o.id} aria-checked="false">{o.label}</button></li>)}</ul>
+</section>
+
+<style is:global>
+  .flt-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+  .flt-ttl { display: inline-flex; align-items: center; gap: 4px; }
+  .flt-ttl h1 { margin: 0; font-size: 22px; }
+  .flt { margin-top: 32px; }
+  .flt h2 { margin: 0 0 12px; font-size: 17px; }
+  .flt .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .flt .chip { min-height: 44px; padding: 0 16px; border: 0; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .flt .chip.on { background: var(--btn); color: var(--on-brand); }
+  body.has-cta { padding-bottom: 96px; }
+</style>
+
+<script>
+  import { FIND_PAGE, parseFind, serializeFind, findRows, type FindQuery, type FindChip, type FindDue, type Listing } from '../application/findFlow.ts';
+  import { decodePool, kstToday } from '../application/startFlow.ts';
+
+  const KEY = 'gk_find';
+  const today = kstToday();
+  const $$ = (s: string) => [...document.querySelectorAll<HTMLButtonElement>(s)];
+  const apply = document.getElementById('apply') as HTMLAnchorElement;
+  let pool: Listing[] | null = null;
+  let raw: string | null = null;
+  try { raw = sessionStorage.getItem(KEY); } catch { raw = null; }
+  const saved = parseFind(raw);
+  const base: FindQuery & { shown: number } = saved?.state ?? { text: '', chip: 'all', sort: 'soon', due: 'all', shown: FIND_PAGE };
+  const y = saved?.y ?? null;
+  let chip: FindChip = base.chip;
+  let due: FindDue = base.due ?? 'all';
+
+  function paint() {
+    $$('[data-cat]').forEach((b) => { const on = b.dataset.cat === chip; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+    $$('[data-due]').forEach((b) => { const on = b.dataset.due === due; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+    if (!pool) return;
+    const n = findRows(pool, { ...base, chip, due }, today).length;
+    apply.textContent = n ? `${n.toLocaleString('ko-KR')}건 보기` : '맞는 대회가 없어요';
+    apply.toggleAttribute('aria-disabled', !n);
+  }
+  $$('[data-cat]').forEach((b) => b.addEventListener('click', () => { chip = b.dataset.cat as FindChip; paint(); }));
+  $$('[data-due]').forEach((b) => b.addEventListener('click', () => { due = b.dataset.due as FindDue; paint(); }));
+  document.querySelector('[data-reset]')!.addEventListener('click', () => { chip = 'all'; due = 'all'; paint(); });
+
+  // 찾기에서 들어왔으면 기록을 되감고, 바로 연 필터는 보통 링크로 — 결과에서 뒤로 한 번 = 필터 열기 전 화면
+  const fromFind = () => { try { return new URL(document.referrer).pathname.replace(/index\.html$/, '') === '/find/' && history.length > 1; } catch { return false; } };
+  function commit() {
+    try { sessionStorage.setItem(KEY, serializeFind({ ...base, chip, due, shown: FIND_PAGE }, y ?? 0)); } catch { /* 저장 못 해도 찾기는 열린다 */ }
+  }
+  apply.addEventListener('click', (e) => {
+    if (apply.hasAttribute('aria-disabled')) { e.preventDefault(); return; }
+    commit();
+    if (fromFind()) { e.preventDefault(); history.back(); }
+  });
+  document.getElementById('back')!.addEventListener('click', (e) => { if (fromFind()) { e.preventDefault(); history.back(); } });
+
+  paint();
+  fetch('/start/pool.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { pool = decodePool(j); paint(); }).catch(() => { /* 수는 못 세도 고른 값은 적용된다 */ });
+</script>

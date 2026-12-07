@@ -23,12 +23,12 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
   #sub-decision .topline { min-height: 44px; display: flex; align-items: center; margin-bottom: 16px; }
   #sub-decision .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
   #sub-decision .back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
-  #sd-body { text-align: left; }
-  .sd-hero { display: block; margin: 0 0 24px; }
+  #sd-body { text-align: center; }
+  .sd-hero { display: block; margin: 0 auto 24px; }
   #sd-title { margin: 0; white-space: pre-line; }
   #sd-note { margin: 16px 0 0; }
   .sd-qr { margin: 24px 0 0; }
-  .sd-qr .qr-img { width: 176px; height: 176px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; }
+  .sd-qr .qr-img { margin: 0 auto; width: 176px; height: 176px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; }
   .sd-qr .qr-img svg { display: block; width: 100%; height: 100%; }
   .sd-qr figcaption { margin-top: 8px; color: var(--sub); }
   .sd-qr[hidden] { display: none; }
@@ -59,6 +59,9 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
     const cta = $<HTMLAnchorElement>('sd-cta'); cta.href = href;
     // 뒤로 = 이전 화면 주소로 기록을 바꿔 이동(replace) — history.back도 새 push도 아니라 구독↔준비 사이 고리가 생기지 않는다(12/07 r2)
     const backHref = slug ? `/start/frame/?g=${encodeURIComponent(slug)}${location.search.match(/[&?]p=\d/)?.[0].replace('?', '&') ?? ''}` : '/start/picks/';
+    // 「다른 대회 먼저 볼게요」 = 방금 잠긴 카드가 아니라 다음 카드(p+1, 마지막이면 첫 카드) — 추천 화면이 after를 읽어 정한다(5회차 r1)
+    const after = Number(new URLSearchParams(location.search).get('p'));
+    if (after >= 1) $<HTMLAnchorElement>('sd-link').href = `/start/picks/?after=${after}`;
     const backEl = $<HTMLAnchorElement>('back'); backEl.href = backHref;
     backEl.addEventListener('click', (e) => { e.preventDefault(); location.replace(backHref); });
     const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC는 폰이 안 열리는 버튼 대신 같은 링크 QR
