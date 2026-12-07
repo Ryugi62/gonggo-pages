@@ -29,6 +29,7 @@ describe('1 돌아온 사용자 첫 화면 누를 것 ≤3 — 「답 고치기�
     expect(p).toMatch(/id="redo"[^>]*href="\/start\/\?q=1"|href="\/start\/\?q=1"[^>]*id="redo"/);
     expect(p).toContain('PICKS.redo');
     expect(p).toMatch(/hasAnswers/);
+    expect(p).toMatch(/const showNoAnswers = \(\) => \{ \$\('redo'\)\.hidden = true;/);   // 답 없이 들어온 빈 꼴에선 「답 고치기」 없음(주 버튼이 질문으로)
   });
 });
 

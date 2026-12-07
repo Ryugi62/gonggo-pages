@@ -134,7 +134,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
 
 
   // 답이 없거나 추천이 비면 /start/로 쫓지 않는다(뒤로 가기 고리) — 빈 꼴 한 장: 그림 + 한 줄 + 「나한테 맞는 대회 보기」
-  const showNoAnswers = () => { $('h1').textContent = $('h1').dataset.noAnswers ?? ''; $('skeleton').hidden = true; $('cond-line').hidden = true; $('no-answers').hidden = false; $('no-answers-bar').hidden = false; };   // 답 없이 들어옴 — 「없어요」가 아니라 질문으로(NO_ANSWERS)
+  const showNoAnswers = () => { $('redo').hidden = true; $('h1').textContent = $('h1').dataset.noAnswers ?? ''; $('skeleton').hidden = true; $('cond-line').hidden = true; $('no-answers').hidden = false; $('no-answers-bar').hidden = false; };   // 답 없이 들어옴 — 「없어요」가 아니라 질문으로(NO_ANSWERS)
   const showEmpty = () => { $('skeleton').hidden = true; $('cond-line').hidden = true; $('empty').hidden = false; $('empty-bar').hidden = false; };
 
   const hrefs: string[] = [];
