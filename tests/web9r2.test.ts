@@ -48,7 +48,7 @@ describe('5 빈 상태 그래픽은 뜻마다 다르다', () => {
   it('후기 화면 고를 대회 없음은 그래픽 1개(제목 옆 그림은 숨기고 트로피 하나)', () => {
     const r = src('src/components/StartReview.astro');
     expect(r.slice(r.indexOf('id="pk-empty"')).slice(0, 260)).toContain('EMPTY_GRAPHIC.noAward');
-    expect(r).toContain('pk-hero');
-    expect(r).toMatch(/pk-hero'\)\.hidden = none|pk-hero.*hidden = none/);
+    expect(r).toContain('pk-img');   // 11회차: 제목 줄은 남기고 작은 그림만 숨긴다
+    expect(r).toMatch(/pk-img'\)\.hidden = none/);
   });
 });

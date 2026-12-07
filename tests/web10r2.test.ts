@@ -93,7 +93,7 @@ describe('6 준비 제목은 이름 줄과 상태 줄을 나눈다', () => {
     const p = prepTitleParts('2026년 서천 해양 블루바이오 산업 상시 모집 공모전에 참여해 주세요 안내', '{name} 초안이에요');
     expect(p.name.length).toBeLessThanOrEqual(24);
     expect(p.status).toBe('초안이에요');
-    expect(prepTitleParts('짧은 대회', '{name} 준비 틀이에요')).toEqual({ name: '짧은 대회', status: '준비 틀이에요' });
+    expect(prepTitleParts('짧은 대회', '{name} 준비 틀이에요')).toEqual({ name: '짧은 대회', status: '준비 틀이에요', full: null });
     const s = frame();
     expect(s).toContain('prepTitleParts');
     expect(s).toContain('id="draft-title-name"');
@@ -127,7 +127,7 @@ describe('9 해지 안내 밑 고지는 고지로 보인다', () => {
     const s = src('src/components/MeScreen.astro');
     expect(s).toContain('{NO_GHOSTWRITING}');
     expect(s).toMatch(/class="notice"[^>]*>.*id="no-ghost"/);
-    expect(s).toContain('>안내<');
+    expect(s).toContain('{GHOSTWRITING_CONTEXT}');   // 11회차: 라벨 「안내」 대신 core 해요체 맥락 한 줄
     expect(s).toMatch(/\.notice \{[^}]*border-top: 1px solid var\(--line\)/);
   });
 });

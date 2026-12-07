@@ -23,7 +23,7 @@ describe('1 제목 이름 — titleName', () => {
   it('B·A 제목도 titleName', () => {
     expect(draftView({ ready: true, name: LONG, allowed: false, free: false, result: null })!.title).toBe(copy.title.replace('{name}', titleName(LONG)));
     const ok: DraftResult = { kind: 'ok', preview: { heading: 'h', text: 't', truncated: true }, headings: ['h', 'x'] };
-    expect(draftView({ ready: true, name: LONG, allowed: true, free: false, result: ok })!.title).toBe(copy.draftTitle!.replace('{name}', titleName(LONG)));
+    expect(draftView({ ready: true, name: LONG, allowed: true, free: false, result: ok })!.title).toBe(`${titleName(LONG)} 초안 맛보기예요`);   // 11회차: 무료를 쓴 뒤 A는 맛보기라고 말한다
   });
 });
 

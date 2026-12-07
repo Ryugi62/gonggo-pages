@@ -195,7 +195,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
         li.id = `pick-${ol.children.length + 1}`;
         // 맞는 이유 한 줄 — core pickWhy 한 곳(목표 순서·앞 카드와 다른 말·판정 방식 괄호 제거). 다 쓰였어도 한 줄은 둔다
         const why1 = pickWhy(c.reasons, cond.goals, usedWhy) ?? pickWhy(c.reasons, cond.goals, new Set());
-        q('.meta').textContent = cardMeta(r.listing);   // 마감 · 주최 한 줄(분야·상금은 이유 줄이 말한다)
+        q('.meta').textContent = cardMeta(r.listing, kstToday());   // 마감 · 주최 한 줄(분야·상금은 이유 줄이 말한다)
         const name = q<HTMLAnchorElement>('.name');
         name.textContent = titleNameFull(c.title);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull)
         name.href = `/g/${c.slug}/`;

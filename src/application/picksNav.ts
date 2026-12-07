@@ -1,5 +1,5 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
-import { titleName } from '@gonggokok/core';
+import { titleName, titleNameFull } from '@gonggokok/core';
 import { formatDate } from '../domain/format.ts';
 
 /** ←/→/Home/End로 옮길 카드 번호. 끝에서 멈추고, 다른 키는 null(아무 일 없음). */
@@ -34,8 +34,18 @@ export function prepBackLabel(_action: 'back' | 'replace' | 'link', _answered: b
 }
 
 /** 준비 화면 제목 — 이름 줄(core titleName, 24자 상한)과 상태 줄(「초안이에요」·「준비 틀이에요」)을 나눠 상태가 말줄임에 잘리지 않게 */
-export function prepTitleParts(name: string, template: string): { name: string; status: string } {
-  return { name: titleName(name), status: template.replace('{name}', '').replace(/\s+/g, ' ').trim() };
+export function prepTitleParts(name: string, template: string): { name: string; status: string; full: string | null } {
+  const short = titleName(name);
+  const full = titleNameFull(name);
+  // 이름 줄이 말줄임으로 잘렸으면 전체 이름은 아래 보조 줄로(웹 11회차 r1: 잘린 이름) — CSS로 다시 자르지 않는다
+  return { name: short, status: template.replace('{name}', '').replace(/\s+/g, ' ').trim(), full: full !== short ? full : null };
+}
+
+/** 준비 화면 「이전으로」 도착지 — 온 기록이 있으면 맞는 대회(기록 되감기가 우선), 링크로 바로 들어왔으면 그 대회 상세·없으면 (답이 있으면 맞는 대회, 없으면) 첫 화면 */
+export function prepBackHref(o: { act: 'back' | 'replace' | 'link'; slug: string; answered: boolean; picksHref: string }): string {
+  if (o.act !== 'link') return o.picksHref;
+  if (o.slug) return `/g/${o.slug}/`;
+  return o.answered ? o.picksHref : '/';
 }
 
 /** 추천 위 조건 줄 — 질문 3개로 고른 것(상황·분야·목표)만. 묻지 않은 시간·방식은 싣지 않는다(12/07 r1·r2) */
@@ -44,8 +54,8 @@ export function conditionLine(c: { status: string; field: string; goals: readonl
 }
 
 /** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 「상시 모집」 */
-export function cardMeta(l: { deadline: string | null; organizer?: string | null }): string {
-  return [l.deadline ? `${formatDate(l.deadline)} 마감` : '상시 모집', l.organizer].filter(Boolean).join(' · ');
+export function cardMeta(l: { deadline: string | null; organizer?: string | null }, today?: string): string {
+  return [l.deadline ? `${formatDate(l.deadline, today)} 마감` : '상시 모집', l.organizer].filter(Boolean).join(' · ');
 }
 
 /** (옛) 카드 메타 줄(분야 · 상금 · 주최) — 맞는 이유가 이미 상금이면 같은 말을 두 번 하지 않게 상금을 뺀다. */

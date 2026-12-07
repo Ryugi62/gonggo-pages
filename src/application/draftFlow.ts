@@ -107,7 +107,9 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   if (!r || r.kind !== 'ok') {
     return { ...empty, ...locked, state: 'C', title: fill(copy.draftFailTitle, shown), note: copy.draftFailNote ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
   }
-  const base = { ...empty, state: 'A' as const, title: fill(copy.draftTitle, shown), note: copy.draftNote ?? null, showFrame: false };
+  // 무료를 쓴 뒤(free=false) 도착하는 A는 앞부분뿐 — 제목도 「초안 맛보기예요」(웹 11회차 r1: 버튼은 「준비 시작하기」인데 제목이 「초안이에요」)
+  const title = o.free ? fill(copy.draftTitle, shown) : `${shown} ${DRAFT_LOCKED_STATUS}`;
+  const base = { ...empty, state: 'A' as const, title, note: copy.draftNote ?? null, showFrame: false };
   if (o.free && r.sections?.length) {
     return { ...base, sections: r.sections, cta: { kind: 'copy', label: copy.copyCta ?? null } };
   }
@@ -140,6 +142,8 @@ export const DRAFT_LOCK_FRAME_LINE = '구독하면 나머지 준비 틀 항목�
 
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
 export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
+/** 잠긴 맛보기 화면 제목 끝말 — 열린 초안의 「초안이에요」와 구분 */
+export const DRAFT_LOCKED_STATUS = '초안 맛보기예요';
 
 /** 구독 화면 제목 — 초안이 켜지면 「나머지 초안」을 판다. 글자는 core buildScreenCopy 정본 */
 export const subscribeTitle = (draft: boolean): string => buildScreenCopy(draft).subscribe.title;

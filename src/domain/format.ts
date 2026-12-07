@@ -12,9 +12,11 @@ export function dDayLabel(deadline: string | null, today: string): string {
   return n === 0 ? 'D-day' : `D-${n}`;
 }
 
-export function formatDate(date: string): string {
+/** today를 주면 오늘과 해가 다른 날짜에 연도를 붙인다(「9월 30일」이 지난 날로 읽히지 않게, 웹 11회차 r1) */
+export function formatDate(date: string, today?: string): string {
   const d = at(date);
-  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${DOW[d.getUTCDay()]})`;
+  const year = today && today.slice(0, 4) !== date.slice(0, 4) ? `${d.getUTCFullYear()}년 ` : '';
+  return `${year}${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${DOW[d.getUTCDay()]})`;
 }
 
 export function weekLabel(monday: string): string {

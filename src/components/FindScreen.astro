@@ -65,7 +65,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   #sentinel { height: 1px; }
   /* 제목은 2줄까지(말줄임) · 앞쪽 D 배지 칸은 고정 폭이라 제목 시작 위치가 줄마다 같다 */
   #list-wrap .row .rt b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  #list-wrap .bd { width: 56px; }
+  #list-wrap .bd { min-width: 56px; }   /* 폭은 글자 따라(D-3901도 한 줄) — 고정 폭이면 세 자리 숫자가 줄바꿈 */
   #more-btn { margin-top: 16px; }
   #more-btn[hidden] { display: none; }
   .find-more { margin-top: 32px; }
@@ -115,7 +115,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     const rt = document.createElement('span'); rt.className = 'rt';
     const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
     const m = document.createElement('span');
-    m.textContent = [l.category, l.deadline ? `${formatDate(l.deadline)} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+    m.textContent = [l.category, l.deadline ? `${formatDate(l.deadline, today)} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
     if (cond && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; m.append(f); }   // 같은 줄 끝에 붙여 행 높이가 안 바뀐다
     rt.append(b, m);
     a.append(bd, rt); li.append(a); return li;

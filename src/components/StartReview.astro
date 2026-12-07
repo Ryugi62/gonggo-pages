@@ -13,7 +13,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 
   <!-- 공고 없이 열리면(내 정보 「수상했어요」) 먼저 한 과업: 어느 대회에서 받았는지 고른다 — 이 기기에서 연 대회·저장한 대회(최근순) + 찾기 검색 -->
   <section id="pick" hidden>
-    <div class="f-titlerow" id="pk-hero"><img class="f-hero" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" /><div class="f-tt"><h1>어느 대회에서 받았나요?</h1>
+    <div class="f-titlerow" id="pk-hero"><img class="f-hero" id="pk-img" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" /><div class="f-tt"><h1>어느 대회에서 받았나요?</h1>
       <p class="howto">고르면 그 대회의 후기 틀을 만들어요</p></div></div>
     <div class="find-search pk-search"><input id="pk-input" type="search" enterkeyhint="search" autocomplete="off" placeholder={SCREEN_COPY.find.search} aria-label={SCREEN_COPY.find.search} /></div>
     <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
@@ -21,8 +21,8 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     <p class="sub" id="pk-none" hidden>검색 결과가 없어요. 다른 이름으로 찾아 보세요.</p>
     <section id="pk-empty" class="state" hidden>
       <img src={EMPTY_GRAPHIC.noAward} alt="" width="96" height="96" />
-      <h2>아직 고를 대회가 없어요</h2>
-      <p class="sub">대회를 찾아 준비 틀을 열어 보면 여기에 모여요.</p>
+      <h2>상을 받은 대회를 찾아 보세요</h2>
+      <p class="sub">위 검색칸에 대회 이름을 적으면 바로 골라요.</p>
     </section>
   </section>
 
@@ -70,7 +70,6 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 
 <div class="cta-bar frame-bar" id="bar" hidden><div class="bar-acts one"><button class="cta" id="copy" type="button" disabled>후기 틀 복사하기</button></div></div>
 <div class="cta-bar" id="alt-bar" hidden><a class="cta" id="alt-cta" href="/start/picks/">추천 보기</a></div>
-<div class="cta-bar" id="pick-empty-bar" hidden><a class="cta" href="/find/">대회 찾아보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
@@ -78,7 +77,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   #review .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   #review .s1 { height: 32px; width: 60%; } #review .s2 { height: 240px; }
   @keyframes pulse { 50% { opacity: .5; } }
-  #review #pk-hero[hidden] { display: none; }
+  #review #pk-img[hidden] { display: none; }
   #review .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
   #review .f-tt { flex: 1; min-width: 0; }
   #review .f-titlerow h1 { margin: 0; font-size: 22px; }
@@ -105,13 +104,12 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   .bar-acts.one { display: block; max-width: 680px; margin: 0 auto; }
   .bar-acts.one .cta { width: 100%; height: 48px; border: 0; font-family: inherit; cursor: pointer; }
   .bar-acts.one .cta:disabled { opacity: .4; cursor: not-allowed; }
-  #pick[hidden], #pk-none[hidden], #pk-empty[hidden], #pick-empty-bar[hidden] { display: none; }
+  #pick[hidden], #pk-none[hidden], #pk-empty[hidden] { display: none; }
   #pick .find-search { margin-top: 24px; }
   #pick .find-search input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
   #pk-h { margin: 32px 0 0; font-size: 17px; }
   .pk-list { margin: 8px 0 0; padding: 0; list-style: none; }
   #pk-none { margin-top: 24px; }
-  #review ~ #pick-empty-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   #review ~ .cta-bar.frame-bar, #review ~ #alt-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   #review ~ .frame-bar[hidden], #review ~ #alt-bar[hidden] { display: none; }
   #review ~ .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
@@ -121,7 +119,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 <script>
   import { attachKit } from '../application/frameBoard.ts';
   import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
-  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf } from '../application/awardFlow.ts';
+  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf, reviewFrameOf } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
   import { cardMeta } from '../application/picksNav.ts';
   import { parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
@@ -186,9 +184,9 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
       const q = input.value;
       const items = awardCandidates(pool, opened, saved, q);
       const none = !q.trim() && items.length === 0;
-      $('pk-empty').hidden = !none; $('pick-empty-bar').hidden = !none;
-      $('pk-hero').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개)
-      document.querySelector<HTMLElement>('#pick .find-search')!.hidden = none; $('pk-h').hidden = none;
+      $('pk-empty').hidden = !none;
+      $('pk-img').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개) — 제목·검색칸은 남겨 둔다(막다른 버튼 대신 바로 찾아 고른다, 웹 11회차 r1)
+      $('pk-h').hidden = none;
       $('pk-none').hidden = !(q.trim() && items.length === 0);
       $('pk-h').textContent = q.trim() ? '찾은 대회' : '최근 연 대회·저장한 대회';
       $('pk-list').replaceChildren(...items.map((l) => {
@@ -196,7 +194,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
         const a = document.createElement('a'); a.className = 'row'; a.href = `/start/review/?g=${encodeURIComponent(l.slug)}&from=pick`;
         const rt = document.createElement('span'); rt.className = 'rt';
         const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
-        const m = document.createElement('span'); m.textContent = cardMeta(l);
+        const m = document.createElement('span'); m.textContent = cardMeta(l, today);
         rt.append(b, m); a.append(rt);
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('class', 'go'); svg.setAttribute('width', '24'); svg.setAttribute('height', '24'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
@@ -218,7 +216,13 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
       const kitRes = await fetch('/start/kit.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
       const pool = attachKit(decodePool(await r.json()), kitRes);
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
-      const res = await openFrame(src, store, slug, today, 'free');   // 이미 연 틀이면 횟수를 더 쓰지 않는다
+      // 이미 연 틀은 openFrame(횟수 그대로), 안 연 대회는 사용 기록을 건드리지 않고 뼈대만 만든다(무료 1개 소비 0)
+      let usedFrames: string[] = [];
+      try { usedFrames = parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)).framesOpened; } catch { usedFrames = []; }
+      const target = pool.find((l) => l.slug === slug);
+      const res: Awaited<ReturnType<typeof openFrame>> = usedFrames.includes(slug) || !target
+        ? await openFrame(src, store, slug, today, 'free')
+        : { kind: 'opened', frame: reviewFrameOf(target, today) };
       $('skeleton').hidden = true;
       if (res.kind === 'opened') {
         frame = res.frame;

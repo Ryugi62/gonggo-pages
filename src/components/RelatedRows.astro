@@ -10,7 +10,7 @@ import { cleanTitle } from '../application/findFlow.ts';
 interface Props { items: PublicListing[]; group?: string; cap?: number; hideCategory?: boolean }
 const { items, group = 'rel', cap, hideCategory = false } = Astro.props;
 // §49 AC-230 분류 목록은 분류 이름을 되풀이하지 않고 주최를 앞에
-const meta = (l: PublicListing) => [hideCategory ? l.organizer : l.category, l.deadline ? `${formatDate(l.deadline)}${deadlineTimeOf(l.deadlineTime) ? ` ${deadlineTimeOf(l.deadlineTime)}` : ''} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+const meta = (l: PublicListing) => [hideCategory ? l.organizer : l.category, l.deadline ? `${formatDate(l.deadline, today)}${deadlineTimeOf(l.deadlineTime) ? ` ${deadlineTimeOf(l.deadlineTime)}` : ''} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
 ---
 <ul class="rel rows" data-rows={group}>
   {items.map((l) => {

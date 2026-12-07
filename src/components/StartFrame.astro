@@ -149,6 +149,7 @@ const { doorHref } = Astro.props;
   .f-tn { display: block; }
   .f-ts { display: block; }
   .f-ts:empty { display: none; }
+  .f-tf { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }   /* 전체 이름 보조 줄 — 줄바꿈만, 말줄임 없음 */
   .f-hero { width: 40px; height: 40px; display: block; }
   .more-d section[hidden] { display: none; }
   .more-d section { margin-top: 32px; }   /* 절 사이·「목차」 제목 위 ≥24px — 위 글에 붙지 않게(6회차 r1) */
@@ -302,7 +303,7 @@ const { doorHref } = Astro.props;
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
-  import { prepBackAction, prepBackLabel, prepTitleParts } from '../application/picksNav.ts';
+  import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts } from '../application/picksNav.ts';
   import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
@@ -330,7 +331,7 @@ const { doorHref } = Astro.props;
   try { const ru = document.referrer ? new URL(document.referrer) : null; refPath = ru && ru.origin === location.origin ? ru.pathname : ''; } catch { refPath = ''; }
   const backAct = prepBackAction(refPath, history.length);
   const backEl = $<HTMLAnchorElement>('back');
-  backEl.href = answeredBefore || backAct !== 'link' ? picksHref : '/start/';
+  backEl.href = prepBackHref({ act: backAct, slug, answered: answeredBefore, picksHref });   // 링크로 바로 들어왔으면 그 대회 상세로(웹 11회차 r1: 질문 1로 가던 결함)
   backEl.textContent = prepBackLabel(backAct, answeredBefore);
   backEl.addEventListener('click', (e) => {
     if (backAct === 'back') { e.preventDefault(); history.back(); }
@@ -338,10 +339,13 @@ const { doorHref } = Astro.props;
   });
 
   /** 제목 = 이름 줄 + 상태 줄(둘 다 늘 보인다) */
-  function paintTitle(h: HTMLElement, nameText: string, status: string) {
+  function paintTitle(h: HTMLElement, nameText: string, status: string, full: string | null = null) {
     const n = document.createElement('span'); n.className = 'f-tn'; n.id = `${h.id}-name`; n.textContent = nameText;
     const t = document.createElement('span'); t.className = 'f-ts'; t.id = `${h.id}-status`; t.textContent = status;
     h.replaceChildren(n, t);
+    // 이름 줄이 말줄임으로 잘렸으면 전체 이름을 제목 아래 보조 줄로(CSS로 다시 자르지 않는다 — 웹 11회차 r1)
+    h.parentElement?.querySelector('.f-tf')?.remove();
+    if (full) { const p = document.createElement('p'); p.className = 'f-tf'; p.id = `${h.id}-full`; p.textContent = full; h.after(p); }
   }
 
   function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }
@@ -451,7 +455,7 @@ const { doorHref } = Astro.props;
     $('draft').hidden = false;
     $<HTMLImageElement>('draft-hero').src = heroOf(v.state); $<HTMLImageElement>('body-hero').src = heroOf(v.state);   // 상태마다 그래픽 1개(A 📝 · B 🚫 · C 📑)
     const tp = prepTitleParts(name, v.title.replace(titleNameFull(name), '{name}'));   // 이름 줄 + 상태 줄(10회차 r1: 상태 말이 말줄임에 잘리던 결함)
-    paintTitle($('draft-title'), tp.name, tp.status);
+    paintTitle($('draft-title'), tp.name, tp.status, tp.full);
     // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
     show('draft-note', !!v.note && v.state !== 'A'); $('draft-note').textContent = v.note ?? '';
     show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
@@ -475,7 +479,7 @@ const { doorHref } = Astro.props;
     show('draft-front', fr.childElementCount > 0);
     if (f) {   // 열린 사람: A는 초안만(틀은 숨김), B·C는 틀 전체가 아래에 — 제목만 이 화면 글자로
       $('body').hidden = v.state === 'A';
-      paintTitle($('title'), tp.name, tp.status);
+      paintTitle($('title'), tp.name, tp.status, tp.full);
       if (v.state !== 'A') {
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
         show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이

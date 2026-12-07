@@ -31,7 +31,7 @@ interface Props {
 }
 const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink } = Astro.props;
 // 세 문 통일 「빼거나 옮기는 것 1」 — 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(HEADER_ICON, 필터 화면 같은 bare·내 정보 자신 제외). 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐고 /check/ 주소는 그대로 열려 있다.
-const action = headerAction ?? (bare || path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
+const action = headerAction ?? (path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
 const canonical = new URL(path, origin ?? Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 ---
@@ -180,7 +180,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .foot a { color: var(--muted); }
   .foot a.fix { display: inline-flex; align-items: center; min-height: 44px; } /* 터치 44(§37 AC-163) */
   /* Badge(TDS) — D-day·마감 상태. D-day 빨강 · D-3까지 주황 · 그 뒤 회색(§55 G9, core ddayToneOfDays = 앱 AC-549) · 마감 흐린 회색 */
-  .bd { display: inline-flex; justify-content: center; align-items: center; flex: none; min-width: 56px; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; background: var(--card); color: var(--sub); }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색, 검수 3회차 r3) */
+  .bd { display: inline-flex; justify-content: center; align-items: center; flex: none; min-width: 56px; white-space: nowrap; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; background: var(--card); color: var(--sub); }   /* §55 4회차 G9: 8일 넘게 남은 공고는 회색(앱과 같은 색, 검수 3회차 r3) */
   .bd.soon { background: var(--no-bg); color: var(--no); }
   .bd.warn { background: var(--warn-bg); color: var(--warn); } /* §55 4회차: D-1~3 주황(core, 앱과 같음) */
   .bd.closed { background: var(--card); color: var(--muted); }

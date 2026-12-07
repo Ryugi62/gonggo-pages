@@ -131,7 +131,7 @@ describe('W1 수상 후기 — 공고 없이 열리면 대회 고르기', () => 
   it('화면에 고르기 단계·빈 상태·「대회 찾아보기」가 있다', () => {
     const s = src('src/components/StartReview.astro');
     expect(s).toContain('어느 대회에서 받았나요?');
-    expect(s).toContain('대회 찾아보기');
+    expect(s).toContain('상을 받은 대회를 찾아 보세요');   // 11회차: 막다른 「대회 찾아보기」 버튼 대신 검색칸에서 바로 고른다
     expect(s).toContain('awardCandidates(');
     expect(s).not.toContain('이 공고를 찾지 못했어요</h2>\n    <p class="sub">추천에서');
   });

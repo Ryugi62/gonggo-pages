@@ -107,7 +107,7 @@ describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
     expect(cond()).toContain('INTAKE_QUESTIONS.map');
   });
   it('추천 카드: 위쪽 줄에 상금이 있으면 「상금 최고」 이유 줄은 빼고, 주최는 위쪽 줄로 합친다', () => {
-    expect(picks()).toContain('cardMeta(r.listing)');   // 12/07 재검수: 카드 아래 한 줄 = 마감 · 주최(picksNav.cardMeta), 이유는 core pickWhy 한 곳
+    expect(picks()).toContain('cardMeta(r.listing, kstToday())');   // 12/07 재검수: 카드 아래 한 줄 = 마감 · 주최(picksNav.cardMeta), 이유는 core pickWhy 한 곳
     expect(picks()).not.toContain('metaLine(');
   });
 });
