@@ -67,6 +67,15 @@ describe('초안 경로', () => {
     assert.ok(!JSON.stringify(r.json).includes('777만원'));
   });
 
+  // 12/08 어플 8회차 r1: 디카시 캐시가 평가항목을 고치기 전(실현 가능성) 목차 그대로 나갔다 → 캐시 목차가 지금 평가항목과 다르면 버리고 새로
+  it('옛 캐시의 목차가 지금 평가항목과 다르면 내보내지 않고 새로 만든다', async () => {
+    const { writeFileSync } = await import('node:fs');
+    writeFileSync(join(dir, 'a-1.json'), JSON.stringify({ sections: [{ heading: '창의성', body: SK('창의성') }, { heading: '시장성', body: SK('시장성') }] }));
+    const r = await get('s=a-1&full=1');
+    assert.equal(calls.length, 1, '목차가 바뀐 옛 캐시를 버리고 LLM 1회');
+    assert.deepEqual(r.json.headings, ['창의성', '실현가능성']);
+  });
+
   it('같은 공고 두 번째는 캐시 — LLM 0회, 같은 앞부분, 새 서비스(재시작)에서도 파일에서', async () => {
     const a = await get('s=a-1'); const b = await get('s=a-1');
     assert.equal(calls.length, 1);
