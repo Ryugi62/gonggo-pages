@@ -46,7 +46,7 @@ const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug
 const catSlug = categorySlug(l.category);
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 // 주 버튼 = core picksCta() 하나(준비 틀 화면으로). 원문은 글자 링크(detail.source)로 내렸다. 마감된 공고는 지금 낼 수 있는 공고로.
-const cta = closed ? { href: openCat, label: '지금 낼 수 있는 공고 보기' } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: picksCta(), attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 공고 보기' } };
+const cta = closed ? { href: openCat, label: '지금 낼 수 있는 공고 보기' } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: picksCta(DRAFT_ON), attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 공고 보기' } };
 const path = `/g/${l.slug}/`;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [
@@ -65,16 +65,19 @@ const jsonLd = [
   ...(faq.length ? [faqJsonLd(faq)] : []),
 ];
 import { picksCta } from '@gonggokok/core';
+import { DRAFT_ON } from '../../application/draftFlow.ts';
 import DetailFit from '../../components/DetailFit.astro';
 import { toCoreListing } from '../../application/startFlow.ts';
 import { fitView } from '../../application/detailFit.ts';
+import { plainQuote } from '../../application/listClean.ts';
 import { isTeamContest } from '../../application/findFlow.ts';
 import { tidyQuote as snipTidy, eligibilitySnippet } from '../../application/quickStart.ts';
 
 // U5 상세 — 판정 한 줄(조건 없이 서버가 그린 처음 값; 조건이 있으면 스크립트가 core 판정으로 바꾼다) + 원문 한 줄 근거 + 저장 토글 + 팀 대회만 「팀원 찾기」
 const coreL = toCoreListing(l);
 const fit0 = fitView(coreL, null);
-const fitQuote = fit0.quote && snipTidy(fit0.quote).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(fit0.quote)) : null;
+// 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
+const fitQuote = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;
 const team = !closed && isTeamContest(l);---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={closed}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={`/c/${catSlug}/`}>{l.category}</a></nav>
@@ -113,7 +116,7 @@ const team = !closed && isTeamContest(l);---
     )}
     {elig && (
       <>
-        <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(elig)).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
+        <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
         <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
       </>
     )}
@@ -159,15 +162,19 @@ const team = !closed && isTeamContest(l);---
   )}
 
   {/* §45 AC-202 — 문(토스)+읽는 법은 핵심 정보·비슷한 공고 뒤 맨 아래 */}
-  <section class="rows door" aria-label="더 보기">
-    <TossMiniappLink slug={l.slug} />
-    {readCard && (
-      <a class="row" href={`/g/${l.slug}/read/`}>
-        <span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>공고가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span>
-        <Chevron />
-      </a>
-    )}
-  </section>
+  {/* 12/07 재검수: 상세 과업 = 주 버튼 1(하단) + 보조(저장·원문). 앱 문·읽는 법 행은 접힌 「더 보기」 안으로 — 화면에 보이는 과업은 3개 이하, 링크는 DOM에 남는다(두 문 정책 시험·크롤) */}
+  <details class="more-door">
+    <summary>더 보기<Chevron /></summary>
+    <section class="rows door" aria-label="더 보기">
+      <TossMiniappLink slug={l.slug} />
+      {readCard && (
+        <a class="row" href={`/g/${l.slug}/read/`}>
+          <span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>공고가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span>
+          <Chevron />
+        </a>
+      )}
+    </section>
+  </details>
 
 </Layout>
 <script is:inline>

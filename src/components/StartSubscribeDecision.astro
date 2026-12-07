@@ -2,6 +2,7 @@
 // U4 구독 결정(화면명세 §5) — 3D 🎫 1개 → 제목 subscribe.title(가격 숫자 0, 「커피 한 잔 값」) → 모바일은 하단 고정 주 버튼 = 토스 앱 이어받기 링크, PC는 같은 링크 QR.
 // 웹은 결제 0 — 결제는 토스 앱에서 끝난다. 글자는 전부 core SCREEN_COPY(subscribe·prep.webCta), 이 파일에 한국어 낱말을 새로 쓰지 않는다.
 import { SCREEN_COPY } from '@gonggokok/core';
+import { DRAFT_ON, subscribeTitle } from '../application/draftFlow.ts';
 const SUB = SCREEN_COPY.subscribe;
 const CTA = SCREEN_COPY.prep.webCta ?? '';
 ---
@@ -9,7 +10,7 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
   <div class="topline"><a class="back" href="/start/picks/" id="back">{SUB.back}</a></div>
   <div id="sd-body">
     <img class="sd-hero" src="https://static.toss.im/3d-emojis/u1F3AB.png" alt="" width="96" height="96" />
-    <h1 id="sd-title">{SUB.title}</h1>
+    <h1 id="sd-title">{subscribeTitle(DRAFT_ON)}</h1>
     <p class="sub" id="sd-note">{SUB.webNote}</p>
     <figure class="sd-qr" id="sd-qr" hidden><div class="qr-img" id="sd-qr-img"></div><figcaption class="small">{SUB.webQr}</figcaption></figure>
     <p class="sd-link"><a id="sd-link" href="/start/picks/">{SUB.link}</a></p>
@@ -56,7 +57,10 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
     const now = prepFrameLink(slug, inAppPrep, carryFromWeb(read('gk_start')), inAppDetail);   // 지금 쓰는 앱 링크(이어받기 스위치 꺼짐일 때 그대로)
     const href = continueHref({ slug, answers: read('gk_intake'), freeUsed: usage.framesOpened[0] ?? null, fallback: now });
     const cta = $<HTMLAnchorElement>('sd-cta'); cta.href = href;
-    $<HTMLAnchorElement>('back').href = slug ? `/start/frame/?g=${encodeURIComponent(slug)}` : '/start/picks/';
+    // 뒤로 = 이전 화면 주소로 기록을 바꿔 이동(replace) — history.back도 새 push도 아니라 구독↔준비 사이 고리가 생기지 않는다(12/07 r2)
+    const backHref = slug ? `/start/frame/?g=${encodeURIComponent(slug)}${location.search.match(/[&?]p=\d/)?.[0].replace('?', '&') ?? ''}` : '/start/picks/';
+    const backEl = $<HTMLAnchorElement>('back'); backEl.href = backHref;
+    backEl.addEventListener('click', (e) => { e.preventDefault(); location.replace(backHref); });
     const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC는 폰이 안 열리는 버튼 대신 같은 링크 QR
     if (isPC) { $('sd-qr-img').innerHTML = qrSvg(href); $('sd-qr').hidden = false; $('sd-bar').hidden = true; }
     try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }

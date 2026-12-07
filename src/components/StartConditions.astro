@@ -1,11 +1,11 @@
 ---
 // 세 문 통일 U3(SPEC-세문통일 2026-12-07) — 나에 대해: 한 화면 한 질문 × 3(core INTAKE_QUESTIONS 한 벌), 고르면 바로 다음(주 버튼 없음),
 // 뒤로 = 앞 질문(히스토리), 답은 이 기기(localStorage)에만. 질문·선택지 글자는 core에서만 꺼낸다(세 문 글자 차이 0).
-import { INTAKE_QUESTIONS, INTAKE_NOTE } from '../application/startFlow.ts';
+import { INTAKE_QUESTIONS, INTAKE_NOTE, SCREEN_COPY } from '../application/startFlow.ts';
 ---
 <div id="start" data-steps={INTAKE_QUESTIONS.length}>
   <div class="topline">
-    <button class="back" id="back" type="button">이전 질문</button>
+    <button class="back" id="back" type="button">{SCREEN_COPY.subscribe.back}</button>
   </div>
 
   {INTAKE_QUESTIONS.map((q, n) => (

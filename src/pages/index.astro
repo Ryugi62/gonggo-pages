@@ -3,6 +3,7 @@
 // 처음 보이는 누를 것 3개(머리줄 아이콘·주 버튼·글자 링크). 옛 목록·분류·태그·주별·팀원·포트폴리오·토스 링크는 /find/와 아래 접힌 「분류별로 보기」로 옮겼고, 주소·사이트맵은 그대로다.
 import Layout from '../layouts/Layout.astro';
 import { SCREEN_COPY, HEADER_ICON, homeTitle } from '@gonggokok/core';
+import { DRAFT_ON } from '../application/draftFlow.ts';
 import TossMiniappLink from '../components/TossMiniappLink.astro';
 import Chevron from '../components/Chevron.astro';
 import { index, listings, categories, tags } from '../adapters/site/data.ts';
@@ -16,7 +17,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 ---
 <Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: HOME.cta! }} bottomLink={{ href: '/find/', label: HOME.link! }} headerAction={{ href: '/me/', label: HEADER_ICON.label }}>
   <section class="home-hero">
-    <h1 class="home-title">{homeTitle()}</h1>
+    <h1 class="home-title">{homeTitle(DRAFT_ON)}</h1>
     <img class="home-art" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="120" height="120" />
   </section>
 

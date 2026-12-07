@@ -2,7 +2,8 @@
 // U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 4개(내 상황·관심 분야 / 구독 / 알림 / 해지 방법) + 대필 안 함 한 줄.
 // 주 버튼은 저장이 비었을 때 공통 꼴의 「나한테 맞는 대회 보기」 하나뿐. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 알림·해지는 지금 실제로 되는 것만.
 import Chevron from './Chevron.astro';
-import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING } from '@gonggokok/core';
+import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE } from '@gonggokok/core';
+import { NO_GHOSTWRITING_BAR } from '../application/frameBoard.ts';   // 해요체 한 줄 — core NO_GHOSTWRITING은 합니다체(12/07 재검수, core 이전 요청)
 import { SAVED_KEY } from '../application/savedFlow.ts';
 
 const ME = SCREEN_COPY.me;
@@ -31,7 +32,7 @@ const SAVED = SCREEN_COPY.saved;
   <details class="cancel"><summary>{ME.cancelRow}<Chevron /></summary><p class="sub">해지는 구독을 시작한 토스 앱에서 해요. 웹에서는 결제하지 않아서 웹에서 해지할 것은 없어요.</p></details>
 </div>
 
-<p class="small" id="no-ghost">{NO_GHOSTWRITING}</p>
+<p class="small" id="no-ghost">{NO_GHOSTWRITING_BAR}</p>
 
 <div class="cta-bar" id="saved-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 <script is:inline define:vars={{ key: SAVED_KEY }}>

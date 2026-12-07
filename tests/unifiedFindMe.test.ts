@@ -37,8 +37,8 @@ describe('U5 찾기 — 칩 ≤5 · 검색 · 순서', () => {
   it('순서 토글 = 마감 늦은 순(상시는 여전히 맨 뒤)', () => {
     expect(findRows(rows, q({ sort: 'late' }), TODAY).map((l) => l.slug)).toEqual(['c1', 's1', 'c2', 'r1']);
   });
-  it('공모전 칩은 공모전+해커톤, 지원사업 칩은 지원사업만', () => {
-    expect(findRows(rows, q({ chip: 'contest' }), TODAY).map((l) => l.slug)).toEqual(['c2', 'c1']);
+  it('공모전 칩은 공모전만(해커톤은 전체에만, 12/07 재검수), 지원사업 칩은 지원사업만', () => {
+    expect(findRows(rows, q({ chip: 'contest' }), TODAY).map((l) => l.slug)).toEqual(['c1']);
     expect(findRows(rows, q({ chip: 'support' }), TODAY).map((l) => l.slug)).toEqual(['s1']);
     expect(chipOfListing(L({ category: '대외활동' }))).toBe('all');
   });

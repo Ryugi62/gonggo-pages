@@ -1,4 +1,5 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
+import { formatDate } from '../domain/format.ts';
 
 /** ←/→/Home/End로 옮길 카드 번호. 끝에서 멈추고, 다른 키는 null(아무 일 없음). */
 export function stepPick(i: number, key: string, n: number): number | null {
@@ -11,7 +12,17 @@ export function stepPick(i: number, key: string, n: number): number | null {
   return null;
 }
 
-/** 카드 메타 줄(분야 · 상금 · 주최) — 맞는 이유가 이미 상금이면 같은 말을 두 번 하지 않게 상금을 뺀다. */
+/** 추천 위 조건 줄 — 질문 3개로 고른 것(상황·분야·목표)만. 묻지 않은 시간·방식은 싣지 않는다(12/07 r1·r2) */
+export function conditionLine(c: { status: string; field: string; goals: readonly string[] }): string {
+  return [c.status, c.field === '무관' ? '전공 상관없음' : c.field, c.goals.join('·')].filter(Boolean).join(' · ');
+}
+
+/** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 「상시 모집」 */
+export function cardMeta(l: { deadline: string | null; organizer?: string | null }): string {
+  return [l.deadline ? `${formatDate(l.deadline)} 마감` : '상시 모집', l.organizer].filter(Boolean).join(' · ');
+}
+
+/** (옛) 카드 메타 줄(분야 · 상금 · 주최) — 맞는 이유가 이미 상금이면 같은 말을 두 번 하지 않게 상금을 뺀다. */
 export function metaLine(l: { category?: string | null; prize?: string | null; organizer?: string | null }, why: string | null): string {
   const prizeIsWhy = !!why && why.startsWith('상금 최고');
   return [l.category, prizeIsWhy ? null : l.prize, l.organizer].filter(Boolean).join(' · ');

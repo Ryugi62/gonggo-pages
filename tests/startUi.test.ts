@@ -107,8 +107,8 @@ describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
     expect(cond()).toContain('INTAKE_QUESTIONS.map');
   });
   it('추천 카드: 위쪽 줄에 상금이 있으면 「상금 최고」 이유 줄은 빼고, 주최는 위쪽 줄로 합친다', () => {
-    expect(picks()).toContain('metaLine(r.listing, why1)');   // 12/07: 이유 거르기·상금 빼기는 core pickWhy·picksNav.metaLine 한 곳
-    expect(picks()).not.toContain('<p class="meta small"></p>');
+    expect(picks()).toContain('cardMeta(r.listing)');   // 12/07 재검수: 카드 아래 한 줄 = 마감 · 주최(picksNav.cardMeta), 이유는 core pickWhy 한 곳
+    expect(picks()).not.toContain('metaLine(');
   });
 });
 
@@ -131,7 +131,7 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
     expect(picks()).toContain('const why1 = ');   // 이유는 1줄(11회차: 카드끼리 겹치지 않게 고름)
     expect(picks()).not.toContain('.burden');   // U3b: 카드는 이름·이유 한 줄·마감만 — 준비 부담은 준비 틀에서
   });
-  it('자격 인용은 1줄로 접는다', () => { expect(picks()).toMatch(/\.elig \.eq \{[^}]*-webkit-line-clamp: 1/); });
+  it('카드에 자격 인용 줄·고정 높이 없음(12/07 재검수 — 빈 회색 판 0)', () => { expect(picks()).not.toContain('.elig'); expect(picks()).not.toMatch(/\.pick \{[^}]*min-height/); });
   it('잠김 화면: 회색 상자 대신 흰 바탕 목록, 보조 행동은 글자 버튼', () => {
     expect(frame()).not.toMatch(/\.gain \{[^}]*background: var\(--card\)/);
     expect(frame()).toContain('class="reopen" id="reopen"');

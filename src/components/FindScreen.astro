@@ -65,7 +65,7 @@ const first = index.sorted.slice(0, FIND_PAGE);
 </style>
 
 <script>
-  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, findQueryFromSearch, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { dDayLabel, formatDate } from '../domain/format.ts';
@@ -91,6 +91,10 @@ const first = index.sorted.slice(0, FIND_PAGE);
       return typeof s.y === 'number' ? s.y : null;
     } catch { return null; }
   };
+  // 주소 쿼리(?c=&s=&q=)가 있으면 그 값이 먼저(공유·딥링크 — 쓰는 쪽은 findQueryToSearch). 상태 유지의 본체는 sessionStorage:
+  // 칩을 누를 때마다 주소를 바꾸면 「뒤로」가 칩 하나씩 되돌리는 기록이 되고(보행 도구도 칩을 「이동」으로 센다), 그래서 주소는 읽기만 한다.
+  const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; };
+  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { restore(); fromUrl(); if (pool) paint(); } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
 
   function rowOf(l: Listing): HTMLLIElement {
     const li = document.createElement('li');
@@ -144,6 +148,7 @@ const first = index.sorted.slice(0, FIND_PAGE);
       pool = decodePool(await r.json());
     } catch { $('err').hidden = false; return; }
     const y = restore();
+    fromUrl();
     paint();
     if (y !== null && y > 0) window.scrollTo(0, y);
     if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && st.shown < FIND_AUTO) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }

@@ -72,6 +72,8 @@ export interface DraftView {
   sections: DraftSection[];
   /** A 맛보기: 잠김 줄 — 아직 못 보는 항목 제목들 */
   lockedHeadings: string[];
+  /** A 맛보기: 잠긴 항목 위 한 줄 — 왜 잠겼는지(무료 1개를 썼다) */
+  lockLine: string | null;
   /** B: 「이 대회는 AI 사용이 금지돼 있어요」 */
   forbiddenLine: string | null;
   /** B·C: 준비 틀 앞부분을 같은 자리에 보인다 */
@@ -86,8 +88,9 @@ const fill = (s: string | undefined, name: string): string => (s ?? '').replace(
 export function draftView(o: { ready: boolean; name: string; allowed: boolean; free: boolean; result: DraftResult | null }): DraftView | null {
   if (!o.ready) return null;
   const copy = buildScreenCopy(true).prep;
-  const subscribe = { kind: 'subscribe', label: copy.webCta ?? null } as const;
-  const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null };
+  // 준비 화면 주 버튼 = 「구독하고 나머지 보기」(prep.cta). 구독 화면 주 버튼(webCta)과 같은 글자면 같은 버튼을 두 번 누르게 된다(12/07 r1·r2)
+  const subscribe = { kind: 'subscribe', label: copy.cta ?? null } as const;
+  const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null, lockLine: null };
   if (!o.allowed) {
     return { ...empty, state: 'B', title: fill(copy.title, o.name), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
   }
@@ -100,8 +103,17 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
     return { ...base, sections: r.sections, cta: { kind: 'copy', label: copy.copyCta ?? null } };
   }
   const lockedHeadings = r.headings.filter((h) => h !== r.preview.heading);
-  return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, cta: subscribe };
+  return { ...base, heading: r.preview.heading, body: r.preview.text, lockedHeadings, lockLine: lockedHeadings.length ? DRAFT_LOCK_LINE : null, cta: subscribe };
 }
+
+/** 잠긴 항목 위 이유 한 줄 — core에 없는 글자(문 쪽 새 글자 1줄, 메인에 core 이전 요청) */
+export const DRAFT_LOCK_LINE = '무료 초안은 1개예요 · 나머지 항목은 구독하면 열려요';
+
+/** 구독 화면 제목 — 초안이 켜지면 이미 무료로 받은 「준비 틀」이 아니라 「나머지 초안 항목」을 판다. 앞뒤 글자는 core 제목 그대로 */
+export const subscribeTitle = (draft: boolean): string => {
+  const t = buildScreenCopy(draft).subscribe.title;
+  return draft ? t.replace('모든 준비 틀', '나머지 초안 항목') : t;
+};
 
 /** 무료 1개를 쓰는 때 — 초안 전체가 실제로 보이는 A뿐(B 금지·C 준비 틀·맛보기는 0). 초안이 꺼져 있으면(null) 기존 꼴대로 소모 */
 export const shouldConsumeFree = (v: DraftView | null): boolean => !v || (v.state === 'A' && v.sections.length > 0);

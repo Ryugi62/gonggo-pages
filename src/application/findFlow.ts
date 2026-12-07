@@ -19,8 +19,27 @@ export const FIND_CHIPS: ReadonlyArray<{ id: FindChip; label: string }> = [
   { id: 'support', label: SCREEN_COPY.find.chipSupport! },
 ];
 
-/** 이 공고가 속한 칩 — 공모전·해커톤 = 공모전 칩, 지원사업 = 지원사업 칩, 나머지는 전체에만 */
-export const chipOfListing = (l: Pick<Listing, 'category'>): FindChip => (l.category === '공모전' || l.category === '해커톤' ? 'contest' : l.category === '지원사업' ? 'support' : 'all');
+/** 이 공고가 속한 칩 — 공모전 = 공모전 칩, 지원사업 = 지원사업 칩, 해커톤·나머지는 전체에만(분류 그대로, 12/07 재검수) */
+export const chipOfListing = (l: Pick<Listing, 'category'>): FindChip => (l.category === '공모전' ? 'contest' : l.category === '지원사업' ? 'support' : 'all');
+
+/** 찾기 상태 ↔ 주소 쿼리(?c=&s=&q=) — 상세에서 뒤로 와도 같은 칩·순서·검색어. 기본값(전체·마감순·빈 검색)은 쿼리에 싣지 않는다 */
+export function findQueryToSearch(q: FindQuery): string {
+  const p = new URLSearchParams();
+  if (q.chip !== 'all') p.set('c', q.chip);
+  if (q.sort !== 'soon') p.set('s', q.sort);
+  if (q.text) p.set('q', q.text);
+  const s = p.toString();
+  return s ? `?${s}` : '';
+}
+export function findQueryFromSearch(search: string): Partial<FindQuery> {
+  const p = new URLSearchParams(search);
+  const out: Partial<FindQuery> = {};
+  const c = p.get('c'), s = p.get('s'), t = p.get('q');
+  if (c === 'all' || c === 'contest' || c === 'support') out.chip = c;
+  if (s === 'soon' || s === 'late') out.sort = s;
+  if (t) out.text = t;
+  return out;
+}
 
 /** 한 번에 그리는 행 수 — 서버가 먼저 그리는 앞부분과 스크롤로 이어 붙이는 단위가 같다 */
 export const FIND_PAGE = 30;

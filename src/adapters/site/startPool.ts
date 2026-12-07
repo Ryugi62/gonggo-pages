@@ -2,6 +2,7 @@
 import prep from '../../../data/prep.json';
 import { allListings, today } from './data.ts';
 import { buildPool, encodePool } from '../../application/startFlow.ts';
+import { cleanForList } from '../../application/listClean.ts';
 import type { PrepSource } from '../../application/prepSources.ts';
 
-export const startPool = () => encodePool(buildPool(allListings, prep as Record<string, PrepSource>, today));
+export const startPool = () => encodePool(buildPool(cleanForList(allListings, today), prep as Record<string, PrepSource>, today));   // 12/07 재검수: 찾기·추천이 같은 정리 목록

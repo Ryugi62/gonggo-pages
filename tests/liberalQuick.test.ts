@@ -83,7 +83,7 @@ describe('2회차 r1 — 약속 문장·자격 줄', () => {
   });
   it('홈·시작 화면 행이 넓힌 문장을 쓴다', () => {
     expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toContain('LIBERAL_SUB_SHOWN');
-    expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('tidyQuote');
+    expect(readFileSync('src/components/StartPicks.astro', 'utf8')).not.toContain('tidyQuote');   // 12/07 재검수: 카드는 이름·이유·마감·주최 — 자격 인용 줄은 걷음(자격은 배지 + 상세)
   });
 });
 
@@ -106,7 +106,7 @@ describe('5회차 — 자격 줄은 판정 낱말이 남게 자른다', () => {
     expect(r.startsWith('…')).toBe(true);
   });
   it('판정 낱말이 없으면 앞부분을 자른다', () => { expect(eligibilitySnippet('가'.repeat(100))).toBe(`${'가'.repeat(43)}…`); });
-  it('화면이 쓴다', () => { expect(readFileSync('src/components/StartPicks.astro', 'utf8')).toContain('eligibilitySnippet'); });
+  it('추천 카드는 더 쓰지 않는다(12/07 재검수, 상세 판정 줄이 쓴다)', () => { expect(readFileSync('src/components/StartPicks.astro', 'utf8')).not.toContain('eligibilitySnippet'); });
 });
 
 import { picksHrefFor } from '../src/application/quickStart.ts';

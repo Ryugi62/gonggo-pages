@@ -73,7 +73,7 @@ describe('감점 4 — 카드 이유 core pickWhy · 메타 한 줄', () => {
     expect(metaLine(l, null)).toBe('공모전 · 1,000만원 · 주최');
   });
   it('메타 줄은 한 줄 말줄임(넘침 0)', () => {
-    expect(picksSrc).toMatch(/\.cat\s*\{[^}]*text-overflow: ellipsis[^}]*white-space: nowrap/);
+    expect(picksSrc).toMatch(/\.meta\s*\{[^}]*font-size: 14px/);   // 12/07 재검수: 메타는 마감 · 주최 한 줄(줄바꿈 허용, 카드 높이는 내용만큼)
     expect(picksSrc).toMatch(/\.head\s*\{[^}]*min-width: 0/);
     expect(picksSrc).toMatch(/\.pick\s*\{[^}]*min-width: 0/);
   });
