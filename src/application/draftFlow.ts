@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, DRAFT_COPY, DRAFT_READY, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
+  buildScreenCopy, DRAFT_COPY, DRAFT_READY, titleName, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -85,20 +85,24 @@ export interface DraftView {
 const fill = (s: string | undefined, name: string): string => (s ?? '').replace('{name}', name);
 
 /** 세 상태 판정. 꺼짐이면 null(지금 준비 틀 꼴). allowed=false면 서버를 부르지 않았으므로 result는 쓰지 않는다. */
-export function draftView(o: { ready: boolean; name: string; allowed: boolean; free: boolean; result: DraftResult | null }): DraftView | null {
+export function draftView(o: { ready: boolean; name: string; allowed: boolean; free: boolean; result: DraftResult | null; lockedFrame?: readonly string[] }): DraftView | null {
   if (!o.ready) return null;
   const copy = buildScreenCopy(true).prep;
+  // 제목의 {name} 자리는 core titleName(괄호·부제 뗌, 24자) — 세 문이 같은 이름
+  const shown = titleName(o.name);
+  // 무료 1개를 쓴 뒤 B·C도 잠긴 꼴 — 잠김 줄 + 잠긴 항목 제목(맛보기 A와 같은 자리)
+  const locked = !o.free && o.lockedFrame?.length ? { lockLine: DRAFT_LOCK_LINE, lockedHeadings: [...o.lockedFrame] } : null;
   // 준비 화면 주 버튼 = 「구독하고 나머지 보기」(prep.cta). 구독 화면 주 버튼(webCta)과 같은 글자면 같은 버튼을 두 번 누르게 된다(12/07 r1·r2)
   const subscribe = { kind: 'subscribe', label: copy.cta ?? null } as const;
   const empty = { note: null, heading: null, body: null, sections: [], lockedHeadings: [], forbiddenLine: null, lockLine: null };
   if (!o.allowed) {
-    return { ...empty, state: 'B', title: fill(copy.title, o.name), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
+    return { ...empty, ...locked, state: 'B', title: fill(copy.title, shown), forbiddenLine: copy.draftForbidden ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
   }
   const r = o.result;
   if (!r || r.kind !== 'ok') {
-    return { ...empty, state: 'C', title: fill(copy.draftFailTitle, o.name), showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
+    return { ...empty, ...locked, state: 'C', title: fill(copy.draftFailTitle, shown), note: copy.draftFailNote ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
   }
-  const base = { ...empty, state: 'A' as const, title: fill(copy.draftTitle, o.name), note: copy.draftNote ?? null, showFrame: false };
+  const base = { ...empty, state: 'A' as const, title: fill(copy.draftTitle, shown), note: copy.draftNote ?? null, showFrame: false };
   if (o.free && r.sections?.length) {
     return { ...base, sections: r.sections, cta: { kind: 'copy', label: copy.copyCta ?? null } };
   }
@@ -132,8 +136,16 @@ export function frameFront(f: Pick<PrepFrame, 'criteria'>): { name: string; weig
   return f.criteria.slice(0, 2).map((c) => ({ name: c.name, weight: c.weight, evidence: c.evidence.slice(0, 2) }));
 }
 
+/** 잠긴 항목 제목 — 틀 앞 2개(보이는 것) 뒤 평가항목 이름들 */
+export const lockedFrameHeadings = (f: Pick<PrepFrame, 'criteria'>): string[] => f.criteria.slice(2).map((c) => c.name);
+
+/** 복사 바 옆 한 줄 — core prep.copyNote(켜짐이면 「본인 경험으로 바꿔 써야 제출할 수 있어요」) */
+export const copyNote = (draft: boolean): string => buildScreenCopy(draft).prep.copyNote ?? '';
+
 /** 잠긴 사람(무료 1개 사용)에게 보이는 틀 앞부분 — 열기 기록을 남기지 않고 core 틀 빌더로 만든다 */
-export const frameFrontOf = (l: Listing, today: string) => frameFront(buildPrepFrame(l, today));
+export const lockedHeadingsOf = (l: Listing, today: string): string[] => lockedFrameHeadings(buildPrepFrame(l, today));
+
+export const frameFrontOf =(l: Listing, today: string) => frameFront(buildPrepFrame(l, today));
 
 /** 화면이 쓰는 켜짐 값 — 실서비스는 core DRAFT_READY 그대로 */
 export const DRAFT_ON: boolean = draftOn(DRAFT_READY, (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.PUBLIC_DRAFT_FORCE);

@@ -1,3 +1,4 @@
+import { youthOnly } from '@gonggokok/core';
 import type { EligibilityTag } from './category.ts';
 
 export type BusinessStatus = '없음' | '예비창업' | '사업자';
@@ -78,7 +79,7 @@ export function tagsFor(quote: string, name: string, c: Constraints): Eligibilit
   const tags: EligibilityTag[] = [];
   if (c.studentOnly || /대학생|대학원생|재학생|휴학생|Students/i.test(text)) tags.push('대학생');
   if (/청년/.test(text) || (c.maxAge !== null && c.maxAge <= 39 && c.maxAge >= 24)) tags.push('청년');
-  if (c.open) tags.push('누구나');
+  if (c.open && !youthOnly(name, quote)) tags.push('누구나');   // 「초·중·고등학생 누구나」는 학생 안의 누구나(core youthOnly, 웹 검수3 r1)
   if (c.business) tags.push('창업자');
   return tags;
 }

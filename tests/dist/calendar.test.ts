@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { dedupeSameTitle } from '../../src/domain/topic.ts';
-import { cleanForList } from '../../src/application/listClean.ts';
+import { listRows } from '@gonggokok/core';
+import { withoutAnyoneForYouth } from '../../src/application/listClean.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
@@ -40,7 +41,7 @@ describe('C1 상세 페이지 캘린더 추가', () => {
 });
 
 describe('C2 구독 피드', () => {
-  const feeds = buildCalendarFeeds(cleanForList(dedupeSameTitle(listings.filter((l) => isOpenAt(l as any, buildDay(), buildTime()))) as any, buildDay()) as any, buildDay(), feedOpts);   // 12/07 재검수: 공개 목록은 시험·퀴즈 제외 + 같은 대회 하나(data.ts와 같은 식) // §37: 공개 목록은 중복 한 줄
+  const feeds = buildCalendarFeeds(listRows(dedupeSameTitle(listings.map(withoutAnyoneForYouth).filter((l) => isOpenAt(l as any, buildDay(), buildTime()))) as any, buildDay()) as any, buildDay(), feedOpts);   // 12/07 재검수: 공개 목록은 시험·퀴즈 제외 + 같은 대회 하나(data.ts와 같은 식) // §37: 공개 목록은 중복 한 줄
   it('피드마다 VEVENT 수 = 목록 공고 수, ≤1MB', () => {
     expect(feeds.length).toBeGreaterThanOrEqual(5);
     for (const f of feeds) {

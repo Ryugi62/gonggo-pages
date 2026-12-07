@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildScreenCopy, SCREEN_COPY } from '@gonggokok/core';
 import { draftView, subscribeTitle, DRAFT_LOCK_LINE, type DraftResult } from '../src/application/draftFlow.ts';
-import { isNoiseListing, cleanForList } from '../src/application/listClean.ts';
+import { listRows } from '@gonggokok/core';
 import { findQueryToSearch, findQueryFromSearch, chipOfListing } from '../src/application/findFlow.ts';
 import { cardMeta, conditionLine } from '../src/application/picksNav.ts';
 
@@ -34,11 +34,10 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   it('구독 화면은 켜짐이면 subscribeTitle을 쓴다', () => {
     expect(src('src/components/StartSubscribeDecision.astro')).toContain('subscribeTitle(DRAFT_ON)');
   });
-  it('내 정보 하단 고지는 해요체(NO_GHOSTWRITING 합니다체 0)', () => {
+  it('내 정보 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)', () => {
     const me = src('src/components/MeScreen.astro');
-    expect(me).toContain('NO_GHOSTWRITING_BAR');
-    expect(me).not.toContain('{NO_GHOSTWRITING}');
-    expect(me).not.toMatch(/ERROR_LINE, NO_GHOSTWRITING /);
+    expect(me).toContain('{NO_GHOSTWRITING}');
+    expect(me).not.toContain('NO_GHOSTWRITING_BAR');
   });
 });
 
@@ -89,29 +88,18 @@ describe('3 찾기 — 상태 유지·목록 정리', () => {
     expect(findQueryToSearch({ chip: 'all', sort: 'soon', text: '' })).toBe('');
     expect(findQueryFromSearch('?c=zzz&s=zzz')).toEqual({});
   });
-  it('시험 데이터·퀴즈·D-300 넘는 영문 글을 뺀다', () => {
-    expect(isNoiseListing({ name: 'hacks test', deadline: '2027-12-10', url: 'https://x.devpost.com/' }, TODAY)).toBe(true);
-    expect(isNoiseListing({ name: 'Custom Paper Bags: How Small Brands Can Get Better Packaging (Unstop)', deadline: '2028-08-17', url: 'https://unstop.com/competitions/x' }, TODAY)).toBe(true);
-    expect(isNoiseListing({ name: 'Mind The Product 2026: Test 3 (Unstop)', deadline: '2026-11-30', url: 'https://unstop.com/quiz/x' }, TODAY)).toBe(true);
-    expect(isNoiseListing({ name: '2026 영상공모전 ‘PLAY 동두천!’', deadline: '2027-10-30', url: 'https://x.kr' }, TODAY)).toBe(false);
-    expect(isNoiseListing({ name: '제7회 한국섬유·패션디자인 콘테스트', deadline: '2026-12-30', url: 'https://x.kr' }, TODAY)).toBe(false);
-  });
-  it('같은 대회(core contestKey)는 마감이 늦은 쪽, 같으면 원문(조항) 많은 쪽 하나만', () => {
+  it('목록 정리는 core listRows 한 곳 — 시험 글·먼 영문 글을 빼고 같은 대회는 마감이 늦은 쪽 하나(웹 검수3 r1: 문 쪽 사본 삭제)', () => {
+    const t = L({ slug: 't', name: 'hacks test', organizer: null, deadline: '2027-12-10' });
+    const far = L({ slug: 'f', name: 'Custom Paper Bags: How Small Brands Can Get Better Packaging', organizer: null, deadline: '2028-08-17' });
     const a = L({ slug: 'a', name: '제2회 CBS 숏폼 공모전', organizer: 'CBS', deadline: '2026-12-20', clauses: [] });
     const b = L({ slug: 'b', name: '[제2회 CBS 숏폼 공모전]', organizer: 'CBS', deadline: '2026-12-25', clauses: [] });
-    const c = L({ slug: 'c', name: '제2회 CBS 숏폼 공모전 ', organizer: 'CBS', deadline: '2026-12-25', clauses: [{ kind: 'TEAM', quote: 'q' }] });
     const other = L({ slug: 'o', name: '전혀 다른 공모전입니다', organizer: '다른곳' });
-    const out = cleanForList([a, b, c, other], TODAY).map((l: { slug: string }) => l.slug);
-    expect(out).toEqual(['c', 'o']);
+    const out = listRows([t, far, a, b, other], TODAY).map((l: { slug: string }) => l.slug);
+    expect(out).toEqual(['b', 'o']);
   });
-  it('주최가 없는 영문·국문 같은 이름은 마감+숫자 뼈대(2027·602)로 한 줄', () => {
-    const k = L({ slug: 'k', name: '2027 아트602 전시 지원 공모', organizer: '아트602', deadline: '2027-06-30' });
-    const e = L({ slug: 'e', name: '2027 ART602 전시 지원 공모', organizer: null, deadline: '2027-06-30' });
-    expect(cleanForList([k, e], TODAY)).toHaveLength(1);
-  });
-  it('공개 목록·추천 재료가 정리 함수를 거친다', () => {
-    expect(src('src/adapters/site/data.ts')).toContain('cleanForList(');
-    expect(src('src/adapters/site/startPool.ts')).toContain('cleanForList(');
+  it('공개 목록·추천 재료가 core listRows를 거친다', () => {
+    expect(src('src/adapters/site/data.ts')).toContain('listRows(');
+    expect(src('src/adapters/site/startPool.ts')).toContain('buildPool(listings,');   // data.ts의 listRows 결과를 그대로(공고 수²라 한 번만)
   });
   it('찾기 화면은 주소 쿼리를 읽고(딥링크) 칩·순서·검색어를 sessionStorage에 둔다 — 칩마다 주소를 바꾸지 않는다', () => {
     const f = src('src/components/FindScreen.astro');

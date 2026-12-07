@@ -36,7 +36,7 @@ describe('§50 검수 2회차 반영 규칙', () => {
   it('준비 틀 사용법(두 복사의 차이)은 제목 아래가 아니라 하단 고정 바 한 줄로 합침(4회차 r1 — 평가항목이 첫 화면에)', () => {
     const s = src('StartFrame.astro');
     expect(s).not.toContain('class="howto"');
-    expect(s).toContain('{NO_GHOSTWRITING_BAR}');
+    expect(s).toContain('{copyNote(DRAFT_ON)}');
   });
 });
 

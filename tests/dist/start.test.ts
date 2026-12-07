@@ -30,12 +30,14 @@ describe('§50 AC-241·242 추천·준비 틀', () => {
       expect(s).not.toContain('class="btn primary');
     }
   });
-  it('준비 틀 하단 고정 바에 대필 금지 문장 + 두 복사 버튼', () => {
+  it('준비 틀 하단 고정 바에 core copyNote 한 줄 + 주 복사 버튼 1개, AI 점검 복사는 본문 글자 링크(웹 검수3 r1)', () => {
     const s = page('/start/frame/');
     const bar = s.slice(s.indexOf('class="cta-bar frame-bar"'));
-    expect(bar).toContain('원고는 대신 쓰지 않아요');
-    expect(bar.indexOf('id="copy-ai"')).toBeGreaterThan(0);
-    expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(bar.indexOf('id="copy-ai"')); // 보조 왼쪽·주 오른쪽(검수 r9) — §55 2회차: 주 = 틀 복사(copy-md, 앱과 같은 쪽)
+    expect(bar).toContain('원고는 대신 쓰지 않아요');   // 초안 꺼짐 빌드의 core prep.copyNote
+    expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(0);
+    expect(bar.slice(0, bar.indexOf('id="draft-bar"'))).not.toContain('id="copy-ai"');
+    expect(s.indexOf('id="copy-ai"')).toBeGreaterThan(0);
+    expect(s.indexOf('id="copy-ai"')).toBeLessThan(s.indexOf('class="cta-bar frame-bar"'));
   });
   it('스크립트가 만드는 점검표 체크박스에도 24px 스타일(전역)', () => {
     expect(page('/start/frame/')).toMatch(/\.checks input\{[^}]*width:24px/);

@@ -96,8 +96,8 @@ describe('U6 내 정보·404 실물', () => {
     const at = ['savedRow', 'answersRow', 'subRow', 'alertRow', 'cancelRow'].map((k) => m.indexOf(SCREEN_COPY.me[k]!));
     expect(at.every((i) => i > 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
-    expect(m).toContain(NO_GHOSTWRITING_BAR);   // 12/07 재검수: 해요체 한 줄(core NO_GHOSTWRITING은 합니다체라 core 이전 요청)
-    expect(m).not.toContain(NO_GHOSTWRITING);
+    expect(m).toContain(NO_GHOSTWRITING);   // 웹 검수3 r1: 세 문 같은 글자 — core NO_GHOSTWRITING 바이트 그대로
+    expect(m).not.toContain(NO_GHOSTWRITING_BAR);
   });
   it('알림은 웹에서 실제로 되는 것(캘린더)만 말하고 푸시를 약속하지 않는다', () => {
     expect(m).toContain('웹은 알림을 보내지 않아요');

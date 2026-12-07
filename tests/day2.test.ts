@@ -29,7 +29,7 @@ describe('AC-131 기준일 = 빌드 날', () => {
     expect(paths).toContain(`/solo/${m.generatedAt}/`);
     expect(paths).toContain('/w/2026-11-16/'); // 11/22 기준에선 열려 있던 주, 11/24엔 비는 주
     expect(m.listings.every((l) => l.rolling || l.deadline! >= '2026-11-24')).toBe(true);
-  });
+  }, 60_000);   // core listRows는 공고 수²로 느리다(1,933건 약 6초) — 수입 시간이 시험 안에 든다
 });
 
 describe('AC-135 같은 대회 중복', () => {

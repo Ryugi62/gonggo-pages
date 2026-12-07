@@ -41,7 +41,7 @@ describe('AC-159 공개 목록은 중복 한 줄', () => {
     const keys = m.listings.map((l) => `${l.name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${l.deadline ?? ''}`);
     expect(new Set(keys).size).toBe(keys.length);
     expect(m.allListings.length).toBeGreaterThan(m.listings.length); // 상세 주소는 전부 남는다
-  });
+  }, 60_000);   // core listRows 수입 시간(공고 수² — 약 6초)
 });
 
 describe('AC-159 자격 찾기도 같은 오늘 판정', () => {

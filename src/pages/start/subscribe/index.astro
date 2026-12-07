@@ -1,7 +1,9 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import StartSubscribeDecision from '../../../components/StartSubscribeDecision.astro';
+import { HEADER_ICON } from '../../../application/startFlow.ts';
+const headerAction = { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label };   // 세 문 같은 자리 「내 정보」(웹 검수3 r1)
 ---
-<Layout title="구독 결정 — 토스 앱에서 이어서 | 공고콕" description="구독은 토스 앱에서 해요. 고른 답과 본 대회가 그대로 이어져요." path="/start/subscribe/" noindex bare>
+<Layout title="구독 결정 — 토스 앱에서 이어서 | 공고콕" description="구독은 토스 앱에서 해요. 고른 답과 본 대회가 그대로 이어져요." path="/start/subscribe/" noindex bare headerAction={headerAction}>
   <StartSubscribeDecision />
 </Layout>

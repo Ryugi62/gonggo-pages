@@ -88,8 +88,8 @@ describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
     expect(s).toContain('수상했어요 — 후기 틀 만들기');
     expect(s).toContain('/start/review/');
   });
-  it('대필 금지 문장은 그대로 하단 고정 바에', () => {
-    expect(s).toContain('{NO_GHOSTWRITING_BAR}');
+  it('복사 바 옆 한 줄은 core prep.copyNote(하단 고정 바)', () => {
+    expect(s).toContain('{copyNote(DRAFT_ON)}');
   });
   it('인용 출처 링크는 새 창 + noopener', () => {
     expect(s).toMatch(/id="kit-src"[^>]*rel="noopener/);
