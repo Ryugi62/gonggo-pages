@@ -140,7 +140,7 @@ export function toTeamCard(i: TeamCardInput): string {
   const d = i.deadline ? daysLeft({ rolling: false, deadline: i.deadline }, i.today) : null;
   return [
     `[공고콕 팀 카드] ${i.listingName}`,
-    `마감: ${i.deadline ? `${i.deadline}${d !== null ? ` (${d === 0 ? 'D-day' : `D-${d}`})` : ''}` : '상시 — 원문에서 확인'}`,
+    `마감: ${i.deadline ? `${i.deadline}${d !== null ? ` (${d === 0 ? '오늘 마감' : `D-${d}`})` : ''}` : '상시 — 원문에서 확인'}`,
     ...(i.ideaLine?.trim() ? [`아이디어: ${i.ideaLine.trim()}`] : []),
     '역할:',
     ...i.roles.map((r) => `- ${r.nickname} — ${r.fields.join('·') || '역할 정하기'}`),

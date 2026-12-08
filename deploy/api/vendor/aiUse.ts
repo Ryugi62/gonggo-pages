@@ -41,7 +41,8 @@ export const AI_CHIP_MIN = 10;
 export const aiChipVisible = (n: number): boolean => n >= AI_CHIP_MIN;
 
 /** 목록 행·상세가 3분류를 모두 배지로 그린다(규정 없음 = 회색). 상세 글자는 행동이 보이게 「원문에서 확인」을 붙인다. 판정은 지어내지 않는다(모르면 규정 없음). */
-export const AI_DETAIL_UNSTATED = 'AI 규정 없음 · 원문에서 확인';
+// 12/08 미니앱 19회차 r1·r2: 배지에 문장을 넣은 꼴·명사형이 길다 → 배지는 짧은 이름(원문 확인은 상세의 원문 행이 맡는다)
+export const AI_DETAIL_UNSTATED = 'AI 규정 없음';
 export const aiBadgeAll = (raw: string, detail = false): { label: string; color: 'green' | 'red' | 'elephant' } => {
   const v = badgeOf(raw).verdict;
   return { label: v === 'UNSTATED' && detail ? AI_DETAIL_UNSTATED : AI_LABEL[v], color: v === 'ALLOWED' ? 'green' : v === 'FORBIDDEN' ? 'red' : 'elephant' };

@@ -250,13 +250,27 @@ const ENDING_FIXES: ReadonlyArray<[RegExp, string]> = [
 ];
 const asInstruction = (s: string): string => { for (const [re, to] of ENDING_FIXES) if (re.test(s)) return s.replace(re, to); return s; };
 
+/** 안내 줄 끝 합니다체 → 해요체(입니다는 받침 따라 이에요/예요) — 예시 문장(제출물 꼴)엔 쓰지 않는다(12/08 어플 11회차 r1) */
+export function toHaeyo(s: string): string {
+  const END = '(?=[.。]?\\s*$)';
+  const ip = s.match(new RegExp(`([가-힣])입니다${END}`));
+  if (ip) {
+    const code = ip[1].charCodeAt(0) - 0xac00;
+    const tail = code >= 0 && code % 28 !== 0 ? '이에요' : '예요';
+    return s.replace(new RegExp(`입니다${END}`), tail);
+  }
+  return s
+    .replace(new RegExp(`있습니다${END}`), '있어요').replace(new RegExp(`없습니다${END}`), '없어요')
+    .replace(new RegExp(`됩니다${END}`), '돼요').replace(new RegExp(`합니다${END}`), '해요');
+}
+
 export function skeletonRows(body: string): { label: string | null; text: string }[] {
   const out: { label: string | null; text: string }[] = [];
   for (const raw of body.split('\n')) {
     const line = raw.replace(/^\s*(?:[-*•]\s+)?/, '').replace(/\*\*/g, '').trim();
     if (!line) continue;
     const m = line.match(/^(쓸 것|넣을 근거|예시 문장|예시)\s*[:：]\s*(.+)$/);
-    out.push(m ? { label: m[1], text: m[1] === DRAFT_LABELS.want ? asInstruction(m[2].trim()) : m[2].trim() } : { label: null, text: line });
+    out.push(m ? { label: m[1], text: m[1] === DRAFT_LABELS.want ? asInstruction(m[2].trim()) : m[1] === '넣을 근거' ? toHaeyo(m[2].trim()) : m[2].trim() } : { label: null, text: line });
   }
   return out;
 }
@@ -269,4 +283,21 @@ export function draftPreview(d: Pick<ParsedDraft, 'sections'>): { heading: strin
   const open = cut.lastIndexOf('[');
   if (open >= 0 && cut.indexOf(']', open) < 0) cut = cut.slice(0, open);
   return { heading: s.heading, text: `${cut.trimEnd()}…`, truncated: true };
+}
+
+/** AI 금지 원문 인용을 「AI」 대목부터 — 그 대목의 머리(①~⑳·문장 끝·줄머리 기호)가 AI 앞 30자 안이면 거기서, 멀면 AI 앞 12자부터 「…」. 원문 부분 문자열만(12/08 웹 17회차 r1, 세 문 공통) */
+const AI_WORD_RE = /AI|인공지능|생성형|챗\s?GPT|ChatGPT/i;
+export function aiBanExcerpt(q: string | null | undefined): string | null {
+  const t = (q ?? '').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  const at = t.search(AI_WORD_RE);
+  if (at <= 0) return t;
+  const head = t.slice(Math.max(0, at - 30), at);
+  const marks = [...head.matchAll(/[①-⑳]|[.。!?]\s|(?:^|\s)[-•●·]\s/g)];
+  if (marks.length) {
+    const m = marks[marks.length - 1];
+    const start = Math.max(0, at - 30) + m.index! + (/^[①-⑳]$/.test(m[0]) ? 0 : m[0].length);
+    return t.slice(start).trimStart();
+  }
+  return `…${t.slice(at - 12).trimStart()}`;
 }
