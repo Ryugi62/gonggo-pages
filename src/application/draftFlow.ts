@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows,
+  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows, toHaeyo,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -146,7 +146,7 @@ export const DRAFT_BENEFITS_HEADING = '구독하면 열려요';
 export const freeNoticeFor = (o: FreeState): string | null => {
   if (!o.draft || o.aiUse === 'FORBIDDEN') return null;
   if (o.opened.length === 0) return DRAFT_COPY.draftFreeNotice;
-  return usedElsewhere(o) ? DRAFT_COPY.draftLocked : null;   // 10회차 r1: 버튼 글자가 「준비 시작하기」로 바뀐 이유를 버튼 바로 아래에서 말한다(준비 화면 안의 잠김 줄은 따로 한 곳)
+  return usedElsewhere(o) ? DRAFT_COPY.draftLocked.split(' · ')[0]! : null;   // 16회차 r1: 앞 반쪽(버튼이 바뀐 사실)만 — 뒤 반쪽은 잠긴 준비 화면이 말한다(같은 글자 두 번 0)   // 10회차 r1: 버튼 글자가 「준비 시작하기」로 바뀐 이유를 버튼 바로 아래에서 말한다(준비 화면 안의 잠김 줄은 따로 한 곳)
 };
 
 /** 초안 없는 대회(C)를 무료가 남은 채 열었을 때 한 줄 — core draftFreeLeft. A·B·무료 소진이면 null (C 준비 틀은 무료를 쓰지 않는다) */
@@ -174,9 +174,15 @@ export const showAiCopy = (v: DraftView | null): boolean => !v || v.state !== 'B
 
 /** 초안 본문 → 「이름표 + 글」 줄 — core skeletonRows 한 곳(「- 쓸 것:」·「**」 원문 노출 0) */
 /** 안내 칸(쓸 것·넣을 근거) 글자 끝 합니다체 → 해요체. 예시 문장 칸에는 쓰지 않는다 */
-export const toHaeyo = (s: string): string => s
-  .replace(/있습니다(?=[.。]?$)/, '있어요').replace(/없습니다(?=[.。]?$)/, '없어요')
-  .replace(/합니다(?=[.。]?$)/, '해요').replace(/됩니다(?=[.。]?$)/, '돼요').replace(/입니다(?=[.。]?$)/, '이에요');
+/** 잠긴 A 준비 화면 제목 아래 한 줄 — core 잠김 줄의 뒤 반쪽(앞 반쪽은 맞는 대회·상세 주 버튼 아래가 이미 말했다) */
+export const aLockNoteOf = (lockLine: string): string => lockLine.split(' · ').slice(1).join(' · ') || lockLine;
+
+/** 「초안이 있는 맞는 대회 보기」 — C 준비 틀 행(세 문 같은 글자, 미니앱 30f05bb) · 후보 카드마다 초안 유무를 순서대로 받아 첫 카드, 없으면 null */
+export const DRAFT_HAS_LABEL = '초안이 있는 맞는 대회 보기';
+export const draftPickIndex = (has: readonly boolean[]): number | null => { const i = has.indexOf(true); return i < 0 ? null : i; };
+export const wantDraftFromSearch = (search: string): boolean => new URLSearchParams(search).get('draft') === '1';
+
+export { toHaeyo };   // core 한 곳(6a24120) — 받침 따라 이에요/예요
 
 export const draftRowsOf =(body: string): { label: string | null; text: string }[] => skeletonRows(body);
 

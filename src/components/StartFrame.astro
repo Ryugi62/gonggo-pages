@@ -39,6 +39,7 @@ const { doorHref } = Astro.props;
     <a class="prep-info" id="body-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="title-note" hidden></p>
     <p class="sub" id="free-left" hidden></p>
+    <a class="draft-has" id="draft-has" href="/start/picks/?draft=1" hidden>초안이 있는 맞는 대회 보기 ›</a>
     <p class="badge no title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
 
@@ -162,8 +163,8 @@ const { doorHref } = Astro.props;
   .src-badge.default { background: var(--card); color: var(--sub); }   /* 11회차: 경고색은 B의 금지 줄 하나만 — 「공식 아님」 배지까지 주황이면 한 화면에 경고가 셋 */
   #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }
   /* 10회차 r1: 이름 줄(core titleName 24자)과 상태 줄을 나눠 상태가 2줄 말줄임에 잘리지 않는다 */
-  .f-tn { display: block; }
-  .f-ts { display: block; }
+  .f-tn { display: inline; }
+  .f-ts { display: inline; margin-left: .3em; }
   .f-ts:empty { display: none; }
   .f-tf { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }   /* 전체 이름 보조 줄 — 줄바꿈만, 말줄임 없음 */
   .f-hero { width: 40px; height: 40px; display: block; }
@@ -304,6 +305,8 @@ const { doorHref } = Astro.props;
   #title-note[hidden] { display: none; }
   #free-left { margin: 8px 0 0; }
   #free-left[hidden] { display: none; }
+  .draft-has { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--brand-text); }   /* 16회차 r1: C 준비 틀 「초안이 있는 맞는 대회 보기 ›」(세 문 같은 글자) */
+  .draft-has[hidden] { display: none; }
   .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
   .toast[hidden] { display: none; }
   .name-box { margin: 16px auto 0; max-width: 680px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; text-align: center; user-select: all; -webkit-user-select: all; }
@@ -320,12 +323,12 @@ const { doorHref } = Astro.props;
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
-  import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
+  import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, prepLockLineFor, freeLeftLineFor, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, prepLockLineFor, freeLeftLineFor, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -431,7 +434,8 @@ const { doorHref } = Astro.props;
   function render(f: PrepFrame) {
     frame = f;
     const badge = $('src-badge');
-    paintTitle($('title'), titleNameFull(f.title), '');
+    const shownT = prepTitleShown(f.title);
+    paintTitle($('title'), shownT.name, '', shownT.full);
     $<HTMLAnchorElement>('orig').href = f.url;   // 글자는 core detail.source(마크업)
     paintBoard(f);
     const crit = $('crit');
@@ -472,11 +476,12 @@ const { doorHref } = Astro.props;
     $('draft').hidden = false;
     $<HTMLImageElement>('draft-hero').src = heroOf(v.state); $<HTMLImageElement>('body-hero').src = heroOf(v.state);   // 상태마다 그래픽 1개(A 📝 · B 🚫 · C 📑)
     const tp = prepTitleParts(name, v.title.replace(titleNameFull(name), '{name}'));   // 이름 줄 + 상태 줄(10회차 r1: 상태 말이 말줄임에 잘리던 결함)
-    paintTitle($('draft-title'), titleNameFull(name), tp.status);   // 14회차 r1: 이름은 전체 한 번(잘린 이름 + 보조 줄 전체 이름 중복 0, 제목은 두 줄까지 허용)
+    const shown = prepTitleShown(name);   // 16회차 r1: 이름 18자+「…」 뒤에 상태 말이 이어 붙고(제목 2줄), 전체 이름은 제목 아래 한 줄
+    paintTitle($('draft-title'), shown.name, tp.status, shown.full);   // 14회차 r1: 이름은 전체 한 번(잘린 이름 + 보조 줄 전체 이름 중복 0, 제목은 두 줄까지 허용)
     // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
     // 15회차 r2: 무료를 다른 대회에 쓴 뒤 열린 잠긴 A — 주 버튼이 왜 토스 앱인지(잠긴 이유)를 스크롤 없이 제목 아래에
     const aLockNote = v.state === 'A' && !!v.lockLine;
-    show('draft-note', (!!v.note && v.state !== 'A') || aLockNote); $('draft-note').textContent = aLockNote ? v.lockLine! : (v.note ?? '');
+    show('draft-note', (!!v.note && v.state !== 'A') || aLockNote); $('draft-note').textContent = aLockNote ? aLockNoteOf(v.lockLine!) : (v.note ?? '');
     show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
     const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
     show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';
@@ -497,7 +502,7 @@ const { doorHref } = Astro.props;
     show('draft-front', fr.childElementCount > 0);
     if (f) {   // 열린 사람: A는 초안만(틀은 숨김), B·C는 틀 전체가 아래에 — 제목만 이 화면 글자로
       $('body').hidden = v.state === 'A';
-      paintTitle($('title'), titleNameFull(name), tp.status);
+      paintTitle($('title'), shown.name, tp.status, shown.full);
       if (v.state !== 'A') {
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
         show('draft-info', false);   // 15회차: 대회 정보 줄도 아래 틀 쪽(#body-info) 한 번만 — 그래픽 위에 또 그려지던 중복
@@ -511,6 +516,7 @@ const { doorHref } = Astro.props;
     }
     const fl = freeLeftLineFor(v.state, !!extra.freeLeft);   // C 준비 틀은 무료를 쓰지 않는다 — 무료가 남았다는 한 줄만(core draftFreeLeft)
     const fle = $('free-left'); fle.textContent = fl ?? ''; fle.hidden = !fl || !f;
+    $('draft-has').hidden = !fl || !f;   // 무료를 쓴 뒤엔 행도 없다(무료 남음 줄과 같은 조건)
     if (!showAiCopy(v)) { $('copy-ai').remove(); $('copy-md').parentElement!.classList.add('one'); }   // 막힘 1: AI 금지(B)엔 AI 점검 버튼·안내가 없다 — 「틀 복사하기」만
     const cta = $<HTMLAnchorElement>('draft-cta');
     if (v.cta.kind === 'frame') { $('draft-bar').hidden = true; $('bar').hidden = false; return; }
@@ -522,7 +528,7 @@ const { doorHref } = Astro.props;
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
       const nogw = prepLockLineFor(v.state); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
-      show('draft-benefits-h', true); show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
+      show('draft-benefits-h', !aLockNote);   // 잠긴 이유 한 줄이 이미 「구독하면 …열려요」 — 머리말까지 같은 뜻 세 번 0(16회차 r1) show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
         const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
         const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);

@@ -29,7 +29,7 @@ describe('1 C(초안 없음)에서 잠김 이유는 준비 틀 말', () => {
 
 describe('2 무료를 쓴 뒤 주 버튼 아래 이유 한 줄', () => {
   it('다른 대회에 썼으면 draftLocked, 안 썼으면 예고, 이 대회에 쓴 것·금지·꺼짐은 없다', () => {
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked);
+    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 16회차: 앞 반쪽만
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBe(DRAFT_COPY.draftFreeNotice);
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: ['b'], slug: 'a' })).toBeNull();

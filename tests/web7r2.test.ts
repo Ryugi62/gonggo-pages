@@ -12,7 +12,7 @@ describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () =
     const o = { draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' };
     expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, true));
     expect(ctaLabelFor(o)).not.toBe(ctaFor('UNSTATED', true, false));
-    expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked);
+    expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 16회차: 앞 반쪽만
   });
   it('이 대회에 쓴 것이면 그대로 열린다 — 잠금 글자 0', () => {
     const o = { draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' };
@@ -65,7 +65,7 @@ describe('5 세 문 같은 꼴 — 카드·상세·준비 제목이 같은 이�
     const g = src('src/pages/g/[slug].astro');
     expect(g).toContain('titleNameFull(l.name)');
     expect(g).toContain('d-orig');
-    expect(src('src/components/StartFrame.astro')).toContain('titleNameFull(f.title)');
+    expect(src('src/components/StartFrame.astro')).toContain('prepTitleShown(f.title)');   // 16회차: titleNameFull 위에 18자 줄임
   });
   it('준비 틀 소제목·글머리: 맛보기·열린 틀·잠긴 틀이 같은 ol.crit·.ch·.ev 한 꼴(한 화면 한 컴포넌트)', () => {
     const f = src('src/components/StartFrame.astro');

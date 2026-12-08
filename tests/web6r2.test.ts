@@ -56,7 +56,7 @@ describe('7 무료 초안 예고 — 쓰기 전·금지 아닌 공고만', () =>
     expect(freeNoticeFor({ draft: false, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: [], slug: 'a' })).toBeNull();
     expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked);   // 10회차: 바뀐 버튼 이유를 버튼 아래에서 한 번
+    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 10회차: 바뀐 버튼 이유를 버튼 아래에서 한 번
   });
   it('카드·상세 화면에 예고 자리가 있다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('pick-note');
@@ -75,7 +75,7 @@ describe('3 준비 화면 제목 — 말줄임 없이 최대 2줄', () => {
   });
   it('제목은 CSS line-clamp 2', () => {
     const s = src('src/components/StartFrame.astro');
-    expect(s).toMatch(/\.f-tn \{[^}]*display: block/);   // 10회차: 말줄임 대신 이름 줄(24자) + 상태 줄
+    expect(s).toMatch(/\.f-tn \{[^}]*display: inline/);   // 16회차: 이름+상태가 이어 흐른다(10회차 이름 줄·상태 줄 분리를 대체): 말줄임 대신 이름 줄(24자) + 상태 줄
   });
 });
 

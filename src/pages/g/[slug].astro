@@ -83,7 +83,7 @@ const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
 const rows = infoRows({ deadlineText: l.deadline ? `${deadlineText} 마감` : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
 const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹치면 부제 생략(10회차 r1)
-const infoShown = rows.filter((r) => r.value !== ELIG_FALLBACK);   // 자격을 모르는 칸은 위 배지가 이미 「한 번 더 확인」을 말한다 — 같은 뜻 두 번 0
+const infoShown = rows;   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={closed}>
   <BackLine fallback={openCat} />
@@ -91,9 +91,9 @@ const team = !closed && isTeamContest(l);---
   <h1>{shownName}</h1>
   {subtitle && <p class="d-orig small">{subtitle}</p>}
 
+  {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
+  {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
   <DetailFit line={fit0.line} rows={infoShown} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
-  {l.aiUse === 'FORBIDDEN' && <p class="badge no" style="margin-top:16px">{AI_LABEL.FORBIDDEN}</p>}
-  {l.aiUse === 'ALLOWED' && <p class="badge ok" style="margin-top:16px">원문에 AI 활용 가능 문장이 있어요</p>}
 
   {closed && (
     <section aria-labelledby="rel-h">

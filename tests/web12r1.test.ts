@@ -50,7 +50,7 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
   it('주 버튼 = core ctaFor(…, true) 「이 대회 첫 항목만 보기」, 아래 한 줄 = draftLocked', () => {
     expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, true));
     expect(ctaLabelFor(o)).toBe('이 대회 첫 항목만 보기');
-    expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked);
+    expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 16회차: 앞 반쪽만
   });
   it('무료를 바로 이 대회에 쓴 채 돌아오면 「이 대회 초안 다시 보기」(core ctaFor 4번째 인자), AI 금지·초안 꺼짐은 그대로', () => {
     const here = { draft: true, aiUse: 'UNSTATED', opened: ['this'], slug: 'this' };

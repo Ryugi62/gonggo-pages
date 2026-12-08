@@ -22,7 +22,7 @@ describe('1 B 준비 화면 대회 정보 줄은 한 번', () => {
 describe('2 잠긴 A 화면 첫 화면에 잠긴 이유', () => {
   it('제목 아래 한 줄(draft-note)에 core 잠김 줄을 보인다', () => {
     expect(frame).toMatch(/aLockNote/);
-    expect(frame).toMatch(/\$\('draft-note'\)\.textContent = aLockNote \? v\.lockLine/);
+    expect(frame).toMatch(/\$\('draft-note'\)\.textContent = aLockNote \? aLockNoteOf\(v\.lockLine/);
   });
 });
 
