@@ -171,7 +171,7 @@ describe('5회차 — 팀 화면 위계·하단 고정부', () => {
   const hub = readFileSync('src/components/TeamHub.astro', 'utf8');
   it('등록 안내는 하단 고정 바 안·흰 배경, 본문 아래 여백은 바 높이 + 24', () => {
     expect(me).toMatch(/<div class="cta-bar" id="cta-bar"[^>]*><p class="small save-hint"/);
-    expect(me).toMatch(/#cta-bar \{[^}]*background: var\(--bg\)/);
+    expect(readFileSync('src/layouts/Layout.astro', 'utf8')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\)/);   // 20회차 r1: 고정 바 흰 바탕은 Layout 한 곳
     expect(me).toMatch(/#me \{ padding-bottom: 1[6-9]\dpx|#me \{ padding-bottom: 2\d\dpx/);
   });
   it('활동 지역 값은 오른쪽 정렬', () => { expect(me).toMatch(/\.tm-reg summary b \{[^}]*margin-left: auto/); });

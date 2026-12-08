@@ -19,6 +19,19 @@ export function nextPickStart(after: number, n: number): number {
   return after >= n ? 0 : after;
 }
 
+/** 구독 화면 「다른 대회 먼저 볼게요」 도착 — 방금 잠긴 카드(p=after, 1부터)와 무료를 쓴 대회(opened)를 빼고 그 뒤로 도는 첫 카드. 남는 카드가 없으면 nextPickStart */
+export function nextUnusedPick(after: number, slugs: readonly string[], opened: readonly string[]): number {
+  const n = slugs.length;
+  const base = nextPickStart(after, n);
+  if (n < 1 || !Number.isFinite(after) || after < 1) return base;
+  for (let k = 0; k < n; k++) {
+    const i = (base + k) % n;
+    if (i === after - 1 || opened.includes(slugs[i]!)) continue;
+    return i;
+  }
+  return base;
+}
+
 /** 준비 화면 「이전으로」 — 같은 사이트 앞 기록이 있으면 기록 되감기(상세·맞는 대회·찾기 어디서 왔든 온 곳으로), 구독 결정에서 왔으면 기록을 바꿔 이동(고리 0), 앞 기록이 없을 때만 링크(맞는 대회·질문). referrerPath = 같은 출처일 때 경로, 아니면 '' */
 export function prepBackAction(referrerPath: string, historyLength: number): 'back' | 'replace' | 'link' {
   if (!referrerPath || historyLength <= 1) return 'link';
@@ -37,10 +50,8 @@ export function prepBackLabel(_action: 'back' | 'replace' | 'link', _answered: b
 export const TITLE_NAME_LIMIT = 18;
 /** 준비 화면 제목 이름 — 18자 넘으면 줄이고 전체 이름은 제목 아래 한 줄(full) */
 export function prepTitleShown(name: string): { name: string; full: string | null } {
-  // 18회차 r1: 말줄임은 core titleName(24자·영어 낱말 경계) — 안 잘렸으면 전체 이름 줄 없음
-  const full = titleNameFull(name);
-  const short = titleName(name);
-  return short !== full ? { name: short, full } : { name: full, full: null };
+  // 20회차 r1: 이름은 제목 한 곳에 전체로 — 잘린 제목 + 전체 이름 줄 + 정보 줄로 세 번 나오던 것을 없앴다(전체 이름 줄 0)
+  return { name: titleNameFull(name), full: null };
 }
 
 /** 준비 화면 제목 — 이름 줄(core titleName, 24자 상한)과 상태 줄(「초안이에요」·「준비 틀이에요」)을 나눠 상태가 말줄임에 잘리지 않게 */
@@ -63,9 +74,9 @@ export function conditionLine(c: { status: string; field: string; goals: readonl
   return [c.status, c.field === '무관' ? '전공 상관없음' : c.field, c.goals.join('·')].filter(Boolean).join(' · ');
 }
 
-/** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 「상시 모집」 */
+/** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 주최만(배지 「상시」·맞는 이유가 이미 말한다 — 「상시」 세 번 0) */
 export function cardMeta(l: { deadline: string | null; organizer?: string | null }, today?: string): string {
-  return [l.deadline ? `${formatDate(l.deadline, today)} 마감` : '상시 모집', l.organizer].filter(Boolean).join(' · ');
+  return [l.deadline ? `${formatDate(l.deadline, today)} 마감` : null, l.organizer].filter(Boolean).join(' · ');
 }
 
 /** 준비 화면 머리의 「대회 정보 한 줄」(세 문 공통 결정 B) — D-day · 마감 · 자격 요약. 마감이 없으면 「상시 모집」. 누르면 상세 */

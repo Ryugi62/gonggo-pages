@@ -42,7 +42,7 @@ describe('3 「 · 」 앞 줄바꿈 금지(nbsp) — 미니앱·어플과 같�
   });
   it('무료 남음 줄은 core 한 문장(「·」 없음)', () => {
     expect(freeLeftLineFor('C', true)).toBe(DRAFT_COPY.draftFreeLeft);
-    expect(DRAFT_COPY.draftFreeLeft).toBe('이 대회는 초안이 아직 없어서 무료 1개는 그대로 있어요');   // core 88b3b74 — 원인+긍정형(웹 19회차 r1)
+    expect(DRAFT_COPY.draftFreeLeft).toBe('무료 1개는 그대로 있어요');   // core 0f93ea4 — 원인은 바로 위 draftFailNote 한 줄(웹 20회차 r1)
   });
   it('주 버튼 아래·무료 남음·상세 안내가 nbspDot을 거친다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('nbspDot(');

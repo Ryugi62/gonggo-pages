@@ -67,8 +67,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
     expect(line).not.toMatch(/\d/);
   });
   it('하단 고정 바는 단색 + 위 1px 선(비침 없음)', () => {
-    expect(src('StartFrame.astro')).toMatch(/\.cta-bar\.frame-bar[^{]*\{[^}]*background: var\(--bg\);[^}]*border-top: 1px solid var\(--line\)/);
-    expect(src('StartPicks.astro')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\)/);
+    expect(readFileSync('src/layouts/Layout.astro', 'utf8')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\);[^}]*border-top: 1px solid var\(--line\)/);   // 20회차 r1: 고정 바 꼴은 Layout 한 곳
     // 세 문 통일 U3: 질문 화면은 고르면 바로 넘어가 하단 바가 없다(tests/unifiedStart.test.ts)
   });
   it('틀 첫 화면: 사용법은 파란 상자 없이 보조 글자, 원문 보기는 배지 줄', () => {

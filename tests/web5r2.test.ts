@@ -38,7 +38,7 @@ describe('2 「다른 대회 먼저 볼게요」 = 다음 카드', () => {
   });
   it('구독 화면 링크가 p를 싣고 추천 화면이 읽는다', () => {
     expect(sub).toContain('after=');
-    expect(picks).toContain('nextPickStart');
+    expect(picks).toContain('nextUnusedPick');   // 20회차 r1: nextPickStart 위에 무료를 쓴 대회 건너뛰기
   });
   it('뒤로 가는 줄이 추천·찾기·상세·내 정보에도 같은 자리(본문 맨 위)에 있다', () => {
     expect(existsSync('src/components/BackLine.astro')).toBe(true);

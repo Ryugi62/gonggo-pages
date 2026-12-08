@@ -256,7 +256,6 @@ const { doorHref } = Astro.props;
   .state .btn { margin-top: 12px; }
   .state .btn { margin-top: 24px; }
   /* 하단 바는 단색 + 위 1px 선 — Layout의 그라데이션 바와 같은 우선순위라 한 겹 더 좁힌다(검수 r10·r11: 본문 글자 비침) */
-  .cta-bar.frame-bar, .cta-bar#locked-bar, .cta-bar#missing-bar, .cta-bar#no-answers-bar { padding-top: 8px; background: var(--bg); border-top: 1px solid var(--line); }
   .frame-bar[hidden] { display: none; }
   /* U4 초안 맛보기 — 회색 상자 없이 여백·Border로 구분, 글자 3단(제목>본문>보조) */
   #draft[hidden], #draft [hidden], .f-titlerow[hidden] { display: none; }
@@ -287,7 +286,7 @@ const { doorHref } = Astro.props;
   .draft-benefits li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233182f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/20px no-repeat; }
   .draft-locks { list-style: none; margin: 0; padding: 0; }
   .draft-locks li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-  .draft-locks li::before { content: ''; flex: none; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .draft-locks li::before { content: ''; flex: none; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/20px no-repeat; }
   #draft-front { margin-top: 24px; }
   .bar-acts.one { grid-template-columns: 1fr; }
   #draft-bar .cta { display: flex; align-items: center; justify-content: center; text-decoration: none; }
@@ -534,7 +533,8 @@ const { doorHref } = Astro.props;
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
       const nogw = prepLockLineFor(v.state); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
-      show('draft-benefits-h', !aLockNote);   // 잠긴 이유 한 줄이 이미 「구독하면 …열려요」 — 머리말까지 같은 뜻 세 번 0(16회차 r1) show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
+      show('draft-benefits-h', !aLockNote);   // 잠긴 이유 한 줄이 이미 「구독하면 …열려요」 — 머리말까지 같은 뜻 세 번 0(16회차 r1)
+      show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
         const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
         const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);

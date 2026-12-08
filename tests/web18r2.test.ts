@@ -51,13 +51,11 @@ describe('2 맞는 대회 끝 빈칸', () => {
 });
 
 describe('4 준비 제목 이름은 한 번', () => {
-  it('24자 이하면 전체 이름 줄 없음, 넘으면 낱말 경계에서 자르고 전체 이름 줄', () => {
+  it('길어도 전체 이름 줄 없음 — 이름은 제목 한 곳(20회차 r1)', () => {
     expect(prepTitleShown('짧은 이름 대회')).toEqual({ name: '짧은 이름 대회', full: null });
     const long = 'HAI! Hecto AI × Wallet Service Challenge 2026 본선';
     const p = prepTitleShown(long);
-    expect(p.name.endsWith('…')).toBe(true);
-    expect(p.name).not.toMatch(/Wa…$/);
-    expect(p.name.length).toBeLessThanOrEqual(24);
-    expect(p.full).not.toBeNull();
+    expect(p.name).toBe(long);
+    expect(p.full).toBeNull();
   });
 });

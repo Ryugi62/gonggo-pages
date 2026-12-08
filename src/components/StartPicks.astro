@@ -75,8 +75,8 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   #more-h { font-size: 18px; margin: 0; }
   #more-list { margin-top: 8px; list-style: none; padding: 0; }
   #more-list .row { min-height: 48px; cursor: pointer; transition: background-color .15s ease; }
-  #more-list .row:active { background: var(--card); }
-  @media (hover: hover) { #more-list .row:hover { background: var(--card); } }
+  #more-list .row:active { background: transparent; outline: 0; border-top-color: var(--line); }   /* 전역 행 눌림은 둘레 8px 상자 — 이 목록은 본문 열 밖으로 나가지 않게 글자색·꺾쇠 반응만(20회차 r1) */
+  @media (hover: hover) { #more-list .row:hover { background: transparent; outline: 0; border-top-color: var(--line); } }
   #more-list .row-act { flex: none; display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; font-size: 13px; font-weight: 600; color: var(--brand-text); transition: opacity .15s ease; }   /* 파란 글자 버튼 꼴(토스 텍스트 버튼) — 행 이름은 말줄임 없이 두 줄까지 */
   #more-list .row:active .row-act { opacity: .6; }
   @media (hover: hover) { #more-list .row:hover .row-act { opacity: .8; } }
@@ -109,7 +109,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
   .vd.ok { background: var(--ok-bg); color: var(--ok); }
   .vd.unk { background: var(--warn-bg); color: var(--warn); }
-  .cta-bar { background: var(--bg); border-top: 1px solid var(--line); padding-top: 12px; }
+  .meta:empty { display: none; }
   #empty-bar[hidden], #pick-bar[hidden], #no-answers-bar[hidden] { display: none; }
   .btn:active { transform: scale(0.98); }
   @media (hover: hover) { .btn.secondary:hover { filter: brightness(0.96); } }
@@ -124,7 +124,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
-  import { cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
+  import { cardMeta, conditionLine, nextUnusedPick } from '../application/picksNav.ts';
   import { ctaLabelForCard, freeNoticeForCard, draftPicksLine, nbspDot, titleNameFull, DRAFT_ON, loadDraft, wantDraftFromSearch, draftPickIndex } from '../application/draftFlow.ts';
   import { hasAnswers } from '../application/returning.ts';
 
@@ -244,7 +244,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       let start = 0;
       try { start = Math.min(Number(sessionStorage.getItem('gk_picks_i') ?? '0') || 0, recs.length - 1); } catch { /* 처음 */ }
       const after = new URLSearchParams(location.search).get('after');   // 구독 화면 「다른 대회 먼저 볼게요」 — 잠긴 카드의 다음 카드로(마지막이면 첫 카드)
-      if (after !== null) start = nextPickStart(Number(after), recs.length);
+      if (after !== null) start = nextUnusedPick(Number(after), slugs, opened);   // 무료를 쓴 대회·방금 잠긴 대회는 건너뛰고 다음 맞는 대회(행 목록에는 남는다)
       // 16회차 r1(세 문 맞추기): C 준비 틀 「초안이 있는 맞는 대회 보기」(?draft=1) — 후보 카드의 초안을 한 번씩 확인해 초안이 있는 첫 카드로. 하나도 없으면 원래 자리 그대로
       if (DRAFT_ON && wantDraftFromSearch(location.search)) {
         const fetchImpl = (u: string, init?: RequestInit) => fetch(u, init);

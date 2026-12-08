@@ -119,7 +119,8 @@ describe('5 추천 카드 — 빈 칸 0·묻지 않은 조건 0', () => {
   });
   it('카드 메타는 마감일 + 주최 한 줄, 이유가 없으면 줄을 만들지 않는다', () => {
     expect(cardMeta({ deadline: '2026-12-25', organizer: '한국콘텐츠진흥원' })).toBe('12월 25일(금) 마감 · 한국콘텐츠진흥원');
-    expect(cardMeta({ deadline: null, organizer: null })).toBe('상시 모집');
+    expect(cardMeta({ deadline: null, organizer: null })).toBe('');   // 20회차 r1: 상시는 배지·이유가 말한다 — 주최만
+    expect(cardMeta({ deadline: null, organizer: '주최' })).toBe('주최');
   });
   it('카드 고정 min-height와 인용 줄을 걷는다', () => {
     const p = src('src/components/StartPicks.astro');
