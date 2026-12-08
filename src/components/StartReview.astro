@@ -18,11 +18,11 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     <div class="find-search pk-search"><input id="pk-input" type="search" enterkeyhint="search" autocomplete="off" placeholder={SCREEN_COPY.find.search} aria-label={SCREEN_COPY.find.search} /></div>
     <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
     <ul class="rows pk-list" id="pk-list"></ul>
-    <p class="sub" id="pk-none" hidden>검색 결과가 없어요. 다른 이름으로 찾아 보세요.</p>
+    <p class="sub" id="pk-none" hidden>검색 결과가 없어요 · 다른 이름으로 찾아 보세요</p>
     <section id="pk-empty" class="state" hidden>
       <img src={EMPTY_GRAPHIC.noAward} alt="" width="96" height="96" />
       <h2>상을 받은 대회를 찾아 보세요</h2>
-      <p class="sub">위 검색칸에 대회 이름을 적으면 바로 골라요.</p>
+      <p class="sub">위 검색칸에 대회 이름을 적으면 바로 골라요</p>
     </section>
   </section>
 
@@ -78,10 +78,11 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   #review .s1 { height: 32px; width: 60%; } #review .s2 { height: 240px; }
   @keyframes pulse { 50% { opacity: .5; } }
   #review #pk-img[hidden] { display: none; }
-  #review .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
+  #review .f-titlerow { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }   /* 15회차: 세 문 그래픽 규칙 — 제목 위 왼쪽 40 */
   #review .f-tt { flex: 1; min-width: 0; }
   #review .f-titlerow h1 { margin: 0; font-size: 22px; }
-  #review .f-hero { flex: none; margin-top: 2px; }
+  #review .f-hero { flex: none; margin-top: 0; }
+  #review .f-tt { width: 100%; }
   #review .howto { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
   .aw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .aw-chip { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 22px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -106,7 +107,8 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   .bar-acts.one .cta:disabled { opacity: .4; cursor: not-allowed; }
   #pick[hidden], #pk-none[hidden], #pk-empty[hidden] { display: none; }
   #pick .find-search { margin-top: 24px; }
-  #pick .find-search input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
+  #pick .find-search input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: var(--card); color: var(--text); }   /* 15회차: 찾기와 같은 회색 채움 */
+  #pick .find-search input:focus { outline: 2px solid var(--brand); outline-offset: 0; }   /* 초점도 찾기와 같은 파랑(브라우저 기본 주황 아님) */
   #pk-h { margin: 32px 0 0; font-size: 17px; }
   .pk-list { margin: 8px 0 0; padding: 0; list-style: none; }
   #pk-none { margin-top: 24px; }
@@ -137,7 +139,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   const back = reviewBackOf(slug, new URLSearchParams(location.search).get('from'));
   const backHref = back.href;
   $<HTMLAnchorElement>('back').href = backHref;
-  $('back').textContent = back.label;
+  $('back').querySelector('.bl-t')!.textContent = back.label;
   $<HTMLAnchorElement>('back').addEventListener('click', (e) => {
     const from = document.referrer.replace(location.origin, '');
     if (/^\/(?:start\/frame|me|start\/review)\//.test(from) && history.length > 1) { e.preventDefault(); history.back(); }

@@ -147,6 +147,9 @@ const { doorHref } = Astro.props;
   .prep-info .pi-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .prep-info::after { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-top: 2px solid var(--muted); transform: rotate(45deg); }
   .prep-info[hidden] { display: none; }
+  .prep-info .pi-d { font-weight: 700; }
+  .prep-info .pi-d.soon { color: var(--no); }
+  .prep-info .pi-d.warn { color: var(--warn); }
   @media (hover: hover) { .prep-info:hover { color: var(--text); } }
   .draft-benefits-h { margin: 24px 0 0; font-size: 17px; }
   .draft-benefits-h[hidden] { display: none; }
@@ -202,8 +205,8 @@ const { doorHref } = Astro.props;
   .judge-list li:first-child { border-top: 0; }
   .judge-list b { display: block; font-size: 16px; }
   .judge-list span { display: block; margin-top: 2px; font-size: 14px; color: var(--sub); }
-  .quote.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  .check-notice { margin: 4px 0 0; color: var(--muted); }
+  .quote.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.check-notice { margin: 4px 0 0; color: var(--muted); }
   .check-notice[hidden] { display: none; }
   .en-note { margin: 8px 0 0; color: var(--muted); }
   .en-note[hidden] { display: none; }
@@ -267,7 +270,7 @@ const { doorHref } = Astro.props;
   .draft-text .rows p, #draft-full .rows p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
   .draft-text .rows p:first-child, #draft-full .rows p:first-child { margin-top: 0; }
   .rows .lab { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }   /* 이름표(쓸 것·넣을 근거·예시 문장) — 보조 단 */
-  .ban-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); }   /* B 근거 — 금지 강조 줄 아래 원문 한 줄(보조 단) */
+  .ban-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* 15회차: 원문 근거는 두 줄까지 — 평가항목이 첫 화면 위쪽에서 시작 */   /* B 근거 — 금지 강조 줄 아래 원문 한 줄(보조 단) */
   .ban-quote[hidden], .draft-srcrow:has(#draft-src[hidden]) { display: none; }
   .draft-srcrow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 16px 0 0; }   /* 글자 링크가 둘 이상이어도 붙어 보이지 않게(14회차) */
   .draft-lockline { margin: 24px 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
@@ -317,12 +320,12 @@ const { doorHref } = Astro.props;
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
-  import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepInfoLine, prepTagsOf } from '../application/picksNav.ts';
+  import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, prepLockLineFor, freeLeftLineFor, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { heroOf, prepLockLineFor, freeLeftLineFor, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -346,7 +349,7 @@ const { doorHref } = Astro.props;
   const backAct = prepBackAction(refPath, history.length);
   const backEl = $<HTMLAnchorElement>('back');
   backEl.href = prepBackHref({ act: backAct, slug, answered: answeredBefore, picksHref });   // 링크로 바로 들어왔으면 그 대회 상세로(웹 11회차 r1: 질문 1로 가던 결함)
-  backEl.textContent = prepBackLabel(backAct, answeredBefore);
+  backEl.querySelector('.bl-t')!.textContent = prepBackLabel(backAct, answeredBefore);   // 15회차: 글자는 화면 읽기용(.bl-t) — 꺾쇠만 보인다
   backEl.addEventListener('click', (e) => {
     if (backAct === 'back') { e.preventDefault(); history.back(); }
     else if (backAct === 'replace') { e.preventDefault(); location.replace(picksHref); }
@@ -369,7 +372,7 @@ const { doorHref } = Astro.props;
     const c = b.criteria;
     const hasQ = !!c.quote;   // 공식 배점이 아니어도 원문 평가 문장이 있으면 늘 인용·출처
     const q = $('quote'); q.hidden = !hasQ; q.textContent = c.quote ?? '';
-    const qm = $('quote-more'); const long = (c.quote ?? '').length > 110; q.classList.toggle('clamp', long); qm.hidden = !long; qm.textContent = '더 보기';
+    const qm = $('quote-more'); const long = (c.quote ?? '').length > 70; q.classList.toggle('clamp', long); qm.hidden = !long; qm.textContent = '더 보기';
     qm.onclick = () => { const open = q.classList.toggle('clamp'); qm.textContent = open ? '더 보기' : '접기'; };
     $('crit-sub').textContent = c.sub;
     const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
@@ -458,7 +461,7 @@ const { doorHref } = Astro.props;
     box.replaceChildren(...draftRowsOf(body).map((r) => {
       const p = document.createElement('p');
       if (r.label) { const b = document.createElement('b'); b.className = 'lab'; b.textContent = r.label; p.append(b); }
-      const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = r.text; p.append(ms);   // 원고 문장은 안내 줄과 다른 블록(왼쪽 선)
+      const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = r.label === '예시 문장' ? r.text : toHaeyo(r.text); p.append(ms);   // 원고 문장은 안내 줄과 다른 블록(왼쪽 선)
       return p;
     }));
   }
@@ -471,7 +474,9 @@ const { doorHref } = Astro.props;
     const tp = prepTitleParts(name, v.title.replace(titleNameFull(name), '{name}'));   // 이름 줄 + 상태 줄(10회차 r1: 상태 말이 말줄임에 잘리던 결함)
     paintTitle($('draft-title'), titleNameFull(name), tp.status);   // 14회차 r1: 이름은 전체 한 번(잘린 이름 + 보조 줄 전체 이름 중복 0, 제목은 두 줄까지 허용)
     // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
-    show('draft-note', !!v.note && v.state !== 'A'); $('draft-note').textContent = v.note ?? '';
+    // 15회차 r2: 무료를 다른 대회에 쓴 뒤 열린 잠긴 A — 주 버튼이 왜 토스 앱인지(잠긴 이유)를 스크롤 없이 제목 아래에
+    const aLockNote = v.state === 'A' && !!v.lockLine;
+    show('draft-note', (!!v.note && v.state !== 'A') || aLockNote); $('draft-note').textContent = aLockNote ? v.lockLine! : (v.note ?? '');
     show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
     const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
     show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';
@@ -495,6 +500,7 @@ const { doorHref } = Astro.props;
       paintTitle($('title'), titleNameFull(name), tp.status);
       if (v.state !== 'A') {
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
+        show('draft-info', false);   // 15회차: 대회 정보 줄도 아래 틀 쪽(#body-info) 한 번만 — 그래픽 위에 또 그려지던 중복
         show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이
         show('draft-line', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
         show('draft-ban', false);
@@ -553,7 +559,9 @@ const { doorHref } = Astro.props;
       organizer = pool.find((l) => l.slug === slug)?.organizer ?? null;
       const infoL = pool.find((l) => l.slug === slug);
       if (infoL) for (const id of ['draft-info', 'body-info']) {   // 세 문 공통 결정 B — 제목 아래 대회 정보 한 줄(누르면 상세)
-        const a = $<HTMLAnchorElement>(id); a.href = `/g/${encodeURIComponent(slug)}/`; a.querySelector('.pi-t')!.textContent = prepInfoLine({ deadline: infoL.deadline, tags: prepTagsOf(infoL) }, today); a.hidden = false;
+        const a = $<HTMLAnchorElement>(id); a.href = `/g/${encodeURIComponent(slug)}/`; const pt = a.querySelector('.pi-t')!; const line = prepInfoLine({ deadline: infoL.deadline, tags: prepTagsOf(infoL) }, today); const tone = prepInfoTone(infoL.deadline, today); const dm = tone ? line.match(/^(D-\d+|D-day)/) : null;
+        if (dm && tone) { const d = document.createElement('b'); d.className = `pi-d ${tone}`; d.textContent = dm[1]; pt.replaceChildren(d, line.slice(dm[1].length)); } else pt.textContent = line;   // 15회차 r2: D-n 색 규칙을 정보 줄에도(0 이하 빨강·1~3 주황)
+        a.hidden = false;
       }
       // U4: 초안이 켜졌으면 서버 경로를 한 번(AI 금지 공고는 0번) — 5초 안에 못 받으면 C로 내려앉는다. 꺼짐이면 아래 기존 흐름 그대로.
       const wantL = pool.find((l) => l.slug === slug);

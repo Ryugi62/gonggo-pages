@@ -98,8 +98,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .pick .go { position: absolute; top: 24px; right: 16px; color: var(--muted); pointer-events: none; }   /* 카드를 누르면 상세로 간다는 단서 — 셰브론 1개 */
   .why:empty { display: none; }
   .why { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .why li { position: relative; padding-left: 16px; font-size: 16px; line-height: 1.5; color: var(--text); }
-  .why li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+  .why li { font-size: 16px; line-height: 1.5; color: var(--text); }   /* 15회차 r2: 한 줄짜리 이유에 글머리표 없음 */
   .vrow { margin: 12px 0 0; }   /* 근거 자리 하나: 제목 → 이유(둘째 줄) → 자격 배지 → 마감·주최 */
   .vd { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; }
   .vd.ok { background: var(--ok-bg); color: var(--ok); }

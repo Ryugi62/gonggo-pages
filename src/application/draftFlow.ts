@@ -19,8 +19,8 @@ export const copyDone: string = buildScreenCopy(true).prep.copyDone ?? '';
 export const frameCopyDone: string = buildScreenCopy(true).prep.frameCopyDone ?? '';
 
 /** 복사 직후 알림에 다음 행동 한 마디를 붙인다(웹 11회차 장부: 복사하고 나면 무엇을 할지 모르는 끝) — 앞말은 core 복사 완료 글자 그대로 */
-export const COPY_NEXT = { draft: '이제 본인 경험으로 바꿔 써 보세요', frame: '이제 문서에 붙여 칸을 채워 보세요', ai: '이제 AI에 붙여 넣어 점검받아 보세요' } as const;
-export const copyToast = (done: string, kind: keyof typeof COPY_NEXT): string => `${done.replace(/[.。]$/, '')} · ${COPY_NEXT[kind]}`;
+export const COPY_NEXT = { draft: '', frame: '이제 문서에 붙여 칸을 채워 보세요', ai: '이제 AI에 붙여 넣어 점검받아 보세요' } as const;   // 15회차: 초안 복사는 고정 안내(본인 경험으로 바꿔 써야 제출…)가 이미 말해 한 마디를 붙이지 않는다
+export const copyToast = (done: string, kind: keyof typeof COPY_NEXT): string => (COPY_NEXT[kind] ? `${done.replace(/[.。]$/, '')} · ${COPY_NEXT[kind]}` : done.replace(/[.。]$/, ''));
 
 const SLUG =/^[A-Za-z0-9_-]{1,80}$/;
 
@@ -173,7 +173,12 @@ export const shouldConsumeFree = (v: DraftView | null): boolean => !v || (v.stat
 export const showAiCopy = (v: DraftView | null): boolean => !v || v.state !== 'B';
 
 /** 초안 본문 → 「이름표 + 글」 줄 — core skeletonRows 한 곳(「- 쓸 것:」·「**」 원문 노출 0) */
-export const draftRowsOf = (body: string): { label: string | null; text: string }[] => skeletonRows(body);
+/** 안내 칸(쓸 것·넣을 근거) 글자 끝 합니다체 → 해요체. 예시 문장 칸에는 쓰지 않는다 */
+export const toHaeyo = (s: string): string => s
+  .replace(/있습니다(?=[.。]?$)/, '있어요').replace(/없습니다(?=[.。]?$)/, '없어요')
+  .replace(/합니다(?=[.。]?$)/, '해요').replace(/됩니다(?=[.。]?$)/, '돼요').replace(/입니다(?=[.。]?$)/, '이에요');
+
+export const draftRowsOf =(body: string): { label: string | null; text: string }[] => skeletonRows(body);
 
 /** 「초안 복사하기」가 클립보드에 넣는 글 — 뼈대 예시 한 줄 + 항목별 제목·본문 */
 export function draftCopyText(name: string, sections: readonly DraftSection[]): string {

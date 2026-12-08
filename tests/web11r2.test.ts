@@ -99,7 +99,7 @@ describe('6 머리줄 「내 정보」는 모든 화면 · 링크 진입 뒤로'
 
 describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳', () => {
   it('복사 알림 = core 완료 글자 + 다음 행동 한 마디', () => {
-    expect(copyToast('초안을 복사했어요', 'draft')).toBe('초안을 복사했어요 · 이제 본인 경험으로 바꿔 써 보세요');
+    expect(copyToast('초안을 복사했어요', 'draft')).toBe('초안을 복사했어요');   // 15회차: 고정 안내와 같은 말을 되풀이하지 않는다
     expect(copyToast('틀을 복사했어요.', 'frame')).toBe('틀을 복사했어요 · 이제 문서에 붙여 칸을 채워 보세요');
     expect(src('src/components/StartFrame.astro')).toContain("copyToast(frameCopyDone, 'frame')");
   });

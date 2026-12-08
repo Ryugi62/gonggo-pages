@@ -1,6 +1,6 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
 import { titleName, titleNameFull } from '@gonggokok/core';
-import { formatDate, dDayLabel } from '../domain/format.ts';
+import { formatDate, dDayLabel, dDay } from '../domain/format.ts';
 
 /** ←/→/Home/End로 옮길 카드 번호. 끝에서 멈추고, 다른 키는 null(아무 일 없음). */
 export function stepPick(i: number, key: string, n: number): number | null {
@@ -63,6 +63,13 @@ export function prepInfoLine(l: { deadline: string | null; tags: readonly string
   if (!l.deadline) return ['상시 모집', ...(l.tags.length ? [l.tags.join(' · ')] : [])].join(' · ');
   const n = dDayLabel(l.deadline, today);
   return [n === '마감' ? null : n, `${formatDate(l.deadline, today)} 마감`, l.tags.length ? l.tags.join(' · ') : null].filter(Boolean).join(' · ');
+}
+
+/** 정보 줄 D-n 색 — 찾기·맞는 대회 배지와 같은 규칙: 오늘 이하 빨강(soon) · 1~3일 주황(warn) · 그 밖은 색 없음 */
+export function prepInfoTone(deadline: string | null, today: string): 'soon' | 'warn' | null {
+  if (!deadline) return null;
+  const n = dDay(deadline, today);
+  return n <= 0 ? 'soon' : n <= 3 ? 'warn' : null;
 }
 
 /** 대회 정보 줄의 자격 요약 칸 — 분류 · 학생 한정 · 나이 · 지역(원문에서 읽은 제약만). 모르면 분류만 */

@@ -7,13 +7,16 @@ interface Props { fallback: string; id?: string; manual?: boolean; dataBack?: bo
 const { fallback, id, manual = false, dataBack = false } = Astro.props;
 const marks: Record<string, string> = manual ? {} : dataBack ? { 'data-back': '' } : { 'data-back-line': '' };
 ---
-<div class="bl"><a class="bl-a" href={fallback} id={id} {...marks}>{BACK_LABEL}</a></div>
+<div class="bl"><a class="bl-a" href={fallback} id={id} {...marks}><span class="bl-t">{BACK_LABEL}</span></a></div>
 
 <style is:global>
-  .bl { display: flex; align-items: center; min-height: 44px; margin: 0 0 8px; }
-  .bl-a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
-  .bl-a::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
-  @media (hover: hover) { .bl-a:hover { color: var(--text); } }
+  /* 15회차: 뒤로 가기는 고정 상단바(높이 56) 안 왼쪽 꺾쇠 — 스크롤해도 남고, 로고는 오른쪽으로 비킨다(Layout body:has(.bl) .brand) */
+  .bl { position: fixed; top: 0; left: max(8px, calc(50vw - 352px)); z-index: 31; display: flex; align-items: center; height: 56px; margin: 0; }
+  .bl-a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text); text-decoration: none; }
+  .bl-a::before { content: ''; width: 10px; height: 10px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: 4px; }
+  .bl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bl-a:active { background: var(--card); border-radius: 50%; }
+  @media (hover: hover) { .bl-a:hover { background: var(--card); border-radius: 50%; } }
 </style>
 
 <script>
