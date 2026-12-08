@@ -61,8 +61,9 @@ describe('겹친 감점 — 위계·간격·반응·고정·조사', () => {
     for (const s of sample) { const h = read(s); expect(h, s).not.toContain('공고콕는'); expect(h, s).toContain('공고콕은 공고 안내 페이지예요'); }
   });
   it('맨 위로 버튼은 글자 ↑가 아니라 24px 아이콘', () => {
-    expect(h0).toMatch(/<button[^>]*class="to-top"[^>]*>\s*<svg[^>]*width="24"/);
-    expect(h0).not.toContain('>↑<');
+    const find = readFileSync('dist/find/index.html', 'utf8');   // 14회차 결정 A: 4화면 넘는 목록(찾기·내 정보 저장 목록)에만 있다
+    expect(find).toMatch(/<button[^>]*class="to-top"[^>]*>\s*<svg[^>]*width="24"/);
+    expect(find).not.toContain('>↑<');
   });
   it('프로그램 스크롤(스크롤 복원·앵커)이 아니라 사용자 입력 뒤에만 맨 위로를 연다', () => {
     expect(h0).toMatch(/touchmove|wheel|keydown/);
