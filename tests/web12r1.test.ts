@@ -64,7 +64,7 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
     expect(DRAFT_COPY.draftBlockLabel).toBe('예시 문장');
     const s = src('src/components/StartFrame.astro');
     expect(s).not.toMatch(/>초안 원고<|= '초안 원고'/);
-    expect(s).toContain('DRAFT_BLOCK_LABEL');
+    expect(s).not.toContain('DRAFT_BLOCK_LABEL');   // 14회차 결정 E: 블록 머리에 같은 이름을 또 그리지 않는다(항목 소제목 한 번)
   });
   it('맞는 대회·상세 둘 다 같은 함수로 글자와 한 줄을 채우고, 세 번째 별칭이 없다', () => {
     for (const p of ['src/components/StartPicks.astro', 'src/components/DetailFit.astro']) {

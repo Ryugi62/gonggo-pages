@@ -109,8 +109,8 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
   it('경고색은 금지 줄 하나만(「공식 아님」 배지는 회색)', () => {
     expect(src('src/components/StartFrame.astro')).toMatch(/\.src-badge\.default \{ background: var\(--card\)/);
   });
-  it('첫 화면 그래픽은 남는 높이의 가운데, 내 정보 빈 상태는 작게', () => {
-    expect(src('src/pages/index.astro')).toMatch(/\.home-art \{[^}]*margin: auto/);
+  it('첫 화면 그래픽은 가운데 정렬이되 제목 바로 아래(14회차 r1: 중간에 띄우지 않음), 내 정보 빈 상태는 작게', () => {
+    expect(src('src/pages/index.astro')).toMatch(/\.home-art \{[^}]*margin: 0; align-self: center/);
     expect(src('src/components/MeScreen.astro')).not.toMatch(/#saved-empty img \{[^}]*width: 72px/);   // 12회차: 빈 상태는 세 문 한 규칙 — 가운데 96
   });
 });

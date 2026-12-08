@@ -12,6 +12,6 @@ const description = `지금 접수 중인 공모전·해커톤·지원사업 ${l
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: FIND.title, url: `${site}/find/`, inLanguage: 'ko-KR' }];
 ---
-<Layout title={title} description={description} path="/find/" jsonLd={jsonLd}>
+<Layout title={title} description={description} path="/find/" jsonLd={jsonLd} toTop>
   <FindScreen />
 </Layout>

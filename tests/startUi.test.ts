@@ -75,7 +75,7 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
     const s = src('StartFrame.astro');
     expect(s).toMatch(/\.howto \{[^}]*font-size: 13px/);
     expect(s).not.toMatch(/\.howto \{[^}]*background/);
-    expect(s).toMatch(/class="badge-line"[^>]*><span class="src-badge"[^>]*><\/span><a class="orig"/);
+    expect(s).toMatch(/class="kit-h"><h2 id="h-quote">평가항목<\/h2><span class="src-badge"[^>]*><\/span><\/div>/);   // 14회차 결정 B: 배지는 평가항목 머리줄로, 원문 링크는 본문 안
   });
   it('선택 표시: 고른 줄은 연파랑 채움(세 문 통일 U3 — 「무관」은 core 선택지 「아직 모르겠어요」)', () => {
     expect(src('StartConditions.astro')).toMatch(/\.opt:has\(input:checked\) b \{[^}]*color: var\(--brand-text\)/);   // 5회차: 보기는 ListRow 꼴 — 고른 줄은 글자색+체크

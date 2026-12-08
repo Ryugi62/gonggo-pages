@@ -139,6 +139,9 @@ export const ctaLabelFor = (o: FreeState): string => ctaFor(o.aiUse, o.draft, us
 /** 원고 블록 머리 라벨 — core DRAFT_COPY.draftBlockLabel(「예시 문장」), 화면에 직접 쓴 글자 0 */
 export const DRAFT_BLOCK_LABEL: string = DRAFT_COPY.draftBlockLabel ?? '';
 
+/** 잠긴 준비 화면 혜택 목록 머리말 — 구독 혜택인지 이 대회 내용인지 한 번에 읽히게(웹 14회차 r1, 화면 쪽 상수 — core 글자 후보) */
+export const DRAFT_BENEFITS_HEADING = '구독하면 열려요';
+
 /** 주 버튼 아래 보조 글자 — 안 썼으면 예고(draftFreeNotice), 다른 대회에 썼으면 잠김 이유(draftLocked). 초안 꺼짐·AI 금지·이 대회에 쓴 것이면 null */
 export const freeNoticeFor = (o: FreeState): string | null => {
   if (!o.draft || o.aiUse === 'FORBIDDEN') return null;

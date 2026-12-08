@@ -230,11 +230,18 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const after = new URLSearchParams(location.search).get('after');   // 구독 화면 「다른 대회 먼저 볼게요」 — 잠긴 카드의 다음 카드로(마지막이면 첫 카드)
       if (after !== null) start = nextPickStart(Number(after), recs.length);
       setActive(start);   // 뒤로 오면 보던 카드
+      // 14회차 r1: 카드가 늦게 그려져 브라우저가 되돌린 스크롤이 어긋났다(364→248) — 떠날 때 저장한 위치를 카드가 그려진 뒤 다시 맞춘다
+      try {
+        const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        const y = Number(sessionStorage.getItem('gk_picks_y') ?? '');
+        if (nav?.type === 'back_forward' && Number.isFinite(y) && y > 0) window.scrollTo(0, y);
+      } catch { /* 위치 복원은 덤 */ }
     } catch {
       $('skeleton').hidden = true;
       $('err').hidden = false;
     }
   }
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem('gk_picks_y', String(Math.floor(window.scrollY))); } catch { /* 무시 */ } });
   load();
   $('retry').addEventListener('click', load);
 </script>

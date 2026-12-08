@@ -1,6 +1,6 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
 import { titleName, titleNameFull } from '@gonggokok/core';
-import { formatDate } from '../domain/format.ts';
+import { formatDate, dDayLabel } from '../domain/format.ts';
 
 /** ←/→/Home/End로 옮길 카드 번호. 끝에서 멈추고, 다른 키는 null(아무 일 없음). */
 export function stepPick(i: number, key: string, n: number): number | null {
@@ -56,6 +56,20 @@ export function conditionLine(c: { status: string; field: string; goals: readonl
 /** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 「상시 모집」 */
 export function cardMeta(l: { deadline: string | null; organizer?: string | null }, today?: string): string {
   return [l.deadline ? `${formatDate(l.deadline, today)} 마감` : '상시 모집', l.organizer].filter(Boolean).join(' · ');
+}
+
+/** 준비 화면 머리의 「대회 정보 한 줄」(세 문 공통 결정 B) — D-day · 마감 · 자격 요약. 마감이 없으면 「상시 모집」. 누르면 상세 */
+export function prepInfoLine(l: { deadline: string | null; tags: readonly string[] }, today: string): string {
+  if (!l.deadline) return ['상시 모집', ...(l.tags.length ? [l.tags.join(' · ')] : [])].join(' · ');
+  const n = dDayLabel(l.deadline, today);
+  return [n === '마감' ? null : n, `${formatDate(l.deadline, today)} 마감`, l.tags.length ? l.tags.join(' · ') : null].filter(Boolean).join(' · ');
+}
+
+/** 대회 정보 줄의 자격 요약 칸 — 분류 · 학생 한정 · 나이 · 지역(원문에서 읽은 제약만). 모르면 분류만 */
+export function prepTagsOf(l: { category: string; constraints: { minAge: number | null; maxAge: number | null; studentOnly: boolean; region: string | null } }): string[] {
+  const c = l.constraints;
+  const age = c.minAge !== null && c.maxAge !== null ? `만 ${c.minAge}~${c.maxAge}세` : c.maxAge !== null ? `만 ${c.maxAge}세 이하` : c.minAge !== null ? `만 ${c.minAge}세 이상` : null;
+  return [l.category, c.studentOnly ? '학생' : null, age, c.region].filter((x): x is string => !!x);
 }
 
 /** (옛) 카드 메타 줄(분야 · 상금 · 주최) — 맞는 이유가 이미 상금이면 같은 말을 두 번 하지 않게 상금을 뺀다. */

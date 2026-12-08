@@ -21,9 +21,11 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
 <div class="find-chips" role="group" aria-label={FIND.title}>
   {FIND_CHIPS.map((c, i) => <button type="button" class={`chip gray${i === 0 ? ' on' : ''}`} data-chip={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
   <button type="button" class="chip gray on applied" id="applied" aria-pressed="true" hidden></button>
+</div>
+<div class="find-meta">
+  <p class="sub find-count"><span id="count">{listings.length}</span>건 · <span id="order-line">{FIND_SORT_LINE.soon}</span></p>
   <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}><span id="sort-label">{sortChipLabel('soon')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
 </div>
-<p class="sub find-count"><span id="count">{listings.length}</span>건 · <span id="order-line">{FIND_SORT_LINE.soon}</span></p>
 
 <div id="list-wrap"><RelatedRows items={first} group="find" /></div>
 <div id="sentinel" aria-hidden="true"></div>
@@ -57,11 +59,14 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   .find-flt { flex: none; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; }
   .find-search input { flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; }
   .find-search input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
-  .find-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .find-chips .chip.sort { gap: 4px; margin-left: auto; }
+  .find-chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }   /* 14회차 r1: 칩이 켜져도 한 줄 — 순서 칩은 결과 수 줄로 내렸다 */
+  .find-chips::-webkit-scrollbar { display: none; }
+  .find-chips .chip { flex: none; white-space: nowrap; }
+  .find-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .find-meta .chip.sort { gap: 4px; flex: none; }
   .find-chips .chip.on { background: var(--btn); color: var(--on-brand); }
   .find-chips .chip[hidden] { display: none; }
-  .find-count { margin-top: 16px; font-size: 14px; }
+  .find-count { margin: 0; font-size: 14px; }
   #list-wrap > .rel { margin-top: 8px; }
   #list-wrap .row .rt span.fit { display: inline; margin: 0; color: var(--brand-text); font-weight: 600; }
   #sentinel { height: 1px; }
