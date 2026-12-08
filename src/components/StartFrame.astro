@@ -55,7 +55,6 @@ const { doorHref } = Astro.props;
       <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer" hidden>출처 원문 보기</a>
       <ol class="crit" id="crit"></ol>
       <p class="small" id="process" hidden></p>
-      <a class="orig" id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a>
     </section>
 
     <details class="more-d" id="more-d"><summary id="more-sum">{MORE_OPEN_LABEL}</summary>
@@ -74,6 +73,11 @@ const { doorHref } = Astro.props;
       <a class="kit-src" id="judges-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
     </section>
 
+    <section aria-labelledby="h-outline">
+      <h2 id="h-outline">목차</h2>
+      <ol class="outline" id="outline"></ol>
+    </section>
+
     <section aria-labelledby="h-check">
       <h2 id="h-check">점검표</h2>
       <p class="sub">채점표 기준으로 한 줄씩 확인해요. 제출하기 전에도 다시 봐요.</p>
@@ -81,12 +85,8 @@ const { doorHref } = Astro.props;
       <ul class="checks" id="checks"></ul>
       <button class="tm-textbtn" id="copy-ai" type="button">{FRAME_COPY_LABEL.secondaryLink}</button>
     </section>
-
-    <section aria-labelledby="h-outline">
-      <h2 id="h-outline">목차</h2>
-      <ol class="outline" id="outline"></ol>
-    </section>
     </details>
+    <p class="draft-srcrow body-exits"><a class="orig" id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="body-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
 
 
   </article>
@@ -159,7 +159,7 @@ const { doorHref } = Astro.props;
   .draft-benefits-h { margin: 24px 0 0; font-size: 17px; }
   .draft-benefits-h[hidden] { display: none; }
   .draft-benefits-h + .draft-benefits { margin-top: 8px; }
-  #body .kit .orig { display: flex; align-items: center; min-height: 48px; margin-top: 16px; border-top: 1px solid var(--line); }   /* 22회차 r1: 끝 출구 행 = 맞는 대회로 돌아가기 행과 같은 꼴(48·구분선·›) — 아래 「목차와 점검표 보기」 접힘이 바로 이어 붙는다 */
+  .more-d:not([open]) + .draft-srcrow.body-exits { margin-top: 0; }   /* 23회차 r1: B·C 출구 행 묶음(공고 원문 보기 · 맞는 대회로 돌아가기)은 펼친 내용 아래(페이지 끝) — A와 같은 꼴·같은 자리 */
   .orig::after { content: ' ›'; white-space: pre; }
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   .s1 { height: 32px; width: 60%; } .s2 { height: 104px; }   /* 제목 줄 + 항목 3줄 — 아래가 비지 않는 높이 */
@@ -361,6 +361,7 @@ const { doorHref } = Astro.props;
   // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
   const pickN = new URLSearchParams(location.search).get('p');
   const picksHref = picksHrefFor(location.search, pickN);
+  { const bn = document.getElementById('body-next') as HTMLAnchorElement | null; if (bn) bn.href = picksHref; }   // 23회차 r1: B·C 끝 출구도 A와 같은 길
   // 8회차 r1 막힘: 상세·맞는 대회·찾기 어디서 왔든 같은 사이트 앞 기록이 있으면 온 곳으로(history.back), 구독 결정에서 왔으면 기록을 바꿔 이동(고리 0),
   // 앞 기록이 없을 때만 링크 — 맞는 대회(답이 없으면 질문). 글자도 실제 갈 곳과 같게(prepBackLabel).
   let answeredBefore = false; try { answeredBefore = !!(localStorage.getItem('gk_start') || localStorage.getItem('gk_intake')); } catch { answeredBefore = false; }

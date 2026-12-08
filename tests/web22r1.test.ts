@@ -49,7 +49,7 @@ describe('3 첫 화면 분류 행이 먼저', () => {
     const h = src('src/pages/index.astro');
     const after = h.slice(h.indexOf('id="more-h"'));
     expect(after.indexOf('categories.map')).toBeGreaterThan(-1);
-    expect(after.indexOf('categories.map')).toBeLessThan(after.indexOf('href="/find/"'));
+    expect(after).not.toContain('href="/find/"');   // 23회차 r1: 대회 찾기 행은 없앴다(고정 바 링크 하나)
   });
 });
 
@@ -58,7 +58,7 @@ describe('4 준비 화면 끝 출구 한 꼴', () => {
   it('원문 보기 링크도 꺾쇠 ›와 같은 행 높이·구분선', () => {
     expect(f).toMatch(/\.orig::after \{[^}]*content: ' ›'/);
     expect(f).toMatch(/\.more-d \{[^}]*margin-top: 0/);
-    expect(f).toMatch(/#body \.kit \.orig \{[^}]*min-height: 48px[^}]*border-top: 1px solid var\(--line\)/);
+    expect(f).toMatch(/\.draft-srcrow \.orig, \.draft-srcrow \.draft-next \{[^}]*min-height: 48px/);   // 23회차: B·C 출구도 같은 행 묶음(.body-exits)
   });
 });
 
@@ -86,8 +86,7 @@ describe('7 상세 저장·원문 한 꼴', () => {
   it('둘 다 글자 버튼(저장 아이콘 없음), 같은 글자 크기·굵기', () => {
     const d = src('src/components/DetailFit.astro');
     expect(d).not.toMatch(/\.save::before/);
-    expect(d).toMatch(/\.fit-src \{[^}]*font-size: 14px; font-weight: 700/);
-    expect(d).toMatch(/\.save \{[^}]*font-size: 14px; font-weight: 700/);
+    expect(d).toMatch(/\.fit-acts > \* \{[^}]*font-size: 15px; font-weight: 700/);   // 23회차: 둘이 한 규칙(같은 크기·굵기)
   });
 });
 

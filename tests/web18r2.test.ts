@@ -18,7 +18,7 @@ describe('1 후기 틀 후보는 풀 전체 — 지난 공고가 풀에 없어�
     expect(awardCandidates(pool, ['a'], ['c'], '').map((l) => l.slug)).toEqual(['a', 'c']);
   });
   it('화면은 마감 지난 대회만 거르는 today 인자를 넘기지 않는다', () => {
-    expect(src('src/components/StartReview.astro')).toMatch(/awardCandidates\(pool, opened, saved, q, \d+\)/);
+    expect(src('src/components/StartReview.astro')).toMatch(/awardCandidates\(pool, opened, saved, q, \d+(?:, past)?\)/);
   });
   it('0건이면 📭 그래픽·원인 한 줄·「적은 이름으로 후기 틀 만들기」 버튼', () => {
     const s = src('src/components/StartReview.astro');

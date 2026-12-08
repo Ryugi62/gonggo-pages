@@ -15,12 +15,44 @@ export function resolveAward(choice: string | null, custom: string): string | nu
   return t || null;
 }
 
-interface AwardPick { slug: string; name: string; organizer?: string | null; category: string; deadline: string | null }
-/** 「어느 대회에서 받았나요?」 후보 — 검색어가 없으면 이 기기에서 연 대회(최근순) → 저장한 대회(중복·풀에 없는 것 제외), 있으면 풀 전체에서 core 검색 규칙(matchesQuery)으로 */
-export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30): T[] {
+interface AwardPick { slug: string; name: string; organizer?: string | null; category: string; deadline: string | null; past?: true }
+
+/** 지난 대회 색인 한 줄 — [slug, 이름, 마감일]만(웹 23회차 r1: 받은 상은 끝난 대회에서 나오는데 풀은 열린 공고뿐이었다) */
+export type PastRow = readonly [string, string, string];
+const DAY = 86_400_000;
+/** 빌드 때 만든다: 마감이 오늘보다 앞이고 days일 안인 공고의 이름·slug·마감일(최근 마감 순, 같은 이름·마감은 한 줄) */
+export function pastIndexOf(listings: readonly { slug: string; name: string; deadline: string | null; rolling?: boolean }[], today: string, days = 365): PastRow[] {
+  const t = Date.parse(`${today}T00:00:00Z`);
+  const seen = new Set<string>();
+  const out: PastRow[] = [];
+  for (const l of listings) {
+    if (!l.deadline || l.rolling || l.deadline >= today) continue;
+    const d = Date.parse(`${l.deadline}T00:00:00Z`);
+    if (!Number.isFinite(d) || t - d > days * DAY) continue;
+    const key = `${l.name}|${l.deadline}`;
+    if (seen.has(key)) continue;
+    seen.add(key); out.push([l.slug, l.name, l.deadline]);
+  }
+  return out.sort((a, b) => (a[2] < b[2] ? 1 : a[2] > b[2] ? -1 : 0));
+}
+/** 화면이 받은 past.json을 후보 꼴로 푼다 — 깨진 줄은 거른다 */
+export function decodePast(raw: unknown): AwardPick[] {
+  if (!Array.isArray(raw)) return [];
+  const out: AwardPick[] = [];
+  for (const r of raw) if (Array.isArray(r) && typeof r[0] === 'string' && typeof r[1] === 'string' && typeof r[2] === 'string') out.push({ slug: r[0], name: r[1], deadline: r[2], category: '', organizer: null, past: true });
+  return out;
+}
+/** 지난 대회 행 보조 줄 — 「12월 1일 마감」(해가 다르면 연도 앞에) */
+export function pastLine(deadline: string, today: string): string {
+  const [y, m, d] = deadline.split('-').map(Number);
+  return `${deadline.slice(0, 4) !== today.slice(0, 4) ? `${y}년 ` : ''}${m}월 ${d}일 마감`;
+}
+
+/** 「어느 대회에서 받았나요?」 후보 — 검색어가 없으면 이 기기에서 연 대회(최근순) → 저장한 대회(중복·풀에 없는 것 제외), 있으면 지난 대회(최근 마감 순)가 앞, 그 뒤 풀에서 core 검색 규칙(matchesQuery)으로 */
+export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30, past: readonly AwardPick[] = []): (T | AwardPick)[] {
   const q = query.trim();
-  // 18회차 r1: 풀은 빌드 때 지난 공고를 빼서(마감 지난 것 0건) 「마감 지난 대회만」이면 늘 비었다 — 풀 전체(마감 가까운 순 그대로)
-  if (q) return pool.filter((l) => matchesQuery(l.name, q, l.organizer)).slice(0, limit);
+  // 23회차 r1: 풀은 열린 공고뿐 — 지난 대회 색인(past)을 앞에 합친다(받은 상은 대부분 끝난 대회)
+  if (q) return [...past.filter((l) => matchesQuery(l.name, q, l.organizer)).sort((a, b) => ((a.deadline ?? '') < (b.deadline ?? '') ? 1 : (a.deadline ?? '') > (b.deadline ?? '') ? -1 : 0)), ...pool.filter((l) => matchesQuery(l.name, q, l.organizer))].slice(0, limit);
   const bySlug = new Map(pool.map((l) => [l.slug, l] as const));
   const order = [...[...opened].reverse(), ...saved];
   const seen = new Set<string>();

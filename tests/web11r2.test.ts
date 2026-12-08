@@ -103,8 +103,8 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
     expect(copyToast('틀을 복사했어요.', 'frame')).toBe('틀을 복사했어요 · 이제 문서에 붙여 칸을 채워 보세요');
     expect(src('src/components/StartFrame.astro')).toContain("copyToast(frameCopyDone, 'frame')");
   });
-  it('상세 저장은 배경 없는 글자 도구(원문 링크와 같은 무게)', () => {
-    expect(src('src/components/DetailFit.astro')).toMatch(/\.save \{[^}]*background: transparent/);
+  it('상세 저장은 원문 버튼과 같은 회색 채움 버튼(23회차: 표 행과 다른 꼴)', () => {
+    expect(src('src/components/DetailFit.astro')).toMatch(/\.fit-acts > \* \{[^}]*background: var\(--card\)/);
   });
   it('경고색은 금지 줄 하나만(「공식 아님」 배지는 회색)', () => {
     expect(src('src/components/StartFrame.astro')).toMatch(/\.src-badge\.default \{ background: var\(--card\)/);

@@ -30,7 +30,10 @@ const readCard = isAudition(l) ? null : readCardOf(l.category); // 오디션·�
 const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-142, 안내 문구는 §37에서 뺌)
 const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
 const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
-const elig = eligRaw && quoteAddsInfo(tidyQuote(eligRaw), l.tags) ? eligRaw : undefined; // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김
+const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
+const eligEchoesTags = l.tags.length > 0 && eligTidy.length <= 30 && l.tags.every((t) => eligTidy.includes(t));   // 23회차 r1: 짧은 인용이 자격 값(태그)과 같은 말뿐이면 「누구나」가 되풀이되니 숨긴다
+const elig = eligRaw && quoteAddsInfo(eligTidy, l.tags) && !eligEchoesTags ? eligRaw : undefined; // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김
+const tagLinks = l.tags.map((t) => ({ name: t, href: `/t/${tagSlug(t)}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
@@ -94,7 +97,7 @@ const team = !closed && isTeamContest(l);---
 
   {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
-  <DetailFit line={fit0.line} rows={infoShown} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
 
   {closed && (
     <section aria-labelledby="rel-h">
@@ -111,18 +114,11 @@ const team = !closed && isTeamContest(l);---
   </section>
   )}
 
-  {(elig || l.tags.length > 0) && (
+  {elig && (
   <section>
     <h2>누가 낼 수 있나요?</h2>
-    {l.tags.length > 0 && (
-      <ul class="chips">{l.tags.map((t) => <li><a class="chip gray" href={`/t/${tagSlug(t)}/`}>{t}</a></li>)}</ul>
-    )}
-    {elig && (
-      <>
-        <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
-        <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
-      </>
-    )}
+    <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
+    <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
   </section>
   )}
 

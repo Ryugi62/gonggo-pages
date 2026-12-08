@@ -89,6 +89,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   import { dDayLabel, formatDate } from '../domain/format.ts';
 
   const KEY = 'gk_find';
+  const ANCHOR_KEY = 'gk_find_anchor';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const today = kstToday();
   let pool: Listing[] | null = null;
@@ -174,11 +175,21 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     fromUrl();
     paint();
     // 10회차 r1: 1200px에서 떠났는데 693px로 돌아왔다 — 목록·글꼴이 자리 잡는 동안 높이가 모자라면 닿을 때까지(최대 ~1.2초) 다시 맞춘다. 사람이 직접 움직이면 멈춘다
+    // 23회차 r1: 누른 행이 돌아와서도 같은 화면 높이(y)에 오게 — 눌렀을 때 그 행의 화면 위치를 적어 두고, 자리가 잡힌 뒤 그만큼 맞춘다(스크롤 값만 되살리면 77px 어긋났다)
+    const alignAnchor = () => {
+      try {
+        const a = JSON.parse(sessionStorage.getItem(ANCHOR_KEY) ?? 'null') as { href: string; top: number } | null;
+        sessionStorage.removeItem(ANCHOR_KEY);
+        if (!a || typeof a.href !== 'string' || !Number.isFinite(a.top)) return;
+        const el = [...document.querySelectorAll<HTMLAnchorElement>('#list-wrap a.row')].find((x) => x.getAttribute('href') === a.href);
+        if (el) window.scrollBy(0, el.getBoundingClientRect().top - a.top);
+      } catch { /* 맞추기는 덤 */ }
+    };
     if (y !== null && y > 0) {
       let tries = 0; let last = -1;
       const settle = () => {
         const step = restoreSteps(y, window.scrollY);
-        if (step.done || tries++ > 70) { ready = true; return; }
+        if (step.done || tries++ > 70) { alignAnchor(); ready = true; return; }
         if (last >= 0 && Math.abs(window.scrollY - last) > 24) { ready = true; return; }   // 손으로 움직였다
         window.scrollTo(0, step.to as number); last = window.scrollY;
         requestAnimationFrame(settle);
@@ -197,5 +208,6 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   $('retry').addEventListener('click', () => void load());
   window.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(save); }, { passive: true });
   window.addEventListener('pagehide', save);
+  $('list-wrap').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.row'); if (a) { try { sessionStorage.setItem(ANCHOR_KEY, JSON.stringify({ href: a.getAttribute('href'), top: a.getBoundingClientRect().top })); } catch { /* 무시 */ } } });
   void load();
 </script>

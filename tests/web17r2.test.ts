@@ -63,7 +63,7 @@ describe('4 첫 화면 묶음은 세로 가운데', () => {
 
 describe('6 남은 −1대 — 내 정보 해지 아래 빈칸·바꿔 보기 전환', () => {
   it('내 정보 안내 위 여백 24(해지 행 아래 빈칸 50 → 약 40 이하, 섹션 간격 하한)', () => {
-    expect(src('src/components/MeScreen.astro')).toMatch(/\.notice \{ margin-top: 24px;/);
+    expect(src('src/components/MeScreen.astro')).toMatch(/\.notice \{ margin-top: 0;/);   // 23회차 r1: 두 접힘 행은 한 목록 — 사이 빈칸 없이 이어 붙여 위아래 여백이 같다(섹션 간 24는 목록 위에서 지킨다)
   });
   it('바꿔 보기로 카드가 바뀔 때 페이드 전환(감소 모션이면 끔)', () => {
     const s = src('src/components/StartPicks.astro');
