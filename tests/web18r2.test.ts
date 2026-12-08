@@ -22,7 +22,7 @@ describe('1 후기 틀 후보는 풀 전체 — 지난 공고가 풀에 없어�
   });
   it('0건이면 📭 그래픽·원인 한 줄·「적은 이름으로 후기 틀 만들기」 버튼', () => {
     const s = src('src/components/StartReview.astro');
-    expect(s).toContain('u1F4ED.png');
+    expect(s).toContain('src={EMPTY_STATE.emoji}');   // 찾기 0건과 같은 그래픽(없는 이모지 주소는 깨진 그림 — 실측)
     expect(s).toContain('목록에 없는 대회예요');
     expect(s).toContain('적은 이름으로 후기 틀 만들기');
     expect(s).not.toContain('다른 이름으로 찾아 보세요');
@@ -41,6 +41,12 @@ describe('3 하위 화면 머리줄은 꺾쇠만(왼쪽) + 오른쪽 내 정보'
     const l = src('src/layouts/Layout.astro');
     expect(l).toMatch(/body:has\(\.bl\) \.brand \{ display: none/);
     expect(l).toMatch(/body:has\(\.bl\) \.top nav \{ margin-left: auto/);
+  });
+});
+
+describe('2 맞는 대회 끝 빈칸', () => {
+  it('맞는 대회 화면은 main 최소 높이로 늘리지 않는다(목록 바로 밑에 고지)', () => {
+    expect(src('src/layouts/Layout.astro')).toMatch(/body:has\(#picks\) main\.wrap \{ min-height: 0/);
   });
 });
 

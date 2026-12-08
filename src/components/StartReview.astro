@@ -19,7 +19,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
     <ul class="rows pk-list" id="pk-list"></ul>
     <section id="pk-none" class="state" hidden>
-      <img src="https://static.toss.im/3d-emojis/u1F4ED.png" alt="" width="96" height="96" />
+      <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
       <h2>목록에 없는 대회예요</h2>
       <p class="sub">이름만 있어도 후기 틀을 만들 수 있어요</p>
       <a class="btn secondary block" id="pk-named" href="/start/review/">적은 이름으로 후기 틀 만들기</a>
@@ -193,7 +193,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
       const none = !q.trim() && items.length === 0;
       $('pk-empty').hidden = !none;
       $('pk-img').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개) — 제목·검색칸은 남겨 둔다(막다른 버튼 대신 바로 찾아 고른다, 웹 11회차 r1)
-      $('pk-h').hidden = none;
+      $('pk-h').hidden = none || (!!cleanNamed(q) && items.length === 0);   // 0건엔 「찾은 대회」 제목 없이 빈 상태 꼴만
       const named = cleanNamed(q);
       const noHit = !!named && items.length === 0;
       $('pk-none').hidden = !noHit;
