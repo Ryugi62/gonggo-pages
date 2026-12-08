@@ -85,6 +85,14 @@ describe('6 남은 줄', () => {
   });
 });
 
+describe('7 제목 줄 머리 정렬', () => {
+  it('이름 뒤 공백은 ::after(마진 아님) · 초안 블록 위 여백 8', () => {
+    expect(frame).toContain(".f-tn::after { content: ' '");
+    expect(frame).not.toMatch(/\.f-ts \{[^}]*margin-left/);
+    expect(frame).toMatch(/\.draft-text \{ padding-bottom: 16px; margin-top: 8px/);
+  });
+});
+
 describe('5 해요체는 core 한 곳', () => {
   it('core toHaeyo — 받침 따라 이에요/예요', () => {
     expect(toHaeyo('이것은 상금입니다')).toBe('이것은 상금이에요');

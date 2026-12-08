@@ -165,7 +165,8 @@ const { doorHref } = Astro.props;
   #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }
   /* 10회차 r1: 이름 줄(core titleName 24자)과 상태 줄을 나눠 상태가 2줄 말줄임에 잘리지 않는다 */
   .f-tn { display: inline; }
-  .f-ts { display: inline; margin-left: .3em; }
+  .f-ts { display: inline; }
+  .f-tn::after { content: ' '; white-space: pre-wrap; }   /* 이름과 상태 말 사이 공백 — 줄이 바뀌면 줄 머리에서 접힌다(마진은 줄 머리에 남아 들여써 보였다) */
   .f-ts:empty { display: none; }
   .f-tf { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }   /* 전체 이름 보조 줄 — 줄바꿈만, 말줄임 없음 */
   .f-hero { width: 40px; height: 40px; display: block; }
@@ -260,7 +261,7 @@ const { doorHref } = Astro.props;
   #draft .sub { margin: 16px 0 0; }
   .draft-line { margin: 12px 0 0; line-height: 1.5; font-weight: 700; }
   .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
-  .draft-text { padding-bottom: 16px; }
+  .draft-text { padding-bottom: 16px; margin-top: 8px; }   /* 16회차 r1: 평가항목/초안 첫 항목이 첫 화면 40% 안에서 시작 */
   /* 14회차 결정 E: 블록 머리의 「예시 문장」 이름은 그리지 않는다 — 항목 소제목(core 이름표) 한 번만 */
   #draft-full { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   #draft-full[hidden] { display: none; }
