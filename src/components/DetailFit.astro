@@ -1,14 +1,18 @@
 ---
 // U5 상세 새 꼴(웹 검수5 r1) — 판정 배지 → 정보 행 3줄(마감·자격·상금, ListRow 하나 꼴) → 보조(저장 · 공고 원문 보기). 주 버튼은 하단 고정 1개(detail.cta, 페이지가 맡는다).
 // 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
-import { DETAIL_COPY } from '../application/detailFit.ts';
+import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
+import { badgeClassOfDday } from '../domain/freshness.ts';
 interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean }
 const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
   {closed ? <p class="fit-badge no">마감됐어요</p> : <p class="fit-badge unk" id="fit-line">{line}</p>}
   <ul class="info-rows" aria-label="대회 정보">
-    {rows.map((r) => <li class="irow"><span class="il">{r.label}</span><span class="iv">{r.value}</span></li>)}
+    {rows.map((r) => {
+      const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
+      return <li class="irow"><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn ${badgeClassOfDday(dd[2]!)}`.trim()}>{dd[2]}</span></> : r.value}</span></li>;
+    })}
   </ul>
   <div class="fit-acts">
     {!closed && <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>}
@@ -22,6 +26,11 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   .fit { margin-top: 16px; }
   .fit-badge { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; font-weight: 700; }
   .fit-badge.unk { padding: 0; border-radius: 0; background: none; color: var(--muted); font-size: 14px; font-weight: 500; }   /* 16회차 r1: 「원문에서 한 번 더 확인해 주세요」는 누르는 알약이 아니라 보조 글자 줄 */
+  .dn.soon { color: var(--no); }   /* 마감 행 D-n — 목록 알약과 같은 경계(0 이하 빨강·3 이하 주황), 글자색만 */
+  .dn.warn { color: var(--warn); }
+  .fit-ask { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-text); font-weight: 600; text-decoration: none; }   /* 답이 없을 때 판정 자리 = 질문으로 가는 텍스트 버튼 */
+  .fit-ask:active { opacity: .6; }
+  @media (hover: hover) { .fit-ask:hover { opacity: .8; } }
   .fit-badge.ok { background: var(--ok-bg); color: var(--ok); }
   .fit-badge.no { background: var(--no-bg); color: var(--no); }
   .info-rows { list-style: none; margin: 16px 0 0; padding: 0; }
@@ -42,7 +51,7 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
 </style>
 
 <script>
-  import { DETAIL_COPY, fitView, type Listing } from '../application/detailFit.ts';
+  import { DETAIL_COPY, ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
   import { freeNoticeFor, ctaLabelFor, nbspDot, DRAFT_ON } from '../application/draftFlow.ts';
@@ -71,6 +80,10 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
       const l = JSON.parse(data.textContent ?? 'null') as Listing | null;
       const ans = JSON.parse(localStorage.getItem('gk_start') ?? 'null');
       const c = ans ? answersToConditions(ans) : null;
+      if (l && !c) {   // 답이 없으면 「확인해 주세요」만 두지 않고 질문 3개로 잇는다(웹 19회차 r1)
+        const a = document.createElement('a'); a.className = 'fit-ask'; a.href = ASK_ANSWERS_HREF; a.textContent = `${ASK_ANSWERS_LINE} ›`;
+        line.replaceChildren(a);
+      }
       if (l && c) {
         const v = fitView(l, c);
         line.textContent = v.line;

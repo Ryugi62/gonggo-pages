@@ -14,6 +14,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   <BackLine fallback="/start/" />
   <h1 id="h1" data-no-answers={NO_ANSWERS.title}>{PICKS.title}</h1>
   <p class="sub" id="cond-line">&nbsp;</p>
+  <p class="sub" id="draft-line" hidden></p>
   <a class="redo" id="redo" href="/start/?q=1" hidden>{PICKS.redo}</a>
 
   <div id="skeleton" aria-hidden="true"><div class="sk"></div></div>
@@ -61,6 +62,8 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   /* 템플릿 복제 뒤 스크립트가 만드는 줄에도 붙게 전역 — /start/picks/에만 쓰인다 */
   #picks h1 { margin-top: 8px; }
   #cond-line { font-size: 14px; margin-top: 4px; }
+  #draft-line { font-size: 14px; margin-top: 4px; }
+  #draft-line[hidden] { display: none; }
   /* 「답 고치기」 — 토스 텍스트 버튼(밑줄 없음, 파란 글자, 터치 44). 첫 화면 누를 것 ≤3이라 돌아온 사용자의 답 고치기 길은 여기에 둔다 */
   .redo { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--brand-text); text-decoration: none; transition: opacity .15s ease; }
   .redo[hidden] { display: none; }
@@ -122,7 +125,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
   import { cardMeta, conditionLine, nextPickStart } from '../application/picksNav.ts';
-  import { ctaLabelFor, freeNoticeFor, nbspDot, titleNameFull, DRAFT_ON, loadDraft, wantDraftFromSearch, draftPickIndex } from '../application/draftFlow.ts';
+  import { ctaLabelForCard, freeNoticeForCard, draftPicksLine, nbspDot, titleNameFull, DRAFT_ON, loadDraft, wantDraftFromSearch, draftPickIndex } from '../application/draftFlow.ts';
   import { hasAnswers } from '../application/returning.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -149,6 +152,11 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   const names: string[] = [];
   const ddays: string[] = [];
   let active = 0;
+  const hasDraft: (boolean | undefined)[] = [];   // 카드마다 초안 유무(loadDraft 판정 한 곳) — 모르면 undefined
+  const checkDraft = (i: number) => {
+    if (!DRAFT_ON || hasDraft[i] !== undefined || aiUses[i] === 'FORBIDDEN' || !slugs[i]) return;
+    void loadDraft(slugs[i]!, false, ((u: string, init?: RequestInit) => fetch(u, init)) as never).then((x) => x.kind === 'ok', () => false).then((ok) => { hasDraft[i] = ok; if (active === i) setActive(i); });
+  };
   // 카드 아래 빈 자리 — 지금 카드가 아닌 나머지 맞는 대회를 짧은 행(이름·마감 배지)으로. 누르면 그 카드로 간다(more 목록 → goTo)
   const paintMore = (cur: number) => {
     const ul = $('more-list');
@@ -173,12 +181,13 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     paintMore(i);
     const cta = $<HTMLAnchorElement>('pick-cta');
     const free = { draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '' };   // 무료를 다른 대회에 썼으면 버튼 글자·보조 글자가 잠김 쪽으로(눌러야 아는 길 0)
-    cta.textContent = ctaLabelFor(free);
-    const note = freeNoticeFor(free);
+    cta.textContent = ctaLabelForCard(free, hasDraft[i]);   // 초안이 없는 대회는 「준비 시작하기」(19회차 r1) — 준비 화면과 같은 loadDraft 판정
+    const note = freeNoticeForCard(free, hasDraft[i]);
     const nb = $('pick-note'); nb.textContent = note ? nbspDot(note) : ''; nb.hidden = !note;
     [...$('cards').children].forEach((c, k) => { (c as HTMLElement).hidden = k !== i; });   // 지금 고른 대회 카드 1장만
     $<HTMLAnchorElement>('pick-cta').href = hrefs[i] ?? '/start/';
     try { sessionStorage.setItem('gk_picks_i', String(i)); } catch { /* 무시 */ }
+    checkDraft(i);
   };
   // 「다른 맞는 대회」 행을 누르면 그 대회가 카드로 올라온다 — 주 주 버튼 주소도 같은 자리에서 바뀐다(setActive). 같은 3건으로 가는 길은 이 하나뿐.
   const goTo = (i: number) => {
@@ -242,6 +251,8 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
         const has = await Promise.all(recs.map((r, i) => (aiUses[i] === 'FORBIDDEN' ? Promise.resolve(false) : loadDraft(slugs[i]!, false, fetchImpl as never).then((x) => x.kind === 'ok', () => false))));
         const hit = draftPickIndex(has);
         if (hit !== null) start = hit;
+        has.forEach((h, i) => { if (aiUses[i] !== 'FORBIDDEN') hasDraft[i] = h; });
+        $('draft-line').textContent = draftPicksLine(hit); $('draft-line').hidden = false;   // 순서가 바뀐 이유 한 줄(19회차 r1)
       }
       setActive(start);   // 뒤로 오면 보던 카드
       // 14회차 r1: 카드가 늦게 그려져 브라우저가 되돌린 스크롤이 어긋났다(364→248) — 떠날 때 저장한 위치를 카드가 그려진 뒤 다시 맞춘다

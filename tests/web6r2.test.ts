@@ -88,7 +88,7 @@ describe('5·8 핵심 그래픽 — 상태마다 하나, 맨 위', () => {
   });
   it('준비 화면은 상태에 맞게 그림 주소를 바꾸고 상세는 🏆을 맨 위에 둔다', () => {
     expect(src('src/components/StartFrame.astro')).toContain('heroOf(');
-    expect(src('src/pages/g/[slug].astro')).toContain('SCREEN_GRAPHIC.detail');
+    expect(src('src/pages/g/[slug].astro')).toContain('detailGraphicOf(l.category)');   // 19회차 r1: 분류별 그래픽 표 한 곳
   });
 });
 
@@ -130,7 +130,7 @@ describe('W1 수상 후기 — 공고 없이 열리면 대회 고르기', () => 
   });
   it('화면에 고르기 단계·빈 상태·「대회 찾아보기」가 있다', () => {
     const s = src('src/components/StartReview.astro');
-    expect(s).toContain('어느 대회에서 받았나요?');
+    expect(s).toContain('어느 대회에서 받았어요?');   // 19회차 r1: 어미 통일
     expect(s).toContain('상을 받은 대회를 찾아 보세요');   // 11회차: 막다른 「대회 찾아보기」 버튼 대신 검색칸에서 바로 고른다
     expect(s).toContain('awardCandidates(');
     expect(s).not.toContain('이 공고를 찾지 못했어요</h2>\n    <p class="sub">추천에서');

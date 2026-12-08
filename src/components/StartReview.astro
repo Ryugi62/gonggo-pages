@@ -13,7 +13,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 
   <!-- 공고 없이 열리면(내 정보 「수상했어요」) 먼저 한 과업: 어느 대회에서 받았는지 고른다 — 이 기기에서 연 대회·저장한 대회(최근순) + 찾기 검색 -->
   <section id="pick" hidden>
-    <div class="f-titlerow" id="pk-hero"><img class="f-hero" id="pk-img" src={SCREEN_GRAPHIC.detail} alt="" width="40" height="40" /><div class="f-tt"><h1>어느 대회에서 받았나요?</h1>
+    <div class="f-titlerow" id="pk-hero"><div class="f-tt"><h1>어느 대회에서 받았어요?</h1>
       <p class="howto">고르면 그 대회의 후기 틀을 만들어요</p></div></div>
     <div class="find-search pk-search"><input id="pk-input" type="search" enterkeyhint="search" autocomplete="off" placeholder={SCREEN_COPY.find.search} aria-label={SCREEN_COPY.find.search} /></div>
     <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
@@ -46,11 +46,11 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     <section aria-labelledby="h-prev">
       <h2 id="h-prev">후기 틀 미리보기</h2>
       <p class="sub" id="prev-sub">상을 고르면 블로그에 붙일 뼈대가 나와요.</p>
-      <pre class="prev ghost" id="prev-ghost" aria-hidden="true">■ 어떤 공모였나
-■ 왜 냈나
-■ 어떻게 준비했나
-■ 일정
-■ 다음 사람에게 팁</pre>
+      <pre class="prev ghost" id="prev-ghost" aria-hidden="true">· 어떤 공모였나
+· 왜 냈나
+· 어떻게 준비했나
+· 일정
+· 다음 사람에게 팁</pre>
       <pre class="prev" id="prev" tabindex="0" aria-label="후기 틀 미리보기" hidden></pre>
     </section>
     <p class="small own">공고콕은 뼈대만 드려요. 글은 직접 쓰고 올려요.</p>
@@ -82,7 +82,6 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   #review .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   #review .s1 { height: 32px; width: 60%; } #review .s2 { height: 240px; }
   @keyframes pulse { 50% { opacity: .5; } }
-  #review #pk-img[hidden] { display: none; }
   #review .f-titlerow { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }   /* 15회차: 세 문 그래픽 규칙 — 제목 위 왼쪽 40 */
   #review .f-tt { flex: 1; min-width: 0; }
   #review .f-titlerow h1 { margin: 0; font-size: 22px; }
@@ -126,7 +125,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 <script>
   import { attachKit } from '../application/frameBoard.ts';
   import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
-  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame } from '../application/awardFlow.ts';
+  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame, pickQueryOf, pickSearchWith } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
   import { cardMeta } from '../application/picksNav.ts';
   import { parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
@@ -180,7 +179,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   $('aw-input').addEventListener('input', paint);
   $('copy').addEventListener('click', () => text && copy(text));
 
-  /** 공고 없이 열림 — 「어느 대회에서 받았나요?」 한 과업. 연 대회(최근순)·저장한 대회, 검색하면 전체에서 고른다. 고르면 그 대회의 후기 틀 */
+  /** 공고 없이 열림 — 「어느 대회에서 받았어요?」 한 과업. 연 대회(최근순)·저장한 대회, 검색하면 전체에서 고른다. 고르면 그 대회의 후기 틀 */
   function showPicker(pool: ReturnType<typeof decodePool>) {
     let opened: string[] = [];
     let saved: string[] = [];
@@ -192,7 +191,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
       const items = awardCandidates(pool, opened, saved, q, 30);
       const none = !q.trim() && items.length === 0;
       $('pk-empty').hidden = !none;
-      $('pk-img').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개) — 제목·검색칸은 남겨 둔다(막다른 버튼 대신 바로 찾아 고른다, 웹 11회차 r1)
+      // 19회차 r1: 제목 줄엔 그래픽이 없다 — 빈 상태·0건의 가운데 그래픽이 화면의 하나뿐이고, 입력 전후 제목 위치가 같다
       $('pk-h').hidden = none || (!!cleanNamed(q) && items.length === 0);   // 0건엔 「찾은 대회」 제목 없이 빈 상태 꼴만
       const named = cleanNamed(q);
       const noHit = !!named && items.length === 0;
@@ -212,7 +211,12 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
         li.append(a); return li;
       }));
     };
-    input.addEventListener('input', draw);
+    input.value = pickQueryOf(location.search);   // 적은 이름 틀에서 뒤로 오면 쓴 글자·결과가 그대로(웹 19회차 r1)
+    input.addEventListener('input', () => {
+      draw();
+      const next = pickSearchWith(location.search, input.value);
+      if (next !== location.search) history.replaceState(history.state, '', `${location.pathname}${next}`);
+    });
     $('pick').hidden = false;
     draw();
   }

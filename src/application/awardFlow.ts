@@ -51,6 +51,19 @@ export function namedReviewFrame(name: string, today: string): PrepFrame {
   return buildPrepFrame(l, today);
 }
 
+/** 고르기 검색어를 주소 ?q=에 둔다 — 적은 이름 틀에서 뒤로 와도 검색칸·결과가 되살아난다(웹 19회차 r1) */
+export function pickQueryOf(search: string): string {
+  return cleanNamed(new URLSearchParams(search).get('q') ?? '') ?? '';
+}
+/** 지금 주소의 검색 문자열에서 q만 바꾼다(비면 지움) — 다른 값은 그대로 */
+export function pickSearchWith(search: string, q: string): string {
+  const p = new URLSearchParams(search);
+  const t = cleanNamed(q);
+  if (t) p.set('q', t); else p.delete('q');
+  const s = p.toString();
+  return s ? `?${s}` : '';
+}
+
 /** 후기 틀 화면 뒤로 — 실제로 돌아갈 곳과 같은 글자(공고 없이 열렸으면 내 정보, 고르기에서 왔으면 고르기, 아니면 준비 틀) */
 export function reviewBackOf(slug: string, from?: string | null): { label: string; href: string } {
   if (!slug && from !== 'pick') return { label: BACK_LABEL, href: '/me/' };
@@ -58,8 +71,8 @@ export function reviewBackOf(slug: string, from?: string | null): { label: strin
   return { label: BACK_LABEL, href: `/start/frame/?g=${encodeURIComponent(slug)}` };
 }
 
-/** 블로그에 붙여도 # 기호가 안 남게 — 제목은 그대로, 절 머리는 ■ */
-const plain = (md: string): string => md.split('\n').map((l) => (l.startsWith('## ') ? `■ ${l.slice(3)}` : l.startsWith('# ') ? l.slice(2) : l)).join('\n');
+/** 블로그에 붙여도 # 기호가 안 남게 — 제목은 그대로, 절 머리는 · (■는 체크박스처럼 읽혀 뺐다, 웹 19회차 r1) */
+const plain = (md: string): string => md.split('\n').map((l) => (l.startsWith('## ') ? `· ${l.slice(3)}` : l.startsWith('# ') ? l.slice(2) : l)).join('\n');
 
 export const reviewDraft = (f: PrepFrame, award: string, origin: string): string => {
   const named = f.slug === NAMED_SLUG;   // 적은 이름만 있는 틀은 준비 틀·원문 주소가 없다 — 홈 주소, 원문은 직접 적기

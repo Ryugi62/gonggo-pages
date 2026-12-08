@@ -69,8 +69,8 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
   it('맞는 대회·상세 둘 다 같은 함수로 글자와 한 줄을 채우고, 세 번째 별칭이 없다', () => {
     for (const p of ['src/components/StartPicks.astro', 'src/components/DetailFit.astro']) {
       const s = src(p);
-      expect(s, p).toMatch(/ctaLabelFor\(/);
-      expect(s, p).toMatch(/freeNoticeFor\(/);
+      expect(s, p).toMatch(/ctaLabelFor(?:Card)?\(/);   // 19회차 r1: 맞는 대회는 초안 유무를 더한 ctaLabelForCard(안에서 ctaLabelFor를 부른다)
+      expect(s, p).toMatch(/freeNoticeFor(?:Card)?\(/);
     }
     expect(src('src/layouts/Layout.astro')).toContain('cta-free-notice');   // 상세의 아래 한 줄 자리(DetailFit이 채운다)
   });

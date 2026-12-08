@@ -11,5 +11,15 @@ export const EMPTY_GRAPHIC = {
   noAward: url('1F3C6'),
 } as const;
 
+/** 상세 머리 그래픽 — 분류별 3D 이모지 표 한 곳(웹 19회차 r1: 만족도조사 이벤트에도 트로피) */
+export const DETAIL_GRAPHIC: Record<string, string> = {
+  공모전: url('1F3C6'),
+  해커톤: url('1F4BB'),
+  지원사업: url('1F4B0'),
+  장학: url('1F393'),
+  대외활동: url('1F4E3'),
+};
+export const detailGraphicOf = (category: string): string => DETAIL_GRAPHIC[category] ?? DETAIL_GRAPHIC['공모전']!;
+
 /** 화면 머리 그래픽 한 크기(px) — 상세·준비·후기가 같은 값(브리프 2: 아이콘 24~40). 웹 10회차 r1: 준비 A만 작아 보였다 */
 export const HERO_PX = 40;

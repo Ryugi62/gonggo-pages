@@ -6,6 +6,9 @@ export const DETAIL_COPY = SCREEN_COPY.detail;
 
 /** 상세 정보 행 이름 3개 — 판정 배지 아래 ListRow 한 꼴(웹 검수5 r1). core에 키가 없어 문 쪽 한 곳 */
 export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', prize: '상금' } as const;
+/** 답 없이 연 상세의 판정 자리 — 무엇을 하면 알려 주는지 말하고 질문 1로 잇는다(웹 19회차 r1). 돌아오면 기록상 이 상세 */
+export const ASK_ANSWERS_LINE = '질문 3개에 답하면 나한테 맞는지 알려 드려요';
+export const ASK_ANSWERS_HREF = '/start/?q=1';
 const NO_PRIZE = '공고 원문에 없어요';
 export const ELIG_FALLBACK = '원문에서 확인해 주세요';
 

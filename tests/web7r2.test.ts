@@ -26,7 +26,7 @@ describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () =
     expect(ctaLabelFor({ draft: true, aiUse: 'FORBIDDEN', opened: ['b'], slug: 'a' })).toBe(ctaFor('FORBIDDEN', true, true));
   });
   it('카드·상세 화면이 ctaLabelFor로 글자를 바꾼다', () => {
-    expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(');
+    expect(src('src/components/StartPicks.astro')).toContain('ctaLabelForCard(');   // 19회차 r1: 카드마다 초안 유무까지 본다(안에서 ctaLabelFor)
     expect(src('src/components/DetailFit.astro')).toContain('ctaLabelFor(');
     expect(src('src/components/DetailFit.astro')).toContain(".cta-bar > a.cta");
   });

@@ -130,6 +130,13 @@ export const lockedCtaHref = (o: { isPC: boolean; decisionHref: string; continue
 export const heroOf = (state: DraftState | null): string => (state === 'A' ? SCREEN_GRAPHIC.draft : state === 'B' ? SCREEN_GRAPHIC.ban : SCREEN_GRAPHIC.frame);
 
 type FreeState = { draft: boolean; aiUse: string; opened: readonly string[]; slug: string };
+/** 카드 하나의 주 버튼 — 초안이 없다고 확인된 대회(hasDraft===false)는 AI 금지 카드와 같은 「준비 시작하기」(눌렀는데 준비 틀이 열리는 길 0, 웹 19회차 r1). 아직 모르면(undefined) 기존 글자 */
+export const ctaLabelForCard = (o: FreeState, hasDraft: boolean | undefined): string => ctaLabelFor(hasDraft === false ? { ...o, aiUse: 'FORBIDDEN' } : o);
+/** 초안이 없는 대회는 무료 예고 줄도 없다(초안을 약속하지 않는다) */
+export const freeNoticeForCard = (o: FreeState, hasDraft: boolean | undefined): string | null => (hasDraft === false ? null : freeNoticeFor(o));
+/** 「초안이 있는 맞는 대회 보기」로 온 맞는 대회 제목 아래 보조 줄 — 무엇이 바뀌었는지(순서)를 말한다 */
+export const draftPicksLine = (hit: number | null): string => (hit === null ? '맞는 대회 중에 아직 초안이 없어요' : '초안이 있는 대회부터 보여 드려요');
+
 /** 무료 초안 1개를 다른 대회에 이미 썼다 — 이 대회는 앞부분만 열린다(이 대회를 쓴 것이면 그대로 열림) */
 const usedElsewhere = (o: FreeState): boolean => o.opened.length > 0 && !o.opened.includes(o.slug);
 
