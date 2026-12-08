@@ -84,7 +84,7 @@ describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => 
   });
   it('첫 화면(844)에서 허브가 보이지 않아 하단 주 버튼이 숨지 않는다 — 머리줄 아래 히어로가 한 화면을 채운다(직접 조작: 탭 시간 초과로 발견)', () => {
     const i = src('src/pages/index.astro');
-    expect(i).toMatch(/\.home-hero \{[^}]*min-height: calc\(100dvh - 81px - \d{3}px\);/);
+    expect(i).toMatch(/\.home-hero \{[^}]*min-height: calc\(100dvh - 81px\);/);   // U9 ②: 히어로가 한 화면을 다 채워 허브는 844 밖
     expect(i).not.toMatch(/100dvh - 81px - 148px/);
   });
   it('나머지 화면은 제목 위 왼쪽 40(구독 결정), 빈·오류 상태는 가운데 96(내 정보 포함)', () => {

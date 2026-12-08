@@ -57,7 +57,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 <style is:global>
   /* 첫 화면 — 머리줄 아래 첫 화면 높이를 채워 접힌 영역이 844 밖에서 시작한다(57 머리줄 + 24 여백) */
   /* 8회차 r1: 제목은 머리줄 바로 아래(위 220px 빈 띠 0), 그래픽은 그 아래 가운데에 크게 — 토스 온보딩 꼴 */
-  .home-hero { margin-top: 0; min-height: calc(100vh - 81px - 250px); min-height: calc(100dvh - 81px - 250px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding-bottom: 0; box-sizing: border-box; }   /* 21회차 r1: 히어로를 250만큼 줄여(실측: 하단 바 윗선이 y=715 — 분류 머리가 바 위로 ≥24 비치게) 「분류별로 보기」 머리가 고정 바 위로 비친다 — 묶음은 여전히 히어로 안 세로 가운데 */   /* 17회차 r1: 제목·보조·그래픽 묶음을 세로 가운데(그래픽 끝~주 버튼 빈칸 49% → 25% 이하) — 아래 96은 하단 고정 바 자리 */
+  .home-hero { margin-top: 0; min-height: calc(100vh - 81px); min-height: calc(100dvh - 81px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding-bottom: 0; box-sizing: border-box; }   /* U9 ②(12/08): 21회차의 −250을 되돌린다 — 「분류별로 보기」 묶음이 첫 화면(844) 밖에서 시작해야 처음 보이는 누를 것이 3(머리줄·주 버튼·글자 링크). 묶음은 지우지 않고 아래에 남는다 */   /* 17회차 r1: 제목·보조·그래픽 묶음을 세로 가운데(그래픽 끝~주 버튼 빈칸 49% → 25% 이하) — 아래 96은 하단 고정 바 자리 */
   .home-head { display: flex; flex-direction: column; gap: 12px; }
   .home-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--sub); }   /* 제목 아래 보조 한 줄(누를 것 아님) */
   .home-title { margin: 0; font-size: 28px; line-height: 1.4; white-space: pre-line; }

@@ -127,9 +127,28 @@ describe('무료 1개 — canOpenFree', () => {
 
 describe('구독 결정 — 이어받기 링크', () => {
   const answers = { situation: 'student', interest: 'it', goal: 'prize' };
-  it('스위치는 지금 꺼짐(앱 -25 출시 전) — 지금 쓰는 앱 링크 그대로', () => {
-    expect(CONTINUE_LINK_ON).toBe(false);
-    expect(continueHref({ slug: 'a-1', answers, freeUsed: 'a-1', fallback: 'https://app.example/now' })).toBe('https://app.example/now');
+  it('스위치는 켜짐(앱 -25 12/08 18:23 출시) — 스위치 인자 없이도 이어받기 링크(continue v=2)를 싣는다', () => {
+    expect(CONTINUE_LINK_ON).toBe(true);
+    const h = continueHref({ slug: 'a-1', answers, freeUsed: 'a-1', fallback: 'https://app.example/now' });
+    expect(h).not.toBe('https://app.example/now');
+    expect(decodeURIComponent(h)).toContain('continue?v=2');
+  });
+  it('끄면(on:false) 지금 쓰는 앱 링크 그대로', () => {
+    expect(continueHref({ slug: 'a-1', answers, freeUsed: 'a-1', fallback: 'https://app.example/now', on: false })).toBe('https://app.example/now');
+  });
+  it('표본 10개(서로 다른 공고·답) — decodeContinue로 되돌리면 같은 공고·같은 화면(prep) 10/10', () => {
+    const sit = ['student', 'jobseeker', 'worker', 'student', 'student'];
+    const int = ['it', 'design', 'startup', 'it', 'media'];
+    const goal = ['prize', 'portfolio', 'prize', 'portfolio', 'prize'];
+    let ok = 0;
+    for (let i = 0; i < 10; i++) {
+      const a = { situation: sit[i % 5], interest: int[i % 5], goal: goal[i % 5] };
+      const slug = `2027-sample-${i}`;
+      const h = continueHref({ slug, answers: a, freeUsed: i % 2 ? slug : null, fallback: 'F' });
+      const back = decodeContinue(new URL(h).searchParams.get('deep_link_value'));
+      if (back && back.to === 'prep' && back.slug === slug) ok++;
+    }
+    expect(ok).toBe(10);
   });
   it('켜면 encodeContinue(prep·slug·답·쓴 무료)를 토스 링크로 감싼다', () => {
     const h = continueHref({ slug: 'a-1', answers, freeUsed: 'a-1', fallback: 'https://app.example/now', on: true });

@@ -10,8 +10,8 @@ export const DRAFT_API = '/api/team/draft';
 export { titleNameFull };
 /** 화면 시한(서버는 4.5초 — 왕복·렌더 여유 0.5초) */
 export const DRAFT_TIMEOUT_MS = 5000;
-/** 이어받기 링크 스위치(SPEC-세문통일 §4-9): 앱 -25 출시 전에는 꺼짐 → 지금 쓰는 앱 링크. 켜기는 판정 통과 뒤 메인이 한 줄로 */
-export const CONTINUE_LINK_ON = false;
+/** 이어받기 링크 스위치(SPEC-세문통일 §4-9): 앱 -25가 12/08 18:23 출시돼 켠다(U9 ⑥). 꺼짐이면 지금 쓰는 앱 링크 */
+export const CONTINUE_LINK_ON = true;
 
 /** 「초안을 복사했어요」 — core prep.copyDone(초안이 켜진 글자 묶음에서) */
 export const copyDone: string = buildScreenCopy(true).prep.copyDone ?? '';
