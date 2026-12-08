@@ -66,9 +66,8 @@ describe('5 AI 금지 한 꼴', () => {
   it('배지는 상세와 같은 짧은 글자, 문장은 아래 보조 줄', () => {
     expect(AI_BAN_BADGE).toBe('AI 사용 금지');
     const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('id="title-forbid-sub"');
-    expect(f).toContain('id="draft-line-sub"');
-    expect(f).toContain('AI_BAN_BADGE');
+    expect(f).not.toContain('id="title-forbid-sub"');   // 27회차 r1(web30b): 배지와 같은 말이 겹쳐 배지를 걷음 — 문장 한 줄뿐
+    expect(f).not.toContain('id="draft-line-sub"');
   });
 });
 

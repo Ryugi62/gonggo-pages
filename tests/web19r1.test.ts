@@ -72,8 +72,8 @@ describe('4 후기 틀 0건 화면 — 그래픽 1개·제목 고정', () => {
 describe('5 B 금지 줄은 눌리는 칩이 아니라 작은 배지', () => {
   it('title-forbid·draft-line은 ai-badge 꼴(.badge 큰 알약 아님)', () => {
     const f = src('src/components/StartFrame.astro');
-    expect(f).toMatch(/class="ai-badge no title-forbid"/);
-    expect(f).toMatch(/class="ai-badge no draft-line"/);
+    expect(f).toMatch(/class="forbid-line title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
+    expect(f).toMatch(/class="forbid-line draft-line"/);
   });
 });
 

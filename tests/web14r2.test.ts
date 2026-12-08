@@ -43,8 +43,8 @@ describe('B 준비 머리 = 제목 → 대회 정보 한 줄(누르면 상세) �
 
 describe('D AI 배지는 한 꼴 · E 예시 문장 한 번', () => {
   it('B 금지 줄은 상세의 AI 배지와 같은 .badge.no 꼴', () => {
-    expect(frame).toMatch(/class="ai-badge no title-forbid"/);   // 19회차 r1: 큰 알약(.badge) → 상세와 같은 작은 배지(.ai-badge)
-    expect(frame).toMatch(/class="ai-badge no draft-line"/);
+    expect(frame).toMatch(/class="forbid-line title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
+    expect(frame).toMatch(/class="forbid-line draft-line"/);
   });
   it('블록 머리에 「예시 문장」(DRAFT_BLOCK_LABEL)을 그리지 않는다 — 항목 소제목 한 번만', () => {
     expect(frame).not.toMatch(/class="ms-label"[^>]*>\{DRAFT_BLOCK_LABEL\}/);

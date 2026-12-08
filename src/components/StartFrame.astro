@@ -21,8 +21,7 @@ const { doorHref } = Astro.props;
     <div class="f-titlerow"><img class="f-hero" id="draft-hero" src={SCREEN_GRAPHIC.draft} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
     <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="draft-note" hidden></p>
-    <p class="ai-badge no draft-line" id="draft-line" hidden></p>
-    <p class="sub forbid-sub" id="draft-line-sub" hidden></p>
+    <p class="forbid-line draft-line" id="draft-line" hidden></p>
     <p class="ban-quote" id="draft-ban" hidden></p>
     <article class="draft-text" id="draft-text" hidden><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
     <div id="draft-full" hidden></div>
@@ -41,8 +40,7 @@ const { doorHref } = Astro.props;
     <p class="sub" id="title-note" hidden></p>
     <p class="sub" id="free-left" hidden></p>
     <a class="draft-has" id="draft-has" href="/start/picks/?draft=1" hidden>초안이 있는 맞는 대회 보기 ›</a>
-    <p class="ai-badge no title-forbid" id="title-forbid" hidden></p>
-    <p class="sub forbid-sub" id="title-forbid-sub" hidden></p>
+    <p class="forbid-line title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
 
     <section class="kit" aria-labelledby="h-quote">
@@ -226,8 +224,8 @@ const { doorHref } = Astro.props;
   .more-d summary::-webkit-details-marker { display: none; }
   .title-forbid { margin: 12px 0 0; font-weight: 700; }   /* B: 상세와 같은 작은 AI 배지(.ai-badge.no — 19회차 r1: 큰 빨간 알약은 눌리는 칩처럼 보였다) */
   .title-forbid[hidden] { display: none; }
-  .forbid-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }   /* 22회차 r1: 배지 「AI 사용 금지」 아래 문장 한 줄 */
-  .forbid-sub[hidden] { display: none; }
+  .forbid-line { font-size: 15px; line-height: 1.5; color: var(--no); }   /* 27회차 r1: 금지 줄은 core 문장 한 줄(배지 없음) */
+  .forbid-line[hidden] { display: none; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
   .src-top { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; }
@@ -345,7 +343,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf, AI_BAN_BADGE, usedNameOf, prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf, usedNameOf, prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -506,8 +504,7 @@ const { doorHref } = Astro.props;
     show('draft-note', (!!v.note && v.state !== 'A') || aLockNote); $('draft-note').textContent = aLockNote ? aLockNoteOf(v.lockLine!) : (v.note ?? '');
     show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
     const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
-    show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ? AI_BAN_BADGE : '';   // 22회차 r1: 배지는 상세와 같은 짧은 「AI 사용 금지」, 문장은 아래 보조 줄
-    show('draft-line-sub', !!v.forbiddenLine); $('draft-line-sub').textContent = v.forbiddenLine ?? '';
+    show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';   // 27회차 r1: 배지와 같은 말이 겹쳤다 — 미니앱·어플처럼 core 문장 한 줄뿐
     const preview = !!v.body;
     show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; const seenLabels = { labeled: false }; paintRows($('draft-rows'), v.body ?? '', seenLabels);
     const full = $('draft-full'); full.replaceChildren();
@@ -531,11 +528,10 @@ const { doorHref } = Astro.props;
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
         show('draft-info', false);   // 15회차: 대회 정보 줄도 아래 틀 쪽(#body-info) 한 번만 — 그래픽 위에 또 그려지던 중복
         show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이
-        show('draft-line', false); show('draft-line-sub', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
+        show('draft-line', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
         show('draft-ban', false);
         const tn = $('title-note'); tn.textContent = v.note ?? ''; tn.hidden = !v.note;
-        const tf = $('title-forbid'); tf.textContent = v.forbiddenLine ? AI_BAN_BADGE : ''; tf.hidden = !v.forbiddenLine;
-        const tfs = $('title-forbid-sub'); tfs.textContent = v.forbiddenLine ?? ''; tfs.hidden = !v.forbiddenLine;
+        const tf = $('title-forbid'); tf.textContent = v.forbiddenLine ?? ''; tf.hidden = !v.forbiddenLine;
         const tb = $('title-ban'); tb.textContent = extra.ban ?? ''; tb.hidden = !extra.ban || !v.forbiddenLine;   // 금지 강조 줄 아래 원문 근거 한 줄
       }
     }

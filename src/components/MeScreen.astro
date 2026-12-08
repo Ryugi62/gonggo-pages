@@ -8,6 +8,7 @@ import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 
 const ME = SCREEN_COPY.me;
 const SAVED = SCREEN_COPY.saved;
+const ME_EMPTY_GO = '대회 찾아보기';   // 미니앱 ME_EMPTY_GO와 같은 글자(27회차 r1: 빈 상태에 행동 버튼)
 import BackLine from './BackLine.astro';
 ---
 <BackLine fallback="/" />
@@ -20,6 +21,7 @@ import BackLine from './BackLine.astro';
   <div class="state" id="saved-empty" hidden>
     <img src={EMPTY_GRAPHIC.noSaved} alt="" width="96" height="96" />
     <p class="line">{SAVED.empty}</p>
+    <a class="tm-textbtn" href="/find/">{ME_EMPTY_GO}</a>
   </div>
   <div class="state" id="saved-err" role="alert" hidden>
     <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
@@ -52,6 +54,8 @@ import BackLine from './BackLine.astro';
   #saved-order { margin-top: 4px; font-size: 14px; }
   #saved-empty { padding: 8px 0 0; margin-bottom: 24px; }   /* 빈 상태 그래픽은 세 문 한 규칙 — 가운데 96 */
   #saved-empty img { margin-bottom: 8px; }
+  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand-text); font-size: 15px; font-weight: 600; text-decoration: none; }
+  @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
   details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
   details.cancel > summary { min-height: 56px; color: var(--text); font-size: 16px; font-weight: 700; }
   details.cancel p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--text); }   /* 눌러서 펼친 한 곳만 — 행 목록 사이에 회색 여러 줄 본문을 두지 않는다 */
