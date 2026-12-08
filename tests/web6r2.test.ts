@@ -21,11 +21,11 @@ describe('1 찾기 한 벌 — 문 쪽 복사본 0, core import', () => {
     expect(s).not.toMatch(/const squash/);
     expect(s).toContain('findRules');
   });
-  it('기본 목록은 한글 제목 공모전·대외활동이 먼저, 지원사업·영어 제목은 뒤, 오늘 마감은 맨 뒤(core 규칙)', () => {
+  it('기본 목록은 한글 제목 공모전·대외활동이 먼저, 지원사업·영어 제목은 뒤, 오늘 마감은 맨 앞(core 26af404)', () => {
     const rows = [row('청년어촌정착 지원사업', '지원사업', '2026-12-09'), row('Roadies Quest', '공모전', '2026-12-09'), row('대학생 아이디어 공모전', '공모전', '2026-12-20'), row('오늘 마감 공모전', '공모전', TODAY)];
     const out = findRows(rows, { text: '', chip: 'all', sort: 'soon' }, TODAY).map((l) => l.name);
-    expect(out[0]).toBe('대학생 아이디어 공모전');
-    expect(out[out.length - 1]).toBe('오늘 마감 공모전');
+    expect(out[0]).toBe('오늘 마감 공모전');
+    expect(out[1]).toBe('대학생 아이디어 공모전');
   });
   it('「AI」 검색은 Ukrainian에 걸리지 않는다(core matchesQuery 낱말 경계)', () => {
     const rows = [row('Best Ukrainian Startup', '공모전', '2026-12-20'), row('AI 아이디어 공모전', '공모전', '2026-12-21')];

@@ -13,7 +13,7 @@ const CTA = SCREEN_COPY.prep.webCta ?? '';
   <BackLine fallback="/start/picks/" id="back" manual />
   <div id="sd-body">
     <img class="sd-hero" src="https://static.toss.im/3d-emojis/u1F3AB.png" alt="" width="40" height="40" />
-    <h1 id="sd-title" data-frame-title={subscribeTitle(false)}>{subscribeTitle(DRAFT_ON)}</h1>
+    <h1 id="sd-title" data-frame-title={SUB.frameTitle}>{subscribeTitle(DRAFT_ON)}</h1>
     <ul class="sd-benefits" id="sd-benefits" aria-label="구독하면 열려요">
       {BENEFITS.map((b) => <li>{b}</li>)}
     </ul>

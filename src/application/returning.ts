@@ -8,6 +8,9 @@ export const RETURN_FIX_LINK: string = SCREEN_COPY.picks.redo ?? '';
 export const RETURN_PICKS_HREF = '/start/picks/';
 export const RETURN_FIX_HREF = '/start/?q=1';
 
+/** 돌아온 사용자 첫 화면 보조 문장 — core home.returnSub(답이 없으면 home.sub 그대로) */
+export const RETURN_SUB: string = SCREEN_COPY.home.returnSub ?? '';
+
 export interface ReturningShortcut { cta: string; href: string }
 
 /** 저장된 답(gk_intake 글자)이 온전한가 */
@@ -18,6 +21,10 @@ export function hasAnswers(raw: string | null): boolean {
 
 export function returningShortcut(raw: string | null): ReturningShortcut | null {
   return hasAnswers(raw) ? { cta: RETURN_CTA, href: RETURN_PICKS_HREF } : null;
+}
+
+export function returnSubFor(raw: string | null): string | null {
+  return hasAnswers(raw) ? RETURN_SUB : null;
 }
 
 /** 내 정보 주 버튼(화면마다 하나) — 답이 있으면 바로 맞는 대회, 없으면 질문으로 */

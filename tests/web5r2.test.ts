@@ -126,10 +126,10 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
 describe('6 찾기 — 순서·필터', () => {
   const T = '2026-12-08';
   const row = (name: string, deadline: string | null, category = '공모전') => ({ name, organizer: null, category, deadline } as never);
-  it('기본 순서는 마감 가까운 순, 오늘 마감(D-day)은 맨 뒤', () => {
+  it('기본 순서는 마감 가까운 순, 오늘 마감(D-day)은 맨 앞(core 26af404)', () => {
     const q: FindQuery = { text: '', chip: 'all', sort: 'soon' };
     const out = findRows([row('오늘', T), row('내일', '2026-12-09'), row('상시', null), row('닷새', '2026-12-13')], q, T).map((l) => l.name);
-    expect(out).toEqual(['내일', '닷새', '상시', '오늘']);
+    expect(out).toEqual(['오늘', '내일', '닷새', '상시']);
   });
   it('「순서」 칩 글자는 현재 값', () => {
     expect(sortChipLabel('soon')).toBe('마감 가까운 순');
@@ -139,8 +139,8 @@ describe('6 찾기 — 순서·필터', () => {
   it('마감 범위: 이번 주(일요일까지)·이번 달·전체, 분류에 대외활동', () => {
     const rows = [row('오늘', T), row('주말', '2026-12-13'), row('다음주', '2026-12-14'), row('월말', '2026-12-31'), row('내년', '2027-01-05'), row('상시', null), row('활동', '2026-12-10', '대외활동')];
     const names = (due: 'all' | 'week' | 'month', chip: FindQuery['chip'] = 'all') => findRows(rows, { text: '', chip, sort: 'soon', due }, T).map((l) => l.name);
-    expect(names('week')).toEqual(['활동', '주말', '오늘']);
-    expect(names('month')).toEqual(['활동', '주말', '다음주', '월말', '오늘']);
+    expect(names('week')).toEqual(['오늘', '활동', '주말']);
+    expect(names('month')).toEqual(['오늘', '활동', '주말', '다음주', '월말']);
     expect(names('all')).toHaveLength(7);
     expect(names('all', 'activity')).toEqual(['활동']);
   });

@@ -10,7 +10,7 @@ import { index, listings, categories, tags, today as buildToday } from '../adapt
 import BackLine from './BackLine.astro';
 
 const FIND = SCREEN_COPY.find;
-const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday).slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(오늘 마감은 맨 뒤)
+const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday).slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows 그대로 — 오늘 마감이 맨 앞)
 ---
 <BackLine fallback="/" />
 <h1 style="margin-top:0">{FIND.title}</h1>

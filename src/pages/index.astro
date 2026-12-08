@@ -43,11 +43,15 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 
 <script>
   // 돌아온 사용자 지름길(세 문 같은 꼴) — 답이 이 기기에 있으면 주 버튼이 바로 맞는 대회로(누를 것 ≤3: 「답 고치기」는 맞는 대회 화면에). 없으면 위 글자 그대로
-  import { returningShortcut } from '../application/returning.ts';
+  import { returningShortcut, returnSubFor } from '../application/returning.ts';
   try {
-    const s = returningShortcut(localStorage.getItem('gk_intake'));
+    const raw = localStorage.getItem('gk_intake');
+    const s = returningShortcut(raw);
     const cta = document.querySelector<HTMLAnchorElement>('.cta-bar .cta');
     if (s && cta) { cta.textContent = s.cta; cta.href = s.href; }
+    const sub = returnSubFor(raw);
+    const subEl = document.querySelector('.home-sub');
+    if (sub && subEl) subEl.textContent = sub;   // 돌아온 사용자는 질문 3개 말 대신 「지난번 답으로…」
   } catch { /* 저장소를 못 읽으면 질문부터 */ }
 </script>
 
