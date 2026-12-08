@@ -104,7 +104,7 @@ describe('8 내 정보 아래 — 한 접힘', () => {
     const s = src('src/components/MeScreen.astro');
     expect(s).toMatch(/<details class="notice"[^>]*>.*id="ghost-context".*id="no-ghost"/);
     expect(s).toContain('{NO_GHOSTWRITING}');
-    expect(s).toContain('id="saved-bar"');
+    expect(s).not.toContain('id="saved-bar"');   // U9 2차: 내 정보 주 버튼 없음
   });
 });
 

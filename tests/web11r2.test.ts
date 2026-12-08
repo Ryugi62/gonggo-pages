@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { GHOSTWRITING_CONTEXT, NO_GHOSTWRITING, type Listing } from '@gonggokok/core';
 import { formatDate } from '../src/domain/format.ts';
 import { cardMeta, prepTitleParts, prepBackHref } from '../src/application/picksNav.ts';
-import { draftView, DRAFT_LOCKED_STATUS, copyToast } from '../src/application/draftFlow.ts';
+import { draftView, copyToast } from '../src/application/draftFlow.ts';
 import { awardCandidates, reviewFrameOf } from '../src/application/awardFlow.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
@@ -59,10 +59,9 @@ describe('3 후기 대회는 아무 대회나 찾아 고른다', () => {
 
 describe('4 잠긴 맛보기 제목은 맛보기라고 말한다', () => {
   const ok = { kind: 'ok', preview: { heading: '개요', text: '본문', truncated: true }, headings: ['개요', '다음'] } as const;
-  it('무료를 쓴 뒤(free=false) A 제목 끝 = 맛보기, 열린 A는 「초안이에요」', () => {
-    expect(DRAFT_LOCKED_STATUS).toBe('초안 맛보기예요');
+  it('무료를 쓴 뒤(free=false) A 제목도 core 「초안이에요」(U9 2차)', () => {
     const locked = draftView({ ready: true, name: '가 공모전', allowed: true, free: false, result: ok })!;
-    expect(locked.title).toBe('가 공모전 초안 맛보기예요');
+    expect(locked.title).toBe('가 공모전 초안이에요');
     const open = draftView({ ready: true, name: '가 공모전', allowed: true, free: true, result: { ...ok, sections: [{ heading: 'h', body: 'b' }] } })!;
     expect(open.title).toContain('초안이에요');
   });

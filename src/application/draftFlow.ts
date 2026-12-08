@@ -113,8 +113,8 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; f
   if (!r || r.kind !== 'ok') {
     return { ...empty, ...lockedC, state: 'C', title: fill(copy.draftFailTitle, shown), note: copy.draftFailNote ?? null, showFrame: true, cta: o.free ? { kind: 'frame', label: null } : subscribe };
   }
-  // 무료를 쓴 뒤(free=false) 도착하는 A는 앞부분뿐 — 제목도 「초안 맛보기예요」(웹 11회차 r1: 버튼은 「준비 시작하기」인데 제목이 「초안이에요」)
-  const title = o.free ? fill(copy.draftTitle, shown) : `${shown} ${DRAFT_LOCKED_STATUS}`;
+  // 제목은 잠금 여부와 상관없이 core draftTitle 그대로(U9 2차 판정 차이 1: 세 문 같은 글자, 「맛보기」는 제목에 쓰지 않는다)
+  const title = fill(copy.draftTitle, shown);
   const base = { ...empty, state: 'A' as const, title, note: copy.draftNote ?? null, showFrame: false };
   if (o.free && r.sections?.length) {
     return { ...base, sections: r.sections, cta: { kind: 'copy', label: copy.copyCta ?? null } };
@@ -192,8 +192,6 @@ export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
 /** 준비 화면 구독 주 버튼 위 한 줄 — A는 null(같은 문장 「무료 초안은 다른 대회에 썼어요…」를 맞는 대회·상세 주 버튼 아래가 이미 말했다, 한 곳만) · B는 준비 틀 말 · C는 core draftFailLocked */
 export const prepLockLineFor = (state: DraftState, usedName?: string | null): string | null =>
   state === 'A' ? null : state === 'B' ? DRAFT_LOCK_FRAME_LINE : freeUsedLine(DRAFT_COPY.draftFailLocked ?? DRAFT_LOCK_FRAME_LINE, usedName);
-/** 잠긴 맛보기 화면 제목 끝말 — 열린 초안의 「초안이에요」와 구분 */
-export const DRAFT_LOCKED_STATUS = '초안 맛보기예요';
 
 /** 구독 화면 제목 — 초안이 켜지면 「나머지 초안」을 판다. 글자는 core buildScreenCopy 정본 */
 export const subscribeTitle = (draft: boolean): string => buildScreenCopy(draft).subscribe.title;

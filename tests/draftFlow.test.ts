@@ -71,7 +71,7 @@ describe('draftView — 같은 자리 세 상태, 주 버튼 1개', () => {
   it('A 초안 있음(무료 다 씀) — draftTitle·draftNote·앞부분·잠김 줄(남은 제목들)·주 버튼 webCta(구독 결정으로)', () => {
     const v = draftView({ ...base, result: ok })!;
     expect(v.state).toBe('A');
-    expect(v.title).toBe('해커톤 A 초안 맛보기예요');   // 11회차 r1: 무료를 쓴 뒤의 A는 앞부분뿐이라 제목도 맛보기
+    expect(v.title).toBe('해커톤 A 초안이에요');   // U9 2차: 잠금 A도 core draftTitle 그대로
     expect(v.note).toBe(copy.draftNote);
     expect(v.body).toBe('앞부분…');
     expect(v.lockedHeadings).toEqual(['문제 정의', '실행 계획']);

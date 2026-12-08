@@ -103,10 +103,10 @@ describe('U6 내 정보·404 실물', () => {
     expect(m).not.toContain(SCREEN_COPY.me.alertRow!);
     expect(m).not.toContain('알림을 보내지');
   });
-  it('저장이 비면 공통 빈 꼴(3D + 한 줄 + 나한테 맞는 대회 보기)', () => {
+  it('저장이 비면 3D + 한 줄만 — 주 버튼 없음(U9 2차: core me.cta null)', () => {
     expect(m).toContain(EMPTY_STATE.emoji);
     expect(m).toContain(SCREEN_COPY.saved.empty);
-    expect(m).toContain(`>${EMPTY_STATE.cta}</a>`);
+    expect(m).not.toContain(`>${EMPTY_STATE.cta}</a>`);
   });
   it('404는 같은 꼴 + 주 버튼 「나한테 맞는 대회 보기」 하나', () => {
     const n = html('dist/404.html');

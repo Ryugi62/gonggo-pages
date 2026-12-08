@@ -106,13 +106,10 @@ describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => 
     expect(s).toContain('appliedChip');
     expect(s).toContain('id="applied"');
   });
-  it('내 정보 주 버튼은 늘 하나 — 답이 있으면 「내 맞는 대회 보기」, 없으면 「나한테 맞는 대회 보기」', () => {
+  it('meCtaFor 함수는 남아 있으나 내 정보 화면은 쓰지 않는다(U9 2차: core me.cta null)', () => {
     expect(meCtaFor(ANS)).toEqual({ label: '내 맞는 대회 보기', href: '/start/picks/' });
     expect(meCtaFor(null)).toEqual({ label: '나한테 맞는 대회 보기', href: '/start/' });
-    const s = src('src/components/MeScreen.astro');
-    expect(s).not.toMatch(/\$\('saved-bar'\)\.hidden = true/);
-    expect(s).toContain('meCtaFor');
-    expect(s).not.toMatch(/<div class="cta-bar" id="saved-bar" hidden>/);
+    expect(src('src/components/MeScreen.astro')).not.toContain('meCtaFor');
   });
 });
 

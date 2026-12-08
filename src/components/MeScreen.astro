@@ -1,6 +1,6 @@
 ---
 // U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 3개(내 상황·관심 분야 / 구독 / 해지 방법) + 후기 틀 행 + 대필 안 함 한 줄.
-// 주 버튼은 저장이 비었을 때 공통 꼴의 「나한테 맞는 대회 보기」 하나뿐. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 보내지 않는 기능의 행은 그 기능이 생길 때까지 숨긴다(5회차 r1).
+// 주 버튼 없음(core me.cta null, U9 2차) — 맞는 대회 길은 첫 화면. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 보내지 않는 기능의 행은 그 기능이 생길 때까지 숨긴다(5회차 r1).
 import Chevron from './Chevron.astro';
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING, GHOSTWRITING_CONTEXT, ME_CANCEL_NOTE } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
 import { SAVED_KEY } from '../application/savedFlow.ts';
@@ -35,8 +35,6 @@ import BackLine from './BackLine.astro';
 </div>
 
 <details class="notice" aria-label="초안 쓰임"><summary>초안은 어떻게 쓰이나요?</summary><p class="notice-h" id="ghost-context">{GHOSTWRITING_CONTEXT}</p><p class="small" id="no-ghost">{NO_GHOSTWRITING}</p></details>
-
-<div class="cta-bar" id="saved-bar"><a class="cta" id="me-cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 <script is:inline define:vars={{ key: SAVED_KEY }}>
   // 첫 그림 전에 자리를 먼저 잡는다(스켈레톤 or 빈 꼴) — 목록이 늦게 들어와 화면이 밀리지 않게. 위 요소가 모두 그려진 뒤에 돈다
   (function(){var n=0;try{var v=JSON.parse(localStorage.getItem(key)||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
@@ -71,21 +69,16 @@ import BackLine from './BackLine.astro';
   .notice[open] { padding-bottom: 16px; }
   .notice-h { margin: 0 0 4px; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--sub); }   /* 11회차: 해요체 맥락 한 줄이 라벨 「안내」 자리를 맡는다 */
   #no-ghost { margin: 0; color: var(--muted); }
-  body:has(#saved-bar) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 — PC에서도 푸터 정정 요청 줄이 가리지 않게 */
 </style>
 
 <script>
   import { parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
   import { decodePool, kstToday } from '../application/startFlow.ts';
-  import { meCtaFor } from '../application/returning.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { dDayLabel, formatDate } from '../domain/format.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const empty = () => { $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
-  // 주 버튼은 늘 하나(화면마다 1) — 답이 있으면 바로 맞는 대회, 없으면 질문으로
-  const me = meCtaFor((() => { try { return localStorage.getItem('gk_intake'); } catch { return null; } })());
-  const cta = $<HTMLAnchorElement>('me-cta'); cta.textContent = me.label; cta.href = me.href;
 
   async function load() {
     $('saved-err').hidden = true;
