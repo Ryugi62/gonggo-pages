@@ -74,7 +74,11 @@ export async function extractViaChain(key: string, prompt: string, fetchImpl: Fe
 export interface VerifyResult { file: VerifiedFile; calls: number; failed: number }
 
 /** 후보 전부 → 결과 파일. prev에 같은 원문 지문의 추출이 있으면 호출하지 않고 대조만 다시 한다. */
-export async function verifyAll(cands: Candidate[], prev: VerifiedFile, extract: (text: string) => Promise<string[] | null>, concurrency = 6): Promise<VerifyResult> {
+/** 빌드 1회 LLM 호출 상한 — 라이브 초안 서버와 같은 Gemini 키라, 빌드가 하루 한도를 먼저 다 쓰지 않게(io-202612071930, 12/08 라이브 llm_error).
+ *  넘은 공고는 부르지 않고 옛 결과를 유지(없으면 call_cap) — 바뀐 공고만 부르므로 다음 빌드가 이어서 채운다. */
+export const BUILD_CALL_CAP = 120;
+
+export async function verifyAll(cands: Candidate[], prev: VerifiedFile, extract: (text: string) => Promise<string[] | null>, concurrency = 6, maxCalls = BUILD_CALL_CAP): Promise<VerifyResult> {
   const file: VerifiedFile = {};
   let calls = 0, failed = 0;
   const todo: Candidate[] = [];
@@ -91,6 +95,7 @@ export async function verifyAll(cands: Candidate[], prev: VerifiedFile, extract:
       const old = prev[c.slug];
       let raw: string[] | null;
       if (old && old.h === h && old.h !== '' && old.raw.length > 0) raw = old.raw;
+      else if (calls >= maxCalls) { file[c.slug] = old ?? entry(c.rules[0], ['call_cap']); continue; }
       else { calls++; raw = await extract(c.text!).catch(() => null); }
       if (!raw) { failed++; file[c.slug] = entry(c.rules[0], ['llm_failed']); continue; }
       const v = validateExtracted(raw, c.text!);
