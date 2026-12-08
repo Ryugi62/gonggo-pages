@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { buildPrepSources } from '../src/application/prepSources.ts';
 import { buildPool, encodePool, decodePool, toCoreListing, pickCard, START_STEPS, answersToConditions, canAdvance, frameSourceLabel, NO_GHOSTWRITING, recommend, buildPrepFrame, hasOfficialCriteria } from '../src/application/startFlow.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
+import { buildDay } from '../src/infrastructure/config.ts';
 import { criteriaConfidence } from '@gonggokok/core';
 import type { PublicListing } from '../src/domain/listing.ts';
 
@@ -100,7 +101,8 @@ describe('SPEC v1.0 AC-42 — 준비 틀 표시', () => {
 // S2·S3 — 실데이터(커밋된 data/listings.json + data/prep.json)
 const hasData = existsSync('data/listings.json') && existsSync('data/prep.json');
 describe.runIf(hasData)('SPEC v1.0 S2·S3 — 실데이터', () => {
-  const today = '2026-12-02';
+  // 12/08: 고정 12/02이면 그 뒤 마감된 공고까지 pool에 들어가 실제 빌드(buildDay)보다 부푼다(808KB vs 680KB) — 실제 빌드와 같은 날짜로 잰다
+  const today = buildDay();
   const file = hasData ? JSON.parse(readFileSync('data/listings.json', 'utf8')) : { listings: [] };
   const prep = hasData ? JSON.parse(readFileSync('data/prep.json', 'utf8')) : {};
   const pool = buildPool(file.listings, prep, today);
