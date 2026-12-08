@@ -45,7 +45,7 @@ describe('2 잠긴 초안 이유 한 줄', () => {
   it('무료 1개를 쓴 맛보기(A)에는 잠긴 이유 줄이 있다', () => {
     const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: ok })!;
     expect(v.lockLine).toBe(DRAFT_LOCK_LINE);
-    expect(DRAFT_LOCK_LINE).toBe('무료 초안은 다른 대회에 썼어요 · 구독하면 나머지 항목이 열려요'); // core ea1ea1c(웹 9회차 r1)
+    expect(DRAFT_LOCK_LINE).toBe('무료 준비 틀은 다른 대회에 썼어요 · 구독하면 나머지 항목이 열려요'); // core f6fa26f(무료 준비 틀 한 이름, 옛 ea1ea1c 「무료 초안은」)
   });
   it('잠긴 항목이 없거나 열린 A·B에는 줄이 없다', () => {
     const open = draftView({ ready: true, name: 'X', allowed: true, free: true, result: { ...ok, sections: [{ heading: 'a', body: 'b' }] } })!;

@@ -78,7 +78,7 @@ describe('4 C 준비 틀 「초안이 있는 맞는 대회 보기 ›」', () =>
 
 describe('6 남은 줄', () => {
   it('하위 화면 로고는 눌리지 않는다 · 공식 아님 칩은 인용 없을 때 숨김 · 틀 바 문구 · 색 없는 D-n 정렬', () => {
-    expect(read('src/layouts/Layout.astro')).toMatch(/body:has\(\.bl\) \.brand \{[^}]*pointer-events: none/);
+    expect(read('src/layouts/Layout.astro')).toContain("document.querySelector('a.brand');if(a&&document.querySelector('.bl'))");
     expect(frame).toContain('sb.hidden = !hasQ');
     expect(frame).toContain('FRAME_BAR_NOTE');
     expect(picks).toMatch(/\.head \.bd:not\(\.soon\):not\(\.warn\) \{ padding-left: 0/);

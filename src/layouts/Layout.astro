@@ -95,6 +95,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
   )}
   {toTop && <button type="button" class="to-top" aria-label="맨 위로" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>}
   <script is:inline>
+    // 16회차 r1: 뒤로 꺾쇠가 있는 하위 화면은 왼쪽 위 누를 것 = 꺾쇠 하나 — 로고는 링크가 아닌 글자로(홈으로 튀는 오터치 0)
+    (function(){var a=document.querySelector('a.brand');if(a&&document.querySelector('.bl')){var s=document.createElement('span');s.className='brand';s.innerHTML=a.innerHTML;a.replaceWith(s)}})();
+  </script>
+  <script is:inline>
     // 위로 올리는 스크롤에 나타난다. 입력 이벤트 유무로 거르지 않는다(스크립트 스크롤에도 — 12/08 4회차 r1) — 열린 직후 1초의 복원 스크롤만 뺀다(11/22 검수)
     (function(){var b=document.querySelector('.to-top');if(!b)return;var set=function(v){if(v){var bar=document.querySelector('.cta-bar:not([hidden])');if(bar&&bar.offsetHeight){b.style.bottom=(bar.offsetHeight+16)+'px';}else{b.style.bottom='';}}b.hidden=!v;};var y0=window.scrollY,vh=window.innerHeight,u=0,t0=Date.now();['touchstart','touchmove','wheel','keydown','pointerdown'].forEach(function(n){window.addEventListener(n,function(){u=Date.now()},{passive:true})});window.addEventListener('scroll',function(){var y=window.scrollY;if(y<=vh||y>y0)set(false);else if(y<y0&&Date.now()-t0>1000)set(true);y0=y},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});set(false)})})();
   </script>
@@ -121,7 +125,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--bg); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-  body:has(.bl) .brand { margin-left: 40px; pointer-events: none; }   /* 16회차 r1: 하위 화면은 왼쪽 위 누를 것 = 뒤로 꺾쇠 하나(로고는 글자) */   /* 15회차: 뒤로 꺾쇠(.bl, 상단바 안 왼쪽 44)와 로고가 겹치지 않게 */
+  body:has(.bl) .brand { margin-left: 40px; }   /* 15회차: 뒤로 꺾쇠(.bl, 상단바 안 왼쪽 44)와 로고가 겹치지 않게 */
   body:has(.bl) main.wrap { padding-top: 16px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--brand); display: inline-block; }
   .top nav a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 0; display: inline-block; }
