@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-08",
  "listings": [
   {
    "slug": "2026-c9633e27",
@@ -63179,6 +63179,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "promptwar-hack2skill-a835030f",
+   "name": "Promptwar hack2skill",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/promptwar-hack2skill-lovely-professional-university-lpu-punjab-1848639",
+   "organizer": "Lovely Professional University (LPU), Punjab",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "protothon-2k26-07c3e83f",
    "name": "Protothon 2k26",
    "category": "해커톤",
@@ -64346,6 +64370,30 @@
     "region": null,
     "business": null,
     "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-64dd59bf",
+   "name": "신규 이머시브 공연 <클럽 지옥> 배우 모집",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611300011",
+   "organizer": "주식회사그레가",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -66267,6 +66315,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-3135de84",
+   "name": "[제주] 2027년 유기질비료 지원사업 추가 신청 연장 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128278",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "제주",
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-879b8b45",
    "name": "[충남] 2027년 충남 중국(상하이) 시장개척단 참가기업 모집 공고",
    "category": "지원사업",
@@ -67061,6 +67133,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-ai-0c0700bb",
+   "name": "2027년 광운대학교 일반대학원 AI미디어솔루션학과 봄학기 석사과정 신입생 추가 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128283",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-87c69149",
    "name": "2027년 국제식품박람회 임산물 참가업체 모집 공고",
    "category": "지원사업",
@@ -67513,6 +67609,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "so-young-5a865935",
+   "name": "연극 <SO YOUNG> 한국 초연 오디션",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611300013",
+   "organizer": "BRUSH Theatre",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-58c91b44",
    "name": "전북형 스마트 제조AI 시범공장 조성사업 공고",
    "category": "지원사업",
@@ -67762,6 +67882,30 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "참가 대상: AI 개발자, 소프트웨어 엔지니어, 사이버 보안 실무자, CTF 애호가",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "codehive-open-tournament-1e4121a4",
+   "name": "CODEHIVE OPEN TOURNAMENT",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/codehive-open-tournament-code-hive-1848111",
+   "organizer": "Code Hive",
+   "prize": null,
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -68709,6 +68853,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "learndepth-techquest-2026-the-ultimate-technolog-e95b6195",
+   "name": "LearnDepth TechQuest 2026 – The Ultimate Technology Challenge",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-12",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/learndepth-techquest-2026-the-ultimate-technology-challenge-learn-depth-1848297",
+   "organizer": "Learn Depth",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -69687,6 +69855,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-d093169c",
+   "name": "대한민국 문화유산 활용 워크숍 참가자 모집",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113486",
+   "organizer": "국립경국대학교 한류문화전문대학원, 문화산업연구소",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "sns-2e172a59",
    "name": "부산 취업준비생 추천 | 한 달 동안 배우는 SNS 마케팅 콘텐츠 제작 (제이제이이엔씨/에스유평생교육원)",
    "category": "대외활동",
@@ -70075,6 +70267,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "dcc-hackathon-2026-cyberstrike-root-probe-98c48b9a",
+   "name": "DCC Hackathon 2026 – CyberStrike | ROOT PROBE",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/dcc-hackathon-2026-cyberstrike-root-probe-jai-hind-college-mumbai-maharashtra-1840666",
+   "organizer": "Jai Hind College, Mumbai, Maharashtra",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -71315,6 +71531,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-78d7ca08",
+   "name": "뮤즈월드음악 전국장학콩쿠르",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-14",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612040024",
+   "organizer": "뮤즈월드음악",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "3-f36858f6",
    "name": "산돌구름 레터링 공모전 내가 좋아하는 한 글 3",
    "category": "공모전",
@@ -71635,6 +71875,30 @@
    "organizer": "RR Institute of Modern Technology",
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "techpulse-2026-campus-tech-ai-trivia-731c4c64",
+   "name": "TechPulse 2026: Campus Tech & AI Trivia",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-14",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/techpulse-2026-campus-tech-ai-trivia-chandigarh-university-unnao-campus-1848090",
+   "organizer": "Chandigarh University Unnao Campus",
+   "prize": null,
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -72536,6 +72800,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "gemini-side-quest-irl-interactive-ai-mystery-cha-e7620dd4",
+   "name": "Gemini Side Quest IRL- Interactive AI Mystery Challenge",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/gemini-side-quest-irl-interactive-ai-mystery-challenge-sir-padampat-singhania-university-spsu-rajasthan-1848660",
+   "organizer": "Sir Padampat Singhania University (SPSU), Rajasthan",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "get-questing-bd29ed38",
    "name": "GET Questing",
    "category": "공모전",
@@ -73003,6 +73291,54 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "saudagar-aac88834",
+   "name": "SAUDAGAR",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/saudagar-gravity-2k26-jaipuria-institute-of-management-noida-1847938",
+   "organizer": "Jaipuria Institute of Management (JIM), Noida",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "side-quest-irl-an-exciting-google-gemini-challen-633c2928",
+   "name": "SIDE QUEST IRL – An Exciting Google Gemini Challenge!",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/side-quest-irl-an-exciting-google-gemini-challenge-lala-lajpat-rai-memorial-lrm-dav-college-jagraon-punjab-1847623",
+   "organizer": "Lala Lajpat Rai Memorial LRM DAV College, Jagraon, Punjab",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "synopsis-2026-25d23f00",
    "name": "SynOpsis 2026",
    "category": "공모전",
@@ -73043,6 +73379,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "the-data-dungeon-5c1c2c2d",
+   "name": "The DATA dungeon",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-data-dungeon-gravity-2k26-jaipuria-institute-of-management-noida-1848097",
+   "organizer": "Jaipuria Institute of Management (JIM), Noida",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -74926,6 +75286,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-f8ad33cf",
+   "name": "2027년 두바이 전역 건강기능식품 및 영양ㆍ기능성 식품 시장 판로 개척 수출컨소시엄 (전시회) 한국관 참가사 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128281",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-7d1ff655",
    "name": "2027년 서울영커리언스 인턴십 참여기업 (사업장ㆍ단체) 모집 공고",
    "category": "지원사업",
@@ -74934,6 +75318,34 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128214",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-index-7a88a419",
+   "name": "2027년 아랍에미리트 두바이 가구 판로확대 수출컨소시엄(INDEX 전시회) 한국관 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128274",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
@@ -75602,6 +76014,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "finozine-5-0-1e0ded4e",
+   "name": "Finozine 5.0",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/finozine-50-annual-finance-magazine-article-writing-competition-sibm-pune-1845940",
+   "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "gnome-tavern-hackathon-gno-land-dorahacks-a93d8edc",
    "name": "Gnome Tavern Hackathon (Gno.land · DoraHacks)",
    "category": "해커톤",
@@ -75635,6 +76071,30 @@
    "rolling": false,
    "url": "https://dorahacks.io/hackathon/satnav",
    "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "gronex-engineering-cup-2-production-incident-deb-06b72615",
+   "name": "Gronex Engineering Cup #2: Production Incident Debugging Contest",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/gronex-engineering-cup-2-production-incident-debugging-contest-gronex-1847086",
+   "organizer": "Gronex",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -76212,6 +76672,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-4-2027-198c700c",
+   "name": "2027 충청 유니버시아드대회 📢제4기 2027유니크루 모집",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-19",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113503",
+   "organizer": "2027 충청 유니버시아드대회",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-bb2c111a",
    "name": "경력 전환, 사업 구조 설계",
    "category": "대외활동",
@@ -76625,6 +77109,30 @@
    "rolling": false,
    "url": "https://unstop.com/competitions/navikaran26-adwartise-where-creativity-finds-its-new-definition-kjsim-mumbai-1844206",
    "organizer": "K J Somaiya Institute of Management (KJ SIM), Mumbai",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "netrutva-5-0-9d2d5b42",
+   "name": "Netrutva 5.0",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-19",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/netrutva-50-iim-kashipur-1842221",
+   "organizer": "Indian Institute of Management (IIM), Kashipur",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -77311,6 +77819,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ad-o-holic-3555b837",
+   "name": "Ad-O-Holic",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/ad-o-holic-imt-ghaziabad-1843094",
+   "organizer": "IMT Ghaziabad",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -78475,6 +79007,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "the-motion-2026-inter-university-debate-competit-787e0e20",
+   "name": "The Motion 2026 – Inter-University Debate Competition",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-21",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-motion-2026-inter-university-debate-competition-university-of-malawi-zomba-malawi-1847606",
+   "organizer": "University of Malawi, Zomba, Malawi",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-c878646a",
    "name": "[경남] 거제시 2027년 청년 창업농 맞춤형 지원사업 대상자 모집 공고",
    "category": "지원사업",
@@ -78891,6 +79447,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ai-ai-ee3c7cea",
+   "name": "커뮤니버시티 AI 공모전 (우리 삶 속의 열린 대학, AI로 보고 듣고 디자인 하다)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-22",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/369682",
+   "organizer": "전남대학교 앵커사업단",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-20-a531a527",
    "name": "AI활용 디지털마케팅 & 콘텐츠제작 실무과정 20기 (방송정보국제교육원)",
    "category": "대외활동",
@@ -79247,6 +79827,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1919-cd90e8bb",
+   "name": "음악극 [1919필라델피아] - 오디션",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-23",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611300014",
+   "organizer": "아트플랫폼",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-7be1541d",
    "name": "캐릭터챗 시나리오 공모전",
    "category": "공모전",
@@ -79368,6 +79972,34 @@
     "studentOnly": false,
     "region": null,
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "startup-smackdown-business-pitching-competition-9cc97586",
+   "name": "Startup Smackdown | Business Pitching Competition | Elevate 3.0",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-12-23",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/startup-smackdown-business-pitching-competition-elevate-30-elevate-30-vijaybhoomi-university-1848794",
+   "organizer": "Vijaybhoomi University",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -80001,6 +80633,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-2-a8d1b0e6",
+   "name": "2027 신진작가 전시모집 2월 대구",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/369712",
+   "organizer": "소요갤러리",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-97a54af7",
    "name": "2027년 자동차ㆍ조선산업 발전 유공(자동차산업) 포상 공고",
    "category": "지원사업",
@@ -80484,6 +81140,54 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "vishwanova-2-0-3fcaf4ba",
+   "name": "VishwaNova 2.0",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/vishwanova-20-mit-world-peace-university-pune-maharashtra-1830666",
+   "organizer": "MIT World Peace University, Pune, Maharashtra",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2-9c95cd38",
+   "name": "제 2회 모두의 보스 온라인 가요제 개최!!",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-26",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113489",
+   "organizer": "모두의 보스",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -81407,6 +82111,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-8511a9e8",
+   "name": "2027년 국산양자컴퓨터 그랜드 제조 챌린지 사업 신규과제 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128285",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-gmep-3a3cac68",
    "name": "2027년 글로벌 액셀러레이팅(GMEP) 지원사업 주관기관 모집 공고",
    "category": "지원사업",
@@ -81466,6 +82194,30 @@
    "rolling": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128231",
    "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-e5154a96",
+   "name": "곤충요리 숏폼 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113509",
+   "organizer": "원광대학교 앵커사업단",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -82160,6 +82912,30 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-7ab19fd1",
+   "name": "2026년 디지털새싹 수기 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113505",
+   "organizer": "한국과학창의재단",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -83208,6 +83984,30 @@
      "source": "https://onoffmix.com/event/348051"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-5347c88b",
+   "name": "[인천] 중국 선양시 온ㆍ오프라인 입점 지원사업 연계 지원 참가업체 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128282",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "인천",
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -85634,6 +86434,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-a5398855",
+   "name": "스노우 트레일 런 태백 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202611300007",
+   "organizer": "태백철인3종협회",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -88829,6 +89653,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "cloudquest-guru-nanak-institute-of-technology-123f63f7",
+   "name": "CloudQuest - Guru Nanak institute of technology",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/cloudquest-guru-nanak-institute-of-technology-guru-nanak-institute-of-technology-1847019",
+   "organizer": "Guru Nanak Institute of Technology",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "cloudquest-priyadarshini-bhagwati-college-of-eng-ca7537f2",
    "name": "CloudQuest - Priyadarshini Bhagwati College of Engineering (Quiz)",
    "category": "공모전",
@@ -89486,6 +90334,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "cloudquest-glbim-938ba119",
+   "name": "CloudQuest - GLBIM",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/cloudquest-glbim-gl-bajaj-institute-of-management-and-research-1844836",
+   "organizer": "GL Bajaj Institute of Management and Research",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "cloudquest-pvgcet-quiz-b70d93c4",
    "name": "CloudQuest - PVGCET (Quiz)",
    "category": "공모전",
@@ -89823,6 +90695,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-7532a332",
+   "name": "[전북] 2027년 전북 지역특화형(농ㆍ식품기업) 스마트공장 구축지원 사업 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128284",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "전북",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-7-38a97044",
    "name": "2026 문화예술후원매개전문가 양성과정 <아트너스클럽 시즌7> 심화교육 참여자 모집",
    "category": "대외활동",
@@ -90075,6 +90975,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "battle-of-brains-a6c35bcd",
+   "name": "Battle of Brains",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/battle-of-brains-department-of-computer-science-engineeringpec-1843845",
+   "organizer": "Department of Computer Science & Engineering,PEC",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "buildwithbold-india-2026-national-hackathon-79ee6aa1",
    "name": "BuildWithBold India 2026 - National Hackathon",
    "category": "해커톤",
@@ -90298,6 +91222,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "meetandhack-hackathon-265e2ea9",
+   "name": "MeetAndHack Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/meetandhack-hackathon-buildx-1847820",
+   "organizer": "BuildX",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -90677,6 +91625,30 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-beyond-your-imagination-ai-d0852579",
+   "name": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/369646",
+   "organizer": "아도바 주식회사",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -91967,6 +92939,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "cgcu-agentforge-2027-building-the-future-of-ente-968303b5",
+   "name": "CGCU AgentForge 2027 – Building the Future of Enterprise AI & Autonomous Systems",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/cgcu-agentforge-2027-building-the-future-of-enterprise-ai-autonomous-systems-cgc-university-mohali-1847292",
+   "organizer": "CGC University Mohali",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "code-for-humanity-7e8e0bc9",
    "name": "Code for Humanity",
    "category": "해커톤",
@@ -93231,6 +94227,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-sbs-f8de9bb5",
+   "name": "2027년 SBS문화재단 극본공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/369702",
+   "organizer": "SBS문화재단",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-8036941e",
    "name": "무뇌력(無腦力) — 문해력을 높이고 싶은 사람들의 모임",
    "category": "대외활동",
@@ -94206,6 +95226,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "koai-2027-43d6db56",
+   "name": "한국인공지능올림피아드 (KOAI) 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/369701",
+   "organizer": "한국정보기술진흥원",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "algoutsav-2027-a33f55f3",
    "name": "AlgoUtsav 2027",
    "category": "해커톤",
@@ -94220,6 +95264,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ashwamedha-a-legacy-leadership-competition-d1b370d4",
+   "name": "Ashwamedha: A Legacy Leadership Competition",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/ashwamedha-a-legacy-leadership-competition-iris-2027-iim-indores-flagship-fest-iim-indore-1826688",
+   "organizer": "Indian Institute of Management (IIM), Indore",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -94321,6 +95389,30 @@
    "organizer": "Kairos Creative",
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "kalpavriksha-the-social-business-plan-99c0fa05",
+   "name": "Kalpavriksha: The Social Business Plan",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/kalpavriksha-the-social-business-plan-iris-2027-iim-indores-flagship-fest-iim-indore-1826572",
+   "organizer": "Indian Institute of Management (IIM), Indore",
+   "prize": null,
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -94472,6 +95564,30 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "vishleshan-the-data-analytics-competition-793bc797",
+   "name": "Vishleshan: The Data Analytics Competition",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/vishleshan-the-data-analytics-competition-iris-2027-iim-indores-flagship-fest-iim-indore-1844811",
+   "organizer": "Indian Institute of Management (IIM), Indore",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -97368,6 +98484,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "stumble-rumble-iris-27-000f812e",
+   "name": "Stumble Rumble | IRIS'27",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-02-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/stumble-rumble-iris27-iris-2027-iim-indores-flagship-fest-iim-indore-1816924",
+   "organizer": "Indian Institute of Management (IIM), Indore",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-21fb3eb1",
    "name": "2026학년도 학교폭력 피해학생 대상 대학생 멘토 모집 (제주센터) 분야 : 봉사활동",
    "category": "공모전",
@@ -97557,6 +98697,30 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202611250007",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "code-kombat-d3c09755",
+   "name": "Code Kombat",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-02-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/code-kombat-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iiit-bhubane-1848744",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
@@ -97771,6 +98935,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "best-management-team-competition-57ee5b13",
+   "name": "Best Management Team Competition",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-02-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/best-management-team-competition-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-chenn-1847956",
+   "organizer": "Loyola Institute of Business Administration (LIBA), Chennai",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "beyond-the-stars-327ab992",
    "name": "Beyond The Stars",
    "category": "공모전",
@@ -97804,6 +98992,30 @@
    "rolling": false,
    "url": "http://makeuoft.ca/",
    "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "mr-ms-chrysalis-b491b083",
+   "name": "MR. & MS. CHRYSALIS",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-02-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/mr-ms-chrysalis-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-chennai-1847962",
+   "organizer": "Loyola Institute of Business Administration (LIBA), Chennai",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -97883,6 +99095,30 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/polaris-marketing-impact-challenge-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-che-1845476",
+   "organizer": "Loyola Institute of Business Administration (LIBA), Chennai",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "stadium-88562295",
+   "name": "Stadium",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-02-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/stadium-liba-chrysalis-2027-loyola-institute-of-business-administration-liba-chennai-1848419",
    "organizer": "Loyola Institute of Business Administration (LIBA), Chennai",
    "prize": null,
    "eligibilityQuote": null,
@@ -98179,6 +99415,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-6d8e4ff7",
+   "name": "2027 뉴욕미래써밋 국제음악콩쿠르",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612040039",
+   "organizer": "소리아트공연기획",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "sf-hacks-1eb78172",
    "name": "SF Hacks",
    "category": "해커톤",
@@ -98394,6 +99654,54 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "impactverse-50da1eaf",
+   "name": "IMPACTVERSE",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2027-02-21",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/impactverse-iit-roorkee-1848781",
+   "organizer": "IIT ROORKEE",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ingenium-pragyan-27-hardware-hackathon-c9d38145",
+   "name": "Ingenium PRAGYAN'27 - Hardware Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-02-21",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928",
+   "organizer": "National Institute of Technology (NIT), Tiruchirappalli",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -99891,6 +101199,30 @@
    "organizer": "Revat Crypto Fund",
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "prastuti-ideathon-2027-sustainable-development-f-b65f305c",
+   "name": "PRASTUTI IDEATHON 2027 | Sustainable Development for Viksit Bharat: Towards a Greener Nation",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-03-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/prastuti-ideathon-2027-sustainable-development-for-viksit-bharat-towards-a-greener-nation-jagan-institute-o-1846795",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -101632,6 +102964,30 @@
     "maxAge": null,
     "studentOnly": false,
     "region": "경기",
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "codex-buildathon-2026-34ab3747",
+   "name": "CODEX Buildathon 2026",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-12-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/codex-buildathon-2026-xerox-1839978",
+   "organizer": "XEROX",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
     "business": null,
     "open": false
    },
