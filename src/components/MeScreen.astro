@@ -14,7 +14,7 @@ import BackLine from './BackLine.astro';
 <h1 style="margin-top:0">{ME.title}</h1>
 
 <section aria-labelledby="saved-h" id="saved" data-key={SAVED_KEY} style="margin-top:24px">
-  <h2 id="saved-h" style="margin:0">{ME.savedRow}</h2>
+  <h2 id="saved-h" style="margin:0;font-size:17px">{ME.savedRow}</h2>
   <p class="sub" id="saved-order" hidden>{SAVED.order}</p>
   <ul class="rel rows" id="saved-list" aria-live="polite"></ul>
   <div class="state" id="saved-empty" hidden>

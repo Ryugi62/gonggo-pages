@@ -1,7 +1,7 @@
 ---
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
-import { copyNote, DRAFT_ON, DRAFT_BENEFITS_HEADING } from '../application/draftFlow.ts';
+import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_BENEFITS_HEADING } from '../application/draftFlow.ts';
 import { DRAFT_SUBSCRIPTION_BENEFITS, SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
 import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
@@ -125,7 +125,7 @@ const { doorHref } = Astro.props;
 </div>
 
 <div class="cta-bar frame-bar" id="bar" hidden>
-  <p class="nogw" id="nogw">{copyNote(DRAFT_ON)}</p>
+  <p class="nogw" id="nogw">{DRAFT_ON ? FRAME_BAR_NOTE : copyNote(DRAFT_ON)}</p>
   <div class="bar-acts one">
     <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
   </div>
@@ -160,6 +160,7 @@ const { doorHref } = Astro.props;
   .s1 { height: 32px; width: 60%; } .s2 { height: 104px; }   /* 제목 줄 + 항목 3줄 — 아래가 비지 않는 높이 */
   @keyframes pulse { 50% { opacity: .5; } }
   .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--brand-weak); color: var(--brand-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
+  .src-badge[hidden] { display: none; }
   .src-badge.default { background: var(--card); color: var(--sub); }   /* 11회차: 경고색은 B의 금지 줄 하나만 — 「공식 아님」 배지까지 주황이면 한 화면에 경고가 셋 */
   #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }
   /* 10회차 r1: 이름 줄(core titleName 24자)과 상태 줄을 나눠 상태가 2줄 말줄임에 잘리지 않는다 */
@@ -381,6 +382,7 @@ const { doorHref } = Astro.props;
     const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
     // 배지는 맨 위 하나 — 인용이 있으면 「원문 인용」, 없으면 「보통 보는 기준 · 공식 아님」
     const sb = $('src-badge'); sb.textContent = hasQ ? '원문 인용' : '보통 보는 기준 · 공식 아님'; sb.classList.toggle('default', !hasQ);
+    sb.hidden = !hasQ;   // 16회차 r1: 「공식 아님」은 아래 설명 줄이 이미 말한다 — 첫 화면 칩·배지 겹침 0
     const qe = $('quote-en'); qe.hidden = !(hasQ && c.english); qe.textContent = ENGLISH_NOTE;
     const cw = $('crit-weight'); cw.hidden = !c.weightNote; cw.textContent = c.weightNote ?? '';
     const row = (id: string, r: { badge: string | null; text: string; sourceUrl: string | null; cut?: boolean }) => {

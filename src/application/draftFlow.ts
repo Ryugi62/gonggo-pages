@@ -174,6 +174,9 @@ export const showAiCopy = (v: DraftView | null): boolean => !v || v.state !== 'B
 
 /** 초안 본문 → 「이름표 + 글」 줄 — core skeletonRows 한 곳(「- 쓸 것:」·「**」 원문 노출 0) */
 /** 안내 칸(쓸 것·넣을 근거) 글자 끝 합니다체 → 해요체. 예시 문장 칸에는 쓰지 않는다 */
+/** 준비 틀(B·C 열린 화면) 복사 바 옆 한 줄 — 틀엔 바꿔 쓸 예시 문장이 없어 「바꿔 써야」가 맞지 않는다(웹 16회차 r1, core 글자 후보) */
+export const FRAME_BAR_NOTE = '이 틀을 보고 직접 써 주세요';
+
 /** 잠긴 A 준비 화면 제목 아래 한 줄 — core 잠김 줄의 뒤 반쪽(앞 반쪽은 맞는 대회·상세 주 버튼 아래가 이미 말했다) */
 export const aLockNoteOf = (lockLine: string): string => lockLine.split(' · ').slice(1).join(' · ') || lockLine;
 

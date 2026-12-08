@@ -76,6 +76,15 @@ describe('4 C 준비 틀 「초안이 있는 맞는 대회 보기 ›」', () =>
   });
 });
 
+describe('6 남은 줄', () => {
+  it('하위 화면 로고는 눌리지 않는다 · 공식 아님 칩은 인용 없을 때 숨김 · 틀 바 문구 · 색 없는 D-n 정렬', () => {
+    expect(read('src/layouts/Layout.astro')).toMatch(/body:has\(\.bl\) \.brand \{[^}]*pointer-events: none/);
+    expect(frame).toContain('sb.hidden = !hasQ');
+    expect(frame).toContain('FRAME_BAR_NOTE');
+    expect(picks).toMatch(/\.head \.bd:not\(\.soon\):not\(\.warn\) \{ padding-left: 0/);
+  });
+});
+
 describe('5 해요체는 core 한 곳', () => {
   it('core toHaeyo — 받침 따라 이에요/예요', () => {
     expect(toHaeyo('이것은 상금입니다')).toBe('이것은 상금이에요');
