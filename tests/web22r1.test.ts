@@ -103,7 +103,7 @@ describe('8 후기 틀 주 버튼은 켜 두고 안내', () => {
 describe('9 빈 상태 면책은 행동 아래', () => {
   it('답 없는 빈 상태가 첫 화면을 채워 푸터 면책이 접힌 곳 아래', () => {
     const p = src('src/components/StartPicks.astro');
-    expect(p).toMatch(/#no-answers, #empty \{[^}]*min-height: calc\(100dvh/);
+    expect(p).toMatch(/#picks \{[^}]*min-height: calc\(100dvh/);
   });
 });
 
