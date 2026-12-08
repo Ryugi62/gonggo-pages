@@ -734,3 +734,14 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - G9 D-day 색: 추천 카드도 `badgeClassOfDday`(domain/freshness, badgeTone 경계).
 - 추천 풀 크기 컷: gzip ≤200KB·원본 ≤800KB(12/04 데이터 691KB).
 - 시험: tests/intentDesign.test.ts.
+
+## §56 게시 종료 목록 — 요청받은 공고는 어느 경로로도 다시 안 올라온다 (2026-12-08)
+**목적**: §31 병합은 한 번 공개한 `/g/` 주소를 영구 보존한다. 그래서 주최·요청자의 「게시 종료」를 원천 장부에서 고쳐도 옛 목록이 다시 살린다(12/08 실측: opp-6274 HFL 4기 — 원천 `조건불가`·마감 지남인데 `/g/2027-hfl-4-ab9a9608/` 200). 게시 종료는 데이터 파일 한 곳(`data/takedown.json`)에 적고, 공개 목록을 쓰는 단 한 곳(`mergeListings`)에서 뺀다. 앱 문은 웹 `data/listings.json`을 옮겨 쓰므로(tools/sync-web-data.mjs) 같이 빠진다.
+**숫자 성공 조건**: 게시 종료 목록에 있는 공고(원문 주소·slug·이름 중 하나 일치)가 병합 결과·`data/listings.json`·빌드 산출물(dist)에 0건. 목록 밖 공고는 하나도 안 빠진다.
+- AC-56-1: Given 게시 종료 항목 {url} When 옛 목록·새 목록 어느 쪽에 같은 원문 주소(끝 `/`·`#` 무시)가 있으면 Then 병합 결과에 0건.
+- AC-56-2: Given 항목 {slug} 또는 {name} Then 같은 slug·같은 이름(앞뒤 공백 무시) 공고도 0건 — 다른 주소로 다시 수집돼도 막는다.
+- AC-56-3: Given 빈 목록 Then 병합 결과는 목록 없을 때와 같다.
+- AC-56-4: Given 저장소의 `data/takedown.json` When `data/listings.json`을 보면 Then 목록에 걸리는 공고 0.
+**비목표**: 410 응답·검색 엔진 삭제 요청 자동화·서버의 옛 백업(site.prev-*) 정리.
+**되돌리는 법**: `data/takedown.json`에서 그 줄을 지우고 `npm run release:aws`.
+**변경 이력**: v1.36 2026-12-08 §56 추가(한화생명금융서비스 서울금융지사 HFL 4기 게시 종료 요청).

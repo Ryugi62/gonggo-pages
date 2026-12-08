@@ -7,6 +7,7 @@ import { findInternalJudgement } from '../domain/privacy.ts';
 import { parseConstraints, tagsFor } from '../domain/eligibility.ts';
 import { scrubTitle } from '../domain/titleScrub.ts';
 import { assertPublicSafe } from './exportPublicListings.ts';
+import { isTakenDown, type TakedownEntry } from '../domain/takedown.ts';
 
 const urlKey = (u: string) => u.replace(/#.*$/, '').replace(/\/$/, '');
 const order = (a: PublicListing, b: PublicListing) =>
@@ -21,7 +22,9 @@ export function scrubListing(l: PublicListing): PublicListing {
   return { ...l, clauses, eligibilityQuote, constraints, tags: tagsFor(eligibilityQuote ?? '', l.name, constraints) };
 }
 
-export function mergeListings(prev: PublicListing[], fresh: PublicListing[]): PublicListing[] {
+/** takedown = SPEC §56 게시 종료 목록(data/takedown.json) — 옛·새 목록 어디에 있어도 뺀다. */
+export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = []): PublicListing[] {
+  if (takedown.length) { prev = prev.filter((l) => !isTakenDown(l, takedown)); fresh = fresh.filter((l) => !isTakenDown(l, takedown)); }
   const freshBySlug = new Map(fresh.map((l) => [l.slug, l]));
   const freshByUrl = new Map(fresh.map((l) => [urlKey(l.url), l]));
   const used = new Set<string>();
