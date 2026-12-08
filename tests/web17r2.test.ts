@@ -84,14 +84,13 @@ describe('5 D-n 한 꼴 · 인용 막대 위계 · 후기 틀 마감 지난 대�
     expect(s).not.toMatch(/\.ms \{[^}]*border-left/);
     expect(s).toContain('ms-sub');
   });
-  it('후기 틀 후보는 마감이 지난 대회만(today 주면)', () => {
+  it('후기 틀 후보는 풀 전체(18회차 r1: 「마감 지난 대회만」은 풀에 지난 공고가 0건이라 늘 비어 되돌림)', () => {
     const pool = [
       { slug: 'a', name: '가', organizer: null, category: '공모전', deadline: '2026-12-20' },
       { slug: 'b', name: '나', organizer: null, category: '공모전', deadline: '2026-11-01' },
       { slug: 'c', name: '다', organizer: null, category: '공모전', deadline: null },
     ];
-    expect(awardCandidates(pool, ['a', 'b'], ['c'], '', 30, '2026-12-08').map((l) => l.slug)).toEqual(['b']);
-    expect(awardCandidates(pool, [], [], '가', 30, '2026-12-08')).toEqual([]);
-    expect(src('src/components/StartReview.astro')).toMatch(/awardCandidates\(pool, opened, saved, q, \d+, today\)/);
+    expect(awardCandidates(pool, ['a', 'b'], ['c'], '').map((l) => l.slug)).toEqual(['b', 'a', 'c']);
+    expect(awardCandidates(pool, [], [], '가').map((l) => l.slug)).toEqual(['a']);
   });
 });

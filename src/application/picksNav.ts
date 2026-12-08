@@ -37,8 +37,10 @@ export function prepBackLabel(_action: 'back' | 'replace' | 'link', _answered: b
 export const TITLE_NAME_LIMIT = 18;
 /** 준비 화면 제목 이름 — 18자 넘으면 줄이고 전체 이름은 제목 아래 한 줄(full) */
 export function prepTitleShown(name: string): { name: string; full: string | null } {
+  // 18회차 r1: 말줄임은 core titleName(24자·영어 낱말 경계) — 안 잘렸으면 전체 이름 줄 없음
   const full = titleNameFull(name);
-  return full.length > TITLE_NAME_LIMIT ? { name: `${full.slice(0, TITLE_NAME_LIMIT).trimEnd()}…`, full } : { name: full, full: null };
+  const short = titleName(name);
+  return short !== full ? { name: short, full } : { name: full, full: null };
 }
 
 /** 준비 화면 제목 — 이름 줄(core titleName, 24자 상한)과 상태 줄(「초안이에요」·「준비 틀이에요」)을 나눠 상태가 말줄임에 잘리지 않게 */

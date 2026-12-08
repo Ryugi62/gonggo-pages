@@ -125,7 +125,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--bg); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-  body:has(.bl) .brand { margin-left: 40px; }   /* 15회차: 뒤로 꺾쇠(.bl, 상단바 안 왼쪽 44)와 로고가 겹치지 않게 */
+  body:has(.bl) .brand { display: none; }   /* 18회차 r1: 하위 화면 머리줄은 꺾쇠(.bl, 왼쪽 44)만 — 로고·서비스 이름은 첫 화면에서만(토스 본 화면 꼴) */
+  body:has(.bl) .top nav { margin-left: auto; }
   body:has(.bl) main.wrap { padding-top: 16px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--brand); display: inline-block; }
   .top nav a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 0; display: inline-block; }

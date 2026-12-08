@@ -36,7 +36,7 @@ describe('2 준비 화면 제목', () => {
     expect(TITLE_NAME_LIMIT).toBe(18);
     const long = 'HAI! Hecto AI × Wallet Service Challenge 2026 본선';
     const p = prepTitleShown(long);
-    expect(p.name.length).toBeLessThanOrEqual(19);
+    expect(p.name.length).toBeLessThanOrEqual(24);   // 18회차 r1: 말줄임은 core titleName(24자·낱말 경계)
     expect(p.name.endsWith('…')).toBe(true);
     expect(p.full).toBe(long);
     expect(prepTitleShown('짧은 이름 대회')).toEqual({ name: '짧은 이름 대회', full: null });

@@ -18,7 +18,12 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     <div class="find-search pk-search"><input id="pk-input" type="search" enterkeyhint="search" autocomplete="off" placeholder={SCREEN_COPY.find.search} aria-label={SCREEN_COPY.find.search} /></div>
     <h2 id="pk-h">최근 연 대회·저장한 대회</h2>
     <ul class="rows pk-list" id="pk-list"></ul>
-    <p class="sub" id="pk-none" hidden>검색 결과가 없어요 · 다른 이름으로 찾아 보세요</p>
+    <section id="pk-none" class="state" hidden>
+      <img src="https://static.toss.im/3d-emojis/u1F4ED.png" alt="" width="96" height="96" />
+      <h2>목록에 없는 대회예요</h2>
+      <p class="sub">이름만 있어도 후기 틀을 만들 수 있어요</p>
+      <a class="btn secondary block" id="pk-named" href="/start/review/">적은 이름으로 후기 틀 만들기</a>
+    </section>
     <section id="pk-empty" class="state" hidden>
       <img src={EMPTY_GRAPHIC.noAward} alt="" width="96" height="96" />
       <h2>상을 받은 대회를 찾아 보세요</h2>
@@ -121,7 +126,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 <script>
   import { attachKit } from '../application/frameBoard.ts';
   import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
-  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf, reviewFrameOf } from '../application/awardFlow.ts';
+  import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
   import { cardMeta } from '../application/picksNav.ts';
   import { parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
@@ -184,12 +189,15 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     const input = $<HTMLInputElement>('pk-input');
     const draw = () => {
       const q = input.value;
-      const items = awardCandidates(pool, opened, saved, q, 30, today);
+      const items = awardCandidates(pool, opened, saved, q, 30);
       const none = !q.trim() && items.length === 0;
       $('pk-empty').hidden = !none;
       $('pk-img').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개) — 제목·검색칸은 남겨 둔다(막다른 버튼 대신 바로 찾아 고른다, 웹 11회차 r1)
       $('pk-h').hidden = none;
-      $('pk-none').hidden = !(q.trim() && items.length === 0);
+      const named = cleanNamed(q);
+      const noHit = !!named && items.length === 0;
+      $('pk-none').hidden = !noHit;
+      if (noHit) $<HTMLAnchorElement>('pk-named').href = `/start/review/?n=${encodeURIComponent(named!)}&from=pick`;
       $('pk-h').textContent = q.trim() ? '찾은 대회' : '최근 연 대회·저장한 대회';
       $('pk-list').replaceChildren(...items.map((l) => {
         const li = document.createElement('li');
@@ -214,6 +222,15 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     try {
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
+      const named = cleanNamed(new URLSearchParams(location.search).get('n') ?? '');
+      if (!slug && named) {   // 목록에 없는 대회 — 적은 이름만으로 일반 후기 틀(대회 정보 0)
+        $('skeleton').hidden = true;
+        frame = namedReviewFrame(named, today);
+        $('r-sub').textContent = named;
+        $('body').hidden = false; $('bar').hidden = false;
+        paint();
+        return;
+      }
       if (!slug) { const all = decodePool(await r.json()); $('skeleton').hidden = true; showPicker(all); return; }
       const kitRes = await fetch('/start/kit.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
       const pool = attachKit(decodePool(await r.json()), kitRes);

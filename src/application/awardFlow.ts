@@ -17,12 +17,11 @@ export function resolveAward(choice: string | null, custom: string): string | nu
 
 interface AwardPick { slug: string; name: string; organizer?: string | null; category: string; deadline: string | null }
 /** 「어느 대회에서 받았나요?」 후보 — 검색어가 없으면 이 기기에서 연 대회(최근순) → 저장한 대회(중복·풀에 없는 것 제외), 있으면 풀 전체에서 core 검색 규칙(matchesQuery)으로 */
-export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30, today?: string): T[] {
+export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30): T[] {
   const q = query.trim();
-  // 17회차 r1: today를 주면 마감이 지난 대회만(수상했다는 맥락 — 아직 마감 전·상시 대회는 후보에서 뺀다)
-  const done = today ? pool.filter((l) => !!l.deadline && l.deadline < today) : pool;
-  if (q) return done.filter((l) => matchesQuery(l.name, q, l.organizer)).slice(0, limit);
-  const bySlug = new Map(done.map((l) => [l.slug, l] as const));
+  // 18회차 r1: 풀은 빌드 때 지난 공고를 빼서(마감 지난 것 0건) 「마감 지난 대회만」이면 늘 비었다 — 풀 전체(마감 가까운 순 그대로)
+  if (q) return pool.filter((l) => matchesQuery(l.name, q, l.organizer)).slice(0, limit);
+  const bySlug = new Map(pool.map((l) => [l.slug, l] as const));
   const order = [...[...opened].reverse(), ...saved];
   const seen = new Set<string>();
   const out: T[] = [];
@@ -33,9 +32,28 @@ export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened:
 /** 후기 틀 뼈대용 준비 틀 — 사용 기록(무료 1개)을 건드리지 않는다. 찾기로 고른 아무 대회나 후기 틀이 열려야 해서(웹 11회차 r1: 연 대회만 고를 수 있던 길) */
 export const reviewFrameOf = (l: Parameters<typeof buildPrepFrame>[0], today: string): PrepFrame => buildPrepFrame(l, today);
 
+/** 목록에 없는 대회 — 적은 이름만으로 만드는 일반 후기 틀의 slug·주소 표시(`?n=이름`) */
+export const NAMED_SLUG = 'named';
+export const NAMED_MAX = 40;
+/** 적은 이름 정리(꺾쇠 제거·공백 접기·40자) — 비면 null */
+export function cleanNamed(raw: string): string | null {
+  const t = [...raw.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()].slice(0, NAMED_MAX).join('').trim();
+  return t || null;
+}
+/** 적은 이름만 있는 틀 — 대회 정보는 지어내지 않는다(이름 말고 전부 비움) */
+export function namedReviewFrame(name: string, today: string): PrepFrame {
+  const l = {
+    slug: NAMED_SLUG, name, category: '공모전', deadline: null, deadlineTime: null, rolling: false, url: '',
+    organizer: null, prize: null, eligibilityQuote: null,
+    constraints: { minAge: null, maxAge: null, studentOnly: false, region: null, business: null, open: true },
+    clauses: [], aiUse: 'UNSTATED', judging: null, deliverable: null,
+  } as unknown as Parameters<typeof buildPrepFrame>[0];
+  return buildPrepFrame(l, today);
+}
+
 /** 후기 틀 화면 뒤로 — 실제로 돌아갈 곳과 같은 글자(공고 없이 열렸으면 내 정보, 고르기에서 왔으면 고르기, 아니면 준비 틀) */
 export function reviewBackOf(slug: string, from?: string | null): { label: string; href: string } {
-  if (!slug) return { label: BACK_LABEL, href: '/me/' };
+  if (!slug && from !== 'pick') return { label: BACK_LABEL, href: '/me/' };
   if (from === 'pick') return { label: BACK_LABEL, href: '/start/review/' };
   return { label: BACK_LABEL, href: `/start/frame/?g=${encodeURIComponent(slug)}` };
 }
@@ -43,5 +61,8 @@ export function reviewBackOf(slug: string, from?: string | null): { label: strin
 /** 블로그에 붙여도 # 기호가 안 남게 — 제목은 그대로, 절 머리는 ■ */
 const plain = (md: string): string => md.split('\n').map((l) => (l.startsWith('## ') ? `■ ${l.slice(3)}` : l.startsWith('# ') ? l.slice(2) : l)).join('\n');
 
-export const reviewDraft = (f: PrepFrame, award: string, origin: string): string =>
-  plain(buildAwardReview(f, { award, frameUrl: `${origin}/start/frame/?g=${encodeURIComponent(f.slug)}` }));
+export const reviewDraft = (f: PrepFrame, award: string, origin: string): string => {
+  const named = f.slug === NAMED_SLUG;   // 적은 이름만 있는 틀은 준비 틀·원문 주소가 없다 — 홈 주소, 원문은 직접 적기
+  const text = plain(buildAwardReview(f, { award, frameUrl: named ? origin : `${origin}/start/frame/?g=${encodeURIComponent(f.slug)}` }));
+  return named ? text.replace(/^- 공고 원문: $/m, '- 공고 원문: (직접 적기 — 공고 주소)') : text;
+};
