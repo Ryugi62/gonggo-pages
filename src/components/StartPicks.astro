@@ -80,6 +80,9 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .widen { margin: 16px 0 0; }
   .sk { height: 200px; border-radius: 20px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .5; } }
+  @keyframes pick-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .pick.swap { animation: pick-in .25s ease both; }
+  @media (prefers-reduced-motion: reduce) { .pick.swap { animation: none; } }
   /* 세 문 한 꼴(8회차 r1) — 지금 고른 대회 카드 1장, 나머지는 아래 「다른 맞는 대회」 행. 옆 넘김·점·다음 카드 조각 0 */
   .cards { list-style: none; margin: 16px 0 0; padding: 0; }
   .cards[hidden] { display: none; }
@@ -178,7 +181,12 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     try { sessionStorage.setItem('gk_picks_i', String(i)); } catch { /* 무시 */ }
   };
   // 「다른 맞는 대회」 행을 누르면 그 대회가 카드로 올라온다 — 주 주 버튼 주소도 같은 자리에서 바뀐다(setActive). 같은 3건으로 가는 길은 이 하나뿐.
-  const goTo = (i: number) => { if (!$('cards').children[i]) return; setActive(i); };
+  const goTo = (i: number) => {
+    const card = $('cards').children[i] as HTMLElement | undefined;
+    if (!card) return;
+    setActive(i);
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');   // 17회차 r1: 바꿔 보기로 카드가 바뀔 때 페이드 — 무엇이 바뀌었는지 눈으로 따라간다
+  };
 
   async function load() {
     $('err').hidden = true;

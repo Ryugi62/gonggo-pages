@@ -61,6 +61,18 @@ describe('4 첫 화면 묶음은 세로 가운데', () => {
   });
 });
 
+describe('6 남은 −1대 — 내 정보 해지 아래 빈칸·바꿔 보기 전환', () => {
+  it('내 정보 안내 위 여백 24(해지 행 아래 빈칸 50 → 약 40 이하, 섹션 간격 하한)', () => {
+    expect(src('src/components/MeScreen.astro')).toMatch(/\.notice \{ margin-top: 24px;/);
+  });
+  it('바꿔 보기로 카드가 바뀔 때 페이드 전환(감소 모션이면 끔)', () => {
+    const s = src('src/components/StartPicks.astro');
+    expect(s).toContain('@keyframes pick-in');
+    expect(s).toContain('prefers-reduced-motion');
+    expect(s).toMatch(/classList\.remove\('swap'\)/);
+  });
+});
+
 describe('5 D-n 한 꼴 · 인용 막대 위계 · 후기 틀 마감 지난 대회만', () => {
   it('맞는 대회 D-n 배지는 찾기 목록과 같은 알약(회색 카드 바탕)', () => {
     const s = src('src/components/StartPicks.astro');
