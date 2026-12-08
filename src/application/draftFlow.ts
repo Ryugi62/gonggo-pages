@@ -148,6 +148,21 @@ export const DRAFT_BLOCK_LABEL: string = DRAFT_COPY.draftBlockLabel ?? '';
 
 /** 잠긴 준비 화면 혜택 목록 머리말 — 구독 혜택인지 이 대회 내용인지 한 번에 읽히게(웹 14회차 r1, 화면 쪽 상수 — core 글자 후보) */
 export const DRAFT_BENEFITS_HEADING = '구독하면 열려요';
+/** 잠긴 A — 자물쇠 행 아래 혜택 3줄 머리(웹 21회차 r1: 「잠긴 항목」인지 「구독 혜택」인지 구분). 잠긴 이유 줄이 이미 「열려요」를 말해 머리는 짧게 */
+export const LOCKED_BENEFITS_HEADING = '구독하면';
+/** 준비 화면 「더 보기」 접힘 — 펼치면 무엇이 나오는지 말한다(웹 21회차 r1). 인용 펼침·찾기 목록 「더 보기」는 따로 */
+export const MORE_OPEN_LABEL = '목차와 점검표 보기';
+export const MORE_CLOSE_LABEL = '접기';
+/** 준비 A 끝 다음 행동 — 복사한 뒤 막다른 느낌을 없앤다(웹 21회차 r1, 글자 뒤 › 는 화면이 붙인다) */
+export const NEXT_PICKS_LABEL = '맞는 대회로 돌아가기';
+
+/** 준비 A 항목 블록의 줄 — 「쓸 것·넣을 근거·예시 문장」 이름표는 첫 항목(seen.labeled가 아직 false)에만, 둘째부터는 이름표 없이 같은 순서 + 예시 문장은 인용 꼴(웹 21회차 r1, 미니앱 수리 23과 한 꼴) */
+export function labelPlan(rows: readonly { label: string | null; text: string }[], seen: { labeled: boolean }): { label: string | null; text: string; quote: boolean }[] {
+  const later = seen.labeled;
+  const out = rows.map((r) => ({ label: later ? null : r.label, text: r.text, quote: later && r.label === DRAFT_BLOCK_LABEL }));
+  if (!later && rows.some((r) => r.label)) seen.labeled = true;
+  return out;
+}
 
 /** 주 버튼 아래 보조 글자 — 안 썼으면 예고(draftFreeNotice), 다른 대회에 썼으면 잠김 이유(draftLocked). 초안 꺼짐·AI 금지·이 대회에 쓴 것이면 null */
 export const freeNoticeFor = (o: FreeState): string | null => {

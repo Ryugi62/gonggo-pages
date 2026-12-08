@@ -102,7 +102,7 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
     expect(infoRows({ deadlineText: '12월 8일(화)', ddayLabel: 'D-day', tags: ['대학생'], prize: '총 상금 500만원' }).map((r) => r.label)).toEqual(['마감', '자격', '상금']);
     expect(infoRows({ deadlineText: '12월 8일(화)', ddayLabel: 'D-day', tags: [], eligLine: 'Eligibility: All' })[1].value).toBe('원문에서 확인해 주세요');
     expect(infoRows({ deadlineText: null, ddayLabel: null, tags: [], prize: null })[0].value).toBe('상시 모집');
-    expect(infoRows({ deadlineText: '12월 8일(화)', ddayLabel: 'D-day', tags: [] }).length).toBe(3);
+    expect(infoRows({ deadlineText: '12월 8일(화)', ddayLabel: 'D-day', tags: [] }).length).toBe(2);   // 21회차 r1: 값 없는 상금 행은 숨긴다
     expect(detail).toContain('infoRows(');
     expect(detailFit).not.toContain('fit-quote');
     expect(detail).not.toContain('hero-d');

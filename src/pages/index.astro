@@ -38,7 +38,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 </Layout>
 <script is:inline>
   // 첫 화면 주 버튼(하단 고정 바)은 첫 화면에서만 — 아래 허브 행을 훑을 땐 바가 행을 덮지 않게 접는다(walk 12/07: 주 버튼에 가려 못 누름 경고 2의 원인은 접힘 안 행과 이 바였다)
-  (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.hidden=e[0].isIntersecting}).observe(m)})();
+  (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.hidden=e[0].isIntersecting},{rootMargin:'0px 0px -300px 0px'}).observe(m)})();   /* 21회차 r1: 첫 화면 아래 비치는 「분류별로 보기」 머리 때문에 바가 접히지 않게 — 허브가 아래에서 300px 안쪽까지 올라온 뒤에 접는다 */
 </script>
 
 <script>
@@ -58,12 +58,12 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 <style is:global>
   /* 첫 화면 — 머리줄 아래 첫 화면 높이를 채워 접힌 영역이 844 밖에서 시작한다(57 머리줄 + 24 여백) */
   /* 8회차 r1: 제목은 머리줄 바로 아래(위 220px 빈 띠 0), 그래픽은 그 아래 가운데에 크게 — 토스 온보딩 꼴 */
-  .home-hero { margin-top: 0; min-height: calc(100vh - 81px); min-height: calc(100dvh - 81px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding-bottom: 96px; box-sizing: border-box; }   /* 17회차 r1: 제목·보조·그래픽 묶음을 세로 가운데(그래픽 끝~주 버튼 빈칸 49% → 25% 이하) — 아래 96은 하단 고정 바 자리 */
+  .home-hero { margin-top: 0; min-height: calc(100vh - 81px - 250px); min-height: calc(100dvh - 81px - 250px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding-bottom: 0; box-sizing: border-box; }   /* 21회차 r1: 히어로를 250만큼 줄여(실측: 하단 바 윗선이 y=715 — 분류 머리가 바 위로 ≥24 비치게) 「분류별로 보기」 머리가 고정 바 위로 비친다 — 묶음은 여전히 히어로 안 세로 가운데 */   /* 17회차 r1: 제목·보조·그래픽 묶음을 세로 가운데(그래픽 끝~주 버튼 빈칸 49% → 25% 이하) — 아래 96은 하단 고정 바 자리 */
   .home-head { display: flex; flex-direction: column; gap: 12px; }
   .home-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--sub); }   /* 제목 아래 보조 한 줄(누를 것 아님) */
   .home-title { margin: 0; font-size: 28px; line-height: 1.4; white-space: pre-line; }
   .home-art { display: block; width: 96px; height: 96px; margin: 0; align-self: center; }   /* 14회차 r1: 제목 바로 아래 — 가운데에 띄워 보조 문장과 그래픽 사이가 300px 비던 결함 */
-  .home-more { margin-top: 96px; }
+  .home-more { margin-top: 32px; }
   .home-more h2 { margin: 0; }
   @media (min-width: 960px) { .home-title { font-size: 32px; } }
 </style>

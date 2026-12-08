@@ -55,7 +55,7 @@ describe('3 잠긴 이유는 한 번', () => {
     expect(aLockNoteOf(DRAFT_COPY.draftLocked)).not.toContain(a!);
   });
   it('잠긴 A 화면은 혜택 머리말 「구독하면 열려요」를 숨긴다(같은 뜻 세 번 0)', () => {
-    expect(frame).toMatch(/draft-benefits-h', !aLockNote|show\('draft-benefits-h', v\.state !== 'A'/);
+    expect(frame).toMatch(/draft-benefits-h', !aLockNote|show\('draft-benefits-h', v\.state !== 'A'|aLockNote \? LOCKED_HEAD : DRAFT_BENEFITS_HEADING/);
   });
 });
 

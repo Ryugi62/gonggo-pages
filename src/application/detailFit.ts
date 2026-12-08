@@ -9,7 +9,6 @@ export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', pr
 /** 답 없이 연 상세의 판정 자리 — 무엇을 하면 알려 주는지 말하고 질문 1로 잇는다(웹 19회차 r1). 돌아오면 기록상 이 상세 */
 export const ASK_ANSWERS_LINE = '질문 3개에 답하면 나한테 맞는지 알려 드려요';
 export const ASK_ANSWERS_HREF = '/start/?q=1';
-const NO_PRIZE = '공고 원문에 없어요';
 export const ELIG_FALLBACK = '원문에서 확인해 주세요';
 
 const squash = (s: string): string => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
@@ -26,7 +25,7 @@ export function infoRows(o: { deadlineText: string | null; ddayLabel: string | n
   return [
     { label: DETAIL_ROW_LABELS.deadline, value: o.deadlineText ? (o.ddayLabel ? `${o.deadlineText} · ${o.ddayLabel}` : o.deadlineText) : '상시 모집' },
     { label: DETAIL_ROW_LABELS.eligibility, value: o.tags.length ? o.tags.join(' · ') : eligLine ?? ELIG_FALLBACK },
-    { label: DETAIL_ROW_LABELS.prize, value: o.prize?.trim() || NO_PRIZE },
+    ...(o.prize?.trim() ? [{ label: DETAIL_ROW_LABELS.prize, value: o.prize.trim() }] : []),   // 값 없는 상금 칸은 행을 숨긴다(웹 21회차 r1) — 자격 칸은 판정 문구라 그대로
   ];
 }
 export type { Listing, Conditions };

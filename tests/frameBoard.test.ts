@@ -168,7 +168,7 @@ describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
     expect(s).not.toContain('id="purpose-en"');
   });
   it('「더 보기」는 펼치면 「접기」로 바뀐다(목차·점검표가 그 안)', () => {
-    expect(s).toContain("? '접기' : '더 보기'");
+    expect(s).toContain('? MORE_CLOSE_LABEL : MORE_OPEN_LABEL');   // 21회차 r1: 펼치면 접기 · 접으면 「목차와 점검표 보기」
     expect(s).toContain("'toggle'");
   });
 });

@@ -56,7 +56,7 @@ describe('3 C 준비 화면 무료 남음 한 줄(draftFreeLeft)', () => {
 
 describe('4 A 준비 화면 끝 글자 링크 사이 간격', () => {
   it('링크 줄은 줄 나눔·간격 16', () => {
-    expect(src('src/components/StartFrame.astro')).toMatch(/\.draft-srcrow \{[^}]*gap: 16px/);
+    expect(src('src/components/StartFrame.astro')).toMatch(/\.draft-srcrow \{[^}]*flex-direction: column/);
   });
 });
 

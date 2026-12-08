@@ -54,7 +54,7 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   import { DETAIL_COPY, ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
-  import { freeNoticeFor, ctaLabelFor, nbspDot, DRAFT_ON } from '../application/draftFlow.ts';
+  import { freeNoticeFor, ctaLabelFor, ctaLabelForCard, freeNoticeForCard, loadDraft, nbspDot, DRAFT_ON } from '../application/draftFlow.ts';
   import { parseUsage, kstToday } from '../application/startFlow.ts';
 
   // 무료 초안 예고 — 주 버튼 바로 아래 한 줄. 무료 1개를 아직 안 썼고 AI 금지가 아닐 때만 보인다(쓴 뒤엔 숨김)
@@ -69,6 +69,15 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
       const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
       // 마감된 공고는 dayScript가 글자를 바꾼다 — 그때(data-closed-href가 적용된 뒤)는 건드리지 않는다
       if (free && main && main.getAttribute('href')?.startsWith('/start/frame/')) main.textContent = ctaLabelFor(free);
+      // 웹 21회차 r1: 초안이 없는 대회는 맞는 대회 카드와 같은 loadDraft 판정으로 「준비 시작하기」 — 눌렀는데 준비 틀(C)이 열리는 길 0
+      if (free && main && DRAFT_ON && l && l.aiUse !== 'FORBIDDEN' && main.getAttribute('href')?.startsWith('/start/frame/')) {
+        void loadDraft(l.slug, false, ((u: string, init?: RequestInit) => fetch(u, init)) as never).then((x) => x.kind === 'ok', () => true).then((ok) => {
+          if (ok || main.getAttribute('href')?.startsWith('/start/frame/') !== true) return;   // 있거나 모르면 그대로 · 마감 글자로 바뀐 뒤엔 건드리지 않는다
+          main.textContent = ctaLabelForCard(free, false);
+          const t = freeNoticeForCard(free, false);
+          if (!t) { notice.hidden = true; notice.textContent = ''; }
+        });
+      }
     } catch { /* 이 기기 기록을 못 읽으면 예고를 보이지 않는다 */ }
   }
 

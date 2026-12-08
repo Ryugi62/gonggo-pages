@@ -1,7 +1,7 @@
 ---
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
-import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_BENEFITS_HEADING } from '../application/draftFlow.ts';
+import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_BENEFITS_HEADING, MORE_OPEN_LABEL, NEXT_PICKS_LABEL } from '../application/draftFlow.ts';
 import { DRAFT_SUBSCRIPTION_BENEFITS, SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { planFunnelPath } from '../application/funnel.ts';
 import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
@@ -31,7 +31,7 @@ const { doorHref } = Astro.props;
     <h2 class="draft-benefits-h" id="draft-benefits-h" hidden>{DRAFT_BENEFITS_HEADING}</h2>
     <ul class="draft-benefits" id="draft-benefits" aria-label="앱에서 열려요" hidden>{DRAFT_SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
     <ul class="draft-benefits" id="draft-benefits-frame" aria-label="앱에서 열려요" hidden>{SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
-    <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener" hidden>{SCREEN_COPY.detail.source}</a></p>
+    <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener" hidden>{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/" hidden>{NEXT_PICKS_LABEL} ›</a></p>
   </section>
 
   <article id="body" hidden>
@@ -56,7 +56,7 @@ const { doorHref } = Astro.props;
       <a class="orig" id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a>
     </section>
 
-    <details class="more-d" id="more-d"><summary id="more-sum">더 보기</summary>
+    <details class="more-d" id="more-d"><summary id="more-sum">{MORE_OPEN_LABEL}</summary>
     <section class="kit" id="sec-purpose" aria-labelledby="h-purpose">
       <h2 id="h-purpose">주최가 왜 여나요</h2>
       <p class="quote-line" id="purpose"></p>
@@ -270,14 +270,22 @@ const { doorHref } = Astro.props;
   #draft-full section + section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
   .ms { display: block; margin-top: 4px; }   /* 17회차 r1: 인용 막대 반복 폐지 — 「쓸 것」만 본문 글자색, 근거·예시는 보조 글자(위계) */
   .ms-sub { color: var(--sub); font-size: 14px; line-height: 1.55; }
+  .ms-quote { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--sub); font-size: 14px; line-height: 1.55; }   /* 21회차 r1: 둘째 항목부터 예시 문단은 인용 꼴(왼쪽 선 2px·회색·들여쓰기, 미니앱 수리 23과 한 꼴) */
   .draft-text .rows .lab, #draft-full .rows .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
   .draft-text h2, #draft-full h2 { margin: 0 0 8px; font-size: 17px; }
   .draft-text .rows p, #draft-full .rows p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
   .draft-text .rows p:first-child, #draft-full .rows p:first-child { margin-top: 0; }
   .rows .lab { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }   /* 이름표(쓸 것·넣을 근거·예시 문장) — 보조 단 */
   .ban-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* 15회차: 원문 근거는 두 줄까지 — 평가항목이 첫 화면 위쪽에서 시작 */   /* B 근거 — 금지 강조 줄 아래 원문 한 줄(보조 단) */
-  .ban-quote[hidden], .draft-srcrow:has(#draft-src[hidden]) { display: none; }
-  .draft-srcrow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 16px 0 0; }   /* 글자 링크가 둘 이상이어도 붙어 보이지 않게(14회차) */
+  .ban-quote[hidden], .draft-srcrow:has(#draft-src[hidden]):has(#draft-next[hidden]) { display: none; }
+  .draft-srcrow { display: flex; flex-direction: column; margin: 16px 0 0; border-top: 1px solid var(--line); }   /* 21회차 r1: 글자 링크가 둘 이상이면 C와 같은 아래 행 묶음(같은 높이·구분선 한 줄씩) */
+  .draft-benefits:not([hidden]) ~ .draft-srcrow { margin-top: 0; border-top: 0; }   /* 혜택 목록 맨 밑 선이 이미 있다 — 선 두 줄 0 */
+  .draft-srcrow .orig, .draft-srcrow .draft-next { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .draft-srcrow .orig:not([hidden]) + .draft-next { border-top: 1px solid var(--line); }
+  .draft-srcrow .draft-next { color: var(--brand-text); }
+  .draft-srcrow .orig[hidden], .draft-srcrow .draft-next[hidden] { display: none; }
+  .draft-srcrow .draft-next:active { opacity: .6; }
+  @media (hover: hover) { .draft-srcrow .draft-next:hover, .draft-srcrow .orig:hover { opacity: .8; } }
   .draft-lockline { margin: 24px 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
   .draft-lockline[hidden] { display: none; }
   .draft-benefits { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -332,7 +340,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { heroOf, prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf,prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -466,11 +474,14 @@ const { doorHref } = Astro.props;
   }
 
   /** 초안 본문 → 「이름표 + 글」 줄(core skeletonRows) */
-  function paintRows(box: HTMLElement, body: string) {
-    box.replaceChildren(...draftRowsOf(body).map((r) => {
+  function paintRows(box: HTMLElement, body: string, seen: { labeled: boolean }) {
+    // 21회차 r1: 이름표(쓸 것·넣을 근거·예시 문장)는 첫 항목에만 — 둘째부터는 같은 순서, 예시 문단은 인용 꼴
+    const raw = draftRowsOf(body);
+    box.replaceChildren(...labelPlan(raw, seen).map((r, i) => {
+      const was = raw[i]!.label;   // 이름표를 걷어도 어느 칸인지는 원래 이름으로
       const p = document.createElement('p');
       if (r.label) { const b = document.createElement('b'); b.className = 'lab'; b.textContent = r.label; p.append(b); }
-      const ms = document.createElement('span'); ms.className = r.label === '쓸 것' || !r.label ? 'ms' : 'ms ms-sub'; ms.textContent = r.label === '예시 문장' ? r.text : toHaeyo(r.text); p.append(ms);   // 원고 문장은 안내 줄과 다른 블록(왼쪽 선)
+      const ms = document.createElement('span'); ms.className = r.quote ? 'ms ms-quote' : was === '쓸 것' || !was ? 'ms' : 'ms ms-sub'; ms.textContent = was === '예시 문장' ? r.text : toHaeyo(r.text); p.append(ms);
       return p;
     }));
   }
@@ -491,9 +502,10 @@ const { doorHref } = Astro.props;
     const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
     show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';
     const preview = !!v.body;
-    show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; paintRows($('draft-rows'), v.body ?? '');
+    show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; const seenLabels = { labeled: false }; paintRows($('draft-rows'), v.body ?? '', seenLabels);
     const full = $('draft-full'); full.replaceChildren();
-    for (const s of v.sections) { const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading; const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body); sec.append(h, rows); full.append(sec); }
+    for (const s of v.sections) { const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading; const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body, seenLabels); sec.append(h, rows); full.append(sec); }
+    show('draft-next', v.state === 'A'); $<HTMLAnchorElement>('draft-next').href = picksHref;   // 21회차 r1: A 끝 다음 행동 — 복사한 뒤 막다른 느낌 0
     show('draft-full', v.sections.length > 0);
     show('draft-lockline', false);   // 잠김 이유(draftLocked)는 버튼 바로 위 한 곳에서만(9회차 r1: 같은 말 세 번 0)
     const locks = $('draft-locks'); locks.replaceChildren(...v.lockedHeadings.map(li)); show('draft-locks', v.lockedHeadings.length > 0);
@@ -533,7 +545,7 @@ const { doorHref } = Astro.props;
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
       const nogw = prepLockLineFor(v.state); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
-      show('draft-benefits-h', !aLockNote);   // 잠긴 이유 한 줄이 이미 「구독하면 …열려요」 — 머리말까지 같은 뜻 세 번 0(16회차 r1)
+      show('draft-benefits-h', true); $('draft-benefits-h').textContent = aLockNote ? LOCKED_HEAD : DRAFT_BENEFITS_HEADING;   // 21회차 r1: 잠긴 A는 이유 줄이 이미 「열려요」를 말해 짧은 머리 「구독하면」 — 자물쇠 행과 혜택 3줄이 구분된다
       show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
         const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
@@ -660,7 +672,7 @@ const { doorHref } = Astro.props;
   }
   document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), copyToast(frameCopyDone, 'ai')));
   $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), copyToast(frameCopyDone, 'frame')));
-  $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? '접기' : '더 보기'; });
+  $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? MORE_CLOSE_LABEL : MORE_OPEN_LABEL; });
   $('retry').addEventListener('click', load);
   load();
 </script>
