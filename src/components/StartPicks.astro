@@ -117,6 +117,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.5; }
   .state .btn { margin-top: 24px; }
+  body:has(#pick-bar:not([hidden])):has(#pick-note:not([hidden])) { padding-bottom: 136px; }   /* 바 107(보조 줄 있음) + 24 — 푸터 글자가 바에 반쯤 가리지 않게 */
   body:has(#pick-bar:not([hidden])), body:has(#empty-bar:not([hidden])), body:has(#no-answers-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 */
 </style>
 
