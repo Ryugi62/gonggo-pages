@@ -74,10 +74,10 @@ describe('walk 12/07 — 앞에 슬래시가 겹친 주소(//start/)로 들어�
   it('질문 화면은 pathname 앞 슬래시를 하나로 줄여 pushState 한다', () => {
     expect(read('src/components/StartConditions.astro')).toMatch(/location\.pathname\.replace\(\/\^\\\/\{2,\}\/, '\/'\)/);
   });
-  it('주 버튼이 허브 행을 덮어 못 누르지 않는다 — 허브 구역이 화면에 들어오면 하단 고정 바를 접는다(IntersectionObserver)', () => {
+  it('주 버튼이 허브 행을 덮어 못 누르지 않는다 — 허브 구역이 화면에 들어오면 하단 고정 바를 접는다(스크롤 위치 셈 — 22회차 r1: 음수 margin 0)', () => {
     const h = read('src/pages/index.astro');
-    expect(h).toContain('IntersectionObserver');
-    expect(h).toMatch(/b\.hidden=e\[0\]\.isIntersecting/);
+    expect(h).toContain('getBoundingClientRect');
+    expect(h).toMatch(/b\.hidden=r\.top<innerHeight-300&&r\.bottom>0/);
     expect(h).not.toContain('<details');
   });
 });

@@ -117,6 +117,8 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.5; }
   .state .btn { margin-top: 24px; }
+  #no-answers, #empty { min-height: calc(100dvh - 120px); display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 0 0 96px; }   /* 22회차 r1: 빈 상태 행동(3D·안내·CTA)이 첫 화면을 채워 면책 푸터는 그 아래로 */
+  #no-answers[hidden], #empty[hidden] { display: none; }
   body:has(#pick-bar:not([hidden])):has(#pick-note:not([hidden])) { padding-bottom: 136px; }   /* 바 107(보조 줄 있음) + 24 — 푸터 글자가 바에 반쯤 가리지 않게 */
   body:has(#pick-bar:not([hidden])), body:has(#empty-bar:not([hidden])), body:has(#no-answers-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 */
 </style>
@@ -126,7 +128,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
   import { cardMeta, conditionLine, nextUnusedPick } from '../application/picksNav.ts';
-  import { ctaLabelForCard, freeNoticeForCard, draftPicksLine, nbspDot, titleNameFull, DRAFT_ON, loadDraft, wantDraftFromSearch, draftPickIndex } from '../application/draftFlow.ts';
+  import { FREE_OPENED_ROW_LINE, usedNameOf, ctaLabelForCard, freeNoticeForCard, draftPicksLine, nbspDot, titleNameFull, DRAFT_ON, loadDraft, wantDraftFromSearch, draftPickIndex } from '../application/draftFlow.ts';
   import { hasAnswers } from '../application/returning.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -151,6 +153,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   let opened: string[] = [];
   try { opened = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7)).framesOpened; } catch { opened = []; }
   const names: string[] = [];
+  let poolRows: { slug: string; name: string }[] = [];
   const ddays: string[] = [];
   let active = 0;
   const hasDraft: (boolean | undefined)[] = [];   // 카드마다 초안 유무(loadDraft 판정 한 곳) — 모르면 undefined
@@ -170,6 +173,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const tone = badgeClassOfDday(ddays[k] ?? ''); if (tone) bd.classList.add(tone);
       const rt = document.createElement('span'); rt.className = 'rt';
       const t = document.createElement('b'); t.textContent = n; rt.append(t);
+      if (opened.includes(slugs[k] ?? '')) { const s = document.createElement('span'); s.className = 'row-used'; s.textContent = FREE_OPENED_ROW_LINE; rt.append(s); }   // 무료 1개를 쓴 대회 표시(22회차 r1)
       const act = document.createElement('span'); act.className = 'row-act'; act.textContent = rowAction;   // 오른쪽 회색 글자 — 카드 꺾쇠(=상세로)와 동작이 달라 글자로 가른다(미니앱 r1)
       b.append(bd, rt, act);
       b.addEventListener('click', () => { goTo(k); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
@@ -181,7 +185,8 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     active = i;
     paintMore(i);
     const cta = $<HTMLAnchorElement>('pick-cta');
-    const free = { draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '' };   // 무료를 다른 대회에 썼으면 버튼 글자·보조 글자가 잠김 쪽으로(눌러야 아는 길 0)
+    const usedName = usedNameOf(opened, slugs[i] ?? '', poolRows);   // 무료를 쓴 대회 이름(저장 꼴은 slug 목록 그대로, 이름은 공고 목록에서)
+    const free = { draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '', usedName };   // 무료를 다른 대회에 썼으면 버튼 글자·보조 글자가 잠김 쪽으로(눌러야 아는 길 0)
     cta.textContent = ctaLabelForCard(free, hasDraft[i]);   // 초안이 없는 대회는 「준비 시작하기」(19회차 r1) — 준비 화면과 같은 loadDraft 판정
     const note = freeNoticeForCard(free, hasDraft[i]);
     const nb = $('pick-note'); nb.textContent = note ? nbspDot(note) : ''; nb.hidden = !note;
@@ -207,6 +212,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
       const pool = decodePool(await r.json());
+      poolRows = pool.map((l) => ({ slug: l.slug, name: l.name }));
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       const today = kstToday();
       const recs = quick ? recommendQuick(await src.all(), quick, today) : await recommendFor(src, cond, today);

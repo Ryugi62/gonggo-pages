@@ -73,7 +73,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   </section>
 </div>
 
-<div class="cta-bar frame-bar" id="bar" hidden><div class="bar-acts one"><button class="cta" id="copy" type="button" disabled>후기 틀 복사하기</button></div></div>
+<div class="cta-bar frame-bar" id="bar" hidden><div class="bar-acts one"><button class="cta" id="copy" type="button">후기 틀 복사하기</button></div></div>
 <div class="cta-bar" id="alt-bar" hidden><a class="cta" id="alt-cta" href="/start/picks/">추천 보기</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
@@ -161,7 +161,6 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     $('prev-ghost').hidden = !!(frame && award);
     if (frame && award) { text = reviewDraft(frame, award, origin); prev.textContent = text; prev.hidden = false; $('prev-sub').textContent = '이 뼈대를 복사해 블로그에 붙이고, 빈칸을 내 말로 채워 주세요.'; }
     else { text = ''; prev.hidden = true; $('prev-sub').textContent = choice === CUSTOM_AWARD ? '수상 이름을 적으면 뼈대가 나와요.' : '상을 고르면 블로그에 붙일 뼈대가 나와요.'; }
-    $<HTMLButtonElement>('copy').disabled = !text;
   }
 
   let timer = 0;
@@ -176,7 +175,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   }
   chips().forEach((c) => c.addEventListener('click', () => { choice = c.dataset.award ?? null; paint(); if (choice === CUSTOM_AWARD) $('aw-input').focus(); }));
   $('aw-input').addEventListener('input', paint);
-  $('copy').addEventListener('click', () => text && copy(text));
+  $('copy').addEventListener('click', () => { if (text) void copy(text); else toast(choice === CUSTOM_AWARD ? '받은 상 이름을 적어 주세요' : '받은 상을 골라 주세요'); });   // 22회차 r1: 켜 둔 버튼 — 상을 고르기 전엔 안내
 
   /** 공고 없이 열림 — 「어느 대회에서 받았어요?」 한 과업. 연 대회(최근순)·저장한 대회, 검색하면 전체에서 고른다. 고르면 그 대회의 후기 틀 */
   function showPicker(pool: ReturnType<typeof decodePool>) {

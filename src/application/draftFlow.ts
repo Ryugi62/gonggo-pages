@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows, toHaeyo,
+  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, freeUsedLine, AI_LABEL, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows, toHaeyo,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -129,7 +129,17 @@ export const lockedCtaHref = (o: { isPC: boolean; decisionHref: string; continue
 /** 준비 화면 맨 위 그래픽 1개 — A 📝 · B 🚫 · C 📑, 초안 없이 열린 틀(null)도 📑. 주소는 core SCREEN_GRAPHIC 한 곳 */
 export const heroOf = (state: DraftState | null): string => (state === 'A' ? SCREEN_GRAPHIC.draft : state === 'B' ? SCREEN_GRAPHIC.ban : SCREEN_GRAPHIC.frame);
 
-type FreeState = { draft: boolean; aiUse: string; opened: readonly string[]; slug: string };
+type FreeState = { draft: boolean; aiUse: string; opened: readonly string[]; slug: string; usedName?: string | null };
+
+/** 무료를 쓴 대회 이름 — 저장된 값은 slug 목록뿐이라 공고 목록(pool)에서 찾는다. 이 대회에 쓴 것·안 쓴 것·못 찾은 것은 null(원래 줄) */
+export const usedNameOf = (opened: readonly string[], slug: string, pool: readonly { slug: string; name: string }[]): string | null => {
+  if (opened.length === 0 || opened.includes(slug)) return null;
+  return pool.find((l) => l.slug === opened[0])?.name ?? null;
+};
+/** 맞는 대회 「다른 맞는 대회」 행 — 무료 1개를 쓴 대회의 보조 줄(웹 22회차 r1) */
+export const FREE_OPENED_ROW_LINE = '무료로 열었어요';
+/** AI 금지 배지 글자 — 상세와 같은 core AI_LABEL.FORBIDDEN, 문장(draftForbidden)은 배지 아래 보조 줄 */
+export const AI_BAN_BADGE: string = AI_LABEL.FORBIDDEN;
 /** 카드 하나의 주 버튼 — 초안이 없다고 확인된 대회(hasDraft===false)는 AI 금지 카드와 같은 「준비 시작하기」(눌렀는데 준비 틀이 열리는 길 0, 웹 19회차 r1). 아직 모르면(undefined) 기존 글자 */
 export const ctaLabelForCard = (o: FreeState, hasDraft: boolean | undefined): string => ctaLabelFor(hasDraft === false ? { ...o, aiUse: 'FORBIDDEN' } : o);
 /** 초안이 없는 대회는 무료 예고 줄도 없다(초안을 약속하지 않는다) */
@@ -168,7 +178,7 @@ export function labelPlan(rows: readonly { label: string | null; text: string }[
 export const freeNoticeFor = (o: FreeState): string | null => {
   if (!o.draft || o.aiUse === 'FORBIDDEN') return null;
   if (o.opened.length === 0) return DRAFT_COPY.draftFreeNotice;
-  return usedElsewhere(o) ? DRAFT_COPY.draftLocked.split(' · ')[0]! : null;   // 16회차 r1: 앞 반쪽(버튼이 바뀐 사실)만 — 뒤 반쪽은 잠긴 준비 화면이 말한다(같은 글자 두 번 0)   // 10회차 r1: 버튼 글자가 「준비 시작하기」로 바뀐 이유를 버튼 바로 아래에서 말한다(준비 화면 안의 잠김 줄은 따로 한 곳)
+  return usedElsewhere(o) ? freeUsedLine(DRAFT_COPY.draftLocked.split(' · ')[0]!, o.usedName) : null;   // 16회차 r1: 앞 반쪽(버튼이 바뀐 사실)만 — 뒤 반쪽은 잠긴 준비 화면이 말한다(같은 글자 두 번 0)   // 10회차 r1: 버튼 글자가 「준비 시작하기」로 바뀐 이유를 버튼 바로 아래에서 말한다(준비 화면 안의 잠김 줄은 따로 한 곳)
 };
 
 /** 초안 없는 대회(C)를 무료가 남은 채 열었을 때 한 줄 — core draftFreeLeft. A·B·무료 소진이면 null (C 준비 틀은 무료를 쓰지 않는다) */
@@ -180,8 +190,8 @@ export const DRAFT_LOCK_FRAME_LINE = '구독하면 나머지 준비 틀 항목�
 /** 잠긴 항목 위 이유 한 줄 — core DRAFT_COPY.draftLocked(세 문 글자 차이 0) */
 export const DRAFT_LOCK_LINE = DRAFT_COPY.draftLocked;
 /** 준비 화면 구독 주 버튼 위 한 줄 — A는 null(같은 문장 「무료 초안은 다른 대회에 썼어요…」를 맞는 대회·상세 주 버튼 아래가 이미 말했다, 한 곳만) · B는 준비 틀 말 · C는 core draftFailLocked */
-export const prepLockLineFor = (state: DraftState): string | null =>
-  state === 'A' ? null : state === 'B' ? DRAFT_LOCK_FRAME_LINE : (DRAFT_COPY.draftFailLocked ?? DRAFT_LOCK_FRAME_LINE);
+export const prepLockLineFor = (state: DraftState, usedName?: string | null): string | null =>
+  state === 'A' ? null : state === 'B' ? DRAFT_LOCK_FRAME_LINE : freeUsedLine(DRAFT_COPY.draftFailLocked ?? DRAFT_LOCK_FRAME_LINE, usedName);
 /** 잠긴 맛보기 화면 제목 끝말 — 열린 초안의 「초안이에요」와 구분 */
 export const DRAFT_LOCKED_STATUS = '초안 맛보기예요';
 

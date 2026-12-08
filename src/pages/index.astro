@@ -25,8 +25,8 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   <section class="home-more" aria-labelledby="more-h">
     <h2 id="more-h">분류별로 보기</h2>
     <div class="rows" style="margin-top:8px">
-      <a class="row" href="/find/"><span class="rt"><b>{SCREEN_COPY.find.title}</b><span>마감 임박 공모전과 모든 분류를 한곳에서</span></span><Chevron /></a>
       {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
+      <a class="row" href="/find/"><span class="rt"><b>{SCREEN_COPY.find.title}</b><span>마감 임박 공모전과 모든 분류를 한곳에서</span></span><Chevron /></a>
       {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 대회</span></span><Chevron /></a>}
       <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 대회와 마감 주별 목록이 있어요</span></span><Chevron /></a>
       <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
@@ -38,7 +38,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 </Layout>
 <script is:inline>
   // 첫 화면 주 버튼(하단 고정 바)은 첫 화면에서만 — 아래 허브 행을 훑을 땐 바가 행을 덮지 않게 접는다(walk 12/07: 주 버튼에 가려 못 누름 경고 2의 원인은 접힘 안 행과 이 바였다)
-  (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.hidden=e[0].isIntersecting},{rootMargin:'0px 0px -300px 0px'}).observe(m)})();   /* 21회차 r1: 첫 화면 아래 비치는 「분류별로 보기」 머리 때문에 바가 접히지 않게 — 허브가 아래에서 300px 안쪽까지 올라온 뒤에 접는다 */
+  (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b)return;var f=function(){var r=m.getBoundingClientRect();b.hidden=r.top<innerHeight-300&&r.bottom>0};f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f)})();   /* 22회차 r1: 21회차 관찰자 안쪽 여백 음수 → 스크롤 위치 셈(같은 동작: 허브가 아래에서 300px 안쪽까지 올라온 뒤에 바를 접는다, 음수 margin 0) */
 </script>
 
 <script>

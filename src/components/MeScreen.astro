@@ -64,7 +64,7 @@ import BackLine from './BackLine.astro';
   details.cancel[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   /* 10회차 r1: 합니다체 고지가 해요체 안내 밑에 섞이지 않게 — 위 구분선 + 라벨 「안내」, 글자는 그대로(바이트) */
   .notice { margin-top: 24px; padding-top: 0; border-top: 1px solid var(--line); }   /* 19회차 r1: 대필 고지+안내 두 덩어리 → 한 접힘 */
-  .notice > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 15px; font-weight: 600; color: var(--sub); list-style: none; cursor: pointer; }
+  .notice > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; font-size: 16px; font-weight: 700; color: var(--text); list-style: none; cursor: pointer; }   /* 22회차 r1: 「구독 해지 방법」 접힘 제목과 같은 꼴 */
   .notice > summary::-webkit-details-marker { display: none; }
   .notice > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
   .notice[open] > summary::after { transform: translateY(2px) rotate(-135deg); }

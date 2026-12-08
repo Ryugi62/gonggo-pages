@@ -39,12 +39,10 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   .il { flex: none; width: 56px; font-size: 15px; color: var(--muted); }
   .iv { flex: 1; min-width: 0; font-size: 16px; line-height: 1.5; font-weight: 600; text-align: right; }
   .fit-acts { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
-  .fit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .fit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--text); }   /* 22회차 r1: 저장·원문은 같은 글자 버튼 꼴(둘 다 아이콘 없이 14px 700) */
   .save { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
   /* 8회차 r1(6·7·8회차 반복): 자격 칩과 같은 회색 알약이라 토글로 안 읽힘 → 북마크 아이콘(꺼짐=테두리, 켜짐=채움) */
-  .save { display: inline-flex; align-items: center; gap: 8px; }
-  .save::before { content: ''; width: 20px; height: 20px; background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center/20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center/20px no-repeat; }
-  .save[aria-pressed="true"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E"); }
+  .save { display: inline-flex; align-items: center; }
   .save[aria-pressed="true"] { padding: 0 12px; background: var(--brand-weak); color: var(--brand-text); }   /* 11회차: 저장·원문은 같은 무게의 글자 도구(주 버튼은 아래 고정 하나) — 저장해야 색이 켜진다 */
   .save:active { transform: scale(0.98); }
   @media (hover: hover) { .save:hover { filter: brightness(0.96); } }
@@ -54,8 +52,8 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   import { DETAIL_COPY, ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
-  import { freeNoticeFor, ctaLabelFor, ctaLabelForCard, freeNoticeForCard, loadDraft, nbspDot, DRAFT_ON } from '../application/draftFlow.ts';
-  import { parseUsage, kstToday } from '../application/startFlow.ts';
+  import { freeNoticeFor, ctaLabelFor, ctaLabelForCard, freeNoticeForCard, loadDraft, nbspDot, usedNameOf, DRAFT_ON } from '../application/draftFlow.ts';
+  import { parseUsage, kstToday, decodePool } from '../application/startFlow.ts';
 
   // 무료 초안 예고 — 주 버튼 바로 아래 한 줄. 무료 1개를 아직 안 썼고 AI 금지가 아닐 때만 보인다(쓴 뒤엔 숨김)
   const notice = document.getElementById('cta-free-notice');
@@ -66,6 +64,14 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
       const free = l ? { draft: DRAFT_ON, aiUse: l.aiUse, opened: usage.framesOpened, slug: l.slug } : null;
       const text = free ? freeNoticeFor(free) : null;
       if (text) { notice.textContent = nbspDot(text); notice.hidden = false; }
+      // 22회차 r1: 무료를 다른 대회에 썼으면 그 대회 이름을 공고 목록에서 찾아 줄에 넣는다(저장 꼴은 slug 목록 그대로)
+      if (text && free && usage.framesOpened.length > 0 && !usage.framesOpened.includes(free.slug)) {
+        void fetch('/start/pool.json').then((r) => r.json()).then((j) => {
+          const nm = usedNameOf(usage.framesOpened, free.slug, decodePool(j));
+          const t2 = nm ? freeNoticeFor({ ...free, usedName: nm }) : null;
+          if (t2 && !notice.hidden) notice.textContent = nbspDot(t2);
+        }).catch(() => { /* 이름을 못 찾으면 원래 줄 */ });
+      }
       const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
       // 마감된 공고는 dayScript가 글자를 바꾼다 — 그때(data-closed-href가 적용된 뒤)는 건드리지 않는다
       if (free && main && main.getAttribute('href')?.startsWith('/start/frame/')) main.textContent = ctaLabelFor(free);

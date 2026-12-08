@@ -22,6 +22,7 @@ const { doorHref } = Astro.props;
     <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="draft-note" hidden></p>
     <p class="ai-badge no draft-line" id="draft-line" hidden></p>
+    <p class="sub forbid-sub" id="draft-line-sub" hidden></p>
     <p class="ban-quote" id="draft-ban" hidden></p>
     <article class="draft-text" id="draft-text" hidden><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
     <div id="draft-full" hidden></div>
@@ -41,6 +42,7 @@ const { doorHref } = Astro.props;
     <p class="sub" id="free-left" hidden></p>
     <a class="draft-has" id="draft-has" href="/start/picks/?draft=1" hidden>초안이 있는 맞는 대회 보기 ›</a>
     <p class="ai-badge no title-forbid" id="title-forbid" hidden></p>
+    <p class="sub forbid-sub" id="title-forbid-sub" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
 
     <section class="kit" aria-labelledby="h-quote">
@@ -157,7 +159,8 @@ const { doorHref } = Astro.props;
   .draft-benefits-h { margin: 24px 0 0; font-size: 17px; }
   .draft-benefits-h[hidden] { display: none; }
   .draft-benefits-h + .draft-benefits { margin-top: 8px; }
-  #body .kit .orig { margin-top: 8px; }
+  #body .kit .orig { display: flex; align-items: center; min-height: 48px; margin-top: 16px; border-top: 1px solid var(--line); }   /* 22회차 r1: 끝 출구 행 = 맞는 대회로 돌아가기 행과 같은 꼴(48·구분선·›) — 아래 「목차와 점검표 보기」 접힘이 바로 이어 붙는다 */
+  .orig::after { content: ' ›'; white-space: pre; }
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
   .s1 { height: 32px; width: 60%; } .s2 { height: 104px; }   /* 제목 줄 + 항목 3줄 — 아래가 비지 않는 높이 */
   @keyframes pulse { 50% { opacity: .5; } }
@@ -218,11 +221,13 @@ const { doorHref } = Astro.props;
   .quote + .sub { margin-top: 12px; }
   .more-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .more-d[open] summary::after { transform: rotate(-135deg); }
-  .more-d { margin-top: 24px; border-top: 1px solid var(--line); }
+  .more-d { margin-top: 0; border-top: 1px solid var(--line); }
   .more-d summary { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--brand-text); cursor: pointer; list-style: none; }
   .more-d summary::-webkit-details-marker { display: none; }
   .title-forbid { margin: 12px 0 0; font-weight: 700; }   /* B: 상세와 같은 작은 AI 배지(.ai-badge.no — 19회차 r1: 큰 빨간 알약은 눌리는 칩처럼 보였다) */
   .title-forbid[hidden] { display: none; }
+  .forbid-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }   /* 22회차 r1: 배지 「AI 사용 금지」 아래 문장 한 줄 */
+  .forbid-sub[hidden] { display: none; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
   .src-top { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; }
@@ -340,7 +345,7 @@ const { doorHref } = Astro.props;
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf,prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf, AI_BAN_BADGE, usedNameOf, prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -487,7 +492,7 @@ const { doorHref } = Astro.props;
   }
 
   /** U4 — 세 상태가 같은 자리. B·C는 틀 앞부분(열린 사람은 아래 틀 전체), A는 초안만. 주 버튼은 #draft-cta 하나(열린 B·C는 틀 복사 바가 주 버튼) */
-  function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null, extra: { ban: string | null; url: string | null; freeLeft?: boolean }) {
+  function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null, extra: { ban: string | null; url: string | null; freeLeft?: boolean; usedName?: string | null }) {
     const show = (id: string, on: boolean) => { $(id).hidden = !on; };
     $('draft').hidden = false;
     $<HTMLImageElement>('draft-hero').src = heroOf(v.state); $<HTMLImageElement>('body-hero').src = heroOf(v.state);   // 상태마다 그래픽 1개(A 📝 · B 🚫 · C 📑)
@@ -500,7 +505,8 @@ const { doorHref } = Astro.props;
     show('draft-note', (!!v.note && v.state !== 'A') || aLockNote); $('draft-note').textContent = aLockNote ? aLockNoteOf(v.lockLine!) : (v.note ?? '');
     show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
     const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
-    show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';
+    show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ? AI_BAN_BADGE : '';   // 22회차 r1: 배지는 상세와 같은 짧은 「AI 사용 금지」, 문장은 아래 보조 줄
+    show('draft-line-sub', !!v.forbiddenLine); $('draft-line-sub').textContent = v.forbiddenLine ?? '';
     const preview = !!v.body;
     show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; const seenLabels = { labeled: false }; paintRows($('draft-rows'), v.body ?? '', seenLabels);
     const full = $('draft-full'); full.replaceChildren();
@@ -524,10 +530,11 @@ const { doorHref } = Astro.props;
         ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
         show('draft-info', false);   // 15회차: 대회 정보 줄도 아래 틀 쪽(#body-info) 한 번만 — 그래픽 위에 또 그려지던 중복
         show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이
-        show('draft-line', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
+        show('draft-line', false); show('draft-line-sub', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
         show('draft-ban', false);
         const tn = $('title-note'); tn.textContent = v.note ?? ''; tn.hidden = !v.note;
-        const tf = $('title-forbid'); tf.textContent = v.forbiddenLine ?? ''; tf.hidden = !v.forbiddenLine;
+        const tf = $('title-forbid'); tf.textContent = v.forbiddenLine ? AI_BAN_BADGE : ''; tf.hidden = !v.forbiddenLine;
+        const tfs = $('title-forbid-sub'); tfs.textContent = v.forbiddenLine ?? ''; tfs.hidden = !v.forbiddenLine;
         const tb = $('title-ban'); tb.textContent = extra.ban ?? ''; tb.hidden = !extra.ban || !v.forbiddenLine;   // 금지 강조 줄 아래 원문 근거 한 줄
       }
     }
@@ -544,7 +551,7 @@ const { doorHref } = Astro.props;
       const frameOnly = v.state !== 'A';
       const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
       cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
-      const nogw = prepLockLineFor(v.state); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
+      const nogw = prepLockLineFor(v.state, extra.usedName); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
       show('draft-benefits-h', true); $('draft-benefits-h').textContent = aLockNote ? LOCKED_HEAD : DRAFT_BENEFITS_HEADING;   // 21회차 r1: 잠긴 A는 이유 줄이 이미 「열려요」를 말해 짧은 머리 「구독하면」 — 자물쇠 행과 혜택 3줄이 구분된다
       show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
       void (async () => {
@@ -602,7 +609,7 @@ const { doorHref } = Astro.props;
       const readOnlyStore: UsageStore = { get: store.get, set: async () => {} };
       const res = await openFrame(src, shouldConsumeFree(dv) ? store : readOnlyStore, slug, today, 'free');
       $('skeleton').hidden = true;
-      const extra = { ban: dv?.state === 'B' && wantL ? banQuoteOf(wantL) : null, url: wantL?.url ?? null, freeLeft };
+      const extra = { ban: dv?.state === 'B' && wantL ? banQuoteOf(wantL) : null, url: wantL?.url ?? null, freeLeft, usedName: usedNameOf((await store.get()).framesOpened, slug, pool) };   // 22회차 r1: 잠김 줄에 무료를 쓴 대회 이름
       if (dv && wantL && res.kind === 'opened') { render(res.frame); paintDraft(dv, null, wantL.name, res.frame, extra); }
       else if (dv && wantL && res.kind === 'locked') paintDraft(dv, frameFrontOf(wantL, today), wantL.name, null, extra);
       else if (res.kind === 'opened') render(res.frame);

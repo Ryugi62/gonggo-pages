@@ -49,7 +49,7 @@ describe('2 잠긴 C — 잠김 줄 draftFailLocked, A 잠김은 draftLocked 그
   });
   it('C·B의 구독 결정은 준비 틀 혜택(k=f) 쪽', () => {
     const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('prepLockLineFor(v.state)');
+    expect(f).toContain('prepLockLineFor(v.state, extra.usedName)');
     expect(f).toMatch(/const frameOnly = v\.state !== 'A'/);
     expect(f).toMatch(/frameOnly \? '&k=f' : ''/);
   });
@@ -58,7 +58,7 @@ describe('2 잠긴 C — 잠김 줄 draftFailLocked, A 잠김은 draftLocked 그
 describe('3 무료 안내 같은 문장은 맞는 대회 한 곳만', () => {
   it('준비 화면 잠김 줄 자리에서 A는 비운다(숨김)', () => {
     const f = src('src/components/StartFrame.astro');
-    expect(f).toMatch(/const nogw = prepLockLineFor\(v\.state\)/);
+    expect(f).toMatch(/const nogw = prepLockLineFor\(v\.state, extra\.usedName\)/);
     expect(f).toMatch(/\$\('draft-nogw'\)\.hidden = !nogw/);
   });
 });
