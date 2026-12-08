@@ -24,7 +24,8 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   it('구독 제목: 초안이 켜지면 「모든 준비 틀」 대신 「나머지 초안 항목」, 꺼짐이면 core 그대로', () => {
     expect(subscribeTitle(true)).toContain('나머지 초안');
     expect(subscribeTitle(true)).not.toContain('준비 틀');
-    expect(subscribeTitle(false)).toBe(SCREEN_COPY.subscribe.title);
+    expect(subscribeTitle(false)).toBe(buildScreenCopy(false).subscribe.title);
+    expect(subscribeTitle(true)).toBe(SCREEN_COPY.subscribe.title); // 12/08 core DRAFT_READY 켜짐(1535d65) — 실서비스 글자 = 켜짐 꼴
   });
   it('첫 화면·추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
     expect(src('src/pages/index.astro')).toContain('homeTitle(DRAFT_ON)');
