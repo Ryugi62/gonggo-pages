@@ -2,7 +2,7 @@
 // 답은 공고 원문 인용이나 「찾지 못했어요」뿐 — 우리가 지어낸 결론은 싣지 않는다.
 import type { PublicListing } from './listing.ts';
 import type { AiUseVerdict, ClauseKind } from './clause.ts';
-import { dedupeClauses } from './clause.ts';
+import { dedupeClauses, clausesFound } from './clause.ts';
 import type { Category } from './category.ts';
 
 export interface FaqItem { q: string; a: string }
@@ -88,6 +88,11 @@ export function listingFaq(l: PublicListing): FaqItem[] {
     out.push({ q: CLAUSE_QUESTION[c.kind], a: quoted(c.quote) });
   }
   return out;
+}
+
+/** 상세 화면에 실제로 그려지는 질문만 — AI 줄을 안 그리면 AI 질문 없음(§48 AC-222), 자격 인용을 숨기면 「누가 낼 수 있나요?」도 없음(화면에 없는 질문은 구조화 데이터에도 없다) */
+export function pageFaq(l: PublicListing, eligShown: boolean): FaqItem[] {
+  return listingFaq(l).filter((f) => (f.q !== CLAUSE_QUESTION.AI_USE || (clausesFound(l) && l.aiUse !== 'UNSTATED')) && (f.q !== '누가 낼 수 있나요?' || eligShown));
 }
 
 export function faqJsonLd(faq: FaqItem[]): object {

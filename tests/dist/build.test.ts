@@ -3,7 +3,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { findForbidden } from '../../src/domain/privacy.ts';
 import { OPERATOR, PRO_PAGES, INDEXNOW_KEY } from '../../src/infrastructure/config.ts';
-import { searchTitle, listingFaq, CLAUSE_QUESTION } from '../../src/domain/searchLanding.ts';
+import { searchTitle, listingFaq, pageFaq, CLAUSE_QUESTION } from '../../src/domain/searchLanding.ts';
+import { eligQuoteShown } from '../../src/domain/displayText.ts';
 import { leadSummary } from '../../src/domain/aiCitation.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
 import { applyAiBan } from '@gonggokok/core';
@@ -112,13 +113,16 @@ describe('Pro §5 조항 판독 블록', () => {
   it('§5-1 AI 금지 공고: 첫 화면 「AI 사용 금지」 배지(core AI_LABEL, 12/08 세 문 같은 글자) + 원문 인용 그대로', () => {
     const l = data.listings.find((x: any) => x.aiUse === 'FORBIDDEN');
     const page = pageOf(l.slug);
-    const badge = '<p class="badge no" style="margin-top:16px">AI 사용 금지</p>';
+    // 12/08 16회차 r1·22회차 r1(2185d64 「AI 금지 배지 한 꼴」): 큰 빨간 알약(.badge.no) → 제목 아래 작은 배지 한 꼴(.ai-badge.no). 같은 글자(core AI_LABEL)·같은 자리(제목 뒤, 판정 영역 앞)
+    const badge = '<p class="ai-badge no">AI 사용 금지</p>';
     expect(page).toContain(badge);
     const q = l.clauses.find((c: any) => c.kind === 'ORIGINALITY_PLEDGE' || c.kind === 'AI_USE').quote;
     expect(page).toContain(q.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').slice(0, 20));
-    // 배지가 D-day 카드보다 앞(첫 화면)
-    expect(page.indexOf(badge)).toBeGreaterThan(page.indexOf('class="hero-d"'));
-    expect(page.indexOf(badge)).toBeLessThan(page.indexOf('누가 낼 수 있나요?', page.indexOf('<body')));
+    // 배지가 제목 바로 뒤·판정(정보 행) 영역보다 앞(첫 화면) — 자격 인용 절은 있을 때만 그보다도 앞
+    expect(page.indexOf(badge)).toBeGreaterThan(page.indexOf('<h1>'));
+    expect(page.indexOf(badge)).toBeLessThan(page.indexOf('id="fit"'));
+    const elig = page.indexOf('<h2>누가 낼 수 있나요?</h2>');
+    if (elig > 0) expect(page.indexOf(badge)).toBeLessThan(elig);
   });
   it('§5-2 AI 문장 없는 공고: 단정하지 않는 문구, 「허용」 표시 없음', () => {
     const l = data.listings.find((x: any) => x.aiUse === 'UNSTATED' && clausesFound(x)); // §35: 못 찾은 조항 줄은 숨김
@@ -162,7 +166,10 @@ describe('AC-47 검색 착지 — 고객 말 제목·FAQ(SPEC §15)', () => {
       expect(unesc(t), l.slug).toBe(searchTitle(l));
       const lds = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       const faqs = lds.filter((j) => j['@type'] === 'FAQPage');
-      const want0 = listingFaq(l).filter((f) => f.q !== CLAUSE_QUESTION.AI_USE || (clausesFound(l) && l.aiUse !== 'UNSTATED')); // §35·§48 AC-222: 화면에 없는 질문은 구조화 데이터에도 없다
+      // §35·§48 AC-222: 화면에 없는 질문은 구조화 데이터에도 없다. 23회차 r1(a454907): 자격 인용이 칩과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 안 그리니 그 질문도 없다(pageFaq 한 곳) — 그 경우 자격은 정보 행 「자격」 칩 링크로 남는다
+      const eligShown = !!eligQuoteShown(l);
+      const want0 = pageFaq(l, eligShown);
+      if (!eligShown && l.tags.length) { for (const t of l.tags) expect(page, `${l.slug} 칩 ${t}`).toContain(`>${t}</a>`); }
       expect(faqs.length, l.slug).toBe(want0.length ? 1 : 0);
       if (!want0.length) continue;
       const body = unesc(page.slice(page.indexOf('<body')).replace(/<[^>]+>/g, ''));
@@ -192,7 +199,7 @@ describe('AC-55·56·57 AI 검색 인용 장치(SPEC §17)', () => {
       if (!raw) { expect(clausesFound(l) && l.aiUse !== 'UNSTATED', l.slug).toBe(false); continue; } // §48 AC-222 AI 줄이 없고 다른 FAQ도 없으면 FAQPage 없음
       const names = JSON.parse(raw!).mainEntity.map((q: any) => q.name);
       if (clausesFound(l) && l.aiUse !== 'UNSTATED') expect(names, l.slug).toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?'); else expect(names, l.slug).not.toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?');
-      if (l.eligibilityQuote) expect(names).toContain('누가 낼 수 있나요?');
+      if (l.eligibilityQuote && eligQuoteShown(l)) expect(names).toContain('누가 낼 수 있나요?'); else expect(names).not.toContain('누가 낼 수 있나요?'); // 23회차 r1: 숨긴 자격 인용의 질문은 구조화 데이터에도 없다(pageFaq)
       if (l.clauses.some((c: any) => c.kind === 'DUPLICATE_AWARD')) expect(names).toContain('다른 대회에서 상 받은 작품도 낼 수 있나요?');
     }
   }, 120_000);

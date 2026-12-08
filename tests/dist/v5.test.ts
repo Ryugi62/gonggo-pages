@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import { REGIONS, GENDER_CONSENT, IDEA_LINE_LABEL } from '@gonggokok/core';
+import { REGIONS, GENDER_CONSENT, IDEA_LINE_LABEL, NO_GHOSTWRITING, buildScreenCopy } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
 // SPEC §52 — v5 빈칸 1~6 산출물(DEPLOY_TARGET=aws npm run build 뒤)
@@ -10,13 +10,16 @@ const at = (s: string, id: string) => s.indexOf(`id="${id}"`);
 describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
   const s = page('/start/frame/');
   it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 목차 순서', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check', 'h-outline'].map((id) => at(s, id));
+    // 23회차 r1(a454907): 펼침 순서 = 목차 → 점검표(점검표가 끝 — 출구 앞). 평가항목 → 주최 목적 → 심사위원이 위라는 보호는 그대로
+    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-outline', 'h-check'].map((id) => at(s, id));
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
   it('대필 금지 문장 고정, 아직 noindex — 후기 링크는 준비 화면 한 과업(12/08 9ad915f)으로 「내 정보」에만', () => {
-    expect(s).toContain('원고는 대신 쓰지 않아요');
+    // core 1535d65 켜짐: 준비 화면 고지 = copyNote 「본인 경험으로 바꿔 써야 제출할 수 있어요」, 대필 고지 전문(NO_GHOSTWRITING)은 「내 정보」에 core 바이트 그대로
+    expect(s).toContain(buildScreenCopy(true).prep.copyNote);
     expect(s).not.toContain('제공합니다');
+    expect(page('/me/')).toContain(NO_GHOSTWRITING);
     expect(s).not.toContain('수상했어요 — 후기 틀 만들기');
     expect(page('/me/')).toContain('수상했어요 — 후기 틀 만들기');
     expect(s).toContain('<meta name="robots" content="noindex"');

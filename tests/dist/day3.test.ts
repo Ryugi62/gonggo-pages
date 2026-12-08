@@ -45,7 +45,10 @@ describe('AC-142·143 마감 시각·원문 길', () => {
   it('시각이 지난 오늘 마감은 빌드에서 마감 상세(마감됐어요)', () => {
     const t = data.listings.find((l: any) => l.deadline === T && deadlineTimeOf(l.deadlineTime) && l.deadlineTime <= NOW && existsSync(`dist/g/${l.slug}/index.html`));
     if (!t) return;
-    expect(read(`dist/g/${t.slug}/index.html`)).toMatch(/class="bd lg closed"[^>]*>마감됐어요</);
+    // 5회차 r1(ce58b00)·16회차 r1: 상세 첫 화면 마감 표시 = 판정 자리 「마감됐어요」 배지(.fit-badge.no) — 큰 .bd.lg 알약은 없앴다. 같은 보호: 마감 상세는 빌드에서 마감됐다고 말하고 D-n 행·열림 표시가 없다
+    const h = read(`dist/g/${t.slug}/index.html`);
+    expect(h).toMatch(/<p class="fit-badge no">마감됐어요<\/p>/);
+    expect(h).not.toMatch(/class="iv">[^<]*<span class="dn[^"]*">D-/);
   });
 });
 

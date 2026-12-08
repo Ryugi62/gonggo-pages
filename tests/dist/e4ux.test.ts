@@ -3,7 +3,8 @@ import { picksCta, titleNameFull } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
-import { quoteAddsInfo, tidyQuote } from '../../src/domain/displayText.ts';
+import { pageFaq } from '../../src/domain/searchLanding.ts';
+import { quoteAddsInfo, tidyQuote, eligQuoteShown } from '../../src/domain/displayText.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { findInternalJudgement } from '../../src/domain/privacy.ts';
 import { isAudition } from '../../src/domain/topic.ts';
@@ -79,8 +80,13 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       const h = detail(l.slug);
       expect(h, l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}`.slice(0, 8));   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
       expect(h, l.slug).toContain('application/ld+json');
-      if (clausesFound(l) || l.eligibilityQuote) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만
-      if (l.eligibilityQuote && quoteAddsInfo(tidyQuote(l.eligibilityQuote), l.tags ?? [])) expect(h, l.slug).toContain('<blockquote'); // §42 AC-184: 칩과 같은 낱말뿐인 인용(예: 「대학생」)은 숨긴다
+      if (pageFaq(l as any, !!eligQuoteShown(l as any)).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
+      else expect(h, l.slug).not.toContain('FAQPage');
+      // §42 AC-184·23회차 r1(a454907): 칩과 같은 말뿐인 인용(예: 「대학생」)은 숨기고 자격은 정보 행 칩 링크로 남는다. 칩에 없는 말(예: 「대한민국 국민」)이 있으면 원문 인용(blockquote)이 그대로 있다 — 자격 원문 소멸 0
+      if (l.eligibilityQuote) {
+        if (eligQuoteShown(l as any)) expect(h, l.slug).toContain('<blockquote');
+        else for (const t of l.tags ?? []) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
+      }
     }
     expect(readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).length).toBe(all.length);
   });

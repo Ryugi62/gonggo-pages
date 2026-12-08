@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen } from '../../src/domain/freshness.ts';
-import { eligibilityText } from '../../src/domain/displayText.ts';
+import { eligibilityText, eligQuoteShown } from '../../src/domain/displayText.ts';
 
 // SPEC §36 — dist 전수
 const T = buildDay(), NOW = buildTime();
@@ -37,12 +37,20 @@ describe('AC-151 자격 줄·대체·안내', () => {
   it('인용이 없고 ELIGIBILITY 조항이 있으면 그 문장이 자격 자리, 문장도 칩도 없으면 절 전체가 없다(§37 AC-160)', () => {
     const viaClause = open.filter((l: any) => !l.eligibilityQuote && eligibilityText(l)).slice(0, 15);
     expect(viaClause.length).toBeGreaterThan(0);
-    for (const l of viaClause) { const h = read(`dist/g/${l.slug}/index.html`); expect(h, l.slug).toContain('id="elig-q"'); expect(h, l.slug).not.toContain('자격 문장을 따로 정리하지 못했어요'); }
+    // 23회차 r1(a454907): 조항 문장이 칩과 같은 말뿐이면 인용 절 없이 정보 행 「자격」 칩 링크로 남는다(eligQuoteShown 한 곳) — 그 밖엔 elig-q 그대로
+    for (const l of viaClause) {
+      const h = read(`dist/g/${l.slug}/index.html`);
+      if (eligQuoteShown(l)) expect(h, l.slug).toContain('id="elig-q"');
+      else { expect(h, l.slug).not.toContain('id="elig-q"'); for (const t of l.tags) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`); }
+      expect(h, l.slug).not.toContain('자격 문장을 따로 정리하지 못했어요');
+    }
+    expect(viaClause.some((l: any) => !!eligQuoteShown(l)), '인용으로 싣는 표본이 하나는 있어야 한다').toBe(true);
     const none = open.filter((l: any) => !eligibilityText(l) && l.tags.length === 0).slice(0, 15);
     expect(none.length).toBeGreaterThan(0);
     for (const l of none) { const h = read(`dist/g/${l.slug}/index.html`); expect(h, l.slug).not.toContain('<h2>누가 낼 수 있나요?</h2>'); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
     const chipsOnly = open.filter((l: any) => !eligibilityText(l) && l.tags.length > 0).slice(0, 10);
-    for (const l of chipsOnly) { const h = read(`dist/g/${l.slug}/index.html`); expect(h, l.slug).toContain('<h2>누가 낼 수 있나요?</h2>'); expect(h, l.slug).not.toContain('id="elig-q"'); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
+    // 칩만 있는 상세: 23회차 r1부터 자격은 정보 행 「자격」의 칩 링크(절 제목 없음) — 값이 비지 않게 칩이 남는다
+    for (const l of chipsOnly) { const h = read(`dist/g/${l.slug}/index.html`); expect(h, l.slug).not.toContain('id="elig-q"'); for (const t of l.tags) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
   });
 });
 

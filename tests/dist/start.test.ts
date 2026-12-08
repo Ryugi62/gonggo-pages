@@ -1,7 +1,8 @@
 import { gzipSync } from 'node:zlib';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { NO_GHOSTWRITING } from '@gonggokok/core';
+import { NO_GHOSTWRITING, buildScreenCopy } from '@gonggokok/core';
+import { FRAME_BAR_NOTE } from '../../src/application/draftFlow.ts';
 
 // SPEC §50 — 실서비스 1단계 화면 산출물
 const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
@@ -33,7 +34,12 @@ describe('§50 AC-241·242 추천·준비 틀', () => {
   it('준비 틀 하단 고정 바에 core copyNote 한 줄 + 주 복사 버튼 1개, AI 점검 복사는 본문 글자 링크(웹 검수3 r1)', () => {
     const s = page('/start/frame/');
     const bar = s.slice(s.indexOf('class="cta-bar frame-bar"'));
-    expect(bar).toContain('원고는 대신 쓰지 않아요');   // 초안 꺼짐 빌드의 core prep.copyNote
+    // core 1535d65 DRAFT_READY 켜짐: copyNote = 「본인 경험으로 바꿔 써야 제출할 수 있어요」(초안 바), 복사 바 줄은 FRAME_BAR_NOTE. 꺼짐 꼴(「원고는 대신 쓰지 않아요.」)은 buildScreenCopy(false) 경계로만 남긴다
+    expect(buildScreenCopy(true).prep.copyNote).toBe('본인 경험으로 바꿔 써야 제출할 수 있어요');
+    expect(buildScreenCopy(false).prep.copyNote).toBe('원고는 대신 쓰지 않아요.');
+    expect(bar).toContain(`id="nogw">${FRAME_BAR_NOTE}</p>`);
+    expect(bar).toContain(`id="draft-nogw">${buildScreenCopy(true).prep.copyNote}</p>`);
+    expect(bar).not.toContain('원고는 대신 쓰지 않아요');
     expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(0);
     expect(bar.slice(0, bar.indexOf('id="draft-bar"'))).not.toContain('id="copy-ai"');
     expect(s.indexOf('id="copy-ai"')).toBeGreaterThan(0);

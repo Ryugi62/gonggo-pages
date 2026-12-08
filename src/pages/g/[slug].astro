@@ -5,7 +5,7 @@ import { index, allListings as listings, generatedAt, today, nowHM } from '../..
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
-import { displayTitle, tidyQuote, quoteLines, eligibilityText, quoteAddsInfo } from '../../domain/displayText.ts';
+import { displayTitle, tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import Chevron from '../../components/Chevron.astro';
 import TossMiniappLink from '../../components/TossMiniappLink.astro';
@@ -15,7 +15,7 @@ import { SITE_NAME } from '../../infrastructure/config.ts';
 import { abroadNotes } from '../../application/abroadFilter.ts';
 import { OPPORTUNITIES, TRACKS } from '../../portfolio/content.ts';
 import { CLAUSE_LABEL, dedupeClauses, clausesFound, clauseFoldTitle } from '../../domain/clause.ts';
-import { searchTitle, searchDescription, listingFaq, faqJsonLd, aiUseSentence, CLAUSE_QUESTION } from '../../domain/searchLanding.ts';
+import { searchTitle, searchDescription, pageFaq, faqJsonLd, aiUseSentence, CLAUSE_QUESTION } from '../../domain/searchLanding.ts';
 
 export function getStaticPaths() {
   return listings.map((l) => ({ params: { slug: l.slug }, props: { l } }));
@@ -31,14 +31,13 @@ const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-1
 const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
 const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
 const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
-const eligEchoesTags = l.tags.length > 0 && eligTidy.length <= 30 && l.tags.every((t) => eligTidy.includes(t));   // 23회차 r1: 짧은 인용이 자격 값(태그)과 같은 말뿐이면 「누구나」가 되풀이되니 숨긴다
-const elig = eligRaw && quoteAddsInfo(eligTidy, l.tags) && !eligEchoesTags ? eligRaw : undefined; // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김
+const elig = eligQuoteShown(l); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
 const tagLinks = l.tags.map((t) => ({ name: t, href: `/t/${tagSlug(t)}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
 const description = searchDescription(l);
-const faq = listingFaq(l).filter((f) => f.q !== CLAUSE_QUESTION.AI_USE || (clausesFound(l) && l.aiUse !== 'UNSTATED')); // §48 AC-222 AI 줄을 안 그리면 구조화 데이터에도 없다 // 화면에 없는 질문은 구조화 데이터에도 없다
+const faq = pageFaq(l, !!elig); // §48 AC-222 AI 줄을 안 그리면 구조화 데이터에도 없다 · 자격 인용을 숨기면 「누가 낼 수 있나요?」도 없다 — 화면에 없는 질문은 구조화 데이터에도 없다
 const dd = l.deadline ? dDay(l.deadline, today) : null;
 const heroTone = dd === null ? '' : closed ? 'closed' : ({ closed: 'closed', urgent: 'soon', warn: 'warn', normal: '' } as const)[badgeTone(dd)]; // §47 AC-219
 // 자격 인용과 같은 문장(말줄임만 다른 경우 포함)은 조항 판독에서 한 번 더 싣지 않는다

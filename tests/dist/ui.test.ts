@@ -46,7 +46,11 @@ describe('SPEC §8 UI 수용기준 — 자동 검사 가능 항목', () => {
     const s = read(pages.detail);
     const card = s.indexOf('class="info-rows"');   // 5회차: 판정 배지 → 정보 행 3줄(마감 날짜 · D-n)
     expect(card).toBeGreaterThan(0);
-    expect(s.slice(card, card + 400)).toMatch(/class="iv">[^<]*(?:D-|마감)/);
+    // 16회차 r1·22회차 r1: 마감 행의 D-n은 목록과 같은 색 규칙의 글자(<span class="dn …">D-n</span>) — 첫 행 값이 날짜 · D-n 이거나 마감 표기
+    // 마감된 공고는 판정 자리가 「마감됐어요」이고 첫 행이 마감 날짜(D-n 없음)
+    const head = s.slice(card, card + 600);
+    if (/class="fit-badge no">마감됐어요</.test(s)) expect(head).toMatch(/class="il">마감<\/span><span class="iv">\d+월 \d+일/);
+    else expect(head).toMatch(/class="iv">[^<]*(?:<span class="dn[^"]*">)?(?:D-|마감)/);
     expect(css(s)).toMatch(/\.bd\{[^}]*border-radius:8px/);
   });
   it('6 /pro는 앱 안내 + 문 1개(SPEC §33, 가격 카드 폐지)', () => {

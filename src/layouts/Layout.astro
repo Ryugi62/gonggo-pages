@@ -151,7 +151,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .chip { display: inline-block; padding: 8px 12px; border-radius: 999px; background: var(--brand-weak); color: var(--brand-text); font-size: 13px; font-weight: 600; text-decoration: none; }
   .chip.gray { background: var(--card); color: var(--sub); }
   .badge { display: inline-block; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; font-weight: 700; margin: 0; }   /* 상세 자격 배지(.fit-badge)와 한 꼴 — 테두리 없음, 색으로만 구분 */
-  .ai-badge { display: inline-block; margin: 12px 0 0; padding: 2px 8px; border-radius: 6px; font-size: 13px; line-height: 20px; font-weight: 700; }   /* 16회차 r1: 상세 AI 배지 = TDS Badge 작은 꼴(높이 24, 테두리 없음, 눌리는 것처럼 안 보이게) */
+  .ai-badge { display: inline-block; margin: 12px 0 0; padding: 0 8px; border-radius: 6px; font-size: 13px; line-height: 24px; font-weight: 700; }   /* 16회차 r1: 상세 AI 배지 = TDS Badge 작은 꼴(높이 24, 테두리 없음, 눌리는 것처럼 안 보이게) */
   .ai-badge.no { background: var(--no-bg); color: var(--no); }
   .ai-badge.ok { background: var(--ok-bg); color: var(--ok); }
   .badge.no { background: var(--no-bg); color: var(--no); }

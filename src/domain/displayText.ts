@@ -57,3 +57,21 @@ export function quoteAddsInfo(quote: string, tags: readonly string[]): boolean {
   if (set.has('누구나') && ANYONE.has(joined)) return false; // 「제한없음」·「제한 없음」·「일반인」 = 칩 「누구나」와 같은 뜻(§44 AC-199)
   return !words.every((w) => set.has(w) || (set.has('누구나') && ANYONE.has(w)));
 }
+
+const ELIG_FILLER = /응모자격|참가자격|지원자격|신청자격|참여자격|응모방법|참가방법|지원방법|참가\s*대상|응모\s*대상|지원\s*대상|자격|대상|가능|참여|참가|지원|신청/g;
+/** 23회차 r1 — 짧은(≤30자) 인용이 칩 낱말·머리표(응모자격·가능…)만이면 칩과 되풀이라 숨긴다. 칩에 없는 말(대한민국 국민 등)이 하나라도 남으면 숨기지 않는다 */
+export function eligEchoesTags(tidy: string, tags: readonly string[]): boolean {
+  if (tags.length === 0 || tidy.length > 30) return false;
+  let rest = cleanDisplay(tidy);
+  for (const t of tags) rest = rest.split(t).join('');
+  rest = rest.replace(ELIG_FILLER, '').replace(/[^\p{L}\p{N}]/gu, '');
+  return rest.length === 0;
+}
+
+/** 상세 「누가 낼 수 있나요?」 인용 한 곳 — 자격 문장(인용 → ELIGIBILITY 조항)이 칩에 없는 말을 담을 때만 돌려준다. 화면·FAQ·시험이 같은 답을 쓴다 */
+export function eligQuoteShown(l: { eligibilityQuote: string | null; clauses: { kind: string; quote: string }[]; tags: readonly string[] }): string | undefined {
+  const raw = eligibilityText(l);
+  if (!raw) return undefined;
+  const tidy = tidyQuote(raw);
+  return quoteAddsInfo(tidy, l.tags) && !eligEchoesTags(tidy, l.tags) ? raw : undefined;
+}
