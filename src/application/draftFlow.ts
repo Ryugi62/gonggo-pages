@@ -1,7 +1,7 @@
 // U4(SPEC-AI초안맛보기 §2·화면명세 §4·§5) — 웹 초안 맛보기: 서버 경로 한 번(5초 시한) → 세 상태(A 초안·B AI 금지·C 실패) 판정, 무료 1개, 구독 이어받기 링크.
 // 화면 글자는 core buildScreenCopy에서만 꺼낸다. 이 파일은 DOM·fetch 구현을 모른다(대역 fetch를 받는다).
 import {
-  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows, toHaeyo,
+  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_READY, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, canOpenFree, encodeContinue, parseAnswers, tossOpenLink, buildPrepFrame, draftAllowed, skeletonRows, toHaeyo,
   type PrepFrame, type Usage, type Listing,
 } from '@gonggokok/core';
 
@@ -221,9 +221,12 @@ export function continueHref(o: { slug: string; answers: unknown; freeUsed: stri
   return enc ? tossOpenLink(enc) : o.fallback;
 }
 
+/** 「 · 」 앞 공백을 줄바꿈 없는 공백으로 — 줄이 꺾여도 둘째 줄이 「· …」로 시작하지 않는다(미니앱·어플과 같은 처리, core 2d27a4d 알림) */
+export const nbspDot = (s: string): string => s.replace(/ · /g, ' · ');
+
 /** B 화면 근거 한 줄 — 「원문: “…”」. 금지 문장은 kit.aiBanQuote, 없으면 공고의 AI 조항 인용(aiUse). 길면 120자에서 자른다 */
 export function banQuoteLine(q: string | null | undefined): string | null {
-  const t = (q ?? '').replace(/\s+/g, ' ').trim();
+  const t = aiBanExcerpt(q);   // 17회차 r1: 휴대폰 2줄에 「AI」 대목이 보이게 core가 AI 대목 머리부터 자른다(원문 부분 문자열만)
   if (!t) return null;
   return `원문: “${t.length > 120 ? `${t.slice(0, 119).trimEnd()}…` : t}”`;
 }

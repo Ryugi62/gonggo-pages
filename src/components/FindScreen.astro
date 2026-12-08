@@ -33,6 +33,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
 <section class="state" id="empty" hidden>
   <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
   <p class="line">{SCREEN_COPY.picks.empty}</p>
+  <p class="sub" id="empty-hint" hidden></p>
 </section>
 <div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 <section class="state" id="err" role="alert" hidden>
@@ -82,7 +83,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
 
 <script>
   import { restoreSteps } from '../application/findRestore.ts';
-  import { FIND_COPY, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { FIND_COPY, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { dDayLabel, formatDate } from '../domain/format.ts';
@@ -140,6 +141,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => { const on = c.dataset.chip === st.chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
     $<HTMLInputElement>('q').value = st.text;
     $('empty').hidden = result.length > 0;
+    const eh = searchEmptyLine(st.text); $('empty-hint').textContent = eh ?? ''; $('empty-hint').hidden = !eh;   // 검색어가 있는 0건엔 해결 한 줄
     $('empty-bar').hidden = result.length > 0;
     const ul = document.createElement('ul'); ul.className = 'rel rows'; ul.dataset.rows = 'find';
     ul.append(...result.slice(0, st.shown).map(rowOf));

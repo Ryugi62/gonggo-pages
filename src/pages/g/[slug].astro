@@ -46,7 +46,7 @@ const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug
 const catSlug = categorySlug(l.category);
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 // 주 버튼 = core picksCta() 하나(준비 틀 화면으로). 원문은 글자 링크(detail.source)로 내렸다. 마감된 공고는 지금 낼 수 있는 공고로.
-const cta = closed ? { href: openCat, label: '지금 낼 수 있는 대회 보기' } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(l.aiUse, DRAFT_ON), below: DRAFT_ON && l.aiUse !== 'FORBIDDEN' ? DRAFT_COPY.draftFreeNotice : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
+const cta = closed ? { href: openCat, label: '지금 낼 수 있는 대회 보기' } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(l.aiUse, DRAFT_ON), below: DRAFT_ON && l.aiUse !== 'FORBIDDEN' ? nbspDot(DRAFT_COPY.draftFreeNotice) : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
 const shownName = titleNameFull(l.name);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull) — 원문 이름은 보조 한 줄
 const path = `/g/${l.slug}/`;
 const site = Astro.site!.href.replace(/\/$/, '');
@@ -66,7 +66,7 @@ const jsonLd = [
   ...(faq.length ? [faqJsonLd(faq)] : []),
 ];
 import { ctaFor, AI_LABEL, DRAFT_COPY, SCREEN_GRAPHIC, titleNameFull } from '@gonggokok/core';
-import { DRAFT_ON } from '../../application/draftFlow.ts';
+import { DRAFT_ON, nbspDot } from '../../application/draftFlow.ts';
 import DetailFit from '../../components/DetailFit.astro';
 import BackLine from '../../components/BackLine.astro';
 import { toCoreListing } from '../../application/startFlow.ts';

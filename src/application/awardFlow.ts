@@ -17,10 +17,12 @@ export function resolveAward(choice: string | null, custom: string): string | nu
 
 interface AwardPick { slug: string; name: string; organizer?: string | null; category: string; deadline: string | null }
 /** 「어느 대회에서 받았나요?」 후보 — 검색어가 없으면 이 기기에서 연 대회(최근순) → 저장한 대회(중복·풀에 없는 것 제외), 있으면 풀 전체에서 core 검색 규칙(matchesQuery)으로 */
-export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30): T[] {
+export function awardCandidates<T extends AwardPick>(pool: readonly T[], opened: readonly string[], saved: readonly string[], query: string, limit = 30, today?: string): T[] {
   const q = query.trim();
-  if (q) return pool.filter((l) => matchesQuery(l.name, q, l.organizer)).slice(0, limit);
-  const bySlug = new Map(pool.map((l) => [l.slug, l] as const));
+  // 17회차 r1: today를 주면 마감이 지난 대회만(수상했다는 맥락 — 아직 마감 전·상시 대회는 후보에서 뺀다)
+  const done = today ? pool.filter((l) => !!l.deadline && l.deadline < today) : pool;
+  if (q) return done.filter((l) => matchesQuery(l.name, q, l.organizer)).slice(0, limit);
+  const bySlug = new Map(done.map((l) => [l.slug, l] as const));
   const order = [...[...opened].reverse(), ...saved];
   const seen = new Set<string>();
   const out: T[] = [];

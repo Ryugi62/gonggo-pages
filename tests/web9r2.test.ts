@@ -10,8 +10,8 @@ const frame = () => src('src/components/StartFrame.astro');
 describe('2 초안 원고는 안내 줄과 다른 블록', () => {
   it('원고 문장은 왼쪽 선이 있는 블록이고 「초안 원고」 라벨이 있다', () => {
     const s = frame();
-    expect(s).toContain("className = 'ms'");
-    expect(s).toMatch(/\.ms \{[^}]*border-left: 3px solid/);
+    expect(s).toContain("'ms ms-sub'");
+    expect(s).not.toMatch(/\.ms \{[^}]*border-left/);   // 17회차 r1: 인용 막대 반복 폐지(보조 글자로 위계)
     expect(s).not.toMatch(/ml\.textContent = DRAFT_BLOCK_LABEL/);   // 14회차 결정 E: 「예시 문장」은 항목 소제목 한 번만 — 블록 머리 라벨 0
   });
 });

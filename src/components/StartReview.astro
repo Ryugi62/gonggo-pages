@@ -184,7 +184,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     const input = $<HTMLInputElement>('pk-input');
     const draw = () => {
       const q = input.value;
-      const items = awardCandidates(pool, opened, saved, q);
+      const items = awardCandidates(pool, opened, saved, q, 30, today);
       const none = !q.trim() && items.length === 0;
       $('pk-empty').hidden = !none;
       $('pk-img').hidden = none;   // 빈 상태엔 큰 트로피 하나만(그래픽 1개) — 제목·검색칸은 남겨 둔다(막다른 버튼 대신 바로 찾아 고른다, 웹 11회차 r1)

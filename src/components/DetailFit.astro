@@ -45,7 +45,7 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
   import { DETAIL_COPY, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
-  import { freeNoticeFor, ctaLabelFor, DRAFT_ON } from '../application/draftFlow.ts';
+  import { freeNoticeFor, ctaLabelFor, nbspDot, DRAFT_ON } from '../application/draftFlow.ts';
   import { parseUsage, kstToday } from '../application/startFlow.ts';
 
   // 무료 초안 예고 — 주 버튼 바로 아래 한 줄. 무료 1개를 아직 안 썼고 AI 금지가 아닐 때만 보인다(쓴 뒤엔 숨김)
@@ -56,7 +56,7 @@ const { line, rows, sourceUrl, slug, data, closed = false } = Astro.props;
       const usage = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7));
       const free = l ? { draft: DRAFT_ON, aiUse: l.aiUse, opened: usage.framesOpened, slug: l.slug } : null;
       const text = free ? freeNoticeFor(free) : null;
-      if (text) { notice.textContent = text; notice.hidden = false; }
+      if (text) { notice.textContent = nbspDot(text); notice.hidden = false; }
       const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
       // 마감된 공고는 dayScript가 글자를 바꾼다 — 그때(data-closed-href가 적용된 뒤)는 건드리지 않는다
       if (free && main && main.getAttribute('href')?.startsWith('/start/frame/')) main.textContent = ctaLabelFor(free);

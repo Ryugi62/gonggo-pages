@@ -81,7 +81,7 @@ describe('6 남은 줄', () => {
     expect(read('src/layouts/Layout.astro')).toContain("document.querySelector('a.brand');if(a&&document.querySelector('.bl'))");
     expect(frame).toContain('sb.hidden = !hasQ');
     expect(frame).toContain('FRAME_BAR_NOTE');
-    expect(picks).toMatch(/\.head \.bd:not\(\.soon\):not\(\.warn\) \{ padding-left: 0/);
+    expect(picks).not.toContain('.head .bd:not(.soon):not(.warn)');   // 17회차 r1: 찾기 목록과 같은 알약 한 꼴로 통일 — 옛 패딩 0 글자 꼴 폐지
   });
 });
 
