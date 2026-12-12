@@ -20,14 +20,15 @@ describe('AC-131 기준일 = 빌드 날', () => {
     expect(badgeState('2026-11-24', '2026-11-24', true).label).toBe('D-day');
     expect(badgeState('2026-11-27', '2026-11-24', false)).toMatchObject({ label: 'D-3', soon: false, tone: 'warn', closed: false }); // §47 AC-219 D-3은 주황
   });
-  it('sitePaths: 열림이 줄어도 모든 주·태그·분류·날짜 경로가 남는다', async () => {
+  it('sitePaths: 날짜 경로는 남고 0건 빈 주는 HTML(allWeeks)만 유지·sitemap 제외(§59)', async () => {
     process.env.GK_TODAY = '2026-11-24';
     const m = await import('../src/adapters/site/data.ts');
     const paths = m.sitePaths();
     expect(paths).toContain(`/digest/${m.generatedAt}/`);
     expect(paths).toContain(`/ai-ok/${m.generatedAt}/`);
     expect(paths).toContain(`/solo/${m.generatedAt}/`);
-    expect(paths).toContain('/w/2026-11-16/'); // 11/22 기준에선 열려 있던 주, 11/24엔 비는 주
+    expect(m.allWeeks).toContain('2026-11-16'); // 11/24엔 비는 주도 HTML 파일은 소멸 0
+    expect(paths).not.toContain('/w/2026-11-16/'); // SPEC §59 AC-59-2 0건 빈 주는 sitemap 제외(Soft 404 방지)
     expect(m.listings.every((l) => l.rolling || l.deadline! >= '2026-11-24')).toBe(true);
   }, 60_000);   // core listRows는 공고 수²로 느리다(1,933건 약 6초) — 수입 시간이 시험 안에 든다
 });

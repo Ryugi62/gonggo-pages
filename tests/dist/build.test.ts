@@ -7,6 +7,7 @@ import { searchTitle, listingFaq, pageFaq, CLAUSE_QUESTION } from '../../src/dom
 import { eligQuoteShown } from '../../src/domain/displayText.ts';
 import { leadSummary } from '../../src/domain/aiCitation.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
+import { isGoogleIndexableListing } from '../../src/domain/googleIndex.ts';
 import { applyAiBan } from '@gonggokok/core';
 
 // 빌드 산출물 검사 (npm run build 뒤 실행)
@@ -55,28 +56,31 @@ describe('AC-10 상세 페이지', () => {
 describe('AC-11 sitemap', () => {
   const xml = readFileSync('dist/sitemap.xml', 'utf8');
   const urls = xml.match(/<loc>[^<]+<\/loc>/g) ?? [];
-  it('URL 수 = HTML 수 - 404, ≥ 400', () => {
+  it('URL 수 = HTML 수 - 404 - 지난 날짜 - googlebot noindex 쪽, ≥ 400', () => {
     // SPEC §38 AC-168 — 지난 날짜 쪽(3경로 × 날짜)은 canonical이 새 날짜라 사이트맵에 싣지 않는다
     const kept = (JSON.parse(readFileSync('data/digest-dates.json', 'utf8')) as string[]).length * 3;
-    // SPEC §53 AC-269 — 마감 상세(googlebot noindex)는 sitemap 밖
-    const closedDetail = detail.filter((f) => /^dist\/g\/[^/]+\/index\.html$/.test(f) && readFileSync(f, 'utf8').includes('<meta name="googlebot" content="noindex, follow"'));
-    expect(urls.length).toBe(sitePages.length - 1 - kept - closedDetail.length);
+    // SPEC §53·§59 — 마감/빈약 상세 및 0건 빈 주간(googlebot noindex)은 sitemap 밖
+    const googleExcluded = sitePages.filter((f) => readFileSync(f, 'utf8').includes('<meta name="googlebot" content="noindex, follow"'));
+    expect(urls.length).toBe(sitePages.length - 1 - kept - googleExcluded.length);
     expect(urls.length).toBeGreaterThanOrEqual(400);
   });
-  it('§53 AC-268 마감 상세만 googlebot noindex, robots noindex 0, sitemap에 없음', () => {
+  it('§53·§59 마감·빈약 상세만 googlebot noindex, robots noindex 0, sitemap 일치', () => {
     const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+    const prepRaw = JSON.parse(readFileSync('data/prep.json', 'utf8'));
+    const prepSlugs = new Set(Object.keys(prepRaw.items ?? prepRaw));
     const loc = new Set(urls.map((u) => new URL(u.replace(/<\/?loc>/g, '')).pathname));
-    let nClosed = 0, nOpen = 0;
-    for (const l of data.listings as { slug: string; deadline?: string }[]) {
-      if (!l.deadline || l.deadline === today) continue; // 오늘 마감은 시각에 따라 갈려 건너뜀
+    let nExcluded = 0, nIndexed = 0;
+    for (const l of data.listings) {
+      if (l.deadline === today) continue; // 오늘 마감은 시각에 따라 갈려 건너뜀
       const page = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
       const g = page.includes('<meta name="googlebot" content="noindex, follow"');
       expect(page, l.slug).not.toContain('<meta name="robots" content="noindex"');
-      if (l.deadline < today) { nClosed++; expect(g, l.slug).toBe(true); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(false); }
-      else { nOpen++; expect(g, l.slug).toBe(false); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(true); }
+      const ok = isGoogleIndexableListing(l, today, undefined, prepSlugs);
+      if (!ok) { nExcluded++; expect(g, l.slug).toBe(true); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(false); }
+      else { nIndexed++; expect(g, l.slug).toBe(false); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(true); }
     }
-    expect(nClosed).toBeGreaterThan(0);
-    expect(nOpen).toBeGreaterThan(0);
+    expect(nExcluded).toBeGreaterThan(0);
+    expect(nIndexed).toBeGreaterThan(0);
   });
   it('sitemap의 모든 경로에 HTML이 있다', () => {
     for (const u of urls) {

@@ -19,6 +19,8 @@ import { isOpen } from '../../domain/freshness.ts';
 import { dedupeSameTitle } from '../../domain/topic.ts';
 import { listRows, applyAiBan } from '@gonggokok/core';
 import kitFile from '../../../data/kit.json';
+import prepFile from '../../../data/prep.json';
+import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { withoutAnyoneForYouth } from '../../application/listClean.ts';
 
 /** 정리 기준일(글자·/digest/ /ai-ok/ /solo/ 경로) — 열림·D-n 판정은 today(빌드 날, SPEC §34 AC-131) */
@@ -50,6 +52,8 @@ export const collections = clauseCollections(listings);
 export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, '') });
 export const feedUrl = (slug: string) => `${FEED_ORIGIN.replace(/\/$/, '')}/cal/${slug}.ics`;
 export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === slug);
+/** SPEC §59 — 준비 틀(심사 기준·제출물) 데이터가 존재하는 공고 슬러그 집합 */
+export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as { items?: Record<string, unknown> }).items ?? prepFile));
 
 export function sitePaths(): string[] {
   return [
@@ -66,10 +70,10 @@ export function sitePaths(): string[] {
     `/ai-ok/${generatedAt}/`,
     `/solo/${generatedAt}/`,
     ...COLLECTION_PATHS,
-    ...allCategories.map((c) => `/c/${c.slug}/`),
-    ...allTags.map((t) => `/t/${t.slug}/`),
-    ...allWeeks.map((w) => `/w/${w}/`),
+    ...categories.map((c) => `/c/${c.slug}/`),
+    ...tags.map((t) => `/t/${t.slug}/`),
+    ...weeks.map((w) => `/w/${w}/`), // SPEC §59 AC-59-2 0건 빈 주간(/w/) 제외(Soft 404 방지)
     ...(index.rolling.length ? ['/rolling/'] : []),
-    ...allListings.filter((l) => !l.deadline || isOpen(l, today, nowHM)).map((l) => `/g/${l.slug}/`), // SPEC §53 AC-269 마감 상세는 sitemap 밖(파일은 남김)
+    ...allListings.filter((l) => isGoogleIndexableListing(l, today, nowHM, prepSlugs)).map((l) => `/g/${l.slug}/`), // SPEC §53·§59 마감·빈약 상세는 sitemap 밖(파일·네이버 유지)
   ];
 }
