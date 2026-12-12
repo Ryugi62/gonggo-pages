@@ -282,6 +282,83 @@ export function countAppCardBySurface(text: string, o: CountOptions): Partial<Re
   return r;
 }
 
+export interface BridgeIntentStats {
+  total: number;
+  byDevice: { mobile: number; pc: number };
+  byPage: Partial<Record<Surface, number>>;
+  byAction: { cta_click: number; qr_open: number };
+  excluded: { operator: number; test: number };
+}
+
+/** SPEC §58 — 브리지(/intent/app-card) 디바이스·면·행동별 집계. §57 운영자 IP·gk_test 세션 제외 일관 적용. */
+export function countBridgeIntents(text: string, o: CountOptions): BridgeIntentStats {
+  const ops = operatorsOf(o);
+  const MOBILE = /iPhone|iPad|iPod|Android|Mobile/i;
+  const VALID_PAGE = new Set<Surface>(['detail', 'read', 'home', 'pro', 'other', 'none']);
+  type Row = { key: string; device: 'mobile' | 'pc'; page: Surface; action: 'cta_click' | 'qr_open'; op: boolean };
+  const rows: Row[] = [];
+  const tested = new Set<string>();
+  const opSeen = new Set<string>();
+
+  for (const line of text.split('\n')) {
+    const m = APP_CARD.exec(line.trim());
+    if (!m) continue;
+    const [, t, xff, path, status, ref, ua] = m;
+    const at = new Date(t);
+    if (Number.isNaN(at.getTime())) continue;
+    const day = kstDay(at);
+    const ip = firstIp(xff);
+    if (status !== '204' || day < o.since || !isHumanUserAgent(ua)) continue;
+    const key = `${ip}|${ua}|${day}`;
+    const isOp = matchOperatorCode(ip, ops) !== null;
+    if (isOp) {
+      opSeen.add(key);
+      continue;
+    }
+    if (hasTestMark({ uri: path, referer: ref })) tested.add(key);
+
+    const qs = path.includes('?') ? new URLSearchParams(path.slice(path.indexOf('?') + 1)) : new URLSearchParams();
+    const rawDev = qs.get('device');
+    const device: 'mobile' | 'pc' = rawDev === 'mobile' || rawDev === 'pc' ? rawDev : (MOBILE.test(ua) ? 'mobile' : 'pc');
+    const rawPage = qs.get('page') as Surface | null;
+    const page: Surface = rawPage && VALID_PAGE.has(rawPage) ? rawPage : surfaceOf(ref);
+    const rawAction = qs.get('action');
+    const action: 'cta_click' | 'qr_open' = rawAction === 'qr_open' ? 'qr_open' : 'cta_click';
+    rows.push({ key, device, page, action, op: false });
+  }
+
+  const seenTotal = new Set<string>();
+  const seenDev = new Set<string>();
+  const seenPage = new Set<string>();
+  const seenAction = new Set<string>();
+  const excludedTest = new Set<string>();
+
+  const out: BridgeIntentStats = {
+    total: 0,
+    byDevice: { mobile: 0, pc: 0 },
+    byPage: {},
+    byAction: { cta_click: 0, qr_open: 0 },
+    excluded: { operator: opSeen.size, test: 0 },
+  };
+
+  for (const r of rows) {
+    if (tested.has(r.key)) {
+      excludedTest.add(r.key);
+      continue;
+    }
+    seenTotal.add(r.key);
+    const dk = `${r.key}|${r.device}`;
+    if (!seenDev.has(dk)) { seenDev.add(dk); out.byDevice[r.device]++; }
+    const pk = `${r.key}|${r.page}`;
+    if (!seenPage.has(pk)) { seenPage.add(pk); out.byPage[r.page] = (out.byPage[r.page] ?? 0) + 1; }
+    const ak = `${r.key}|${r.action}`;
+    if (!seenAction.has(ak)) { seenAction.add(ak); out.byAction[r.action]++; }
+  }
+  out.total = seenTotal.size;
+  out.excluded.test = excludedTest.size;
+  return out;
+}
+
 const PORTFOLIO_INTENT = /^(\S+) (.+?) "GET (\/intent\/portfolio\/(school|university|career)\/(entry|result|save|template|share|share-open|source|listing|toss)) HTTP\/[\d.]+" 204 "([^"]*)" "([^"]*)"$/;
 
 /** 포트폴리오 실험의 모바일 이벤트. 같은 기기·날짜의 반복 요청은 한 건으로 집계한다. */

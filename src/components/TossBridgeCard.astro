@@ -1,0 +1,153 @@
+---
+// SPEC §58 — 상세 첫 화면 웹→토스 전환 브리지 미끼 카드 + PC 로컬 SVG QR 모달
+import type { Category } from '../domain/category.ts';
+import type { ReadCard } from '../domain/readCard.ts';
+import { buildBridgePreview } from '../domain/bridge.ts';
+import { bridgeDestinationFor } from '../adapters/site/bridgeConfig.ts';
+
+interface Props {
+  slug: string;
+  name: string;
+  category: Category;
+  aiUse?: string;
+  readCard: ReadCard | null;
+}
+
+const { slug, name, category, aiUse, readCard } = Astro.props;
+const preview = buildBridgePreview({ category, name, aiUse, readCard });
+const dest = bridgeDestinationFor(slug);
+---
+<section class="bridge-card" data-bridge-card aria-labelledby="bridge-h">
+  <h2 class="bridge-h" id="bridge-h">{preview.headline}</h2>
+  <ul class="bridge-points">
+    {preview.points.map((pt) => <li>{pt}</li>)}
+  </ul>
+  <div class="bridge-preview">
+    <p class="bridge-preview-k">{preview.draftHeading}</p>
+    <p class="bridge-line open">{preview.unlockedOutline}</p>
+    <div class="bridge-locked" aria-hidden="true">
+      {preview.lockedOutlines.map((ln) => <p class="bridge-line blur">{ln}</p>)}
+    </div>
+    <p class="bridge-lock-hint">{preview.lockHint}</p>
+  </div>
+  <button
+    type="button"
+    class="bridge-cta"
+    data-bridge-cta
+    data-bridge-page="detail"
+    data-bridge-slug={slug}
+    data-bridge-href={dest.mobileUrl}
+    data-bridge-qr={dest.pcQrUrl}
+    data-bridge-mode={dest.mode}
+  >{dest.ctaLabelMobile}</button>
+</section>
+
+<div class="bridge-backdrop" id="bridge-qr-modal" role="dialog" aria-modal="true" aria-labelledby="bridge-qr-title" hidden>
+  <div class="bridge-sheet">
+    <div class="bridge-sheet-head">
+      <button type="button" class="bridge-close" data-bridge-close>{dest.qrCloseLabel}</button>
+      <h2 class="bridge-sheet-title" id="bridge-qr-title">{dest.qrTitle}</h2>
+    </div>
+    <p class="bridge-sheet-desc">{dest.qrDesc}</p>
+    <div class="bridge-qr-box" id="bridge-qr-svg" aria-label="토스 앱 열기 QR코드"></div>
+  </div>
+</div>
+
+<style is:global>
+  .bridge-card { margin-top: 20px; padding: 20px; border-radius: 16px; background: var(--card); }
+  .bridge-h { margin: 0 0 12px; font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--text); }
+  .bridge-points { margin: 0; padding: 0 0 0 20px; color: var(--sub); font-size: 14px; line-height: 1.55; display: grid; gap: 4px; }
+  .bridge-preview { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .bridge-preview-k { margin: 0 0 8px; font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--brand-text); }
+  .bridge-line { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+  .bridge-line.open { margin-top: 0; font-weight: 600; }
+  .bridge-locked { margin-top: 4px; }
+  .bridge-line.blur { color: var(--muted); filter: blur(4px); user-select: none; }
+  .bridge-lock-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .bridge-cta { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 52px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--btn); color: var(--on-brand); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+  .bridge-cta:active { transform: scale(0.98); }
+  @media (hover: hover) { .bridge-cta:hover { filter: brightness(0.92); } }
+
+  .bridge-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: color-mix(in srgb, var(--text) 48%, transparent); }
+  .bridge-backdrop[hidden] { display: none; }
+  .bridge-sheet { width: 100%; max-width: 360px; padding: 20px; border-radius: 20px; background: var(--bg); border: 1px solid var(--line); text-align: center; }
+  .bridge-sheet-head { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 12px; }
+  .bridge-close { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .bridge-close:active { transform: scale(0.98); }
+  .bridge-sheet-title { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--text); text-align: left; }
+  .bridge-sheet-desc { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: var(--sub); text-align: left; }
+  .bridge-qr-box { width: 200px; height: 200px; margin: 0 auto; padding: 12px; border-radius: 16px; background: var(--on-brand); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+  .bridge-qr-box svg { width: 100%; height: 100%; display: block; }
+</style>
+
+<script>
+  import { detectBridgeDevice, buildBridgeIntentPath, type BridgeAction, type BridgePage } from '../domain/bridge.ts';
+  import { qrSvg } from '../application/qrSvg.ts';
+
+  const modal = document.getElementById('bridge-qr-modal');
+  const qrBox = document.getElementById('bridge-qr-svg');
+  const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-bridge-close]');
+
+  const isTestSession = () =>
+    /[?&]gk_test=(?:1|true)(?:&|$)/i.test(location.search) ||
+    /(?:^|;\s*)gk_test=(?:1|true)(?:;|$)/i.test(document.cookie);
+
+  const sendBridgeIntent = (action: BridgeAction, page: BridgePage, slug: string) => {
+    const device = detectBridgeDevice(navigator.userAgent);
+    const path = buildBridgeIntentPath({ action, device, page, slug, test: isTestSession() });
+    try {
+      if (typeof (window as any).va === 'function') {
+        (window as any).va('pageview', { route: '/intent/app-card', path });
+      } else {
+        void fetch(path, { method: 'GET', keepalive: true, credentials: 'omit' });
+      }
+    } catch { /* 계측 실패가 이동을 막지 않는다 */ }
+  };
+
+  const closeModal = () => {
+    if (modal) modal.hidden = true;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-bridge-cta]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const href = btn.dataset.bridgeHref || '';
+      const qrUrl = btn.dataset.bridgeQr || href;
+      const mode = btn.dataset.bridgeMode || 'toss_app';
+      const slug = btn.dataset.bridgeSlug || '';
+      const page = (btn.dataset.bridgePage as BridgePage) || 'detail';
+      const device = detectBridgeDevice(navigator.userAgent);
+
+      if (mode === 'web_checkout') {
+        sendBridgeIntent('cta_click', page, slug);
+        if (href) location.href = href;
+        return;
+      }
+
+      if (device === 'mobile') {
+        sendBridgeIntent('cta_click', page, slug);
+        if (href) {
+          const opened = window.open(href, '_blank', 'noopener');
+          if (!opened) location.href = href;
+        }
+        return;
+      }
+
+      sendBridgeIntent('qr_open', page, slug);
+      if (qrBox && !qrBox.innerHTML && qrUrl) {
+        qrBox.innerHTML = qrSvg(qrUrl);
+      }
+      if (modal) {
+        modal.hidden = false;
+        closeBtn?.focus();
+      }
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+</script>

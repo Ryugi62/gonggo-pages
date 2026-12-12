@@ -765,3 +765,46 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **비목표**: nginx `intent.log` 포맷 변경(서버 재배포 없이 기존 로그와 100% 호환), 과거 미등록 카페/모바일 IP 소급 추정.
 **되돌리는 법**: `git revert` 및 `privacy.local.json` 삭제.
 **변경 이력**: v1.37 2026-12-12 §57 추가.
+
+## §58 웹→토스 전환 브리지 — 상세 첫 화면 미끼 카드 + 모바일/PC 분기 + 계측 (2026-12-12)
+**목적**: 12/12 현황 진단 기준 웹 대회 상세(`/g/<slug>/`) 착지 59명(전체의 54%) 중 준비 흐름 진입 0명, 최근 5일 웹→앱 클릭 0건(누적 0.3%)으로 유입 문(웹)과 결제 문(토스 미니앱)이 단절되어 있다. 상세 첫 화면(공고 제목·마감·정보 행 바로 아래)에 「핵심 평가/준비 포인트 요약 + AI 기획서 초안 미리보기(일부 잠금)」 미끼 카드와 주 CTA 버튼을 두고, 모바일은 토스 앱 원클릭 이동(이어받기 경로 우선), PC는 로컬 SVG QR코드 모달로 분기해 이탈을 막는다. 12/27 피벗 시 웹 직접 결제로 즉시 교체할 수 있게 목적지 설정을 도메인/어댑터 한 곳으로 분리한다.
+**유비쿼터스 언어(`src/domain/bridge.ts`)**:
+- `BridgeTargetMode`: `'toss_app' | 'web_checkout'` (단일 전환 설정: `src/adapters/site/bridgeConfig.ts` `BRIDGE_TARGET_MODE`)
+- `BridgeDevice`: `'mobile' | 'pc'`
+- `BridgePage`: `'detail' | 'home' | 'read' | 'pro' | 'other'`
+- `BridgeAction`: `'cta_click' | 'qr_open'`
+- `BridgePreview`: 상세 첫 화면 미끼 카드 모델(`headline`, `points`, `draftHeading`, `unlockedOutline`, `lockedOutlines`, `lockHint`)
+- `BridgeDestination`: 목적지 어댑터 결과(`mode`, `mobileUrl`, `pcQrUrl`, `ctaLabelMobile`, `ctaLabelPc`, `qrTitle`, `qrDesc`, `qrCloseLabel`)
+**숫자 성공 조건**:
+- (빌드·시험) 열린 상세(`/g/<slug>/`) 100%에 미끼 카드·잠금 미리보기·CTA 버튼·로컬 SVG QR 모달 존재, 가격 숫자 0건, 외부 CDN 의존 0건, 기존 `npm test` 및 `npm run test:dist` 회귀 0건.
+- (계측) 모바일 CTA 클릭(`action=cta_click&device=mobile&page=detail|home`) 및 PC QR 열림(`action=qr_open&device=pc&page=detail`)이 `/intent/app-card`로 기록되고 `scripts/visits.ts` 집계에 `device`·`page`·`action`별로 출력된다(§57 운영자 IP·`gk_test=1` 제외 규칙 일관 적용, 고객 집계 오염 0건).
+- (결과, 외부 대기) 배포 후 7일간 웹→앱 클릭률(CTR) ≥ 3%.
+**인수 조건 (Given/When/Then)**:
+- AC-58-1: Given 열린 공고 상세(`/g/<slug>/`) When 페이지를 렌더링하면 Then 제목·마감 정보 행 바로 아래(첫 화면)에 미끼 카드(`data-bridge-card`)가 보이고, 핵심 평가/준비 포인트 2~3줄·AI 기획서 초안 미리보기(1번 항목 공개 + 2~3번 항목 잠금/블러)·CTA 버튼(「토스에서 전체 초안 무료 1회 받기」)이 존재하며 가격 숫자(원·4,895·9,900 등)는 0건이다.
+- AC-58-2: Given 마감된 공고 상세 When 페이지를 렌더링하면 Then 미끼 카드는 표시하지 않는다(기존 「지금 낼 수 있는 비슷한 대회」 유지).
+- AC-58-3: Given 모바일 UA(`iPhone`/`Android`) When 미끼 카드 CTA를 클릭하면 Then `/intent/app-card?action=cta_click&device=mobile&page=detail&slug=<slug>` 비콘을 보내고 토스 링크(앱 준비 틀/상세 이어받기 링크 우선, 없으면 `https://minion.toss.im/L5iKJAEk`)로 이동한다.
+- AC-58-4: Given PC UA When 미끼 카드 CTA를 클릭하면 Then 깨지는 딥링크 이동 대신 로컬 생성 SVG가 담긴 QR코드 모달(`#bridge-qr-modal`, 안내 「폰 카메라로 찍으면 토스 앱에서 이 공고 AI 초안 1회 무료 생성」, 왼쪽 「닫기」 버튼)이 열리고 `/intent/app-card?action=qr_open&device=pc&page=detail&slug=<slug>` 비콘을 보낸다.
+- AC-58-5: Given `BRIDGE_TARGET_MODE`를 `'web_checkout'`으로 바꿀 때 When `resolveBridgeDestination`을 호출하면 Then 토스 링크 대신 웹 결제 경로로 목적지가 전환된다(12/27 피벗 대비 1곳 교체).
+- AC-58-6: Given `/intent/app-card` 로그에 `device=mobile|pc`, `page=detail|home`, `action=cta_click|qr_open`과 운영자 IP·`gk_test=1` 표식이 섞여 있을 때 When `countBridgeIntents`와 `scripts/visits.ts`를 실행하면 Then 운영자 IP와 `gk_test=1` 세션은 고객 집계에서 제외되고 `device`·`page`·`action`별 고객 건수만 집계된다.
+**UI 수용기준 (토스 디자인 원칙)**:
+- 색은 core `cssVariables` 토큰만 사용(소스 hex 0), 간격은 4/8배수, 글자 ≥13px, 버튼·닫기 터치 목표 ≥44px(CTA 52px), 대화상자 왼쪽 「닫기」, 외부 폰트·CDN 0.
+**비목표**: 웹 직접 결제(PG) 구현(12/27 피벗 판정 후), 가격 숫자 노출(11/24 결정 유지), SEO 사이트맵·메타 구조 변경.
+**되돌리는 법**: `git revert` 후 `npm run deploy:aws`.
+**변경 이력**: v1.38 2026-12-12 §58 추가.
+
+## §59 구글 색인 품질 집중 2차 — 빈 주간·빈약 상세 사이트맵 및 구글 색인 제외 (2026-12-12)
+**목적**: 12/12 실측(GSC `sc-domain:oaksoo.com`·`https://gonggo.oaksoo.com/` 및 라이브 HTTP·Caddy 로그) 결과 직접 조치 0·보안 문제 0·실제 URL 테스트 가능 상태이나, 대표 URL(`/`, `/c/contest/`, `/week/`, `/g/logical-5f6c81ae/`)이 「크롤링됨 - 현재 색인이 생성되지 않음」(마지막 크롤링 12/03), 사이트맵 필터 미생성 2,988건(발견됨 2,217 · 크롤링됨 771), `site:gonggo.oaksoo.com` 0건, 최근 20시간 실제 Googlebot 검색 크롤링 0건이다. 라이브 `sitemap.xml`(1,994 URL, `lastmod 2026-12-08`)에 ① 0건 빈 `/w/` 주간 페이지 10건(Soft 404 후보) ② 12/08~12/11 기마감 공고 258건 ③ 고유 본문이 없는 빈약 열린 상세(`/g/`) 534건(자격 인용·조항·상금·준비 틀 모두 없음)이 섞여 구글 크롤링 예산과 사이트 품질 신호를 희석한다. 네이버 노출은 유지하면서 구글 색인 대상을 **비어 있지 않은 허브 + 고유 본문이 있는 열린 상세**로 좁힌다.
+**유비쿼터스 언어(`src/domain/googleIndex.ts`)**:
+- `isGoogleIndexableListing(l, today, nowHM?, prepSlugs?)`: 열려 있고 고유 본문(`eligibilityQuote`·`clauses`·`prize`·`prepSlugs` 중 하나 이상)이 있는 공고인지 판정하는 순수 함수.
+- `isGoogleIndexableWeek(itemCount)`: 열린 공고가 1건 이상인 주간 목록인지 판정하는 순수 함수.
+**숫자 성공 조건**:
+- (빌드·시험) `sitemap.xml`에 0건 빈 `/w/`·`/c/`·`/t/` 0건, 마감 상세 0건, 빈약 열린 상세 0건 · 제외된 `/w/`·`/g/` HTML 파일은 404 방지 및 네이버 유지를 위해 그대로 생성하되 `<meta name="googlebot" content="noindex, follow">`만 부여(`<meta name="robots" content="noindex">` 0).
+- (배포·GSC) 라이브 `sitemap.xml` 갱신 및 GSC 사이트맵 재제출·핵심 URL 색인 생성 요청 완료.
+- (결과, 외부 대기) 2026-12-17 재측 시 `site:gonggo.oaksoo.com` ≥ 1 또는 GSC `gonggo.oaksoo.com` 노출 > 0.
+**인수 조건 (Given/When/Then)**:
+- AC-59-1: Given `isGoogleIndexableListing(l, today, nowHM, prepSlugs)` When 공고가 열려 있고 `eligibilityQuote`·`clauses`·`prize`·`prepSlugs` 중 하나 이상을 가지면 Then `true`, 마감됐거나 네 항목이 모두 비어 있으면 Then `false`.
+- AC-59-2: Given `sitePaths()` When 사이트맵 경로를 생성하면 Then `/w/`·`/c/`·`/t/`는 열린 공고가 1건 이상인 경로만 포함하고, `/g/<slug>/`는 `isGoogleIndexableListing`이 `true`인 공고만 포함한다.
+- AC-59-3: Given 0건 `/w/<week>/` 또는 `isGoogleIndexableListing === false`인 `/g/<slug>/` When HTML을 빌드하면 Then `<meta name="googlebot" content="noindex, follow">` 1줄을 포함하고 `<meta name="robots" content="noindex">`는 0줄이다. HTML 파일은 그대로 생성한다.
+**비목표**: 화면 UI·레이아웃 변경(0), 네이버 검색 메타 변경(0), 410 처리.
+**되돌리는 법**: `git revert` 후 재배포.
+**변경 이력**: v1.39 2026-12-12 §59 추가.
