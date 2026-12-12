@@ -1,10 +1,35 @@
-// 사람 방문 집계(SPEC §15 Q5) — 순수 함수. 로그 원문(텍스트) → 숫자. 읽기(SSH)는 scripts/visits.ts.
+// 사람 방문 집계(SPEC §15 Q5 · §57) — 순수 함수. 로그 원문(텍스트) → 숫자. 읽기(SSH)는 scripts/visits.ts.
 import { isHumanUserAgent, SCANNER_PATH } from '../domain/visitor.ts';
+import {
+  TEST_QUERY_RE,
+  hasTestMark,
+  matchOperatorCode,
+  parseOperatorRegistry,
+  type OperatorEntry,
+} from '../domain/traffic.ts';
 
-export interface CountOptions { since: string; selfIps: string[]; host?: string; origin?: string }
+export interface CountOptions {
+  since: string;
+  selfIps: string[];
+  operators?: OperatorEntry[];
+  host?: string;
+  origin?: string;
+}
+
+export const TEST_MARK = TEST_QUERY_RE;
 
 const kstDay = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(d);
 const firstIp = (xff: string) => xff.split(',')[0].trim();
+const operatorsOf = (o: CountOptions): OperatorEntry[] =>
+  parseOperatorRegistry({ operatorIps: o.operators, selfIps: o.selfIps });
+
+const headerValue = (h: Record<string, string[] | undefined>, name: string): string => {
+  const target = name.toLowerCase();
+  for (const [k, v] of Object.entries(h)) {
+    if (k.toLowerCase() === target && Array.isArray(v) && v.length > 0) return v.join('; ');
+  }
+  return '';
+};
 
 // nginx intent 형식: $time_iso8601 $http_x_forwarded_for "$request" $status "$http_referer" "$http_user_agent"
 const INTENT = /^(\S+) (.+?) "GET (\/intent\/pro\/(view|price|request)\/(H1|H2)) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
@@ -20,35 +45,56 @@ function fromOf(ref: string): string {
 /** /pro 사람 방문 — 페이지가 쏜 비콘(Referer = 정식 주소 /pro/)만, 같은 (IP, UA, KST 날짜)는 1명 */
 export function countProVisits(text: string, o: CountOptions): ProVisits {
   const origin = (o.origin ?? 'https://gonggo.oaksoo.com').replace(/\/$/, '');
-  const self = new Set(o.selfIps);
-  const seen = { view: new Set<string>(), price: new Set<string>(), request: new Set<string>() };
-  const r: ProVisits = { view: 0, price: 0, request: 0, byArm: { H1: 0, H2: 0 }, byDay: {}, byFrom: {} };
+  const ops = operatorsOf(o);
+  const rows: Array<{ key: string; step: 'view' | 'price' | 'request'; arm: 'H1' | 'H2'; day: string; ref: string }> = [];
+  const tested = new Set<string>();
   for (const line of text.split('\n')) {
     const m = INTENT.exec(line.trim());
     if (!m) continue;
-    const [, t, xff, , step, arm, status, ref, ua] = m;
+    const [, t, xff, path, step, arm, status, ref, ua] = m;
     const at = new Date(t);
     if (Number.isNaN(at.getTime())) continue;
     const day = kstDay(at);
     const ip = firstIp(xff);
-    if (status !== '204' || day < o.since || self.has(ip) || !isHumanUserAgent(ua)) continue;
+    if (status !== '204' || day < o.since || matchOperatorCode(ip, ops) !== null || !isHumanUserAgent(ua)) continue;
     if (!ref.startsWith(`${origin}/pro/`)) continue;
     const key = `${ip}|${ua}|${day}`;
-    const s = seen[step as keyof typeof seen];
-    if (s.has(key)) continue;
-    s.add(key);
-    r[step as 'view' | 'price' | 'request']++;
-    if (step === 'view') {
-      r.byArm[arm as 'H1' | 'H2']++;
-      r.byDay[day] = (r.byDay[day] ?? 0) + 1;
-      const f = fromOf(ref);
+    if (hasTestMark({ uri: path, referer: ref })) tested.add(key);
+    rows.push({ key, step: step as 'view' | 'price' | 'request', arm: arm as 'H1' | 'H2', day, ref });
+  }
+  const seen = { view: new Set<string>(), price: new Set<string>(), request: new Set<string>() };
+  const r: ProVisits = { view: 0, price: 0, request: 0, byArm: { H1: 0, H2: 0 }, byDay: {}, byFrom: {} };
+  for (const row of rows) {
+    if (tested.has(row.key)) continue;
+    const s = seen[row.step];
+    if (s.has(row.key)) continue;
+    s.add(row.key);
+    r[row.step]++;
+    if (row.step === 'view') {
+      r.byArm[row.arm]++;
+      r.byDay[row.day] = (r.byDay[row.day] ?? 0) + 1;
+      const f = fromOf(row.ref);
       r.byFrom[f] = (r.byFrom[f] ?? 0) + 1;
     }
   }
   return r;
 }
 
-export interface Landings { visitors: number; pageviews: number; mobileDetailViews: number; bySource: Record<string, number>; byDay: Record<string, number>; pages: Record<string, number> }
+export interface ExcludedLandings {
+  operator: number;
+  test: number;
+  operatorByCode: Record<string, number>;
+}
+
+export interface Landings {
+  visitors: number;
+  pageviews: number;
+  mobileDetailViews: number;
+  bySource: Record<string, number>;
+  byDay: Record<string, number>;
+  pages: Record<string, number>;
+  excluded: ExcludedLandings;
+}
 
 const SOURCES: [string, RegExp][] = [
   ['google', /(^|\.)google\./],
@@ -72,15 +118,16 @@ function sourceOf(uri: string, ref: string, host: string): string | null {
 const HTML_PATH = /^\/[^.?]*(?:\.html)?(?:\?.*)?$/;
 const MAX_PAGES_PER_DAY = 30;
 
-/** 무료 페이지 사람 착지(엣지 caddy JSON 로그) — 유입원은 그 사람의 첫 외부 착지 기준 */
+/** 무료 페이지 사람 착지(엣지 caddy JSON 로그) — 유입원은 그 사람의 첫 외부 착지 기준. 운영자·시험 세션은 excluded에 분리. */
 export function countLandings(text: string, o: CountOptions): Landings {
   const host = o.host ?? 'gonggo.oaksoo.com';
-  const self = new Set(o.selfIps);
-  type Row = { ip: string; ua: string; day: string; uri: string; ref: string; ts: number };
+  const ops = operatorsOf(o);
+  type Row = { ip: string; ua: string; day: string; uri: string; ref: string; ts: number; opCode: string | null };
   const MOBILE = /iPhone|iPad|iPod|Android/;
   const rows: Row[] = [];
   const scanners = new Set<string>();
   const perDay = new Map<string, number>();
+  const tested = new Set<string>();
   for (const line of text.split('\n')) {
     if (!line.trim()) continue;
     let d: any;
@@ -93,22 +140,55 @@ export function countLandings(text: string, o: CountOptions): Landings {
     if (q.host !== host || q.method !== 'GET' || d.status !== 200 || !HTML_PATH.test(uri) || uri.startsWith('/intent/') || uri.startsWith('/api/')) continue;
     const day = kstDay(new Date(d.ts * 1000));
     const ua = h['User-Agent']?.[0] ?? '';
-    if (day < o.since || self.has(ip) || !isHumanUserAgent(ua)) continue;
+    if (day < o.since || !isHumanUserAgent(ua)) continue;
     // 적격 방문 = 한국어 브라우저(타깃 = 국내 창업자). 10/6~8 실측: en-US 「navigate」 단발 방문은 데이터센터 IP 순회였다
     if (!/(^|,)\s*ko\b/i.test(h['Accept-Language']?.[0] ?? '') || h['Sec-Fetch-Mode']?.[0] !== 'navigate') continue;
-    const k = `${ip}|${day}`;
-    perDay.set(k, (perDay.get(k) ?? 0) + 1);
-    rows.push({ ip, ua, day, uri, ref: h['Referer']?.[0] ?? '', ts: d.ts });
+    const ref = h['Referer']?.[0] ?? '';
+    const cookie = headerValue(h, 'cookie');
+    const gkHeader = headerValue(h, 'x-gk-test');
+    const opCode = matchOperatorCode(ip, ops);
+    const vKey = `${ip}|${ua}|${day}`;
+    if (hasTestMark({ uri, referer: ref, cookie, header: gkHeader })) tested.add(vKey);
+    if (!opCode) {
+      const k = `${ip}|${day}`;
+      perDay.set(k, (perDay.get(k) ?? 0) + 1);
+    }
+    rows.push({ ip, ua, day, uri, ref, ts: d.ts, opCode });
   }
-  const r: Landings = { visitors: 0, pageviews: 0, mobileDetailViews: 0, bySource: {}, byDay: {}, pages: {} };
+  const r: Landings = {
+    visitors: 0,
+    pageviews: 0,
+    mobileDetailViews: 0,
+    bySource: {},
+    byDay: {},
+    pages: {},
+    excluded: { operator: 0, test: 0, operatorByCode: {} },
+  };
   const visitors = new Set<string>();
+  const excludedOp = new Set<string>();
+  const excludedTest = new Set<string>();
   for (const x of rows.sort((a, b) => a.ts - b.ts)) {
+    const v = `${x.ip}|${x.ua}|${x.day}`;
+    if (x.opCode) {
+      if (!excludedOp.has(v)) {
+        excludedOp.add(v);
+        r.excluded.operator++;
+        r.excluded.operatorByCode[x.opCode] = (r.excluded.operatorByCode[x.opCode] ?? 0) + 1;
+      }
+      continue;
+    }
+    if (tested.has(v)) {
+      if (!excludedTest.has(v)) {
+        excludedTest.add(v);
+        r.excluded.test++;
+      }
+      continue;
+    }
     if (scanners.has(x.ip) || (perDay.get(`${x.ip}|${x.day}`) ?? 0) > MAX_PAGES_PER_DAY) continue;
     r.pageviews++;
     const path = x.uri.split('?')[0];
     r.pages[path] = (r.pages[path] ?? 0) + 1;
     if (MOBILE.test(x.ua) && /^\/g\/[^/]+\/?$/.test(path)) r.mobileDetailViews++; // SPEC §33 AC-129 — 12/09 판정 분모(휴대폰 상세 보기, 읽는 법 제외)
-    const v = `${x.ip}|${x.ua}|${x.day}`;
     if (visitors.has(v)) continue;
     const src = sourceOf(x.uri, x.ref, host);
     if (src === null) continue; // 첫 줄이 사이트 안 이동이면 착지로 세지 않는다(앞 페이지가 다른 날)
@@ -121,29 +201,36 @@ export function countLandings(text: string, o: CountOptions): Landings {
 }
 
 // 마감 임박 메일 구독 단계(SPEC §25 U4) — 폼 펼침(click)·저장 완료(request) 비콘. 같은 (IP, UA, KST 날짜)는 1명.
-const SUB_INTENT = /^(\S+) (.+?) "GET \/intent\/sub\/(click|request) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
+const SUB_INTENT = /^(\S+) (.+?) "GET (\/intent\/sub\/(click|request)) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
 export interface SubVisits { click: number; request: number }
 export function countSubSteps(text: string, o: CountOptions): SubVisits {
-  const self = new Set(o.selfIps);
-  const seen = { click: new Set<string>(), request: new Set<string>() };
+  const ops = operatorsOf(o);
+  const rows: Array<{ key: string; step: 'click' | 'request' }> = [];
+  const tested = new Set<string>();
   for (const line of text.split('\n')) {
     const m = SUB_INTENT.exec(line.trim());
     if (!m) continue;
-    const [, t, xff, step, status, , ua] = m;
+    const [, t, xff, path, step, status, ref, ua] = m;
     const at = new Date(t);
     if (Number.isNaN(at.getTime())) continue;
     const day = kstDay(at);
     const ip = firstIp(xff);
-    if (status !== '204' || day < o.since || self.has(ip) || !isHumanUserAgent(ua)) continue;
-    seen[step as 'click' | 'request'].add(`${ip}|${ua}|${day}`);
+    if (status !== '204' || day < o.since || matchOperatorCode(ip, ops) !== null || !isHumanUserAgent(ua)) continue;
+    const key = `${ip}|${ua}|${day}`;
+    if (hasTestMark({ uri: path, referer: ref })) tested.add(key);
+    rows.push({ key, step: step as 'click' | 'request' });
+  }
+  const seen = { click: new Set<string>(), request: new Set<string>() };
+  for (const row of rows) {
+    if (tested.has(row.key)) continue;
+    seen[row.step].add(row.key);
   }
   return { click: seen.click.size, request: seen.request.size };
 }
 
-// SPEC §29 AC-104·§33 AC-128 — 문 클릭(/intent/app-card). <a ping>의 POST와 data-intent 비콘의 GET이 같은 클릭에서 둘 다 올 수 있어
+// SPEC §29 AC-104·§33 AC-128·§57 — 문 클릭(/intent/app-card). <a ping>의 POST와 data-intent 비콘의 GET이 같은 클릭에서 둘 다 올 수 있어
 // (IP, UA, KST 날짜) 하나로 합친다 = 한 사람·하루 1. 운영자 IP·헤드리스·자동화 UA(isHumanUserAgent)·우리 시험 표식(Referer에 gk_test=1)은 뺀다.
-const APP_CARD = /^(\S+) (.+?) "(?:POST|GET) \/intent\/app-card HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
-export const TEST_MARK = /[?&]gk_test=1(?:&|$|#)/;
+const APP_CARD = /^(\S+) (.+?) "(?:POST|GET) (\/intent\/app-card(?:\?[^"]*)?) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
 
 export type Surface = 'detail' | 'read' | 'home' | 'pro' | 'other' | 'none';
 /** 클릭이 일어난 면 — Referer 경로로 나눈다(상세 /g/<slug>/ · 읽는 법 /g/<slug>/read/ · 홈 / · /pro/) */
@@ -159,20 +246,20 @@ export function surfaceOf(ref: string): Surface {
 }
 
 function appCardRows(text: string, o: CountOptions): { key: string; surface: Surface }[] {
-  const self = new Set(o.selfIps);
+  const ops = operatorsOf(o);
   const out: { key: string; surface: Surface }[] = [];
   const tested = new Set<string>(); // §34 AC-140 — ping은 Referer가 비어 표식이 안 잡히므로 같은 (IP,UA,날짜)에 gk_test 줄이 있으면 그 사람·날 전부 뺀다
   for (const line of text.split('\n')) {
     const m = APP_CARD.exec(line.trim());
     if (!m) continue;
-    const [, t, xff, status, ref, ua] = m;
+    const [, t, xff, path, status, ref, ua] = m;
     const at = new Date(t);
     if (Number.isNaN(at.getTime())) continue;
     const day = kstDay(at);
     const ip = firstIp(xff);
-    if (status !== '204' || day < o.since || self.has(ip) || !isHumanUserAgent(ua)) continue;
+    if (status !== '204' || day < o.since || matchOperatorCode(ip, ops) !== null || !isHumanUserAgent(ua)) continue;
     const key = `${ip}|${ua}|${day}`;
-    if (TEST_MARK.test(ref)) tested.add(key);
+    if (hasTestMark({ uri: path, referer: ref })) tested.add(key);
     out.push({ key, surface: surfaceOf(ref) });
   }
   return out.filter((x) => !tested.has(x.key));
@@ -195,25 +282,32 @@ export function countAppCardBySurface(text: string, o: CountOptions): Partial<Re
   return r;
 }
 
-const PORTFOLIO_INTENT = /^(\S+) (.+?) "GET \/intent\/portfolio\/(school|university|career)\/(entry|result|save|template|share|share-open|source|listing|toss) HTTP\/[\d.]+" 204 "[^"]*" "([^"]*)"$/;
+const PORTFOLIO_INTENT = /^(\S+) (.+?) "GET (\/intent\/portfolio\/(school|university|career)\/(entry|result|save|template|share|share-open|source|listing|toss)) HTTP\/[\d.]+" 204 "([^"]*)" "([^"]*)"$/;
 
 /** 포트폴리오 실험의 모바일 이벤트. 같은 기기·날짜의 반복 요청은 한 건으로 집계한다. */
 export function countPortfolioSteps(text: string, o: CountOptions): Record<string, Record<string, number>> {
-  const self = new Set(o.selfIps);
-  const seen = new Set<string>();
-  const totals: Record<string, Record<string, number>> = { school: {}, university: {}, career: {} };
+  const ops = operatorsOf(o);
+  const rows: Array<{ personKey: string; key: string; track: string; action: string }> = [];
+  const tested = new Set<string>();
   for (const line of text.split('\n')) {
     const match = PORTFOLIO_INTENT.exec(line.trim());
     if (!match) continue;
-    const [, timestamp, xff, track, action, ua] = match;
+    const [, timestamp, xff, path, track, action, ref, ua] = match;
     const ip = firstIp(xff);
     const at = new Date(timestamp);
-    if (!ip || self.has(ip) || Number.isNaN(at.getTime()) || !/iPhone|iPad|iPod|Android/.test(ua) || !isHumanUserAgent(ua)) continue;
+    if (!ip || matchOperatorCode(ip, ops) !== null || Number.isNaN(at.getTime()) || !/iPhone|iPad|iPod|Android/.test(ua) || !isHumanUserAgent(ua)) continue;
     const day = kstDay(at);
-    const key = [track, action, ip, ua, day].join('|');
-    if (day < o.since || seen.has(key)) continue;
-    seen.add(key);
-    totals[track][action] = (totals[track][action] ?? 0) + 1;
+    if (day < o.since) continue;
+    const personKey = `${ip}|${ua}|${day}`;
+    if (hasTestMark({ uri: path, referer: ref })) tested.add(personKey);
+    rows.push({ personKey, key: [track, action, ip, ua, day].join('|'), track, action });
+  }
+  const seen = new Set<string>();
+  const totals: Record<string, Record<string, number>> = { school: {}, university: {}, career: {} };
+  for (const row of rows) {
+    if (tested.has(row.personKey) || seen.has(row.key)) continue;
+    seen.add(row.key);
+    totals[row.track][row.action] = (totals[row.track][row.action] ?? 0) + 1;
   }
   return totals;
 }

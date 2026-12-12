@@ -745,3 +745,23 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **비목표**: 410 응답·검색 엔진 삭제 요청 자동화·서버의 옛 백업(site.prev-*) 정리.
 **되돌리는 법**: `data/takedown.json`에서 그 줄을 지우고 `npm run release:aws`.
 **변경 이력**: v1.36 2026-12-08 §56 추가(한화생명금융서비스 서울금융지사 HFL 4기 게시 종료 요청).
+
+## §57 운영자·시험 트래픽 분리 — 코드 이름 등록 + 전 집계 함수 일관 제외 (2026-12-12)
+**목적**: 12/12 실측에서 `privacy.local.json`이 비어 `selfIps`가 0개였고, `gk_test=1` 제외도 문 클릭(`countAppCardClicks`)에만 걸려 무료 페이지 착지(`/start/`, `/g/`, `/`)·`/pro`·구독·포트폴리오 집계에 운영자·시험 트래픽이 혼입됐다. 운영자 IP에 코드 이름(예: `op-home-20261212`)을 붙여 로컬 파일(`privacy.local.json`, gitignore)에 등록하고, 시험 표식(`gk_test=1` 쿼리·쿠키·`X-Gk-Test: 1` 헤더)을 모든 웹 집계 함수에서 일관 분리한다.
+**유비쿼터스 언어(`src/domain/traffic.ts`)**:
+- `TrafficClass`: `'customer' | 'operator' | 'test' | 'bot'`
+- `OperatorEntry`: `{ code: string; ip: string }` (단일 IPv4 또는 CIDR `a.b.c.d/n`)
+- 시험 표식(`hasTestMark`): URI/Referer의 `gk_test=1`(또는 `true`), `Cookie` 헤더의 `gk_test=1`, `X-Gk-Test: 1`(또는 `true`, 대소문자 무시) 중 하나.
+**숫자 성공 조건**:
+- 단위 테스트(`tests/traffic.test.ts` + 기존 104개 파일) 100% 통과.
+- 실환경(`node scripts/visits.ts --since 2026-12-08`)에서 `selfIps` 0개 → 등록된 운영자 IP 코드 이름 적용 전/후 고객 착지 수와 제외(운영자·시험) 수가 구분 출력되고, 출력·레포에 IP 평문이 0건 노출된다.
+**인수 조건 (Given/When/Then)**:
+- AC-57-1: Given `privacy.local.json`의 `operatorIps: [{ code, ip }]`·레거시 `selfIps: string[]`·환경변수 `GONGGO_SELF_IPS`(`ip` 또는 `code=ip` 쉼표 구분) When `parseOperatorRegistry` Then 중복 IP는 제거되고 모든 항목이 유효한 `code`를 가진다(레거시 `selfIps`는 `op-1`, `op-2`…).
+- AC-57-2: Given 운영자 IP(단일 또는 IPv4 CIDR) When `matchOperatorCode` Then 일치하면 해당 `code`, 아니면 `null`.
+- AC-57-3: Given URI `?gk_test=1` · Referer `?gk_test=1` · `Cookie: a=1; gk_test=1; b=2` · `X-Gk-Test: 1` 중 하나 When `hasTestMark` Then `true`. 부분 문자열(`my_gk_test=1`, `gk_test=10`)은 `false`.
+- AC-57-4: Given 엣지 로그에서 같은 `(IP, UA, KST날짜)`에 시험 표식 요청이 1건이라도 있을 때 When `countLandings` Then 그 사람·날의 일반 페이지뷰까지 전부 `excluded.test`로 분리되고 `visitors`·`pageviews`에서 제외된다. 운영자 IP는 `excluded.operator` 및 `excluded.operatorByCode[code]`에 집계된다.
+- AC-57-5: Given `intent.log`에서 `gk_test=1` Referer 또는 운영자 IP가 섞인 `/pro`·구독·문 클릭·포트폴리오 로그 When `countProVisits`·`countSubSteps`·`countAppCardClicks`·`countPortfolioSteps` Then 같은 `(IP, UA, KST날짜)` 시험 세션과 운영자 IP가 모두 고객 수에서 제외된다.
+- AC-57-6: Given `scripts/visits.ts` 실행 When 출력 로그를 검사 Then 등록된 운영자 코드 이름과 제외 수(운영자·시험)만 출력하고 IP 평문은 출력하지 않는다.
+**비목표**: nginx `intent.log` 포맷 변경(서버 재배포 없이 기존 로그와 100% 호환), 과거 미등록 카페/모바일 IP 소급 추정.
+**되돌리는 법**: `git revert` 및 `privacy.local.json` 삭제.
+**변경 이력**: v1.37 2026-12-12 §57 추가.

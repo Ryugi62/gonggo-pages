@@ -1,9 +1,10 @@
-// 사람 방문 집계(SPEC §15 Q5) — /pro 사람 방문(intent.log) + 무료 페이지 사람 착지(엣지 로그, 유입원별). 봇 제외 규칙 = src/domain/visitor.ts 한 곳.
+// 사람 방문 집계(SPEC §15 Q5 · §57) — /pro 사람 방문(intent.log) + 무료 페이지 사람 착지(엣지 로그, 유입원별). 봇 제외 규칙 = src/domain/visitor.ts 한 곳.
 // 사용: node scripts/visits.ts [--since 2026-10-07] [--intent 파일] [--edge 파일]   (파일을 안 주면 SSH로 읽는다, DEPLOY_HOST 기본 daboyeong)
-// 운영자 IP는 저장소에 두지 않는다 — privacy.local.json 의 "selfIps"(gitignore) 또는 환경 변수 GONGGO_SELF_IPS(쉼표).
+// 운영자 IP는 저장소에 두지 않는다 — privacy.local.json 의 "operatorIps"([{code,ip}])/"selfIps"(gitignore) 또는 환경 변수 GONGGO_SELF_IPS(쉼표, code=ip 또는 ip).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countPortfolioSteps } from '../src/application/visitCount.ts';
+import { parseOperatorRegistry } from '../src/domain/traffic.ts';
 import { verdict } from '../src/application/verdict.ts';
 import { isEdgeLog, edgeReadCommand } from '../src/application/edgeLogs.ts';
 import { CANONICAL_ORIGIN } from '../src/infrastructure/config.ts';
@@ -12,7 +13,12 @@ const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? p
 const host = process.env.DEPLOY_HOST ?? 'daboyeong';
 const since = arg('--since') ?? '2026-10-07'; // 14일 검증 D0
 const local = existsSync('privacy.local.json') ? JSON.parse(readFileSync('privacy.local.json', 'utf8')) : {};
-const selfIps: string[] = [...(local.selfIps ?? []), ...(process.env.GONGGO_SELF_IPS ?? '').split(',').filter(Boolean)];
+const operators = parseOperatorRegistry({
+  operatorIps: Array.isArray(local.operatorIps) ? local.operatorIps : [],
+  selfIps: Array.isArray(local.selfIps) ? local.selfIps : [],
+  env: process.env.GONGGO_SELF_IPS ?? '',
+});
+const selfIps = operators.map((x) => x.ip);
 const read = (file: string | undefined, remote: string) =>
   file ? readFileSync(file, 'utf8') : execFileSync('ssh', [host, remote], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
 
@@ -22,14 +28,16 @@ const edgeFiles = (): string[] => execFileSync('ssh', [host, 'docker exec edge-c
 const edge = arg('--edge')
   ? readFileSync(arg('--edge')!, 'utf8')
   : edgeFiles().map((f) => execFileSync('ssh', [host, `docker exec edge-caddy sh -c "${edgeReadCommand(f)}" 2>/dev/null || true`], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })).join('\n');
-const opts = { since, selfIps, host: new URL(CANONICAL_ORIGIN).host, origin: CANONICAL_ORIGIN };
+const opts = { since, selfIps, operators, host: new URL(CANONICAL_ORIGIN).host, origin: CANONICAL_ORIGIN };
 const pro = countProVisits(intent, opts);
 const land = countLandings(edge, opts);
 const fmt = (o: Record<string, number>) => Object.entries(o).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음';
-console.log(`기준 ${since}~ (KST) · 운영자 IP 제외 ${selfIps.length}개`);
+const opCodes = operators.map((x) => x.code).join(', ') || '없음';
+console.log(`기준 ${since}~ (KST) · 운영자 IP 제외 ${operators.length}개 (코드: ${opCodes})`);
+console.log(`분리 제외(무료 착지): 운영자 ${land.excluded.operator}명 (${fmt(land.excluded.operatorByCode)}) · 시험(gk_test) ${land.excluded.test}명`);
 console.log(`/pro 사람 방문 ${pro.view} (H1 ${pro.byArm.H1} · H2 ${pro.byArm.H2}) · 가격 클릭 ${pro.price} · 결제 요청 ${pro.request} · 날짜별: ${fmt(pro.byDay)} · 입구별(from): ${fmt(pro.byFrom)}`);
 const sub = countSubSteps(intent, opts);
-console.log(`메일 구독(SPEC §25) 폼 펼침 ${sub.click} · 저장 완료 ${sub.request} (기준 ${since}~, 운영자 IP 제외)`);
+console.log(`메일 구독(SPEC §25) 폼 펼침 ${sub.click} · 저장 완료 ${sub.request} (기준 ${since}~, 운영자 IP·gk_test 제외)`);
 console.log(`문 클릭(SPEC §33 /intent/app-card) ${countAppCardClicks(intent, opts)} · 면별: ${fmt(countAppCardBySurface(intent, opts) as Record<string, number>)} (기준 ${since}~, 운영자 IP·헤드리스·gk_test 제외, ping+비콘은 한 사람·하루 1)`);
 console.log(`무료 페이지 사람 착지 ${land.visitors}명 · 페이지뷰 ${land.pageviews} · 모바일 상세 보기 ${land.mobileDetailViews}(12/09 판정: ≥50에 문 클릭 <3) · 유입원: ${fmt(land.bySource)} · 날짜별: ${fmt(land.byDay)}`);
 const search = ['google', 'naver', 'daum', 'bing', 'chatgpt'].reduce((n, k) => n + (land.bySource[k] ?? 0), 0);
