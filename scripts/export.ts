@@ -1,5 +1,5 @@
 // composition root — UC-1 공개 내보내기. 원천 jsonl은 저장소 밖(운영자 로컬)에만 있다.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { exportPublicListings } from '../src/application/exportPublicListings.ts';
@@ -7,6 +7,7 @@ import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { writeListings, readListings } from '../src/adapters/listingWriter.ts';
 import { publishedDates } from '../src/application/publishedDates.ts';
 import { mergeListings } from '../src/application/mergeListings.ts';
+import { newOpenSlugs, mergeNewSlugs } from '../src/application/appData.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readFill } from '../src/adapters/fillStore.ts';
 import { refineListing } from '../src/domain/listingQuality.ts';
@@ -28,6 +29,11 @@ const DATES = 'data/digest-dates.json';
 const kept: string[] = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : [];
 writeFileSync(DATES, JSON.stringify(publishedDates(kept, existsSync(LISTINGS_PATH) ? readListings(LISTINGS_PATH).generatedAt : null, today)) + '\n');
 writeListings(LISTINGS_PATH, today, listings);
+// SPEC §60 — 이번 회차에 새로 생긴 열린 slug를 기억(.cache, 커밋 안 함) → 빌드가 status.json.newSlugs로 낸다. 같은 날 재실행에도 앞 회차 몫을 합친다.
+const NEW = '.cache/new-slugs.json';
+mkdirSync('.cache', { recursive: true });
+const oldNew = existsSync(NEW) ? JSON.parse(readFileSync(NEW, 'utf8')) : null;
+writeFileSync(NEW, JSON.stringify(mergeNewSlugs(oldNew, newOpenSlugs(prev, listings, today), today)) + '\n');
 console.log(`병합: 옛 ${prev.length} + 새 열린 ${fresh.length} → 상세 ${listings.length} · 열림 ${listings.filter((l) => isOpen(l, today)).length} · 마감 ${listings.filter((l) => !isOpen(l, today)).length}`);
 
 const by = (k: (l: (typeof listings)[number]) => string) =>

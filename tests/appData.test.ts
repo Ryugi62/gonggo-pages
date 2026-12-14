@@ -1,0 +1,50 @@
+import { describe, it, expect } from 'vitest';
+import { catalogRows, detailDoc, statusDoc, newOpenSlugs, kstIso, mergeNewSlugs } from '../src/application/appData.ts';
+import type { PublicListing } from '../src/domain/listing.ts';
+
+// SPEC §60 AC-60-3 — 빌드가 내는 앱 자료(app-data)·상태 파일
+const base = {
+  kind: '공모', deadlineTime: null, url: 'https://a.example/x', organizer: '주최사', prize: '상금 100만원', eligibilityQuote: '대학생 누구나',
+  tags: [], constraints: {}, clauses: [], aiUse: 'UNSTATED',
+} as unknown as PublicListing;
+const L = (o: Partial<PublicListing>): PublicListing => ({ ...base, slug: 's', name: 'n', category: '공모전', deadline: '2026-12-20', rolling: false, ...o }) as PublicListing;
+const TODAY = '2026-12-15';
+const listings = [
+  L({ slug: 'open-1', name: '열린 공고', deadline: '2026-12-20' }),
+  L({ slug: 'rolling-1', name: '상시 공고', deadline: null, rolling: true }),
+  L({ slug: 'closed-1', name: '닫힌 공고', deadline: '2026-12-01' }),
+];
+
+describe('AC-60-3 앱 자료', () => {
+  it('목록은 열린 공고만, 앱 CatalogRow 꼴 키만', () => {
+    const rows = catalogRows(listings, TODAY);
+    expect(rows.map((r) => r.slug)).toEqual(['open-1', 'rolling-1']);
+    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'name', 'organizer', 'rolling', 'slug']);
+  });
+  it('상세는 열린 공고의 정해진 키만(내부 키 없음)', () => {
+    const d = detailDoc(listings[0]);
+    expect(Object.keys(d).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'eligibilityQuote', 'name', 'organizer', 'prize', 'rolling', 'slug', 'url']);
+  });
+  it('가격 숫자 0 — 가격 키·Pro 요금 문구 없음', () => {
+    const s = JSON.stringify([catalogRows(listings, TODAY), detailDoc(listings[0])]);
+    expect(s).not.toMatch(/price|가격|4,?900|9,?900|월\s*\d/);
+  });
+  it('상태 파일: 건수·새 slug·채널', () => {
+    const st = statusDoc({ listings, today: TODAY, now: new Date('2026-12-14T21:12:03Z'), newSlugs: ['open-1'], channels: { wevity: { n: 3, error: null } } });
+    expect(st).toEqual({ generatedAt: '2026-12-15T06:12:03+09:00', open: 2, total: 3, newSlugs: ['open-1'], channels: { wevity: { n: 3, error: null } } });
+  });
+  it('KST ISO', () => expect(kstIso(new Date('2026-12-15T00:00:00Z'))).toBe('2026-12-15T09:00:00+09:00'));
+});
+
+describe('새 열린 slug', () => {
+  it('옛 목록에 없던 열린 것만', () => {
+    const prev = [listings[2]];
+    expect(newOpenSlugs(prev, listings, TODAY)).toEqual(['open-1', 'rolling-1']);
+    expect(newOpenSlugs(listings, listings, TODAY)).toEqual([]);
+  });
+  it('같은 날 두 번 돌려도 앞 회차 새 slug를 잃지 않는다', () => {
+    expect(mergeNewSlugs({ date: TODAY, slugs: ['a'] }, ['b'], TODAY)).toEqual({ date: TODAY, slugs: ['a', 'b'] });
+    expect(mergeNewSlugs({ date: '2026-12-14', slugs: ['a'] }, ['b'], TODAY)).toEqual({ date: TODAY, slugs: ['b'] });
+    expect(mergeNewSlugs(null, ['b'], TODAY)).toEqual({ date: TODAY, slugs: ['b'] });
+  });
+});

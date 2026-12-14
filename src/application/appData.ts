@@ -1,0 +1,58 @@
+// SPEC §60 — 앱이 원격으로 읽는 자료(app-data)·상태 파일. 순수 함수만(파일 I/O는 scripts/app-data.ts).
+import { isOpen } from '../domain/freshness.ts';
+import type { PublicListing } from '../domain/listing.ts';
+
+export interface CatalogRow {
+  slug: string;
+  name: string;
+  organizer: string | null;
+  category: string;
+  deadline: string | null;
+  rolling: boolean;
+  aiUse: string;
+}
+export interface StatusDoc {
+  generatedAt: string;
+  open: number;
+  total: number;
+  newSlugs: string[];
+  channels: Record<string, { n: number; error: string | null }>;
+}
+
+export const catalogRows = (listings: PublicListing[], today: string, nowHM?: string): CatalogRow[] =>
+  listings.filter((l) => isOpen(l, today, nowHM)).map((l) => ({
+    slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, rolling: l.rolling, aiUse: l.aiUse,
+  }));
+
+export const detailDoc = (l: PublicListing) => ({
+  slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime,
+  rolling: l.rolling, prize: l.prize, eligibilityQuote: l.eligibilityQuote, aiUse: l.aiUse, url: l.url,
+});
+
+/** KST ISO(+09:00) */
+export function kstIso(d: Date): string {
+  const k = new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 19);
+  return `${k}+09:00`;
+}
+
+export function statusDoc(a: { listings: PublicListing[]; today: string; now: Date; newSlugs: string[]; channels: StatusDoc['channels']; nowHM?: string }): StatusDoc {
+  return {
+    generatedAt: kstIso(a.now),
+    open: a.listings.filter((l) => isOpen(l, a.today, a.nowHM)).length,
+    total: a.listings.length,
+    newSlugs: a.newSlugs,
+    channels: a.channels,
+  };
+}
+
+/** 이번 회차에 새로 생긴 열린 slug — 옛 목록에 없던 것만 */
+export function newOpenSlugs(prev: PublicListing[], next: PublicListing[], today: string): string[] {
+  const had = new Set(prev.map((l) => l.slug));
+  return next.filter((l) => !had.has(l.slug) && isOpen(l, today)).map((l) => l.slug);
+}
+
+/** 같은 날 두 번 돌려도 앞 회차의 새 slug를 잃지 않게 합친다(날짜가 다르면 새로 시작) */
+export function mergeNewSlugs(old: { date: string; slugs: string[] } | null, fresh: string[], today: string): { date: string; slugs: string[] } {
+  const keep = old && old.date === today ? old.slugs : [];
+  return { date: today, slugs: [...new Set([...keep, ...fresh])] };
+}

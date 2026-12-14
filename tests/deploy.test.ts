@@ -29,3 +29,16 @@ describe('AWS 배포 설정', () => {
     expect(sh).toContain('--memory 48m');
   });
 });
+
+// SPEC §60 AC-60-4 — 앱이 원격으로 읽는 /app-data/는 CORS 허용 + 10분 캐시
+describe('AC-60-4 nginx /app-data/', () => {
+  const block = nginx.match(/location \^~ \/app-data\/ \{([^}]*)\}/)?.[1] ?? '';
+  it('Access-Control-Allow-Origin * · Cache-Control max-age=600 · 없으면 404', () => {
+    expect(block).toContain('add_header Access-Control-Allow-Origin "*" always;');
+    expect(block).toContain('add_header Cache-Control "public, max-age=600";');
+    expect(block).toContain('try_files $uri =404;');
+  });
+  it('상태 파일 status.json도 같은 정책', () => {
+    expect(nginx).toMatch(/location = \/status\.json \{[^}]*max-age=600/);
+  });
+});
