@@ -189,10 +189,10 @@ export interface ClosedBridge { headline: string; line: string; cta: string; qrT
 export function buildClosedBridge(input: { openCount: number; categoryName: string }): ClosedBridge {
   const n = input.openCount > 0 ? ` ${input.openCount}건` : '';
   return {
-    headline: '조건에 맞는 대회만 골라 보기',
+    headline: `조건에 맞는 ${input.categoryName}만 골라 보기`,
     line: `토스 공고콕에서 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,   // 3차 검수 r2: 「골라」 반복 제거
     cta: '토스에서 열기',
-    qrTitle: '조건에 맞는 대회만 골라 보기',   // 4차 검수 r2: 줄 약속을 대화상자까지 잇는다
+    qrTitle: `조건에 맞는 ${input.categoryName}만 골라 보기`,   // 4차 검수 r2: 줄 약속을 대화상자까지 잇는다
     qrDesc: `폰 카메라로 찍으면 토스 공고콕이 열려요. 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,
   };
 }

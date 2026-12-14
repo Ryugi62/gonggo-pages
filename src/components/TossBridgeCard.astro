@@ -23,7 +23,7 @@ const closedCard = closed ? buildClosedBridge(closed) : null;
 const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
 ---
 {closedCard && (
-<section class="rows" style="margin-top:24px" data-bridge-card="closed" data-bridge-closed>   {/* 스타일은 마감 페이지에만(인라인) — 공통 CSS가 열린 상세 40KB 한도(AC-10)를 넘기지 않게 */}
+<section class="rows" style="margin-top:32px" data-bridge-card="closed" data-bridge-closed>   {/* 스타일은 마감 페이지에만(인라인) — 공통 CSS가 열린 상세 40KB 한도(AC-10)를 넘기지 않게 */}
   <button
     type="button"
     class="row"
@@ -35,7 +35,7 @@ const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
     data-bridge-href={dest.mobileUrl}
     data-bridge-qr={dest.pcQrUrl === dest.mobileUrl ? undefined : dest.pcQrUrl}
     data-bridge-mode={dest.mode}
-  ><img style="flex:none" src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="40" height="40" loading="lazy" /><span class="rt"><b>{closedCard.headline}</b><span>{closedCard.line}</span></span><Chevron /></button>
+  ><span class="rt"><b>{closedCard.headline}</b><span>{closedCard.line}</span></span><Chevron /></button>
 </section>
 )}
 {preview && (

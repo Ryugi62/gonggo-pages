@@ -34,13 +34,13 @@ describe('AC-142·143 마감 시각·원문 길', () => {
   it('모든 상세에 「끝난 원문 공고 보기」 행, 열린 상세는 숨김·마감 상세는 보임', () => {
     for (const l of sample.slice(0, 80)) {
       const h = read(`dist/g/${l.slug}/index.html`);
-      const m = h.match(/<section class="rows" data-closed-show([^>]*)>[\s\S]*?끝난 원문 공고 보기/);
+      const m = h.match(/<section class="rows"(?: style="[^"]*")? data-closed-show([^>]*)>[\s\S]*?끝난 원문 공고 보기/);
       expect(m, l.slug).toBeTruthy();
       expect(/\shidden/.test(m![1]), l.slug).toBe(true);
     }
     const closed = data.listings.find((l: any) => l.deadline && !isOpen(l, T, NOW) && existsSync(`dist/g/${l.slug}/index.html`));
     const h = read(`dist/g/${closed.slug}/index.html`);
-    expect(h.match(/<section class="rows" data-closed-show([^>]*)>/)![1]).not.toMatch(/\shidden/);
+    expect(h.match(/<section class="rows"(?: style="[^"]*")? data-closed-show([^>]*)>/)![1]).not.toMatch(/\shidden/);
   });
   it('시각이 지난 오늘 마감은 빌드에서 마감 상세(마감됐어요)', () => {
     const t = data.listings.find((l: any) => l.deadline === T && deadlineTimeOf(l.deadlineTime) && l.deadlineTime <= NOW && existsSync(`dist/g/${l.slug}/index.html`));
