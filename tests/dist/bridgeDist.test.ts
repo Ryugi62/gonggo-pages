@@ -267,6 +267,7 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
     expect(await pg.locator('#bridge-qr-modal').isVisible()).toBe(true);
     expect(await pg.locator('#bridge-qr-svg svg').count()).toBe(1);
     expect(intents.some((u) => u.includes('action=qr_open') && u.includes('page=closed') && u.includes('src=direct'))).toBe(true);
+    expect(ctx.pages().length, 'PC 클릭은 QR만 — 새 탭 0(12/15 Aside 재검수 r3 지적 확인)').toBe(1);
     await ctx.close();
   });
 
