@@ -36,7 +36,7 @@ jobs:
         run: python3 collector/collect.py --out .cache/opps.jsonl
       # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
       - name: 병합(옛 URL 보존)
-        run: OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
+        run: KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
       - run: npm test
       - run: DEPLOY_TARGET=aws npm run build
       - run: DEPLOY_TARGET=aws npm run test:dist

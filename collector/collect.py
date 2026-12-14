@@ -86,14 +86,18 @@ def parse_bizinfo(page: str):
 
 
 def parse_kstartup(page: str):
+    """K-Startup 진행 공고 — 마감일자는 슬라이드에선 링크 안, 본 목록에선 링크 뒤 칸이라 다음 공고 앞까지의 조각에서 읽는다."""
     out = {}
-    for m in re.finditer(r"go_view\((\d+)\);'>(.*?)</a>\s*</div>", page or "", re.S):
+    hits = list(re.finditer(r"go_view\((\d+)\);'>(.*?)</a>", page or "", re.S))
+    for i, m in enumerate(hits):
         t = re.search(r'<p class="tit">(.*?)</p>', m.group(2), re.S)
-        d = re.search(r"마감일자\s*(\d{4}-\d{2}-\d{2})", m.group(2))
-        if t:
-            name = _txt(re.sub(r"<span[^>]*>.*?</span>", "", t.group(1), flags=re.S))
-            out.setdefault(m.group(1), cand("k-startup", name, f"https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn={m.group(1)}",
-                                            due=d.group(1) if d else None, kind="지원사업"))
+        if not t:
+            continue
+        seg = page[m.start(): hits[i + 1].start() if i + 1 < len(hits) else len(page)]
+        d = re.search(r"마감일자\s*(\d{4}-\d{2}-\d{2})", seg)
+        name = _txt(re.sub(r"<span[^>]*>.*?</span>", "", t.group(1), flags=re.S))
+        out.setdefault(m.group(1), cand("k-startup", name, f"https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn={m.group(1)}",
+                                        due=d.group(1) if d else None, kind="지원사업"))
     return list(out.values())
 
 

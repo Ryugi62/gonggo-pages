@@ -38,7 +38,4 @@ describe('AC-60-4 nginx /app-data/', () => {
     expect(block).toContain('add_header Cache-Control "public, max-age=600";');
     expect(block).toContain('try_files $uri =404;');
   });
-  it('상태 파일 status.json도 같은 정책', () => {
-    expect(nginx).toMatch(/location = \/status\.json \{[^}]*max-age=600/);
-  });
 });

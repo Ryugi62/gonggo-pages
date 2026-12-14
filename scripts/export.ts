@@ -23,7 +23,7 @@ const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listin
 // SPEC §56 — 게시 종료 목록(요청받은 공고)은 옛 목록 보존 규칙보다 먼저 뺀다
 const TAKEDOWN = 'data/takedown.json';
 const takedown = existsSync(TAKEDOWN) ? JSON.parse(readFileSync(TAKEDOWN, 'utf8')) : [];
-const listings = mergeListings(prev, fresh, takedown).map(refineListing);
+const listings = mergeListings(prev, fresh, takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing);
 // SPEC §38 — 전 정리 기준일의 날짜 주소(/digest/ 등)를 잃지 않게 기억한다(MERGE=0이어도)
 const DATES = 'data/digest-dates.json';
 const kept: string[] = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : [];

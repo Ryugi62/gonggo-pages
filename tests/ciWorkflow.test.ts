@@ -37,7 +37,7 @@ describe('AC-60-5 daily.yml', () => {
     expect(wf).not.toMatch(/git add (-A|\.)/);
   });
   it('내보내기는 export.ts만 — export-prep(준비 틀 재료)는 원천 brief가 없어 data/prep.json을 비운다', () => {
-    expect(wf).toContain('OPPS_PATH=.cache/opps.jsonl node scripts/export.ts');
+    expect(wf).toContain('KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts');
     expect(wf).not.toMatch(/export-prep|npm run export/);
     expect(wf).not.toContain('data/prep.json');
   });

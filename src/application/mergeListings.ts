@@ -23,7 +23,8 @@ export function scrubListing(l: PublicListing): PublicListing {
 }
 
 /** takedown = SPEC §56 게시 종료 목록(data/takedown.json) — 옛·새 목록 어디에 있어도 뺀다. */
-export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = []): PublicListing[] {
+/** opts.keepPrev = 같은 slug·주소의 옛 공고는 옛 값 그대로(매일 수집의 얇은 행이 다듬은 값을 덮지 않게, SPEC §60 AC-60-2) */
+export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = [], opts: { keepPrev?: boolean } = {}): PublicListing[] {
   if (takedown.length) { prev = prev.filter((l) => !isTakenDown(l, takedown)); fresh = fresh.filter((l) => !isTakenDown(l, takedown)); }
   const freshBySlug = new Map(fresh.map((l) => [l.slug, l]));
   const freshByUrl = new Map(fresh.map((l) => [urlKey(l.url), l]));
@@ -33,7 +34,7 @@ export function mergeListings(prev: PublicListing[], fresh: PublicListing[], tak
     const f = freshBySlug.get(p.slug) ?? freshByUrl.get(urlKey(p.url));
     if (f) {
       used.add(f.slug);
-      out.push({ ...f, slug: p.slug }); // 갱신 값, 주소(slug)는 옛 것 그대로
+      out.push(opts.keepPrev ? p : { ...f, slug: p.slug }); // 갱신 값, 주소(slug)는 옛 것 그대로(keepPrev면 옛 값 그대로)
     } else out.push(p); // 새 목록에 없는 옛 공고 = 마감 페이지로 보존
   }
   for (const f of fresh) if (!used.has(f.slug)) out.push(f);

@@ -49,6 +49,11 @@ class ParseTest(unittest.TestCase):
         self.assertGreaterEqual(len(c), 5)
         self.assertTrue(any(re.match(r"\d{4}-\d{2}-\d{2}$", x["due"] or "") for x in c))
 
+    def test_kstartup_due_in_main_list(self):
+        # 본 목록(공지 li)은 마감일자가 제목 링크 뒤 bottom 칸에 있다 — 앞 7건(슬라이드)만 읽던 결함
+        c = collect.parse_kstartup(fx("kstartup.html"))
+        self.assertGreaterEqual(sum(1 for x in c if x["due"]), 15)
+
     def test_allcon(self):
         c = collect.parse_allcon(json.loads(fx("allcon.json")))
         self.assertGreaterEqual(len(c), 5)

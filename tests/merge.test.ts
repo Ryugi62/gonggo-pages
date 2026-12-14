@@ -103,3 +103,20 @@ describe('실데이터 — 라이브 스냅숏(9617fee) ⊆ 현재 data/listings
     expect(bad.map((l) => l.slug)).toEqual([]);
   });
 });
+
+// SPEC §60 AC-60-2 — 매일 수집 행은 목록 표만 담은 얇은 행이다. 이미 아는 공고(같은 slug·주소)를 덮어쓰면 손으로 다듬은 자격 인용·조항·분류가 사라지므로 옛 값을 지킨다.
+describe('AC-60-2 keepPrev — 옛 공고는 그대로, 새 공고만 더한다', () => {
+  const prev = [mk('both', '2026-12-01', { prize: '옛 상금', category: '해커톤', eligibilityQuote: '대학생' }), mk('moved-old', '2026-12-05', { url: 'https://x.test/same', prize: '옛' })];
+  const fresh = [mk('both', '2026-12-09', { prize: null, category: '공모전', eligibilityQuote: null }), mk('new-open', '2026-12-20'), mk('moved-new', '2026-12-05', { url: 'https://x.test/same#top', prize: '얇은 값' })];
+  const out = mergeListings(prev, fresh, [], { keepPrev: true });
+  it('같은 slug·같은 주소는 옛 값 그대로', () => {
+    const b = out.find((l) => l.slug === 'both')!;
+    expect([b.prize, b.category, b.eligibilityQuote, b.deadline]).toEqual(['옛 상금', '해커톤', '대학생', '2026-12-01']);
+    expect(out.find((l) => l.slug === 'moved-old')!.prize).toBe('옛');
+    expect(out.find((l) => l.slug === 'moved-new')).toBeUndefined();
+  });
+  it('새 공고는 더해지고 옛 slug는 하나도 안 사라진다', () => {
+    expect(out.find((l) => l.slug === 'new-open')).toBeTruthy();
+    expect(out.map((l) => l.slug).sort()).toEqual(['both', 'moved-old', 'new-open']);
+  });
+});
