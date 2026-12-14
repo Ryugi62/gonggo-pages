@@ -808,3 +808,38 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **비목표**: 화면 UI·레이아웃 변경(0), 네이버 검색 메타 변경(0), 410 처리.
 **되돌리는 법**: `git revert` 후 재배포.
 **변경 이력**: v1.39 2026-12-12 §59 추가.
+
+## §60 매일 자동 공급 루프 — 맥이 꺼져도 새 공고가 웹·앱에 들어간다 (2026-12-15)
+**목적**: 12/15 실측 — 웹 데이터 정리 기준일이 12/12에 멈춰 마감 상세의 「지금 낼 수 있는 비슷한 대회」 3건이 이미 마감(12/12·12/13), 앱 번들 목록은 12/08 자료 1,922건 고정. 원천(`opportunities.jsonl`)과 배포(`release:aws`)가 운영자 맥에만 있어 맥이 꺼지면 서비스가 늙는다. GitHub Actions(공개 레포 무료)가 매일 공개 공고를 모아 → 병합(옛 URL 보존 §31) → 빌드·시험 → 서버 사이트 폴더만 동기화 → 색인 알림까지 사람 손 0으로 돈다. 앱은 같은 빌드가 내는 `app-data/`를 원격으로 읽는다(앱 SPEC 원격 목록 절).
+**유비쿼터스 언어**: `공급 회차`(하루 1회 수집→배포 한 바퀴) · `수집기`(collector/collect.py, 표준 라이브러리만, 채널별 parse 함수) · `원천 행`(SourceRow jsonl, state 「후보」) · `앱 자료`(dist/app-data/ — catalog.json·g/<slug>.json) · `상태 파일`(dist/status.json — generatedAt·open·total·newSlugs) · `화면 잠금 태그`(git 태그 `ux-passed` — UX 관문을 통과해 맥에서 배포한 마지막 커밋).
+**숫자 성공 조건**:
+- (구조) 워크플로 1개(`.github/workflows/daily.yml`, cron 매일 06:10 KST + 수동 실행)가 사람 손 0으로 끝까지 돈다 — 실행 1회 성공 영수증(Actions run URL).
+- (손 0 실측) 공급 회차 1회 뒤 그 회차에 새로 들어온 열린 공고 ≥1건의 `/g/<slug>/`가 라이브 HTTP 200, `status.json.newSlugs`에 그 slug, 사이트맵에 그 URL, `app-data/catalog.json`에 그 행.
+- (신선도) 라이브 `status.json.generatedAt`이 오늘(KST) — 매일. 이틀 이상 늙으면 판정표가 잡는다.
+- (안전) 화면 파일(`src/`·`public/`·`astro.config.mjs`)이 `ux-passed` 뒤 바뀌었으면 배포를 건너뛰고 자료 커밋만 남긴다(화면은 맥 배포의 UX 관문만 통과). 배포 키는 서버에서 `rrsync`로 `/home/ubuntu/gonggo/site`에만 쓸 수 있다.
+**인수 조건 (Given/When/Then)**:
+- AC-60-1: Given 채널별 저장된 목록 표본(fixture) When `collect.py`의 parse를 돌리면 Then 이름·URL·마감(YYYY-MM-DD 또는 상시)·kind가 든 원천 행이 나오고, 마감 지난 행·URL 없는 행은 0건이다.
+- AC-60-2: Given 원천 행 + 이전 `data/listings.json` When `npm run export`(OPPS_PATH=수집 결과)를 돌리면 Then 옛 /g/ URL은 하나도 사라지지 않고 새 열린 공고가 더해진다(§31 그대로).
+- AC-60-3: Given 빌드 When dist를 보면 Then `app-data/catalog.json`(열린 공고만, 앱 CatalogRow 꼴: slug·name·organizer·category·deadline·rolling·aiUse)·`app-data/g/<slug>.json`(열린 공고 상세)·`status.json`이 있고 가격 숫자 0건.
+- AC-60-4: Given nginx 설정 When `/app-data/` 요청 Then `Access-Control-Allow-Origin: *`·`Cache-Control: public, max-age=600`.
+- AC-60-5: Given `ux-passed` 뒤 화면 파일 변경 When 워크플로가 돌면 Then 배포 단계 건너뜀(로그 「화면 변경 — 맥 배포 대기」) · 변경 없으면 배포.
+- AC-60-6: Given 수집 채널 하나가 실패(HTTP 오류·구조 바뀜 0건) When 회차가 돌면 Then 나머지 채널로 계속하고 `status.json.channels`에 채널별 건수·오류를 남긴다(0건 채널은 오류로 센다).
+**비목표**: 서버에 node·빌드 설치(메모리 908MB) · 운영자 맥 데몬·cron · 유료 도구·도메인 · LLM 호출(요약·초안 생성은 이 회로 밖) · 원문 전문 복제 · 화면 변경 자동 배포.
+**되돌리는 법**: 워크플로 비활성(`gh workflow disable daily.yml`) · 서버 authorized_keys에서 `gonggo-ci` 줄 삭제.
+**변경 이력**: v1.40 2026-12-15 §60 추가.
+
+## §61 마감 상세 앱 문 + 유입원 이어 세기 (2026-12-15)
+**목적**: 12/12 19:15 브리지 배포 뒤 12/15 03:30까지 실제 브라우저 세션(네이버 검색 착지) 13건 중 10건이 마감된 상세에 착지 — 마감 상세엔 브리지 카드가 없어(AC-58-2) 앱 문 클릭 0의 1차 원인. 마감 상세 첫 화면에 「지금 낼 수 있는 비슷한 대회를 토스 공고콕에서 보기」 카드를 두고, 모든 앱 문 링크에 유입원(`src`)을 실어 앱이 받은 쪽에서 이어 센다. 카드가 실제로 보였는지(`card_view`)도 세어 「안 보여서 0」과 「보고도 안 눌러서 0」을 가른다.
+**숫자 성공 조건**:
+- (빌드) 마감 상세 100%에 마감 카드(`data-bridge-card="closed"`) 1개, 열린 상세 100%에 기존 카드 유지, 가격 숫자 0, 앱→웹 링크 0(웹 쪽 변경이라 해당 없음 확인).
+- (계측) `/intent/app-card?action=card_view|cta_click|qr_open&page=detail|closed|home&src=<유입원>` — 유입원 = 착지 referrer 분류(naver·google·chatgpt·direct·blog·other, `src/domain/visitor.ts` 같은 규칙). `visits.ts`가 유입원별 착지 → 카드 노출 → 클릭을 한 줄로 출력.
+- (앱으로 넘김) 앱 문 링크에 `src=web_<page>`(+`ch=<유입원>`)가 붙어 앱 쪽 `enter_src_*` 이벤트로 이어진다.
+- (결과, 외부 대기) 배포 뒤 7일 카드 노출 대비 클릭 ≥3%, 웹→앱 클릭 ≥1건/주.
+**인수 조건**:
+- AC-61-1: Given 마감 상세 When 렌더 Then 「마감됐어요」 바로 아래 마감 카드 — 제목·한 줄(같은 분류 열린 공고 수 N은 빌드 값)·CTA 「토스에서 비슷한 대회 보기」, PC는 §58 QR 모달 재사용.
+- AC-61-2: Given 카드가 화면에 50% 이상 보임 When 처음 Then `action=card_view` 비콘 1회(한 페이지 한 번).
+- AC-61-3: Given 착지 referrer가 m.search.naver.com When 카드 클릭 Then 비콘 `src=naver`, 이동 링크 쿼리에 `src=web_closed&ch=naver`.
+- AC-61-4: Given intent 로그 When `visits.ts` Then 「유입원별: naver 착지 n · 노출 n · 클릭 n …」 한 줄, §57 운영자·시험 제외 그대로.
+**UI 수용기준**: §58과 같다(토큰 색·4배수 간격·글자 ≥13px·터치 ≥44px·왼쪽 「닫기」) + 토스 UX 독립 검수 3(막힘 0·평균 ≥85).
+**비목표**: 가격 표시 · 웹 결제 · 열린 상세 카드 문구 변경.
+**변경 이력**: v1.40 2026-12-15 §61 추가.
