@@ -188,10 +188,10 @@ export interface ClosedBridge { headline: string; line: string; cta: string }
 /** SPEC §61 AC-61-1 — 마감 상세 카드 문구. 열린 공고 수는 빌드 값, 가격·무료 약속 없음. */
 export function buildClosedBridge(input: { openCount: number; categoryName: string }): ClosedBridge {
   return {
-    headline: '지금 낼 수 있는 비슷한 대회가 있어요',
+    headline: '토스 공고콕에서 이어서 찾아보세요',
     line: input.openCount > 0
       ? `접수 중인 ${input.categoryName} ${input.openCount}건을 토스 공고콕에서 볼 수 있어요`
       : `접수 중인 ${input.categoryName}을 토스 공고콕에서 볼 수 있어요`,
-    cta: '토스에서 비슷한 대회 보기',
+    cta: '토스에서 열기',
   };
 }

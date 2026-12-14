@@ -68,10 +68,11 @@ describe('§61 비콘 경로', () => {
 describe('§61 마감 카드 문구 — 지킬 수 있는 약속만', () => {
   it('열린 공고 수는 빌드 값, 가격·무료 없음, 해요체', () => {
     const c = buildClosedBridge({ openCount: 12, categoryName: '공모전' });
-    expect(c.headline).toBe('지금 낼 수 있는 비슷한 대회가 있어요');
+    expect(c.headline).toBe('토스 공고콕에서 이어서 찾아보세요'); // 아래 절 제목 「지금 낼 수 있는 비슷한 대회」와 겹치지 않게(12/15 메인 사전 점검)
+    expect(c.headline).not.toContain('비슷한 대회');
     expect(c.line).toContain('12');
     expect(c.line).toContain('공모전');
-    expect(c.cta).toBe('토스에서 비슷한 대회 보기');
+    expect(c.cta).toBe('토스에서 열기');
     expect(JSON.stringify(c)).not.toMatch(/무료|원|\d,\d{3}/);
   });
   it('열린 공고가 0이면 수를 약속하지 않는다', () => {

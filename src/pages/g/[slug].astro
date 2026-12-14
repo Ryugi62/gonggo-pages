@@ -35,7 +35,7 @@ const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.ti
 const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
 const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
 const elig = eligQuoteShown(l); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
-const tagLinks = l.tags.map((t) => ({ name: t, href: `/t/${tagSlug(t)}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
+const tagLinks = l.tags.filter((t) => t !== '신입생').map((t) => ({ name: t, href: `/t/${tagSlug(t)}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);

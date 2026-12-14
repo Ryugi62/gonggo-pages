@@ -36,3 +36,11 @@ describe('신입생은 목록 칩이 아니다(칩 ≤5 유지)', () => {
     expect(TAGS.filter((t) => t.chip !== false)).toHaveLength(4);
   });
 });
+
+import { infoRows } from '../src/application/detailFit.ts';
+describe('신입생은 자격 줄에 쓰지 않는다(내부 입구 분류)', () => {
+  it('infoRows 자격 값에 신입생 없음', () => {
+    const rows = infoRows({ deadlineText: null, ddayLabel: null, tags: ['누구나', '신입생'] as never, eligLine: null, prize: null });
+    expect(JSON.stringify(rows)).not.toContain('신입생');
+  });
+});
