@@ -17,7 +17,7 @@ const chipTags = chips ? [...openTags].filter((t) => t.chip !== false && items.s
 // SPEC §43 AC-190 — 칩이 있는 분류 목록에만 필터 아이콘(→ 전체 화면 필터 페이지). 칩 밖 대상 이름은 data-tag-map으로 넘긴다.
 const filterHref = chips && feed ? `/c/${feed}/filter/` : null;
 // §44 AC-195 — 분류 목록의 캘린더 구독은 목록 끝(80화면 아래) 대신 머리 아이콘 → /c/<분류>/cal/
-const calHref = filterHref && feed && hasFeed(feed) ? `/c/${feed}/cal/` : null;
+const calHref = filterHref && feed && hasFeed(feed) ? `/c/${feed}/cal/` : catChips && feed && hasFeed(feed) ? `/t/${feed}/cal/` : null; // 6차 검수: 대상 목록도 머리 글자 단추 → 전체 화면
 // 해외 칩·태그 — 이 목록에 1건이라도 있을 때만(판단은 core, abroadFilter 이음)
 const extraHere = chips ? EXTRA_TAGS.filter((t) => items.some((l) => extraTagNames(l).includes(t.name))) : [];
 const abroadChip = extraHere.find((t) => t.slug === 'abroad');
@@ -41,15 +41,15 @@ const jsonLd = [
   {filterHref && <div class="head-lead"><p class="sub lead" data-head-lead>{lead}</p><div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div></div>}
   <div class="list-head">
     <p class="sub"><span data-count="list">{items.length}</span>건 · {filterHref ? '마감순' : '마감이 가까운 순서예요'}</p>
-    {filterHref && <span class="head-acts">{calHref && <a class="flt-btn" href={calHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더 구독</a>}</span>}
+    {calHref && <span class="head-acts">{calHref && <a class="flt-btn" href={calHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더 구독</a>}</span>}
   </div>
   {(chipTags.length > 0 || abroadChip) && <ul class="chips" style="margin-top:12px" aria-label="대상으로 좁히기">{chipTags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`} data-chip data-slug={t.slug} data-tag={t.name} aria-pressed="false">{t.name}</a></li>)}{abroadChip && filterHref && <li><a class="chip gray" href={`${filterHref}?t=abroad`} data-chip data-slug={abroadChip.slug} data-tag={abroadChip.name} aria-pressed="false">{abroadChip.name}</a></li>}</ul>}
   {tagMap && <span data-tag-map={tagMap} hidden></span>}
   <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 조건에 맞는 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
   <p class="sub" style="margin-top:24px" data-empty="list" hidden={items.length > 0}>지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 전체 보기</a></p>
   {catChipList.length > 1 && <ul class="chips" style="margin-top:12px" aria-label="분야로 좁히기">{catChipList.map((c) => <li><a class="chip gray" href={`/c/${c.slug}/`} data-chip data-slug={c.slug} data-tag={c.name} aria-pressed="false">{c.name}</a></li>)}</ul>}
-  {!filterHref && feed && hasFeed(feed) && <details class="more-door" style="margin-top:8px"><summary>캘린더 구독<Chevron /></summary><CalendarSubscribe feed={feed} /></details>}   {/* 5차 검수: 목록 끝(11화면 아래) → 건수·칩 바로 아래 접힘 한 줄 */}
   <section class="list-body"><ListingList items={items} hideCategory={items.length > 0 && items.every((l) => l.category === items[0].category)} /></section>
+  {!filterHref && !catChips && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}   {/* 이번 주 등 대상 칩 없는 목록은 기존대로 끝 상자 */}
   {(chipTags.length > 0 || abroadChip || catChipList.length > 1) && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
   <slot />
 </Layout>

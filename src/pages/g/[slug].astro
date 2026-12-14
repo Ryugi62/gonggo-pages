@@ -54,7 +54,7 @@ const catSlug = categorySlug(l.category);
 const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug && isOpen(x, today, nowHM)).length; // §61 마감 카드 「접수 중인 N건」 — 빌드 값
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 // 주 버튼 = core picksCta() 하나(준비 틀 화면으로). 원문은 글자 링크(detail.source)로 내렸다. 마감된 공고는 지금 낼 수 있는 공고로.
-const cta = closed ? { href: openCat, label: `지금 낼 수 있는 ${l.category} 보기` } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(l.aiUse, DRAFT_ON), below: DRAFT_ON && l.aiUse !== 'FORBIDDEN' ? nbspDot(DRAFT_COPY.draftFreeNotice) : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
+const cta = closed ? { href: openCat, label: `접수 중인 ${l.category} ${openInCategory.toLocaleString('ko-KR')}건 보기` } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(l.aiUse, DRAFT_ON), below: DRAFT_ON && l.aiUse !== 'FORBIDDEN' ? nbspDot(DRAFT_COPY.draftFreeNotice) : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
 const shownName = titleNameFull(l.name);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull) — 원문 이름은 보조 한 줄
 const path = `/g/${l.slug}/`;
 const site = Astro.site!.href.replace(/\/$/, '');
@@ -120,7 +120,7 @@ const team = !closed && isTeamContest(l);---
   </section>
   )}
 
-  {elig && (
+  {elig && !closed && (
   <section>
     <h2>누가 낼 수 있나요?</h2>
     <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
@@ -138,6 +138,13 @@ const team = !closed && isTeamContest(l);---
   <section class="rows" style="margin-top:0" data-closed-show hidden={!closed} aria-label="끝난 원문">   {/* 5차 검수: 앱 문 줄과 같은 묶음처럼 붙임 */}
     <a class="row" href={l.url} target="_blank" rel="noopener"><span class="rt"><b>끝난 원문 공고 보기</b><span>마감된 공고도 원문은 그대로 볼 수 있어요</span></span><Chevron /></a>
   </section>
+  {elig && closed && (   /* 6차 검수 r1: 마감 상세는 행동 줄 뒤에 인용 */
+  <section>
+    <h2>누가 낼 수 있나요?</h2>
+    <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
+    <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
+  </section>
+  )}
 
   {hasClauseInfo && (
     <details id="clauses">

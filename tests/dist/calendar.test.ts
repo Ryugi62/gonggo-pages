@@ -54,7 +54,7 @@ describe('C2 구독 피드', () => {
   it('홈·분류·태그·이번 주에 구독 상자', () => {
     expect(readFileSync('dist/week/index.html', 'utf8')).toContain('/intent/cal/sub/all'); // §37 AC-161: 전체 구독은 홈이 아니라 /week/ 접힘
     for (const f of feeds.filter((x) => x.slug !== 'all')) {
-      const p = f.slug === 'founder-week' ? 'dist/week/index.html' : existsSync(`dist/c/${f.slug}/cal/index.html`) ? `dist/c/${f.slug}/cal/index.html` : // §44 AC-195 분류 구독은 /c/<분류>/cal/
+      const p = f.slug === 'founder-week' ? 'dist/week/index.html' : existsSync(`dist/c/${f.slug}/cal/index.html`) ? `dist/c/${f.slug}/cal/index.html` : existsSync(`dist/t/${f.slug}/cal/index.html`) ? `dist/t/${f.slug}/cal/index.html` : // §44 AC-195 분류 구독은 /c/<분류>/cal/ · 대상 구독은 /t/<대상>/cal/(12/15 6차 검수)
         existsSync(`dist/c/${f.slug}/index.html`) ? `dist/c/${f.slug}/index.html` : `dist/t/${f.slug}/index.html`;
       const page = readFileSync(p, 'utf8');
       expect(page, p).toContain(`/intent/cal/sub/${f.slug}`);

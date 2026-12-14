@@ -10,7 +10,8 @@ describe('대상 목록 분야 칩(12/15 3차 검수 r1~r3)', () => {
     expect(h).toMatch(/data-tags="[^"]*(공모전|대외활동)/);
     expect(h).toContain('[data-chip]'); // 칩 스크립트 실림
     expect(h.indexOf('aria-label="분야로 좁히기"')).toBeLessThan(h.indexOf('class="list-body"')); // 4차 r1: 칩은 결과 위
-    expect(h.indexOf('<summary>캘린더 구독')).toBeLessThan(h.indexOf('class="list-body"')); // 5차: 캘린더 구독은 목록 위 접힘 한 줄
+    expect(h).toContain('href="/t/freshman/cal/"'); // 6차: 머리 글자 단추 → 전체 화면
+    expect(h).not.toContain('<summary>캘린더 구독');
   });
 });
 describe('긴 목록 맨 위로', () => {
