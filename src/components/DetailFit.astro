@@ -16,10 +16,12 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       return <li class="irow"><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn ${badgeClassOfDday(dd[2]!)}`.trim()}>{dd[2]}</span></> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
     })}
   </ul>
+  {!closed && (
   <div class="fit-acts">
-    {!closed && <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>}
-    {!closed && <a class="tl fit-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a>}   {/* 마감이면 원문은 아래 「끝난 원문 공고 보기」 행 한 번만(12/15 검수) */}
+    <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>
+    <a class="tl fit-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a>
   </div>
+  )}   {/* 마감이면 저장·원문 줄 자체를 없앤다 — 원문은 아래 「끝난 원문 공고 보기」 행 한 번(12/15 검수, 빈 틈 0) */}
   <script type="application/json" id="fit-data" set:html={data}></script>
 </section>
 

@@ -184,6 +184,7 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       // 12/15 검수: 비슷한 대회 목록이 카드보다 위(첫 화면에 대안), 원문 링크는 한 번(끝난 원문 행), QR 모달은 마감용 문구
       expect(h.indexOf('id="rel-h"'), l.slug).toBeLessThan(h.indexOf('data-bridge-card="closed"'));
       expect(h, l.slug).not.toContain('class="tl fit-src"');
+      expect(h, l.slug).not.toContain('class="fit-acts"'); // 빈 도구 줄(빈 틈) 0
       const modal = h.slice(h.indexOf('id="bridge-qr-modal"'), h.indexOf('id="bridge-qr-svg"'));
       expect(modal, l.slug).toContain('토스에서 공고콕 열기');
       expect(modal, l.slug).not.toMatch(/초안|무료/);
