@@ -4,6 +4,7 @@ import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { readFileSync, existsSync } from 'node:fs';
 import { clausePreview, clauseCollections } from '../../src/domain/clausePreview.ts';
+import { listRows } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
 // AC-70·71 (SPEC §19) — AWS 빌드 여부는 pro 링크로 판별
@@ -43,11 +44,11 @@ describe('AC-71 모음 페이지', () => {
 // AC-73 (SPEC §20) 주간 마감 임박 요약 글
 import { weeklyDigest } from '../../src/application/weeklyDigest.ts';
 describe('AC-73 digest', () => {
-  const d = weeklyDigest(ls as any, buildDay());
+  const d = weeklyDigest(listRows(ls as any, buildDay()) as any, buildDay()); // 화면(site/data.ts)과 같은 길: core listRows를 거친 목록 — 안 거치면 매일 공급으로 늘어난 행에서 어긋난다(§60)
   it('항목 수·링크·sitemap·금지 토큰', () => {
-    expect(d.length).toBeGreaterThan(0);
     const h = readFileSync(`dist/digest/${data.generatedAt}/index.html`, 'utf8');
     expect((h.match(/<li style="margin:16px 0">/g) ?? []).length).toBe(d.length);
+    if (d.length === 0) expect(h).toContain('접수 중인 공고가 없어요'); // 상금 있는 대학생·청년 공고가 열흘 안에 없으면 빈 안내(§60 공급 뒤에도 있을 수 있다)
     for (const l of d) { expect(h).toContain(`/g/${l.slug}/`); expect(h).toContain('원문 공고 보기'); }
     expect(readFileSync('dist/sitemap.xml', 'utf8')).toContain(`/digest/${data.generatedAt}/`);
     expect(findForbidden(h.replace(/<[^>]+>/g, ' '))).toEqual([]);
