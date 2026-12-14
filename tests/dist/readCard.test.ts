@@ -20,7 +20,8 @@ describe('AC-99 상세 = 읽는 법 한 줄 진입, 4칸은 /read/', () => {
       const h = page(l.slug);
       expect((h.match(/id="read-card"/g) ?? []).length, l.slug).toBe(0);
       const n = (h.match(new RegExp(`href="/g/${l.slug}/read/"`, 'g')) ?? []).length;
-      expect(n, l.slug).toBe(hasCard(l.category, l.name) ? 1 : 0);
+      const shut = h.includes('data-bridge-card="closed"'); // 12/15 검수 2차: 마감 상세엔 심사 4가지 진입 행 없음(/read/ 화면은 남김)
+      expect(n, l.slug).toBe(hasCard(l.category, l.name) && !shut ? 1 : 0);
       expect(existsSync(`dist/g/${l.slug}/read/index.html`), l.slug).toBe(hasCard(l.category, l.name));
     }
   });

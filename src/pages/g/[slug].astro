@@ -173,14 +173,14 @@ const team = !closed && isTeamContest(l);---
     <summary>더 보기<Chevron /></summary>
     <section class="rows door" aria-label="더 보기">
       <TossMiniappLink slug={l.slug} />
-      {readCard && (
+      {readCard && !closed && (
         <a class="row" href={`/g/${l.slug}/read/`}>
           <span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>대회가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span>
           <Chevron />
         </a>
       )}
     </section>
-  </details>
+  </details>   {/* 공식 앱 문 링크는 모든 상세에 1개(§33 문 정책) — 마감 상세는 심사 4가지 행만 뺀다(12/15 검수 2차) */}
 
 </Layout>
 <script is:inline>

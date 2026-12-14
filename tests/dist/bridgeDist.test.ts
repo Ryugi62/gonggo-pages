@@ -186,6 +186,8 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       expect(h.indexOf('id="rel-h"'), l.slug).toBeLessThan(h.indexOf('data-bridge-card="closed"'));
       expect(h, l.slug).not.toContain('class="tl fit-src"');
       expect(h, l.slug).not.toContain('class="fit-acts"'); // 빈 도구 줄(빈 틈) 0
+      expect(h, l.slug).not.toContain('심사에서 보는 4가지 먼저 보기'); // 2차 검수: 마감 공고엔 심사 읽기 없음
+      expect(h, l.slug).not.toContain('u1F50E'); // 2차 검수: 없는 3D 이모지(깨진 그림)
       const modal = h.slice(h.indexOf('id="bridge-qr-modal"'), h.indexOf('id="bridge-qr-svg"'));
       expect(modal, l.slug).toContain('토스에서 공고콕 열기');
       expect(modal, l.slug).not.toMatch(/초안|무료/);
