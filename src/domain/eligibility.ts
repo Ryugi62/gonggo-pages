@@ -83,3 +83,14 @@ export function tagsFor(quote: string, name: string, c: Constraints): Eligibilit
   if (c.business) tags.push('창업자');
   return tags;
 }
+
+// 오민성 대조표 18 「신입생은 링커리어 모름」 — 신입생 입구(/t/freshman/)는 학년 제한 없는 대학생·누구나 공고. 매일 공급 회차가 손 없이 갱신한다.
+const GRADE_LIMIT = /[2-4]\s*학년|고학년|졸업\s*예정|졸업생|졸업자|\d\s*학기\s*이상|석사|박사|대학원생\s*만|대학원생만/;
+const SCHOOL_ONLY = /초[·ㆍ,\s]*중[·ㆍ,\s]*고|초등학생|중학생|고등학생|청소년/;
+export function withFreshmanTag<T extends { tags: EligibilityTag[]; eligibilityQuote?: string | null; name: string }>(l: T): T {
+  if (l.tags.includes('신입생')) return l;
+  if (!l.tags.some((t) => t === '대학생' || t === '누구나')) return l;
+  const text = `${l.eligibilityQuote ?? ''} ${l.name}`;
+  if (GRADE_LIMIT.test(text) || SCHOOL_ONLY.test(text)) return l;
+  return { ...l, tags: [...l.tags, '신입생'] };
+}
