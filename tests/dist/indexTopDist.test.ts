@@ -9,6 +9,7 @@ describe('대상 목록 분야 칩(12/15 3차 검수 r1~r3)', () => {
     expect(chips.length).toBeLessThanOrEqual(5);
     expect(h).toMatch(/data-tags="[^"]*(공모전|대외활동)/);
     expect(h).toContain('[data-chip]'); // 칩 스크립트 실림
+    expect(h.indexOf('aria-label="분야로 좁히기"')).toBeLessThan(h.indexOf('class="list-body"')); // 4차 r1: 칩은 결과 위
   });
 });
 describe('긴 목록 맨 위로', () => {
