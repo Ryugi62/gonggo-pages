@@ -32,7 +32,7 @@ const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
     data-bridge-page="closed"
     data-bridge-slug={slug}
     data-bridge-href={dest.mobileUrl}
-    data-bridge-qr={dest.pcQrUrl}
+    data-bridge-qr={dest.pcQrUrl === dest.mobileUrl ? undefined : dest.pcQrUrl}
     data-bridge-mode={dest.mode}
   >{closedCard.cta}</button>
 </section>
@@ -58,7 +58,7 @@ const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
     data-bridge-page="detail"
     data-bridge-slug={slug}
     data-bridge-href={dest.mobileUrl}
-    data-bridge-qr={dest.pcQrUrl}
+    data-bridge-qr={dest.pcQrUrl === dest.mobileUrl ? undefined : dest.pcQrUrl}
     data-bridge-mode={dest.mode}
   >{dest.ctaLabelMobile}</button>
 </section>

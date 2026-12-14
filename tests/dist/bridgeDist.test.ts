@@ -190,6 +190,17 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
     expect(open).not.toContain('data-bridge-card="closed"');
   });
 
+  it('앱 문 스크립트는 정적 /door.js — /pro/는 스크립트 0, 상세 HTML엔 한 줄 참조뿐', () => {
+    const js = readFileSync('dist/door.js', 'utf8');
+    expect(js).toContain('gk_ch');
+    expect(js).toContain('toss.onelink.me');
+    expect(js).toContain('(^|\\\\.)naver');
+    expect(readFileSync('dist/pro/index.html', 'utf8')).not.toContain('door.js');
+    const h = readFileSync(`dist/g/${closedListing.slug}/index.html`, 'utf8');
+    expect(h.match(/door\.js/g)?.length).toBe(1);
+    expect(h).not.toContain('toss.onelink.me\'');
+  });
+
   it('AC-61-1: 카드는 「마감됐어요」 줄 바로 아래, 관련 목록 위', () => {
     const h = readFileSync(`dist/g/${closedListing.slug}/index.html`, 'utf8');
     const iCard = h.indexOf('data-bridge-card="closed"');
