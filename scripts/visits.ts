@@ -3,7 +3,7 @@
 // 운영자 IP는 저장소에 두지 않는다 — privacy.local.json 의 "operatorIps"([{code,ip}])/"selfIps"(gitignore) 또는 환경 변수 GONGGO_SELF_IPS(쉼표, code=ip 또는 ip).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countBridgeIntents, countPortfolioSteps } from '../src/application/visitCount.ts';
+import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countBridgeIntents, bridgeFunnelLine, countPortfolioSteps } from '../src/application/visitCount.ts';
 import { parseOperatorRegistry } from '../src/domain/traffic.ts';
 import { verdict } from '../src/application/verdict.ts';
 import { isEdgeLog, edgeReadCommand } from '../src/application/edgeLogs.ts';
@@ -40,6 +40,7 @@ const sub = countSubSteps(intent, opts);
 console.log(`메일 구독(SPEC §25) 폼 펼침 ${sub.click} · 저장 완료 ${sub.request} (기준 ${since}~, 운영자 IP·gk_test 제외)`);
 const bridge = countBridgeIntents(intent, opts);
 console.log(`문 클릭(SPEC §33·§58 /intent/app-card) ${countAppCardClicks(intent, opts)} · 면별: ${fmt(countAppCardBySurface(intent, opts) as Record<string, number>)} · 기기: mobile ${bridge.byDevice.mobile} · pc ${bridge.byDevice.pc} · 행동: cta_click ${bridge.byAction.cta_click} · qr_open ${bridge.byAction.qr_open} · 제외: 운영자 ${bridge.excluded.operator} · 시험 ${bridge.excluded.test} (기준 ${since}~, 운영자 IP·헤드리스·gk_test 제외, ping+비콘은 한 사람·하루 1)`);
+console.log(`${bridgeFunnelLine(land.bySource, bridge.byChannel)} (SPEC §61: 착지=사이트 전체 사람 착지, 노출=마감 카드 card_view, 클릭=cta_click+qr_open, 사람·하루 1)`);
 console.log(`무료 페이지 사람 착지 ${land.visitors}명 · 페이지뷰 ${land.pageviews} · 모바일 상세 보기 ${land.mobileDetailViews}(12/09 판정: ≥50에 문 클릭 <3) · 유입원: ${fmt(land.bySource)} · 날짜별: ${fmt(land.byDay)}`);
 const search = ['google', 'naver', 'daum', 'bing', 'chatgpt'].reduce((n, k) => n + (land.bySource[k] ?? 0), 0);
 console.log(`검색 착지(google+naver+daum+bing+chatgpt) ${search} — 목표 10/21 ≥ 30 · /pro 목표 ≥ 5`);

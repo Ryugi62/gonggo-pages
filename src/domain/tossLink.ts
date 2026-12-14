@@ -1,10 +1,12 @@
-import { APP_HOME_LINK, appDetailScheme, carryFromWeb, prepFrameScheme, type PrepCarry, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
+import { APP_HOME_LINK, APP_SCHEME, appDetailScheme, carryFromWeb, prepFrameScheme, type PrepCarry, subscriptionOffer, tossOpenLink } from '@gonggokok/core';
 
 /** §55 4회차: 웹 답 → 앱 조건 2개(core 한 곳) — 화면 스크립트는 domain만 가져온다. */
 export { carryFromWeb };
 // SPEC §28·§30 — 토스 앱 미니앱 「공고콕」으로 가는 링크. 순수: 문자열 → 문자열.
 /** 앱인토스 콘솔 「홍보 소재」 공식 단축 링크 — 토스 미설치·PC·딥링크가 안 열릴 때의 폴백이자 앱 홈 */
 export const TOSS_MINIAPP_URL = APP_HOME_LINK; // §55: core appLinks 한 곳
+/** §61: 앱 첫 화면을 진입 스킴으로 여는 onelink — 공식 단축 링크와 달리 스킴 쿼리(src·ch)를 앱이 받는다(단축 링크는 쿼리 전달 근거 없음). 마감 카드 전용. */
+export const APP_HOME_SCHEME_LINK = tossOpenLink(`${APP_SCHEME}/`);
 export const TOSS_MINIAPP_COPY = {
   title: '토스 앱에서 마감 임박 공고를 한눈에 봐요',
   sub: '공고 마감과 AI 사용 규정을 토스 앱 미니앱 공고콕에서 볼 수 있어요.',
