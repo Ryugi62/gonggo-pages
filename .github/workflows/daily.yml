@@ -1,0 +1,77 @@
+# 매일 자동 공급 루프 — SPEC §60. 맥이 꺼져도 06:10 KST에 공개 공고 수집 → 병합 → 빌드·시험 → 서버 사이트 폴더 동기화 → 색인 알림.
+# 끄는 법: gh workflow disable daily.yml · 서버 authorized_keys에서 gonggo-ci 줄 삭제.
+name: daily
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 06:10 KST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  supply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # @gonggokok/core는 맥의 형제 폴더(../gonggokok/packages/core) 의존 — CI에선 저장소 안 사본(vendor/)을 같은 자리에 둔다
+      - name: core 사본 배치
+        run: |
+          mkdir -p ../gonggokok/packages
+          cp -R vendor/gonggokok-core ../gonggokok/packages/core
+      - run: npm ci
+      - name: 수집
+        run: python3 collector/collect.py --out .cache/opps.jsonl
+      # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
+      - name: 병합(옛 URL 보존)
+        run: OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
+      - run: npm test
+      - run: DEPLOY_TARGET=aws npm run build
+      - run: DEPLOY_TARGET=aws npm run test:dist
+      - name: 화면 잠금 검사
+        id: lock
+        run: |
+          if ! git rev-parse -q --verify refs/tags/ux-passed >/dev/null; then
+            echo "화면 잠금 태그 ux-passed 없음 — 배포 건너뜀(자료 커밋만)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet ux-passed HEAD -- src public astro.config.mjs; then
+            echo "화면 변경 없음 — 배포"; echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "화면 변경 — 맥 배포 대기 (ux-passed 뒤 src·public·astro.config.mjs가 바뀜, 배포 건너뜀)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 배포(서버 사이트 폴더만 — 키가 rrsync로 제한됨)
+        if: steps.lock.outputs.deploy == 'true'
+        env:
+          DEPLOY_KEY: ${{ secrets.GONGGO_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.GONGGO_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/gonggo_ci && chmod 600 ~/.ssh/gonggo_ci
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host 43.202.151.104\n  IdentityFile ~/.ssh/gonggo_ci\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' > ~/.ssh/config
+          rsync -az --delete dist/ ubuntu@43.202.151.104:
+      - name: 색인 알림
+        if: steps.lock.outputs.deploy == 'true'
+        run: |
+          KEY=$(grep -oP "INDEXNOW_KEY = '\K[0-9a-f]+" src/infrastructure/config.ts)
+          if [ -n "$KEY" ] && [ -f "public/$KEY.txt" ]; then npm run indexnow; else echo "색인 키 파일 없음 — 건너뜀"; fi
+      - name: 자료 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/listings.json data/digest-dates.json
+          if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
+          git commit -m "자료: 매일 공급 회차 $(TZ=Asia/Seoul date +%F) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
