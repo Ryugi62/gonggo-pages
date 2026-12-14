@@ -179,8 +179,8 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
     for (const l of closed) {
       const h = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
       expect(h.match(/data-bridge-card="closed"/g)?.length, l.slug).toBe(1);
-      expect(h).toContain('지금 낼 수 있는 비슷한 대회가 있어요');
-      expect(h).toContain('토스에서 비슷한 대회 보기');
+      expect(h).toContain('토스 공고콕에서 이어서 찾아보세요');
+      expect(h).toContain('토스에서 열기');
       const from = h.indexOf('data-bridge-card="closed"');
       const card = h.slice(from, h.indexOf('</section>', from));
       expect(card).toContain('접수 중인');

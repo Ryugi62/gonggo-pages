@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { picksCta } from '@gonggokok/core';
+import { ctaFor } from '@gonggokok/core';
+import { DRAFT_ON } from '../../src/application/draftFlow.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -27,7 +28,11 @@ describe('데이터 — dist 상세가 병합 목록 전부(소멸 0)이고 정�
     const idx = readFileSync('dist/index.html', 'utf8');
     expect(idx).not.toContain('11월 2일(월) 마감');
     const sm = readFileSync('dist/sitemap.xml', 'utf8');
-    expect((sm.match(/<loc>[^<]*\/g\/[^<]*<\/loc>/g) ?? []).length).toBe(file.listings.length - closed.length);
+    // §59(12/12) 뒤 사이트맵은 열린 공고 중 색인 가치 있는 것만 — 그래서 「열린 수와 같다」가 아니라 「열린 것만·0보다 많다」(§53 뜻 그대로)
+    const locs = [...sm.matchAll(/<loc>[^<]*\/g\/([^/<]+)\/<\/loc>/g)].map((m) => m[1]);
+    expect(locs.length).toBeGreaterThan(0);
+    expect(locs.length).toBeLessThanOrEqual(file.listings.length - closed.length);
+    for (const s of locs) expect(isOpen(by.get(s), T, buildTime()), s).toBe(true);
   });
 });
 
@@ -65,10 +70,12 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
       if (h.includes('id="clauses"')) expect(h.indexOf('id="clauses"'), s).toBeGreaterThan(rel);
     }
   });
-  it('열린 상세: 주 버튼은 picksCta(이 대회로 …), 원문은 글자 링크, 비슷한 공고는 열린 것만', () => {
+  it('열린 상세: 주 버튼은 ctaFor(화면과 같은 글자), 원문은 글자 링크, 비슷한 공고는 열린 것만', () => {
     for (const s of pick(open, 40)) {
       const h = html(s);
-      expect(h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400), s).toContain(picksCta());
+      const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400);
+      // 화면과 같은 함수 ctaFor — AI 사용 규정(원문 AI 금지 반영 applyAiBan 뒤 값)에 따라 「초안 만들기」/「준비 시작하기」 중 하나
+      expect(['ALLOWED', 'UNSTATED', 'FORBIDDEN'].map((a) => ctaFor(a as never, DRAFT_ON)).some((t) => bar.includes(t)), s).toBe(true);
       expect(h, s).toContain('공고 원문 보기');
       const sec = h.slice(h.indexOf('id="rel-h"'));
       const rows = [...sec.slice(0, sec.indexOf('</ul>')).matchAll(/href="\/g\/([^/"]+)\/"/g)].map((m) => m[1]);
