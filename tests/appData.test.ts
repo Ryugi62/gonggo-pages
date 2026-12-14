@@ -23,7 +23,7 @@ describe('AC-60-3 앱 자료', () => {
   });
   it('상세는 열린 공고의 정해진 키만(내부 키 없음)', () => {
     const d = detailDoc(listings[0]);
-    expect(Object.keys(d).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'eligibilityQuote', 'name', 'organizer', 'prize', 'rolling', 'slug', 'url']);
+    expect(Object.keys(d).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'eligibilityQuote', 'name', 'organizer', 'prize', 'raw', 'rolling', 'slug', 'url']); // raw = 공개 레코드(PublicListing) — 12/15 앱 준비 틀
   });
   it('가격 숫자 0 — 가격 키·Pro 요금 문구 없음', () => {
     const s = JSON.stringify([catalogRows(listings, TODAY), detailDoc(listings[0])]);
@@ -46,5 +46,15 @@ describe('새 열린 slug', () => {
     expect(mergeNewSlugs({ date: TODAY, slugs: ['a'] }, ['b'], TODAY)).toEqual({ date: TODAY, slugs: ['a', 'b'] });
     expect(mergeNewSlugs({ date: '2026-12-14', slugs: ['a'] }, ['b'], TODAY)).toEqual({ date: TODAY, slugs: ['b'] });
     expect(mergeNewSlugs(null, ['b'], TODAY)).toEqual({ date: TODAY, slugs: ['b'] });
+  });
+});
+
+describe('detailDoc raw — 앱이 새 공고의 준비 틀 후보를 같은 함수로 만든다(12/15 앱 검수: 원격 slug 초안 단추 막다른 길)', () => {
+  it('상세 JSON에 공고 원본 레코드(raw)가 그대로 실린다', async () => {
+    const { detailDoc } = await import('../src/application/appData.ts');
+    const l = { slug: 's1', name: 'n', organizer: 'o', category: '공모전', deadline: '2026-12-31', tags: ['대학생'], eligibilityQuote: 'q', aiUse: 'UNSTATED', url: 'https://x' } as never;
+    const d = detailDoc(l) as { raw?: { slug: string; tags: string[] } };
+    expect(d.raw?.slug).toBe('s1');
+    expect(d.raw?.tags).toEqual(['대학생']);
   });
 });

@@ -27,6 +27,7 @@ export const catalogRows = (listings: PublicListing[], today: string, nowHM?: st
 export const detailDoc = (l: PublicListing) => ({
   slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime,
   rolling: l.rolling, prize: l.prize, eligibilityQuote: l.eligibilityQuote, aiUse: l.aiUse, url: l.url,
+  raw: l, // 12/15 앱 검수 — 앱이 번들에 없는 새 공고도 준비 틀 후보를 같은 함수(prepCandidates)로 만든다(공개 페이지에 이미 나가는 공개 자료)
 });
 
 /** KST ISO(+09:00) */
