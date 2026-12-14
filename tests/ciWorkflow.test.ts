@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
 
 // SPEC §60 AC-60-5 — 매일 공급 워크플로의 계약(화면 잠금·배포 범위·자료 커밋)과 CI용 core 사본
 const wf = existsSync('.github/workflows/daily.yml') ? readFileSync('.github/workflows/daily.yml', 'utf8') : '';
@@ -46,17 +45,12 @@ describe('AC-60-5 daily.yml', () => {
   });
 });
 
-describe('CI용 core 사본(vendor) — 맥 형제 폴더와 같다', () => {
-  const sib = '../gonggokok/packages/core';
-  const list = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? list(join(d, f)).map((x) => join(f, x)) : [f]));
-  it('vendor/gonggokok-core가 있다', () => {
-    expect(existsSync('vendor/gonggokok-core/package.json')).toBe(true);
-    expect(existsSync('vendor/gonggokok-core/src/index.ts')).toBe(true);
+describe('core는 비공개 레포에서 받는다(공개 레포에 소스 사본 0)', () => {
+  it('읽기 전용 배포 키로 Ryugi62/gonggokok를 받아 ../gonggokok로 옮긴다', () => {
+    expect(wf).toContain('repository: Ryugi62/gonggokok');
+    expect(wf).toContain('ssh-key: ${{ secrets.GONGGOKOK_CORE_KEY }}');
+    expect(wf).toContain('mv gonggokok-src ../gonggokok');
+    expect(wf.indexOf('mv gonggokok-src')).toBeLessThan(wf.indexOf('npm ci'));
   });
-  it.skipIf(!existsSync(`${sib}/src`))('src 전 파일이 형제 폴더와 바이트 동일', () => {
-    const a = list(`${sib}/src`).sort();
-    const b = list('vendor/gonggokok-core/src').sort();
-    expect(b).toEqual(a);
-    for (const f of a) expect(readFileSync(`vendor/gonggokok-core/src/${f}`, 'utf8') === readFileSync(`${sib}/src/${f}`, 'utf8'), f).toBe(true);
-  });
+  it('vendor 사본 없음', () => expect(existsSync('vendor')).toBe(false));
 });

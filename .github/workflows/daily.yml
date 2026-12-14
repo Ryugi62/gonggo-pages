@@ -26,11 +26,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # @gonggokok/core는 맥의 형제 폴더(../gonggokok/packages/core) 의존 — CI에선 저장소 안 사본(vendor/)을 같은 자리에 둔다
-      - name: core 사본 배치
-        run: |
-          mkdir -p ../gonggokok/packages
-          cp -R vendor/gonggokok-core ../gonggokok/packages/core
+      # @gonggokok/core는 맥의 형제 폴더(../gonggokok/packages/core) 의존 — 비공개 레포를 읽기 전용 배포 키로 받아 같은 자리에 둔다
+      - uses: actions/checkout@v4
+        with:
+          repository: Ryugi62/gonggokok
+          ref: main
+          ssh-key: ${{ secrets.GONGGOKOK_CORE_KEY }}
+          path: gonggokok-src
+      - name: core 배치(맥과 같은 형제 폴더)
+        run: mv gonggokok-src ../gonggokok
       - run: npm ci
       - name: 수집
         run: python3 collector/collect.py --out .cache/opps.jsonl

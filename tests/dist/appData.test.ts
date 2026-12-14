@@ -10,7 +10,7 @@ describe('AC-60-3 dist app-data', () => {
     expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'name', 'organizer', 'rolling', 'slug']);
     const status = j('dist/status.json');
     expect(rows.length).toBe(status.open);
-    expect(JSON.stringify(rows)).not.toMatch(/price|가격|4,?900|9,?900/);
+    expect(JSON.stringify(rows)).not.toMatch(/"[^"]*(price|fee|amount)[^"]*":|(4,?900|9,?900)\s*원/i); // 공고 이름의 「착한가격업소」는 가격 숫자가 아니다
   });
   it('g/<slug>.json — 목록 행마다 상세 1개', () => {
     const rows = j('dist/app-data/catalog.json') as { slug: string }[];

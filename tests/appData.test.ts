@@ -27,7 +27,7 @@ describe('AC-60-3 앱 자료', () => {
   });
   it('가격 숫자 0 — 가격 키·Pro 요금 문구 없음', () => {
     const s = JSON.stringify([catalogRows(listings, TODAY), detailDoc(listings[0])]);
-    expect(s).not.toMatch(/price|가격|4,?900|9,?900|월\s*\d/);
+    expect(s).not.toMatch(/"[^"]*(price|fee|amount)[^"]*":|(4,?900|9,?900)\s*원|월\s*\d/i);
   });
   it('상태 파일: 건수·새 slug·채널', () => {
     const st = statusDoc({ listings, today: TODAY, now: new Date('2026-12-14T21:12:03Z'), newSlugs: ['open-1'], channels: { wevity: { n: 3, error: null } } });
