@@ -2,7 +2,7 @@
 // SPEC §44 AC-195 같은 꼴 — 대상 목록(/t/) 마감 캘린더 화면(12/15 6차 검수: 목록 사이 접힘 → 머리 글자 단추 → 이 화면)
 import Layout from '../../../layouts/Layout.astro';
 import CalendarSubscribe from '../../../components/CalendarSubscribe.astro';
-import Chevron from '../../../components/Chevron.astro';
+import BackLine from '../../../components/BackLine.astro';
 import { allTags as tags, hasFeed, index, feedUrl } from '../../../adapters/site/data.ts';
 import { googleSubscribeUrl } from '../../../domain/ics.ts';
 export function getStaticPaths() {
@@ -14,10 +14,10 @@ const CAL_SVG = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stro
 ---
 <Layout title={`${c.name} 마감 캘린더 구독 | 공고콕`} description={`접수 중인 ${c.name} ${n}건의 마감을 내 캘린더로 받아요.`} path={`/t/${c.slug}/cal/`} noindex
   bottomCta={{ href: googleSubscribeUrl(feedUrl(c.slug)), label: '구글 캘린더로 구독하기', external: true, attrs: { 'data-intent': `/intent/cal/sub/${c.slug}` } }}>
+  <BackLine fallback={`/t/${c.slug}/`} />   {/* 8차 검수: 위쪽 뒤로 꺾쇠(칩·위치 유지) */}
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={`/t/${c.slug}/`}>{c.name}</a> › 캘린더 구독</nav>
   <img src="https://static.toss.im/3d-emojis/u1F4EC.png" alt="" width="64" height="64" />   {/* 7차 검수: 토스 3D 이모지 */}
   <h1>{c.name} 마감을 캘린더로 받기</h1>
   <p class="sub">접수 중인 {n.toLocaleString('ko-KR')}건의 마감일이 캘린더 일정으로 들어와요. 새로 정리한 공고도 같은 주소로 반영되고, 일정마다 자격 정리 링크가 붙어요.</p>
   <CalendarSubscribe feed={c.slug} page />
-  <div class="rows"><a class="row" href={`/t/${c.slug}/`} onclick="if(document.referrer.indexOf(location.host)>=0&&history.length>1){history.back();return false}"><span class="rt"><b>{c.name} 목록으로 돌아가기</b><span>마감순으로 {n.toLocaleString('ko-KR')}건 보기</span></span><Chevron /></a></div>
 </Layout>

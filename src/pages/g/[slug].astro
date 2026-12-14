@@ -96,7 +96,7 @@ const infoShown = rows;   // 16회차 r1: 명세 정보 줄(마감·자격·상�
 const team = !closed && isTeamContest(l);---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={!googleIndexable}>
   <BackLine fallback={openCat} />
-  <img class="d-hero" src={detailGraphicOf(l.category)} alt="" width="40" height="40" />
+  {!closed && <img class="d-hero" src={detailGraphicOf(l.category)} alt="" width="40" height="40" />}   {/* 8차 검수 r3: 마감 상세엔 트로피 그림 없음 */}
   <h1>{shownName}</h1>
   {subtitle && <p class="d-orig small">{subtitle}</p>}
 
@@ -136,7 +136,7 @@ const team = !closed && isTeamContest(l);---
   )}
   {closed && <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} closed={{ openCount: openInCategory, categoryName: l.category }} />}   {/* 4차 검수 r3: 앱 문 줄은 끝난 원문 줄 바로 위 — 인용이 두 줄 사이에 끼지 않게 */}
   <section class="rows" style="margin-top:0" data-closed-show hidden={!closed} aria-label="끝난 원문">   {/* 5차 검수: 앱 문 줄과 같은 묶음처럼 붙임 */}
-    <a class="row" href={l.url} target="_blank" rel="noopener"><span class="rt"><b>끝난 원문 공고 보기</b><span>마감된 공고도 원문은 그대로 볼 수 있어요</span></span><Chevron /></a>
+    <a class="row" href={l.url} target="_blank" rel="noopener"><span class="rt"><b>끝난 원문 공고 보기</b><span>주최 사이트로 이동해요</span></span><Chevron /></a>
   </section>
   {elig && closed && (   /* 6차 검수 r1: 마감 상세는 행동 줄 뒤에 인용 */
   <section>
