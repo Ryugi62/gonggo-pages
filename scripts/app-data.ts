@@ -12,6 +12,7 @@ const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });
 writeFileSync('dist/app-data/catalog.json', JSON.stringify(rows));
+writeFileSync('dist/app-data/404.json', JSON.stringify({ error: 'not_found' })); // nginx error_page — 없는 공고 404에도 CORS(12/15 앱 검수)
 const bySlug = new Map(listings.map((l) => [l.slug, l]));
 for (const r of rows) writeFileSync(`dist/app-data/g/${r.slug}.json`, JSON.stringify(detailDoc(bySlug.get(r.slug)!)));
 
