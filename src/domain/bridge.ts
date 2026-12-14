@@ -190,7 +190,7 @@ export function buildClosedBridge(input: { openCount: number; categoryName: stri
   const n = input.openCount > 0 ? ` ${input.openCount}건` : '';
   return {
     headline: '조건에 맞는 대회만 골라 보기',
-    line: `토스 공고콕에서 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 대회를 골라 줘요`,
+    line: `토스 공고콕에서 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,   // 3차 검수 r2: 「골라」 반복 제거
     cta: '토스에서 열기',
     qrTitle: '토스에서 공고콕 열기',
     qrDesc: `폰 카메라로 찍으면 접수 중인 ${input.categoryName}${n}을 토스 공고콕에서 볼 수 있어요`,

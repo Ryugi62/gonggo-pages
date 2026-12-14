@@ -33,6 +33,7 @@ const jsonLd = [
   {/* §47 AC-211 위치 줄 = 홈 › 이 목록(글자) · AC-221 목록 화면은 하단 /check/ CTA 없음(상단 링크가 맡는다) */}
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <span aria-current="page">{crumb ?? heading}</span></nav>
   <h1>{heading}</h1>
+  {!filterHref && <p class="sub lead">{lead}</p>}   {/* 12/15 3차 검수: 이 목록이 무엇인지 제목 바로 아래(전엔 목록 끝) */}
   {filterHref && <div class="head-lead"><p class="sub lead" data-head-lead>{lead}</p><div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div></div>}
   <div class="list-head">
     <p class="sub"><span data-count="list">{items.length}</span>건 · {filterHref ? '마감순' : '마감이 가까운 순서예요'}</p>
@@ -45,6 +46,5 @@ const jsonLd = [
   <section class="list-body"><ListingList items={items} hideCategory={items.length > 0 && items.every((l) => l.category === items[0].category)} /></section>
   {(chipTags.length > 0 || abroadChip) && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
   {!filterHref && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}
-  {!filterHref && <p class="sub" style="margin-top:32px">{lead}</p>}
   <slot />
 </Layout>

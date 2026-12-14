@@ -181,7 +181,8 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       const h = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
       expect(h.match(/data-bridge-card="closed"/g)?.length, l.slug).toBe(1);
       expect(h).toContain('조건에 맞는 대회만 골라 보기');
-      expect(h).toContain('토스에서 열기');
+      expect(h).toContain('aria-label="토스에서 열기"'); // 3차 검수: 오른쪽은 화살표(줄 모양 통일), 글자는 접근성 이름
+      expect(h).toContain('>지금 낼 수 있는 대회</h2>'); // 「비슷한」 약속 제거(선정 규칙과 어긋남)
       // 12/15 검수: 비슷한 대회 목록이 카드보다 위(첫 화면에 대안), 원문 링크는 한 번(끝난 원문 행), QR 모달은 마감용 문구
       expect(h.indexOf('id="rel-h"'), l.slug).toBeLessThan(h.indexOf('data-bridge-card="closed"'));
       expect(h, l.slug).not.toContain('class="tl fit-src"');
