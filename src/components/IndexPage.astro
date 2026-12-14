@@ -11,7 +11,7 @@ import { EXTRA_TAGS, extraTagNames } from '../application/abroadFilter.ts';
 interface Props { crumb?: string; heading: string; title: string; description: string; path: string; lead: string; items: PublicListing[]; feed?: string; chips?: boolean; googleNoindex?: boolean }
 const { crumb, heading, title, description, path, lead, items, feed, chips = false, googleNoindex = false } = Astro.props;
 // §34 AC-136 — 결과 위 칩 ≤5(기존 /t/ 링크, 지금 열린 공고가 많은 순)
-const chipTags = chips ? [...openTags].filter((t) => items.some((l) => l.tags.includes(t.name))).sort((a, b) => items.filter((l) => l.tags.includes(b.name)).length - items.filter((l) => l.tags.includes(a.name)).length).slice(0, 5) : []; // 이 목록에 0건인 칩은 숨기고, 숫자는 싣지 않는다(낡을 수 있어서, §37 AC-159)
+const chipTags = chips ? [...openTags].filter((t) => t.chip !== false && items.some((l) => l.tags.includes(t.name))).sort((a, b) => items.filter((l) => l.tags.includes(b.name)).length - items.filter((l) => l.tags.includes(a.name)).length).slice(0, 5) : []; // 이 목록에 0건인 칩은 숨기고, 숫자는 싣지 않는다(낡을 수 있어서, §37 AC-159)
 // SPEC §43 AC-190 — 칩이 있는 분류 목록에만 필터 아이콘(→ 전체 화면 필터 페이지). 칩 밖 대상 이름은 data-tag-map으로 넘긴다.
 const filterHref = chips && feed ? `/c/${feed}/filter/` : null;
 // §44 AC-195 — 분류 목록의 캘린더 구독은 목록 끝(80화면 아래) 대신 머리 아이콘 → /c/<분류>/cal/
@@ -19,7 +19,7 @@ const calHref = filterHref && feed && hasFeed(feed) ? `/c/${feed}/cal/` : null;
 // 해외 칩·태그 — 이 목록에 1건이라도 있을 때만(판단은 core, abroadFilter 이음)
 const extraHere = chips ? EXTRA_TAGS.filter((t) => items.some((l) => extraTagNames(l).includes(t.name))) : [];
 const abroadChip = extraHere.find((t) => t.slug === 'abroad');
-const tagMap = filterHref ? JSON.stringify(Object.fromEntries([...openTags.filter((t) => items.some((l) => l.tags.includes(t.name))), ...extraHere].map((t) => [t.slug, t.name]))) : null;
+const tagMap = filterHref ? JSON.stringify(Object.fromEntries([...openTags.filter((t) => t.chip !== false && items.some((l) => l.tags.includes(t.name))), ...extraHere].map((t) => [t.slug, t.name]))) : null;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
