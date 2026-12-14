@@ -22,19 +22,17 @@ const closedCard = closed ? buildClosedBridge(closed) : null;
 const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
 ---
 {closedCard && (
-<section class="bridge-card bridge-closed" data-bridge-card="closed" data-bridge-closed aria-labelledby="bridge-closed-h">
-  <h2 class="bridge-h" id="bridge-closed-h">{closedCard.headline}</h2>
-  <p class="bridge-closed-line">{closedCard.line}</p>
+<section class="rows bridge-closed" data-bridge-card="closed" data-bridge-closed aria-label={closedCard.headline}>
   <button
     type="button"
-    class="bridge-cta bridge-cta-weak"
+    class="row bridge-row"
     data-bridge-cta
     data-bridge-page="closed"
     data-bridge-slug={slug}
     data-bridge-href={dest.mobileUrl}
     data-bridge-qr={dest.pcQrUrl === dest.mobileUrl ? undefined : dest.pcQrUrl}
     data-bridge-mode={dest.mode}
-  >{closedCard.cta}</button>
+  ><img class="bridge-row-ic" src="https://static.toss.im/3d-emojis/u1F50E.png" alt="" width="40" height="40" loading="lazy" /><span class="rt"><b>{closedCard.headline}</b><span>{closedCard.line}</span></span><span class="bridge-row-go">{closedCard.cta}</span></button>
 </section>
 )}
 {preview && (
@@ -68,9 +66,9 @@ const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
   <div class="bridge-sheet">
     <div class="bridge-sheet-head">
       <button type="button" class="bridge-close" data-bridge-close>{dest.qrCloseLabel}</button>
-      <h2 class="bridge-sheet-title" id="bridge-qr-title">{dest.qrTitle}</h2>
+      <h2 class="bridge-sheet-title" id="bridge-qr-title">{closedCard ? closedCard.qrTitle : dest.qrTitle}</h2>
     </div>
-    <p class="bridge-sheet-desc">{dest.qrDesc}</p>
+    <p class="bridge-sheet-desc">{closedCard ? closedCard.qrDesc : dest.qrDesc}</p>
     <div class="bridge-qr-box" id="bridge-qr-svg" aria-label="토스 앱 열기 QR코드"></div>
   </div>
 </div>
@@ -78,8 +76,12 @@ const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
 <style is:global>
   .bridge-card { margin-top: 20px; padding: 20px; border-radius: 16px; background: var(--card); }
   .bridge-h { margin: 0 0 12px; font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--text); }
-  .bridge-closed .bridge-h { margin-bottom: 8px; }
-  .bridge-cta.bridge-cta-weak { background: var(--brand-weak); color: var(--brand-text); }   /* 마감 카드는 보조 버튼 — 주 버튼은 하단 고정 1개(토스 한 화면 한 주 행동) */
+  /* 마감 카드 = ListRow 한 줄(3D 아이콘 + 제목·한 줄 + 오른쪽 글자) — 회색 상자 안 상자 없이, 주 버튼은 하단 고정 1개(12/15 검수 r1~r3) */
+  .bridge-closed { margin-top: 24px; }
+  .bridge-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .bridge-row-ic { flex: none; width: 40px; height: 40px; }
+  .bridge-row .rt { flex: 1; min-width: 0; }
+  .bridge-row-go { flex: none; color: var(--brand-text); font-size: 14px; font-weight: 600; }
   .bridge-closed-line { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.55; }
   .bridge-points { margin: 0; padding: 0 0 0 20px; color: var(--sub); font-size: 14px; line-height: 1.55; display: grid; gap: 4px; }
   .bridge-preview { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }

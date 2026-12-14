@@ -836,7 +836,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - (앱으로 넘김) 앱 문 링크에 `src=web_<page>`(+`ch=<유입원>`)가 붙어 앱 쪽 `enter_src_*` 이벤트로 이어진다.
 - (결과, 외부 대기) 배포 뒤 7일 카드 노출 대비 클릭 ≥3%, 웹→앱 클릭 ≥1건/주.
 **인수 조건**:
-- AC-61-1: Given 마감 상세 When 렌더 Then 「마감됐어요」 바로 아래 마감 카드 — 제목·한 줄(같은 분류 열린 공고 수 N은 빌드 값)·CTA 「토스에서 비슷한 대회 보기」, PC는 §58 QR 모달 재사용.
+- AC-61-1(12/15 검수 개정): Given 마감 상세 When 렌더 Then 정보 행 → 「지금 낼 수 있는 비슷한 대회」(오늘 마감 제외 우선) → 마감 카드 한 줄(ListRow: 3D 아이콘·「조건에 맞는 대회만 골라 보기」·접수 중 N건·「토스에서 열기») → 끝난 원문 행 1개. PC QR 모달은 마감용 문구(「토스에서 공고콕 열기」, 초안·무료 약속 0).
 - AC-61-2: Given 카드가 화면에 50% 이상 보임 When 처음 Then `action=card_view` 비콘 1회(한 페이지 한 번).
 - AC-61-3: Given 착지 referrer가 m.search.naver.com When 카드 클릭 Then 비콘 `src=naver`, 이동 링크 쿼리에 `src=web_closed&ch=naver`.
 - AC-61-4: Given intent 로그 When `visits.ts` Then 「유입원별: naver 착지 n · 노출 n · 클릭 n …」 한 줄, §57 운영자·시험 제외 그대로.

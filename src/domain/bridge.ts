@@ -184,14 +184,15 @@ export function withBridgeSrc(url: string, page: BridgePage, ch: BridgeChannel):
   return u.toString();
 }
 
-export interface ClosedBridge { headline: string; line: string; cta: string }
-/** SPEC §61 AC-61-1 — 마감 상세 카드 문구. 열린 공고 수는 빌드 값, 가격·무료 약속 없음. */
+export interface ClosedBridge { headline: string; line: string; cta: string; qrTitle: string; qrDesc: string }
+/** SPEC §61 AC-61-1 — 마감 상세 카드 문구. 열린 공고 수는 빌드 값, 가격·무료·초안 약속 없음(링크는 앱 첫 화면 — 12/15 검수 막힘: 열린 공고용 QR 문구 재사용 금지). */
 export function buildClosedBridge(input: { openCount: number; categoryName: string }): ClosedBridge {
+  const n = input.openCount > 0 ? ` ${input.openCount}건` : '';
   return {
-    headline: '토스 공고콕에서 이어서 찾아보세요',
-    line: input.openCount > 0
-      ? `접수 중인 ${input.categoryName} ${input.openCount}건을 토스 공고콕에서 볼 수 있어요`
-      : `접수 중인 ${input.categoryName}을 토스 공고콕에서 볼 수 있어요`,
+    headline: '조건에 맞는 대회만 골라 보기',
+    line: `토스 공고콕에서 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 대회를 골라 줘요`,
     cta: '토스에서 열기',
+    qrTitle: '토스에서 공고콕 열기',
+    qrDesc: `폰 카메라로 찍으면 접수 중인 ${input.categoryName}${n}을 토스 공고콕에서 볼 수 있어요`,
   };
 }

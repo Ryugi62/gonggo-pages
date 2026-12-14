@@ -28,7 +28,9 @@ const abroad = abroadNotes(l); // 「교환학생·해외취업에 좋아요」 
 const closed = !!l.deadline && !isOpen(l, today, nowHM); // 마감된 공고 — 첫 화면이 「마감됐어요 + 지금 열린 비슷한 공고」(SPEC §31, 마감 상세 63%가 막다른 길이던 문제)
 const googleIndexable = isGoogleIndexableListing(l, today, nowHM, prepSlugs); // SPEC §53·§59 마감·빈약 상세는 googlebot noindex(네이버 유지)
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
-const related = index.related(l, closed ? 3 : 5, closed ? anchor : undefined); // 색인은 열린 공고만이라 마감 공고에도 열린 것만 나온다
+const relPool = closed ? index.related(l, 8, anchor) : [];
+const relLater = relPool.filter((x) => x.rolling || (x.deadline ?? '') > today);
+const related = closed ? (relLater.length ? relLater : relPool).slice(0, 3) : index.related(l, 5); // 12/15 검수: 마감 상세의 대안은 오늘 마감 제외 // 색인은 열린 공고만이라 마감 공고에도 열린 것만 나온다
 const readCard = isAudition(l) ? null : readCardOf(l.category); // 오디션·캐스팅류는 읽는 법 행 없음(SPEC §32) // SPEC §30 — 4칸은 /g/<slug>/read/ 별도 화면, 상세엔 한 줄 진입(장학은 4칸 데이터가 없어 진입 행 없음)
 const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-142, 안내 문구는 §37에서 뺌)
 const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
@@ -101,7 +103,7 @@ const team = !closed && isTeamContest(l);---
   {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
   <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
-  <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} closed={closed ? { openCount: openInCategory, categoryName: l.category } : undefined} />
+  {!closed && <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} />}
 
   {closed && (
     <section aria-labelledby="rel-h">
@@ -109,6 +111,7 @@ const team = !closed && isTeamContest(l);---
       {related.length > 0 ? <RelatedRows items={related} group="rel" /> : <p class="sub">지금 접수 중인 비슷한 대회가 없어요.</p>}
     </section>
   )}
+  {closed && <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} closed={{ openCount: openInCategory, categoryName: l.category }} />}   {/* 12/15 검수: 대안 목록 먼저, 앱 문은 그 아래 한 줄 */}
 
   {abroad.length > 0 && (
   <section aria-labelledby="ab-h">

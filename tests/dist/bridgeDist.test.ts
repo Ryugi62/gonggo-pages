@@ -179,8 +179,14 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
     for (const l of closed) {
       const h = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
       expect(h.match(/data-bridge-card="closed"/g)?.length, l.slug).toBe(1);
-      expect(h).toContain('토스 공고콕에서 이어서 찾아보세요');
+      expect(h).toContain('조건에 맞는 대회만 골라 보기');
       expect(h).toContain('토스에서 열기');
+      // 12/15 검수: 비슷한 대회 목록이 카드보다 위(첫 화면에 대안), 원문 링크는 한 번(끝난 원문 행), QR 모달은 마감용 문구
+      expect(h.indexOf('id="rel-h"'), l.slug).toBeLessThan(h.indexOf('data-bridge-card="closed"'));
+      expect(h, l.slug).not.toContain('class="tl fit-src"');
+      const modal = h.slice(h.indexOf('id="bridge-qr-modal"'), h.indexOf('id="bridge-qr-svg"'));
+      expect(modal, l.slug).toContain('토스에서 공고콕 열기');
+      expect(modal, l.slug).not.toMatch(/초안|무료/);
       const from = h.indexOf('data-bridge-card="closed"');
       const card = h.slice(from, h.indexOf('</section>', from));
       expect(card).toContain('접수 중인');
@@ -201,12 +207,12 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
     expect(h).not.toContain('toss.onelink.me\'');
   });
 
-  it('AC-61-1: 카드는 「마감됐어요」 줄 바로 아래, 관련 목록 위', () => {
+  it('AC-61-1(12/15 검수 개정): 카드는 「지금 낼 수 있는 비슷한 대회」 목록 아래 — 첫 화면에 대안 먼저', () => {
     const h = readFileSync(`dist/g/${closedListing.slug}/index.html`, 'utf8');
     const iCard = h.indexOf('data-bridge-card="closed"');
     const iRel = h.indexOf('id="rel-h"');
     expect(iCard).toBeGreaterThan(0);
-    expect(iCard).toBeLessThan(iRel);
+    expect(iCard).toBeGreaterThan(iRel);
   });
 
   it('AC-61-2·3: 네이버 착지 → 카드 노출 비콘 1회(src=naver) → 클릭 비콘 src=naver · 이동 링크 쿼리 src=web_closed&ch=naver', async () => {

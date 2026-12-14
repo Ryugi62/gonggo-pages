@@ -18,7 +18,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   </ul>
   <div class="fit-acts">
     {!closed && <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>}
-    <a class="tl fit-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a>
+    {!closed && <a class="tl fit-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a>}   {/* 마감이면 원문은 아래 「끝난 원문 공고 보기」 행 한 번만(12/15 검수) */}
   </div>
   <script type="application/json" id="fit-data" set:html={data}></script>
 </section>
