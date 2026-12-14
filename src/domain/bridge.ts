@@ -189,7 +189,7 @@ export interface ClosedBridge { headline: string; line: string; cta: string; qrT
 export function buildClosedBridge(input: { openCount: number; categoryName: string }): ClosedBridge {
   return {
     headline: `조건에 맞는 ${input.categoryName}만 골라 보기`,
-    line: `토스 공고콕에서 조건을 고르면 맞는 ${input.categoryName}만 보여 줘요`,   // 7차 검수: 숫자는 하단 버튼(웹 목록)에만 — 앱 문은 「조건으로 골라 줌」
+    line: '토스 공고콕에서 조건을 고르면 딱 맞는 것만 보여 줘요',   // 7차 검수: 숫자는 하단 버튼(웹 목록)에만 — 앱 문은 「조건으로 골라 줌」
     cta: '토스에서 열기',
     qrTitle: `조건에 맞는 ${input.categoryName}만 골라 보기`,   // 4차 검수 r2: 줄 약속을 대화상자까지 잇는다
     qrDesc: `폰 카메라로 찍으면 토스 공고콕이 열려요. 조건을 고르면 맞는 ${input.categoryName}만 보여 줘요`,

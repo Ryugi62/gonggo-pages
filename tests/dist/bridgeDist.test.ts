@@ -188,7 +188,8 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       expect(h, l.slug).not.toContain('class="tl fit-src"');
       expect(h, l.slug).not.toContain('class="fit-acts"'); // 빈 도구 줄(빈 틈) 0
       expect(h, l.slug).not.toContain('심사에서 보는 4가지 먼저 보기');
-      expect(h, l.slug).not.toContain('class="d-hero"'); // 8차 r3: 마감 상세엔 분류 그림(트로피) 없음
+      expect(h, l.slug).not.toMatch(/\.fit-badge\.no\{[^}]*var\(--no/); // 9차 r1: 마감 배지 빨강 규칙 0(회색)
+      expect(h, l.slug).not.toContain('u1F3C6'); // 8차 r3: 마감 상세엔 트로피 없음(9차: 돋보기)
       expect(h, l.slug).not.toContain('원문은 그대로 볼 수 있어요'); // 8차 r3: 바깥 사이트 약속 금지
       if (h.includes('id="elig-q"')) expect(h.indexOf('data-bridge-card="closed"'), l.slug).toBeLessThan(h.indexOf('id="elig-q"')); // 6차 r1: 앱 문 → 끝난 원문 → 인용
       expect(h, l.slug).not.toContain('마감 임박 공고를 앱에서도 봐요'); // 4차 r3: 앱 문 두 곳 같은 말 // 2차 검수: 마감 공고엔 심사 읽기 없음
