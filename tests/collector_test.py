@@ -1,0 +1,153 @@
+"""SPEC §60 AC-60-1·6 — 수집기 parse·필터·채널 실패 격리. 실행: python3 -m unittest tests/collector_test.py"""
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "collector"))
+import collect  # noqa: E402
+
+FX = os.path.join(ROOT, "tests", "fixtures", "collector")
+TODAY = "2026-12-15"
+KINDS = {"공모", "대회", "해커톤", "지원사업", "지원금", "장학", "기타"}
+
+
+def fx(name):
+    with open(os.path.join(FX, name), encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+class ParseTest(unittest.TestCase):
+    def test_wevity_dday_to_iso(self):
+        c = collect.parse_wevity(fx("wevity.html"), TODAY)
+        self.assertGreaterEqual(len(c), 10)
+        first = c[0]
+        self.assertRegex(first["url"], r"^https://www\.wevity\.com/\?c=find")
+        self.assertRegex(first["due"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertTrue(first["host"])
+
+    def test_wevity_dday_math(self):
+        page = '<li><div class="tit"><a href="?c=find&s=1&gub=1&gbn=view&gp=1&ix=1">가 공모전</a></div><div class="organ">주</div><div class="day">D-3<span class="dday ing">접수중</span></div></li>'
+        self.assertEqual(collect.parse_wevity(page, "2026-12-30")[0]["due"], "2027-01-02")
+
+    def test_linkareer(self):
+        c = collect.parse_linkareer(fx("linkareer.html"))
+        self.assertGreaterEqual(len(c), 5)
+        self.assertTrue(all(x["url"].startswith("https://linkareer.com/activity/") for x in c))
+        self.assertTrue(any(x["due"] for x in c))
+
+    def test_bizinfo(self):
+        c = collect.parse_bizinfo(fx("bizinfo.html"))
+        self.assertGreaterEqual(len(c), 5)
+        self.assertTrue(all("pblancId=PBLN_" in x["url"] for x in c))
+
+    def test_kstartup(self):
+        c = collect.parse_kstartup(fx("kstartup.html"))
+        self.assertGreaterEqual(len(c), 5)
+        self.assertTrue(any(re.match(r"\d{4}-\d{2}-\d{2}$", x["due"] or "") for x in c))
+
+    def test_allcon(self):
+        c = collect.parse_allcon(json.loads(fx("allcon.json")))
+        self.assertGreaterEqual(len(c), 5)
+        self.assertTrue(all(x["url"].startswith("https://www.all-con.co.kr/view/contest/") for x in c))
+        self.assertNotIn("<", c[0]["name"])
+
+    def test_thinkcontest(self):
+        c = collect.parse_thinkcontest(json.loads(fx("thinkcontest.json")), "contest")
+        self.assertGreaterEqual(len(c), 5)
+        self.assertIn("contest_pk=", c[0]["url"])
+
+    def test_contestkorea(self):
+        c = collect.parse_contestkorea(fx("contestkorea.html"))
+        self.assertGreaterEqual(len(c), 5)
+
+    def test_unstop(self):
+        c, last = collect.parse_unstop(json.loads(fx("unstop.json")))
+        self.assertGreaterEqual(len(c), 5)
+        self.assertGreaterEqual(last, 1)
+        self.assertRegex(c[0]["due"], r"^\d{4}-\d{2}-\d{2}$")
+
+
+class RowsTest(unittest.TestCase):
+    def cands(self):
+        c = []
+        c += collect.parse_wevity(fx("wevity.html"), TODAY)
+        c += collect.parse_allcon(json.loads(fx("allcon.json")))
+        c += collect.parse_bizinfo(fx("bizinfo.html"))
+        return c
+
+    def test_ac_60_1_row_shape_and_filters(self):
+        base = self.cands()
+        base.append({"channel": "x", "name": "마감 지난 공모", "url": "https://a.example/1", "due": "2026-12-01", "kind": "공모"})
+        base.append({"channel": "x", "name": "주소 없는 공모", "url": "", "due": "2027-01-01", "kind": "공모"})
+        base.append({"channel": "x", "name": "마감 모르는 공모", "url": "https://a.example/2", "due": None, "kind": "공모"})
+        base.append({"channel": "x", "name": "상시 모집 공모", "url": "https://a.example/3", "due": "상시", "kind": "지원사업"})
+        rows = collect.to_rows(base, TODAY)
+        self.assertGreater(len(rows), 10)
+        names = {r["name"] for r in rows}
+        self.assertNotIn("마감 지난 공모", names)
+        self.assertNotIn("주소 없는 공모", names)
+        self.assertNotIn("마감 모르는 공모", names)
+        self.assertIn("상시 모집 공모", names)
+        for r in rows:
+            self.assertEqual(r["state"], "후보")
+            self.assertIn(r["kind"], KINDS)
+            self.assertTrue(r["name"] and r["url"].startswith("http"))
+            self.assertTrue(r["due_date"] is None or (re.match(r"\d{4}-\d{2}-\d{2}$", r["due_date"]) and r["due_date"] >= TODAY))
+            self.assertTrue(r["due_date"] or r["due"] == "상시")
+            self.assertEqual(set(r), {"state", "kind", "name", "url", "due_date", "due", "note"})
+
+    def test_url_dedupe(self):
+        c = {"channel": "x", "name": "같은 공모", "url": "https://a.example/9", "due": "2027-01-01", "kind": "공모"}
+        self.assertEqual(len(collect.to_rows([c, dict(c)], TODAY)), 1)
+
+    def test_host_in_note(self):
+        rows = collect.to_rows([{"channel": "x", "name": "주최 있는 공모", "url": "https://a.example/h", "due": "2027-01-01", "kind": "공모", "host": "진에어"}], TODAY)
+        self.assertIn("주최: 진에어", rows[0]["note"])
+
+
+class RunTest(unittest.TestCase):
+    """AC-60-6 — 채널 하나 실패해도 계속, 0건 채널은 오류."""
+
+    def fake(self, broken=()):
+        seen = {}
+        files = {"wevity.com": "wevity.html", "all-con.co.kr": "allcon.json", "thinkcontest.com": "thinkcontest.json"}
+
+        def fetch(url, headers=None, post=None):
+            host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+            if host in broken:
+                raise RuntimeError("curl 22")
+            n = seen[host] = seen.get(host, 0) + 1
+            if host in files and n == 1:
+                return fx(files[host])
+            if host in files:
+                return ""
+            return "<html>구조 바뀜</html>" if "{" not in "" else ""
+        return fetch
+
+    def test_failure_isolated_and_zero_is_error(self):
+        rows, report = collect.run(self.fake(broken=("thinkcontest.com",)), TODAY, channels=["wevity", "all-con", "thinkcontest", "bizinfo"])
+        self.assertTrue(len(rows) > 10)
+        self.assertGreater(report["wevity"]["n"], 0)
+        self.assertIsNone(report["wevity"]["error"])
+        self.assertIn("curl", report["thinkcontest"]["error"])
+        self.assertEqual(report["thinkcontest"]["n"], 0)
+        self.assertEqual(report["bizinfo"]["n"], 0)
+        self.assertTrue(report["bizinfo"]["error"])
+
+    def test_cli_writes_jsonl_and_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "opps.jsonl")
+            rows, report = collect.run(self.fake(), TODAY, channels=["wevity"])
+            collect.write_outputs(rows, report, out)
+            lines = [json.loads(x) for x in open(out, encoding="utf-8")]
+            self.assertEqual(len(lines), len(rows))
+            rep = json.load(open(os.path.join(d, "collect-report.json"), encoding="utf-8"))
+            self.assertEqual(rep["wevity"]["n"], report["wevity"]["n"])
+
+
+if __name__ == "__main__":
+    unittest.main()
