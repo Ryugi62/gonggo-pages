@@ -100,7 +100,7 @@ describe('공개 산출물 전체 금지 토큰 0', () => {
       if (proFiles.includes(f)) for (const v of Object.values(OPERATOR)) s = s.split(v).join('');
       expect(findForbidden(s), f).toEqual([]);
     }
-  }, 400_000);
+  }, 900_000); // §60: 상세 1만 장 금지 토큰 전수 검사가 실측 6분40초 — 400초 한도에 걸려 15분으로
 });
 
 describe('AC-12 검색 등록 소유확인', () => {
