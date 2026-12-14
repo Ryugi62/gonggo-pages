@@ -192,7 +192,7 @@ export function buildClosedBridge(input: { openCount: number; categoryName: stri
     headline: '조건에 맞는 대회만 골라 보기',
     line: `토스 공고콕에서 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,   // 3차 검수 r2: 「골라」 반복 제거
     cta: '토스에서 열기',
-    qrTitle: '토스에서 공고콕 열기',
-    qrDesc: `폰 카메라로 찍으면 접수 중인 ${input.categoryName}${n}을 토스 공고콕에서 볼 수 있어요`,
+    qrTitle: '조건에 맞는 대회만 골라 보기',   // 4차 검수 r2: 줄 약속을 대화상자까지 잇는다
+    qrDesc: `폰 카메라로 찍으면 토스 공고콕이 열려요. 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,
   };
 }

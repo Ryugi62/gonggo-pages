@@ -187,10 +187,12 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       expect(h.indexOf('id="rel-h"'), l.slug).toBeLessThan(h.indexOf('data-bridge-card="closed"'));
       expect(h, l.slug).not.toContain('class="tl fit-src"');
       expect(h, l.slug).not.toContain('class="fit-acts"'); // 빈 도구 줄(빈 틈) 0
-      expect(h, l.slug).not.toContain('심사에서 보는 4가지 먼저 보기'); // 2차 검수: 마감 공고엔 심사 읽기 없음
+      expect(h, l.slug).not.toContain('심사에서 보는 4가지 먼저 보기');
+      expect(h.indexOf('data-bridge-card="closed"'), l.slug).toBeGreaterThan(h.indexOf('id="elig-q"')); // 4차 r3: 인용 → 앱 문 → 끝난 원문
+      expect(h, l.slug).not.toContain('마감 임박 공고를 앱에서도 봐요'); // 4차 r3: 앱 문 두 곳 같은 말 // 2차 검수: 마감 공고엔 심사 읽기 없음
       expect(h, l.slug).not.toContain('u1F50E'); // 2차 검수: 없는 3D 이모지(깨진 그림)
       const modal = h.slice(h.indexOf('id="bridge-qr-modal"'), h.indexOf('id="bridge-qr-svg"'));
-      expect(modal, l.slug).toContain('토스에서 공고콕 열기');
+      expect(modal, l.slug).toContain('조건에 맞는 대회만 골라 보기');
       expect(modal, l.slug).not.toMatch(/초안|무료/);
       const from = h.indexOf('data-bridge-card="closed"');
       const card = h.slice(from, h.indexOf('</section>', from));
@@ -230,6 +232,7 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       window.open = ((u?: string | URL) => { (window as any).__opened = String(u ?? ''); return {} as Window; }) as typeof window.open;
     });
     await pg.goto(`${base}/g/${closedListing.slug}/?gk_test=1`, { waitUntil: 'networkidle', referer: 'https://m.search.naver.com/search.naver?query=x' });
+    await pg.locator('[data-bridge-card="closed"]').scrollIntoViewIfNeeded(); // 4차 r3: 카드는 대안·인용 아래 — 보일 때 1회
     await pg.waitForTimeout(600);
     const views = intents.filter((u) => u.includes('action=card_view'));
     expect(views.length).toBe(1);

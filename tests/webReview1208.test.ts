@@ -134,7 +134,7 @@ describe('5 추천 카드 — 빈 칸 0·묻지 않은 조건 0', () => {
 describe('6 상세 — 주 버튼 1 + 보조(저장·원문)', () => {
   const d = src('src/pages/g/[slug].astro');
   it('앱 문·심사 4가지 진입 행은 접힌 「더 보기」 안(링크는 DOM에 남는다 — 두 문 정책)', () => {
-    expect(d).toMatch(/<details class="more-door">[\s\S]*<TossMiniappLink slug=\{l\.slug\} \/>[\s\S]*<\/details>/);
+    expect(d).toMatch(/<details class="more-door">[\s\S]*<TossMiniappLink slug=\{l\.slug\}[^>]*\/>[\s\S]*<\/details>/);
   });
   it('자격 인용은 한 번만(아래 인용이 있으면 위 판정 줄에는 싣지 않는다) · 이모지는 걷는다', () => {
     expect(d).not.toContain('fitQuote');   // 5회차: 판정 아래 인용 대신 정보 행(자격은 분류·한국어 한 줄)

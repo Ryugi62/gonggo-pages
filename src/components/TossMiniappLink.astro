@@ -5,10 +5,10 @@ import { appDoor } from '../domain/tossLink.ts';
 import { appDoorOfSlug } from '../adapters/site/appSlugs.ts';
 import Chevron from './Chevron.astro';
 // §55 7회차: 공고 상세는 slug를 넘겨 그 공고로 바로(잠김 화면과 같은 링크 함수), 그 밖(홈·읽는 법·/pro)은 첫 화면 그대로
-const { slug } = Astro.props as { slug?: string };
+const { slug, sub } = Astro.props as { slug?: string; sub?: string }; // 4차 검수 r3: 마감 상세는 위 앱 문 줄과 같은 약속
 const d = slug ? appDoorOfSlug(slug) : appDoor();
 ---
 <a class="row" href={d.href} target="_blank" rel="noopener" ping={d.ping} data-intent={d.intent}>
-  <span class="rt"><b>{d.label}</b><span>{d.sub}<span class="pc-note"> · {d.pcNote}</span></span></span>
+  <span class="rt"><b>{d.label}</b><span>{sub ?? d.sub}<span class="pc-note"> · {d.pcNote}</span></span></span>
   <Chevron />
 </a>

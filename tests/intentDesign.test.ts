@@ -215,6 +215,6 @@ describe('§55 7회차 — 검수 6회차 r1·r2', () => {
     const d = appDoorFor('b', new Set(), new Set(['b']));
     expect(new URL(d.href).searchParams.get('deep_link_value')).toBe('intoss://gonggokok/p/b.html');
     expect(appDoorFor('c', new Set(), new Set()).href).toBe(appDoor().href);
-    expect(read('src/pages/g/[slug].astro')).toContain('<TossMiniappLink slug={l.slug} />');
+    expect(read('src/pages/g/[slug].astro')).toMatch(/<TossMiniappLink slug=\{l\.slug\}[^>]*\/>/); // 4차 검수: 마감 상세는 부제만 바꿔 넘김
   });
 });
