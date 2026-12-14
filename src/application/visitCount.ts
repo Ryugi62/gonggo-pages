@@ -232,7 +232,7 @@ export function countSubSteps(text: string, o: CountOptions): SubVisits {
 // (IP, UA, KST 날짜) 하나로 합친다 = 한 사람·하루 1. 운영자 IP·헤드리스·자동화 UA(isHumanUserAgent)·우리 시험 표식(Referer에 gk_test=1)은 뺀다.
 const APP_CARD = /^(\S+) (.+?) "(?:POST|GET) (\/intent\/app-card(?:\?[^"]*)?) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
 
-export type Surface = 'detail' | 'read' | 'home' | 'pro' | 'other' | 'none';
+export type Surface = 'detail' | 'closed' | 'read' | 'home' | 'pro' | 'other' | 'none';
 /** 클릭이 일어난 면 — Referer 경로로 나눈다(상세 /g/<slug>/ · 읽는 법 /g/<slug>/read/ · 홈 / · /pro/) */
 export function surfaceOf(ref: string): Surface {
   if (!ref || ref === '-') return 'none';
@@ -287,6 +287,8 @@ export interface BridgeIntentStats {
   byDevice: { mobile: number; pc: number };
   byPage: Partial<Record<Surface, number>>;
   byAction: { cta_click: number; qr_open: number };
+  /** SPEC §61 — 유입원별 카드 노출(card_view)·클릭(cta_click+qr_open), 사람·하루 1 */
+  byChannel: Record<string, { view: number; click: number }>;
   excluded: { operator: number; test: number };
 }
 
@@ -294,8 +296,9 @@ export interface BridgeIntentStats {
 export function countBridgeIntents(text: string, o: CountOptions): BridgeIntentStats {
   const ops = operatorsOf(o);
   const MOBILE = /iPhone|iPad|iPod|Android|Mobile/i;
-  const VALID_PAGE = new Set<Surface>(['detail', 'read', 'home', 'pro', 'other', 'none']);
-  type Row = { key: string; device: 'mobile' | 'pc'; page: Surface; action: 'cta_click' | 'qr_open'; op: boolean };
+  const VALID_PAGE = new Set<Surface>(['detail', 'closed', 'read', 'home', 'pro', 'other', 'none']);
+  const VALID_SRC = new Set(['naver', 'google', 'chatgpt', 'direct', 'blog', 'other']);
+  type Row = { key: string; device: 'mobile' | 'pc'; page: Surface; action: 'cta_click' | 'qr_open' | 'card_view'; src: string; op: boolean };
   const rows: Row[] = [];
   const tested = new Set<string>();
   const opSeen = new Set<string>();
@@ -323,8 +326,10 @@ export function countBridgeIntents(text: string, o: CountOptions): BridgeIntentS
     const rawPage = qs.get('page') as Surface | null;
     const page: Surface = rawPage && VALID_PAGE.has(rawPage) ? rawPage : surfaceOf(ref);
     const rawAction = qs.get('action');
-    const action: 'cta_click' | 'qr_open' = rawAction === 'qr_open' ? 'qr_open' : 'cta_click';
-    rows.push({ key, device, page, action, op: false });
+    const action: 'cta_click' | 'qr_open' | 'card_view' = rawAction === 'qr_open' ? 'qr_open' : rawAction === 'card_view' ? 'card_view' : 'cta_click';
+    const rawSrc = qs.get('src') ?? '';
+    const src = VALID_SRC.has(rawSrc) ? rawSrc : 'direct';
+    rows.push({ key, device, page, action, src, op: false });
   }
 
   const seenTotal = new Set<string>();
@@ -338,14 +343,21 @@ export function countBridgeIntents(text: string, o: CountOptions): BridgeIntentS
     byDevice: { mobile: 0, pc: 0 },
     byPage: {},
     byAction: { cta_click: 0, qr_open: 0 },
+    byChannel: {},
     excluded: { operator: opSeen.size, test: 0 },
   };
+  const seenCh = new Set<string>();
 
   for (const r of rows) {
     if (tested.has(r.key)) {
       excludedTest.add(r.key);
       continue;
     }
+    const ch = (out.byChannel[r.src] ??= { view: 0, click: 0 });
+    const kind = r.action === 'card_view' ? 'view' : 'click';
+    const ck = `${r.key}|${r.src}|${kind}`;
+    if (!seenCh.has(ck)) { seenCh.add(ck); ch[kind]++; }
+    if (r.action === 'card_view') continue; // 노출은 클릭 합계·기기·면·행동에 넣지 않는다
     seenTotal.add(r.key);
     const dk = `${r.key}|${r.device}`;
     if (!seenDev.has(dk)) { seenDev.add(dk); out.byDevice[r.device]++; }
@@ -387,4 +399,12 @@ export function countPortfolioSteps(text: string, o: CountOptions): Record<strin
     totals[row.track][row.action] = (totals[row.track][row.action] ?? 0) + 1;
   }
   return totals;
+}
+
+/** SPEC §61 AC-61-4 — 유입원별 착지(엣지 로그) → 카드 노출 → 클릭 한 줄. 착지는 사이트 전체 사람 착지(유입원 이름은 엣지 분류 그대로). */
+export function bridgeFunnelLine(landBySource: Record<string, number>, byChannel: Record<string, { view: number; click: number }>): string {
+  const keys = [...new Set([...Object.keys(landBySource), ...Object.keys(byChannel)])];
+  keys.sort((a, b) => (landBySource[b] ?? 0) - (landBySource[a] ?? 0) || a.localeCompare(b));
+  if (!keys.length) return '유입원별: 없음';
+  return `유입원별: ${keys.map((k) => `${k} 착지 ${landBySource[k] ?? 0} · 노출 ${byChannel[k]?.view ?? 0} · 클릭 ${byChannel[k]?.click ?? 0}`).join(' | ')}`;
 }

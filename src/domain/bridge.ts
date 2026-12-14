@@ -2,11 +2,14 @@
 import type { Category } from './category.ts';
 import type { ReadCard } from './readCard.ts';
 import { APP_DOOR_PING } from './tossLink.ts';
+import type { BridgeChannel } from './visitor.ts';
+export type { BridgeChannel } from './visitor.ts';
+export { classifyReferrer } from './visitor.ts';
 
 export type BridgeTargetMode = 'toss_app' | 'web_checkout';
 export type BridgeDevice = 'mobile' | 'pc';
-export type BridgePage = 'detail' | 'home' | 'read' | 'pro' | 'other';
-export type BridgeAction = 'cta_click' | 'qr_open';
+export type BridgePage = 'detail' | 'closed' | 'home' | 'read' | 'pro' | 'other';
+export type BridgeAction = 'cta_click' | 'qr_open' | 'card_view';
 
 export interface BridgeDestination {
   mode: BridgeTargetMode;
@@ -145,6 +148,7 @@ export function buildBridgeIntentPath(params: {
   device: BridgeDevice;
   page: BridgePage;
   slug?: string;
+  src?: BridgeChannel;
   test?: boolean;
 }): string {
   const q = new URLSearchParams();
@@ -152,6 +156,42 @@ export function buildBridgeIntentPath(params: {
   q.set('device', params.device);
   q.set('page', params.page);
   if (params.slug && SAFE_SLUG.test(params.slug)) q.set('slug', params.slug);
+  if (params.src) q.set('src', params.src);
   if (params.test) q.set('gk_test', '1');
   return `${APP_DOOR_PING}?${q.toString()}`;
+}
+
+/** SPEC §61 — 앱 문 링크에 싣는 쿼리: 어느 면(page)에서, 어느 유입원(ch)으로 왔는지. */
+export function bridgeAppQuery(page: BridgePage, ch: BridgeChannel): string {
+  return `src=web_${page}&ch=${ch}`;
+}
+
+const ONELINK_HOST = 'toss.onelink.me';
+/**
+ * SPEC §61 — 앱 문 링크에 유입원 쿼리를 싣는다. 쿼리가 앱까지 가는 것은 onelink 안의 진입 스킴(af_dp·deep_link_value = intoss://…)뿐 —
+ * 앱이 스킴 문자열을 그대로 받는다. 공식 단축 링크(minion.toss.im)와 웹 경로는 쿼리가 앱까지 간다는 근거가 없어 그대로 둔다.
+ */
+export function withBridgeSrc(url: string, page: BridgePage, ch: BridgeChannel): string {
+  let u: URL;
+  try { u = new URL(url); } catch { return url; }
+  if (u.hostname !== ONELINK_HOST) return url;
+  const add = bridgeAppQuery(page, ch);
+  for (const k of ['af_dp', 'deep_link_value']) {
+    const v = u.searchParams.get(k);
+    if (!v || !v.startsWith('intoss://') || /[?&]src=web_/.test(v)) continue;
+    u.searchParams.set(k, `${v}${v.includes('?') ? '&' : '?'}${add}`);
+  }
+  return u.toString();
+}
+
+export interface ClosedBridge { headline: string; line: string; cta: string }
+/** SPEC §61 AC-61-1 — 마감 상세 카드 문구. 열린 공고 수는 빌드 값, 가격·무료 약속 없음. */
+export function buildClosedBridge(input: { openCount: number; categoryName: string }): ClosedBridge {
+  return {
+    headline: '지금 낼 수 있는 비슷한 대회가 있어요',
+    line: input.openCount > 0
+      ? `접수 중인 ${input.categoryName} ${input.openCount}건을 토스 공고콕에서 볼 수 있어요`
+      : `접수 중인 ${input.categoryName}을 토스 공고콕에서 볼 수 있어요`,
+    cta: '토스에서 비슷한 대회 보기',
+  };
 }

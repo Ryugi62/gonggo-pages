@@ -9,3 +9,23 @@ export function isHumanUserAgent(ua: string | null | undefined): boolean {
 
 /** 취약점 스캐너가 두드리는 경로 — 한 번이라도 친 IP는 사람으로 세지 않는다 */
 export const SCANNER_PATH = /(?:^|\/)\.(?:env|git|svn|aws|ht|DS_Store)|wp-|xmlrpc|\.php(?:$|\?)|phpmyadmin|\/cgi-bin|\/actuator|\/vendor\/|\/config\.(?:json|yml|js)|\/server-status|\.amplifyrc|README\.md$/i;
+
+/** SPEC §61 — 착지 유입원 6종(앱 문 비콘·링크의 `src`/`ch`). 인라인 스크립트도 같은 표를 쓰도록 문자열로 내보낸다. */
+export type BridgeChannel = 'naver' | 'google' | 'chatgpt' | 'direct' | 'blog' | 'other';
+export const CHANNEL_RULES: ReadonlyArray<readonly [Exclude<BridgeChannel, 'direct' | 'other'>, string]> = [
+  ['blog', '(^|\\.)(tistory\\.com|velog\\.io|brunch\\.co\\.kr|medium\\.com|blog\\.naver\\.com|cafe\\.naver\\.com)$'],
+  ['naver', '(^|\\.)naver\\.(com|net)$'],
+  ['google', '(^|\\.)google\\.'],
+  ['chatgpt', '(^|\\.)(chatgpt\\.com|openai\\.com)$'],
+];
+const CHANNEL_RES = CHANNEL_RULES.map(([n, s]) => [n, new RegExp(s)] as const);
+
+/** referrer → 유입원. 같은 사이트 안 이동은 null(처음 착지의 유입원을 덮지 않는다). 빈 값 = direct, 읽을 수 없는 값 = other. */
+export function classifyReferrer(ref: string | null | undefined, ownHost?: string): BridgeChannel | null {
+  if (!ref) return 'direct';
+  let host: string;
+  try { host = new URL(ref).hostname; } catch { return 'other'; }
+  if (ownHost && host === ownHost) return null;
+  for (const [name, re] of CHANNEL_RES) if (re.test(host)) return name;
+  return 'other';
+}
