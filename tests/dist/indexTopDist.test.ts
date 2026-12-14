@@ -6,4 +6,8 @@ describe('긴 목록 맨 위로', () => {
     const h = readFileSync('dist/t/freshman/index.html', 'utf8');
     expect(h).toMatch(/class="to-top" aria-label="맨 위로"/);
   });
+  it('맨 위로가 마지막 행을 가리지 않는 아래 여백(12/15 검수 2차 r3)', () => {
+    const h = readFileSync('dist/t/freshman/index.html', 'utf8');
+    expect(h).toMatch(/:has\(\.to-top\)[^}]*padding-bottom:\s*80px/);
+  });
 });
