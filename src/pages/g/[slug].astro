@@ -49,6 +49,7 @@ const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
 // §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
 const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
 const catSlug = categorySlug(l.category);
+const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug && isOpen(x, today, nowHM)).length; // §61 마감 카드 「접수 중인 N건」 — 빌드 값
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 // 주 버튼 = core picksCta() 하나(준비 틀 화면으로). 원문은 글자 링크(detail.source)로 내렸다. 마감된 공고는 지금 낼 수 있는 공고로.
 const cta = closed ? { href: openCat, label: '지금 낼 수 있는 대회 보기' } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(l.aiUse, DRAFT_ON), below: DRAFT_ON && l.aiUse !== 'FORBIDDEN' ? nbspDot(DRAFT_COPY.draftFreeNotice) : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
@@ -100,7 +101,7 @@ const team = !closed && isTeamContest(l);---
   {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
   <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
-  {!closed && <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} />}
+  <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} closed={closed ? { openCount: openInCategory, categoryName: l.category } : undefined} />
 
   {closed && (
     <section aria-labelledby="rel-h">

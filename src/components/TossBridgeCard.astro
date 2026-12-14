@@ -3,7 +3,8 @@
 import type { Category } from '../domain/category.ts';
 import type { ReadCard } from '../domain/readCard.ts';
 import { buildBridgePreview } from '../domain/bridge.ts';
-import { bridgeDestinationFor } from '../adapters/site/bridgeConfig.ts';
+import { bridgeDestinationFor, closedBridgeDestination } from '../adapters/site/bridgeConfig.ts';
+import { buildClosedBridge } from '../domain/bridge.ts';
 
 interface Props {
   slug: string;
@@ -11,12 +12,32 @@ interface Props {
   category: Category;
   aiUse?: string;
   readCard: ReadCard | null;
+  /** SPEC §61 — 마감 상세: 같은 분류 열린 공고 수(빌드 값)와 분류 이름. 있으면 미끼 대신 마감 카드를 그린다 */
+  closed?: { openCount: number; categoryName: string };
 }
 
-const { slug, name, category, aiUse, readCard } = Astro.props;
-const preview = buildBridgePreview({ category, name, aiUse, readCard });
-const dest = bridgeDestinationFor(slug);
+const { slug, name, category, aiUse, readCard, closed } = Astro.props;
+const preview = closed ? null : buildBridgePreview({ category, name, aiUse, readCard });
+const closedCard = closed ? buildClosedBridge(closed) : null;
+const dest = closed ? closedBridgeDestination() : bridgeDestinationFor(slug);
 ---
+{closedCard && (
+<section class="bridge-card bridge-closed" data-bridge-card="closed" data-bridge-closed aria-labelledby="bridge-closed-h">
+  <h2 class="bridge-h" id="bridge-closed-h">{closedCard.headline}</h2>
+  <p class="bridge-closed-line">{closedCard.line}</p>
+  <button
+    type="button"
+    class="bridge-cta"
+    data-bridge-cta
+    data-bridge-page="closed"
+    data-bridge-slug={slug}
+    data-bridge-href={dest.mobileUrl}
+    data-bridge-qr={dest.pcQrUrl}
+    data-bridge-mode={dest.mode}
+  >{closedCard.cta}</button>
+</section>
+)}
+{preview && (
 <section class="bridge-card" data-bridge-card aria-labelledby="bridge-h">
   <h2 class="bridge-h" id="bridge-h">{preview.headline}</h2>
   <ul class="bridge-points">
@@ -41,6 +62,7 @@ const dest = bridgeDestinationFor(slug);
     data-bridge-mode={dest.mode}
   >{dest.ctaLabelMobile}</button>
 </section>
+)}
 
 <div class="bridge-backdrop" id="bridge-qr-modal" role="dialog" aria-modal="true" aria-labelledby="bridge-qr-title" hidden>
   <div class="bridge-sheet">
@@ -56,6 +78,8 @@ const dest = bridgeDestinationFor(slug);
 <style is:global>
   .bridge-card { margin-top: 20px; padding: 20px; border-radius: 16px; background: var(--card); }
   .bridge-h { margin: 0 0 12px; font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--text); }
+  .bridge-closed .bridge-h { margin-bottom: 8px; }
+  .bridge-closed-line { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.55; }
   .bridge-points { margin: 0; padding: 0 0 0 20px; color: var(--sub); font-size: 14px; line-height: 1.55; display: grid; gap: 4px; }
   .bridge-preview { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
   .bridge-preview-k { margin: 0 0 8px; font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--brand-text); }
@@ -81,41 +105,42 @@ const dest = bridgeDestinationFor(slug);
 </style>
 
 <script>
-  import { detectBridgeDevice, buildBridgeIntentPath, type BridgeAction, type BridgePage } from '../domain/bridge.ts';
+  import { detectBridgeDevice, type BridgeAction, type BridgePage } from '../domain/bridge.ts';
   import { qrSvg } from '../application/qrSvg.ts';
+  import { sendBridgeBeacon, linkWithSrc } from '../application/bridgeChannel.ts';
 
   const modal = document.getElementById('bridge-qr-modal');
   const qrBox = document.getElementById('bridge-qr-svg');
   const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-bridge-close]');
 
-  const isTestSession = () =>
-    /[?&]gk_test=(?:1|true)(?:&|$)/i.test(location.search) ||
-    /(?:^|;\s*)gk_test=(?:1|true)(?:;|$)/i.test(document.cookie);
-
-  const sendBridgeIntent = (action: BridgeAction, page: BridgePage, slug: string) => {
-    const device = detectBridgeDevice(navigator.userAgent);
-    const path = buildBridgeIntentPath({ action, device, page, slug, test: isTestSession() });
-    try {
-      if (typeof (window as any).va === 'function') {
-        (window as any).va('pageview', { route: '/intent/app-card', path });
-      } else {
-        void fetch(path, { method: 'GET', keepalive: true, credentials: 'omit' });
-      }
-    } catch { /* 계측 실패가 이동을 막지 않는다 */ }
-  };
+  const sendBridgeIntent = (action: BridgeAction, page: BridgePage, slug: string) => sendBridgeBeacon(action, page, slug);
 
   const closeModal = () => {
     if (modal) modal.hidden = true;
   };
 
+  // SPEC §61 AC-61-2 — 마감 카드가 절반 이상 보이면 노출 비콘 1회(한 페이지 한 번)
+  const closedCard = document.querySelector<HTMLElement>('[data-bridge-card="closed"]');
+  if (closedCard) {
+    const slug = closedCard.querySelector<HTMLElement>('[data-bridge-cta]')?.dataset.bridgeSlug || '';
+    let sent = false;
+    const fire = () => { if (!sent) { sent = true; sendBridgeIntent('card_view', 'closed', slug); } };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) { io.disconnect(); fire(); } }, { threshold: [0.5] });
+      io.observe(closedCard);
+    } else fire();
+  }
+
   document.querySelectorAll<HTMLButtonElement>('[data-bridge-cta]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const href = btn.dataset.bridgeHref || '';
-      const qrUrl = btn.dataset.bridgeQr || href;
+      const page = (btn.dataset.bridgePage as BridgePage) || 'detail';
+      const href0 = btn.dataset.bridgeHref || '';
+      const qrUrl0 = btn.dataset.bridgeQr || href0;
       const mode = btn.dataset.bridgeMode || 'toss_app';
       const slug = btn.dataset.bridgeSlug || '';
-      const page = (btn.dataset.bridgePage as BridgePage) || 'detail';
       const device = detectBridgeDevice(navigator.userAgent);
+      const href = mode === 'toss_app' ? linkWithSrc(href0, page) : href0; // 쿼리는 앱까지 가는 링크에만(withBridgeSrc 판단)
+      const qrUrl = mode === 'toss_app' ? linkWithSrc(qrUrl0, page) : qrUrl0;
 
       if (mode === 'web_checkout') {
         sendBridgeIntent('cta_click', page, slug);
