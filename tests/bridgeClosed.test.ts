@@ -72,9 +72,9 @@ describe('§61 마감 카드 문구 — 지킬 수 있는 약속만', () => {
     expect(c.headline).not.toContain('비슷한 대회');
     // 막힘(r1·r2·r3): 마감 화면 QR 모달이 열린 공고용 「이 공고 AI 초안 1회 무료」를 약속 — 마감용 문구를 따로
     expect(c.qrTitle).toBe('조건에 맞는 공모전만 골라 보기'); // 4차 r2: 줄 약속과 같은 말
-    expect(c.qrDesc).toContain('12');
+    expect(c.qrDesc).not.toMatch(/\d/); // 7차 r2·r3: 숫자는 하단 버튼에만 — 앱 문은 「조건으로 골라 줌」만
     expect(c.qrTitle + c.qrDesc).not.toMatch(/초안|무료|이 공고/);
-    expect(c.line).toContain('12');
+    expect(c.line).not.toMatch(/\d/);
     expect(c.line).toContain('공모전');
     expect(c.cta).toBe('토스에서 열기');
     expect(JSON.stringify(c)).not.toMatch(/무료|원|\d,\d{3}/);

@@ -196,7 +196,7 @@ describe('SPEC §61 dist — 마감 상세 카드·유입원', () => {
       expect(modal, l.slug).not.toMatch(/초안|무료/);
       const from = h.indexOf('data-bridge-card="closed"');
       const card = h.slice(from, h.indexOf('</section>', from));
-      expect(card).toContain('접수 중인');
+      expect(card).toContain('조건을 고르면'); expect(card).not.toMatch(/\d+건/); // 7차: 숫자는 하단 버튼에만
       expect(card).not.toMatch(/4,?895|9,?900|무료|\d,\d{3}원/);
     }
     const open = readFileSync(`dist/g/${openListing.slug}/index.html`, 'utf8');

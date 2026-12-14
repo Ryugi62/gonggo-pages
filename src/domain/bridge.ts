@@ -187,12 +187,11 @@ export function withBridgeSrc(url: string, page: BridgePage, ch: BridgeChannel):
 export interface ClosedBridge { headline: string; line: string; cta: string; qrTitle: string; qrDesc: string }
 /** SPEC §61 AC-61-1 — 마감 상세 카드 문구. 열린 공고 수는 빌드 값, 가격·무료·초안 약속 없음(링크는 앱 첫 화면 — 12/15 검수 막힘: 열린 공고용 QR 문구 재사용 금지). */
 export function buildClosedBridge(input: { openCount: number; categoryName: string }): ClosedBridge {
-  const n = input.openCount > 0 ? ` ${input.openCount}건` : '';
   return {
     headline: `조건에 맞는 ${input.categoryName}만 골라 보기`,
-    line: `토스 공고콕에서 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,   // 3차 검수 r2: 「골라」 반복 제거
+    line: `토스 공고콕에서 조건을 고르면 맞는 ${input.categoryName}만 보여 줘요`,   // 7차 검수: 숫자는 하단 버튼(웹 목록)에만 — 앱 문은 「조건으로 골라 줌」
     cta: '토스에서 열기',
     qrTitle: `조건에 맞는 ${input.categoryName}만 골라 보기`,   // 4차 검수 r2: 줄 약속을 대화상자까지 잇는다
-    qrDesc: `폰 카메라로 찍으면 토스 공고콕이 열려요. 조건을 고르면 접수 중인 ${input.categoryName}${n} 중 맞는 것만 보여 줘요`,
+    qrDesc: `폰 카메라로 찍으면 토스 공고콕이 열려요. 조건을 고르면 맞는 ${input.categoryName}만 보여 줘요`,
   };
 }

@@ -14,6 +14,14 @@ describe('대상 목록 분야 칩(12/15 3차 검수 r1~r3)', () => {
     expect(h).not.toContain('<summary>캘린더 구독');
   });
 });
+describe('대상 캘린더 화면(7차 검수)', () => {
+  it('3D 이모지 · 위치에 캘린더 구독 · 돌아가기는 뒤로', () => {
+    const h = readFileSync('dist/t/freshman/cal/index.html', 'utf8');
+    expect(h).toContain('static.toss.im/3d-emojis/u1F4EC.png');
+    expect(h).toMatch(/신입생<\/a> › 캘린더 구독/);
+    expect(h).toContain('history.back()');
+  });
+});
 describe('긴 목록 맨 위로', () => {
   it('대상 목록 설명은 제목 바로 아래, 해요체(3차 검수)', () => {
     const h = readFileSync('dist/t/freshman/index.html', 'utf8');
