@@ -11,6 +11,7 @@ const DIST = join(process.cwd(), 'dist');
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 const chromePath = (): string | null => {
+  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH; // CI(§60 매일 공급) — 워크플로가 playwright-core로 설치한 크롬 경로
   const root = join(homedir(), 'Library/Caches/ms-playwright');
   if (!existsSync(root)) return null;
   for (const d of readdirSync(root).filter((n) => n.startsWith('chromium_headless_shell')).sort().reverse()) {

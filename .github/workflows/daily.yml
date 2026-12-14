@@ -36,6 +36,10 @@ jobs:
       - name: core 배치(맥과 같은 형제 폴더)
         run: mv gonggokok-src ../gonggokok
       - run: npm ci
+      - name: 시험용 크롬(브라우저 조작 dist 시험)
+        run: |
+          npx playwright-core install --with-deps chromium
+          echo "CHROME_PATH=$(node -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
       - name: 수집
         run: python3 collector/collect.py --out .cache/opps.jsonl
       # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
