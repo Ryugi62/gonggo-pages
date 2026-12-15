@@ -4,10 +4,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 // SPEC §60 AC-60-3 — 빌드 산출물의 앱 자료
 const j = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 describe('AC-60-3 dist app-data', () => {
-  it('catalog.json — 열린 공고만, 키 7개, 가격 0', () => {
+  it('catalog.json — 열린 공고만, 키 8개(마감 시각 포함), 가격 0', () => {
     const rows = j('dist/app-data/catalog.json') as Record<string, unknown>[];
     expect(rows.length).toBeGreaterThan(0);
-    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'name', 'organizer', 'rolling', 'slug']);
+    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'name', 'organizer', 'rolling', 'slug']);
     const status = j('dist/status.json');
     expect(rows.length).toBe(status.open);
     expect(JSON.stringify(rows)).not.toMatch(/"[^"]*(price|fee|amount)[^"]*":|(4,?900|9,?900)\s*원/i); // 공고 이름의 「착한가격업소」는 가격 숫자가 아니다
