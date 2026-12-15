@@ -9,6 +9,7 @@ export interface CatalogRow {
   category: string;
   deadline: string | null;
   deadlineTime: string | null;
+  hasEligibility: boolean; // 12/15 앱 8차 r1 — 같은 대회 여러 slug를 앱이 합칠 때 자격 인용 있는 행을 남기려고
   rolling: boolean;
   aiUse: string;
 }
@@ -22,7 +23,7 @@ export interface StatusDoc {
 
 export const catalogRows = (listings: PublicListing[], today: string, nowHM?: string): CatalogRow[] =>
   listings.filter((l) => isOpen(l, today, nowHM)).map((l) => ({
-    slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: deadlineTimeOf(l.deadlineTime), rolling: l.rolling, aiUse: l.aiUse,
+    slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: deadlineTimeOf(l.deadlineTime), hasEligibility: !!l.eligibilityQuote, rolling: l.rolling, aiUse: l.aiUse,
   }));
 
 export const detailDoc = (l: PublicListing) => ({
