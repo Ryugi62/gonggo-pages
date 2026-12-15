@@ -100775,6 +100775,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-bc3e6234",
+   "name": "도리당 사진리뷰 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113627",
+   "organizer": "도리당",
+   "prize": null,
+   "eligibilityQuote": "제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-28701320",
    "name": "도서출판 득수 소소한설 공모전",
    "category": "공모전",
@@ -120972,6 +120998,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "10-36e89f5a",
+   "name": "대한중환자의학회 제 10회 중환자실 수기공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113626",
+   "organizer": "대한중환자의학회",
+   "prize": null,
+   "eligibilityQuote": "어린이, 초등학생, 중학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음, 기타",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
