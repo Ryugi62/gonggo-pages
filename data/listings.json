@@ -83234,6 +83234,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-k-ibc-70583c74",
+   "name": "2027 K-IBC 대학생 국제 창업 경진대회",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612070016",
+   "organizer": "국제지도자연합",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-bd7a0521",
    "name": "2027년 해외공동물류센터 사업 공고",
    "category": "지원사업",
@@ -106839,6 +106865,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-younit-1-51f04dbc",
+   "name": "2027 청소년 활동 기획단 '유닛(YOUNIT)' 1기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113622",
+   "organizer": "시립보라매청소년센터",
+   "prize": null,
+   "eligibilityQuote": "동 연령대 청소년, 대학생, 대학원생, 일반인",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-d8efa472",
    "name": "2027년 창업혁신공간 남서부권(안양) 신규 입주기업 모집",
    "category": "지원사업",
@@ -107254,6 +107307,32 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "nh-n-15-044b8baf",
+   "name": "NH농협은행 대학생봉사단 N돌핀 15기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546128",
+   "organizer": "NH농협은행",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -108106,6 +108185,30 @@
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260051",
    "organizer": "뉴테이크",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-783fe702",
+   "name": "2027 극단 조이키즈 여배우 모집",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612070010",
+   "organizer": "단 조이키즈",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -109582,6 +109685,60 @@
      "source": "https://www.kosaf.go.kr/ko/notice.do?ctgrId1=0000000002&ctgrId2=0000000012"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-0809096c",
+   "name": "2027년 글로벌스타트업페스티벌(컴업) 주관기관 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179999",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-db-4-eb416e68",
+   "name": "2027년 DB김준기문화재단 장학생 <드림리더 4기> 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113625",
+   "organizer": "DB김준기문화재단",
+   "prize": null,
+   "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -112061,6 +112218,32 @@
     "region": null,
     "business": null,
     "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ai-76f5f564",
+   "name": "[왕건카레] 전국 대학생 AI 숏폼 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/371109",
+   "organizer": "수라메이커즈",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -121288,6 +121471,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1-ai-e3b592f8",
+   "name": "첫선 — 제1회 AI 창작·메이커 등단전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113623",
+   "organizer": "실속플러스 운영팀",
+   "prize": null,
+   "eligibilityQuote": "대학생, 대학원생, 일반인",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-ai-1ad548c9",
    "name": "첫선 제1회 AI 창작·메이커 등단전",
    "category": "공모전",
@@ -122559,6 +122769,30 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612110002",
+   "organizer": "롯데지주",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "lotte-design-challenge-2027-a8c3dc9e",
+   "name": "LOTTE Design Challenge 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546089",
    "organizer": "롯데지주",
    "prize": null,
    "eligibilityQuote": null,
@@ -125340,6 +125574,30 @@
    "tags": [],
    "constraints": {
     "minAge": 19,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-72b84f05",
+   "name": "한미클래식 영재 음악 콩쿨",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612040066",
+   "organizer": "노바예술단",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -129431,6 +129689,30 @@
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612140029",
    "organizer": "(사)사람과세계경영학회(P&GBA)",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-1-7bd8eb61",
+   "name": "2027 제1회 대한민국 국제 성악 콩쿠르",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-03-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612040063",
+   "organizer": "(사)뉴서울오페라단",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
