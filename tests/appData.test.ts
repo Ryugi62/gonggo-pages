@@ -19,7 +19,7 @@ describe('AC-60-3 앱 자료', () => {
   it('목록은 열린 공고만, 앱 CatalogRow 꼴 키만', () => {
     const rows = catalogRows(listings, TODAY);
     expect(rows.map((r) => r.slug)).toEqual(['open-1', 'rolling-1']);
-    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'name', 'organizer', 'rolling', 'slug']);
+    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'name', 'organizer', 'rolling', 'slug']); // 12/15 앱 5차 r2 — 오늘 08:59 마감이 앱 목록에 「오늘 마감」으로 남음 → 마감 시각(KST)을 목록 행에도
   });
   it('상세는 열린 공고의 정해진 키만(내부 키 없음)', () => {
     const d = detailDoc(listings[0]);

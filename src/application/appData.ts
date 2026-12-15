@@ -1,5 +1,5 @@
 // SPEC §60 — 앱이 원격으로 읽는 자료(app-data)·상태 파일. 순수 함수만(파일 I/O는 scripts/app-data.ts).
-import { isOpen } from '../domain/freshness.ts';
+import { isOpen, deadlineTimeOf } from '../domain/freshness.ts';
 import type { PublicListing } from '../domain/listing.ts';
 
 export interface CatalogRow {
@@ -8,6 +8,7 @@ export interface CatalogRow {
   organizer: string | null;
   category: string;
   deadline: string | null;
+  deadlineTime: string | null;
   rolling: boolean;
   aiUse: string;
 }
@@ -21,7 +22,7 @@ export interface StatusDoc {
 
 export const catalogRows = (listings: PublicListing[], today: string, nowHM?: string): CatalogRow[] =>
   listings.filter((l) => isOpen(l, today, nowHM)).map((l) => ({
-    slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, rolling: l.rolling, aiUse: l.aiUse,
+    slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: deadlineTimeOf(l.deadlineTime), rolling: l.rolling, aiUse: l.aiUse,
   }));
 
 export const detailDoc = (l: PublicListing) => ({
