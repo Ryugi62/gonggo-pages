@@ -260,6 +260,7 @@ function appCardRows(text: string, o: CountOptions): { key: string; surface: Sur
     if (status !== '204' || day < o.since || matchOperatorCode(ip, ops) !== null || !isHumanUserAgent(ua)) continue;
     const key = `${ip}|${ua}|${day}`;
     if (hasTestMark({ uri: path, referer: ref })) tested.add(key);
+    if (/[?&]action=card_view(?:&|$)/.test(path)) continue; // §61 노출은 클릭이 아니다(시험 표식은 위에서 먼저 잡는다)
     out.push({ key, surface: surfaceOf(ref) });
   }
   return out.filter((x) => !tested.has(x.key));
