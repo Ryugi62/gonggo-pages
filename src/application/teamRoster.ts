@@ -21,14 +21,14 @@ export function renderTeamRoster(host: HTMLElement, inbox: readonly RosterReques
   if (!document.getElementById('gk-roster-css')) { const st = document.createElement('style'); st.id = 'gk-roster-css'; st.textContent = TEAM_ROSTER_CSS; document.head.append(st); }
   const C = TEAM_ROSTER_COPY;
   const sec = el('section', 'gk-roster'); sec.setAttribute('aria-labelledby', 'gk-roster-h');
-  const h = el('h2', 'gk-roster-h', C.title + ' '); h.id = 'gk-roster-h'; h.append(el('span', '', String(list.length)));
+  const h = el('h2', 'gk-roster-h', C.title); h.id = 'gk-roster-h'; if (list.length > 1) h.append(' ', el('span', '', String(list.length)));   // 팀 수는 둘 이상일 때만(검수 r8·r9)
   const ul = el('ul', 'gk-roster-list');
   for (const t of list) {
     const L = rosterLines(t);
     if (opt.compact) {   // 결정할 요청이 있을 때: 팀마다 한 줄(방 열기) — 「수락하기」가 첫 화면에 남게(검수 r4)
       const li = el('li', ''); li.dataset.teamRoster = t.slug;
       const row = t.room.chatUrl ? el('a', 'gk-roster-row') : el('div', 'gk-roster-row gk-roster-row-off');
-      const rt = el('span', 'gk-roster-rt'); rt.append(el('b', '', `${t.name} · 팀 ${t.size}명`), el('i', '', t.room.chatUrl ? L.cta : L.note));
+      const rt = el('span', 'gk-roster-rt'); rt.append(el('b', '', `${t.name} · ${C.size.replace('{n}', String(t.size))}`), el('i', '', t.room.chatUrl ? L.cta : L.note));
       row.append(rt);
       if (t.room.chatUrl) { ext(row as HTMLAnchorElement, t.room.chatUrl); row.dataset.rosterRoom = ''; row.append(el('span', 'gk-roster-go', C.compactOpen)); }   // 주소 없으면 누를 것처럼 보이는 줄 0(검수 r8)
       li.append(row); ul.append(li);
@@ -42,7 +42,6 @@ export function renderTeamRoster(host: HTMLElement, inbox: readonly RosterReques
       const p = el('li', 'gk-roster-p');
       const who = el('span', 'gk-roster-who'); who.append(el('b', '', m.nickname), el('i', '', (m.role === 'lead' ? C.lead : C.member) + (m.fields.length ? ' · ' + m.fields.join('·') : '')));
       p.append(who);
-      if (t.lead && m.chatUrl) { const c = el('a', 'gk-roster-chat', C.oneToOne); ext(c, m.chatUrl); c.dataset.rosterChat = ''; p.append(c); }
       ps.append(p);
     }
     li.append(a, el('span', 'gk-roster-n', L.sub), ps, el('p', 'gk-roster-note', L.note));

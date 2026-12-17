@@ -34,7 +34,8 @@ describe('우리 팀 묶음(웹)', () => {
     expect(host.text()).toContain('나 포함 3명');
     const rooms = els.filter((e) => 'rosterRoom' in e.dataset);
     expect(rooms.map((e) => [e.href, e.textContent])).toEqual([['https://open.kakao.com/o/a', '내 오픈채팅 방 열기']]);
-    expect(els.filter((e) => 'rosterChat' in e.dataset).map((e) => e.textContent)).toEqual(['1:1 대화', '1:1 대화']);
+    expect(els.filter((e) => 'rosterChat' in e.dataset).length).toBe(0);
+    expect(host.text()).not.toContain('우리 팀  1');
     expect(els.some((e) => e.textContent === '<b>B</b>')).toBe(true);
     expect(head.children.filter((e) => e.id === 'gk-roster-css').length).toBe(1);
   });
@@ -45,7 +46,7 @@ describe('우리 팀 묶음(웹)', () => {
     const b = host.all().find((e) => e.tag === 'button');
     expect(b?.textContent).toBe('지금까지 정한 것 정리');
     (b as any).onclick(); expect(hit).toBe(1); expect(got).toBe('x');
-    expect(host.text()).toContain('팀 3명 · 지원해서 함께해요');
+    expect(host.text()).toContain('나 포함 3명 · 지원해서 함께해요');
     expect(host.text()).toContain('다른 팀원 1명도 A 방으로 와요');
     expect(host.all().find((e) => 'rosterRoom' in e.dataset)?.textContent).toBe('A 방에 들어가기');
   });
@@ -55,7 +56,7 @@ describe('우리 팀 묶음(웹)', () => {
     const els = host.all();
     const row = els.find((e) => e.className === 'gk-roster-row');
     expect(row?.href).toBe('https://open.kakao.com/o/a');
-    expect(host.text()).toContain('X 해커톤 · 팀 2명');
+    expect(host.text()).toContain('X 해커톤 · 나 포함 2명');
     expect(els.some((e) => e.className === 'gk-roster-ps' || e.tag === 'button')).toBe(false);
   });
   it('TeamHub: 받은 요청 중 대기가 있으면 접는다, 지원자 인원은 게시판 숫자', () => {
