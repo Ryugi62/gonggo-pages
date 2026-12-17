@@ -59,6 +59,7 @@ import TeamShared from './TeamShared.astro';
     </div>
 
     <div id="panel-reqs" role="tabpanel" aria-labelledby="tab-reqs" hidden>
+      <div id="roster" data-roster></div>
       <h2 class="tm-h">받은 요청</h2>
       <div id="in-sk" class="tm-skwrap" aria-hidden="true"><div class="tm-sk"></div></div>
       <ol class="tm-cards" id="inbox" hidden></ol>
@@ -221,6 +222,7 @@ import TeamShared from './TeamShared.astro';
   import { requestStateOnCard, stateLabel } from '../domain/teamForm.ts';
   import { teamCardText, pickListingSlug } from '../application/teamCard.ts';
   import { decodePool, kstToday } from '../application/startFlow.ts';
+  import { renderTeamRoster } from '../application/teamRoster.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const mem: Record<string, string> = {};
@@ -328,6 +330,8 @@ import TeamShared from './TeamShared.astro';
     if (location.hash === '#reqs') { try { localStorage.setItem('gk_team_seen', JSON.stringify(acceptedOut)); } catch {} }
     const pending = i.data.requests.filter((x) => x.state === 'pending').length + (location.hash === '#reqs' ? 0 : acceptedOut.filter((id) => !seen.includes(id)).length);
     const cnt = $('req-count'); cnt.textContent = String(pending); cnt.hidden = !pending;
+    // 우리 팀 묶음(12/17 친구 셋) — 공고별로 수락된 사람을 한 팀으로
+    renderTeamRoster($('roster'), i.data.requests, o.data.requests);
     accepted.clear();
     for (const r of [...i.data.requests, ...o.data.requests]) if (r.state === 'accepted') accepted.set(r.peer.id, { nickname: r.peer.nickname, fields: r.peer.fields, idea: r.ideaLine ?? '' });
     const inbox = $('inbox'); inbox.replaceChildren();

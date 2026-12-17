@@ -863,5 +863,5 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **숫자 성공 조건**: (빌드·시험) 구글 색인 대상 열린 상세(`isGoogleIndexableListing === true`)의 고유 본문 글자 수 중앙값 ≥ 600자, 공통 행 대비 고유 본문 비율 중앙값 ≥ 0.5 · 원문에 없는 문장 0(요약은 원문 인용·추출만, 생성 문장 금지). (결과, 외부 대기) 배포 후 14일 GSC gonggo 노출 7일 합 > 0, 미달이면 상세를 허브(분류·주간)로 묶어 쪽 수를 줄인다.
 **인수 조건**: AC-64-1 Given 원문 요약·심사 기준·준비물 중 하나 이상 추출된 열린 공고 When 상세 빌드 Then 해당 블록이 본문(공통 행보다 위)에 나온다 · AC-64-2 Given 추출 0인 공고 When 빌드 Then 블록 0·§59 noindex 유지 · AC-64-3 Given 블록 문장 When 원문과 대조 Then 모두 원문 부분 문자열(정규화 후).
 **비목표**: 생성형 요약 · 네이버 메타 변경 · 레이아웃 재설계(블록 추가만) · 배포는 게시 보류 차례가 끝난 뒤.
-**상태**: 스펙만(12/17 10:5x). 구현은 TDD — `tests/googleIndexBody.test.ts` 실패 확인부터.
+**상태**: 스펙만(12/17 10:32). 구현은 TDD — `tests/googleIndexBody.test.ts` 실패 확인부터.
 **변경 이력**: v1.41 2026-12-17 §64 추가.
