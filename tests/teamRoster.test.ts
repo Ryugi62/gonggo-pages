@@ -20,30 +20,45 @@ beforeEach(() => {
 });
 const peer = (id: string, nickname: string, chatUrl?: string) => ({ id, nickname, fields: ['개발'], ...(chatUrl ? { chatUrl } : {}) });
 const req = (id: string, slug: string, p: any, state = 'accepted') => ({ id, state, listingSlug: slug, listingName: 'X 해커톤', peer: p });
+(El.prototype as any).onclick = null;
 
 describe('우리 팀 묶음(웹)', () => {
-  it('모집자: 공고 링크·나 포함 3명·오픈채팅 2개, 닉네임은 글자 그대로(HTML 해석 0)', () => {
+  it('모집자: 공고 링크·나 포함 3명·주 버튼 「내 오픈채팅 방 열기」 하나(내 방)·팀원 줄은 보조 「1:1 방」, 닉네임은 글자 그대로', () => {
     const host = new El('div');
-    const n = renderTeamRoster(host as any, [req('r1', 'x', peer('p1', '<b>B</b>', 'https://open.kakao.com/o/b')), req('r2', 'x', peer('p2', 'C', 'https://open.kakao.com/o/c'))], []);
-    expect(n).toBe(1);
+    const n = renderTeamRoster(host as any, [req('r1', 'x', peer('p1', '<b>B</b>', 'https://open.kakao.com/o/b')), req('r2', 'x', peer('p2', 'C', 'https://open.kakao.com/o/c'))], [], { me: { chatUrl: 'https://open.kakao.com/o/a' } });
+    expect(n.teams).toBe(1);
+    expect(n.moved).toEqual(new Set(['r1', 'r2']));
     const els = host.all();
     expect(els.find((e) => e.dataset.teamRoster === 'x')).toBeTruthy();
     expect(els.find((e) => e.className === 'gk-roster-l')?.href).toBe('/g/x/');
     expect(host.text()).toContain('나 포함 3명');
-    expect(els.filter((e) => 'rosterChat' in e.dataset).map((e) => e.href)).toEqual(['https://open.kakao.com/o/b', 'https://open.kakao.com/o/c']);
+    const rooms = els.filter((e) => 'rosterRoom' in e.dataset);
+    expect(rooms.map((e) => [e.href, e.textContent])).toEqual([['https://open.kakao.com/o/a', '내 오픈채팅 방 열기']]);
+    expect(els.filter((e) => 'rosterChat' in e.dataset).map((e) => e.textContent)).toEqual(['1:1 방', '1:1 방']);
     expect(els.some((e) => e.textContent === '<b>B</b>')).toBe(true);
     expect(head.children.filter((e) => e.id === 'gk-roster-css').length).toBe(1);
   });
+  it('정리 버튼을 넘기면 팀 카드에 「지금까지 정한 것 정리」 보조 버튼', () => {
+    const host = new El('div'); let hit = 0;
+    renderTeamRoster(host as any, [], [req('r9', 'x', peer('pa', 'A', 'https://open.kakao.com/o/a'))], { summary: () => { hit++; } });
+    const b = host.all().find((e) => e.tag === 'button');
+    expect(b?.textContent).toBe('지금까지 정한 것 정리');
+    (b as any).onclick(); expect(hit).toBe(1);
+    expect(host.all().find((e) => 'rosterRoom' in e.dataset)?.textContent).toBe('A 방에 들어가기');
+  });
   it('수락된 팀이 없으면 비우고 0', () => {
     const host = new El('div'); host.append(new El('p'));
-    expect(renderTeamRoster(host as any, [req('r1', 'x', peer('p1', 'B'), 'pending')], [])).toBe(0);
+    expect(renderTeamRoster(host as any, [req('r1', 'x', peer('p1', 'B'), 'pending')], []).teams).toBe(0);
     expect(host.children.length).toBe(0);
   });
-  it('요청함 패널에서 받은 요청보다 위에 자리, loadReqs가 그린다', () => {
+  it('요청함: 우리 팀이 받은 요청보다 위, 팀으로 옮긴 요청은 목록에서 빼고 빈 구역은 숨긴다', () => {
     const s = readFileSync('src/components/TeamHub.astro', 'utf8');
     const panel = s.slice(s.indexOf('id="panel-reqs"'));
     expect(panel.indexOf('id="roster"')).toBeGreaterThan(0);
     expect(panel.indexOf('id="roster"')).toBeLessThan(panel.indexOf('받은 요청'));
-    expect(s).toMatch(/renderTeamRoster\(\$\('roster'\), i\.data\.requests, o\.data\.requests\)/);
+    expect(s).toMatch(/renderTeamRoster\(\$\('roster'\), i\.data\.requests, o\.data\.requests/);
+    expect(s).toMatch(/listedRequests\(i\.data\.requests/);
+    expect(s).toMatch(/listedRequests\(o\.data\.requests/);
+    expect(s).toMatch(/id="in-h"/); expect(s).toMatch(/id="out-h"/);
   });
 });

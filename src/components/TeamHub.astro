@@ -60,7 +60,7 @@ import TeamShared from './TeamShared.astro';
 
     <div id="panel-reqs" role="tabpanel" aria-labelledby="tab-reqs" hidden>
       <div id="roster" data-roster></div>
-      <h2 class="tm-h">받은 요청</h2>
+      <h2 class="tm-h" id="in-h">받은 요청</h2>
       <div id="in-sk" class="tm-skwrap" aria-hidden="true"><div class="tm-sk"></div></div>
       <ol class="tm-cards" id="inbox" hidden></ol>
       <section class="tm-state" id="in-empty" hidden>
@@ -69,7 +69,7 @@ import TeamShared from './TeamShared.astro';
         <p class="sub">누가 요청하면 여기서 수락하거나 거절할 수 있어요.</p>
         <button class="tm-link" id="in-go" type="button">후보 보러 가기</button>
       </section>
-      <h2 class="tm-h">보낸 요청</h2>
+      <h2 class="tm-h" id="out-h">보낸 요청</h2>
       <ol class="tm-cards" id="outbox" hidden></ol>
       <div id="out-empty" hidden><p class="sub">아직 보낸 요청이 없어요.</p><button class="tm-link" id="out-go" type="button">후보 보러 가기</button></div>
     </div>
@@ -222,7 +222,7 @@ import TeamShared from './TeamShared.astro';
   import { requestStateOnCard, stateLabel } from '../domain/teamForm.ts';
   import { teamCardText, pickListingSlug } from '../application/teamCard.ts';
   import { decodePool, kstToday } from '../application/startFlow.ts';
-  import { renderTeamRoster } from '../application/teamRoster.ts';
+  import { renderTeamRoster, listedRequests, showRequestSection } from '../application/teamRoster.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const mem: Record<string, string> = {};
@@ -321,7 +321,7 @@ import TeamShared from './TeamShared.astro';
   }
 
   async function loadReqs() {
-    const [i, o] = await Promise.all([client.requests('in'), client.requests('out')]);
+    const [i, o, me] = await Promise.all([client.requests('in'), client.requests('out'), client.myProfile()]);
     $('in-sk').hidden = true;
     if (!i.ok || !o.ok) { toast((!i.ok ? i : (o as any)).message); return; }
     // 배지 = 내가 답할 받은 요청 + 아직 못 본 「상대가 수락」 보낸 요청(요청한 쪽도 수락을 알아채게, 검수 r15)
@@ -330,12 +330,13 @@ import TeamShared from './TeamShared.astro';
     if (location.hash === '#reqs') { try { localStorage.setItem('gk_team_seen', JSON.stringify(acceptedOut)); } catch {} }
     const pending = i.data.requests.filter((x) => x.state === 'pending').length + (location.hash === '#reqs' ? 0 : acceptedOut.filter((id) => !seen.includes(id)).length);
     const cnt = $('req-count'); cnt.textContent = String(pending); cnt.hidden = !pending;
-    // 우리 팀 묶음(12/17 친구 셋) — 공고별로 수락된 사람을 한 팀으로
-    renderTeamRoster($('roster'), i.data.requests, o.data.requests);
+    // 우리 팀 묶음(12/17 친구 셋) — 공고별로 수락된 사람을 한 팀으로, 모이는 방 = 모집자 오픈채팅. 팀으로 옮긴 요청은 아래 목록에서 뺀다(검수 r1~r3)
+    const roster = renderTeamRoster($('roster'), i.data.requests, o.data.requests, { me: me.ok ? me.data : null, summary: () => openCard() });
+    const inRows = listedRequests(i.data.requests, roster.list), outRows = listedRequests(o.data.requests, roster.list);
     accepted.clear();
     for (const r of [...i.data.requests, ...o.data.requests]) if (r.state === 'accepted') accepted.set(r.peer.id, { nickname: r.peer.nickname, fields: r.peer.fields, idea: r.ideaLine ?? '' });
     const inbox = $('inbox'); inbox.replaceChildren();
-    for (const r of i.data.requests) {
+    for (const r of inRows) {
       const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `상대가 찾는 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, idea: r.ideaLine, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
       const yes = q<HTMLButtonElement>('.tm-main'), no = q<HTMLButtonElement>('.tm-sub');
       if (r.state === 'pending') {
@@ -347,9 +348,10 @@ import TeamShared from './TeamShared.astro';
       if (r.state === 'accepted') cardButton(q, r.peer);
       inbox.append(li);
     }
-    inbox.hidden = !i.data.requests.length; $('in-empty').hidden = !!i.data.requests.length;
+    const inShow = showRequestSection(inRows.length, roster.list);
+    inbox.hidden = !inRows.length; $('in-empty').hidden = !!inRows.length || !inShow; $('in-h').hidden = !inShow;
     const outbox = $('outbox'); outbox.replaceChildren();
-    for (const r of o.data.requests) {
+    for (const r of outRows) {
       const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'out'), chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
       const ob = q<HTMLButtonElement>('.tm-main');
       if (r.state === 'pending') { ob.textContent = '요청 취소'; ob.onclick = async () => { ob.disabled = true; const s = await client.cancel(r.id); if (s.ok) { toast('요청을 취소했어요'); loadReqs(); } else { ob.disabled = false; toast(s.message); } }; }
@@ -357,7 +359,8 @@ import TeamShared from './TeamShared.astro';
       if (r.state === 'accepted') cardButton(q, r.peer);
       outbox.append(li);
     }
-    outbox.hidden = !o.data.requests.length; $('out-empty').hidden = !!o.data.requests.length;
+    const outShow = showRequestSection(outRows.length, roster.list);
+    outbox.hidden = !outRows.length; $('out-empty').hidden = !!outRows.length || !outShow; $('out-h').hidden = !outShow;
   }
 
   // --- 지금까지 정한 것 정리(팀 카드): 수락한 뒤 복사·공유 ---
