@@ -27,10 +27,11 @@ export function renderTeamRoster(host: HTMLElement, inbox: readonly RosterReques
     const L = rosterLines(t);
     if (opt.compact) {   // 결정할 요청이 있을 때: 팀마다 한 줄(방 열기) — 「수락하기」가 첫 화면에 남게(검수 r4)
       const li = el('li', ''); li.dataset.teamRoster = t.slug;
-      const row = t.room.chatUrl ? el('a', 'gk-roster-row') : el('div', 'gk-roster-row');
-      if (t.room.chatUrl) { ext(row as HTMLAnchorElement, t.room.chatUrl); row.dataset.rosterRoom = ''; }
-      const rt = el('span', 'gk-roster-rt'); rt.append(el('b', '', `${t.name} · 팀 ${t.size}명`), el('i', '', L.cta));
-      row.append(rt, el('span', 'gk-roster-go', C.compactOpen)); li.append(row); ul.append(li);
+      const row = t.room.chatUrl ? el('a', 'gk-roster-row') : el('div', 'gk-roster-row gk-roster-row-off');
+      const rt = el('span', 'gk-roster-rt'); rt.append(el('b', '', `${t.name} · 팀 ${t.size}명`), el('i', '', t.room.chatUrl ? L.cta : L.note));
+      row.append(rt);
+      if (t.room.chatUrl) { ext(row as HTMLAnchorElement, t.room.chatUrl); row.dataset.rosterRoom = ''; row.append(el('span', 'gk-roster-go', C.compactOpen)); }   // 주소 없으면 누를 것처럼 보이는 줄 0(검수 r8)
+      li.append(row); ul.append(li);
       continue;
     }
     const li = el('li', 'gk-roster-team'); li.dataset.teamRoster = t.slug;

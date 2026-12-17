@@ -65,6 +65,13 @@ describe('우리 팀 묶음(웹)', () => {
     expect(s).toMatch(/summary: \(slug\) => openCard\(slug\)/);
     expect(s).toMatch(/if \(roster\.compact\) \$\('out-h'\)\.before\(\$\('roster'\)\); else \$\('in-h'\)\.before\(\$\('roster'\)\)/);
   });
+  it('접힌 줄인데 방 주소가 없으면 「방 열기 ›」 없이 안내 글(검수 r8 막힘)', () => {
+    const host = new El('div');
+    renderTeamRoster(host as any, [req('r1', 'x', peer('p1', 'B'))], [], { compact: true });
+    expect(host.text()).not.toContain('방 열기 ›');
+    expect(host.all().some((e) => e.className === 'gk-roster-row gk-roster-row-off' && e.tag === 'div')).toBe(true);
+    expect(host.text()).toContain('내 오픈채팅 주소를 프로필에 넣으면');
+  });
   it('수락된 팀이 없으면 비우고 0', () => {
     const host = new El('div'); host.append(new El('p'));
     expect(renderTeamRoster(host as any, [req('r1', 'x', peer('p1', 'B'), 'pending')], []).teams).toBe(0);
