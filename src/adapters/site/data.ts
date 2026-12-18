@@ -78,3 +78,7 @@ export function sitePaths(): string[] {
     ...allListings.filter((l) => isGoogleIndexableListing(l, today, nowHM, prepSlugs)).map((l) => `/g/${l.slug}/`), // SPEC §53·§59 마감·빈약 상세는 sitemap 밖(파일·네이버 유지)
   ];
 }
+
+/** SPEC §64 — 상세 고유 본문 블록 재료(kit·prep 인용 칸). 자료에 없으면 undefined */
+export const kitOf = (slug: string) => (kitFile as Record<string, { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null }>)[slug];
+export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, unknown> }).items ?? prepFile as Record<string, unknown>)[slug] as { judging?: string | null; deliverable?: string | null } | undefined;

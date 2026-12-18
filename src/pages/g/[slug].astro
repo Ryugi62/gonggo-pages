@@ -1,8 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
-import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs } from '../../adapters/site/data.ts';
+import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
+import { detailBodyBlocks } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
@@ -50,6 +51,8 @@ const clauses = dedupeClauses(l.clauses, eligRaw);
 const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
 // §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
 const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
+const bodyBlocks = closed ? [] : detailBodyBlocks({ quote: eligRaw || null, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §64 고유 본문 블록(공통 행 위)
+const BODY_LABEL = { summary: '사업·공모 개요', criteria: '심사 기준', prep: '제출·준비물' } as const;
 const catSlug = categorySlug(l.category);
 const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug && isOpen(x, today, nowHM)).length; // §61 마감 카드 「접수 중인 N건」 — 빌드 값
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
@@ -129,6 +132,13 @@ const team = !closed && isTeamContest(l);---
   )}
 
   {pf && !closed && (
+  {bodyBlocks.map((b) => (
+  <section aria-label={BODY_LABEL[b.kind]}>
+    <h2>{BODY_LABEL[b.kind]}</h2>
+    {b.lines.map((ln) => <p class="sub">{ln}</p>)}
+  </section>
+  ))}
+
   <section aria-labelledby="pf-sum-h">
     <h2 id="pf-sum-h">원문에서 정리한 내용</h2>
     <dl class="sum-facts"><dt>참가 대상</dt><dd>{pf.audience}</dd><dt>만들 결과물</dt><dd>{pf.work}</dd><dt>제출 전 확인</dt><dd>{pf.check}</dd></dl>
