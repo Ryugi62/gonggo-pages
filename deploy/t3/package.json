@@ -1,0 +1,10 @@
+{
+  "name": "gonggo-t3-meter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "공고콕 → Terminal 3(T3n) 사용 기록 연동 — 서버에서 실제로 만들어진 AI 초안 1건마다 T3 테넌트 맵에 값을 쓴다(크레딧 소비). 개인정보 0, 공고 slug 해시 이름만.",
+  "scripts": { "start": "node src/server.mjs", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@terminal3/t3n-sdk": "5.49.0" },
+  "engines": { "node": ">=24" }
+}
