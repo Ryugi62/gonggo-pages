@@ -9,3 +9,12 @@ test('새 파일만 이벤트, 오래된 것·비 JSON 제외, since 갱신', ()
 });
 test('디렉터리 없으면 빈 목록', () => { const r = scanNew('/nope', 5, () => { throw new Error('x'); }); assert.deepEqual(r, { events: [], since: 5 }); });
 test('하루 상한', () => { const s = {}; const t = Date.UTC(2026, 11, 20, 3); assert.ok(allow(s, t, 2)); assert.ok(allow(s, t, 2)); assert.ok(!allow(s, t, 2)); assert.ok(allow(s, t + 86400e3, 2)); });
+import { renderDashboard } from '../src/meter.mjs';
+test('대시보드: 쓰기 수·소비 크레딧·DID를 보이고 키는 절대 안 담는다', () => {
+  const h = renderDashboard({ did: 'did:t3n:abc', written: 26, failed: 0, today: 6, lastWriteAt: '2026-12-20T21:48:44Z', balance: 17517240085, startBalance: 19369309600 }, { env: 'sandbox' });
+  assert.match(h, /26/); assert.match(h, /did:t3n:abc/); assert.match(h, /1,852,069,515/);
+  assert.ok(!/KEY|0x[0-9a-f]{40,}/i.test(h));
+});
+test('대시보드: 시작 잔액 없으면 소비 칸은 「측정 전」', () => {
+  assert.match(renderDashboard({ written: 0, balance: null }, {}), /측정 전/);
+});

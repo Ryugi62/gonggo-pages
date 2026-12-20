@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { T3nClient, TenantClient, getNodeUrl, setEnvironment, loadWasmComponent, createEthAuthInput, eth_get_address, metamask_sign, fetchTrustedManifest } from '@terminal3/t3n-sdk';
-import { scanNew, allow } from './meter.mjs';
+import { scanNew, allow, renderDashboard } from './meter.mjs';
 
 const ENV = process.env.T3_ENV ?? 'sandbox';
 const KEY = process.env.T3N_DEMO_KEY;
@@ -58,11 +58,13 @@ setInterval(poll, POLL_MS); setTimeout(poll, 3000);
 setInterval(() => { if (queue.length) void drain(); }, 5 * 60_000);
 
 const server = createServer(async (req, res) => {
-  if (req.url?.startsWith('/health')) {
+  if (req.url?.startsWith('/health') || req.url?.startsWith('/dashboard')) {
     let bal = null;
-    try { if (session) bal = (await session.c.getBalance()).available; } catch {}
-    const b = JSON.stringify({ ok: true, env: ENV, did: session?.did ?? null, written: state.written, failed: state.failed, today: state.today, queued: queue.length, lastWriteAt: state.lastWriteAt, lastError: state.lastError, balance: bal });
-    res.writeHead(200, { 'content-type': 'application/json' }); return res.end(b);
+    try { if (!session) session = await open(); bal = (await session.c.getBalance()).available; } catch {}
+    if (typeof bal === 'number' && state.startBalance == null) { state.startBalance = Number(process.env.START_BALANCE) || bal; save(); }
+    const h = { ok: true, env: ENV, did: session?.did ?? null, written: state.written, failed: state.failed, today: state.today, queued: queue.length, lastWriteAt: state.lastWriteAt, lastError: state.lastError, balance: bal, startBalance: state.startBalance ?? null };
+    if (req.url.startsWith('/dashboard')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(renderDashboard(h, { env: ENV })); }
+    res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(h));
   }
   res.writeHead(404); res.end();
 });

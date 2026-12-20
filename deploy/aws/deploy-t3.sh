@@ -17,7 +17,7 @@ docker build -q -t gonggo-t3 "$R/t3"
 docker rm -f gonggo-t3 >/dev/null 2>&1 || true
 docker run -d --name gonggo-t3 --network edge --restart unless-stopped \
   --memory 300m --memory-swap 800m --cpus 0.25 \
-  --env-file $R/t3-secrets.env \
+  --env-file $R/t3-secrets.env -e START_BALANCE=19369309600 \
   -v $R/team-data/draft-cache:/data/draft-cache:ro \
   -v $R/t3-state:/state \
   gonggo-t3 >/dev/null
