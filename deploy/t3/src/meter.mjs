@@ -33,6 +33,7 @@ export function renderDashboard(h, { env = 'sandbox' } = {}) {
   const row = (k, v) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`;
   return `<!doctype html><meta charset="utf-8"><title>Gonggokok × T3n usage</title>
 <body style="font:16px system-ui;max-width:640px;margin:32px auto;padding:0 16px"><h1>Gonggokok × T3n — usage meter</h1>
-<table>${row('Environment', env)}${row('Tenant DID (unique: 1)', h.did)}${row('T3n map writes (real credit-consuming calls)', fmt(h.written))}${row('Failed writes', fmt(h.failed))}${row('Writes today (KST, cap 200)', fmt(h.today))}${row('Credits consumed since baseline', used)}${row('Balance now', fmt(h.balance))}${row('Last write (UTC)', h.lastWriteAt)}</table>
-<p style="color:#555">Each write = one AI application draft generated for a listing on the live Gonggokok server. No personal data is sent.</p></body>`;
+<table>${row('Environment', env)}${row('Tenant DID (unique: 1)', h.did)}${row('T3n map writes (each one consumes credits)', fmt(h.written))}${row('Failed writes', fmt(h.failed))}${row('Writes today (KST, cap 200)', fmt(h.today))}${row('Credits consumed since baseline', used)}${row('Balance now', fmt(h.balance))}${row('Last write (UTC)', h.lastWriteAt)}</table>
+<p><strong>This is not a user count.</strong> Opening a listing is enough to create a draft, so the writes include our own tests and automated visits. Most draft requests in the night of 21–22 Dec 2026 (KST) came from crawlers. Since 22 Dec 2026, requests from crawlers that identify themselves no longer create new drafts.</p>
+<p style="color:#555">Each write = one new AI application draft saved on the live Gonggokok server. No personal data is sent.</p></body>`;
 }

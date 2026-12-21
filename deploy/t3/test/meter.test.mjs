@@ -18,3 +18,8 @@ test('대시보드: 쓰기 수·소비 크레딧·DID를 보이고 키는 절대
 test('대시보드: 시작 잔액 없으면 소비 칸은 「측정 전」', () => {
   assert.match(renderDashboard({ written: 0, balance: null }, {}), /측정 전/);
 });
+test('대시보드: 자동 접속·자체 시험 포함을 밝히고 사용자 수로 읽히지 않게 한다', () => {
+  const h = renderDashboard({ written: 242 }, {});
+  assert.match(h, /not a user count/i); assert.match(h, /crawlers/i); assert.match(h, /our own tests/i);
+  assert.ok(!/real credit-consuming/i.test(h));
+});

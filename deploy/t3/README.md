@@ -56,6 +56,9 @@ Snapshot from 2026-12-22 04:54 KST. The live meter has the current values.
 log came from crawlers and bots. Some of those were served from cache, so requests and writes do
 not match one to one.
 
+Since 2026-12-22, crawlers that identify themselves in the user agent can read a saved draft but can
+no longer create a new one. Browsers that do not identify themselves as bots, and our own tests, still can.
+
 ## Limits
 - **One DID.** Every write goes through our tenant DID, so there is no per-user identity on T3 yet.
   New DIDs start with zero credit, and we found no way to fund them ourselves.
