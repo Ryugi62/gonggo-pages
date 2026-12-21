@@ -7,12 +7,14 @@ Terminal 3 Developer Platform integration, built for the T3 Build+Scale Agent Mi
 
 - Live meter: https://gonggo.oaksoo.com/t3/dashboard (raw JSON: https://gonggo.oaksoo.com/t3/health)
 - Live product (Korean UI): https://gonggo.oaksoo.com
+- Demo video (101 s): https://youtu.be/nmmYMjpjzSo
+- Tenant DID (the only DID in this build): `did:t3n:e549799dbe6ab068c44689d8415a10511aed68b6`
 
 ## The problem
 Finding a grant is easy. Starting the application is the hard part: what do I write, and what
 evidence do I need? Gonggokok quotes the eligibility rules, deadline and prize from the original
-announcement, then drafts the application section by section. The applicant's own story stays a
-blank, because only they can fill it in. If an announcement forbids AI, no draft is generated.
+announcement, then drafts the application section by section. Parts only the applicant can write,
+such as their own experience, are marked for them to replace. If an announcement forbids AI, no draft is generated.
 
 ## How it works
 ```
@@ -42,13 +44,13 @@ A draft that already exists is served from cache and does not add a write. If th
 move, try another listing.
 
 ## Reading the numbers
-Snapshot from 2026-12-22 04:54 KST. The live meter has the current values.
+Snapshot from 2026-12-22 05:55 KST. The live meter has the current values.
 
 | Metric | Value | What it means |
 |---|---|---|
-| Map writes | 241 | New drafts recorded on T3 |
+| Map writes | 250 | New drafts recorded on T3 |
 | Failed writes | 0 | Write attempts that returned an error |
-| Credits consumed | 16,918,559,140 | Balance before the first recorded draft, minus balance now |
+| Credits consumed | 17,549,248,902 | Balance before the first recorded draft, minus balance now |
 | Unique DIDs | 1 | Our own tenant DID |
 
 **These writes are not a user count.** Opening a listing is enough to create a draft, so they include our own tests and automated visits. Between
