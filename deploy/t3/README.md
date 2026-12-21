@@ -1,40 +1,85 @@
-# Gonggokok × Terminal 3 (T3n) usage meter
+# Gonggokok × Terminal 3
 
-Gonggokok (공고콕) is a Korean service that turns contest / hackathon / grant announcements into
-eligibility-checked pages (deadline, prize, quoted eligibility). It is already live as a static web
-entrance and as a Toss mini-app. This folder is the Terminal 3 Developer Platform integration
-built for the **T3 Build+Scale Agent Micro Grant**.
+**Open a grant listing, get an AI application draft, and leave one record on Terminal 3.**
 
-## What it does
-Whenever the production server generates a new AI application draft for a listing, a small
-sidecar container (`gonggo-t3`) notices the new cache file within 60 seconds and writes one entry
-to a T3n tenant map (`gonggokok`, key `draft:<listing-slug+hash>`, value `{"at": <timestamp>}`).
-Each write is a real call to the T3n sandbox and consumes T3 credits.
+Gonggokok (공고콕) is a live Korean site for contests, hackathons and grants. This folder is its
+Terminal 3 Developer Platform integration, built for the T3 Build+Scale Agent Micro Grant.
 
-- No personal data is sent: only the listing slug/hash and a timestamp.
-- Daily cap: 200 writes (KST day) to protect credits.
-- Failed writes are retried; `GET /health` (public, read-only: https://gonggo.oaksoo.com/t3/health; dashboard: https://gonggo.oaksoo.com/t3/dashboard) reports `written`, `failed`, `today`, `queued`, `lastWriteAt`, `balance`.
-- SDK: `@terminal3/t3n-sdk` 5.49.0, environment `sandbox`.
+- Live meter: https://gonggo.oaksoo.com/t3/dashboard (raw JSON: https://gonggo.oaksoo.com/t3/health)
+- Live product (Korean UI): https://gonggo.oaksoo.com
 
-## Honest limits (as of 2026-12-21)
-- **One tenant DID.** The server writes through a single owner DID. Unique-DID count is 1 today.
-  New DIDs start with zero credit and we found no way to fund them ourselves (see
-  `probe/FINDINGS` notes in the grant folder); per-user DIDs would need extra credit from T3.
-- The meter proves real usage events (draft generations) and credit consumption; it is not
-  per-user identity yet.
-- Credit consumption is measured by owner balance before/after (e.g. 19,369,309,600 → 19,299,232,461
-  on 2026-12-20 for one real draft); `getUsage()` lagged behind the balance.
+## The problem
+Finding a grant is easy. Starting the application is the hard part: what do I write, and what
+evidence do I need? Gonggokok quotes the eligibility rules, deadline and prize from the original
+announcement, then drafts the application section by section. The applicant's own story stays a
+blank, because only they can fill it in. If an announcement forbids AI, no draft is generated.
 
-## Run / test
+## How it works
+```
+visitor opens a listing, or asks for a draft based on their own idea
+  -> draft API generates it and saves one file on our server
+  -> gonggo-t3 (this folder) checks for new files every 60 seconds
+  -> signs in with our tenant DID and writes one entry through @terminal3/t3n-sdk
+  -> T3 credits are consumed, and the public meter goes up by one
+```
+
+| Part | Value |
+|---|---|
+| SDK | `@terminal3/t3n-sdk` 5.49.0, `sandbox` environment |
+| SDK calls | `handshake`, `authenticate`, `maps.create`, `maps.entrySet`, `getBalance` |
+| Tenant map | `gonggokok` (private) |
+| Entry | key `draft:<listing key>`, value `{"at": <time the draft was saved>}` |
+
+If the visitor typed an idea, the listing key ends with a short hash of it. The idea text, the
+draft text and visitor details are not sent to Terminal 3.
+
+## Try it
+1. Open the [meter](https://gonggo.oaksoo.com/t3/dashboard) and note the number of writes.
+2. Open a listing on [Gonggokok](https://gonggo.oaksoo.com). The page requests a draft preview as it loads.
+3. Wait about a minute and reload the meter.
+
+A draft that already exists is served from cache and does not add a write. If the number does not
+move, try another listing.
+
+## Reading the numbers
+Snapshot from 2026-12-22 04:54 KST. The live meter has the current values.
+
+| Metric | Value | What it means |
+|---|---|---|
+| Map writes | 241 | New drafts recorded on T3 |
+| Failed writes | 0 | Write attempts that returned an error |
+| Credits consumed | 16,918,559,140 | Balance before the first recorded draft, minus balance now |
+| Unique DIDs | 1 | Our own tenant DID |
+
+**These writes are not a user count.** Opening a listing is enough to create a draft, so they include our own tests and automated visits. Between
+2026-12-21 21:41 and 2026-12-22 04:23 KST, 334 of the 428 successful draft requests in our access
+log came from crawlers and bots. Some of those were served from cache, so requests and writes do
+not match one to one.
+
+## Limits
+- **One DID.** Every write goes through our tenant DID, so there is no per-user identity on T3 yet.
+  New DIDs start with zero credit, and we found no way to fund them ourselves.
+- **Sandbox only.** When the sandbox credit runs out, new writes fail until it is topped up.
+- **A usage record, not confidential computing.** Drafts are generated by our own server, outside a TEE.
+- **Best effort.** A failed write is retried while the process runs. Drafts beyond the cap of 200
+  writes a day (KST) are not recorded.
+
+## Run and test
+Requires Node 24 or later.
+
 ```bash
 npm install
-T3N_DEMO_KEY=<owner key> WATCH_DIR=/data/draft-cache STATE_FILE=/state/t3.json npm start
-npm test        # node --test test/*.test.mjs
+npm test
+T3N_DEMO_KEY=<owner key> WATCH_DIR=<draft folder> STATE_FILE=<state file> npm start
 ```
-Deployed with `bash deploy/aws/deploy-t3.sh` (container memory 300 MB). The key lives only in a
-600-permission env file on the host.
 
-## Files
-- `src/meter.mjs` — pure functions: scan for new draft files, daily cap
-- `src/server.mjs` — T3n session, queue, writer, `/health`
-- `test/meter.test.mjs` — unit tests
+The server listens on port 8091 and serves `/health` and `/dashboard`. In production it runs in a
+300 MB container that mounts the draft folder read-only. The key is kept in a host file with
+owner-only permissions, never in this repository or the image.
+
+| File | Role |
+|---|---|
+| `src/meter.mjs` | Finds new drafts, applies the daily cap, renders the dashboard |
+| `src/server.mjs` | T3 session, write queue, `/health`, `/dashboard` |
+| `test/meter.test.mjs` | Unit tests |
+| `../aws/deploy-t3.sh` | Production deployment |

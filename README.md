@@ -1,5 +1,7 @@
 # 공고콕 (gonggo-pages)
 
+> **English:** Gonggokok is a live Korean site that quotes the eligibility rules, deadline and prize of contests, hackathons and grants, and drafts applications with AI. Reviewing the Terminal 3 integration? Start at [deploy/t3](deploy/t3/README.md).
+
 공모전·해커톤·지원사업 공고 1건마다 **자격·마감·상금**을 원문 인용으로 정리한 정적 사이트.
 검색으로 들어온 사람이 원문 공고로 가기 전에 「내가 낼 수 있나」를 바로 판단하게 돕는다. 우리는 안내 페이지이고, 원문 공고가 기준이다.
 
