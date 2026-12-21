@@ -13,7 +13,7 @@ Each write is a real call to the T3n sandbox and consumes T3 credits.
 
 - No personal data is sent: only the listing slug/hash and a timestamp.
 - Daily cap: 200 writes (KST day) to protect credits.
-- Failed writes are retried; `GET /health` (localhost only) reports `written`, `failed`, `today`, `queued`, `lastWriteAt`, `balance`.
+- Failed writes are retried; `GET /health` (public, read-only: https://gonggo.oaksoo.com/t3/health; dashboard: https://gonggo.oaksoo.com/t3/dashboard) reports `written`, `failed`, `today`, `queued`, `lastWriteAt`, `balance`.
 - SDK: `@terminal3/t3n-sdk` 5.49.0, environment `sandbox`.
 
 ## Honest limits (as of 2026-12-21)

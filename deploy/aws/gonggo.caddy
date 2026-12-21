@@ -10,9 +10,17 @@ gonggo.oaksoo.com {
 		}
 		format json
 	}
-	reverse_proxy gonggo-web:80 {
-		lb_try_duration 15s
-		lb_try_interval 500ms
+	# T3 트랙션 대시보드(읽기 전용) — /t3/dashboard·/t3/health 두 경로만 gonggo-t3로 넘긴다
+	@t3 path /t3/dashboard /t3/health
+	handle @t3 {
+		uri strip_prefix /t3
+		reverse_proxy gonggo-t3:8091
+	}
+	handle {
+		reverse_proxy gonggo-web:80 {
+			lb_try_duration 15s
+			lb_try_interval 500ms
+		}
 	}
 }
 # 옛 주소 sslip.io — 페이지는 정식 주소 같은 경로로 301. 이미 구독한 캘린더(/cal/)·결제 요청 POST(/api/)·비콘(/intent/)은 그대로 서빙.
