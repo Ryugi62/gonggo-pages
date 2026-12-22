@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { catalogRows, detailDoc, statusDoc, appDataListings } from '../src/application/appData.ts';
+import { sureTags, withoutCell } from '../src/domain/eligConfirm.ts';
 import { kitFor } from '../src/application/frameBoard.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { isOpen } from '../src/domain/freshness.ts';
@@ -10,7 +11,7 @@ import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config
 const today = buildDay();
 const nowHM = buildTime();
 const kit = existsSync('data/kit.json') ? JSON.parse(readFileSync('data/kit.json', 'utf8')) : null;
-const listings = appDataListings(readListings(LISTINGS_PATH).listings, kit); // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
+const listings = appDataListings(readListings(LISTINGS_PATH).listings.map(withoutCell), kit); // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
 const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });
@@ -26,7 +27,7 @@ for (const r of rows) {
   const {judging,deliverable}=prep[r.slug]??{};
   const requirements={...(judging?{judging}:{}),...(deliverable?{deliverable}:{})};
   if(findForbidden(JSON.stringify(requirements)).length)throw Error('공개 요건을 확인하세요');
-  const doc={...detail,raw:{...detail.raw,...requirements,...(quotes[r.slug]?{kit:quotes[r.slug]}:{})}};
+  const doc={...detail,raw:{...detail.raw,tags:sureTags(bySlug.get(r.slug)!),...requirements,...(quotes[r.slug]?{kit:quotes[r.slug]}:{})}};
   writeFileSync(`dist/app-data/g/${r.slug}.json`,JSON.stringify(doc));
 }
 
@@ -37,7 +38,7 @@ const explore = homePool.flatMap(row => {
   const item = catalog.get(String(row[0]));
   if (!item) return []; // 빌드 도중 접수 시각이 지났을 수 있다.
   const tags = Array.isArray(row[15]) ? row[15] : [];
-  return [{ ...item, target: tags.join(' · ') || null }];
+  return [{ ...item, target: tags.join(' · ') || null, ...(Array.isArray(row[16]) ? { facets: row[16] } : {}) }];
 });
 writeFileSync('dist/app-data/explore.json', JSON.stringify(explore));
 

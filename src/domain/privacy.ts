@@ -46,13 +46,23 @@ export const PRIVATE_TOKEN_HASHES: { len: number; hash: string }[] = [
   { len: 3, hash: '1fc93f7870d5f046' },
 ];
 
+/** 한 번 본 조각의 답은 다시 계산하지 않는다 — 1만 장이 같은 틀이라 거의 다 되풀이다(답은 그대로) */
+const seen = new Map<string, number | undefined>();
+function indexOf(piece: string, want: ReadonlyMap<string, number>): number | undefined {
+  if (seen.has(piece)) return seen.get(piece);
+  if (seen.size > 3_000_000) seen.clear();
+  const idx = want.get(tokenHash(piece));
+  seen.set(piece, idx);
+  return idx;
+}
+
 function findPrivate(text: string): string[] {
   const hits = new Set<string>();
   const lens = [...new Set(PRIVATE_TOKEN_HASHES.map((h) => h.len))];
   const want = new Map(PRIVATE_TOKEN_HASHES.map((h, i) => [h.hash, i]));
   for (const len of lens) {
     for (let i = 0; i + len <= text.length; i++) {
-      const idx = want.get(tokenHash(text.slice(i, i + len)));
+      const idx = indexOf(text.slice(i, i + len), want);
       if (idx !== undefined) hits.add(`개인식별#${idx + 1}`);
     }
   }

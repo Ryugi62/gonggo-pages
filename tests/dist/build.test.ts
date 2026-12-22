@@ -1,13 +1,14 @@
 import { describe, it, expect } from 'vitest';
+import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { findForbidden } from '../../src/domain/privacy.ts';
 import { OPERATOR, PRO_PAGES, INDEXNOW_KEY } from '../../src/infrastructure/config.ts';
 import { searchTitle, listingFaq, pageFaq, CLAUSE_QUESTION } from '../../src/domain/searchLanding.ts';
-import { eligQuoteShown } from '../../src/domain/displayText.ts';
+
 import { leadSummary } from '../../src/domain/aiCitation.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
-import { readBodies } from '../../src/adapters/bodyStore.ts';
+import { shownBodies } from '../../src/adapters/bodyStore.ts';
 import { isGoogleIndexableListing } from '../../src/domain/googleIndex.ts';
 import { applyAiBan } from '@gonggokok/core';
 
@@ -23,7 +24,8 @@ const proFiles = PRO_PAGES.map((p) => `dist${p}index.html`);
 // 읽는 법 화면(/g/<slug>/read/, SPEC §30)은 noindex라 sitemap에 넣지 않는다
 const sitePages = html.filter((f) => !proFiles.includes(f) && !/^dist\/g\/[^/]+\/read\//.test(f) && !/^dist\/c\/[^/]+\/(filter|cal)\//.test(f) && !/^dist\/t\/[^/]+\/cal\//.test(f) && !/^dist\/start\/(picks|frame|review|subscribe|draft)\//.test(f) && !/^dist\/team\/me\//.test(f) && !/^dist\/me\//.test(f) && !/^dist\/find\/filter\//.test(f)); // 웹 5회차 수리 ce58b00: 찾기 필터 전체 화면도 noindex · 세 문 통일 U2: /me/(머리줄 내 정보)도 noindex라 사이트맵 밖 // §43·§44 필터·구독 페이지·SPEC v1.0 추천·준비 틀·팀 프로필(§51)은 noindex
 const data = JSON.parse(readFileSync('data/listings.json', 'utf8'));
-data.listings = applyAiBan(data.listings, JSON.parse(readFileSync('data/kit.json', 'utf8'))); // 화면과 같은 자료 입구(12/08 core applyAiBan — 원문 AI 금지 38건)
+data.listings = applyAiBan(data.listings, JSON.parse(readFileSync('data/kit.json', 'utf8')));
+data.listings = onScreen(data.listings); // 화면과 같은 자료 입구(12/08 core applyAiBan — 원문 AI 금지 38건)
 
 describe('AC-10 상세 페이지', () => {
   const l = data.listings[0];
@@ -69,7 +71,7 @@ describe('AC-11 sitemap', () => {
     const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
     const prepRaw = JSON.parse(readFileSync('data/prep.json', 'utf8'));
     const prepSlugs = new Set(Object.keys(prepRaw.items ?? prepRaw));
-    const bodyUrls = new Set([...readBodies().values()].filter((b) => b.lines.length).map((b) => b.url)); // §66
+    const bodyUrls = new Set([...shownBodies().values()].filter((b) => b.lines.length).map((b) => b.url)); // §66
     const loc = new Set(urls.map((u) => new URL(u.replace(/<\/?loc>/g, '')).pathname));
     let nExcluded = 0, nIndexed = 0;
     for (const l of data.listings) {
@@ -179,9 +181,9 @@ describe('AC-47 검색 착지 — 고객 말 제목·FAQ(SPEC §15)', () => {
       const lds = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       const faqs = lds.filter((j) => j['@type'] === 'FAQPage');
       // §35·§48 AC-222: 화면에 없는 질문은 구조화 데이터에도 없다. 23회차 r1(a454907): 자격 인용이 칩과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 안 그리니 그 질문도 없다(pageFaq 한 곳) — 그 경우 자격은 정보 행 「자격」 칩 링크로 남는다
-      const eligShown = !!eligQuoteShown(l);
+      const eligShown = !!shownElig(l);
       const want0 = pageFaq(l, eligShown);
-      if (!eligShown && l.tags.length) { for (const t of l.tags) expect(page, `${l.slug} 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>)`)); /* 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27) */ }
+      if (!eligShown && audienceOf(l).length) { for (const t of audienceOf(l)) expect(page, `${l.slug} 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>|${t}<)`)); /* 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27) */ }
       expect(faqs.length, l.slug).toBe(want0.length ? 1 : 0);
       if (!want0.length) continue;
       const body = unesc(page.slice(page.indexOf('<body')).replace(/<[^>]+>/g, ''));
@@ -211,7 +213,7 @@ describe('AC-55·56·57 AI 검색 인용 장치(SPEC §17)', () => {
       if (!raw) { expect(clausesFound(l) && l.aiUse !== 'UNSTATED', l.slug).toBe(false); continue; } // §48 AC-222 AI 줄이 없고 다른 FAQ도 없으면 FAQPage 없음
       const names = JSON.parse(raw!).mainEntity.map((q: any) => q.name);
       if (clausesFound(l) && l.aiUse !== 'UNSTATED') expect(names, l.slug).toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?'); else expect(names, l.slug).not.toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?');
-      if (l.eligibilityQuote && eligQuoteShown(l)) expect(names).toContain('누가 낼 수 있나요?'); else expect(names).not.toContain('누가 낼 수 있나요?'); // 23회차 r1: 숨긴 자격 인용의 질문은 구조화 데이터에도 없다(pageFaq)
+      if (l.eligibilityQuote && shownElig(l)) expect(names).toContain('누가 낼 수 있나요?'); else expect(names).not.toContain('누가 낼 수 있나요?'); // 23회차 r1: 숨긴 자격 인용의 질문은 구조화 데이터에도 없다(pageFaq)
       if (l.clauses.some((c: any) => c.kind === 'DUPLICATE_AWARD')) expect(names).toContain('다른 대회에서 상 받은 작품도 낼 수 있나요?');
     }
   }, 120_000);

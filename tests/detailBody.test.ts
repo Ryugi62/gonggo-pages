@@ -97,10 +97,10 @@ describe('trimPage (SPEC §66)', () => {
 });
 
 describe('영어 원문 안내 (12/22 재채점 r3)', () => {
-  const f = (o: Partial<Parameters<typeof englishIntro>[0]>) => englishIntro({ organizer: 'IIT', category: '공모전', eligibility: null, lines: [], ...o });
-  it('자격과 총상금이 있으면 붙이고, 없으면 그 문장을 만들지 않는다', () => {
-    expect(f({ eligibility: 'Eligibility: Undergraduate, Postgraduate, Engineering Students', lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 대학생, 대학원생이 낼 수 있어요. 상금은 원문에 「₹25,000」로 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
-    expect(f({ organizer: null, category: '해커톤', eligibility: 'Eligibility: All' })).toBe('해외 해커톤이에요. 누구나 낼 수 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
+  const f = (o: Partial<Parameters<typeof englishIntro>[0]>) => englishIntro({ organizer: 'IIT', category: '공모전', lines: [], ...o });
+  it('자격은 분류칸으로 넘겨짚지 않고(§67), 총상금은 있을 때만 붙인다', () => {
+    expect(f({ whoBelow: true, lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 낼 수 있는 사람은 아래 「누가 낼 수 있나요?」에 있어요. 상금은 원문에 「₹25,000」로 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
+    expect(f({ organizer: null, category: '해커톤' })).toBe('해외 해커톤이에요. 낼 수 있는 사람은 공고 원문에서 확인해 주세요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ lines: ['1st place: ₹10,000'] })).not.toContain('상금');
   });
 });
@@ -127,7 +127,7 @@ describe('용량·되풀이 (12/22)', () => {
 });
 
 describe('12/22 세 번째 채점', () => {
-  const f = (line: string) => englishIntro({ organizer: null, category: '해커톤', eligibility: null, lines: [line] });
+  const f = (line: string) => englishIntro({ organizer: null, category: '해커톤', lines: [line] });
   it('상금의 +·K·lakhs까지 옮기고, 끝의 쉼표는 뗀다', () => {
     expect(f('Prize pool of ₹20+K.')).toContain('「₹20+K」');
     expect(f('it has prizes worth INR 10+ lakhs at stake')).toContain('「INR 10+ lakhs」');
@@ -147,14 +147,12 @@ describe('12/22 세 번째 채점', () => {
 });
 
 describe('영어 안내가 원문보다 넓지 않다 (12/23 채점)', () => {
-  const f = (limit: 'only' | 'student' | null, eligibility: string, line = '') => englishIntro({ organizer: null, category: '공모전', eligibility, lines: [line], limit });
-  it('특정 학교·나이만이면 자격을 말하지 않고, 학생 대회면 「누구나」라 하지 않는다', () => {
-    expect(f('only', 'Eligibility: Undergraduate, Engineering Students')).toContain('낼 수 있는 사람은 아래 원문에서 확인해 주세요.');
-    expect(f('student', 'Eligibility: All')).not.toContain('누구나');
-    expect(f('student', 'Eligibility: Undergraduate')).toContain('대학생이 낼 수 있어요.');
-    expect(f(null, 'Eligibility: All')).toContain('누구나 낼 수 있어요.');
+  const f = (abroad: string | null, line = '') => englishIntro({ organizer: null, category: '공모전', lines: [line], abroad });
+  it('다른 나라만 받으면 그 나라를 말하고, 모르면 넘겨짚지 않는다', () => {
+    expect(f('인도에 있는 학교 학생만')).toContain('인도에 있는 학교 학생만 낼 수 있어요.');
+    expect(f(null)).not.toMatch(/누구나|대학생이/);
   });
-  it('「up to」는 최대', () => expect(f(null, '', 'with a prize pool of up to ₹50,000 in total')).toContain('「최대 ₹50,000」'));
+  it('「up to」는 최대', () => expect(f(null, 'with a prize pool of up to ₹50,000 in total')).toContain('「최대 ₹50,000」'));
 });
 
 it('자격 칸과 같은 글에 이름표만 붙은 줄은 되풀이하지 않는다(12/23)', () => {

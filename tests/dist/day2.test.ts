@@ -1,13 +1,15 @@
 import { describe, it, expect } from 'vitest';
+import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
-import { quoteAddsInfo, tidyQuote, eligibilityText, eligQuoteShown } from '../../src/domain/displayText.ts';
+import { quoteAddsInfo, tidyQuote, eligibilityText } from '../../src/domain/displayText.ts';
 
 // SPEC §34 — dist 전수(기준일 = 빌드 날)
 const T = buildDay();
 const read = (f: string) => readFileSync(f, 'utf8');
 const data = JSON.parse(read('data/listings.json'));
+data.listings = onScreen(data.listings);
 const open = data.listings.filter((l: any) => isOpenAt(l, T, buildTime()));
 const rowDays = (h: string) => [...h.matchAll(/data-row-deadline="([^"]+)"/g)].map((m) => m[1]);
 
@@ -72,7 +74,7 @@ describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
     for (const l of open.filter((x: any) => x.deadline && x.eligibilityQuote).slice(0, 150)) {
       const h = read(`dist/g/${l.slug}/index.html`);
       // 23회차 r1(a454907): 인용이 칩(자격 행 값)과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 그리지 않고 자격은 정보 행 칩 링크로 남는다 — 인용을 싣는 상세는 아래 순서가 그대로
-      const shown = !!eligQuoteShown(l);
+      const shown = !!shownElig(l);
       const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), h.indexOf('id="rel-h"'), h.indexOf('class="rows door"')]; // §45 AC-202 문은 비슷한 공고 뒤
       expect(i.every((v) => v > 0), l.slug).toBe(true);
       expect([...i].sort((a, b) => a - b), l.slug).toEqual(i);
@@ -80,7 +82,7 @@ describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
       else {
         expect(h, l.slug).not.toContain('id="elig-q"');
         expect(h, l.slug).not.toContain('<h2>누가 낼 수 있나요?</h2>');
-        for (const t of l.tags) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
+        for (const t of audienceOf(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
       }
     }
   });

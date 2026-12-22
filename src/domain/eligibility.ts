@@ -26,6 +26,10 @@ export interface Constraints {
   business: BusinessStatus[] | null;
   /** 「누구나」「제한 없음」 명시 */
   open: boolean;
+  /** 원문 자격을 다 읽었는지 확신할 수 없음(§67) — 「맞음」이라 하지 않는다 */
+  unsure?: boolean;
+  /** 다른 나라에 있는 사람만 받는 공고의 자격 한 줄(「인도에 있는 학교 학생만」) */
+  abroad?: string | null;
 }
 
 const OPEN_RE = /누구나|제한\s*없|전\s*국민|국민\s*누구|일반인|모든\s*(?:사람|국민)|All countries|anyone/i;

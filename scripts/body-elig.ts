@@ -1,5 +1,6 @@
 // SPEC §66 AC-66-19 — 옮겨 둔 공고 내용의 자격이 모음 사이트 분류(「제한 없음」)와 어긋나면 원문 자격으로 바꾼다. 매일 회차가 공고 내용 채우기 바로 뒤에 부른다(네트워크 없음).
-import { eligFromBody, saidQuote, tidyElig } from '../src/domain/bodyElig.ts';
+import { confirmElig, isClassCell } from '../src/domain/eligConfirm.ts';
+import { eligFromBody, saidQuote, tidyElig, whoLines } from '../src/domain/bodyElig.ts';
 import { whoLineOf } from '../src/application/detailBody.ts';
 import { readBodies } from '../src/adapters/bodyStore.ts';
 import { readListings, writeListings } from '../src/adapters/listingWriter.ts';
@@ -11,14 +12,24 @@ const bodies = readBodies();
 const key = (l: { name: string; deadline: string | null }) => `${l.name.replace(/\s/g, '')}|${l.deadline}`;
 const twins = new Map(file.listings.flatMap((l) => { const b = bodies.get(l.url); return b?.who?.length ? [[key(l), b] as const] : []; }));
 let n = 0;
+const stat = { sure: 0, unsure: 0, abroad: 0 };
 const listings = file.listings.map((raw) => {
   const q = tidyElig(raw.eligibilityQuote), machine = raw.clauses.some((c) => tidyElig(c.quote) !== c.quote);
   const l = q === raw.eligibilityQuote && !machine ? raw : { ...raw, eligibilityQuote: q, clauses: raw.clauses.flatMap((c) => { const t = tidyElig(c.quote); return t ? [{ ...c, quote: t }] : []; }) };
-  const b = bodies.get(l.url) ?? twins.get(key(l)), e = eligFromBody(l, b?.lines ?? [], b?.who);
+  const b = bodies.get(l.url) ?? twins.get(key(l)), e = raw.constraints.unsure ? null : eligFromBody(l, b?.lines ?? [], b?.who);
   if (e) { n++; if (process.env.SHOW) console.log(`${l.slug} | ${l.name.slice(0, 40)} | ${l.tags.join('+')} → ${e.tags.join('+') || '-'} | ${(l.eligibilityQuote ?? '').slice(0, 40)} → ${(e.eligibilityQuote ?? '').slice(0, 170)}`); }
-  if (e) return { ...l, ...e };
   const said = b && !whoLineOf(b.lines) ? saidQuote(l, b.who) : null; // 본문에 자격이 안 실렸고 자격 칸도 분류뿐이면 원문의 자격 줄을 옮긴다
-  return said ? { ...l, eligibilityQuote: said } : l;
+  return sure(e ? { ...l, ...e } : said ? { ...l, eligibilityQuote: said } : l, b);
 });
+/** §67 — 「누구나」「대학생」은 원문의 자격 문장으로 확인된 것만 남긴다. 화면·목록·질문 3개·앱 자료가 모두 이 값을 쓴다 */
+function sure(l: (typeof file.listings)[number], b: ReturnType<typeof bodies.get>) {
+  const said = b?.who?.length ? b.who : whoLines(b?.lines ?? []);
+  const e = confirmElig(l, said, b?.narrow ?? null, b?.lines ?? []);
+  const lost = !!e.constraints.unsure;
+  if (e.constraints.abroad) stat.abroad++; else if (lost) stat.unsure++; else if (e.tags.some((t) => t === '누구나' || t === '대학생')) stat.sure++;
+  // 분류칸을 그대로 옮긴 자격 조항도 원문의 답이 아니다
+  const clauses = e.constraints.unsure ? l.clauses.filter((c) => c.kind !== 'ELIGIBILITY' || !isClassCell(c.quote)) : l.clauses;
+  return { ...l, ...e, clauses };
+}
 writeListings(LISTINGS_PATH, file.generatedAt, listings);
-console.log(`원문 자격으로 바꾼 공고 ${n}`);
+console.log(`원문 자격으로 바꾼 공고 ${n} · 누구나/대학생 확인됨 ${stat.sure} · 확인 못 해 뗌 ${stat.unsure} · 다른 나라만 ${stat.abroad}`);

@@ -20,11 +20,18 @@ export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, Usage
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);
 
+/** 추천 자료에 싣는 자격 인용 — 확인 못 한 공고는 「확인 필요」 옆에 앞머리만, 다른 나라만 받는 공고는 그 말(abroad)이 답이라 싣지 않는다(§67, 전송 크기) */
+const poolQuote = (l: PublicListing): string | null => {
+  const q = l.eligibilityQuote;
+  if (!q || l.constraints.abroad) return null;
+  return cut(q, !/[가-힣]/.test(q) ? 50 : l.constraints.unsure ? 80 : 120);
+};
+
 export function toCoreListing(l: PublicListing, p?: PrepSource): CoreListing {
   return {
     slug: l.slug, name: l.name, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime, rolling: l.rolling, url: l.url,
-    organizer: l.organizer, prize: l.prize, eligibilityQuote: cut(l.eligibilityQuote, 120), constraints: l.constraints,
-    clauses: (l.clauses ?? []).filter((c) => KEEP_CLAUSES.includes(c.kind)).map((c) => ({ kind: c.kind, quote: cut(c.quote, 80)! })),
+    organizer: l.organizer, prize: l.prize, eligibilityQuote: poolQuote(l), constraints: l.constraints,
+    clauses: (l.clauses ?? []).filter((c) => KEEP_CLAUSES.includes(c.kind) && !(c.kind === 'ELIGIBILITY' && (l.eligibilityQuote || l.constraints.abroad))).map((c) => ({ kind: c.kind, quote: cut(c.quote, 80)! })),
     aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null,
   };
 }

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { onScreen } from './_screen.ts';
 import { dedupeSameTitle } from '../../src/domain/topic.ts';
 import { listRows } from '@gonggokok/core';
 import { withoutAnyoneForYouth } from '../../src/application/listClean.ts';
@@ -14,7 +15,7 @@ const feedOpts = { site: SITE_URL.replace(/\/$/, '') };
 
 // SPEC §11 마감 캘린더 루프 — 빌드 산출물 검사(AC-22·23, C1~C4·C6)
 const data = JSON.parse(readFileSync('data/listings.json', 'utf8'));
-const listings = (data.listings as any[]).map((l) => withFreshmanTag(l)); // 사이트 적재와 같은 변환(신입생 입구, data.ts)
+const listings = onScreen(data.listings).map((l) => withFreshmanTag(l)); // 사이트 적재와 같은 변환(신입생 입구, data.ts)
 const dated = listings.filter((l) => l.deadline && isOpenAt(l as any, buildDay(), buildTime())); // 마감된 상세는 캘린더 숨김(SPEC §31)
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const icsFiles = walk('dist/cal').filter((f) => f.endsWith('.ics'));

@@ -1,6 +1,7 @@
 // SPEC §31 — 읽는 법 4칸의 「이 공고」 한 줄. 재료는 공개 필드(주최·상금·대상·마감)뿐, 새 판정은 만들지 않는다.
 import type { PublicListing } from './listing.ts';
 import type { Axis } from './readCard.ts';
+import { audienceOf } from './bodyElig.ts';
 import { formatDate } from './format.ts';
 import { isClean } from './privacy.ts';
 
@@ -11,7 +12,7 @@ export function axisFacts(l: PublicListing, today: string): Record<Axis, string>
   return {
     needs: l.organizer ? `이 공고는 ${l.organizer}에서 열어요.` : '',
     strategy: l.prize ? `이 공고의 상금·혜택은 「${l.prize}」이에요.` : '',
-    idea: l.tags.length ? `이 공고는 ${l.tags.join('·')} 대상으로 정리돼 있어요.` : '',
+    idea: l.constraints.abroad ? `이 공고는 ${l.constraints.abroad} 낼 수 있어요.` : audienceOf(l).length ? `이 공고는 ${audienceOf(l).join('·')} 대상으로 정리돼 있어요.` : '',
     polish: closed ? '이미 끝난 공고라서 다음 모집을 준비할 때 참고해요.' : when ? `이 공고의 마감은 ${when}이에요.` : '이 공고는 상시 모집이에요.',
   };
 }

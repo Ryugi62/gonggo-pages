@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
-import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyLimitOf, bodyUrls } from '../../adapters/site/data.ts';
+import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { audienceOf } from '../../domain/bodyElig.ts';
 import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
@@ -40,11 +40,9 @@ const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY �
 const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
 const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
 const bodyWho = closed ? undefined : whoLineOf([...body.lead, ...body.rest]);
-const machine = /^Eligibility:/i.test(eligRaw ?? '') && body.lead.length > 0; // 원문이 자격을 말하지 않아 분류칸뿐인 영어 공고
-const elig = body.who?.join('\n') ?? eligQuoteShown(l); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
-const limit = closed ? null : bodyLimitOf(l.url);
-const audience = limit === 'only' || (limit && /^Eligibility:\s*All/i.test(l.eligibilityQuote ?? '')) ? [] : audienceOf(l); // 영어 원문이 더 좁게 받으면 분류를 자격이라 하지 않는다
-const tagLinks = audience.map((t) => ({ name: t, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
+const audience = audienceOf(l); // 원문으로 확인된 대상만 들어 있다(§67 body-elig)
+const elig = body.who?.join('\n') ?? eligQuoteShown({ ...l, tags: audience }); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
+const tagLinks = l.constraints.abroad ? [] : audience.map((t) => ({ name: t, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
@@ -123,7 +121,7 @@ const team = !closed && isTeamContest(l);
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>
-    {bodyEn && <p class="sub body-en">{englishIntro({ organizer: l.organizer, category: l.category, eligibility: l.eligibilityQuote, lines: bodyOf(l.url), limit: limit ?? (l.tags.includes('창업자') ? 'student' : null), whoBelow: !!elig && !machine })}</p>}
+    {bodyEn && <p class="sub body-en">{englishIntro({ organizer: l.organizer, category: l.category, abroad: l.constraints.abroad, lines: bodyOf(l.url), whoBelow })}</p>}
     {body.lead.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}
     {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
     <p class="small body-src">일부만 옮겼어요. 나머지는 위의 「공고 원문 보기」에서 확인해 주세요.</p>

@@ -1,11 +1,12 @@
 import { supplyFloor } from '../_supplyFloor.ts';
+import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { describe, it, expect } from 'vitest';
 import { picksCta, ctaFor, titleNameFull } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
 import { pageFaq } from '../../src/domain/searchLanding.ts';
-import { quoteAddsInfo, tidyQuote, eligQuoteShown } from '../../src/domain/displayText.ts';
+import { quoteAddsInfo, tidyQuote } from '../../src/domain/displayText.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { findInternalJudgement } from '../../src/domain/privacy.ts';
 import { isAudition } from '../../src/domain/topic.ts';
@@ -13,6 +14,7 @@ import { index as idx, allListings } from '../../src/adapters/site/data.ts';
 
 // SPEC §32 — 토스 UX 3회차 kill(평균 69.7 < 75) 발동: 상세 전면 교체(r1 대안) · 읽는 법 화면 · 목록 첫 화면 · 내부 메모 0
 const file = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { generatedAt: string; listings: any[] };
+file.listings = onScreen(file.listings);
 const today = buildDay(); // SPEC §34
 const aiUseOf = new Map(allListings.map((l) => [l.slug, l.aiUse]));   // 화면과 같은 AI 금지 판정(kit 원문 포함)
 const all = file.listings;
@@ -82,12 +84,12 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       const h = detail(l.slug);
       expect(h, l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}</h1>`);   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
       expect(h, l.slug).toContain('application/ld+json');
-      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!eligQuoteShown(l as any)).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
+      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!shownElig(l)).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
       else expect(h, l.slug).not.toContain('FAQPage');
       // §42 AC-184·23회차 r1(a454907): 칩과 같은 말뿐인 인용(예: 「대학생」)은 숨기고 자격은 정보 행 칩 링크로 남는다. 칩에 없는 말(예: 「대한민국 국민」)이 있으면 원문 인용(blockquote)이 그대로 있다 — 자격 원문 소멸 0
       if (l.eligibilityQuote) {
-        if (eligQuoteShown(l as any)) expect(h, l.slug).toContain('<blockquote');
-        else for (const t of l.tags ?? []) expect(h, `${l.slug} 자격 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>)`)); // 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27)
+        if (shownElig(l)) expect(h, l.slug).toContain('<blockquote');
+        else for (const t of audienceOf(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>|${t}<)`)); // 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27)
       }
     }
     expect(readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).length).toBe(all.length);

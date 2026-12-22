@@ -55,15 +55,10 @@ function prizeOf(line: string): string | null {
   return /^\s*\d/.test(m[2]) || (/^[A-Za-z]/.test(m[2]) && !/[\s,]$/.test(m[1])) || /,\d{1,2}$/.test(v) ? null : v;
 }
 
-/** 영어 원문뿐인 공고의 한국어 안내 — 이미 있는 칸(주최·분류·자격)과 원문의 총상금만 쓴다. 값이 없으면 그 문장은 없다 */
-export function englishIntro(l: { organizer: string | null; category: string; eligibility: string | null | undefined; lines: readonly string[]; limit?: 'only' | 'student' | null; whoBelow?: boolean }): string {
+/** 영어 원문뿐인 공고의 한국어 안내 — 주최·분류와 확인된 자격, 원문의 총상금만 쓴다. 값이 없으면 그 문장은 없다. 모음 사이트 분류로 누가 내는지 넘겨짚지 않는다(§67) */
+export function englishIntro(l: { organizer: string | null; category: string; abroad?: string | null; lines: readonly string[]; whoBelow?: boolean }): string {
   const kind = l.category === '공모전' ? '대회' : l.category; // unstop 은 퀴즈·사례 풀이까지 「공모전」으로 들어온다
-  const e = /^Eligibility:/i.test(l.eligibility ?? '') ? l.eligibility! : '';
-  const under = /Undergraduate|Engineering|Management|Arts/i.test(e), post = /Postgraduate/i.test(e), work = /Fresher|Experienced/i.test(e), school = /School Students/i.test(e);
-  const who = [school && '중·고등학생', under && '대학생', post && '대학원생', work && '취업 준비생과 직장인'].filter(Boolean).join(', ');
-  const all = /^Eligibility:\s*All\s*$/i.test(e);
-  // 원문이 더 좁게 받으면(특정 학교·전공·나이) 분류칸으로 넘겨짚지 않는다(12/23 채점: 「누구나」 ↔ 「College students aged 18」)
-  const open = l.whoBelow ? '낼 수 있는 사람은 아래 「누가 낼 수 있나요?」에 있어요.' : l.limit === 'only' || (all && l.limit) ? '낼 수 있는 사람은 아래 원문에서 확인해 주세요.' : all ? '누구나 낼 수 있어요.' : who ? `${who}이 낼 수 있어요.` : '';
+  const open = l.abroad ? `${l.abroad} 낼 수 있어요.` : l.whoBelow ? '낼 수 있는 사람은 아래 「누가 낼 수 있나요?」에 있어요.' : '낼 수 있는 사람은 공고 원문에서 확인해 주세요.';
   const pool = l.lines.map(prizeOf).find(Boolean);
   return [`${l.organizer ? `${l.organizer}에서 여는 ` : ''}해외 ${kind}예요.`.replace('해커톤예요', '해커톤이에요').replace('활동예요', '활동이에요'), open, pool ? `상금은 원문에 「${pool}」로 적혀 있어요.` : '', '아래는 주최 측이 쓴 영어 원문이에요.'].filter(Boolean).join(' ');
 }

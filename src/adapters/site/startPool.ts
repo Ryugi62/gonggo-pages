@@ -6,4 +6,4 @@ import { audienceOf } from '../../domain/bodyElig.ts';
 import { attachTargets } from '../../application/homeShelf.ts';
 import type { PrepSource } from '../../application/prepSources.ts';
 
-export const startPool = () => attachTargets(encodePool(buildPool(listings, prep as Record<string, PrepSource>, today)), new Map(listings.map((l) => [l.slug, [...audienceOf(l), ...l.tags.filter((t) => t === '신입생')]])));   // §64 끝 칸 = 대상 태그(목록 행 비교 줄)   // 찾기·추천이 같은 정리 목록(data.ts의 core listRows 결과 — 공고 수²라 한 번만 돈다)
+export const startPool = () => attachTargets(encodePool(buildPool(listings, prep as Record<string, PrepSource>, today)), new Map(listings.map((l) => [l.slug, [...audienceOf(l), ...l.tags.filter((t) => t === '신입생')]])), new Map(listings.map((l) => [l.slug, l.tags])));   // §64 끝 칸 = 대상 태그(목록 행 비교 줄)   // 찾기·추천이 같은 정리 목록(data.ts의 core listRows 결과 — 공고 수²라 한 번만 돈다)

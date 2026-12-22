@@ -39,9 +39,11 @@ export const savedOpenCount = (savedTotal: number, fetched: number, aliveFetched
 
 /** 목록 행 비교 줄의 「대상」 — pool.json 행 끝(16번째 칸, 인덱스 15)에 태그를 덧붙인다. core decodePool은 앞 15칸만 읽어 호환 */
 export const POOL_TARGET_AT = 15;
-export function attachTargets<R extends unknown[]>(rows: readonly R[], tags: ReadonlyMap<string, readonly string[]>): unknown[][] {
-  return rows.map((r) => { const out = [...r] as unknown[]; while (out.length < POOL_TARGET_AT) out.push(null); out[POOL_TARGET_AT] = [...(tags.get(String(r[0])) ?? [])]; return out; });
+export function attachTargets<R extends unknown[]>(rows: readonly R[], tags: ReadonlyMap<string, readonly string[]>, facets?: ReadonlyMap<string, readonly string[]>): unknown[][] {
+  return rows.map((r) => { const out = [...r] as unknown[]; while (out.length < POOL_TARGET_AT) out.push(null); out[POOL_TARGET_AT] = [...(tags.get(String(r[0])) ?? [])]; const f = facets?.get(String(r[0])); if (f && f.join() !== (out[POOL_TARGET_AT] as string[]).join()) out[POOL_TARGET_AT + 1] = [...f]; return out; });
 }
+/** 거르기에만 쓰는 대상(17번째 칸) — 보이는 대상과 같으면 싣지 않는다 */
+export const facetsOf = (rows: readonly unknown[][]): Map<string, string[]> => new Map(rows.flatMap((r) => (Array.isArray(r[POOL_TARGET_AT + 1]) ? [[String(r[0]), r[POOL_TARGET_AT + 1] as string[]] as const] : [])));
 /** pool.json 행 → slug별 대상 태그(망가진 칸은 빈 배열) */
 export function targetsOf(rows: readonly unknown[][]): Map<string, string[]> {
   return new Map(rows.map((r) => { const t = r[POOL_TARGET_AT]; return [String(r[0]), Array.isArray(t) ? t.filter((x): x is string => typeof x === 'string') : []]; }));
@@ -53,6 +55,6 @@ export { draftLibrary } from '@gonggokok/core/draft-library';
 export { latestDraft, LAST_DRAFT_KEY, compareLine, HOME_SHELF_COPY } from '@gonggokok/core';
 export type { ShelfRow } from '@gonggokok/core';
 
-export function withTargets<T extends {slug:string}>(rows: T[], tags: Map<string, string[]>) {
-  return rows.map(row => ({...row, target: tags.get(row.slug)?.join(' · ') || null}));
+export function withTargets<T extends {slug:string}>(rows: T[], tags: Map<string, string[]>, facets?: Map<string, string[]>) {
+  return rows.map(row => ({...row, target: tags.get(row.slug)?.join(' · ') || null, ...(facets?.has(row.slug) ? { facets: facets.get(row.slug)! } : {})}));
 }

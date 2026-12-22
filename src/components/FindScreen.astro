@@ -152,7 +152,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { compareLine } from '../application/homeShelf.ts';
-  import { targetsOf, withTargets } from '../application/homeShelf.ts';
+  import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
   import { dDayLabel } from '../domain/format.ts';
 
   const KEY = 'gk_find';
@@ -386,7 +386,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     try {
       const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
-      const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets);
+      const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets, facetsOf(raw));
     } catch { $('err').hidden = false; return; }
     finally { $('find-loading').hidden = true; $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync } from 'node:fs';
 
 // SPEC §42 — 산출물 단정
@@ -24,9 +25,13 @@ describe('§42 산출물', () => {
   });
 });
 describe('§42 AC-184 상세', () => {
-  it('인용이 칩 낱말뿐인 상세(wevity 「대학생」)는 인용 숨김, 칩은 남음', () => {
+  it('인용이 칩 낱말뿐인 상세(「대학생」)는 인용 숨김, 칩은 남음 · 확인 못 한 분류칸은 칩도 없음(§67)', () => {
     // 23회차 r1(a454907): 칩과 같은 말뿐인 인용은 절 제목째 숨기고, 자격은 정보 행 「자격」의 칩 링크(「대학생」)로 남는다 — 같은 말을 두 번 싣지 않는다
-    const h = read('dist/g/2026-78ea4251/index.html');
+    const cell = read('dist/g/2026-78ea4251/index.html'); // 원문 문장이 없는 분류칸 「대학생」 — 단정하지 않는다
+    expect(cell).not.toContain('id="elig-q"'); expect(cell).not.toMatch(/<span class="il">자격<\/span><span class="iv"><a class="iv-tag"/);
+    const l = onScreen(JSON.parse(read('data/listings.json')).listings).find((x) => audienceOf(x).join() === '대학생' && x.eligibilityQuote && !shownElig(x) && !read(`dist/g/${x.slug}/index.html`).includes('iv-jump'));
+    if (!l) return; // 그런 공고가 없는 날
+    const h = read(`dist/g/${l.slug}/index.html`);
     expect(h).not.toContain('id="elig-q"');
     expect(h).not.toContain('<h2>누가 낼 수 있나요?</h2>');
     expect(h).toMatch(/<span class="il">자격<\/span><span class="iv"><a class="iv-tag" href="\/t\/[^"]+\/">대학생<\/a>/);

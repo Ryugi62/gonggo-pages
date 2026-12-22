@@ -20,7 +20,8 @@ import { dedupeSameTitle } from '../../domain/topic.ts';
 import { listRows, applyAiBan } from '@gonggokok/core';
 import kitFile from '../../../data/kit.json';
 import prepFile from '../../../data/prep.json';
-import { readBodies } from '../bodyStore.ts';
+import { withoutCell } from '../../domain/eligConfirm.ts';
+import { shownBodies } from '../bodyStore.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { withoutAnyoneForYouth } from '../../application/listClean.ts';
 import { withFreshmanTag } from '../../domain/eligibility.ts';
@@ -33,7 +34,7 @@ export const today: string = buildDay();
 /** 오늘 마감인 공고의 시각 판정(SPEC §35 AC-142) */
 export const nowHM: string = buildTime();
 /** 지금까지 공개한 모든 공고 — /g/<slug>/ 상세 URL은 마감 뒤에도 소멸 0(SPEC §31) */
-export const allListings = applyAiBan(file.listings as unknown as PublicListing[], kitFile as never).map(withoutAnyoneForYouth).map(withFreshmanTag); // 12/08 검수 막힘: 원문 AI 금지 38건이 「규정 없음」 → core applyAiBan 한 곳   // 웹 검수3 r1: 초·중·고 누구나 공고에 「누구나」 칩 0(core youthOnly)
+export const allListings = applyAiBan(file.listings as unknown as PublicListing[], kitFile as never).map(withoutCell).map(withoutAnyoneForYouth).map(withFreshmanTag); // 12/08 검수 막힘: 원문 AI 금지 38건이 「규정 없음」 → core applyAiBan 한 곳   // 웹 검수3 r1: 초·중·고 누구나 공고에 「누구나」 칩 0(core youthOnly)
 /** 열린 공고(상시 또는 마감일 ≥ 정리 기준일) — 목록·색인·피드·비슷한 공고는 열린 것만 */
 /** 공개 목록 = 열린 공고에서 제목·마감이 같은 것을 한 줄로 합친 것 — 홈 총수·분류·목록·자격 찾기·색인이 모두 이것 하나를 쓴다(SPEC §37 AC-159). 상세 주소(allListings)는 전부 남는다 */
 export const listings = listRows(dedupeSameTitle(allListings.filter((l) => isOpen(l, today, nowHM))), today); // 웹 검수3 r1: core listRows 한 곳(비공고·시험·먼 글 제외 + 같은 대회 하나)
@@ -57,7 +58,7 @@ export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === sl
 /** SPEC §59 — 준비 틀(심사 기준·제출물) 데이터가 존재하는 공고 슬러그 집합 */
 export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as { items?: Record<string, unknown> }).items ?? prepFile));
 
-const bodies = readBodies();
+const bodies = shownBodies();
 export const bodyUrls: ReadonlySet<string> = new Set([...bodies.values()].filter((b) => b.lines.length).map((b) => b.url));
 export function sitePaths(): string[] {
   return [
@@ -88,5 +89,3 @@ export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, u
 
 /** SPEC §66 — 원문에서 옮긴 공고 내용(data/body.jsonl) */
 export const bodyOf = (url: string): string[] => bodies.get(url)?.lines ?? [];
-/** 영어 원문이 낼 수 있는 사람을 좁히는 정도(§66 AC-66-21) */
-export const bodyLimitOf = (url: string): 'only' | 'student' | null => bodies.get(url)?.limit ?? null;

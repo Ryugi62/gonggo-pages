@@ -25,7 +25,7 @@ describe('원문 자격이 분류보다 먼저', () => {
 
 it('실린 자료 전수: 원문 자격과 어긋나는 「누구나」 0', () => {
   const b = readBodies();
-  const bad = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings.filter((l: { url: string; name: string; tags: string[]; eligibilityQuote: string | null }) => l.tags.includes('누구나') && eligFromBody(l, b.get(l.url)?.lines ?? [], b.get(l.url)?.who));
+  const bad = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings.filter((l: { url: string; name: string; tags: string[]; eligibilityQuote: string | null }) => audienceOf(l).includes('누구나') && eligFromBody(l, b.get(l.url)?.lines ?? [], b.get(l.url)?.who));
   expect(bad.map((l: { slug: string }) => l.slug)).toEqual([]);
 });
 
@@ -70,7 +70,7 @@ describe('영어 공고는 분류칸보다 원문 자격 문장이 먼저 (12/23
     const a = (q: string) => audienceOf({ tags: ['대학생'], eligibilityQuote: q });
     expect(a('Eligibility: Undergraduate, Fresher')).toEqual(['대학생 등']);
     expect(a('Open to college students. Working professionals are not eligible.')).toEqual(['대학생']);
-    expect(audienceOf({ tags: [], eligibilityQuote: 'Eligibility: All' })).toEqual(['누구나']);
+    expect(audienceOf({ tags: [], eligibilityQuote: 'Eligibility: All' })).toEqual([]); // 분류칸은 원문 문장이 아니다(§67)
   });
   it('「Students only」면 「누구나」가 아니고, 원문이 전 국민이면 제목의 「청년」이 아니다', () => {
     expect(f(['대학생', '누구나'], 'Ages 13+ only · Students only', [])?.tags).toEqual(['대학생']);

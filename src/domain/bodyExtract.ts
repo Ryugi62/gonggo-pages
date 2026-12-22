@@ -263,6 +263,11 @@ export function whoSaid(url: string, raw: string): string[] {
   const parts = all.map((l) => l.text.replace(BULLET, '').trim()).filter((l) => /^(?:전문가|학생|대학생|청소년|교사|기업)\s*부문\s*[:：]\s*[^\d]/.test(l) && /재학|교원|교수|연구|학생|이상|이하|재직|종사/.test(l) && !findForbidden(l).length);
   return new Set(parts).size > 1 ? [...new Set(parts)] : [];
 }
+/** 원문의 글 줄 전부 — 옮기지 않은 줄까지 본다(빠진 것을 셀 때) */
+export const rawLines = (url: string, raw: string): string[] => { const h = bodyHtml(url, raw); return h ? linesOf(h).map((l) => l.text.replace(BULLET, '').trim()).filter(Boolean) : []; };
+/** 자격 칸 밖에서 사람을 가리는 줄(「기성 작가는 응모할 수 없음」「만 19세 이상」) — 있으면 「누구나」라 하지 않는다(§67) */
+const NARROW_LINE = /등단|기성\s*(?:작가|문인)|\d\s*세\s*(?:이상|이하|미만|부터|[~∼–-])|(?:거주자|재학생|재직자|회원|구매자|고객)(?:만|에\s*한|로\s*한정|에게만)|미성년자[^.\n]{0,14}(?:불가|제외|동의)|(?:참가|참여|응모|지원|신청)\s*(?:대상|자격)[^.\n]{0,6}(?:제외|제한)(?!\s*없)/;
+export const narrowLine = (url: string, raw: string): string | null => rawLines(url, raw).find((l) => l.length <= 300 && NARROW_LINE.test(l) && !PORTAL.test(l) && !HARD.test(l)) ?? null;
 /** 영어 원문이 낼 수 있는 사람을 좁히는 말. only: 특정 학교·전공·나이만 · student: 학생 대회 — 한국어 안내가 넘겨짚지 않게 */
 const EN_ONLY = /\bexclusive(?:ly)?\b[^.\n]{0,60}\b(?:for|to|students?)\b|\b(?:open|restricted|limited)\s+(?:only|exclusively)\s+(?:to|for)\b|\b(?:restricted|limited) to\b[^.\n]{0,40}\bstudents?\b|\bonly\b[^.\n]{0,50}\b(?:students?|undergraduates?|postgraduates?|participants? (?:from|of)|eligible|enrolled)\b|\b(?:students?|undergraduates?|postgraduates?)\b[^.\n]{0,40}\bonly\b|\b\d{2}\s*(?:years?|yrs?)\b[^.\n]{0,14}\b(?:old|age|above|older)|\bage(?:d|s)?\b[^.\n]{0,24}\b\d{2}\b|\b(?:must|should|need to) be\b[^.\n]{0,40}\b(?:enrolled|residents?|citizens?)\b/i;
 const EN_STUDENT = /\b(?:enrolled|pursuing)\b|\b(?:recent|current)\s+(?:graduates?|students?)\b|\b(?:college|university|undergraduate|engineering|management|school)\s+students?\b|\bstudents? (?:of|from|across|at)\b|\bopen to\b[^.\n]{0,40}\bstudents?\b/i;

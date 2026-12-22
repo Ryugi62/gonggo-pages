@@ -11,7 +11,7 @@ export const ASK_ANSWERS_LINE = '질문 3개에 답하면 나한테 맞는지 �
 export const ASK_ANSWERS_HREF = '/start/?q=1';
 export const ELIG_FALLBACK = '원문에서 확인해 주세요';
 /** 자격 값은 없지만 같은 화면 아래 공고 내용에 자격이 실려 있을 때 */
-export const ELIG_BELOW = '아래 공고 내용에 있어요';
+export const ELIG_BELOW = '아래에서 자격 확인';
 /** 자격이 적힌 자리로 데려가는 값 — 「대학생 등」은 누가 더 되는지가 아래에 있다 */
 export const eligJumps = (value: string): boolean => value === ELIG_BELOW || /대학생 등/.test(value);
 

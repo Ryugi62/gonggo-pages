@@ -21,6 +21,14 @@ describe('AC-60-3 dist app-data', () => {
     expect(d.slug).toBe(rows[0].slug);
     expect(d.url).toMatch(/^https?:\/\//);
   });
+  it('확인 못 한 「누구나」「대학생」은 앱 상세에도 없다(§67)', () => {
+    let n = 0;
+    for (const r of j('dist/app-data/catalog.json') as { slug: string }[]) {
+      const raw = j(`dist/app-data/g/${r.slug}.json`).raw;
+      if (raw.constraints?.unsure) { n++; expect(raw.tags.filter((t: string) => /^(누구나|대학생|신입생)$/.test(t)), r.slug).toEqual([]); }
+    }
+    expect(n).toBeGreaterThan(0);
+  });
   it('status.json — 생성 시각·건수·새 slug·채널', () => {
     const s = j('dist/status.json');
     expect(s.generatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$/);
