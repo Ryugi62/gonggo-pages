@@ -6,6 +6,7 @@ import { scrubQuote, isOptionListQuote, tidyOptionList } from '../domain/quoteSc
 import { findInternalJudgement } from '../domain/privacy.ts';
 import { parseConstraints, tagsFor } from '../domain/eligibility.ts';
 import { scrubTitle } from '../domain/titleScrub.ts';
+import { eligSide, noAnswerQuote } from '../domain/extract.ts';
 import { assertPublicSafe } from './exportPublicListings.ts';
 import { isTakenDown, type TakedownEntry } from '../domain/takedown.ts';
 
@@ -13,9 +14,18 @@ const urlKey = (u: string) => u.replace(/#.*$/, '').replace(/\/$/, '');
 const order = (a: PublicListing, b: PublicListing) =>
   (a.deadline ?? '9999').localeCompare(b.deadline ?? '9999') || a.name.localeCompare(b.name, 'ko');
 
+const isBadElig = (l: PublicListing): boolean => !!l.eligibilityQuote && (noAnswerQuote(l.eligibilityQuote) || eligSide(l.eligibilityQuote) !== l.eligibilityQuote);
+/** 옛 값 유지 때도 자격이 잘렸거나 소개가 붙었으면 새로 읽은 자격으로 바꾼다 */
+const healElig = (p: PublicListing, f: PublicListing): PublicListing => (isBadElig(p) && f.eligibilityQuote && !isBadElig(f) ? { ...p, eligibilityQuote: f.eligibilityQuote, constraints: f.constraints, tags: f.tags } : p);
+
 /** 옛 목록·새 목록 모두 — 자격 인용의 내부 분석 메모를 걷어 낸다(조항 인용에 있으면 그 조항만 뺀다). 바뀐 공고는 조건·태그도 다시 읽는다. */
 export function scrubListing(l: PublicListing): PublicListing {
   const clauses = l.clauses.filter((c) => findInternalJudgement(c.quote).length === 0);
+  if (isBadElig(l)) { // 잘린 인용은 비우고(다음 회차가 원문에서 다시 채운다) ☞로 다른 칸이 붙은 인용은 자격 쪽만(12/22)
+    const rest = eligSide(l.eligibilityQuote!), eligibilityQuote = noAnswerQuote(rest) ? null : rest;
+    const constraints = parseConstraints(eligibilityQuote ?? '', l.name);
+    return scrubListing({ ...l, eligibilityQuote, constraints, tags: tagsFor(eligibilityQuote ?? '', l.name, constraints) });
+  }
   if (l.eligibilityQuote && isOptionListQuote(l.eligibilityQuote)) { // 선택지 목록 인용은 정리하고(제한 없음만·지역 제한이면 버림), 그 목록에서 읽은 조건·칩도 다시 읽는다
     const eligibilityQuote = tidyOptionList(l.eligibilityQuote);
     const constraints = parseConstraints(eligibilityQuote ?? '', l.name);
@@ -61,7 +71,7 @@ export function mergeListings(prev: PublicListing[], fresh: PublicListing[], tak
     const f = freshBySlug.get(p.slug) ?? freshByUrl.get(urlKey(p.url));
     if (f) {
       used.add(f.slug);
-      out.push(opts.keepPrev ? p : { ...f, slug: p.slug }); // 갱신 값, 주소(slug)는 옛 것 그대로(keepPrev면 옛 값 그대로)
+      out.push(opts.keepPrev ? healElig(p, f) : { ...f, slug: p.slug }); // 갱신 값, 주소(slug)는 옛 것 그대로(keepPrev면 옛 값 그대로)
     } else { out.push(p); stale.add(p.slug); } // 새 목록에 없는 옛 공고 = 마감 페이지로 보존
   }
   for (const f of fresh) if (!used.has(f.slug)) out.push(f);

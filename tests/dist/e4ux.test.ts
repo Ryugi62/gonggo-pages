@@ -28,7 +28,7 @@ const withRead = open.filter((l) => l.category !== '장학' && !isAudition(l));
 const pick = <T,>(a: T[], n: number) => a.filter((_, i) => i % Math.max(1, Math.floor(a.length / n)) === 0).slice(0, n);
 const aws = process.env.DEPLOY_TARGET === 'aws';
 // Astro 본문 이스케이프와 같은 표(& < > " ') — 「<2026…>」·「"…"」로 시작하는 제목도 대조(11/27 새 데이터에서 드러남)
-const astroEsc = (s: string) => s.replace(/&/g, '&#38;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const astroEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 describe('공개 안전 — dist 전수(3,062 상세 + 읽는 법)에 자격·조항 인용의 내부 판단 낱말 0', () => {
   it('상세 전수: 자격 인용 칸(blockquote)·조항 인용(q)에 내부 낱말 0, 「분석 결과 & 제안」 0', () => {
@@ -78,11 +78,11 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
     for (const l of aud) { expect(detail(l.slug), l.slug).not.toContain('/read/'); expect(existsSync(`dist/g/${l.slug}/read`), l.slug).toBe(false); }
   });
   it('URL·제목·자격 본문·구조화 데이터 유지(소멸 0)', () => {
-    for (const l of pick(all, 40)) {
+    for (const l of all) { // 전수(12/22 — 표본이 날마다 달라 KT&G 공고가 걸린 날에야 시험의 & 표기 오류를 알았다)
       const h = detail(l.slug);
-      expect(h, l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}`.slice(0, 8));   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
+      expect(h, l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}</h1>`);   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
       expect(h, l.slug).toContain('application/ld+json');
-      if (pageFaq(l as any, !!eligQuoteShown(l as any)).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
+      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!eligQuoteShown(l as any)).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
       else expect(h, l.slug).not.toContain('FAQPage');
       // §42 AC-184·23회차 r1(a454907): 칩과 같은 말뿐인 인용(예: 「대학생」)은 숨기고 자격은 정보 행 칩 링크로 남는다. 칩에 없는 말(예: 「대한민국 국민」)이 있으면 원문 인용(blockquote)이 그대로 있다 — 자격 원문 소멸 0
       if (l.eligibilityQuote) {

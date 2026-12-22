@@ -5,7 +5,7 @@ import { scrubQuote } from './quoteScrub.ts';
 // 메모 본문을 통째로 옮기지 않는다 — 패턴에 안 맞으면 버린다.
 
 const ELIG_LABEL = '(?:참가\\s*자격|지원\\s*자격|신청\\s*자격|응모\\s*자격|자격|응모\\s*대상|신청\\s*대상|지원\\s*대상|참가\\s*대상|모집\\s*대상|공모\\s*대상|대상)';
-const ELIG_RE = new RegExp(`${ELIG_LABEL}\\s*[:：]?\\s*「([^」]{2,800})」`, 'g');
+const ELIG_RE = new RegExp(`${ELIG_LABEL}\\s*[:：]?\\s*「((?:[^「」]|「[^「」]{0,200}」){2,800})」(?![가-힣][^·\\n「」]*」)`, 'g'); // 안쪽 「법 이름」까지 한 문장(12/22 — 안쪽 」에서 잘려 자격이 아닌 글이 실렸다)
 /** 내부 메모로 쓴 「」(공고 원문이 아님) */
 const INTERNAL_QUOTE_RE = /줄\s*없음|미판독|판독\s*전|Live page|[{}]|미기재|확인\s*필요|미확인|원문\s*없음|본문\s*없음|\.\.\.|…/;
 const MAX_QUOTE = 300;
@@ -19,11 +19,21 @@ function clip(s: string, max: number): string {
   return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).trim()}…`;
 }
 
+/** 안쪽 「가 닫히지 않은 채 끝난 인용 = 원문이 가운데서 잘린 글. 길이로 줄인 것(…)은 제외. 「자세한 지원대상 공고문 참조」뿐인 글도 답이 아니다 */
+export const noAnswerQuote = (q: string): boolean => /^※?\s*(?:자세한|상세|세부|사업별|지원\s*대상)[^※]{0,40}공고문\s*참조$/.test(q) || !/…$/.test(q) && q.lastIndexOf('「') > q.lastIndexOf('」');
+/** ☞ 하나로 두 칸이 붙은 글 — 앞이 인사말(「…바랍니다.」)이면 「소개 ☞ 자격」이라 뒤, 아니면 「자격 ☞ 지원 내용」이라 앞만 자격이다 */
+export const eligSide = (q: string): string => {
+  const i = q.indexOf('☞');
+  if (i <= 0) return q;
+  const before = q.slice(0, i).trim(), after = q.slice(i + 1).trim();
+  return (/니다\.?$/.test(before) ? after : before) || q;
+};
+
 /** 자격 인용 후보 한 줄을 공개 가능한 꼴로: 공백 정리 → 내부 메모 흔적·금지 토큰 거름 → MAX_QUOTE로 자름. 못 쓰면 null. */
 export function sanitizeQuote(raw: string): string | null {
-  const q0 = squash(raw);
+  const q0 = eligSide(squash(raw));
   const q = q0.length >= 2 ? scrubQuote(q0) ?? '' : q0; // 내부 분석 메모 문단은 버린다(SPEC §32)
-  if (q.length < 2 || INTERNAL_QUOTE_RE.test(q) || !isClean(q)) return null;
+  if (q.length < 2 || INTERNAL_QUOTE_RE.test(q) || !isClean(q) || noAnswerQuote(q)) return null;
   return clip(q, MAX_QUOTE);
 }
 

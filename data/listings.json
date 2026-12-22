@@ -2,6 +2,30 @@
  "generatedAt": "2026-12-22",
  "listings": [
   {
+   "slug": "ai-2b1852be",
+   "name": "AI 창작대회",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-08-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://aichallenge4all.or.kr/competitions/ai-creative",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-c9633e27",
    "name": "[2026 제주감귤박람회] 감귤디저트대회",
    "category": "공모전",
@@ -108,7 +132,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127383",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "도내 신재생에너지의 민간 참여 확대를 위하여「경기도 에너지 기본 조례",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -166,7 +190,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127357",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "경상북도와 경상북도경제진흥원에서는 신중년 고용확대와 기업근로환경 개선을 위해 고용창출이 우수한 기업을 대상으로 근로환경개선비 지원 사업을 다음과 같이 공고하오니 많은 관심과 참여를 부탁드립니다. ☞ 본사 및 공장을 경북도 내 소재한 제조업을 운영하고 있는 중소기업",
+   "eligibilityQuote": "본사 및 공장을 경북도 내 소재한 제조업을 운영하고 있는 중소기업",
    "tags": [
     "창업자"
    ],
@@ -306,7 +330,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127416",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 수출물류 효율화 1:1 상담, 관세ㆍ통관ㆍ수출서류 1:1 상담 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -1313,7 +1337,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127000",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 군사부문과 비군사부문의 공통 규격 통일 및 표준 개발 지원 ※ 자세한 지원내용 공고문 참조",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -2459,7 +2483,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127590",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 기업당 400만원 상당 패키지 디자인 및 홍보 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -2742,7 +2766,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127532",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년 화순여성새로일하기센터 기업 환경 개선 사업 추진을 위한 대상 기업 모집을 위해 아래와 같이 공고 합니다. ☞ 다음 어느 하나에 해당하는 기업",
+   "eligibilityQuote": "다음 어느 하나에 해당하는 기업",
    "tags": [
     "창업자"
    ],
@@ -3294,7 +3318,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127423",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "한국콘텐츠진흥원에서 국내 방송프로그램의 기획ㆍ제작ㆍ배급 및 유통 관련 해외수출을 희망하는 기업을 대상으로 2027 콘텐츠 아메리카 한국공동관 및 쇼케이스 참가기업을 모집합니다. ☞ 국내 방송프로그램의 기획ㆍ제작ㆍ배급 및 유통 관련 해외수출을 희망하는 기업",
+   "eligibilityQuote": "국내 방송프로그램의 기획ㆍ제작ㆍ배급 및 유통 관련 해외수출을 희망하는 기업",
    "tags": [
     "창업자"
    ],
@@ -4116,18 +4140,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127585",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "- 지원분야 : 뿌리(기계, 금속ㆍ플라스틱, 자동차, 전기전자), 조선ㆍ항공, 섬유, 식ㆍ음료,바이오ㆍ화학, 로봇ㆍ장비 업종의 로봇공정모델 대상 공정 ☞ 제조기업의 제조로봇 도입 비용 지원(기업당 최대 120백만원)",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": "- 지원분야 : 뿌리(기계, 금속ㆍ플라스틱, 자동차, 전기전자), 조선ㆍ항공, 섬유, 식ㆍ음료,바이오ㆍ화학, 로봇ㆍ장비 업종의 로봇공정모델 대상 공정",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "경기",
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -4236,7 +4256,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127438",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 여성화장실, 여성휴게실(수유실), 사무공간 및 작업공간 등 시설 개선 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -4270,7 +4290,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127400",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "-「대기환경보전법",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -4517,7 +4537,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127522",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 지역서점 인증 2년(2년 후 재심사) 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -5045,7 +5065,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127449",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "장애인기업종합지원센터는 중증장애인기업의 안정적인 경영활동 지원을 위한 「2026년 1인 중증장애인기업 업무지원인 서비스 지원사업",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -6525,18 +6545,14 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179499",
    "organizer": "(주)오픈놀",
    "prize": null,
-   "eligibilityQuote": "신청대상 모집분야에 대해 협업 방향을 제시할 수 있는 전국 소재 업력 7년 이내 스타트업(신산업 창업 분야 중소기업*은 10년 미만), 「벤처기업 육성에 관한 특별법",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -6609,7 +6625,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127081",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 양자활용연구거점 양자공동연구실(JQL) 과제별 9.03억원 내외 연구비 지원 ※ 자세한 지원내용 공고문 참조",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -6633,7 +6649,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127085",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 차세대양자연구거점 양자공동연구실(JQL) 과제별 9.03억원 내외 연구비 지원 ※ 자세한 지원내용 공고문 참조",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -7522,18 +7538,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127237",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "제10회 강원 수출인의 날을 맞아 강원 수출 확대에 기여한 기업을 발굴ㆍ포상하기 위한「제10회 강원 수출대상 선정계획",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "강원",
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [
@@ -7614,7 +7626,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127516",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "구미시에서 관내 중소기업을 대상으로 중소기업 운전자금 융자지원 사업으로 3년간 이자를 지원해드리는 사업입니다. ☞ 구미시 내 본사, 주사무소 또는 사업장을 둔 중소제조업체 중 관내 시설에 투자하는 업체로 다음 각 호에 해당하는 업체",
+   "eligibilityQuote": "구미시 내 본사, 주사무소 또는 사업장을 둔 중소제조업체 중 관내 시설에 투자하는 업체로 다음 각 호에 해당하는 업체",
    "tags": [
     "창업자"
    ],
@@ -7648,7 +7660,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127515",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "구미시에서 관내 중소기업을 대상으로 중소기업 운전자금 융자지원 사업으로 1년간 이자를 지원해드리는 사업입니다. ☞ 구미시 내 사업장(사업자등록증명원의 소재지, 매출액)을 둔「중소기업기본법",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -7682,7 +7694,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127520",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "DYETEC연구원에서는「경북 북부권 친환경 섬유산업 육성",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -7716,7 +7728,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127566",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "- (과수 생산안정화 종합관리 지원) 관내에 거주하는 과수 재배 농업인(대상작목 : 사과, 체리, 복숭아, 포도 등) ☞ 껍질째 먹는 포도 신품종 보급 시범, 과수 생산안정화 종합관리 지원",
+   "eligibilityQuote": "- (과수 생산안정화 종합관리 지원) 관내에 거주하는 과수 재배 농업인(대상작목 : 사과, 체리, 복숭아, 포도 등)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -8168,7 +8180,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127398",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 일자리창출 우수기업 2년간 인증 및 인센티브 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -8228,7 +8240,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127539",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "울산 암모니아 벙커링 규제자유특구의 효과적인 실증과 상용화 지원을 위하여 특구 지정 사업자를 대상으로 사업화지원 프로그램을 아래와 같이 공고하오니, 해당 프로그램 참여를 희망하는 특구사업자의 많은 신청 바랍니다. ☞ 울산 규제자유특구 내 암모니아 벙커링 특구 지정 사업자",
+   "eligibilityQuote": "울산 규제자유특구 내 암모니아 벙커링 특구 지정 사업자",
    "tags": [
     "창업자"
    ],
@@ -9580,7 +9592,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127152",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "자동차융합기술원(이하 “기술원”)에서는 자동차 대체부품(품질인증부품) 산업분야의 기술개발 능력과 성장잠재력이 우수한 기업을 대상으로 장비사용기업을 모집하오니 많은 신청 바랍니다. ☞ 기술원 장비사용 및 입주할 수 있는 기업은 다음 각 호와 같다.",
+   "eligibilityQuote": "기술원 장비사용 및 입주할 수 있는 기업은 다음 각 호와 같다.",
    "tags": [
     "창업자"
    ],
@@ -9755,7 +9767,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126791",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "(예비)사회적기업으로 진입하고자 하는 일반 기업 / -「사회적기업 육성법",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -13854,7 +13866,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127284",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "정보통신기획평가원에서는 6G Vision Fest 2028 행사 현장에서 실제 통신망 환경을 구축하여 시연 가능한 서비스 아이디어 및 구현 계획을 제안하기 위한 기업 대상 공모전을 실시합니다. 많은 관심과 신청 바랍니다. ☞ 사업자등록증을 보유한 중소ㆍ스타트업, 중견 등 기업",
+   "eligibilityQuote": "사업자등록증을 보유한 중소ㆍ스타트업, 중견 등 기업",
    "tags": [
     "창업자"
    ],
@@ -15655,7 +15667,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127529",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 기술지원 및 창업사업화 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -15869,7 +15881,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127530",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "도내 월동채소(월동무, 당근, 양배추, 브로콜리) 수출 법인 등에 수출용 포장재 구입비를 지원하여 월동채소 수급 조절 및 가격 안정을 도모하기 위한 「2026년 월동채소 해외마케팅 경쟁력 강화 지원사업",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -17058,7 +17070,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127308",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2027년 시군거점 축산물 산지가공 유통시설 구축 사업 추진계획에 따라 사업 대상자를 공모하니, 자격이 되는 업체의 많은 참여 바랍니다. ☞ 축산관련 협동조합, 생산자단체(영농조합법인, 농업회사법인), 축산물 가공업체",
+   "eligibilityQuote": "축산관련 협동조합, 생산자단체(영농조합법인, 농업회사법인), 축산물 가공업체",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -17117,18 +17129,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127527",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년도 친환경에너지보급사업 사업 시행지침 및 추진계획에 의거 대상 사업자 선정을 위하여 아래와 같이 모집 공고하오니 기한 내 신청하시기 바랍니다. ☞「수산업ㆍ어촌 발전 기본법",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "제주",
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -17145,7 +17153,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127192",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "청년농업인의 성공적 농업분야 진출 및 정착유도를 위한 2026년 청년농업인 농지임대료 지원사업 추진계획을 아래와 같이 알려드리니, 신청 대상 청년농업인께서는 기한내 신청하시기 바랍니다. ☞ 서귀포시 주소를 두고 거주하면서 농업경영체를 등록한 청년농업인(1981.1.1~2007.12.31.)으로 한국농어촌공사 농지은행 사업을 통해 농지 임대차 계약을 체결한 실 경작자",
+   "eligibilityQuote": "서귀포시 주소를 두고 거주하면서 농업경영체를 등록한 청년농업인(1981.1.1~2007.12.31.)으로 한국농어촌공사 농지은행 사업을 통해 농지 임대차 계약을 체결한 실 경작자",
    "tags": [
     "청년"
    ],
@@ -17238,7 +17246,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127382",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 수출탑, 수출유공표창 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -17681,18 +17689,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127555",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "- 대상(분야) : 영화, 게임, 애니메이션, 방송, 뮤지컬, 만화(웹툰), 콘서트, 음악, 이러닝, 캐릭터, 전시, 출판 등 12개 분야 ☞ 한국콘텐츠진흥원에 상담ㆍ신청ㆍ접수 후 가치평가를 통해 기업 추천 및 투자기관의 투자 검토를 거쳐 의사결정 및 투자 지원",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": "- 대상(분야) : 영화, 게임, 애니메이션, 방송, 뮤지컬, 만화(웹툰), 콘서트, 음악, 이러닝, 캐릭터, 전시, 출판 등 12개 분야",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -17739,7 +17743,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127129",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년도 에너지기술수용성제고 및 사업화촉진사업 신규지원 대상 연구개발과제를 다음과 같이 공고하오니 해당 연구개발과제를 수행하고자 하는 자는 관련규정에 따라 신청하여 주시기바랍니다. ☞ 주관연구개발기관 및 공동연구개발기관",
+   "eligibilityQuote": "주관연구개발기관 및 공동연구개발기관",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -19371,7 +19375,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127130",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "과학기술정보통신부와 연구개발특구진흥재단은 연구개발특구의 공공기술사업화 성공사례 발굴과 과학기술혁신 성과 확산을 위해 매년 「연구개발특구 기술사업화대상",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -19475,7 +19479,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127588",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 1년차 프로그램 연계ㆍ컨설팅으로 기업별 성장 로드맵을 수립하고, 2년차부터 R&Dㆍ인력ㆍ수출ㆍ판로ㆍ금융ㆍIPO 등 연차별로 연계 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -20293,20 +20297,16 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127126",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ (예비창업, 기창업) 사업화 지원금(시제품 제작비, 임차료 등) 최대 2,000만원",
+   "eligibilityQuote": null,
    "tags": [
-    "청년",
-    "창업자"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "대구",
-    "business": [
-     "예비창업",
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [
@@ -20709,7 +20709,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127197",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년도 지역거점 AX 혁신 기술개발 사업의 신규 지원대상 연구개발과제를 다음과 같이 공고하오니 수행하고자 하는 자는 신청하여 주시기 바랍니다. ☞ 기업, 대학, 연구기관, 연구조합, 사업자단체 등 관련 규정에 해당되는 기관(접수 마감일 기준)",
+   "eligibilityQuote": "기업, 대학, 연구기관, 연구조합, 사업자단체 등 관련 규정에 해당되는 기관(접수 마감일 기준)",
    "tags": [
     "창업자"
    ],
@@ -21533,7 +21533,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127573",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ SNS 활용 온라인 광고 및 마케팅, 쇼피 등 온라인몰 입점 홍보 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -21589,7 +21589,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127350",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 고용우수기업 2년간 인증, 인증서(현판) 수여, 우대지원제도 등 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -21782,7 +21782,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127553",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "대전ㆍ세종지방중소벤처기업청에서 지역경제 발전에 기여한 모범 기업 및 임직원을 대상으로 포상을 진행합니다. 관심 있는 분들께서는 첨부된 포상 계획의 자격요건과 제출서류를 확인하시어 신청해 주시기 바랍니다. ☞ 대전ㆍ세종 소재 중소ㆍ벤처기업, 소상공인 및 임직원 등",
+   "eligibilityQuote": "대전ㆍ세종 소재 중소ㆍ벤처기업, 소상공인 및 임직원 등",
    "tags": [
     "창업자"
    ],
@@ -21855,7 +21855,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127554",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "「부산이 삽니다",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -21907,7 +21907,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127402",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "부산광역시는 기장군 내 중소기업 근로자의 주거 안정을 지원하기 위하여 LH가 건설한 임대주택을 중소기업체 기숙사로 제공하는 「LH임대주택 기장군 중소기업 근로자 공공임대주택 기관공급 사업",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -22197,7 +22197,7 @@
    "url": "https://linkareer.com/activity/360855",
    "organizer": "건강보험심사평가원",
    "prize": null,
-   "eligibilityQuote": "공모대상 「상급종합병원 구조전환 지원사업",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -23563,7 +23563,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127462",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "해투자자 대상 북극항로 연관 유망기술ㆍ기업 소개로 해양수산분야 투자유치 활성화와 기업 자금조달 기회 확대 등을 위한 제6차 해양수산 투자기관협의회(정기IR) 참여기업을 다음과 같이 모집하오니, 투자유치를 희망하는 북극항로 연관 산업분야 창업ㆍ중소ㆍ벤처기업의 많은 참여 바랍니다. ☞ 투자유치를 희망하는 북극항로 연관 산업분야(해운, 항만, 물류, 조선, 에너지 등) 창업ㆍ중소ㆍ벤처기업",
+   "eligibilityQuote": "투자유치를 희망하는 북극항로 연관 산업분야(해운, 항만, 물류, 조선, 에너지 등) 창업ㆍ중소ㆍ벤처기업",
    "tags": [
     "창업자"
    ],
@@ -26354,7 +26354,7 @@
    "url": "https://www.allforyoung.com/posts/88617",
    "organizer": "한국보건복지인재원",
    "prize": null,
-   "eligibilityQuote": "공모 개요공모명｜「이런(e-Learn) 한 컷, 영상 공모전",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -27504,7 +27504,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127521",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 2026. 3월 ~ 5월중 구입한 포장재 구매가(공급가액 기준)의 30%(업체당 10,000천원 이내) 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -27923,7 +27923,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179582",
    "organizer": "재단법인 관악중소벤처진흥원",
    "prize": null,
-   "eligibilityQuote": "신청대상 - 「벤처기업 육성에 관한 특별법",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -28010,7 +28010,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127270",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년도 AI 기반 주파수 간섭분석 및 전파예측기술개발사업 신규지원 대상과제를 다음과 같이 재공고하오니 동 사업에 참여를 희망하는 기관(기업) 등은 관련 규정 및 절차에 따라 신청하여 주시기 바랍니다. ☞ 국가연구개발혁신법 시행령 제19조제1항제1호부터 제4호까지(이하, 영 제19조제1항제1호부터 제4호)까지 해당되는 기업",
+   "eligibilityQuote": "국가연구개발혁신법 시행령 제19조제1항제1호부터 제4호까지(이하, 영 제19조제1항제1호부터 제4호)까지 해당되는 기업",
    "tags": [
     "창업자"
    ],
@@ -28044,7 +28044,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127417",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "「전통시장 및 상점가 육성을 위한 특별법",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -30072,9 +30072,8 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127592",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "재단법인 광주디자인진흥원에서는 전남광주통합특별시 내 22개 시ㆍ군 소재 사회적기업, 마을기업, 청년 농어업기업, 농촌융복합산업(6차산업) 인증기업을 대상으로 「2026 상품 브랜드디자인 및 마케팅전략 개발사업",
+   "eligibilityQuote": null,
    "tags": [
-    "청년",
     "창업자"
    ],
    "constraints": {
@@ -30722,7 +30721,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127548",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "경기도경제과학진흥원에서 과천시 , 부천시 , 시흥시 , 군포시 , 의왕시 중소기업을 대상으로 2026년 3차 중소기업 개발생산판로 맞춤형 지원사업 통합공고 하오니 관심있는 기업의 많은 관심과 참여를 바랍니다. ☞ 서부거점센터 소관 사업비 출연 시ㆍ군에 본사 또는 공장이 소재하고 전년도 매출액 120억원 이하의 지방세 완납 제조기업 또는 지식기반서비스업 영위 중소기업",
+   "eligibilityQuote": "서부거점센터 소관 사업비 출연 시ㆍ군에 본사 또는 공장이 소재하고 전년도 매출액 120억원 이하의 지방세 완납 제조기업 또는 지식기반서비스업 영위 중소기업",
    "tags": [
     "창업자"
    ],
@@ -31529,7 +31528,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127422",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년도 제3차 기계장비산업기술개발사업 신규 지원대상 연구개발과제를 다음과 같이 공고하오니 수행하고자 하는 자는 신청하여 주시기 바랍니다. ☞ 기업, 대학, 연구기관, 연구조합, 사업자단체, 의료기관 등",
+   "eligibilityQuote": "기업, 대학, 연구기관, 연구조합, 사업자단체, 의료기관 등",
    "tags": [
     "창업자"
    ],
@@ -31975,10 +31974,8 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112058",
    "organizer": "서울특별시 용산입체도시담당관",
    "prize": null,
-   "eligibilityQuote": "● 참가 자격 - 「서울특별시 청년 기본 조례",
-   "tags": [
-    "청년"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -36505,18 +36502,14 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179626",
    "organizer": "세종특별자치시청",
    "prize": null,
-   "eligibilityQuote": "신청대상 ◦ 공고일 기준 최근 3년 이내에 창업 기업 보육시설의 운영 실적 또는 창업기업 육성(액셀러레이팅) 프로그램 운영 실적이 있는 법인 또는 단체 ◦「중소기업창업 지원법",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [
@@ -38277,7 +38270,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127873",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 사업별 지원대상 상이 공고문 참조 ☞ AX 및 로봇 연구개발, 기업컨설팅 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -38449,18 +38442,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127596",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "농촌융복합산업 육성 및 지원에 관한 법률 제20조(창업지원) 및 제25조(금융지원 등)에 따라 농촌융복합산업 인증사업자 대상 시설 설치ㆍ운영자금 지원을 통한 농촌융복합산업 활성화를 위해 농촌융복합산업 자금(융자) 지원사업 선정계획을 아래와 같이 공고합니다. ☞ 농촌융복합산업 인증경영체, 농촌지역의 유ㆍ무형 자원을 활용한 농촌융복합산업 창업계획이 있거나 사업을 추진 중인 자",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": "농촌융복합산업 인증경영체, 농촌지역의 유ㆍ무형 자원을 활용한 농촌융복합산업 창업계획이 있거나 사업을 추진 중인 자",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "전북",
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -40384,18 +40373,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127964",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 국내 중소기업 개발품의 성능 확인과 군 활용성 향상을 위해 실증시험에 소요되는 연구비 전액 지원",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -41298,7 +41283,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128036",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "강진군에서는 일반음식점, 휴게음식점, 제과점을 대상으로 주방시설 및 냉ㆍ난방기 청소 지원사업을 통해 쾌적하고 깨끗한 위생환경을 조성하고 음식문화 서비스 향상에 기여하고자 아래와 같이 2026년 음식점 주방시설 및 냉ㆍ난방기 청소 지원사업의 희망자를 모집하오니 관심있는 업소는 신청하여 주시기 바랍니다. ☞ 관내 일반ㆍ휴게음식점, 제과점",
+   "eligibilityQuote": "관내 일반ㆍ휴게음식점, 제과점",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -42382,7 +42367,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127907",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 장비운영, 시설관리 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -42406,7 +42391,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127484",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 전문기술인 활용 재난재해 대응기술 현장화 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -44945,18 +44930,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126899",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "☞ 홍천군 관내 소재지의 「중소기업기본법",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "강원",
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [
@@ -44979,7 +44960,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127203",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "①「대기환경보전법 시행규칙",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -45199,7 +45180,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126996",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "경상북도와 경상북도경제진흥원은 도내 영세 제조사업장을 대상으로 사업장 내 유해ㆍ위험요인을 사전에 발굴하고, 현장 안전진단ㆍ위험성평가ㆍ안전교육 등 맞춤형 안전관리 지원을 통해 산업재해 예방 및 안전한 작업환경 조성을 지원하고자 「찾아가는 안전한 작업환경조성 지원사업",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -45741,7 +45722,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127887",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년 청정어장 굴 전략품목 육성 지원사업에 대하여 아래와 같이 사업대상자를 모집하오니, 참여를 희망하는 어업인 및 단체 등은 공고문을 참조하시어 기한 내 신청하시기 바랍니다. ☞ 굴까기 작업장을 운영하고 있는 자 또는 운영하고자 하는 자",
+   "eligibilityQuote": "굴까기 작업장을 운영하고 있는 자 또는 운영하고자 하는 자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -45797,7 +45778,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127803",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "- 비영리단체ㆍ비영리법인 : 고용보험법상 우선지원 대상기업 ☞ 청년 채용 인건비 일부 지원(1년간), 기본 직무교육 및 커뮤니티 지원, 정규채용 인센티브 등 지원",
+   "eligibilityQuote": "- 비영리단체ㆍ비영리법인 : 고용보험법상 우선지원 대상기업",
    "tags": [
     "청년",
     "창업자"
@@ -45864,7 +45845,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127816",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 수산물 저온ㆍ저장고 구입 지원 (개소당 7백만원, 사후관리기간 : 5년)",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -47412,7 +47393,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127804",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2026년 친환경인증선박 보급지원사업의 시행과 관련하여 목적, 지원규모 및 대상, 선정 기준, 사업신청 구비서류, 지원대상자 선정 일정 등을 다음과 같이 공고합니다. ☞ 신청 자격을 갖춘 자로서 사업 공고일(’26.11.9.) 기준 당해연도 또는 전년도에 국내조선소와 친환경인증선박 건조계약을 체결하여, 선박을 건조 중이거나 건조를 완료한 자",
+   "eligibilityQuote": "신청 자격을 갖춘 자로서 사업 공고일(’26.11.9.) 기준 당해연도 또는 전년도에 국내조선소와 친환경인증선박 건조계약을 체결하여, 선박을 건조 중이거나 건조를 완료한 자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -47608,7 +47589,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127265",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "-「중소기업기본법",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -47668,7 +47649,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126976",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 법인세 세액공제, 벤처기업 요건 등의 혜택 등 지원 ※ 자세한 지원내용 공고문 참조",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -47829,18 +47810,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127435",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 지역창업패키지 사업을 공급하여 창업기업 사업화 자금과 프로그램 운영비 4년간, 600억원 내외의 직접 지원 예산 지원",
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": [
-     "사업자"
-    ],
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -47939,7 +47916,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126833",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 유형① (정보분석) 요청 주제(소재ㆍ기능성 등) 정보분석 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -52620,7 +52597,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127875",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "경상북도경제진흥원에서 중소기업ㆍ소상공인을 대상으로 평소 미팅이 어려웠던 온라인 유통 MD를 1:1 전문가 상담을 지원하고자 「2026년 경북세일페스타 유통사 입점 마케팅 데이 참여기업 모집",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -55411,7 +55388,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127914",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 세부사업별 지원대상이 상이하므로 자세한 지원대상 공고문 참조 ☞수산식품 가공설비 지원, 수산가공업체 시설개선 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -55445,7 +55422,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127889",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 세부사업별 지원대상이 상이하므로 자세한 지원대상 공고문 참조 ☞ 수출용 수산가공식품 포장재, 청정수산물 등록상표(해누리) 사용 포장재, 지리적 표시품 표지 제작, 지역특산품 규격 포장재 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -58724,7 +58701,7 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113145",
    "organizer": "울릉군청",
    "prize": null,
-   "eligibilityQuote": "100만 원 받고 겨울 울릉도 여행 갈 사람? ❄️📸 겨울 울릉도는 어떤 모습일까요? 눈 덮인 절경부터 따뜻한 한 끼, 섬에서 만나는 특별한 이야기까지! 겨울 울릉도의 매력을 여러분만의 시선으로 발견하고 영상에 담아 주세요! 📢 「울릉울릉 뷰(view)파인더 1기",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -59793,7 +59770,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128029",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ (단, 65세 이상자는 국민연금 가입 제외 대상) ☞ 1인 고용 시 월 200,000원 업체당 5인(월 1,000천원) 한도 내 노인고용촉진장려금 지원",
+   "eligibilityQuote": "※ (단, 65세 이상자는 국민연금 가입 제외 대상)",
    "tags": [],
    "constraints": {
     "minAge": 65,
@@ -64303,7 +64280,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127799",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 포상규모 총 34점 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -65355,7 +65332,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127866",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 1인당 창업 간접비 1,000만원 지원",
+   "eligibilityQuote": null,
    "tags": [
     "청년",
     "창업자"
@@ -65488,7 +65465,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127976",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 수산자원보호 직불제 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -65857,7 +65834,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127916",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 수산분야의 공익기능을 제고하기 위해 어업인에게 특정한 의무를 부여하고, 이를 준수하면 지급기준에 따라 직불금을 지급 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -66085,7 +66062,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128017",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "여성어업인이 특화건강검진을 받을 경우, 건강검진비용 일부를 보조하여 정책적으로 지원하고자 다음과 같이 검진대상자를 추가 모집 공고합니다. ☞ 강화군에 거주하고 검진을 신청한 51세 이상(1975년 12월 31일 이전 출생) 여성어업인",
+   "eligibilityQuote": "강화군에 거주하고 검진을 신청한 51세 이상(1975년 12월 31일 이전 출생) 여성어업인",
    "tags": [],
    "constraints": {
     "minAge": 51,
@@ -71853,7 +71830,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127942",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 수주전시, 쇼룸투어 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -76936,7 +76913,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127965",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "재단법인 대구창조경제혁신센터는 대구지역 청년창업자의 안정적인 지역 정착과 지역 기반 성장을 지원하고자「2026년 AI 활용 청년 기술창업 지원사업",
+   "eligibilityQuote": null,
    "tags": [
     "청년",
     "창업자"
@@ -76945,7 +76922,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "대구",
+    "region": null,
     "business": [
      "사업자"
     ],
@@ -78811,7 +78788,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126978",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 청년 소상공인 창업응원금, 교육 지원 - 응원금 지급 : 도내 사업장 운영 중인 청년 소상공인에게 30만원 선착순 지급(생애1회, 4분기 300명, 분기별 선착순 모집)",
+   "eligibilityQuote": null,
    "tags": [
     "청년",
     "창업자"
@@ -101680,7 +101657,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127962",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "경북대학교 첨단정보통신융합산업기술원에서는 대구 앵커 사업 ‘3-2) 기업집적지 현장캠퍼스 운영’ 단위과제 수행과 관련하여 디지털전환을 통한 경쟁력 강화를 지원하고자 지원대상 기업을 모집합니다. ☞ 대구광역시에 본사, 지사, 공장, 연구소 중 하나 이상 소재",
+   "eligibilityQuote": "대구광역시에 본사, 지사, 공장, 연구소 중 하나 이상 소재",
    "tags": [
     "창업자"
    ],
@@ -110215,30 +110192,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "ai-2b1852be",
-   "name": "AI 창작대회",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-08-09",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://aichallenge4all.or.kr/competitions/ai-creative",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "ai-output-check-quiz-find-what-the-ai-got-wrong-54fb083d",
    "name": "AI Output Check Quiz: Find What the AI Got Wrong",
    "category": "공모전",
@@ -115255,8 +115208,10 @@
    "url": "https://unstop.com/quiz/cloudquest-gh-raisoni-college-of-engineering-gh-raisoni-college-of-engineering-nagpur-1852071",
    "organizer": "GH Raisoni College of Engineering Nagpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -115279,8 +115234,10 @@
    "url": "https://unstop.com/quiz/cloudquest-gls-university-gls-university-glsu-ahmedabad-gujrat-1850450",
    "organizer": "GLS University (GLSU), Ahmedabad, Gujrat",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -119498,7 +119455,7 @@
    "url": "https://unstop.com/competitions/brandstorm-prelimsdelhi-iit-roorkee-1853201",
    "organizer": "Indian Institute of Technology (IIT), Roorkee",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -124979,7 +124936,7 @@
    "url": "https://www.allforyoung.com/posts/88926",
    "organizer": "동아리",
    "prize": null,
-   "eligibilityQuote": "💥 「덕통사고",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -128351,8 +128308,10 @@
    "url": "https://unstop.com/competitions/eximius-revelation27-symbiosis-institute-of-business-management-sibm-bangalore-1844964",
    "organizer": "Symbiosis Institute of Business Management (SIBM), Bangalore",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -135576,7 +135535,7 @@
    "url": "https://unstop.com/competitions/the-capitalist-2027-ignisense-2027-siib-pune-1852445",
    "organizer": "Symbiosis Institute of International Business (SIIB), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -137610,8 +137569,10 @@
    "url": "https://unstop.com/competitions/poster-presentation-prometeo-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853851",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -139160,8 +139121,10 @@
    "url": "https://unstop.com/hackathons/craft-n-code-chattisgarh-international-institute-of-information-technology-iiit-bhubaneswar-1735451",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -139340,8 +139303,10 @@
    "url": "https://unstop.com/hackathons/craft-n-code-west-bengal-international-institute-of-information-technology-iiit-bhubaneswar-1745935",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -139622,7 +139587,7 @@
    "url": "https://unstop.com/hackathons/hacktron-2026-shree-venkateshwara-hi-tech-engineering-college-1860794",
    "organizer": "Shree Venkateshwara Hi-Tech Engineering College",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -140733,8 +140698,10 @@
    "url": "https://unstop.com/competitions/crp-design-heist-vice-city-webiz-2027-prin-ln-welingkar-institute-of-management-development-and-research-bengal-1854309",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Engineering Students, Arts, Commerce, Sciences & Others, Law, Medical, Undergraduate, Postgraduate, Management",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -140941,8 +140908,10 @@
    "url": "https://unstop.com/competitions/prompt-engineering-prometeo-70-indian-institute-of-technology-iit-jodhpur-1852427",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -140991,8 +140960,10 @@
    "url": "https://unstop.com/competitions/venture-verse-webiz-2027-sp-mandalis-prin-l-n-welingkar-institute-of-management-development-research-mumbai-1851729",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -142723,8 +142694,10 @@
    "url": "https://unstop.com/hackathons/inceptrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -143672,7 +143645,7 @@
    "url": "https://unstop.com/competitions/gamejam-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853961",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144148,7 +144121,7 @@
    "url": "https://unstop.com/competitions/micro-mouse-prometeo-70-indian-institute-of-technology-iit-jodhpur-1852139",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144222,8 +144195,10 @@
    "url": "https://unstop.com/competitions/b-plan-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854064",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -144246,7 +144221,7 @@
    "url": "https://unstop.com/quiz/bizquiz-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853842",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144578,8 +144553,10 @@
    "url": "https://unstop.com/quiz/tech-trivia-prometeo27-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853625",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145170,8 +145147,10 @@
    "url": "https://unstop.com/competitions/5-minute-presentation-prometeo-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853850",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145493,8 +145472,10 @@
    "url": "https://unstop.com/competitions/business-darbar-prometeo-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853834",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145517,8 +145498,10 @@
    "url": "https://unstop.com/hackathons/cyber-cypher-60-taqneeq-190-mukesh-patel-school-of-technology-management-engineering-1860418",
    "organizer": "Mukesh Patel School of Technology Management & Engineering",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145541,8 +145524,10 @@
    "url": "https://unstop.com/hackathons/hack-on-line-hack-on-line-1859718",
    "organizer": "Hack On-Line",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145591,8 +145576,10 @@
    "url": "https://unstop.com/competitions/mun-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854067",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Arts, Commerce, Sciences & Others, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145838,8 +145825,10 @@
    "url": "https://unstop.com/competitions/call-for-articles-artha-2027-srcc-du-1865632",
    "organizer": "Shri Ram College of Commerce, University of Delhi",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Fresher, Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145912,7 +145901,7 @@
    "url": "https://unstop.com/hackathons/css-battle-solutions-2k27-army-institute-of-technology-ait-pune-1802090",
    "organizer": "Army Institute of Technology (AIT), Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146411,8 +146400,10 @@
    "url": "https://unstop.com/hackathons/genesis-6-army-institute-of-technologypune-1836681",
    "organizer": "Army institute of technology,Pune",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Management, Arts, Commerce, Sciences & Others, Fresher, School Students, Undergraduate, Postgraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -146459,7 +146450,7 @@
    "url": "https://unstop.com/hackathons/she-code-solutions-2k27-army-institute-of-technology-pune-1802089",
    "organizer": "Army Institute of technology, Pune",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146586,8 +146577,10 @@
    "url": "https://unstop.com/competitions/prastuti-ideathon-2027-sustainable-development-for-viksit-bharat-towards-a-greener-nation-jagan-institute-o-1846795",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -146737,8 +146730,10 @@
    "url": "https://unstop.com/hackathons/loop-20-national-level-hackathon-bharati-vidyapeeth-college-of-engineering-bvcoe-navi-mumbai-1856859",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -146787,8 +146782,10 @@
    "url": "https://unstop.com/competitions/edcs-blueprint-7o-iit-delhi-1809208",
    "organizer": "Indian Institute of Technology (IIT), Delhi",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -146968,7 +146965,7 @@
    "url": "https://unstop.com/competitions/monumentum-case-challenge-2027-monumentum-by-c4e-1851107",
    "organizer": "Monumentum (by C4E)",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management, Undergraduate",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -147865,7 +147862,7 @@
    "url": "https://unstop.com/hackathons/open-terminal-season-1-eleccio-1867333",
    "organizer": "eleccio",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -148741,8 +148738,10 @@
    "url": "https://unstop.com/hackathons/-swastik-community-1863433",
    "organizer": "Swastik Community",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -149489,7 +149488,7 @@
    "url": "https://unstop.com/competitions/crp-campus-contenders-2026-pwc-india-1817547",
    "organizer": "PwC India",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -149728,8 +149727,10 @@
    "url": "https://unstop.com/hackathons/codex-buildathon-2026-xerox-1839978",
    "organizer": "XEROX",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Fresher, Experienced Professionals, School Students",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -150363,7 +150364,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127869",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 국민연금, 고용보험, 산재보험 지원",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -150421,7 +150422,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127868",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "- 지원조건 : 근로자의 월 평균 보수 270만원 미만, 1개월 이상 고용유지, 신청일부터 최저임금 준수 및 지원 대상 근로자는 정부 두루누리 사회보험 지원을 받고 있어야 함(최대 3년) ☞ 두루누리 지원(신규가입자)(4대 사회보험료 사업주 부담분(정부지원금 제외)) 지원",
+   "eligibilityQuote": "- 지원조건 : 근로자의 월 평균 보수 270만원 미만, 1개월 이상 고용유지, 신청일부터 최저임금 준수 및 지원 대상 근로자는 정부 두루누리 사회보험 지원을 받고 있어야 함(최대 3년)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -151003,7 +151004,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127285",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 경영안정자금, 시설자금 이차보전금 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -151288,7 +151289,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127153",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 4% 이자 지원(1년간)",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -151448,7 +151449,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127565",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 신규대출건에 대해 1년간 이자 3% 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -151786,7 +151787,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127238",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 대학형ㆍ통합형 창업실행 프로그램 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -153083,7 +153084,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127427",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "※ 자세한 지원대상 공고문 참조 ☞ 은행협약자금, 중소기업 육성기금 지원",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -153898,7 +153899,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127373",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "한국생산기술연구원에서는 산업통상부에서 시행하는2026년 시설농업 AI로봇 실증기반 구축사업(주관: 한국전자기술연구원)",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -154560,7 +154561,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121193",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "「소상공인기본법",
+   "eligibilityQuote": "「소상공인기본법」제2조에 따른 소상공인(사업자등록증 보유)",
    "tags": [
     "창업자"
    ],
@@ -158936,7 +158937,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123682",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "「중소기업기본법",
+   "eligibilityQuote": "「중소기업기본법」 제2조에 따른 중소기업",
    "tags": [
     "창업자"
    ],

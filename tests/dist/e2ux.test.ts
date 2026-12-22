@@ -98,7 +98,7 @@ describe('막힘 ② 상세 정리 — 중복 제거·회색 상자·행', () =>
     }
   });
   it('같은 문구 반복 없음: AI 규정·「그대로 옮겼어요」 ≤1, 자격 인용을 조항에서 되풀이하지 않음', () => {
-    for (const s of sample) {
+    for (const s of slugs) { // 전수 — 표본이면 날마다 다른 공고가 걸려 문제를 늦게 안다(12/22)
       const b = body(html(s));
       expect((b.match(/AI 사용 규정을 찾지 못했/g) ?? []).length, s).toBeLessThanOrEqual(1);
       expect((b.match(/그대로 옮겼어요/g) ?? []).length, s).toBeLessThanOrEqual(1);
