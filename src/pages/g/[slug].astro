@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
 import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
-import { detailBodyBlocks, splitBody } from '../../application/detailBody.ts';
+import { detailBodyBlocks, splitBody, isBodyHead, bodyText, isEnglishBody } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
@@ -51,7 +51,9 @@ const clauses = dedupeClauses(l.clauses, eligRaw);
 const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
 // §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
 const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
-const body = closed ? { lead: [], rest: [] } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 앞 세 줄만 보이고 나머지는 펴서 본다
+const body = closed ? { lead: [], rest: [] } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
+const BODY_FOLD_JS = `(function(){var d=document.getElementById('body-more');if(!d)return;var k='body-open:'+location.pathname,n=(performance.getEntriesByType('navigation')[0]||{}).type;try{if(n==='back_forward'||n==='reload'){if(sessionStorage.getItem(k))d.open=true}else sessionStorage.removeItem(k)}catch(e){}d.addEventListener('toggle',function(){try{d.open?sessionStorage.setItem(k,'1'):sessionStorage.removeItem(k)}catch(e){}});document.getElementById('body-close').addEventListener('click',function(){d.open=false;document.getElementById('body-h').scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})})})();`;
+const bodyEn = isEnglishBody([...body.lead, ...body.rest]);
 const bodyBlocks = closed ? [] : detailBodyBlocks({ quote: [eligRaw, ...body.lead, ...body.rest].filter(Boolean).join('\n') || null, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §64 고유 본문 블록(공통 행 위)
 const BODY_LABEL = { summary: '사업·공모 개요', criteria: '심사 기준', prep: '제출·준비물' } as const;
 const catSlug = categorySlug(l.category);
@@ -108,6 +110,15 @@ const team = !closed && isTeamContest(l);
   {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
   <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
+  <section aria-labelledby="body-h" class="body-lines">
+    <h2 id="body-h">어떤 공고인가요?</h2>
+    {bodyEn && <p class="body-en">{l.organizer ? `${l.organizer}에서 낸 ` : ''}해외 {l.category} 공고예요. 아래는 주최 측이 쓴 영어 원문이에요.</p>}
+    {body.lead.map((ln) => isBodyHead(ln) ? <h3>{bodyText(ln)}</h3> : <p class="sub">{ln}</p>)}
+    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary><span class="mo">공고 내용 더 보기</span><span class="mc">접기</span><Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3>{bodyText(ln)}</h3> : <p class="sub">{ln}</p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
+  </section>
+  )}
+  {/* 펼친 채 다른 화면에 갔다 뒤로 오면 펼친 채로(브라우저가 스크롤 자리를 되살리기 전에) · 끝의 접기는 제목으로 데려간다 */}
   {!closed && <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} />}
 
   {closed && (
@@ -130,14 +141,6 @@ const team = !closed && isTeamContest(l);
     <h2>누가 낼 수 있나요?</h2>
     <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
-  </section>
-  )}
-
-  {body.lead.length > 0 && (
-  <section aria-labelledby="body-h" class="body-lines">
-    <h2 id="body-h">어떤 공고인가요?</h2>
-    {body.lead.map((ln) => <p class="sub">{ln}</p>)}
-    {body.rest.length > 0 && <details class="fold body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => <p class="sub">{ln}</p>)}</details>}
   </section>
   )}
 

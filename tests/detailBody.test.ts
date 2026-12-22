@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detailBodyBlocks, splitBody, trimPage } from '../src/application/detailBody.ts';
+import { detailBodyBlocks, splitBody, trimPage, bodyRows, LEAD_ROWS, isEnglishBody } from '../src/application/detailBody.ts';
 
 // SPEC §64 연결 — 상세 한 건의 자료(kit·prep)에서 고유 본문 블록을 만든다. 원문 부분 문자열만.
 const quote = '창업 초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하는 사업입니다. 심사: 사업성 30점, 지속가능성 70점';
@@ -22,12 +22,47 @@ describe('detailBodyBlocks', () => {
 });
 
 describe('splitBody (SPEC §66)', () => {
-  const l = (i: number) => `${i}번째 줄은 이 공고에만 있는 내용을 담고 있어요`;
-  it('앞 세 줄은 보이고 나머지는 접는다, 한 줄만 남으면 접지 않는다', () => {
-    expect(splitBody([1, 2, 3, 4, 5].map(l), null)).toEqual({ lead: [1, 2, 3].map(l), rest: [4, 5].map(l) });
+  const l = (i: number) => `${i}번째 줄은 이 공고에만 있는 내용을 담고 있어서 화면에서 두 줄 높이로 보여요`; // 두 줄 높이
+  const isHead = (x: string) => x.startsWith('## ');
+  it('보이는 높이로 접는다 — 여섯 줄 안팎, 두 줄만 남으면 접지 않는다', () => {
+    const r = splitBody([1, 2, 3, 4, 5, 6].map(l), null);
+    expect(r.lead).toEqual([1, 2, 3].map(l)); expect(r.rest).toEqual([4, 5, 6].map(l));
+    expect(bodyRows(r.lead)).toBeLessThanOrEqual(LEAD_ROWS);
     expect(splitBody([1, 2, 3, 4].map(l), null).rest).toEqual([]);
   });
-  it('자격 칸에 이미 있는 줄은 되풀이하지 않는다', () => expect(splitBody([l(1), l(2)], `지원 자격: ${l(1)}`).lead).toEqual([l(2)]));
+  it('미리보기는 이름표로 끝나지 않는다', () => {
+    const r = splitBody([l(1), l(2), '짧은 소개 한 줄이에요', '## 시상 내역', l(3), l(4), l(5)], null);
+    expect(isHead(r.lead.at(-1)!)).toBe(false); expect(r.rest[0]).toBe('## 시상 내역');
+  });
+  it('무슨 공고인지(주제) → 혜택 → 자격 순서로 절을 옮기고, 절 안의 순서는 그대로', () => {
+    const r = splitBody(['## 참가 자격', l(1), '## 시상 내역', '대상 300만원', '## 공모 주제', l(2)], null);
+    expect([...r.lead, ...r.rest]).toEqual(['## 공모 주제', l(2), '## 시상 내역', '대상 300만원', '## 참가 자격', l(1)]);
+  });
+  it('법 조항·자격 줄보다 지원 내용과 금액이 먼저', () => {
+    const law = '「물산업 진흥에 관한 법률」 제2조제2호에 따른 물산업을 영위하는 기업', pay = '인증 소요 비용 지원', max = '기업 당 최대 6백만 원';
+    const r = splitBody([l(1), law, pay, max], null);
+    expect([...r.lead, ...r.rest]).toEqual([l(1), max, pay, law]);
+    expect(r.lead).toContain(max);
+  });
+  it('첫 문단이 길면 문장이 끝난 자리에서 나누고 글은 잃지 않는다', () => {
+    const s = Array.from({ length: 8 }, (_, i) => `${i}번째 문장은 서른 글자쯤 되는 길이로 적은 설명입니다.`).join(' ');
+    const r = splitBody([s], null);
+    expect(bodyRows(r.lead)).toBeLessThanOrEqual(LEAD_ROWS); expect([...r.lead, ...r.rest].join(' ')).toBe(s);
+  });
+  it('자격 칸에 이미 있는 줄은 되풀이하지 않고, 비게 된 이름표도 뺀다', () => {
+    expect(splitBody([l(1), l(2)], `지원 자격: ${l(1)}`).lead).toEqual([l(2)]);
+    expect(splitBody(['## 참가 자격', l(1), '## 공모 주제', l(2)], l(1)).lead).toEqual(['## 공모 주제', l(2)]);
+  });
+  it('한글이 없는 글을 가린다', () => { expect(isEnglishBody(['Teams of 3'])).toBe(true); expect(isEnglishBody(['Teams', '팀'])).toBe(false); expect(isEnglishBody([])).toBe(false); });
+});
+describe('깨진 인용 (12/22 r1·r3)', () => {
+  const one = (criteriaQuote: string) => detailBodyBlocks({ quote: null, kit: { criteriaQuote } });
+  it('문장 중간에서 시작하거나 괄호가 깨졌거나 포털 글이 섞인 인용은 싣지 않는다', () => {
+    expect(one('에 미달할 경우 수상작이 없을 수 있음')).toEqual([]);
+    expect(one('포트폴리오 가치 극대화에 없음)')).toEqual([]);
+    expect(one('창의성 30점 본 게시물은 [콘테스트코리아 출처 표기] 시')).toEqual([]);
+    expect(one('1) 창의성 30점 2) 완성도(실현 가능성) 70점')).toHaveLength(1);
+  });
 });
 
 describe('trimPage (SPEC §66)', () => {
@@ -37,5 +72,9 @@ describe('trimPage (SPEC §66)', () => {
     const n = new TextEncoder().encode(page).length;
     expect(trimPage(page, n - 1)).toBe(page.replace('<p class="sub">둘</p>', ''));
     expect(trimPage(page, 30)).toBe('<main><p>끝</p></main>');
+  });
+  it('덜고 남은 끝이 이름표면 이름표도 덜고, 끝의 접기 단추는 남긴다', () => {
+    const p = `<details class="fold body-more"><summary>더 보기</summary><p class="sub">하나</p><h3>유의 사항</h3><p class="sub">둘</p><button>접기</button></details>`;
+    expect(trimPage(p, new TextEncoder().encode(p).length - 1)).toBe(`<details class="fold body-more"><summary>더 보기</summary><p class="sub">하나</p><button>접기</button></details>`);
   });
 });

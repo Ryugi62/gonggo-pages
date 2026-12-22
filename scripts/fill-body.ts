@@ -20,7 +20,7 @@ const again = new Date(Date.parse(`${today}T00:00:00Z`) - RETRY_DAYS * 86_400_00
 const file = (dir: string, url: string) => join('.cache', dir, `${createHash('sha1').update(url).digest('hex')}.html`);
 
 const open = readListings(LISTINGS_PATH).listings.filter((l) => (!l.deadline || isOpen(l, today)) && bodyHost(l.url));
-const have = readBodies();
+const have = process.env.REDO ? new Map() as ReturnType<typeof readBodies> : readBodies(); // REDO=1 옮기는 규칙이 바뀌면 받아 둔 원문으로 전부 다시
 const rows = new Map(open.flatMap((l) => { const r = have.get(l.url); return r && (r.lines.length || r.at > again) ? [[l.url, r] as const] : []; }));
 const stat = { kept: rows.size, cache: 0, fetched: 0, none: 0, fail: 0, left: 0 };
 const put = (url: string, lines: string[] | null) => { rows.set(url, { url, lines: lines ?? [], at: today }); if (!lines) stat.none++; };
