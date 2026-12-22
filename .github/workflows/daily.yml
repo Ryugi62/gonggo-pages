@@ -46,6 +46,8 @@ jobs:
         run: python3 collector/collect.py --out .cache/opps.jsonl
       - name: 자격 칸 채우기(원문, 사이트마다 1초 1건)
         run: BUDGET_S=600 OPPS_PATH=.cache/opps.jsonl node scripts/fill-eligibility.ts
+      - name: 마감 연도 대조(마감이 먼 공고의 원문)
+        run: BUDGET_S=300 OPPS_PATH=.cache/opps.jsonl node scripts/check-deadlines.ts
       # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
       - name: 병합(옛 URL 보존)
         run: KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
@@ -90,7 +92,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/listings.json data/digest-dates.json data/fill.jsonl data/fill-miss.json
+          git add data/listings.json data/digest-dates.json data/fill.jsonl data/fill-miss.json data/deadline-fix.jsonl data/deadline-check.json
           if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
           git commit -m "자료: 매일 공급 회차 $(TZ=Asia/Seoul date +%F) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"

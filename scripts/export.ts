@@ -6,6 +6,8 @@ import { exportPublicListings } from '../src/application/exportPublicListings.ts
 import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { writeListings, readListings } from '../src/adapters/listingWriter.ts';
 import { publishedDates } from '../src/application/publishedDates.ts';
+import { applyDeadlineFix } from '../src/application/deadlineFix.ts';
+import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { applyFill } from '../src/application/applyFill.ts';
 import { mergeListings } from '../src/application/mergeListings.ts';
 import { newOpenSlugs, mergeNewSlugs } from '../src/application/appData.ts';
@@ -23,9 +25,11 @@ const { listings: fresh, stats } = exportPublicListings(rows, today, fill);
 const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listings;
 // SPEC §47 AC-220 — 분류·제목 마감 정합은 데이터 파일에 쓰기 전 한 곳에서(화면·피드·시험이 같은 값을 본다)
 // SPEC §56 — 게시 종료 목록(요청받은 공고)은 옛 목록 보존 규칙보다 먼저 뺀다
+// SPEC §65 — 원 사이트 마감 칸의 연도 오기는 원문에서 확인한 날로(옛 목록·새 목록 둘 다)
+const fixes = readDeadlineFixes('data/deadline-fix.jsonl');
 const TAKEDOWN = 'data/takedown.json';
 const takedown = existsSync(TAKEDOWN) ? JSON.parse(readFileSync(TAKEDOWN, 'utf8')) : [];
-const listings = mergeListings(applyFill(prev, fill), fresh, takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing);
+const listings = mergeListings(applyDeadlineFix(applyFill(prev, fill), fixes), applyDeadlineFix(fresh, fixes), takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing);
 // SPEC §38 — 전 정리 기준일의 날짜 주소(/digest/ 등)를 잃지 않게 기억한다(MERGE=0이어도)
 const DATES = 'data/digest-dates.json';
 const kept: string[] = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : [];

@@ -60,6 +60,20 @@ def parse_wevity(page: str, today: str):
     return list(out.values())
 
 
+WEVITY_TERM = re.compile(r"접수기간\s*(?:\d{4}-\d{2}-\d{2})?\s*~\s*(\d{4}-\d{2}-\d{2})")
+
+
+def wevity_shift(cands, detail_page: str):
+    """목록의 D-n이 하루 전 것으로 남아 있을 때가 있다(12/22: 열린 158건 중 51건이 하루 늦음) — 첫 공고 상세의 접수 마감과 견줘 어긋난 날수(±1일)만큼 모두 옮긴다."""
+    m = WEVITY_TERM.search(_txt(detail_page))
+    if not cands or not cands[0]["due"] or not m:
+        return cands
+    gap = (dt.date.fromisoformat(m.group(1)) - dt.date.fromisoformat(cands[0]["due"])).days
+    if abs(gap) != 1:
+        return cands
+    return [{**c, "due": (dt.date.fromisoformat(c["due"]) + dt.timedelta(days=gap)).isoformat() if c["due"] else None} for c in cands]
+
+
 def parse_linkareer(page: str):
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page or "", re.S)
     if not m:
@@ -155,12 +169,18 @@ def parse_contestkorea(page: str):
     return out
 
 
+def _unstop_due(x):
+    """낼 수 있는 마지막 날 = 참가 신청 마감. 대회 끝나는 날(end_date)이 더 이르면 그날(12/22: 신청이 끝난 대회가 열린 공고로 나옴)"""
+    ends = [str(v)[:10] for v in (x.get("end_date"), (x.get("regnRequirements") or {}).get("end_regn_dt")) if v]
+    return min((v for v in ends if ISO.match(v)), default=None)
+
+
 def parse_unstop(payload, kind="공모"):
     d = (payload or {}).get("data") or {}
     out = []
     for x in d.get("data") or []:
         out.append(cand("unstop", _txt(x.get("title")), "https://unstop.com/" + str(x.get("public_url") or "").lstrip("/"),
-                        due=(x.get("end_date") or "")[:10] or None, kind=kind, host=(x.get("organisation") or {}).get("name")))
+                        due=_unstop_due(x), kind=kind, host=(x.get("organisation") or {}).get("name")))
     return out, int(d.get("last_page") or 1)
 
 
@@ -210,7 +230,14 @@ def _paged(fetch_page, parse, max_pages):
 
 
 def ch_wevity(fetch, today):
-    return _paged(lambda pg: fetch(f"https://www.wevity.com/?c=find&s=1&gub=1&gp={pg}"), lambda p: parse_wevity(p, today), MAX_PAGES["wevity"])
+    got = _paged(lambda pg: fetch(f"https://www.wevity.com/?c=find&s=1&gub=1&gp={pg}"), lambda p: parse_wevity(p, today), MAX_PAGES["wevity"])
+    dated = [c for c in got if c["due"]] + [c for c in got if not c["due"]]
+    if not dated or not dated[0]["due"]:
+        return got
+    try:
+        return wevity_shift(dated, fetch(dated[0]["url"]))
+    except OSError:  # 상세를 못 받으면 목록 값 그대로(뒤 단계 check-deadlines가 다시 본다)
+        return got
 
 
 def ch_linkareer(fetch, today):

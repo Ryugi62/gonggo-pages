@@ -29,6 +29,21 @@ class ParseTest(unittest.TestCase):
         self.assertRegex(first["due"], r"^\d{4}-\d{2}-\d{2}$")
         self.assertTrue(first["host"])
 
+    def test_unstop_due_is_registration_end(self):
+        row = lambda **k: {"data": {"data": [{"title": "T", "public_url": "h/t-1", **k}]}}  # noqa: E731
+        due = lambda **k: collect.parse_unstop(row(**k))[0][0]["due"]  # noqa: E731
+        self.assertEqual(due(end_date="2027-01-08T23:59:40+05:30", regnRequirements={"end_regn_dt": "2026-11-13T23:59:07+05:30"}), "2026-11-13")
+        self.assertEqual(due(end_date="2027-01-08T23:59:40+05:30"), "2027-01-08")
+        self.assertIsNone(due())
+
+    def test_wevity_stale_dday_shift(self):
+        c = [{"url": "u1", "due": "2027-01-08"}, {"url": "u2", "due": "2026-12-24"}, {"url": "u3", "due": None}]
+        page = "<li><span>접수기간</span> 2026-12-10 ~ 2027-01-07 <span>D-16</span></li>"
+        self.assertEqual([x["due"] for x in collect.wevity_shift(c, page)], ["2027-01-07", "2026-12-23", None])
+        self.assertEqual(collect.wevity_shift(c, page.replace("01-07", "01-08")), c)  # 같으면 그대로
+        self.assertEqual(collect.wevity_shift(c, page.replace("01-07", "02-20")), c)  # 하루가 아니면 다른 까닭
+        self.assertEqual(collect.wevity_shift(c, ""), c)
+
     def test_wevity_dday_math(self):
         page = '<li><div class="tit"><a href="?c=find&s=1&gub=1&gbn=view&gp=1&ix=1">가 공모전</a></div><div class="organ">주</div><div class="day">D-3<span class="dday ing">접수중</span></div></li>'
         self.assertEqual(collect.parse_wevity(page, "2026-12-30")[0]["due"], "2027-01-02")

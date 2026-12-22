@@ -1,0 +1,23 @@
+// SPEC §65 — 원문과 대조해 확인한 마감(data/deadline-fix.jsonl)을 자료에 넣고, 다음에 대조할 공고를 고른다. 순수.
+import type { PublicListing } from '../domain/listing.ts';
+import { isOpen, quoteDeadlineTime } from '../domain/freshness.ts';
+
+export interface DeadlineFix { url: string; reported: string; deadline: string; quote: string; checkedAt: string }
+
+/** reported = 고칠 때 원 사이트가 적어 둔 값. 그 값이 아니면(사이트가 고쳤거나 다음 회차에 주소를 다시 씀) 건드리지 않는다 */
+export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<string, DeadlineFix>): PublicListing[] {
+  if (!fixes.size) return listings;
+  return listings.map((l) => {
+    const f = fixes.get(l.url);
+    if (!f || l.deadline !== f.reported) return l;
+    return { ...l, deadline: f.deadline, deadlineTime: quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? l.deadlineTime };
+  });
+}
+
+/** 연도를 한 해 뒤로 잘못 적은 공고는 마감이 멀다 — farDays보다 먼 열린 공고만, 새 공고 먼저. seen = 최근에 대조한 주소 */
+export function deadlineTargets(fresh: PublicListing[], published: PublicListing[], today: string, farDays: number, seen: ReadonlySet<string>): PublicListing[] {
+  const from = new Date(Date.parse(`${today}T00:00:00Z`) + farDays * 86_400_000).toISOString().slice(0, 10);
+  const taken = new Set<string>();
+  const always = (u: string) => /^https?:\/\/(?:www\.)?(?:wevity|unstop)\.com\//.test(u); // 목록에 신청 마감 날짜가 따로 없던 곳은 가까운 마감도 상세와 대조
+  return [...fresh, ...published].filter((l) => !l.rolling && !!l.deadline && (l.deadline >= from || always(l.url)) && isOpen(l, today) && !seen.has(l.url) && !taken.has(l.url) && !!taken.add(l.url));
+}
