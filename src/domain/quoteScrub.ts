@@ -21,3 +21,23 @@ export function scrubQuote(raw: string): string | null {
   if (findInternalJudgement(q).length) return null;
   return q.length >= 2 ? q : null;
 }
+
+// 사이트의 참가 대상 선택지 낱말(씽굿 등) — 인용이 이 낱말뿐이고 「지역 제한·제한 없음」 같은 칸 이름이 끼거나 7개 이상이면 선택지 목록을 통째로 긁은 것(12/22 웹 검수 r1)
+const OPTION = /^(?:어린이|유아|초등학생|중학생|고등학생|청소년|동\s*연령대(?:\s*청소년)?|대학생|대학원생|일반인|직장인|외국인|기업|단체|공무원|군인|제한\s*없음|지역\s*제한|기타|누구나)$/;
+const META = /지역\s*제한|제한\s*없음/;
+/** 자격 인용이 사이트 선택지 목록뿐인가 — 그렇다면 자격 안내가 아니라 빈칸 목록이다 */
+export function isOptionListQuote(q: string): boolean {
+  const parts = q.replace(/동\s+연령대/g, '동연령대').split(/\s*[,，·\/]\s*|\s+/).filter(Boolean).map((x) => x.replace('동연령대', '동 연령대'));
+  const merged: string[] = [];
+  for (const p of parts) { const last = merged[merged.length - 1]; if (last && OPTION.test(`${last} ${p}`) && !OPTION.test(p)) merged[merged.length - 1] = `${last} ${p}`; else merged.push(p); }
+  if (merged.length < 3 || !merged.every((x) => OPTION.test(x))) return false;
+  return merged.some((x) => META.test(x)) || merged.length >= 7;
+}
+
+/** 선택지 목록 인용 정리 — 「제한 없음」이 있으면 그 말만(원문 부분 문자열), 「지역 제한」처럼 어느 지역인지 모르는 조건이 끼면 버린다(null). 목록이 아니면 그대로. */
+export function tidyOptionList(q: string): string | null {
+  if (!isOptionListQuote(q)) return q;
+  if (/지역\s*제한/.test(q)) return null;
+  const m = q.match(/제한\s*없음/);
+  return m ? m[0] : null;
+}

@@ -60,6 +60,9 @@ const NEAR = 120;
 /** 한 문장(또는 긴 문단의 창)이 전면 금지인가 — 「AI … 금지」 꼴: AI 낱말이 금지 낱말 앞 NEAR 안(뒤에 오는 AI는 20자 안만: 「분석 불가 … AI를 활용한 영상 제작」 오판 방지) */
 function isBan(s: string): boolean {
   if (PARTIAL_MARK.test(s)) return false;
+  // 심사에서 빠지는 별도 참여 행사는 출품작 금지 조항이 아니다.
+  // 해당 표현만 지워 같은 문장에 따로 적힌 사용 금지는 계속 판독한다.
+  s = s.replace(/(?:이벤트|행사)로\s*(?:운영|진행)(?:될\s*예정으로|되므로|되어|돼|되며)\s*[,，]?\s*심사\s*(?:대상\s*)?(?:에서\s*)?제외/g, ' ');
   const ais = [...s.matchAll(new RegExp(AI_TOKEN.source, 'gi'))].map((m) => m.index ?? 0);
   return [...s.matchAll(new RegExp(BAN_VERB.source, 'gi'))].some((v) => ais.some((a) => { const d = (v.index ?? 0) - a; return d >= 0 ? d <= NEAR : -d <= 20; }));
 }
@@ -107,11 +110,35 @@ export function sameContest(a: ContestLike, b: ContestLike): boolean {
   const ka = contestKey(a.name, a.organizer), kb = contestKey(b.name, b.organizer);
   // 이름 앞 [머리표]와 주최 표기(해커온/HACK:ON)만 다르고 이름 본문·마감이 같으면 같은 대회(12/08 웹 10회차 r1)
   const body = (n: string) => contestKey(n.replace(/^\s*\[[^\]]*\]\s*/, ''), 'xx')!;
-  if (ka && kb) return ka === kb || (!!a.deadline && a.deadline === b.deadline && body(a.name) === body(b.name));
-  if (!a.deadline || a.deadline !== b.deadline || !a.organizer === !b.organizer) return false;
+  const sameDay = !!a.deadline && a.deadline === b.deadline;
+  if (ka && kb) return ka === kb || (sameDay && (body(a.name) === body(b.name) || nestedName(a, b)));
+  if (!sameDay) return false;
+  if (nestedName(a, b)) return true;
+  if (!a.organizer === !b.organizer) return false;
   const x = squashName(a.name), y = squashName(b.name);
   const dx = x.replace(/\D/g, ''), dy = y.replace(/\D/g, '');
   return dx === dy && dx.length >= 3 && dice(x, y) >= 0.6;
+}
+
+const nameCore = (n: string): string => n.normalize('NFC').replace(/공모전|공모|경진대회|대회|contest|competition/gi, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+const orgCore = (o: string | null | undefined): string => (o ?? '').replace(/\(.*$/, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+/** 같은 마감일 때만 부르는 보조 — 사이트마다 부제를 붙이거나(「(우리 삶 속의 …)」) 앞뒤에 문구를 더하거나 주최를 달리 적은 같은 대회(12/22 웹 검수 r1).
+ *  숫자열(회차·연도)이 같고, 한쪽 핵심(괄호 부제를 뗀 것 포함)이 다른 쪽 핵심에 통째로 들어 있어야 한다 — 같은 주최는 6자, 다른 주최는 8자 이상.
+ *  낱말 하나만 다른 별개 공고(B-Track/D-Track, 일본어/중국어 필사단)는 엮지 않는다. */
+const SUBTITLE = /\([^)]*\)|「[^」]*」|『[^』]*』|<[^>]*>|\[[^\]]*\]/g;
+function nestedName(a: ContestLike, b: ContestLike): boolean {
+  const x = nameCore(a.name), y = nameCore(b.name);
+  if (x.replace(/\D/g, '') !== y.replace(/\D/g, '')) return false;
+  const oa = orgCore(a.organizer), ob = orgCore(b.organizer);
+  const min = oa.length >= 2 && oa === ob ? 6 : 8;
+  const inside = (s: string, l: string) => s.length >= min && l.includes(s);
+  if (inside(x, y) || inside(y, x)) return true;
+  // 부제를 괄호로 감싼 쪽: 괄호 밖 이름과 부제가 둘 다 상대 이름에 있을 때만(어순만 다름). 「[강원]」「(Bihar)」 같은 꼬리표가 다른 별개 공고는 엮지 않는다
+  const reordered = (n: string, other: string) => {
+    const sub = nameCore((n.match(SUBTITLE) ?? []).join(' '));
+    return sub.length >= min && other.includes(sub) && inside(nameCore(n.replace(SUBTITLE, ' ')), other);
+  };
+  return reordered(a.name, y) || reordered(b.name, x);
 }
 
 /** 초안은 AI 사용이 금지된 공고에서만 막는다 — 허용·규정 없음은 만든다(규정 없음에서 막으면 거의 모든 공고가 막힌다). 원문 전문의 금지 문장(kit.aiBanQuote)도 금지로 본다. */

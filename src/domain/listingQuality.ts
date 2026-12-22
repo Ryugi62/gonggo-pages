@@ -5,12 +5,20 @@ import type { PublicListing } from './listing.ts';
 const ACTIVITY = /서포터즈|기자단|홍보단|홍보대사|앰배서더|엠버서더|체험단|멘티\s*모집/i;
 const EVENT = /이벤트|\bEVENT\b|댓글|구독|팔로우|인증|설문/i;
 const CONTEST = /공모|경진|대회|경연|어워드|챌린지|해커톤/;
+// 12/22: 「○○ 모집」인데 내는 작품·오디션이 아닌 것(바로알리미·모니터단·멘토·크루·동아리·기수 모집)은 공모전이 아니다(앱 dataQuality와 같은 규칙)
+const RECRUIT = /모집/;
+const SUBMIT = /콩쿠르|오디션|문학상|가요제|작품|원고|작가|전시|배우|가수|싱어송|공연|신춘문예|올림피아드|퍼레이드|참가자|슈퍼스타/;
+const SCHOLAR = /장학생/;
+// 「공모사업」은 기관이 돈을 받아 하는 사업 이름이지 낼 공모가 아니다(「사랑의 열매 공모사업 … 멘토 모집」, 12/22 웹 검수 r1)
+const PROGRAM = /공모\s*사업/g;
+const SUPPORT = /입주기업|참여기업|사업자/;
 
 /** 공모전 분류에 섞인 대외활동(서포터즈·기자단·이벤트)을 대외활동으로 */
 export function refineCategory(category: Category, name: string): Category {
   if (category !== '공모전') return category;
   if (ACTIVITY.test(name)) return '대외활동';
   if (EVENT.test(name) && !CONTEST.test(name)) return '대외활동';
+  if (RECRUIT.test(name) && !CONTEST.test(name.replace(PROGRAM, '')) && !SUBMIT.test(name)) return SCHOLAR.test(name) ? '장학' : SUPPORT.test(name) ? '지원사업' : '대외활동';
   return category;
 }
 
@@ -55,9 +63,17 @@ export function cleanOrganizer(o: string | null | undefined): string | null {
   return t.length >= 2 ? t : null;
 }
 
-export function refineListing<T extends Pick<PublicListing, 'name' | 'category' | 'deadline'> & { organizer?: string | null }>(l: T): T {
+// 주최 측 참가안내서 v4 p.4 전주 신청 마감. 행사일·시상일과 구분한다.
+// https://file.aichallenge4all.or.kr/attachments/ai-creative/AI_창작대회_참가안내서_v4.pdf
+// 다음 회차에 주소를 재사용하거나 마감이 정정되면 기존 교정을 적용하지 않는다.
+function verifiedDeadline(url:string|undefined, reported:string):string {
+  if (url === 'https://aichallenge4all.or.kr/competitions/ai-creative' && reported === '2026-12-31') return '2026-08-09';
+  return reported;
+}
+
+export function refineListing<T extends Pick<PublicListing, 'name' | 'category' | 'deadline'> & { organizer?: string | null; url?:string }>(l: T): T {
   const category = refineCategory(l.category, l.name);
-  const deadline = l.deadline ? titleDeadline(l.name, l.deadline) : l.deadline;
+  const deadline = l.deadline ? titleDeadline(l.name, verifiedDeadline(l.url, l.deadline)) : l.deadline;
   const organizer = 'organizer' in l ? cleanOrganizer(l.organizer) : l.organizer;
   return category === l.category && deadline === l.deadline && organizer === l.organizer ? l : { ...l, category, deadline, organizer };
 }
