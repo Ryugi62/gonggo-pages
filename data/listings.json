@@ -26,6 +26,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "wedle-magazine-3-627f45da",
+   "name": "\"아니 대체, 왜들 그래?\" 🤔 세상의 별별 유행을 파헤치는 웹매거진 [WEDLE MAGAZINE] 3기 신입 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-09-23",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/88126",
+   "organizer": "WEDLE MAGAZINE",
+   "prize": null,
+   "eligibilityQuote": "모집 대상: 서울 및 수도권 활동 가능 대학생 / 휴학생 모집 기간: 9월 9일 ~ 9월 23일 밤 23:59까지 🔗 지원 링크 & 문의",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-sdgs-b376c7b5",
    "name": "2026 수서청소년센터 SDGs체험활동 [생태탐사대] 보조지도자 모집",
    "category": "대외활동",
@@ -48,6 +75,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "1-e1d22eff",
+   "name": "에이옵 서포터즈 1기",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-10-19",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/355115",
+   "organizer": "주식회사 한야",
+   "prize": null,
+   "eligibilityQuote": "🎀 지원 자격 • 평소 스킨케어와 코스메틱에 관심이 많으신 분 • 신제품을 빠르게 경험하고 솔직한 후기를 나누는 걸 좋아하시는 분",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -91,6 +142,31 @@
    "tags": [
     "누구나"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "cia-29276ada",
+   "name": "CIA 영어캠프 인솔자 최종 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-10-23",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/356926",
+   "organizer": "(주)씨아이에이열린교육",
+   "prize": null,
+   "eligibilityQuote": "해외 체류에 결격 사유 없는 분 캠프 기간 동안 책임감 있게 참여 가능한 분",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -240,6 +316,43 @@
      "kind": "ELIGIBILITY",
      "quote": "대상 : 경북 내 창업을 희망하는 자 , 총 15 명 - 강사 : 권지현 대표 ( ㈜ 보니비 ) - 내용 : 화장품 제조 과정 이해 및 피부 진단 후 맞춤형 화장품 ( 수분크림 , 스킨 ) 제작 실습…",
      "source": "https://linkareer.com/activity/355635"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ai-f9571b57",
+   "name": "[청년 콘텐츠 공모전] 《인간인 줄 알았는데, AI였습니다.》",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-10-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/355997",
+   "organizer": "루프웍스",
+   "prize": "시상규모 80만원",
+   "eligibilityQuote": "■ 모집 대상 | 만 19~29세 서울/경기 청년 누구나 ■ 모집 기간 | ~2026. 10. 31 ■ 참여 방법 | https://forms.gle/Ra7cUK3icEbMeEp56",
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": 19,
+    "maxAge": 29,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "모집 대상 만 19~29세 서울/경기 청년 누구나 · 모집 기간 ~2026. 10. 31",
+     "source": "https://linkareer.com/activity/355997"
+    },
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "■ 모집 대상 | 만 19~29세 서울/경기 청년 누구나",
+     "source": "https://linkareer.com/activity/355997"
     }
    ],
    "aiUse": "UNSTATED"
@@ -47093,6 +47206,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1-bhc-1-bhc-817df3f7",
+   "name": "1등 경품이 무려 bhc 치킨 1년 이용권! ㅣ bhc 뚝닭댄스챌린지",
+   "category": "공모전",
+   "kind": "대회",
+   "deadline": "2026-11-30",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/363049",
+   "organizer": "bhc",
+   "prize": null,
+   "eligibilityQuote": "■ 참가 대상 인스타그램 공개 계정을 가진 누구나 ■ 참여 기간",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-945427c5",
    "name": "1시간대컷 캠페인 영상 공모전",
    "category": "공모전",
@@ -63900,6 +64040,40 @@
     "open": true
    },
    "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-adb21fe1",
+   "name": "사랑의 열매 공모사업 '마음한켠' 또토링 멘토 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/361016",
+   "organizer": "월곡청소년센터",
+   "prize": null,
+   "eligibilityQuote": "❥ 모집 대상 : 20 ~24세 후기 청소년 중 청소년학, 아동학, 심리학, 사회복지학 등 관련학과 학부 재학생 (25명) ❥ 활동 혜택 : 전문 멘토 교육 제공, 1회기 당 20,000원 활동비 지급, 활동증명서 발급, 우수 멘토 시상 ❥ 모집 기간 : 2026년 10월 30일 ~ 11월 25일",
+   "tags": [
+    "대학생",
+    "청년"
+   ],
+   "constraints": {
+    "minAge": 20,
+    "maxAge": 24,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "❥ 모집 대상 : 20 ~24세 후기 청소년 중 청소년학, 아동학, 심리학, 사회복지학 등 관련학과 학부 재학생 (25명) ❥ 활동 혜택 : 전문 멘토 교육 제공, 1회기 당 20,000원 활동비 지급, 활동증명서 발급, 우수 멘토 시상 ❥ 모집 기간 : 2026년 10월 30일 ~ 11월 25일…",
+     "source": "https://linkareer.com/activity/361016"
+    }
+   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -95810,39 +95984,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-14-977b60c0",
-   "name": "2026년 제14회 한옥 디자인 국제 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-24",
-   "deadlineTime": "00:00",
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112097",
-   "organizer": "(사)한옥건축학회",
-   "prize": null,
-   "eligibilityQuote": "● 참가 자격 - 계획부문 학생부 : 2년제 대학 이상 건축·실내건축·디자인 관련학과 재학생 및 대학원생 (휴학생 포함) - 계획부문 일반부 : 일반인, 신인 디자이너, 건축 설계·시공 사업장 대표 및 임직원",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "● 참가 자격 - 계획부문 학생부 : 2년제 대학 이상 건축·실내건축·디자인 관련학과 재학생 및 대학원생 (휴학생 포함) - 계획부문 일반부 : 일반인, 신인 디자이너, 건축 설계·시공 사업장 대표 및 임직원…",
-     "source": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112097"
-    }
-   ],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-271f1a87",
    "name": "2027 공익·인권 모의재판 경연대회",
    "category": "공모전",
@@ -102248,33 +102389,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "wedle-magazine-3-627f45da",
-   "name": "\"아니 대체, 왜들 그래?\" 🤔 세상의 별별 유행을 파헤치는 웹매거진 [WEDLE MAGAZINE] 3기 신입 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/88126",
-   "organizer": "WEDLE MAGAZINE",
-   "prize": null,
-   "eligibilityQuote": "모집 대상: 서울 및 수도권 활동 가능 대학생 / 휴학생 모집 기간: 9월 9일 ~ 9월 23일 밤 23:59까지 🔗 지원 링크 & 문의",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-62f551f9",
    "name": "[강원] 2027년 마을기업 모집 공고",
    "category": "지원사업",
@@ -102703,6 +102817,39 @@
     "open": false
    },
    "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-14-977b60c0",
+   "name": "2026년 제14회 한옥 디자인 국제 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-28",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112097",
+   "organizer": "(사)한옥건축학회",
+   "prize": null,
+   "eligibilityQuote": "● 참가 자격 - 계획부문 학생부 : 2년제 대학 이상 건축·실내건축·디자인 관련학과 재학생 및 대학원생 (휴학생 포함) - 계획부문 일반부 : 일반인, 신인 디자이너, 건축 설계·시공 사업장 대표 및 임직원",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "● 참가 자격 - 계획부문 학생부 : 2년제 대학 이상 건축·실내건축·디자인 관련학과 재학생 및 대학원생 (휴학생 포함) - 계획부문 일반부 : 일반인, 신인 디자이너, 건축 설계·시공 사업장 대표 및 임직원…",
+     "source": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112097"
+    }
+   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -113366,6 +113513,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-a61876d2",
+   "name": "닭도리탕은 도리당 연말 콘텐츠 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112600",
+   "organizer": "주식회사 도리당",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-f0415716",
    "name": "닭도리탕은 도리당, 사진리뷰 공모전",
    "category": "공모전",
@@ -114903,6 +115074,58 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-84fd5de3",
+   "name": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/368364",
+   "organizer": "인사혁신처",
+   "prize": null,
+   "eligibilityQuote": "국민 누구나",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-8c5efd44",
+   "name": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113373",
+   "organizer": "인사혁신처",
+   "prize": null,
+   "eligibilityQuote": "국민 누구나",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -120517,30 +120740,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-a61876d2",
-   "name": "닭도리탕은 도리당 연말 콘텐츠 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-01",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112600",
-   "organizer": "주식회사 도리당",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "14-836233d6",
    "name": "듀얼소닉 뷰티에디터 14기 모집",
    "category": "대외활동",
@@ -123933,30 +124132,6 @@
    "organizer": "온기우편함",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "1-e1d22eff",
-   "name": "에이옵 서포터즈 1기",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-04",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/355115",
-   "organizer": "주식회사 한야",
-   "prize": null,
-   "eligibilityQuote": "🎀 지원 자격 • 평소 스킨케어와 코스메틱에 관심이 많으신 분 • 신제품을 빠르게 경험하고 솔직한 후기를 나누는 걸 좋아하시는 분",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -129247,6 +129422,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "pm-ai-bdai-10-d8cd51b7",
+   "name": "PM, 마케팅, 영업, 인사, 교육, 데이터 등 '실무경험'이 필요한 사람 주목! AI·빅데이터 학회 BDAI 10기 운영진 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-08",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113802",
+   "organizer": "BDAI",
+   "prize": null,
+   "eligibilityQuote": "'서울권에서 주요 행사 시 활동이 가능한' 전국의 모든 대학생 (재학, 휴학, 졸업생 포함)",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "the-pok-mon-company-ptcg-ai-battle-challenge-pla-7d8e53f7",
    "name": "The Pokémon Company - PTCG AI Battle Challenge Playground",
    "category": "공모전",
@@ -129365,33 +129567,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "pm-ai-bdai-10-d8cd51b7",
-   "name": "PM, 마케팅, 영업, 인사, 교육, 데이터 등 '실무경험'이 필요한 사람 주목! AI·빅데이터 학회 BDAI 10기 운영진 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-09",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113802",
-   "organizer": "BDAI",
-   "prize": null,
-   "eligibilityQuote": "'서울권에서 주요 행사 시 활동이 가능한' 전국의 모든 대학생 (재학, 휴학, 졸업생 포함)",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -129571,43 +129746,6 @@
     "open": false
    },
    "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ai-f9571b57",
-   "name": "[청년 콘텐츠 공모전] 《인간인 줄 알았는데, AI였습니다.》",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/355997",
-   "organizer": "루프웍스",
-   "prize": "시상규모 80만원",
-   "eligibilityQuote": "■ 모집 대상 | 만 19~29세 서울/경기 청년 누구나 ■ 모집 기간 | ~2026. 10. 31 ■ 참여 방법 | https://forms.gle/Ra7cUK3icEbMeEp56",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": 19,
-    "maxAge": 29,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "모집 대상 만 19~29세 서울/경기 청년 누구나 · 모집 기간 ~2026. 10. 31",
-     "source": "https://linkareer.com/activity/355997"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "■ 모집 대상 | 만 19~29세 서울/경기 청년 누구나",
-     "source": "https://linkareer.com/activity/355997"
-    }
-   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -132595,31 +132733,6 @@
     "region": null,
     "business": null,
     "open": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "cia-29276ada",
-   "name": "CIA 영어캠프 인솔자 최종 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-12",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356926",
-   "organizer": "(주)씨아이에이열린교육",
-   "prize": null,
-   "eligibilityQuote": "해외 체류에 결격 사유 없는 분 캠프 기간 동안 책임감 있게 참여 가능한 분",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -141058,6 +141171,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "koai-2027-38c3084d",
+   "name": "한국인공지능올림피아드 (KOAI) 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113584",
+   "organizer": "한국정보기술진흥원",
+   "prize": null,
+   "eligibilityQuote": "중학생, 고등학생, 동 연령대 청소년, 기타",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "bid-build-e-summit-2027-d9326986",
    "name": "Bid & Build – E-Summit 2027",
    "category": "공모전",
@@ -142428,37 +142565,29 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-adb21fe1",
-   "name": "사랑의 열매 공모사업 '마음한켠' 또토링 멘토 모집",
+   "slug": "g-3aee8b72",
+   "name": "안양시청소년재단 만안청소년수련관 대학생서포터즈 모집",
    "category": "대외활동",
-   "kind": "기타",
+   "kind": "공모",
    "deadline": "2027-01-28",
    "deadlineTime": null,
    "rolling": false,
-   "url": "https://linkareer.com/activity/361016",
-   "organizer": "월곡청소년센터",
+   "url": "https://www.all-con.co.kr/view/contest/546241",
+   "organizer": "안양시청소년재단 만안청",
    "prize": null,
-   "eligibilityQuote": "❥ 모집 대상 : 20 ~24세 후기 청소년 중 청소년학, 아동학, 심리학, 사회복지학 등 관련학과 학부 재학생 (25명) ❥ 활동 혜택 : 전문 멘토 교육 제공, 1회기 당 20,000원 활동비 지급, 활동증명서 발급, 우수 멘토 시상 ❥ 모집 기간 : 2026년 10월 30일 ~ 11월 25일",
+   "eligibilityQuote": null,
    "tags": [
-    "대학생",
-    "청년"
+    "대학생"
    ],
    "constraints": {
-    "minAge": 20,
-    "maxAge": 24,
+    "minAge": null,
+    "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false,
-    "unsure": true
+    "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "❥ 모집 대상 : 20 ~24세 후기 청소년 중 청소년학, 아동학, 심리학, 사회복지학 등 관련학과 학부 재학생 (25명) ❥ 활동 혜택 : 전문 멘토 교육 제공, 1회기 당 20,000원 활동비 지급, 활동증명서 발급, 우수 멘토 시상 ❥ 모집 기간 : 2026년 10월 30일 ~ 11월 25일…",
-     "source": "https://linkareer.com/activity/361016"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -142788,32 +142917,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-3aee8b72",
-   "name": "안양시청소년재단 만안청소년수련관 대학생서포터즈 모집",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-29",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/546241",
-   "organizer": "안양시청소년재단 만안청",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -144916,58 +145019,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-84fd5de3",
-   "name": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/368364",
-   "organizer": "인사혁신처",
-   "prize": null,
-   "eligibilityQuote": "국민 누구나",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-8c5efd44",
-   "name": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-31",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113373",
-   "organizer": "인사혁신처",
-   "prize": null,
-   "eligibilityQuote": "국민 누구나",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -147430,33 +147481,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "1-bhc-1-bhc-817df3f7",
-   "name": "1등 경품이 무려 bhc 치킨 1년 이용권! ㅣ bhc 뚝닭댄스챌린지",
-   "category": "공모전",
-   "kind": "대회",
-   "deadline": "2027-02-06",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/363049",
-   "organizer": "bhc",
-   "prize": null,
-   "eligibilityQuote": "■ 참가 대상 인스타그램 공개 계정을 가진 누구나 ■ 참여 기간",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -150582,6 +150606,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-3148914b",
+   "name": "뽀짝런 겨울방학 갓생러닝",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/91831",
+   "organizer": "뽀짝런",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "3-75801d80",
    "name": "제3회 컴투스 글로벌 게임개발 공모전",
    "category": "공모전",
@@ -152226,30 +152274,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-3148914b",
-   "name": "뽀짝런 겨울방학 갓생러닝",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/91831",
-   "organizer": "뽀짝런",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "20-830c3829",
    "name": "서울·수도권 20대 라떼아트 취미 동아리 라떼할래? 신규 멤버 모집",
    "category": "대외활동",
@@ -152416,34 +152440,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ai-be77f00e",
-   "name": "패스트캠퍼스 기업교육 대기업 AI 교육 현장 실습코치·운영조교 모집",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-02-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/546279",
-   "organizer": "데이원컴퍼니",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -154594,6 +154590,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ai-be77f00e",
+   "name": "패스트캠퍼스 기업교육 대기업 AI 교육 현장 실습코치·운영조교 모집",
+   "category": "대외활동",
+   "kind": "공모",
+   "deadline": "2027-03-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546279",
+   "organizer": "데이원컴퍼니",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-2027-c1220625",
    "name": "프렌드림 2026~2027년 동계 및 연중수시 해외봉사 지원자 모집",
    "category": "대외활동",
@@ -156411,30 +156435,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "koai-2027-38c3084d",
-   "name": "한국인공지능올림피아드 (KOAI) 2027",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-12-24",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113584",
-   "organizer": "한국정보기술진흥원",
-   "prize": null,
-   "eligibilityQuote": "중학생, 고등학생, 동 연령대 청소년, 기타",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
