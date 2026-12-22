@@ -64,7 +64,7 @@ const ROW_CHARS = 23; // 폭 350 ÷ 글자 15
 const rowsOf = (l: string): number => Math.max(1, Math.ceil([...bodyText(l)].reduce((n, c) => n + (/[ㄱ-힣一-龥]/.test(c) ? 1 : /\s/.test(c) ? 0.3 : 0.55), 0) / ROW_CHARS));
 export const bodyRows = (lines: readonly string[]): number => lines.reduce((n, l) => n + rowsOf(l), 0);
 
-const TOPIC = /주제|개요|소개|배경|목적|내용|분야|부문|미션|장르|프로그램|활동$|overview|about|theme|track|problem|description|how it works/i;
+const TOPIC = /주제|개요|소개|배경|목적|내용|분야|부문|미션|장르|프로그램|활동$|overview|about|theme|track|problem|description|challenge|how it works/i;
 const BENEFIT = /혜택|시상|상금|특전|지원내용|지원규모|prize|award|reward|perk|benefit/i;
 const LEGAL = /「[^」]*(?:법률?|조례|시행령|규정)」|제\d+조|결격|제한받지/;
 const WHO = /(?:기업|업체|자|사람|단체|법인|청년|학생)(?:으?로서|이며|만\s*신청)|소재한|영위하는/;

@@ -38,6 +38,10 @@ describe('splitBody (SPEC §66)', () => {
     const r = splitBody(['## 참가 자격', l(1), '## 시상 내역', '대상 300만원', '## 공모 주제', l(2)], null);
     expect([...r.lead, ...r.rest]).toEqual(['## 공모 주제', l(2), '## 시상 내역', '대상 300만원', '## 참가 자격', l(1)]);
   });
+  it('영어 공고도 무슨 대회인지(The Challenge)가 상금보다 먼저', () => {
+    const r = splitBody(['## The Prize', l(1), '## The Challenge', l(2)], null);
+    expect(r.lead[0]).toBe('## The Challenge');
+  });
   it('법 조항·자격 줄보다 지원 내용과 금액이 먼저', () => {
     const law = '「물산업 진흥에 관한 법률」 제2조제2호에 따른 물산업을 영위하는 기업', pay = '인증 소요 비용 지원', max = '기업 당 최대 6백만 원';
     const r = splitBody([l(1), law, pay, max], null);
