@@ -38,7 +38,8 @@ async function boot(opts = {}) {
   base = `http://127.0.0.1:${srv.address().port}`;
 }
 const stop = () => new Promise((r) => srv.close(r));
-const get = async (q, headers = {}) => { const r = await fetch(`${base}/api/team/draft?${q}`, { headers }); const t = await r.text(); return { status: r.status, json: JSON.parse(t), text: t, headers: r.headers }; };
+// 누르기 — 새로 만드는 길은 POST make 하나(12/23). 화면이 여는 GET은 draftQuota.test.mjs
+const get = async (q, headers = {}) => { const p = new URLSearchParams(q); const r = await fetch(`${base}/api/team/draft`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ slug: p.get('s') ?? undefined, full: p.get('full') === '1', make: true }) }); const t = await r.text(); return { status: r.status, json: JSON.parse(t), text: t, headers: r.headers }; };
 
 describe('초안 경로', () => {
   beforeEach(async () => { if (srv) await stop().catch(() => {}); await boot(); });
@@ -122,7 +123,7 @@ describe('초안 경로', () => {
   });
 
   it('POST {slug, full}도 같은 응답', async () => {
-    const r = await fetch(`${base}/api/team/draft`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: 'a-1' }) });
+    const r = await fetch(`${base}/api/team/draft`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: 'a-1', make: true }) });
     const j = await r.json();
     assert.equal(r.status, 200); assert.equal(j.ok, true);
   });

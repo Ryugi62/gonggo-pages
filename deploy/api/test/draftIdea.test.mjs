@@ -36,7 +36,7 @@ it('아이디어 초안: 프롬프트에 아이디어·제출물 원문이 들�
 });
 
 it('아이디어 없는 초안과 캐시가 섞이지 않는다(공고 캐시 파일 + 아이디어 캐시 파일 따로)', async () => {
-  const plain = await post('/draft', { slug: 'a-1', full: true });
+  const plain = await post('/draft', { slug: 'a-1', full: true, make: true });
   assert.equal(plain.status, 200);
   assert.doesNotMatch(prompts.at(-1), /지원자 아이디어/);
   const files = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'team.json');

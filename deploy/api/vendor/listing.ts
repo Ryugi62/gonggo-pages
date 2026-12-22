@@ -13,6 +13,10 @@ export interface Constraints {
   region: string | null;
   business: BusinessStatus[] | null;
   open: boolean;
+  /** 원문 자격을 다 읽었는지 확신할 수 없음 — 「맞음」이라 하지 않는다(안 맞는 것은 그대로 안 맞음) */
+  unsure?: boolean;
+  /** 그 나라에 있는 사람만 받는 공고의 나라(한국어). 없으면 없음 */
+  abroad?: string | null;
 }
 
 export interface ClauseQuote {

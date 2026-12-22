@@ -38,13 +38,19 @@ export const LLM_TIMEOUT_MS = 25_000;
 export const RPM = 10;
 /** 하루 새 생성 상한 — 열린 공고 약 700건 × 1회(캐시)가 정상 총량이라, 데우기 + 자연 유입을 덮되 폭주(1건 약 0.001달러 기준 하루 약 0.4달러)를 끊는다 */
 export const DAILY_CAP = 400;
+/** 한 사람이 하루에 새로 만드는 초안 — 이미 만들어진 초안을 보는 것은 세지 않는다(사용자 12/23: 전부 무료, 초안만 사람별 하루 한도) */
+export const PERSON_CAP = 3;
+/** 한 주소(IP)가 하루에 새로 만드는 초안 — 학교·통신사는 여러 사람이 한 주소를 쓰므로 사람 한도의 10배, 기기 이름을 바꿔 가며 부르는 것만 막는다 */
+export const IP_CAP = 30;
+/** 데우기 도구(warm-draft)가 하루에 쓰는 최대 — 나머지는 늘 사람 몫 */
+export const WARM_CAP = 150;
 /** 위반·오류 직후 같은 공고를 다시 부르는 비용 폭주 방지(캐시는 안 함, 호출만 쉰다) */
 export const FAIL_COOLDOWN_MS = 60_000;
 
 const fallback = (reason, status = 200, extra = {}) => ({ status, json: { fallback: 'frame', reason, ...extra } });
 const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, dailyCap = DAILY_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
+export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
   mkdirSync(cacheDir, { recursive: true });
   const chain = model ? [model, ...MODEL_CHAIN.filter((m) => m !== model)] : MODEL_CHAIN;
   const skipUntil = new Map();  // 모델 → 이 시각까지 건너뜀
@@ -54,7 +60,11 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     ? fallback(reason, 200, { retryAfterMs: Math.max(0, Math.ceil(remaining)) })
     : fallback(reason);
   const failedAt = new Map();   // slug → { at, reason }
-  const day = { key: '', n: 0 };
+  // 오늘 쓴 횟수 — 다시 켜도 잊지 않게 파일에 둔다. 사람·주소는 그날만 쓰는 해시로만 남긴다
+  const dayFile = join(cacheDir, '_day.json');
+  let day = { key: '', n: 0, warm: 0, who: {} };
+  try { const d = JSON.parse(readFileSync(dayFile, 'utf8')); if (typeof d?.key === 'string' && Number.isInteger(d.n) && Number.isInteger(d.warm) && d.who && typeof d.who === 'object') day = d; } catch { /* 처음이거나 깨졌으면 0부터 */ }
+  const saveDay = () => { const tmp = `${dayFile}.tmp`; writeFileSync(tmp, JSON.stringify(day)); renameSync(tmp, dayFile); };
 
   const cacheFile = (slug) => join(cacheDir, `${slug}.json`);
   const readCache = (slug) => { try { return JSON.parse(readFileSync(cacheFile(slug), 'utf8')); } catch { return null; } };
@@ -73,11 +83,22 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     return false;
   }
 
-  function takeDaily() {
+  /** 새 초안 하나를 만들 자리를 잡는다 — { stop: 까닭 } 또는 { undo }(못 만들면 사람 횟수를 돌려준다. 전체 횟수는 모델을 이미 불렀으므로 그대로) */
+  function takeDaily({ ip, who, warm }) {
     const k = kstDay(now());
-    if (day.key !== k) { day.key = k; day.n = 0; }
-    if (day.n >= dailyCap) return false;
-    day.n += 1; return true;
+    if (day.key !== k) day = { key: k, n: 0, warm: 0, who: {} };
+    const mark = (s) => createHash('sha256').update(`${k}|${s}`).digest('hex').slice(0, 16);
+    const person = mark(/^[0-9a-f-]{36}$/.test(who ?? '') ? `who:${who}` : `ip-only:${ip}`), addr = mark(`ip:${ip}`);
+    if (day.n >= dailyCap) return { stop: 'daily_cap' };
+    if (warm) {
+      if (day.warm >= warmCap) return { stop: 'warm_cap' };
+      day.warm += 1;
+    } else {
+      if ((day.who[person] ?? 0) >= personCap || (day.who[addr] ?? 0) >= ipCap) return { stop: 'person_cap' };
+      for (const x of [person, addr]) day.who[x] = (day.who[x] ?? 0) + 1;
+    }
+    day.n += 1; saveDay();
+    return { undo: () => { if (warm || day.key !== k) return; for (const x of [person, addr]) day.who[x] -= 1; saveDay(); } };
   }
 
   /** 모델 하나에 1회 — { text } | { next: true }(다음 모델로) | { stop: true }(요청 자체 문제, 넘기지 않음) */
@@ -149,7 +170,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
 
   const okBody = (slug, sections, full, usedModel) => ({ status: 200, json: { ok: true, slug, preview: draftPreview({ sections }), headings: sections.map((s) => s.heading), ...(usedModel ? { model: usedModel } : {}), ...(full ? { sections } : {}) } });
 
-  async function handle({ slug, ip = 'unknown', full = false, idea: rawIdea = '', crawler = false }) {
+  async function handle({ slug, ip = 'unknown', full = false, idea: rawIdea = '', crawler = false, make = true, who = '', warm = false }) {
     if (typeof slug !== 'string' || !/^[a-z0-9-]{1,60}$/.test(slug)) return fallback('unknown_slug', slug === undefined || slug === '' ? 400 : 404);
     // §65 지원자 아이디어(선택) — 검사(300자·연락처·링크 0) 실패면 LLM 0으로 400. 캐시 키 = 공고 + 아이디어 해시(공통 초안 캐시와 섞이지 않는다)
     const idea = typeof rawIdea === 'string' ? rawIdea.trim() : '';
@@ -172,15 +193,18 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
       const parsed = parseDraft(cached.sections.map(s => `## ${s.heading}\n${s.body}`).join('\n'), frame);
       if (parsed.ok && !draftViolations(parsed, e.l).length) return okBody(slug, parsed.sections, full, cached.model);
     }
+    // 화면이 열리기만 한 요청은 저장된 초안까지만 — 이름을 숨긴 로봇이 화면을 한 장씩 열어 하루 몫을 17분 만에 다 썼다(12/23). 새로 만들기는 사람이 누를 때만
+    const f = failedAt.get(key), resting = f && now() - f.at < failCooldownMs;
+    if (!make) return inflight.has(key) ? fallback('warming') : resting ? failedDraft(f.reason, failCooldownMs - (now() - f.at)) : fallback('not_made');   // 만드는 중이면 화면이 잠시 뒤 다시 묻는다
     // 크롤러는 저장된 초안까지만 — 새로 만들면 Gemini와 T3 크레딧이 나간다(12/22 초안 요청의 78%가 봇)
     if (crawler) return fallback('crawler');
-    const f = failedAt.get(key);
-    if (f && now() - f.at < failCooldownMs) return failedDraft(f.reason, failCooldownMs - (now() - f.at));
+    if (resting) return failedDraft(f.reason, failCooldownMs - (now() - f.at));
     if (!apiKey) return fallback('llm_error');
     let job = inflight.get(key);
     if (!job) {
-      if (!takeDaily()) return fallback('daily_cap');
-      job = generate(key, e, frame, prompt, inputHash).then((r) => { if (r.fail) failedAt.set(key, { at: now(), reason: r.fail }); return r; }).finally(() => inflight.delete(key));
+      const seat = takeDaily({ ip, who, warm });
+      if (seat.stop) return fallback(seat.stop);
+      job = generate(key, e, frame, prompt, inputHash).then((r) => { if (r.fail) { failedAt.set(key, { at: now(), reason: r.fail }); seat.undo(); } return r; }).finally(() => inflight.delete(key));
       inflight.set(key, job);
     }
     let timer;
