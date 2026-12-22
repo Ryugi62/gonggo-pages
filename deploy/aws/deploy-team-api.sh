@@ -24,6 +24,7 @@ docker run -d --name gonggo-team --network edge --restart unless-stopped \
   --memory 96m --cpus 0.25 \
   --env-file $R/team-secrets.env \
   -v $R/team-data:/data \
+  -v $R/site:/site:ro -e LIVE_DATA=/site/app-data \
   gonggo-team >/dev/null
 ok=0
 for i in $(seq 1 10); do

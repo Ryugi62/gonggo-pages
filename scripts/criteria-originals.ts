@@ -34,3 +34,12 @@ export function extendKitFromOriginals<T extends WithKit>(listings: T[], read: (
   });
   return { listings: out, count, slugs };
 }
+
+/** 원문 파일이 없는 곳(매일 회차)에서도 전에 길게 읽어 둔 평가 인용을 쓴다 — 잘린 앞부분이 그대로 이어질 때만(§66) */
+export function keepLongerQuotes<T extends WithKit & { slug?: string }>(listings: T[], prev: Record<string, string | null | undefined>): T[] {
+  return listings.map((l) => {
+    const q = l.kit?.criteriaQuote, old = prev[l.slug ?? ''];
+    if (!q || !old || !/…\s*$/.test(q) || !old.startsWith(q.replace(/…\s*$/, '').trimEnd())) return l;
+    return { ...l, kit: { ...l.kit!, criteriaQuote: old } };
+  });
+}

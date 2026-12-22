@@ -4,7 +4,7 @@
   "description": "공고콕 — 공고 자격·마감·상금 정리 정적 사이트",
   "scripts": {
     "export": "node scripts/export.ts && node scripts/export-prep.ts",
-    "build": "rm -rf dist && astro build && node scripts/postbuild.ts && node scripts/app-data.ts",
+    "build": "rm -rf dist && astro build && node scripts/postbuild.ts && node scripts/app-data.ts && (DRAFT_OUT=dist/app-data node scripts/export-draft-input.ts || (echo '::warning::팀·초안 목록을 새로 못 만들어 앞 목록을 실어요' && cp deploy/api/data/draft-input.json deploy/api/data/team-catalog.json dist/app-data/))",
     "dev": "astro dev --host 127.0.0.1",
     "preview": "astro preview --host 127.0.0.1",
     "test": "vitest run tests/*.test.ts",

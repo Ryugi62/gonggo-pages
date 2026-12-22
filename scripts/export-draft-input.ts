@@ -1,6 +1,6 @@
 // AI 초안 입력 — 빌드 때 열린 공고 → 서버가 slug만 받고도 프롬프트를 만들 재료(deploy/api/data/draft-input.json). 런타임 스크래핑 없음.
 // 칸은 draftPrompt·draftViolations·parseDraft가 읽는 것만(이름·주최·자격·평가문장·kit 인용·aiUse + 평가항목·목적). 금지 공고는 aiUse만(서버가 생성 0으로 거절).
-import { writeFileSync, mkdirSync, statSync } from 'node:fs';
+import { existsSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { buildPrepFrame, draftAllowed, draftGate } from '@gonggokok/core';
 import { buildPool } from '../src/application/startFlow.ts';
 import { attachKit } from '../src/application/frameBoard.ts';
@@ -12,11 +12,15 @@ const prep = JSON.parse(readFileSync('data/prep.json', 'utf8'));
 const today = buildDay();
 const allListings = readListings(LISTINGS_PATH).listings;
 import { findForbidden } from '../src/domain/privacy.ts';
-import { extendKitFromOriginals } from './criteria-originals.ts';
+import { extendKitFromOriginals, keepLongerQuotes } from './criteria-originals.ts';
+
+const BASE = 'deploy/api/data';
+const OUT = process.env.DRAFT_OUT ?? BASE; // 빌드는 dist/app-data로 — 팀·초안 서버가 사이트와 같은 날 자료를 읽는다(§66)
 
 // 잘린 평가 인용(kit.json은 ≤300자 …)은 이미 가진 원문(.cache/orig)으로 다시 읽는다 — 서버 입력에만 쓰고 kit.json은 그대로
 const ext = extendKitFromOriginals(attachKit(buildPool(allListings, prep as never, today), kit as never));
-const pool = ext.listings;
+const before = existsSync(`${BASE}/draft-input.json`) ? JSON.parse(readFileSync(`${BASE}/draft-input.json`, 'utf8')) as Record<string, { l?: { kit?: { criteriaQuote?: string | null } | null } }> : {};
+const pool = keepLongerQuotes(ext.listings, Object.fromEntries(Object.entries(before).map(([k, v]) => [k, v.l?.kit?.criteriaQuote])));
 const out: Record<string, unknown> = {};
 let usable = 0, forbidden = 0, notWriting = 0;
 for (const l of pool) {
@@ -40,7 +44,7 @@ for (const l of pool) {
 const text = JSON.stringify(out);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }
-mkdirSync('deploy/api/data', { recursive: true });
+mkdirSync(OUT, { recursive: true });
 // API 컨테이너에는 정적 사이트 dist가 없다. 같은 공개 공고만 배포 자료에 넣는다.
 const live = new Map(allListings.map(l=>[l.slug,l]));
 const team = Object.keys(out).map(slug=>{
@@ -49,6 +53,6 @@ const team = Object.keys(out).map(slug=>{
 });
 const publicInfo = JSON.stringify(team);
 if (findForbidden(publicInfo).length) throw Error('모집 공고에 공개 금지 정보가 있습니다');
-writeFileSync('deploy/api/data/team-catalog.json',publicInfo+'\n');
-writeFileSync('deploy/api/data/draft-input.json', text + '\n');
-console.log(`draft-input: ${pool.length}건 · 원문 재판독 ${ext.count}건 · 초안 가능 ${usable} · 준비 틀만(급부 지원 not_writing) ${notWriting} · AI 금지 ${forbidden} · ${(statSync('deploy/api/data/draft-input.json').size / 1024).toFixed(0)}KB`);
+writeFileSync(`${OUT}/team-catalog.json`,publicInfo+'\n');
+writeFileSync(`${OUT}/draft-input.json`, text + '\n');
+console.log(`draft-input: ${pool.length}건 · 원문 재판독 ${ext.count}건 · 초안 가능 ${usable} · 준비 틀만(급부 지원 not_writing) ${notWriting} · AI 금지 ${forbidden} · ${(statSync(`${OUT}/draft-input.json`).size / 1024).toFixed(0)}KB`);

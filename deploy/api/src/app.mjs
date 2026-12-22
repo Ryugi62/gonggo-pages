@@ -104,7 +104,7 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
   }
 
   // 후보 추천의 내 모집과 별도로, 직접 공개를 선택한 공고·역할·인원·활동 지역만 보여 준다.
-  const catalog = new Map(listings.map(l => [l.slug,l]));
+  const catalog = listings instanceof Map ? listings : new Map(listings.map(l => [l.slug,l])); // Map이면 서버가 내용을 바꿔 가며 쓴다(§66)
   const meetings = ['평일 낮','평일 저녁','주말','시간 협의','비동기 위주'];
   const experiences = ['처음도 환영','경험자 선호','경험 필수'];
   const regions = ['온라인','서울','경기','인천','강원','대전','세종','충북','충남','광주','전북','전남','대구','경북','부산','울산','경남','제주'];
