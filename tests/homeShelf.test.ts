@@ -49,6 +49,12 @@ describe('목록 행 비교 줄의 대상 — pool.json 행 끝(16번째 칸)에
   });
 });
 
+describe('필터의 「N건 보기」와 목록 건수가 같은 자료를 센다(§67 AC-67-8)', () => {
+  it('찾기 목록과 필터 화면 모두 거르기 대상(facetsOf)을 붙인다', () => {
+    for (const f of ['FindScreen', 'FindFilter']) expect(read(`src/components/${f}.astro`), f).toMatch(/withTargets\(decodePool\((\w+)\), [^;]*facetsOf\(\1\)\)/);
+  });
+});
+
 describe('첫 화면 구조 — 홈이 곧 탐색기', () => {
   const home = read('src/pages/index.astro');
   const find = read('src/components/FindScreen.astro');

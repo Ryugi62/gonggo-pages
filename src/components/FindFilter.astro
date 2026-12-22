@@ -44,7 +44,7 @@ import { EXPLORE_FACETS, FACET_NOTE, FILTER_CATEGORIES, FILTER_DUES } from '../a
   import { FIND_PAGE, parseFind, serializeFind, findRows, openRowsNow, type FindQuery, type FindChip, type FindDue, type Listing } from '../application/findFlow.ts';
   import { decodePool, kstToday, kstNow } from '../application/startFlow.ts';
 
-  import { targetsOf, withTargets } from '../application/homeShelf.ts';
+  import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
   const KEY = 'gk_find';
   const today = kstToday();
   const $$ = (s: string) => [...document.querySelectorAll<HTMLButtonElement>(s)];
@@ -88,5 +88,5 @@ import { EXPLORE_FACETS, FACET_NOTE, FILTER_CATEGORIES, FILTER_DUES } from '../a
   document.getElementById('back')!.addEventListener('click', (e) => { if (fromFind()) { e.preventDefault(); history.back(); } });
 
   paint();
-  fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { pool = withTargets(decodePool(j), targetsOf(j)); paint(); }).catch(() => { apply.textContent = '건수 확인 불가 · 조건 적용'; });
+  fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { pool = withTargets(decodePool(j), targetsOf(j), facetsOf(j)); paint(); }).catch(() => { apply.textContent = '건수 확인 불가 · 조건 적용'; });
 </script>

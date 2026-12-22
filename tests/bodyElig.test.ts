@@ -1,7 +1,7 @@
 // SPEC §66 AC-66-19 — 분류칸 「제한 없음」보다 원문 자격(12/23 직접 눌러 보다 발견: 1919 오디션 「누구나」 ↔ 「남성 20대~40대」)
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { alsoOthers, audienceOf, eligFromBody, tidyElig } from '../src/domain/bodyElig.ts';
+import { alsoOthers, audienceOf, eligFromBody, listTargets, tidyElig } from '../src/domain/bodyElig.ts';
 import { readBodies } from '../src/adapters/bodyStore.ts';
 
 const run = (lines: string[], head = '지원자격', tags = ['대학생', '누구나']) => eligFromBody({ name: '공모', tags }, ['## 주제', '자유', `## ${head}`, ...lines, '## 시상', '100만원']);
@@ -82,4 +82,19 @@ describe('영어 공고는 분류칸보다 원문 자격 문장이 먼저 (12/23
 it('실린 자료 전수: 화면에 기계 값(0~99999·Unstop 필터) 0', () => {
   const rows = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings.filter((x: { eligibilityQuote: string | null; clauses: { quote: string }[] }) => /9{5}|Unstop\s*필터/.test([x.eligibilityQuote, ...x.clauses.map((c) => c.quote)].join('\n')));
   expect(rows).toEqual([]);
+});
+
+describe('목록 행의 대상(§67 AC-67-7) — 확인 못 한 공고는 「신입생」만 남기지 않는다', () => {
+  const row = (tags: string[], constraints: { abroad?: string | null; unsure?: boolean } = {}) => listTargets({ tags, eligibilityQuote: null, constraints });
+  it('확인 못 한 대학생 공고는 신입생도 적지 않고 확인된 대상만 남긴다', () => {
+    expect(row(['대학생', '신입생'], { unsure: true })).toEqual([]);
+    expect(row(['대학생', '청년', '신입생'], { unsure: true })).toEqual(['청년']);
+  });
+  it('다른 나라만 받는 공고에도 붙이지 않는다', () => {
+    expect(row(['대학생', '신입생'], { abroad: '인도에 있는 학교 학생만' })).toEqual(['인도에 있는 학교 학생만']);
+  });
+  it('확인된 대학생 공고는 그대로', () => {
+    expect(row(['대학생', '신입생'])).toEqual(['대학생', '신입생']);
+    expect(listTargets({ tags: ['대학생', '신입생'], eligibilityQuote: '대학생 및 대구시민 30명' })).toEqual(['대학생 등', '신입생']);
+  });
 });

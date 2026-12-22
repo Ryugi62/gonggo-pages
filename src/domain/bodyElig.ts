@@ -56,6 +56,11 @@ const COLLEGE_EN = /Undergraduate|Postgraduate|Engineering|Management|Arts|Comme
 export const audienceOf = (l: { tags: readonly string[]; eligibilityQuote: string | null; constraints?: { abroad?: string | null; unsure?: boolean } }): string[] =>
   l.constraints?.abroad ? [l.constraints.abroad]
     : l.tags.filter((t) => t !== '신입생' && !(l.constraints?.unsure && (t === '누구나' || t === '대학생'))).map((t) => (t === '대학생' && !l.tags.includes('누구나') && alsoOthers(l.eligibilityQuote) ? '대학생 등' : t));
+/** 목록 행에 적는 대상 — 「신입생」은 대학생 공고에 딸린 말이라 대학생이 화면에 남을 때만 붙인다(§67 AC-67-7) */
+export const listTargets = (l: Parameters<typeof audienceOf>[0]): string[] => {
+  const seen = audienceOf(l);
+  return l.tags.includes('신입생') && seen.some((t) => t === '대학생' || t === '대학생 등') ? [...seen, '신입생'] : seen;
+};
 
 const brief = (who: readonly string[]): string => { let q = ''; for (const x of who) { if (q && q.length + x.length > 280) break; q += (q ? ' ' : '') + x; } return q; };
 const only = (c: Partial<Constraints>): Constraints => ({ minAge: null, maxAge: null, studentOnly: false, region: null, business: null, open: false, ...c });
