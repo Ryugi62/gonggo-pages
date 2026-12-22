@@ -27,24 +27,46 @@ export function scrubListing(l: PublicListing): PublicListing {
   return { ...l, clauses, eligibilityQuote, constraints, tags: tagsFor(eligibilityQuote ?? '', l.name, constraints) };
 }
 
+// 12/22 검수 r3: 같은 대회를 다른 사이트에서 다시 모으면 옛 사본은 새 목록에 없어 옛 마감으로 열린 채 남았다(부산 AI 영상: 옛 사본 12/24, 원문은 두 곳 다 12/23).
+// 옛 사본과 새 공고가 괄호 밖 이름이 같고 마감이 3일 안에서 어긋나면 둘 다 이른 날로 — 원문 표본 4건(위비티 3·링커리어 1) 모두 이른 날이 원문이었다.
+// 괄호 밖 한글이 6자 미만이면(「BrandStorm - Prelims(Delhi)」처럼 괄호가 지역을 가르는 영문 행사) 엮지 않는다.
+// 이른 날이면 놓치는 사람이 없고, 마감이 같아지면 목록의 같은 대회 묶기가 한 줄로 합친다. 상세 주소는 그대로.
+const bodyKey = (n: string) => n.normalize('NFC').replace(/\([^)]*\)|\[[^\]]*\]|「[^」]*」|『[^』]*』|<[^>]*>/g, '').replace(/\s*(?:참여자|참가자|참여팀|참가팀)?\s*모집(?:\s*안내)?\s*$/, '').replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase();
+const DAY = 86_400_000, NEAR_DAYS = 3;
+const gapDays = (a: string, b: string) => Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / DAY;
+function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>): PublicListing[] {
+  const groups = new Map<string, PublicListing[]>();
+  for (const l of out) { const k = bodyKey(l.name); if ((k.match(/[가-힣]/g) ?? []).length >= 6 && l.deadline) groups.set(k, [...(groups.get(k) ?? []), l]); }
+  const fix = new Map<string, Pick<PublicListing, 'deadline' | 'deadlineTime'>>();
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    for (const l of g) {
+      const pick = g.filter((o) => o !== l && (stale.has(o.slug) || stale.has(l.slug)) && o.deadline! < l.deadline! && gapDays(o.deadline!, l.deadline!) <= NEAR_DAYS)
+        .sort((x, y) => x.deadline!.localeCompare(y.deadline!))[0];
+      if (pick) fix.set(l.slug, { deadline: pick.deadline, deadlineTime: pick.deadlineTime });
+    }
+  }
+  return fix.size ? out.map((l) => (fix.has(l.slug) ? { ...l, ...fix.get(l.slug)! } : l)) : out;
+}
+
 /** takedown = SPEC §56 게시 종료 목록(data/takedown.json) — 옛·새 목록 어디에 있어도 뺀다. */
 /** opts.keepPrev = 같은 slug·주소의 옛 공고는 옛 값 그대로(매일 수집의 얇은 행이 다듬은 값을 덮지 않게, SPEC §60 AC-60-2) */
 export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = [], opts: { keepPrev?: boolean } = {}): PublicListing[] {
   if (takedown.length) { prev = prev.filter((l) => !isTakenDown(l, takedown)); fresh = fresh.filter((l) => !isTakenDown(l, takedown)); }
   const freshBySlug = new Map(fresh.map((l) => [l.slug, l]));
   const freshByUrl = new Map(fresh.map((l) => [urlKey(l.url), l]));
-  const used = new Set<string>();
+  const used = new Set<string>(), stale = new Set<string>();
   const out: PublicListing[] = [];
   for (const p of prev) {
     const f = freshBySlug.get(p.slug) ?? freshByUrl.get(urlKey(p.url));
     if (f) {
       used.add(f.slug);
       out.push(opts.keepPrev ? p : { ...f, slug: p.slug }); // 갱신 값, 주소(slug)는 옛 것 그대로(keepPrev면 옛 값 그대로)
-    } else out.push(p); // 새 목록에 없는 옛 공고 = 마감 페이지로 보존
+    } else { out.push(p); stale.add(p.slug); } // 새 목록에 없는 옛 공고 = 마감 페이지로 보존
   }
   for (const f of fresh) if (!used.has(f.slug)) out.push(f);
   const seen = new Set<string>();
-  const uniq = out.filter((l) => (seen.has(l.slug) ? false : (seen.add(l.slug), true)));
+  const uniq = alignStaleCopies(out, stale).filter((l) => (seen.has(l.slug) ? false : (seen.add(l.slug), true)));
   const titled = uniq.flatMap((l) => { const t = scrubTitle(l.name); // 옛 목록: 중복 표시 공고는 URL·앱 번들 slug 보존(9617fee)을 위해 메모만 걷고 남긴다. 요청에 의한 비공개만 뺀다.
     return t.reason === 'hidden' ? [] : [t.name === l.name ? l : { ...l, name: t.name }]; });
   const merged = titled.map(scrubListing).map(reconcileDeadlineTime).sort(order);

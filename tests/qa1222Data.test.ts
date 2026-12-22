@@ -73,3 +73,67 @@ describe('모임 글 경계(검수 r2 전수)', () => {
     expect(refineCategory('공모전', '2027 서울공예박물관 시민소통 공예프로그램 전시 작가 공모')).toBe('공모전');
   });
 });
+
+// 12/22 15:13 검수 r3 — 원문 대조: 11주 마케터 실무 활동(올포영 KAT 50기)·국비 교육 과정(K-디지털트레이닝)·리빙랩 참여자 모집(지역밀착형)은 대외활동,
+// 오퍼레이션 키노는 작품 제작·지원작 선정·시상이 있는 영상 공모라 공모전 그대로. 부산 AI 영상은 원문 마감이 두 곳 다 12/23인데 옛 사본만 12/24로 남아 두 줄.
+describe('교육·실무 활동 글 분류(검수 r3)', () => {
+  it('원문이 공모가 아닌 글은 대외활동', () => {
+    for (const n of [
+      '[전공무관! 무스펙 탈출!] 인스타그램부터 유튜브까지, 11주 만에 실전 브랜드 마케터 도전!',
+      '인스타그램부터 유튜브까지, 11주 만에 실전 브랜드 마케터 도전!',
+      '비전공자도 가능한 3D 콘텐츠 제작 과정, 내일배움카드로 시작하세요',
+      '「2026 지역밀착형 사회문제 해결지원 프로젝트」',
+      '한국대학생인재협회 | AI 왕초보도 가능! AI로 영업·마케팅 프로젝트 직접 실행! 실무경험부터 포트폴리오까지',
+      '[미래에셋금융서비스] MVP 금융스쿨 Winter과정(~12/31)',
+      '가구설계 및 제작기술인 양성과정',
+    ]) expect(refineCategory('공모전', n), n).toBe('대외활동');
+  });
+  it('단체·학교에 돈을 주는 펀드는 지원사업', () => {
+    expect(refineCategory('공모전', '[2026 아마존 코리아 커뮤니티 펀드] 인천·울산 비영리단체·학교·대학·도서관 프로젝트 지원 (최대 1,400만 원)')).toBe('지원사업');
+  });
+  it('작품을 내는 공모·대회는 그대로 공모전', () => {
+    for (const n of ['[부산국제단편영화제] 오퍼레이션 키노 16기 참가자 모집', '교육 과정 개선 아이디어 공모전', '청년 지원 프로젝트 슬로건 공모', '11주 챌린지 영상 경진대회', '포트폴리오 작품 공모'])
+      expect(refineCategory('공모전', n), n).toBe('공모전');
+  });
+});
+describe('옛 사본 마감 정합(검수 r3)', () => {
+  it('새 목록에 없는 옛 공고가 새 공고와 괄호 밖 이름이 같고 마감이 3일 안이면 새 마감을 따른다', () => {
+    const prev = [mk({ slug: 'old', name: '[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전', deadline: '2026-12-24', url: 'https://w.test/1' })];
+    const fresh = [mk({ slug: 'new', name: '2026 부산 미래 직업·평생교육 AI 영상 공모전 (부산과기대·KNN)', deadline: '2026-12-23', url: 'https://t.test/2' })];
+    const out = mergeListings(prev, fresh);
+    expect(out.find((l) => l.slug === 'old')!.deadline).toBe('2026-12-23');
+  });
+  it('이름이 다르거나 마감이 멀면 옛 값 그대로', () => {
+    const prev = [mk({ slug: 'a', name: '제6회 인천공항 여행 공모전', deadline: '2026-11-30', url: 'https://w.test/a' }), mk({ slug: 'b', name: '부산 영상 공모전', deadline: '2026-12-01', url: 'https://w.test/b' })];
+    const fresh = [mk({ slug: 'c', name: '제7회 인천공항 여행 공모전', deadline: '2026-11-29', url: 'https://t.test/c' }), mk({ slug: 'd', name: '부산 영상 공모전', deadline: '2026-12-20', url: 'https://t.test/d' })];
+    const out = mergeListings(prev, fresh);
+    expect(out.find((l) => l.slug === 'a')!.deadline).toBe('2026-11-30');
+    expect(out.find((l) => l.slug === 'b')!.deadline).toBe('2026-12-01');
+  });
+});
+describe('옛 사본 마감 정합 — 이른 날(검수 r3)', () => {
+  it('새 공고가 하루 늦으면 새 공고를 옛 사본의 이른 날로(링커리어 원문 02-24)', () => {
+    const prev = [mk({ slug: 'old', name: '(18만원-돈의 설계자 시즌1) 웹툰 캐릭터 & 네이밍 공모전', deadline: '2027-02-24', url: 'https://l.test/1' })];
+    const fresh = [mk({ slug: 'new', name: '웹툰 캐릭터 & 네이밍 공모전 [돈의 설계자]', deadline: '2027-02-25', url: 'https://w.test/2' })];
+    const out = mergeListings(prev, fresh);
+    expect(out.map((l) => l.deadline)).toEqual(['2027-02-24', '2027-02-24']);
+  });
+  it('둘 다 새 공고면 건드리지 않는다', () => {
+    const fresh = [mk({ slug: 'x', name: '부산 미래 직업 AI 영상 공모전', deadline: '2026-12-23', url: 'https://a.test/1' }), mk({ slug: 'y', name: '부산 미래 직업 AI 영상 공모전!', deadline: '2026-12-24', url: 'https://b.test/2' })];
+    expect(mergeListings([], fresh).map((l) => l.deadline)).toEqual(['2026-12-23', '2026-12-24']);
+  });
+});
+describe('옛 사본 마감 정합 — 괄호가 가르는 행사(검수 r3)', () => {
+  it('괄호 밖 한글이 6자 미만이면 엮지 않는다', () => {
+    const prev = [mk({ slug: 'old', name: 'BrandStorm - Prelims(Chandigarh)', deadline: '2027-01-08', url: 'https://u.test/1' })];
+    const fresh = [mk({ slug: 'new', name: 'BrandStorm - Prelims(Delhi)', deadline: '2027-01-07', url: 'https://u.test/2' })];
+    expect(mergeListings(prev, fresh).find((l) => l.slug === 'old')!.deadline).toBe('2027-01-08');
+  });
+});
+describe('옛 사본 마감 정합 — 「참여자 모집」 꼬리(검수 r3)', () => {
+  it('이름 끝 「참여자 모집」만 다른 옛 사본도 이른 날로(위비티 원문 12/27)', () => {
+    const prev = [mk({ slug: 'old', name: '2026 지역밀착형 사회문제 해결지원 프로젝트 참여자 모집', deadline: '2026-12-28', url: 'https://w.test/1' })];
+    const fresh = [mk({ slug: 'new', name: '2026 지역밀착형 사회문제 해결지원 프로젝트', deadline: '2026-12-27', url: 'https://t.test/2' })];
+    expect(mergeListings(prev, fresh).find((l) => l.slug === 'old')!.deadline).toBe('2026-12-27');
+  });
+});

@@ -16,13 +16,18 @@ const SUPPORT = /입주기업|참여기업|사업자/;
 const GATHERING = /모임|동아리|스터디|대외활동|포럼|세미나|컨퍼런스|콘퍼런스|특강|강연|워크숍|설명회|프로그램|실무\s*프로젝트|\d+\s*주\s*(?:과정|프로젝트)/;
 // 모임 글에선 「작가·전시·참가자」가 활동 이름일 뿐이라 SUBMIT보다 좁게 — 내는 것(작품·원고·출품)·상금 대회(바운티)만 공모로 둔다
 const GATHER_SUBMIT = /작품|원고|출품|오디션|신춘문예|바운티/i;
+// 12/22 검수 r3: 교육 과정·국비 훈련·N주 실무 활동·리빙랩(지원 프로젝트 참여자) — 원문 대조 3건(올포영 KAT 50기·K-디지털트레이닝·지역밀착형 리빙랩)
+const COURSE = /과정|내일배움|국비|교육생|부트캠프|K-?디지털|훈련생|수강생|스쿨|\d+\s*주\s*만에|실무\s*경험|지원\s*프로젝트|리빙랩/i;
+// 단체·학교·기관에 돈을 주는 펀드·기금(아마존 커뮤니티 펀드 … 프로젝트 지원)은 지원사업
+const FUND = /펀드|기금/;
 
 /** 공모전 분류에 섞인 대외활동(서포터즈·기자단·이벤트)을 대외활동으로 */
 export function refineCategory(category: Category, name: string): Category {
   if (category !== '공모전') return category;
   if (ACTIVITY.test(name)) return '대외활동';
   if (EVENT.test(name) && !CONTEST.test(name)) return '대외활동';
-  if (GATHERING.test(name) && !CONTEST.test(name.replace(PROGRAM, '')) && !GATHER_SUBMIT.test(name)) return '대외활동';
+  if (FUND.test(name) && /지원/.test(name) && !CONTEST.test(name.replace(PROGRAM, ''))) return '지원사업';
+  if ((GATHERING.test(name) || COURSE.test(name)) && !CONTEST.test(name.replace(PROGRAM, '')) && !GATHER_SUBMIT.test(name)) return '대외활동';
   if (RECRUIT.test(name) && !CONTEST.test(name.replace(PROGRAM, '')) && !SUBMIT.test(name)) return SCHOLAR.test(name) ? '장학' : SUPPORT.test(name) ? '지원사업' : '대외활동';
   return category;
 }
