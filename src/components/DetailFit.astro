@@ -1,7 +1,7 @@
 ---
 // U5 상세 새 꼴(웹 검수5 r1) — 판정 배지 → 정보 행 3줄(마감·자격·상금, ListRow 하나 꼴) → 보조(저장 · 공고 원문 보기). 주 버튼은 하단 고정 1개(detail.cta, 페이지가 맡는다).
 // 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
-import { DETAIL_COPY, DETAIL_ROW_LABELS, eligJumps } from '../application/detailFit.ts';
+import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
 interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tagLinks?: { name: string; href: string }[]; whoHref?: string }
 const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tagLinks = [], whoHref } = Astro.props;
@@ -13,8 +13,8 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
     {rows.map((r) => {
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
       const links = r.label === DETAIL_ROW_LABELS.eligibility && tagLinks.length > 0 && r.value === tagJoined;
-      const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref && eligJumps(r.value) ? whoHref : null;
-      return <li class="irow"><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span></> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
+      const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref ? whoHref : null;   // 이 공고의 자격이 아래에 있으면 목록으로 내보내지 않는다(12/23 실조작 검수)
+      return <li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span></> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
     })}
   </ul>
   {!closed && (
@@ -45,8 +45,10 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   .iv { flex: 1; min-width: 0; font-size: 16px; line-height: 1.5; font-weight: 600; text-align: right; }
   .iv-tag { color: inherit; text-decoration: none; }
   .iv-tag:active, .iv-jump:active { opacity: .6; }
-  .iv-jump { display: inline-block; margin: -11px 0; padding: 11px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 46px) */
+  .irow.to { padding: 4px 0; }
+  .iv-jump { display: inline-block; padding: 12px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 48px) */
   #who, #who-body { scroll-margin-top: 16px; }
+  #who:focus, #who-body:focus { outline: 2px solid transparent; }   /* 스크립트가 옮긴 초점 — 누르는 것이 아니라 테두리가 안 보이게(고대비 모드에서는 보인다) */
   .fit-acts { display: flex; align-items: stretch; gap: 8px; margin: 24px 0 0; }   /* 23회차 r1: 표(이름·값 행)와 다른 꼴 — 같은 너비 회색 채움 버튼 둘을 표와 24 떼어 나란히(세 검수 1순위) */
   .fit-acts > * { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
   .fit-acts > *:active { transform: scale(0.98); }

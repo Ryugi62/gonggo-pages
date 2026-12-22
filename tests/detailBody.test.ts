@@ -106,6 +106,15 @@ describe('영어 원문 안내 (12/22 재채점 r3)', () => {
 });
 
 describe('용량·되풀이 (12/22)', () => {
+  it('부문마다 대상이 다른 묶음은 한 부문만 빼지 않고 통째로 자격 칸에(고용패널, 12/23)', () => {
+    const r = splitBody(['논문을 공모합니다', '## 공모 부문', '전문가 부문 : 대학 교원', '학생 부문 : 대학교, 대학원 재학생 및 휴학생', '학생 신분만 지원 가능'], '학생 부문 : 대학교, 대학원 재학생 및 휴학생');
+    expect(r.who).toEqual(['전문가 부문 : 대학 교원', '학생 부문 : 대학교, 대학원 재학생 및 휴학생', '학생 신분만 지원 가능']);
+    expect(r.lead).toEqual(['논문을 공모합니다']);
+  });
+  it('영어 글 가운데의 자격 문장은 「누가 낼 수 있나요?」에서 한 번만 보인다(12/23)', () => {
+    const r = splitBody(['A coding round for everyone who loves puzzles. Open to all college students across India. Bring a laptop.', '## Guidelines', 'Open to all college students across India.', 'Be on time.'], 'Open to all college students across India.');
+    expect([...r.lead, ...r.rest]).toEqual(['A coding round for everyone who loves puzzles. Bring a laptop.', '## Guidelines', 'Be on time.']);
+  });
   it('접은 칸이 없어도 넘치면 보이는 몫의 마지막 줄을 덜고, 한 줄은 남긴다', () => {
     const p = '<h2 id="body-h">어떤 공고인가요?</h2><p class="sub">하나</p><p class="sub">둘</p><p class="small body-src">안내</p>';
     expect(trimPage(p, new TextEncoder().encode(p).length - 1)).toBe(p.replace('<p class="sub">둘</p>', ''));
@@ -160,6 +169,8 @@ describe('자격 줄이 데려갈 자리 (12/23)', () => {
     expect(whoLineOf(['## 시상 대상', '1명', '## 참가 자격', '누구나'])).toBe('## 참가 자격');
     expect(whoLineOf(['참가 대상: 만 11~25세 청소년'])).toBe('참가 대상: 만 11~25세 청소년');
     expect(whoLineOf(['## 주제', '자유'])).toBeUndefined();
+    expect(whoLineOf(['대상 : 150만 원 (1건)', '## 지원자격', '고등학생 이하'])).toBe('## 지원자격'); // 상 이름 「대상」(12/23 채점)
+    expect(whoLineOf(['## 시상 내역', '대상 : 1명, 아이폰'])).toBeUndefined();
   });
   it('유의사항 속 자격 줄은 자격 칸에서 한 번만 보이고, 건너뛴 번호는 뗀다', () => {
     const r = splitBody(['## 유의사항', `① ${q}`, '② 작품의 소유권은 신청자 본인에게 있어야 합니다'], `① ${q}`);

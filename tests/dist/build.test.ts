@@ -181,7 +181,7 @@ describe('AC-47 검색 착지 — 고객 말 제목·FAQ(SPEC §15)', () => {
       // §35·§48 AC-222: 화면에 없는 질문은 구조화 데이터에도 없다. 23회차 r1(a454907): 자격 인용이 칩과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 안 그리니 그 질문도 없다(pageFaq 한 곳) — 그 경우 자격은 정보 행 「자격」 칩 링크로 남는다
       const eligShown = !!eligQuoteShown(l);
       const want0 = pageFaq(l, eligShown);
-      if (!eligShown && l.tags.length) { for (const t of l.tags) expect(page, `${l.slug} 칩 ${t}`).toContain(`>${t}</a>`); }
+      if (!eligShown && l.tags.length) { for (const t of l.tags) expect(page, `${l.slug} 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>)`)); /* 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27) */ }
       expect(faqs.length, l.slug).toBe(want0.length ? 1 : 0);
       if (!want0.length) continue;
       const body = unesc(page.slice(page.indexOf('<body')).replace(/<[^>]+>/g, ''));

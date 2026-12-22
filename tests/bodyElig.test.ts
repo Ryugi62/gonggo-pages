@@ -57,6 +57,28 @@ describe('채점에서 나온 자격 꼴 (12/23)', () => {
   it('자격 칸에만 적힌 나이도 본다', () => expect(eligFromBody(l(['청년', '누구나'], '- 전 세계 만 14세 ~ 26세 (학생 여부 무관)'), [])!.tags).not.toContain('누구나'));
   it('「모든 사람에게 열려 있다」는 누구나다', () => expect(eligFromBody(l(['누구나'], null), [], ['이 조에 명시된 사람을 제외하고 모든 사람에게 열려 있습니다. 거주지 기준 미성년자는 동의가 필요합니다'])).toBeNull());
 });
+describe('영어 공고는 분류칸보다 원문 자격 문장이 먼저 (12/23 실조작 검수)', () => {
+  const f = (tags: string[], q: string, said: string[]) => eligFromBody({ name: 'x', tags, eligibilityQuote: q }, [], said);
+  it('DSA WAR: 「All」인데 원문은 대학생', () => {
+    expect(f([], 'Eligibility: All', ['Open to all college students across India.'])).toMatchObject({ eligibilityQuote: 'Open to all college students across India.', tags: ['대학생'] });
+  });
+  it('모두 받으면 「대학생」으로 줄이지 않고, 자격이 없는 줄이면 건드리지 않는다', () => {
+    expect(f(['대학생'], 'Eligibility: Undergraduate', ['Eligibility: Open to ALL'])).toMatchObject({ eligibilityQuote: 'Open to ALL', tags: ['누구나'] });
+    expect(f(['대학생'], 'Eligibility: Undergraduate', ['Participation is open to teams of 2 members only.'])).toBeNull();
+  });
+  it('「대학생 등」은 다른 사람도 받을 때만', () => {
+    const a = (q: string) => audienceOf({ tags: ['대학생'], eligibilityQuote: q });
+    expect(a('Eligibility: Undergraduate, Fresher')).toEqual(['대학생 등']);
+    expect(a('Open to college students. Working professionals are not eligible.')).toEqual(['대학생']);
+    expect(audienceOf({ tags: [], eligibilityQuote: 'Eligibility: All' })).toEqual(['누구나']);
+  });
+  it('「Students only」면 「누구나」가 아니고, 원문이 전 국민이면 제목의 「청년」이 아니다', () => {
+    expect(f(['대학생', '누구나'], 'Ages 13+ only · Students only', [])?.tags).toEqual(['대학생']);
+    expect(f(['청년'], '', ['전 국민 / 개인 또는 2~3인 팀'])?.tags).toEqual(['누구나']);
+    expect(f(['누구나'], '대상 제한 없음', ['시각예술분야에서 활동중인 작가', '개인전 또는 단체전 1회 이상 참가자'])?.tags).toEqual([]);
+  });
+});
+
 it('실린 자료 전수: 화면에 기계 값(0~99999·Unstop 필터) 0', () => {
   const rows = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings.filter((x: { eligibilityQuote: string | null; clauses: { quote: string }[] }) => /9{5}|Unstop\s*필터/.test([x.eligibilityQuote, ...x.clauses.map((c) => c.quote)].join('\n')));
   expect(rows).toEqual([]);

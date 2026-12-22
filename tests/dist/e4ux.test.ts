@@ -87,7 +87,7 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       // §42 AC-184·23회차 r1(a454907): 칩과 같은 말뿐인 인용(예: 「대학생」)은 숨기고 자격은 정보 행 칩 링크로 남는다. 칩에 없는 말(예: 「대한민국 국민」)이 있으면 원문 인용(blockquote)이 그대로 있다 — 자격 원문 소멸 0
       if (l.eligibilityQuote) {
         if (eligQuoteShown(l as any)) expect(h, l.slug).toContain('<blockquote');
-        else for (const t of l.tags ?? []) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
+        else for (const t of l.tags ?? []) expect(h, `${l.slug} 자격 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>)`)); // 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27)
       }
     }
     expect(readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).length).toBe(all.length);

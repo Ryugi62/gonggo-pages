@@ -27,7 +27,7 @@ export function detailBodyBlocks(input: DetailBodyInput): UniqueBlock[] {
       const line = v?.trim();
       if (!line || broken(line)) continue;
       const key = norm(line);
-      if (!key || seen.has(key) || (shown && shown.includes(key))) continue;
+      if (!key || seen.has(key) || (shown && (shown.includes(key) || (shown.length >= 40 && key.includes(shown.slice(0, 30)))))) continue;
       seen.add(key);
       lines.push(line);
     }
@@ -56,14 +56,14 @@ function prizeOf(line: string): string | null {
 }
 
 /** 영어 원문뿐인 공고의 한국어 안내 — 이미 있는 칸(주최·분류·자격)과 원문의 총상금만 쓴다. 값이 없으면 그 문장은 없다 */
-export function englishIntro(l: { organizer: string | null; category: string; eligibility: string | null | undefined; lines: readonly string[]; limit?: 'only' | 'student' | null }): string {
+export function englishIntro(l: { organizer: string | null; category: string; eligibility: string | null | undefined; lines: readonly string[]; limit?: 'only' | 'student' | null; whoBelow?: boolean }): string {
   const kind = l.category === '공모전' ? '대회' : l.category; // unstop 은 퀴즈·사례 풀이까지 「공모전」으로 들어온다
   const e = /^Eligibility:/i.test(l.eligibility ?? '') ? l.eligibility! : '';
   const under = /Undergraduate|Engineering|Management|Arts/i.test(e), post = /Postgraduate/i.test(e), work = /Fresher|Experienced/i.test(e), school = /School Students/i.test(e);
   const who = [school && '중·고등학생', under && '대학생', post && '대학원생', work && '취업 준비생과 직장인'].filter(Boolean).join(', ');
   const all = /^Eligibility:\s*All\s*$/i.test(e);
   // 원문이 더 좁게 받으면(특정 학교·전공·나이) 분류칸으로 넘겨짚지 않는다(12/23 채점: 「누구나」 ↔ 「College students aged 18」)
-  const open = l.limit === 'only' || (all && l.limit) ? '낼 수 있는 사람은 아래 원문에서 확인해 주세요.' : all ? '누구나 낼 수 있어요.' : who ? `${who}이 낼 수 있어요.` : '';
+  const open = l.whoBelow ? '낼 수 있는 사람은 아래 「누가 낼 수 있나요?」에 있어요.' : l.limit === 'only' || (all && l.limit) ? '낼 수 있는 사람은 아래 원문에서 확인해 주세요.' : all ? '누구나 낼 수 있어요.' : who ? `${who}이 낼 수 있어요.` : '';
   const pool = l.lines.map(prizeOf).find(Boolean);
   return [`${l.organizer ? `${l.organizer}에서 여는 ` : ''}해외 ${kind}예요.`.replace('해커톤예요', '해커톤이에요').replace('활동예요', '활동이에요'), open, pool ? `상금은 원문에 「${pool}」로 적혀 있어요.` : '', '아래는 주최 측이 쓴 영어 원문이에요.'].filter(Boolean).join(' ');
 }
@@ -126,10 +126,17 @@ function dedupe(lines: readonly string[], quote: string | null | undefined): { p
   const once = (p: Part): Part => {
     const same = (l: string, i: number) => i >= 0 && shown.length >= 16 && (wraps(l) || norm(l) === shown) && !(i === 0 && p.lines.length === 1);
     if (!p.head || WHO_HEAD.test(p.head) || !p.lines.some(same)) return p;
+    if (p.lines.some((l, i) => same(l, i) && /^\S{1,8}\s*부문\s*[:：]/.test(l))) { who ??= p.lines; return { ...p, lines: [] }; } // 「학생 부문 : 재학생」 한 줄만 빼면 그 조건이 앞 부문에 붙는다 — 부문을 통째로 「누가 낼 수 있나요?」에
     const num = /^(?:\(?\d{1,2}[.)](?!\d)|[①-⑳])\s*/, cut = p.lines.filter(same).some((l) => num.test(l));
     return { ...p, lines: p.lines.filter((l, i) => !same(l, i)).map((l) => (cut ? l.replace(num, '') : l)) };
   };
-  const parts = partsOf(lines).map(once).flatMap((p): Part[] => {
+  /** 영어 원문은 자격이 글 가운데 한 문장으로 든다 — 「누가 낼 수 있나요?」에 옮긴 문장은 여기서 되풀이하지 않는다 */
+  const en = isEnglishBody(lines) && shown.length >= 16;
+  const spoken = (p: Part): Part => (!en || (p.head && WHO_HEAD.test(p.head)) ? p : { ...p, lines: p.lines.flatMap((l) => {
+    const left = l.split(/(?<=[.!?])\s+/).filter((s) => { const k = norm(s.replace(/^Eligibility\s*:\s*/i, '')); return !(k.length >= 20 && shown.includes(k)); });
+    return left.length ? [left.join(' ')] : [];
+  }) });
+  const parts = partsOf(lines).map(once).filter((p) => p.lines.length).map(spoken).filter((p) => p.lines.length).flatMap((p): Part[] => {
     if (!p.head) { const ls = p.lines.filter((l) => !(l.length >= 14 && has(l, 1)) && !wraps(l)); return ls.length ? [{ ...p, lines: ls }] : []; }
     if (!p.lines.some((l) => has(l, 12))) return [p];
     const all = p.lines.every((l) => has(l, 1));
@@ -141,10 +148,13 @@ function dedupe(lines: readonly string[], quote: string | null | undefined): { p
   return { parts, who };
 }
 
-const WHO_LABEL_LINE = /^(?:\S{1,6}\s?)?(?:자격|대상)\s*[:：]/;
+const WHO_LABEL_LINE = /^(?:(?:\d{1,2}|[가-하])[.)]\s*)?(?:\S{1,6}\s?)?(?:자격|대상)\s*[:：]/;
 /** 실린 글에서 자격이 적힌 줄(이름표나 「참가 대상: …」) — 자격 칸이 이 줄로 데려간다 */
 export function whoLineOf(shown: readonly string[]): string | undefined {
-  return shown.find((l) => (isBodyHead(l) ? WHO_HEAD.test(l) && !/^## (?:시상|수상)/.test(l) : WHO_LABEL_LINE.test(l) && !/^(?:시상|수상|심사)/.test(l)));
+  // 「대상 : 150만 원 (1건)」은 참가 대상이 아니라 상 이름이다(12/23 채점: 7쪽이 상금 줄로 감). 이름표가 있으면 이름표가 먼저
+  const award = (l?: string) => !!l && /\d\s*(?:[만천백]\s*)*(?:원|명|팀|점|건|편)(?![가-힣]*\s*(?:이내|이하|이상|팀))|상장|상품|상금|트로피|아이패드|아이폰/.test(l);
+  return shown.find((l, i) => isBodyHead(l) && WHO_HEAD.test(l) && !/시상|수상|제외|심사|대상작/.test(l) && !(/^## 대상$/.test(l) && award(shown[i + 1])))
+    ?? shown.find((l) => !isBodyHead(l) && WHO_LABEL_LINE.test(l) && !/^(?:시상|수상|심사|제외)|^\S*\s?제외/.test(l) && !(/^대상\s*[:：]/.test(l) && award(l)));
 }
 
 function fold(parts: Part[]): { lead: string[]; rest: string[] } {

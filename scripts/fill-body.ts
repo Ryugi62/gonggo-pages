@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { bodyHost, bodyLines, englishLimit, whoSaid } from '../src/domain/bodyExtract.ts';
+import { bodyHost, bodyLines, englishLimit, englishWho, whoSaid } from '../src/domain/bodyExtract.ts';
 import { fillFetchUrl, fillSiteOf } from '../src/domain/fillExtract.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readBodies, writeBodies } from '../src/adapters/bodyStore.ts';
@@ -24,7 +24,7 @@ const have = process.env.REDO ? new Map() as ReturnType<typeof readBodies> : rea
 const rows = new Map(open.flatMap((l) => { const r = have.get(l.url); return r && (r.lines.length || r.at > again) ? [[l.url, r] as const] : []; }));
 const stat = { kept: rows.size, cache: 0, fetched: 0, none: 0, fail: 0, left: 0 };
 const put = (l: (typeof open)[number], lines: string[] | null, raw: string) => {
-  const who = whoSaid(l.url, raw), limit = /unstop\.com/.test(l.url) ? englishLimit(l.url, raw) : null;
+  const unstop = /unstop\.com/.test(l.url), said = whoSaid(l.url, raw), who = unstop ? englishWho(l.url, raw, said) : said, limit = unstop ? englishLimit(l.url, raw) : null;
   rows.set(l.url, { url: l.url, lines: lines ?? [], at: today, ...(who.length ? { who } : {}), ...(limit ? { limit } : {}) });
   if (!lines) stat.none++;
 };

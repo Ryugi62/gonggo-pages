@@ -165,17 +165,24 @@ export function bodyLines(url: string, name: string, raw: string, deadline: stri
   const secs: Section[] = [{ head: null, items: [] }];
   let skip = 0; // 접수 기간·문의 절에서 건너뛸 남은 줄 — 다음 이름표를 못 알아봐도 뒤 글까지 잃지 않게 네 줄만
   const marks = headsOf(all);
+  let under = '';
   for (const [i, raw] of all.entries()) {
     const { text } = raw;
     let sec = secs.at(-1)!;
     const h = marks[i];
     // 이름표가 연달아 오면 뒤의 것이 원문 표시로만 알아본 이름표일 때 앞 이름표의 첫 내용으로 둔다(「시상 내역」 → 「대상」)
     if (h && !(h.soft && !skip && sec.head && !sec.items.length)) {
+      under = h.text;
       skip = SKIP_HEAD.test(h.text.replace(/\s/g, '')) ? 4 : 0;
       secs.push(skip || PORTAL.test(h.text) || BUTTON.test(h.text) || HARD.test(h.text) || findForbidden(h.text).length ? { head: null, items: [], stray: true } : { head: h.text, items: [] });
       continue;
     }
-    if (skip) { skip--; continue; }
+    if (skip) { // 접수 기간 칸은 싣지 않되, 접수 뒤에 내야 하는 날은 그 줄만 남긴다
+      skip--;
+      const late = judge(text, '일정', korean > 40, deadline);
+      if (late.line && lateSubmit(late.line, deadline)) secs.push({ head: under, items: [late] }, { head: null, items: [], stray: true });
+      continue;
+    }
     if (/^AI\s*(?:해시태그|\d+줄)|^해시태그/.test(text)) { secs.push({ head: null, items: [], stray: true }); continue; }
     sec = secs.at(-1)!;
     const got: Item = raw.lost ? { lost: true } : judge(text, sec.head, korean > 40, deadline);
@@ -192,7 +199,11 @@ export function bodyLines(url: string, name: string, raw: string, deadline: stri
   for (const sec of secs) {
     if (sec.stray && out.some((l) => l.startsWith(HEAD_MARK))) continue; // 이름표를 잃은 글이 앞 이름표의 답으로 읽히지 않게
     const kept = whole(sec);
-    if (!kept.length) continue;
+    if (!kept.length) { // 다른 줄을 못 옮겨 묶음을 빼도 뒤에 내야 하는 날은 남긴다
+      const late = sec.head ? sec.items.filter((x) => x.late) : [];
+      if (late.length) out.push(HEAD_MARK + sec.head, ...late.map((x) => x.line!.replace(NUM, '')));
+      continue;
+    }
     const size = (sec.head?.length ?? 0) + sizeOf(kept);
     if (sec.head) {
       if (!n && size > SECTION_MAX) { // 글 전체가 긴 묶음 하나뿐이면 이어진 글의 앞 문단만(목록은 가운데서 끊지 않는다)
@@ -201,7 +212,11 @@ export function bodyLines(url: string, name: string, raw: string, deadline: stri
         if (lead.length) { out.push(HEAD_MARK + sec.head, ...lead.map((x) => x.line!)); n += sizeOf(lead); }
         continue;
       }
-      if (n + size > BODY_MAX && !(n <= 650 && n + size <= SECTION_MAX) && !(n <= BODY_MAX && size <= (/제출|자격|유의|주의/.test(sec.head) ? 280 : 160))) continue; // 가운데서 끊지 않는다 — 넘치는 묶음은 빼고 뒤의 짧은 묶음을 싣는다
+      if (n + size > BODY_MAX && !(n <= 650 && n + size <= SECTION_MAX) && !(n <= BODY_MAX && size <= (/제출|자격|유의|주의/.test(sec.head) ? 280 : 160))) {
+        const late = kept.filter((x) => x.late); // 묶음이 길어 못 실어도 뒤에 내야 하는 날은 남긴다
+        if (late.length) out.push(HEAD_MARK + sec.head, ...late.map((x) => x.line!.replace(NUM, '')));
+        continue;
+      } // 가운데서 끊지 않는다 — 넘치는 묶음은 빼고 뒤의 짧은 묶음을 싣는다
       out.push(HEAD_MARK + sec.head, ...kept.map((x) => x.line!));
       n += size;
       continue;
@@ -235,7 +250,7 @@ export function whoSaid(url: string, raw: string): string[] {
   for (let i = 0; i < all.length; i++) {
     const inline = WHO_LINE.exec(all[i].text);
     const out: string[] = [];
-    if (inline && !NOT_WHO.test(all[i].text.split(/[:：]/)[0]!)) out.push(inline[1]!);
+    if (inline && !(/^[^\p{L}]*대상\s*[:：]/u.test(all[i].text) && /\d\s*(?:만\s*)?(?:원|명|팀|점|건)|상장|상품/.test(inline[1]!)) && !NOT_WHO.test(all[i].text.split(/[:：]/)[0]!)) out.push(inline[1]!);
     else if (!(marks[i] && WHO_TITLE.test(marks[i]!.text) && !NOT_WHO.test(marks[i]!.text))) continue;
     for (let k = i + 1; k < all.length && out.length < 8; k++) {
       if (marks[k] || (inline && !/^(?:[-–·•*※]|\S.{0,14}[:：].*\d\s*세)/.test(all[k].text)) || WHO_LINE.test(all[k].text)) break;
@@ -244,22 +259,41 @@ export function whoSaid(url: string, raw: string): string[] {
     const clean = out.map(stripAddress).filter((l) => l && !HARD.test(l) && !ASIDE.test(l) && !/^접수\s*(?:시작|마감|기간)/.test(l) && !PORTAL.test(l) && !findForbidden(l).length);
     if (clean.length) return clean;
   }
-  return [];
+  // 자격 이름표 없이 부문마다 누구인지 적은 글 — 「전문가 부문 : 대학 교원」「학생 부문 : 재학생」
+  const parts = all.map((l) => l.text.replace(BULLET, '').trim()).filter((l) => /^(?:전문가|학생|대학생|청소년|교사|기업)\s*부문\s*[:：]\s*[^\d]/.test(l) && /재학|교원|교수|연구|학생|이상|이하|재직|종사/.test(l) && !findForbidden(l).length);
+  return new Set(parts).size > 1 ? [...new Set(parts)] : [];
 }
 /** 영어 원문이 낼 수 있는 사람을 좁히는 말. only: 특정 학교·전공·나이만 · student: 학생 대회 — 한국어 안내가 넘겨짚지 않게 */
 const EN_ONLY = /\bexclusive(?:ly)?\b[^.\n]{0,60}\b(?:for|to|students?)\b|\b(?:open|restricted|limited)\s+(?:only|exclusively)\s+(?:to|for)\b|\b(?:restricted|limited) to\b[^.\n]{0,40}\bstudents?\b|\bonly\b[^.\n]{0,50}\b(?:students?|undergraduates?|postgraduates?|participants? (?:from|of)|eligible|enrolled)\b|\b(?:students?|undergraduates?|postgraduates?)\b[^.\n]{0,40}\bonly\b|\b\d{2}\s*(?:years?|yrs?)\b[^.\n]{0,14}\b(?:old|age|above|older)|\bage(?:d|s)?\b[^.\n]{0,24}\b\d{2}\b|\b(?:must|should|need to) be\b[^.\n]{0,40}\b(?:enrolled|residents?|citizens?)\b/i;
 const EN_STUDENT = /\b(?:enrolled|pursuing)\b|\b(?:recent|current)\s+(?:graduates?|students?)\b|\b(?:college|university|undergraduate|engineering|management|school)\s+students?\b|\bstudents? (?:of|from|across|at)\b|\bopen to\b[^.\n]{0,40}\bstudents?\b/i;
+/** 「Only shortlisted teams will be eligible」는 다음 단계 이야기지 낼 수 있는 사람이 아니다 */
+const NEXT_STAGE = /short-?list|qualif|selected|finalists?|winners?|\btop\s+\d/i;
+const isOnly = (l: string): boolean => l.split(/(?<=[.!?])\s+/).some((s) => EN_ONLY.test(s) && !NEXT_STAGE.test(s));
+/** 영어 줄이 낼 수 있는 사람을 말하는지 */
+export const EN_AUDIENCE = /\b(?:students?|under-?graduates?|post-?graduates?|graduates?|professionals?|freshers?|anyone|everyone|open to(?!\s*(?:teams?|individuals? or|solo|duo|[:：]|$))|enrolled|aged?|\d{2}\s*years?|B\.?\s?Tech|MBA)\b/i;
+/** 영어 원문의 자격 문장 — 이름표 아래 줄(who)에 사람이 없으면 글 가운데 「Open to all college students」를 찾는다. 사람을 말하는 줄이 먼저. 없으면 빈 목록 */
+export function englishWho(url: string, raw: string, who: readonly string[]): string[] {
+  const html = bodyHtml(url, raw);
+  if (!html) return [];
+  const says = (s: string) => (EN_ONLY.test(s) || /\bopen (?:to|for)\b/i.test(s) || /\b(?:who can|eligible)\b/i.test(s)) && EN_AUDIENCE.test(s) && !NEXT_STAGE.test(s) && !/\b(?:prizes?|certificates?|cash|judg|mentor)/i.test(s);
+  const found = linesOf(html).map((l) => l.text.replace(BULLET, '').trim()).flatMap((l) => (l.length > 160 ? l.split(/(?<=[.!?])\s+/) : [l])).filter((s) => says(s) && s.length <= 300 && !HARD.test(s) && !findForbidden(s).length);
+  const named = who.filter((l) => EN_AUDIENCE.test(l) && !NEXT_STAGE.test(l));
+  if (!named.length) return [...new Set(found)].slice(0, 2);
+  const narrower = named.some((l) => EN_ONLY.test(l)) ? [] : found.filter((s) => EN_ONLY.test(s) && !who.some((w) => w.includes(s))).slice(0, 1); // 이름표 밖에서 더 좁힌 한 줄
+  const all = [...who, ...narrower];
+  return all.join(' ').length <= 280 ? all : [...named, ...narrower, ...who.filter((l) => !named.includes(l))]; // 길면 사람을 말하는 줄이 먼저
+}
 export function englishLimit(url: string, raw: string): 'only' | 'student' | null {
   const html = bodyHtml(url, raw);
   if (!html) return null;
   const ls = linesOf(html).map((l) => l.text);
-  return ls.some((l) => EN_ONLY.test(l)) ? 'only' : ls.some((l) => EN_STUDENT.test(l)) ? 'student' : null;
+  return ls.some(isOnly) ? 'only' : ls.some((l) => EN_STUDENT.test(l)) ? 'student' : null;
 }
 
 /** line: 옮길 줄 · lost: 답인데 못 옮김(묶음이 성하지 않다) · 둘 다 없으면 답이 아니라 뺀 줄 */
-type Item = { line?: string; lost?: boolean; num?: boolean; address?: boolean; run?: boolean };
+type Item = { line?: string; lost?: boolean; num?: boolean; address?: boolean; run?: boolean; late?: boolean };
 type Section = { head: string | null; items: Item[]; stray?: boolean };
-const sizeOf = (xs: readonly Item[]): number => xs.reduce((n, x) => n + x.line!.length, 0);
+const sizeOf = (xs: readonly Item[]): number => xs.reduce((n, x) => n + (x.late ? 0 : x.line!.length), 0); // 뒤에 내야 하는 날은 길이 한도에서 빼서 다른 묶음을 밀어내지 않는다
 /** 이어진 목록·표는 한 덩어리 — 길이가 넘쳐도 가운데서 끊지 않는다 */
 function blocksOf(xs: readonly Item[]): Item[][] {
   const out: Item[][] = [];
@@ -309,6 +343,13 @@ const LATER = /(?:과제|산출물|결과물|완성작|완성본|본선|최종|2
 /** 분량·횟수 조건 — 마감 날짜가 섞였어도 빼면 필수 조건이 사라진다(12/23 채점: 「25화 이상 또는 10만 자 이상」) */
 const AMOUNT = /\d\s*(?:만\s*)?(?:화|자|편|회|매|쪽|장|분|초|곡|페이지|건)\s*(?:이상|이하|이내|내외)/;
 const onDay = (l: string, ymd: string | null): boolean => !!ymd && [...l.matchAll(DATES)].some((m) => +m[2] === +ymd.slice(5, 7) && +m[4] === +ymd.slice(8, 10));
+/** 접수 마감보다 뒤에 내야 하는 날 — 「서면제출: ~ 2027.1.22.」「논문 제출 기한 : 4월 30일」. 이름이 무엇이든 놓치면 탈락이다(12/23 채점: 6쪽) */
+const lateSubmit = (l: string, ymd: string | null): boolean => !!ymd && /제출[^:：]{0,12}[:：]/.test(l) && [...l.matchAll(DATES)].some((m) => {
+  const y = m[1]?.replace(/\D/g, '');
+  return !!y && +m[2] >= 1 && +m[2] <= 12 && +m[4] >= 1 && +m[4] <= 31 && `${y.length === 4 ? y : `20${y}`}-${m[2].padStart(2, '0')}-${m[4].padStart(2, '0')}` > ymd;
+});
+/** 과제에 따라 마감이 둘 — 「…까지, ○○ 과제의 경우 …까지」. 마감 칸은 이른 날 하나라 늦은 날은 이 줄이 말한다 */
+const TWO_DUE = /까지[^\n]*경우[^\n]*까지/;
 /** 이름이 특별한 일정(「오디션 일정」)은 날짜 줄이 이름 없이도 답이다. 「모집 일정」 같은 두루 쓰는 이름은 아니다 */
 const PLAIN_PLAN = /^(?:공모|모집|접수|진행|추진|주요|전체|대회|사업|심사|세부|향후|선발|신청|지원|응모)?(?:일정|및|·|\/)*(?:안내)?$/;
 function judge(l: string, head: string | null, koreanDoc: boolean, deadline: string | null): Item {
@@ -317,6 +358,7 @@ function judge(l: string, head: string | null, koreanDoc: boolean, deadline: str
   const none: Item = { num }, lost: Item = { num, lost: true };
   if (head && /\d\s*(?:만\s*)?(?:원|엔|달러)/.test(bare) && !/계좌/.test(bare) && hasDate(bare) && DATED_ENTRY.test(bare)) return lost; // 「얼리버드 접수: 12월 31일까지 / 200,000원」 — 날짜는 못 싣는데 값은 답이다
   if (head && /제출|서류|자료/.test(head) && /^(?:\d{1,2}[.)]\s*)?(?:연락처|전화번호|이메일)$/.test(bare)) return { line: bare, num }; // 낼 것의 하나다
+  if ((lateSubmit(bare, deadline) || (TWO_DUE.test(bare) && hasDate(bare))) && !HARD.test(bare) && !PORTAL.test(l) && bare.length <= LINE_MAX && !findForbidden(bare).length) return { line: bare, num, late: true };
   if (HOTLINE.test(l)) return head && /필수|포함|기재/.test(l) ? lost : none;
   if (PORTAL.test(l) || BUTTON.test(bare) || FILLER.test(l) || ASIDE.test(l)) return none;
   if (FILE.test(l) && (!head || !/\s/.test(bare))) return none;
