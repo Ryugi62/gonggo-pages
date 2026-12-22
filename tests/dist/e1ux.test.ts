@@ -66,7 +66,8 @@ describe('겹친 감점 — 위계·간격·반응·고정·조사', () => {
     expect(find).not.toContain('>↑<');
   });
   it('프로그램 스크롤(스크롤 복원·앵커)이 아니라 사용자 입력 뒤에만 맨 위로를 연다', () => {
-    expect(h0).toMatch(/touchmove|wheel|keydown/);
+    expect(h0).toContain('src="/door.js"');   // §66 공용 파일로 옮김
+    expect(readFileSync('dist/door.js', 'utf8')).toMatch(/touchmove|wheel|keydown/);
   });
   it('.ics 받은 뒤 안내 한 줄(#cal-note, role=status) — 읽는 법 화면 묶음', () => {
     const withCal = slugs.filter((x) => existsSync(`dist/g/${x}/read/index.html`)).slice(0, 400).map((x) => readFileSync(`dist/g/${x}/read/index.html`, 'utf8')).find((h) => h.includes('/cal/g/'))!;

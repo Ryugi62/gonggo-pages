@@ -47,6 +47,14 @@ export const isBodyLabel = (l: string): boolean => /[:：]$/.test(l);
 export const bodyText = (l: string): string => (isBodyHead(l) ? l.slice(HEAD_MARK.length) : l);
 export const isEnglishBody = (lines: readonly string[]): boolean => lines.length > 0 && !lines.some((l) => /[가-힣]/.test(l));
 
+/** 총상금 — 뒤에 붙은 +·K·lakhs까지가 금액이다. 「₹25, 000」처럼 끊겨 확신할 수 없으면 없음 */
+function prizeOf(line: string): string | null {
+  const m = /(?:total )?(?:prize|cash|reward)s?\s*(?:pool|money|worth)\b[^.\d₹$]{0,20}((?:₹|INR|Rs\.?|\$|USD)\s?\d[\d,]*(?:\.\d+)?\s?\+?(?:\s?(?:lakhs?|lacs?|crores?|thousand|million|[kKLM])\b)?\+?)(.{0,6})/i.exec(line);
+  if (!m) return null;
+  const v = m[1].trim().replace(/,$/, '');
+  return /^\s*\d/.test(m[2]) || (/^[A-Za-z]/.test(m[2]) && !/[\s,]$/.test(m[1])) || /,\d{1,2}$/.test(v) ? null : v;
+}
+
 /** 영어 원문뿐인 공고의 한국어 안내 — 이미 있는 칸(주최·분류·자격)과 원문의 총상금만 쓴다. 값이 없으면 그 문장은 없다 */
 export function englishIntro(l: { organizer: string | null; category: string; eligibility: string | null | undefined; lines: readonly string[] }): string {
   const kind = l.category === '공모전' ? '대회' : l.category; // unstop 은 퀴즈·사례 풀이까지 「공모전」으로 들어온다
@@ -54,8 +62,8 @@ export function englishIntro(l: { organizer: string | null; category: string; el
   const under = /Undergraduate|Engineering|Management|Arts/i.test(e), post = /Postgraduate/i.test(e), work = /Fresher|Experienced/i.test(e), school = /School Students/i.test(e);
   const who = [school && '중·고등학생', under && '대학생', post && '대학원생', work && '취업 준비생과 직장인'].filter(Boolean).join(', ');
   const open = /^Eligibility:\s*All\s*$/i.test(e) ? '누구나 낼 수 있어요.' : who ? `${who}이 낼 수 있어요.` : '';
-  const pool = l.lines.map((x) => /(?:total )?(?:prize|cash|reward)s?\s*(?:pool|money|worth)\b[^.\d₹$]{0,20}((?:₹|INR|Rs\.?|\$|USD)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:lakhs?|crores?|k|million)\b)?)/i.exec(x)?.[1]).find(Boolean);
-  return [`${l.organizer ? `${l.organizer}에서 여는 ` : ''}해외 ${kind}예요.`.replace('해커톤예요', '해커톤이에요').replace('활동예요', '활동이에요'), open, pool ? `상금은 ${pool}라고 적혀 있어요.` : '', '아래는 주최 측이 쓴 영어 원문이에요.'].filter(Boolean).join(' ');
+  const pool = l.lines.map(prizeOf).find(Boolean);
+  return [`${l.organizer ? `${l.organizer}에서 여는 ` : ''}해외 ${kind}예요.`.replace('해커톤예요', '해커톤이에요').replace('활동예요', '활동이에요'), open, pool ? `상금은 원문에 「${pool}」로 적혀 있어요.` : '', '아래는 주최 측이 쓴 영어 원문이에요.'].filter(Boolean).join(' ');
 }
 
 /** 접힌 채 보이는 높이(폰 390 폭에서 글 줄 수) */
@@ -112,7 +120,10 @@ function dedupe(lines: readonly string[], quote: string | null | undefined): { p
   const parts = partsOf(lines).flatMap((p): Part[] => {
     if (!p.head) { const ls = p.lines.filter((l) => !(l.length >= 14 && has(l, 1))); return ls.length ? [{ ...p, lines: ls }] : []; }
     if (!p.lines.some((l) => has(l, 12))) return [p];
-    if (!who && WHO_HEAD.test(p.head) && !p.lines.every((l) => has(l, 1))) who = p.lines;
+    const all = p.lines.every((l) => has(l, 1));
+    if (!all && !WHO_HEAD.test(p.head)) return [p]; // 자격이 아닌 묶음은 한 줄이 겹쳐도 온전히 둔다
+    if (!all && who) return [p];
+    if (!all) who = p.lines;
     return [];
   });
   return { parts, who };
@@ -124,8 +135,8 @@ function fold(parts: Part[]): { lead: string[]; rest: string[] } {
   if (bodyRows(all) <= LEAD_ROWS + 2) return { lead: all, rest: [] }; // 두 줄 남기고 접지 않는다
   const lead: string[] = [];
   let i = 0;
-  const ends = all.flatMap((l, k) => { const r = isBodyHead(l) ? bodyRows(all.slice(0, k)) : 0; return r >= LEAD_ROWS / 2 && r <= LEAD_ROWS + 1 ? [k] : []; });
-  if (ends.length) { i = ends.at(-1)!; lead.push(...all.slice(0, i)); } // 이름표 묶음이 끝나는 곳에서 접는다
+  const ends = all.flatMap((l, k) => { const r = isBodyHead(l) ? bodyRows(all.slice(0, k)) : 0; return r >= LEAD_ROWS / 2 && r <= LEAD_ROWS + 3 ? [k] : []; });
+  if (ends.length) { i = ends.filter((k) => bodyRows(all.slice(0, k)) <= LEAD_ROWS + 1).at(-1) ?? ends[0]; lead.push(...all.slice(0, i)); } // 이름표 묶음이 끝나는 곳에서 접는다
   else while (i < all.length) {
     let to = i + 1;
     while (to < all.length && (isBodyHead(all[to - 1]) || isBodyLabel(all[to - 1]))) to++; // 이름표는 첫 내용과 함께만 보인다
@@ -159,6 +170,10 @@ export function trimPage(html: string, max = PAGE_MAX): string {
       if (from < 0 || to < 0 || !/<p class="sub/.test(lead.slice(0, cutAt))) break;
       out = out.slice(0, from + cutAt) + out.slice(to);
       continue;
+    }
+    if (!m[0].includes('<h3')) { // 접은 칸이 앞 이름표 묶음에서 이어진 줄뿐이면 그 묶음을 앞에서부터 통째로
+      const from = out.indexOf('<h2 id="body-h"'), head = out.lastIndexOf('<h3', m.index);
+      if (from >= 0 && head > from && /<p class="sub/.test(out.slice(from, head))) { out = out.slice(0, head) + out.slice(m.index + m[0].length); continue; }
     }
     const at = m[0].includes('<h3') ? m[0].lastIndexOf('<h3') : m[0].lastIndexOf('<p '); // 이름표 묶음은 통째로
     const tail = m[0].slice(m[0].lastIndexOf('</p>') + 4); // 끝의 접기 단추

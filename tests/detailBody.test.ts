@@ -99,7 +99,7 @@ describe('trimPage (SPEC §66)', () => {
 describe('영어 원문 안내 (12/22 재채점 r3)', () => {
   const f = (o: Partial<Parameters<typeof englishIntro>[0]>) => englishIntro({ organizer: 'IIT', category: '공모전', eligibility: null, lines: [], ...o });
   it('자격과 총상금이 있으면 붙이고, 없으면 그 문장을 만들지 않는다', () => {
-    expect(f({ eligibility: 'Eligibility: Undergraduate, Postgraduate, Engineering Students', lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 대학생, 대학원생이 낼 수 있어요. 상금은 ₹25,000라고 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
+    expect(f({ eligibility: 'Eligibility: Undergraduate, Postgraduate, Engineering Students', lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 대학생, 대학원생이 낼 수 있어요. 상금은 원문에 「₹25,000」로 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ organizer: null, category: '해커톤', eligibility: 'Eligibility: All' })).toBe('해외 해커톤이에요. 누구나 낼 수 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ lines: ['1st place: ₹10,000'] })).not.toContain('상금');
   });
@@ -114,5 +114,25 @@ describe('용량·되풀이 (12/22)', () => {
   it('첫 줄이 길고 「:」로 끝나도 답까지 보인다', () => {
     const r = splitBody([`${'가'.repeat(150)}:`, '나'.repeat(80), '다'.repeat(90), '라'.repeat(90)], null);
     expect(r.lead.at(-1)).toBe('나'.repeat(80));
+  });
+});
+
+describe('12/22 세 번째 채점', () => {
+  const f = (line: string) => englishIntro({ organizer: null, category: '해커톤', eligibility: null, lines: [line] });
+  it('상금의 +·K·lakhs까지 옮기고, 끝의 쉼표는 뗀다', () => {
+    expect(f('Prize pool of ₹20+K.')).toContain('「₹20+K」');
+    expect(f('it has prizes worth INR 10+ lakhs at stake')).toContain('「INR 10+ lakhs」');
+    expect(f('total prize pool of ₹2,50,000, and goodies')).toContain('「₹2,50,000」');
+    expect(f('total prize pool of $5K+ this year')).toContain('「$5K+」');
+  });
+  it('금액이 끊겨 있으면 문장을 만들지 않는다', () => expect(f('total prize pool of ₹25, 000')).not.toContain('상금'));
+  it('용량을 덜 때 앞에서 이어진 이름표 묶음의 가운데를 자르지 않는다(사랑의열매 5개 분야)', () => {
+    const p = '<section><h2 id="body-h">어떤 공고인가요?</h2><h3>소개</h3><p class="sub">가</p><h3>분야</h3><p class="sub">하나</p><details class="fold body-more"><summary>더</summary><p class="sub">둘</p><p class="sub">셋</p><button>접기</button></details><p class="small body-src">안내</p></section>';
+    const t = trimPage(p, new TextEncoder().encode(p).length - 1);
+    expect(t).not.toContain('분야'); expect(t).not.toContain('하나'); expect(t).toContain('<p class="sub">가</p>'); expect(t).not.toContain('<details');
+  });
+  it('자격이 아닌 묶음은 한 줄이 자격 칸과 겹쳐도 통째로 빠지지 않는다', () => {
+    const r = splitBody(['## 기술 분야', '맥주·홈브루잉', '맞춤형 화장품(수분크림, 스킨)'], '창업 희망자 - 맞춤형 화장품(수분크림, 스킨) 제작 실습');
+    expect(r.lead).toEqual(['## 기술 분야', '맥주·홈브루잉', '맞춤형 화장품(수분크림, 스킨)']);
   });
 });

@@ -2,7 +2,7 @@
 import type { PublicListing } from '../domain/listing.ts';
 import { isOpen, quoteDeadlineTime } from '../domain/freshness.ts';
 
-export interface DeadlineFix { url: string; reported: string; deadline: string; quote: string; checkedAt: string }
+export interface DeadlineFix { url: string; reported: string; deadline: string; quote: string; checkedAt: string; time?: string }
 
 /** reported = 고칠 때 원 사이트가 적어 둔 값. 그 값이 아니면(사이트가 고쳤거나 다음 회차에 주소를 다시 씀) 건드리지 않는다 */
 export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<string, DeadlineFix>): PublicListing[] {
@@ -10,7 +10,7 @@ export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<s
   return listings.map((l) => {
     const f = fixes.get(l.url);
     if (!f || l.deadline !== f.reported) return l;
-    return { ...l, deadline: f.deadline, deadlineTime: quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? l.deadlineTime };
+    return { ...l, deadline: f.deadline, deadlineTime: f.time ?? quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? l.deadlineTime };
   });
 }
 
@@ -21,3 +21,7 @@ export function deadlineTargets(fresh: PublicListing[], published: PublicListing
   const always = (u: string) => /^https?:\/\/(?:(?:www\.)?(?:wevity|unstop)|[^/]+\.devpost)\.com\//.test(u); // 목록에 신청 마감 날짜가 따로 없던 곳은 가까운 마감도 상세와 대조
   return [...fresh, ...published].filter((l) => !l.rolling && !!l.deadline && (l.deadline >= from || always(l.url)) && isOpen(l, today) && !seen.has(l.url) && !taken.has(l.url) && !!taken.add(l.url));
 }
+
+/** 자격 칸에 다른 공고의 제목이 들어온 것(「… 모집 공고 2026.08.10」) — 비워서 다음 회차가 원문으로 다시 채우게 한다(12/22 채점: 5쪽) */
+export const isForeignTitle = (q: string | null): boolean => !!q && /(?:공고|계획|모집|안내)\s*20\d{2}\.\d{2}\.\d{2}\s*$/.test(q) && q.length < 120;
+export const dropForeignTitle = (listings: PublicListing[]): PublicListing[] => listings.map((l) => (isForeignTitle(l.eligibilityQuote) ? { ...l, eligibilityQuote: null } : l));

@@ -18,4 +18,27 @@ describe('어떤 공고인가요? 칸', () => {
   it('입금 계좌·예금주·깨진 기호가 없다', () => expect(bad((h) => /예금주|은행[^\d<]{0,6}\d[\d-]{8,}|&amp;[a-z]+\d*;/.test(panel(h)))).toEqual([]));
   it('참가비 밑에 심사평 값이 오지 않는다(ISAC)', () => expect(panel(readFileSync('dist/g/3-isac-0b150de6/index.html', 'utf8')).replace(/<[^>]+>/g, '|')).toMatch(/참가비\|+연주 1건당 일반 접수 5,000엔[\s\S]*심사평\|+연주 1건당 3,000엔 추가/));
   it('깨진 심사 기준 인용이 없다', () => expect(readFileSync('dist/g/no-mercy-markets-mock-stock-competition-bbfb0f9e/index.html', 'utf8')).not.toContain('극대화에 없음)'));
+  // 12/22 세 번째 채점 r1~r3
+  it('표 머리글이 이름표의 답으로 나오지 않는다', () => expect(bad((h) => /<\/h3>\s*<p[^>]*>\s*(?:구\s*분|인원|상금|비고|부문|수상 팀)\s*<\/p>/.test(panel(h)))).toEqual([]));
+  it('용량 때문에 공고 내용이 잘린 쪽이 없다 — 저장된 이름표 묶음은 화면에 온전하다', () => {
+    const text = (s: string) => s.replace(/<\/?[a-z][^>]*>/gi, '').replace(/&(?:#34|quot|#39|lt|gt|amp);/g, '').replace(/[^\p{L}\p{N}]/gu, '');
+    const elig = new Map((JSON.parse(readFileSync('data/listings.json', 'utf8')) as { listings: { slug: string; eligibilityQuote: string | null }[] }).listings.map((l) => [l.slug, l.eligibilityQuote]));   // 자격 칸과 같은 묶음은 그 칸이 보여 준다
+    const urls = new Map((JSON.parse(readFileSync('data/listings.json', 'utf8')) as { listings: { slug: string; url: string }[] }).listings.map((l) => [l.slug, l.url]));
+    const rows = new Map(readFileSync('data/body.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { url: string; lines: string[] }).map((r) => [r.url, r.lines]));
+    const cut = pages.filter(([s, h]) => {
+      const shown = text(h.slice(h.indexOf('<h1')).replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<summary[\s\S]*?<\/summary>/g, '')) + text(elig.get(s) ?? '');
+      let hit = 0, miss = 0;
+      const end = () => { const x = hit > 0 && miss > 0; hit = miss = 0; return x; };
+      let headed = false, broken = false;
+      for (const l of rows.get(urls.get(s)!) ?? []) { if (l.startsWith('## ')) { broken ||= headed && end(); end(); headed = true; } else if (shown.includes(text(l))) hit++; else miss++; }
+      return broken || (headed && end());
+    }).map(([s]) => s);
+    expect(cut).toEqual([]);
+  });
+  it('영어 안내의 상금은 끊긴 값이 아니다', () => expect(bad((h) => /상금은 원문에 「[^」]*(?:,|,\d{1,2})」/.test(h))).toEqual([]));
+  it('1919 오디션은 마감 시각이, 사랑의열매는 분야 다섯이 다 보인다', () => {
+    const p = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');
+    expect(p('1919-c1a128ed')).toContain('13:00');
+    if (p('g-991d81d2').includes('id="body-h"')) for (const w of ['환경', '기타']) expect(panel(p('g-991d81d2'))).toContain(w);
+  });
 });

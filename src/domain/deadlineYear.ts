@@ -90,3 +90,26 @@ export function devpostEnd(url: string, deadline: string, period: string): YearS
   const over = (Date.parse(deadline) - Date.parse(end)) / 86_400_000;
   return over === 0 || over === 1 ? null : { deadline: end, quote: `submission period ${period.trim()}` };
 }
+
+/** 「접수기간 … ~ 2026년 12월 23일 (수) 13:00」의 시각 — 접수를 말하는 줄에서 마감일 바로 뒤에 적힌 것만, 서로 다르면 모른다(12/22 검수: 1919 오디션이 시각 없이 보임) */
+export function termTime(deadline: string, text: string): { time: string; quote: string } | null {
+  const [y, m, d] = deadline.split('-').map(Number);
+  const hs = hits(text), found = new Map<string, string>();
+  for (const [i, h] of hs.entries()) {
+    if (h.m !== m || h.d !== d || (h.y !== null && h.y !== y)) continue;
+    const start = h.range ? hs[i - 1]!.at : h.at;
+    const before = text.slice(Math.max(0, start - 30), start);
+    const lastOf = (re: RegExp) => Math.max(-1, ...[...before.matchAll(new RegExp(re.source, 'gi'))].map((k) => k.index ?? -1));
+    if (lastOf(APPLY) <= lastOf(OTHER) || /"\s*:\s*"/.test(before)) continue; // JSON 칸의 시각은 접수 마감이 아닐 수 있다
+    const t = /^\s*일?\s*[.,]?\s*(?:[([]\s*[월화수목금토일](?:요일)?\s*[)\]])?\s*[,.]?\s*[([]?\s*(오전|오후|낮|밤|자정|정오)?\s*(?:(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{1,2})\s*분)?))?/.exec(text.slice(h.end, h.end + 30));
+    if (!t || (!t[2] && t[1] !== '자정' && t[1] !== '정오') || /^\s*(?::\d{2})?\s*[~∼–-]\s*\d/.test(text.slice(h.end + t[0].length, h.end + t[0].length + 8))) continue;
+    let hh = t[2] ? Number(t[2]) : t[1] === '정오' ? 12 : 24;
+    const mm = Number(t[3] ?? t[4] ?? 0);
+    if (/오후|밤/.test(t[1] ?? '') && hh < 12) hh += 12;
+    if (hh > 24 || mm > 59 || (hh === 0 && mm === 0)) continue; // 00:00은 날짜만 적은 칸이다
+    found.set(hh === 24 ? '23:59' : `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, text.slice(Math.max(0, start - 20), h.end + t[0].length).trim());
+  }
+  if (found.size !== 1) return null;
+  const [[time, quote]] = [...found];
+  return { time, quote };
+}

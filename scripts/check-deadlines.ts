@@ -10,7 +10,7 @@ import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { fillFetchUrl, textOf } from '../src/domain/fillExtract.ts';
-import { devpostEnd, postedDate, unstopRegnEnd, wevityTerm, yearSlip } from '../src/domain/deadlineYear.ts';
+import { devpostEnd, postedDate, termTime, unstopRegnEnd, wevityTerm, yearSlip } from '../src/domain/deadlineYear.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
@@ -84,7 +84,12 @@ await Promise.all([...bySite].map(async ([host, list]) => {
     streak = 0; s.read++; seen[l.url] = today;
     const text = plain(html);
     const hit = yearSlip(l.deadline!, text, { today, posted: postedDate(l.url, html) }) ?? wevityTerm(l.url, l.deadline!, text) ?? unstopRegnEnd(l.url, l.deadline!, html);
-    if (!hit) continue;
+    if (!hit) {
+      const read = host === 'unstop.com' ? null : termTime(l.deadline!, text); // 접수 기간 줄의 시각
+      const t = read && read.time !== l.deadlineTime && (!l.deadlineTime || ['00:00', '23:59'].includes(l.deadlineTime)) ? read : null; // 모음 사이트는 시각을 모르면 23:59로 적는다
+      if (t && known.get(l.url)?.time !== t.time) { console.log(`마감 시각 ${l.deadline} ${t.time} · ${l.name} · 「${t.quote}」`); appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: l.deadline, deadline: l.deadline, quote: t.quote, checkedAt: today, time: t.time })}\n`); }
+      continue;
+    }
     s.slip++;
     save(l, hit);
   }

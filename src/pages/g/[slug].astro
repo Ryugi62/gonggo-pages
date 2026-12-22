@@ -85,7 +85,7 @@ import { detailGraphicOf } from '../../application/emptyGraphics.ts';
 import DetailFit from '../../components/DetailFit.astro';
 import BackLine from '../../components/BackLine.astro';
 import { toCoreListing } from '../../application/startFlow.ts';
-import { fitView, infoRows, subtitleOf, ELIG_FALLBACK } from '../../application/detailFit.ts';
+import { fitView, infoRows, subtitleOf, ELIG_FALLBACK, ELIG_BELOW } from '../../application/detailFit.ts';
 import { plainQuote } from '../../application/listClean.ts';
 import { isTeamContest } from '../../application/findFlow.ts';
 import { tidyQuote as snipTidy, eligibilitySnippet } from '../../application/quickStart.ts';
@@ -98,7 +98,8 @@ const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
 const rows = infoRows({ deadlineText: l.deadline ? deadlineText : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
 const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹치면 부제 생략(10회차 r1)
-const infoShown = rows;   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
+const whoBelow = !!body.who || (!!elig && !closed) || body.lead.concat(body.rest).some((x) => isBodyHead(x) && /자격|대상|eligib/i.test(x) && !/^## (?:시상|수상)/.test(x));   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
+const infoShown = rows.map((r) => (r.value === ELIG_FALLBACK && whoBelow ? { ...r, value: ELIG_BELOW } : r));   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
 ---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={!googleIndexable} toTop={body.lead.length > 0}>

@@ -1,3 +1,4 @@
+import { TO_TOP_SCRIPT } from '../src/application/doorScript.ts';
 import { subscriptionOffer } from '@gonggokok/core';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -218,7 +219,7 @@ describe('§50 15회차 — 14회차 검수(gk14a·gk14b·gk14c) 반영', () => 
 describe('§50 16회차 — 15회차 검수(gk15c) 반영', () => {
   const layout = () => readFileSync('src/layouts/Layout.astro', 'utf8');
   it('「맨 위로」는 보이는 하단 바의 실제 높이 위에 뜬다 — 준비 틀 대필 금지 문장을 가리지 않게(gk15c)', () => {
-    expect(layout()).toMatch(/querySelector\('\.cta-bar:not\(\[hidden\]\)'\)/);
-    expect(layout()).toMatch(/b\.style\.bottom=\(bar\.offsetHeight\+16\)\+'px'/);
+    expect(TO_TOP_SCRIPT).toMatch(/querySelector\('\.cta-bar:not\(\[hidden\]\)'\)/);
+    expect(TO_TOP_SCRIPT).toMatch(/b\.style\.bottom=\(bar\.offsetHeight\+16\)\+'px'/);
   });
 });

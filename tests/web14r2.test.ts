@@ -1,3 +1,4 @@
+import { TO_TOP_SCRIPT } from '../src/application/doorScript.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { prepInfoLine } from '../src/application/picksNav.ts';
@@ -25,7 +26,7 @@ describe('A 맨 위로는 4화면 넘는 목록(찾기·저장 목록)에만', (
     }
   });
   it('버튼은 보이는 하단 주 버튼의 실제 높이 위로 띄운다', () => {
-    expect(layout).toContain("bar.offsetHeight+16");
+    expect(TO_TOP_SCRIPT).toContain("bar.offsetHeight+16");
   });
 });
 

@@ -1,4 +1,5 @@
 ---
+import { TO_TOP_SCRIPT } from '../application/doorScript.ts';
 import { SITE_NAME, REPO_URL, IS_AWS } from '../infrastructure/config.ts';
 import { generatedAt } from '../adapters/site/data.ts';
 import LegalFooter from '../components/LegalFooter.astro';
@@ -104,9 +105,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     (function(){var a=document.querySelector('a.brand');if(a&&document.querySelector('.bl')){var s=document.createElement('span');s.className='brand';s.innerHTML=a.innerHTML;a.replaceWith(s)}})();
   </script>
   {/* 위로 올리는 스크롤에 나타난다. 입력 이벤트 유무로 거르지 않는다(스크립트 스크롤에도 — 12/08 4회차 r1) — 열린 직후 1초의 복원 스크롤만 뺀다(11/22 검수) */}
-  <script is:inline>
-    (function(){var b=document.querySelector('.to-top');if(!b)return;var set=function(v){if(v){var bar=document.querySelector('.cta-bar:not([hidden])');if(bar&&bar.offsetHeight){b.style.bottom=(bar.offsetHeight+16)+'px';}else{b.style.bottom='';}}b.hidden=!v;};var y0=window.scrollY,vh=window.innerHeight,u=0,t0=Date.now();['touchstart','touchmove','wheel','keydown','pointerdown'].forEach(function(n){window.addEventListener(n,function(){u=Date.now()},{passive:true})});window.addEventListener('scroll',function(){var y=window.scrollY;if(y<=vh||y>y0)set(false);else if(y<y0&&Date.now()-t0>1000)set(true);y0=y},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});set(false)})})();
-  </script>
+  {legal && toTop && <script is:inline set:html={TO_TOP_SCRIPT}></script>}   {/* 나머지 화면은 /door.js가 싣는다 — 상세 40KB 안에 공고 내용을 더 싣게(§66) */}
   <script is:inline>
     document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-intent]');if(!a)return;var p=a.getAttribute('data-intent')||'';if(p==='/intent/app-card'&&!document.querySelector('script[data-door]')){var dev=/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)?'mobile':'pc';var lp=location.pathname;var pg=lp==='/'?'home':/^\/pro\/?$/.test(lp)?'pro':'other';var t=/[?&]gk_test=(?:1|true)(?:&|$)/i.test(location.search)||/(?:^|;\s*)gk_test=(?:1|true)(?:;|$)/i.test(document.cookie);p='/intent/app-card?action=cta_click&device='+dev+'&page='+pg+(t?'&gk_test=1':'');}else if(p==='/intent/app-card')return;try{window.va&&window.va('pageview',{route:'/intent/cal',path:p})}catch(x){}});
   </script>

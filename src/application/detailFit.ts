@@ -10,6 +10,8 @@ export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', pr
 export const ASK_ANSWERS_LINE = '질문 3개에 답하면 나한테 맞는지 알려 드려요';
 export const ASK_ANSWERS_HREF = '/start/?q=1';
 export const ELIG_FALLBACK = '원문에서 확인해 주세요';
+/** 자격 값은 없지만 같은 화면 아래 공고 내용에 자격이 실려 있을 때 */
+export const ELIG_BELOW = '아래 공고 내용에 있어요';
 
 const squash = (s: string): string => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
 /** 상세 부제 — 제목(titleNameFull)과 겹치면 생략(웹 10회차 r1: 부제가 제목을 그대로 반복). 겹침 = 한쪽이 다른 쪽을 품음 */
