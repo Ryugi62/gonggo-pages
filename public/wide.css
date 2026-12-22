@@ -21,11 +21,9 @@
   }
   main.wrap:has(> #fit) > .bridge-card { grid-area: 5 / 2 / span 4; margin-top: 20px; }
   main.wrap:has(> #fit):not(:has(> .acts)) > .bridge-card { grid-row: 1 / span 5; }
-  /* 「어떤 공고인가요?」가 홍보 앞에 온 쪽 — 오른쪽 칸 두 상자가 왼쪽 머리(그림·제목·정보) 높이에서 바로 이어진다. 부제·AI 표시가 있으면 한 줄씩 밀린다 */
-  main.wrap:has(> #fit):has(> .body-lines):not(:has(> .d-orig, > .ai-badge)) > .acts { grid-row: 1 / span 3; }
-  main.wrap:has(> #fit):has(> .body-lines):has(> .acts):not(:has(> .d-orig, > .ai-badge)) > .bridge-card { grid-row: 4 / span 5; }
-  main.wrap:has(> #fit):has(> .body-lines):has(> .d-orig):has(> .ai-badge) > .acts { grid-row: 1 / span 5; }
-  main.wrap:has(> #fit):has(> .body-lines):has(> .acts):has(> .d-orig):has(> .ai-badge) > .bridge-card { grid-row: 6 / span 4; }
+  /* 「어떤 공고인가요?」가 홍보 앞에 온 쪽 — 오른쪽 두 상자는 같은 칸에서 20px 간격으로 붙는다. 위 상자 높이는 화면이 잰다(--acts-h) */
+  main.wrap:has(> #fit):has(> .body-lines) > .acts { grid-area: 1 / 2 / span 12; }
+  main.wrap:has(> #fit):has(> .body-lines):has(> .acts) > .bridge-card { grid-area: 1 / 2 / span 12; margin-top: calc(var(--acts-h, 0px) + 20px); }
   /* 뒤로 화살표도 넓힌 본문의 왼쪽 끝에 맞춘다 */
   body:has(main > :is(#fit,.flt-head,.join-board,#d-title,#saved)) .bl { left: calc(clamp(18px, 2vw, 48px) - 16px); }
   main.wrap:has(> .flt-head), main.wrap:has(> #saved) {

@@ -33,7 +33,7 @@ describe('bodyLines', () => {
   });
   it('이름표가 달라도 날짜가 붙은 접수·등록 줄, 날짜만 있는 줄, 대표번호는 뺀다', () => {
     const b = bodyLines('https://www.wevity.com/?ix=1', 'x', wev([long, '2026. 10. 1. ~ 2026. 12. 31.', '2026.12.1.(화) 10:00 ~ 12.24.(목) 17:00', '1) 서류 접수 : 2026.12.9(수) ~ 2027.1.4(월)', "공고기간 : '26. 11. 20. ~ '27. 1. 10.", '사전등록 기간 : 2026. 12. 22. (화) 오후 2시까지', '4가지 미션, 누구나 참여 가능, 2027년 1월 11일까지 접수', '고객상담센터 1666-1122', '3) 결과 발표 : 2027.1.11(월) 합격자 개별 연락'].map((x) => `<p>${x}</p>`).join('')));
-    expect(b).toEqual([long, '3) 결과 발표 : 2027.1.11(월) 합격자 개별 연락']);
+    expect(b).toEqual([long, '결과 발표 : 2027.1.11(월) 합격자 개별 연락']); // 앞 번호를 일부러 뺐으니 번호도 뗀다
   });
   it('모르는 사이트·지시문은 싣지 않는다', () => {
     expect(bodyLines('https://unknown.example/a', 'x', wev(`<p>${long}</p>`))).toBeNull();
@@ -64,5 +64,60 @@ describe('bodyLines', () => {
   it('짧은 인사만 빼고, 인사로 끝나는 소개 문장은 남긴다', () => {
     const intro = '우리 시에서는 지역경제 활성화를 위해 관광객을 유치한 사업자에게 인센티브를 지원하고자 하오니 많은 관심과 참여 바랍니다.';
     expect(bodyLines('https://www.wevity.com/?ix=1', 'x', ps([intro, long, '여러분의 많은 참여 바랍니다']))).toEqual([intro, long]);
+  });
+
+  // 12/22 재채점 r1~r3 막힘 — 답을 버린 이름표 밑에 다른 줄이 올라오거나, 목록에서 빠진 줄이 있는데 남은 것이 전부처럼 보이던 것
+  const go = (a: string[], url = 'https://www.wevity.com/?ix=1') => bodyLines(url, 'x', ps(a));
+  const ck = (rows: [string, string][]) => bodyLines('https://www.contestkorea.com/v?a=1', 'x', `<div class="view_detail_area">${rows.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('')}</div>`);
+  it('원문이 제목으로 표시한 줄은 사전에 없어도 이름표다(ISAC 심사평 · 스타크루 진행순서 · 유스스타 예선)', () => {
+    expect(ck([['참가비', '연주 1건당 일반 접수 5,000엔, 마감 전 14일간 7,000엔'], ['심사평', '연주 1건당 3,000엔 추가'], ['제출 자료', '30초 이상 10분 이내의 연주를 중단 없이 촬영한 무편집 영상']]))
+      .toEqual([H('참가비'), '연주 1건당 일반 접수 5,000엔, 마감 전 14일간 7,000엔', H('심사평'), '연주 1건당 3,000엔 추가', H('제출 자료'), '30초 이상 10분 이내의 연주를 중단 없이 촬영한 무편집 영상']);
+    expect(go([long, '■ 모집배역', '주·조연 및 앙상블', '<strong>우리가 찾는 사람</strong>', '- 무대를 좋아하는 누구나'])).toEqual([long, H('모집배역'), '주·조연 및 앙상블', H('우리가 찾는 사람'), '무대를 좋아하는 누구나']);
+  });
+  it('목록에서 한 줄이라도 못 옮기면 그 이름표 묶음을 통째로 뺀다(강남 지원방법 · 스타크루 지원방법)', () => {
+    expect(go([long, '■ 지원방법', '- 지원서 작성 후 biz.star@gmail.com 으로 접수', '- 보정되지 않은 사진 3장', '■ 필수확인', '정기회의는 토요일에 진행됩니다'])).toEqual([long, H('필수확인'), '정기회의는 토요일에 진행됩니다']);
+  });
+  it('제출 서류는 「첨부」「개인정보」 낱말이 들어도 옮긴다(1919 지원서 · 파세오 동의서)', () => {
+    expect(go([long, '■ 제출자료', '1. 지원서 (첨부파일 참조)', '2. 자유곡 (1분 30초 내외)', '3. 지정대사 (첨부파일 참조)'])).toEqual([long, H('제출자료'), '1. 지원서 (첨부파일 참조)', '2. 자유곡 (1분 30초 내외)', '3. 지정대사 (첨부파일 참조)']);
+    expect(go([long, '● 제출 형식', '- ① 참가신청서 및 개인정보 수집·이용 동의서', '- ② 패키지 디자인 이미지'])).toContain('① 참가신청서 및 개인정보 수집·이용 동의서');
+  });
+  it('연습·공연 날짜는 이름표와 함께 남기고, 접수 기간은 여전히 뺀다', () => {
+    expect(go([long, '■ 연습일정', '2027.01.11.(월)~02.25.(목)', '■ 접수기간', '2026년 11월 27일 (금) ~ 2026년 12월 23일 (수) 13:00', '■ 연습장소', '서울 소재 연습실'])).toEqual([long, H('연습일정'), '2027.01.11.(월)~02.25.(목)', H('연습장소'), '서울 소재 연습실']);
+  });
+  it('괄호나 줄 끝의 주소만 떼면 뜻이 통하는 줄은 주소만 뺀다(Priors 소개 · 온라인접수)', () => {
+    const en = 'The Year-End Competition is one week of live trading on a brand-new market, hosted on Priors';
+    expect(bodyLines('https://unstop.com/competitions/a-1', 'A', JSON.stringify({ data: { competition: { details: `<p>${en} (priorslab.com). Students from colleges everywhere take part.</p>` } } }))).toEqual([`${en}. Students from colleges everywhere take part.`]);
+    expect(go([long, '■ 접수방법', '온라인접수 kor@hanmail.net', '- 메일제목: [오디션접수] 이름_성별'])).toEqual([long, H('접수방법'), '온라인접수', '메일제목: [오디션접수] 이름_성별']);
+  });
+  it('입금 계좌·예금주 줄은 낱말 「계좌」가 없어도 뺀다', () => {
+    expect(go([long, '참가비', '개인 참가비 : 140,000원', '* 국민은행 435001-01-474575', '예금주 예술사회적협동조합', '입금자명 · 참가자이름+부문'])).toEqual([long, H('참가비'), '개인 참가비 : 140,000원']);
+  });
+  it('이름표 밑에서는 같은 글도 지우지 않는다(시상 표의 같은 혜택)', () => {
+    expect(go([long, '시상 내역', '대상', '500만원', 'Wall St. 탐방', '최우수상', '300만원', 'Wall St. 탐방'])!.filter((x) => x === 'Wall St. 탐방')).toHaveLength(2);
+  });
+  it('길이가 넘치면 묶음 가운데서 끊지 않고 그 묶음을 뺀다', () => {
+    const b = go([long.repeat(4), long.replace('부산', '창원').repeat(3), '제출 서류', ...Array.from({ length: 12 }, (_, i) => `${i + 1}. ${i}번째 서류는 주최 측이 정한 서식에 맞추어 작성한 뒤 정해진 순서대로 함께 묶어서 내야 하는 서류이며 원본이 필요합니다`), '유의 사항', '반환하지 않습니다'])!;
+    expect(b).not.toContain(H('제출 서류')); expect(b.slice(-2)).toEqual([H('유의 사항'), '반환하지 않습니다']);
+  });
+  it('일부러 뺀 접수·문의 줄 때문에 번호가 건너뛰면 번호를 뗀다', () => {
+    expect(go([long, '공모 안내', '1. 대상은 전국 대학생이에요', '2. 접수 기간: 2026. 11. 9. ~ 12. 23.', '3. 심사는 전문가 다섯 명이 해요'])).toEqual([long, H('공모 안내'), '대상은 전국 대학생이에요', '심사는 전문가 다섯 명이 해요']);
+  });
+  it('「:」로 끝나는 줄은 답과 함께만 남고, 글 끝에 오지 않는다(KRISS 제출 서류 목록)', () => {
+    expect(go([long, '제출 서류 목록 :', 'https://a.kr'])).toEqual([long]);
+    expect(go([long, '유의 사항', '- 심사는 공정하게 합니다', '- 추가 안내 :'])).toEqual([long, H('유의 사항'), '심사는 공정하게 합니다']);
+  });
+  it('영어 기호가 깨지지 않는다', () => {
+    expect(bodyLines('https://unstop.com/competitions/a-1', 'A', JSON.stringify({ data: { competition: { details: '<p>D&sup3; Caf&eacute; brings together designers from every college to build one product in a single day.</p>' } } }))![0]).toMatch(/^D³ Café/);
+  });
+  it('첫 답을 뺐으면 다음 줄을 답 자리에 올리지 않는다(국토연 공식 블로그)', () => {
+    expect(go([long, '■ 공식 블로그', 'https://blog.naver.com/a/1', '여러분의 아이디어가 더 나은 국토를 만듭니다'])).toEqual([long]);
+  });
+  it('「deadline」이 든 규칙 문장은 답이고, 마감 줄은 뺀다', () => {
+    const en = 'Students build one working product in a single day with mentors from every department.';
+    const f = (a: string[]) => bodyLines('https://unstop.com/competitions/a-1', 'A', JSON.stringify({ data: { competition: { details: a.map((x) => `<p>${x}</p>`).join('') } } }));
+    expect(f([en, 'Rules', 'Teams can be disqualified for missed deadlines or plagiarism.', 'Registration Deadline: 5 January 2027'])).toEqual([en, H('Rules'), 'Teams can be disqualified for missed deadlines or plagiarism.']);
+  });
+  it('번호 목록 가운데 굵은 줄은 이름표가 아니다(에몬스 지원 자격 3번)', () => {
+    expect(go([long, '지원 자격', '1) 대한민국 국적 보유자', '<strong>2) 지도교수의 추천을 받은 학생</strong>', '3) 직전 학기 성적이 87점 이상'])).toEqual([long, H('지원 자격'), '1) 대한민국 국적 보유자', '2) 지도교수의 추천을 받은 학생', '3) 직전 학기 성적이 87점 이상']);
   });
 });

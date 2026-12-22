@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detailBodyBlocks, splitBody, trimPage, bodyRows, LEAD_ROWS, isEnglishBody } from '../src/application/detailBody.ts';
+import { detailBodyBlocks, splitBody, trimPage, bodyRows, LEAD_ROWS, isEnglishBody, englishIntro } from '../src/application/detailBody.ts';
 
 // SPEC §64 연결 — 상세 한 건의 자료(kit·prep)에서 고유 본문 블록을 만든다. 원문 부분 문자열만.
 const quote = '창업 초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하는 사업입니다. 심사: 사업성 30점, 지속가능성 70점';
@@ -53,6 +53,18 @@ describe('splitBody (SPEC §66)', () => {
     expect(splitBody([l(1), l(2)], `지원 자격: ${l(1)}`).lead).toEqual([l(2)]);
     expect(splitBody(['## 참가 자격', l(1), '## 공모 주제', l(2)], l(1)).lead).toEqual(['## 공모 주제', l(2)]);
   });
+  it('자격 칸과 일부만 겹치면 묶음을 그대로 둔다 — 첫 답만 빠지면 다음 줄이 답이 된다(유스스타 · ADOR)', () => {
+    const r = splitBody(['## 참가 자격', l(1), '예선', l(2)], l(1));
+    expect([...r.lead, ...r.rest]).toEqual(['## 참가 자격', l(1), '예선', l(2)]);
+  });
+  it('되도록 이름표 묶음이 끝나는 곳에서 접는다', () => {
+    const r = splitBody(['## 공모 주제', l(1), '## 시상 내역', '대상 300만원', '우수상 100만원', '장려상 50만원', '특별상 10만원', '## 유의 사항', l(2), l(3)], null);
+    expect(r.lead).toEqual(['## 공모 주제', l(1)]); expect(r.rest[0]).toBe('## 시상 내역');
+  });
+  it('「:」로 끝나는 줄에서 접지 않는다', () => {
+    const r = splitBody([l(1), l(2), '제출할 것:', l(3), l(4), l(5)], null);
+    expect(r.lead.at(-1)).not.toBe('제출할 것:');
+  });
   it('한글이 없는 글을 가린다', () => { expect(isEnglishBody(['Teams of 3'])).toBe(true); expect(isEnglishBody(['Teams', '팀'])).toBe(false); expect(isEnglishBody([])).toBe(false); });
 });
 describe('깨진 인용 (12/22 r1·r3)', () => {
@@ -73,8 +85,17 @@ describe('trimPage (SPEC §66)', () => {
     expect(trimPage(page, n - 1)).toBe(page.replace('<p class="sub">둘</p>', ''));
     expect(trimPage(page, 30)).toBe('<main><p>끝</p></main>');
   });
-  it('덜고 남은 끝이 이름표면 이름표도 덜고, 끝의 접기 단추는 남긴다', () => {
-    const p = `<details class="fold body-more"><summary>더 보기</summary><p class="sub">하나</p><h3>유의 사항</h3><p class="sub">둘</p><button>접기</button></details>`;
+  it('이름표 묶음은 통째로 덜고, 끝의 접기 단추는 남긴다', () => {
+    const p = `<details class="fold body-more"><summary>더 보기</summary><p class="sub">하나</p><h3>유의 사항</h3><p class="sub">둘</p><p class="sub">셋</p><button>접기</button></details>`;
     expect(trimPage(p, new TextEncoder().encode(p).length - 1)).toBe(`<details class="fold body-more"><summary>더 보기</summary><p class="sub">하나</p><button>접기</button></details>`);
+  });
+});
+
+describe('영어 원문 안내 (12/22 재채점 r3)', () => {
+  const f = (o: Partial<Parameters<typeof englishIntro>[0]>) => englishIntro({ organizer: 'IIT', category: '공모전', eligibility: null, lines: [], ...o });
+  it('자격과 총상금이 있으면 붙이고, 없으면 그 문장을 만들지 않는다', () => {
+    expect(f({ eligibility: 'Eligibility: Undergraduate, Postgraduate, Engineering Students', lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 대학생, 대학원생이 낼 수 있어요. 상금은 ₹25,000라고 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
+    expect(f({ organizer: null, category: '해커톤', eligibility: 'Eligibility: All' })).toBe('해외 해커톤이에요. 누구나 낼 수 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
+    expect(f({ lines: ['1st place: ₹10,000'] })).not.toContain('상금');
   });
 });
