@@ -20,6 +20,7 @@ import { dedupeSameTitle } from '../../domain/topic.ts';
 import { listRows, applyAiBan } from '@gonggokok/core';
 import kitFile from '../../../data/kit.json';
 import prepFile from '../../../data/prep.json';
+import { readBodies } from '../bodyStore.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { withoutAnyoneForYouth } from '../../application/listClean.ts';
 import { withFreshmanTag } from '../../domain/eligibility.ts';
@@ -56,6 +57,8 @@ export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === sl
 /** SPEC §59 — 준비 틀(심사 기준·제출물) 데이터가 존재하는 공고 슬러그 집합 */
 export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as { items?: Record<string, unknown> }).items ?? prepFile));
 
+const bodies = readBodies();
+export const bodyUrls: ReadonlySet<string> = new Set([...bodies.values()].filter((b) => b.lines.length).map((b) => b.url));
 export function sitePaths(): string[] {
   return [
     '/',
@@ -75,10 +78,13 @@ export function sitePaths(): string[] {
     ...tags.map((t) => `/t/${t.slug}/`),
     ...weeks.map((w) => `/w/${w}/`), // SPEC §59 AC-59-2 0건 빈 주간(/w/) 제외(Soft 404 방지)
     ...(index.rolling.length ? ['/rolling/'] : []),
-    ...allListings.filter((l) => isGoogleIndexableListing(l, today, nowHM, prepSlugs)).map((l) => `/g/${l.slug}/`), // SPEC §53·§59 마감·빈약 상세는 sitemap 밖(파일·네이버 유지)
+    ...allListings.filter((l) => isGoogleIndexableListing(l, today, nowHM, prepSlugs, bodyUrls)).map((l) => `/g/${l.slug}/`), // SPEC §53·§59 마감·빈약 상세는 sitemap 밖(파일·네이버 유지)
   ];
 }
 
 /** SPEC §64 — 상세 고유 본문 블록 재료(kit·prep 인용 칸). 자료에 없으면 undefined */
 export const kitOf = (slug: string) => (kitFile as Record<string, { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null }>)[slug];
 export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, unknown> }).items ?? prepFile as Record<string, unknown>)[slug] as { judging?: string | null; deliverable?: string | null } | undefined;
+
+/** SPEC §66 — 원문에서 옮긴 공고 내용(data/body.jsonl) */
+export const bodyOf = (url: string): string[] => bodies.get(url)?.lines ?? [];

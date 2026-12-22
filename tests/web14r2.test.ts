@@ -19,7 +19,8 @@ describe('A 맨 위로는 4화면 넘는 목록(찾기·저장 목록)에만', (
     expect(read('src/pages/index.astro')).toMatch(/<Layout[^>]*\btoTop\b/);
     expect(read('src/pages/find/index.astro')).toMatch(/<Layout[^>]*\btoTop\b/);
     expect(read('src/pages/me/index.astro')).toMatch(/<Layout[^>]*\btoTop\b/);
-    for (const p of ['src/pages/start/frame/index.astro', 'src/pages/start/picks/index.astro', 'src/pages/start/review/index.astro', 'src/pages/start/subscribe/index.astro', 'src/pages/g/[slug].astro']) {
+    expect(read('src/pages/g/[slug].astro')).toContain('toTop={body.lead.length > 0}'); // §66 내용이 실려 길어진 열린 상세만
+    for (const p of ['src/pages/start/frame/index.astro', 'src/pages/start/picks/index.astro', 'src/pages/start/review/index.astro', 'src/pages/start/subscribe/index.astro']) {
       expect(read(p), p).not.toMatch(/<Layout[^>]*\btoTop\b/);
     }
   });

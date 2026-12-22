@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { sitePaths, allListings, today, nowHM, index, allWeeks, prepSlugs } from '../src/adapters/site/data.ts';
+import { sitePaths, allListings, today, nowHM, index, allWeeks, prepSlugs, bodyUrls } from '../src/adapters/site/data.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { isGoogleIndexableListing, isGoogleIndexableWeek } from '../src/domain/googleIndex.ts';
 import type { PublicListing } from '../src/domain/listing.ts';
@@ -25,8 +25,8 @@ function sampleListing(overrides: Partial<PublicListing> = {}): PublicListing {
 // SPEC §53 & §59 — 구글 색인 품질 집중: 마감 상세·빈 주간·빈약 상세는 sitemap 밖 + googlebot noindex(네이버 유지)
 describe('§53·§59 구글 색인 집중', () => {
   const closed = allListings.filter((l) => l.deadline && !isOpen(l, today, nowHM));
-  const openRich = allListings.filter((l) => isGoogleIndexableListing(l, today, nowHM, prepSlugs));
-  const openThin = allListings.filter((l) => (!l.deadline || isOpen(l, today, nowHM)) && !isGoogleIndexableListing(l, today, nowHM, prepSlugs));
+  const openRich = allListings.filter((l) => isGoogleIndexableListing(l, today, nowHM, prepSlugs, bodyUrls));
+  const openThin = allListings.filter((l) => (!l.deadline || isOpen(l, today, nowHM)) && !isGoogleIndexableListing(l, today, nowHM, prepSlugs, bodyUrls));
 
   it('AC-59-1 도메인 판정: 열린 + 고유 내용(자격·조항·상금·준비 틀)만 구글 색인 대상', () => {
     expect(isGoogleIndexableListing(sampleListing({ deadline: '2026-12-01', eligibilityQuote: '대학생 누구나' }), '2026-12-12')).toBe(false);
@@ -67,5 +67,19 @@ describe('§53·§59 구글 색인 집중', () => {
     expect(indexPageSrc).toMatch(/googleNoindex/);
     const layout = readFileSync('src/layouts/Layout.astro', 'utf8');
     expect(layout).toMatch(/googleNoindex && <meta name="googlebot" content="noindex, follow" \/>/);
+  });
+});
+
+describe('§66 원문 내용이 없는 얇은 상세', () => {
+  const q = '대학생과 대학원생 누구나 참가할 수 있어요';
+  it('옮긴 내용이 있으면 대상, 없으면 그 공고만의 글이 120자는 돼야 한다', () => {
+    const l = sampleListing({ eligibilityQuote: q });
+    expect(isGoogleIndexableListing(l, '2026-12-12', undefined, undefined, new Set([l.url]))).toBe(true);
+    expect(isGoogleIndexableListing(l, '2026-12-12', undefined, undefined, new Set())).toBe(false);
+    expect(isGoogleIndexableListing(sampleListing({ eligibilityQuote: q.repeat(6) }), '2026-12-12', undefined, undefined, new Set())).toBe(true);
+  });
+  it('내용이 있다는 까닭만으로 대상을 늘리지 않는다(사이트맵 확대 보류)', () => {
+    const l = sampleListing();
+    expect(isGoogleIndexableListing(l, '2026-12-12', undefined, undefined, new Set([l.url]))).toBe(false);
   });
 });

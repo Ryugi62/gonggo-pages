@@ -1,9 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
-import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf } from '../../adapters/site/data.ts';
+import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
-import { detailBodyBlocks } from '../../application/detailBody.ts';
+import { detailBodyBlocks, splitBody } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
@@ -27,7 +27,7 @@ interface Props { l: PublicListing }
 const { l } = Astro.props;
 const abroad = abroadNotes(l); // 「교환학생·해외취업에 좋아요」 근거(판단은 core)
 const closed = !!l.deadline && !isOpen(l, today, nowHM); // 마감된 공고 — 첫 화면이 「마감됐어요 + 지금 열린 비슷한 공고」(SPEC §31, 마감 상세 63%가 막다른 길이던 문제)
-const googleIndexable = isGoogleIndexableListing(l, today, nowHM, prepSlugs); // SPEC §53·§59 마감·빈약 상세는 googlebot noindex(네이버 유지)
+const googleIndexable = isGoogleIndexableListing(l, today, nowHM, prepSlugs, bodyUrls); // SPEC §53·§59 마감·빈약 상세는 googlebot noindex(네이버 유지)
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const relPool = closed ? index.related(l, 8, anchor) : [];
 const relLater = relPool.filter((x) => x.rolling || (x.deadline ?? '') > today);
@@ -51,7 +51,8 @@ const clauses = dedupeClauses(l.clauses, eligRaw);
 const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
 // §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
 const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
-const bodyBlocks = closed ? [] : detailBodyBlocks({ quote: eligRaw || null, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §64 고유 본문 블록(공통 행 위)
+const body = closed ? { lead: [], rest: [] } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 앞 세 줄만 보이고 나머지는 펴서 본다
+const bodyBlocks = closed ? [] : detailBodyBlocks({ quote: [eligRaw, ...body.lead, ...body.rest].filter(Boolean).join('\n') || null, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §64 고유 본문 블록(공통 행 위)
 const BODY_LABEL = { summary: '사업·공모 개요', criteria: '심사 기준', prep: '제출·준비물' } as const;
 const catSlug = categorySlug(l.category);
 const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug && isOpen(x, today, nowHM)).length; // §61 마감 카드 「접수 중인 N건」 — 빌드 값
@@ -98,7 +99,7 @@ const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹
 const infoShown = rows;   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={!googleIndexable}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={!googleIndexable} toTop={body.lead.length > 0}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
   <h1>{shownName}</h1>
@@ -129,6 +130,14 @@ const team = !closed && isTeamContest(l);
     <h2>누가 낼 수 있나요?</h2>
     <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
+  </section>
+  )}
+
+  {body.lead.length > 0 && (
+  <section aria-labelledby="body-h" class="body-lines">
+    <h2 id="body-h">어떤 공고인가요?</h2>
+    {body.lead.map((ln) => <p class="sub">{ln}</p>)}
+    {body.rest.length > 0 && <details class="fold body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => <p class="sub">{ln}</p>)}</details>}
   </section>
   )}
 

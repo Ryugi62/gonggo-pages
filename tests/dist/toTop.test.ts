@@ -14,9 +14,16 @@ describe('AC-105 맨 위로 — 세 문 공통 결정 A(12/08): 4화면 넘는 �
       expect(h, p).toContain('to-top');
     }
   });
-  it('상세·준비·맞는 대회·구독·후기에는 버튼이 없다', () => {
+  it('상세는 공고 내용이 실린 쪽(§66, 4화면을 넘는다)에만 숨긴 채 1개, 준비·맞는 대회·구독·후기에는 없다', () => {
     expect(slugs.length).toBeGreaterThan(0);
-    for (const s of slugs) expect(readFileSync(`dist/g/${s}/index.html`, 'utf8'), s).not.toMatch(/aria-label="맨 위로"/);
+    let long = 0;
+    for (const s of slugs) {
+      const h = readFileSync(`dist/g/${s}/index.html`, 'utf8');
+      const body = h.includes('id="body-h"');
+      expect((h.match(/<button\b[^>]*aria-label="맨 위로"[^>]*hidden/g) ?? []).length, s).toBe(body ? 1 : 0);
+      if (body) long++;
+    }
+    expect(long).toBeGreaterThan(0);
     for (const p of ['dist/start/frame/index.html', 'dist/start/picks/index.html', 'dist/start/review/index.html', 'dist/start/subscribe/index.html']) expect(readFileSync(p, 'utf8'), p).not.toMatch(/aria-label="맨 위로"/);
   });
 });

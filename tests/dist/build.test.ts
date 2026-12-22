@@ -7,6 +7,7 @@ import { searchTitle, listingFaq, pageFaq, CLAUSE_QUESTION } from '../../src/dom
 import { eligQuoteShown } from '../../src/domain/displayText.ts';
 import { leadSummary } from '../../src/domain/aiCitation.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
+import { readBodies } from '../../src/adapters/bodyStore.ts';
 import { isGoogleIndexableListing } from '../../src/domain/googleIndex.ts';
 import { applyAiBan } from '@gonggokok/core';
 
@@ -68,6 +69,7 @@ describe('AC-11 sitemap', () => {
     const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
     const prepRaw = JSON.parse(readFileSync('data/prep.json', 'utf8'));
     const prepSlugs = new Set(Object.keys(prepRaw.items ?? prepRaw));
+    const bodyUrls = new Set([...readBodies().values()].filter((b) => b.lines.length).map((b) => b.url)); // §66
     const loc = new Set(urls.map((u) => new URL(u.replace(/<\/?loc>/g, '')).pathname));
     let nExcluded = 0, nIndexed = 0;
     for (const l of data.listings) {
@@ -75,7 +77,7 @@ describe('AC-11 sitemap', () => {
       const page = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
       const g = page.includes('<meta name="googlebot" content="noindex, follow"');
       expect(page, l.slug).not.toContain('<meta name="robots" content="noindex"');
-      const ok = isGoogleIndexableListing(l, today, undefined, prepSlugs);
+      const ok = isGoogleIndexableListing(l, today, undefined, prepSlugs, bodyUrls);
       if (!ok) { nExcluded++; expect(g, l.slug).toBe(true); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(false); }
       else { nIndexed++; expect(g, l.slug).toBe(false); expect(loc.has(`/g/${l.slug}/`), l.slug).toBe(true); }
     }

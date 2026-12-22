@@ -31,3 +31,27 @@ export function detailBodyBlocks(input: DetailBodyInput): UniqueBlock[] {
   add('prep', pick(input.prep?.deliverable));
   return out;
 }
+
+export const LEAD_LINES = 3;
+/** SPEC §66 — 옮긴 공고 내용에서 자격 칸과 같은 줄을 빼고, 앞 세 줄(보이는 몫)과 나머지(펴서 보는 몫)로 나눈다 */
+export function splitBody(lines: readonly string[], quote: string | null | undefined): { lead: string[]; rest: string[] } {
+  const shown = quote ? norm(quote) : '';
+  const kept = lines.filter((l) => !(shown && l.length >= 14 && shown.includes(norm(l))));
+  if (kept.length <= LEAD_LINES + 1) return { lead: kept, rest: [] }; // 한 줄 남기고 접지 않는다
+  return { lead: kept.slice(0, LEAD_LINES), rest: kept.slice(LEAD_LINES) };
+}
+
+export const PAGE_MAX = 40 * 1024;
+/** 상세 40KB 한도 — 넘친 쪽만, 접어 둔 공고 내용의 뒤 줄부터 덜어 낸다(빌드 뒤 실제 크기로 판단). 다 덜면 접는 칸째 뺀다 */
+export function trimPage(html: string, max = PAGE_MAX): string {
+  const size = (s: string) => new TextEncoder().encode(s).length;
+  let out = html;
+  while (size(out) > max) {
+    const m = /<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/.exec(out);
+    if (!m) break;
+    const at = m[0].lastIndexOf('<p ');
+    const less = at < 0 ? '' : m[0].slice(0, at) + '</details>';
+    out = out.slice(0, m.index) + (less.includes('<p ') ? less : '') + out.slice(m.index + m[0].length);
+  }
+  return out;
+}
