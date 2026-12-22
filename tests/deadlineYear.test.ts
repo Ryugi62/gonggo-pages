@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { yearSlip as slip, postedDate, unstopRegnEnd, wevityTerm } from '../src/domain/deadlineYear.ts';
+import { devpostEnd, yearSlip as slip, postedDate, unstopRegnEnd, wevityTerm } from '../src/domain/deadlineYear.ts';
 
 import { applyDeadlineFix, deadlineTargets } from '../src/application/deadlineFix.ts';
 import { mergeListings } from '../src/application/mergeListings.ts';
@@ -73,4 +73,21 @@ describe('unstop 신청 마감', () => {
     expect(unstopRegnEnd(u, '2027-01-08', j(null))).toBeNull();
     expect(unstopRegnEnd(u, '2027-01-08', '<html>')).toBeNull();
   });
+});
+
+describe('devpost 제출 기간', () => {
+  const u = 'https://h-a-r-d-hack-2027.devpost.com/';
+  it('끝나는 날과 다르면 그날로 — 미뤄진 대회, 첫날로 적힌 대회, 이미 앞당겨진 대회', () => {
+    expect(devpostEnd(u, '2027-01-31', 'Jan 23 - 24, 2027')?.deadline).toBe('2027-01-24');
+    expect(devpostEnd(u, '2027-02-14', 'Mar 26 - 28, 2027')?.deadline).toBe('2027-03-28');
+    expect(devpostEnd(u, '2027-01-23', 'Feb 06, 2027')?.deadline).toBe('2027-02-06');
+    expect(devpostEnd(u, '2027-01-30', 'Jan 30 - 31, 2027')?.deadline).toBe('2027-01-31');
+  });
+  it('같거나, 한국 시각으로 하루 넘어간 마감이거나, 못 읽는 글이거나, 다른 사이트면 그대로', () => {
+    expect(devpostEnd(u, '2026-12-22', 'Oct 27 - Dec 22, 2026')).toBeNull();
+    expect(devpostEnd(u, '2027-01-12', 'Nov 11, 2026 - Jan 11, 2027')).toBeNull();
+    expect(devpostEnd(u, '2027-01-12', 'Upcoming')).toBeNull();
+    expect(devpostEnd('https://unstop.com/x', '2027-01-31', 'Jan 23 - 24, 2027')).toBeNull();
+  });
+  it('마감이 가까워도 devpost는 대조한다', () => expect(deadlineTargets([], [mk('9', { url: u, deadline: '2026-12-24' })], '2026-12-22', 150, new Set()).length).toBe(1));
 });

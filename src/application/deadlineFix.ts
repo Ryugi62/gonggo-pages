@@ -18,6 +18,6 @@ export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<s
 export function deadlineTargets(fresh: PublicListing[], published: PublicListing[], today: string, farDays: number, seen: ReadonlySet<string>): PublicListing[] {
   const from = new Date(Date.parse(`${today}T00:00:00Z`) + farDays * 86_400_000).toISOString().slice(0, 10);
   const taken = new Set<string>();
-  const always = (u: string) => /^https?:\/\/(?:www\.)?(?:wevity|unstop)\.com\//.test(u); // 목록에 신청 마감 날짜가 따로 없던 곳은 가까운 마감도 상세와 대조
+  const always = (u: string) => /^https?:\/\/(?:(?:www\.)?(?:wevity|unstop)|[^/]+\.devpost)\.com\//.test(u); // 목록에 신청 마감 날짜가 따로 없던 곳은 가까운 마감도 상세와 대조
   return [...fresh, ...published].filter((l) => !l.rolling && !!l.deadline && (l.deadline >= from || always(l.url)) && isOpen(l, today) && !seen.has(l.url) && !taken.has(l.url) && !!taken.add(l.url));
 }

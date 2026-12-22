@@ -78,3 +78,15 @@ export function unstopRegnEnd(url: string, deadline: string, json: string): Year
   const day = typeof end === 'string' ? end.slice(0, 10) : '';
   return /^\d{4}-\d{2}-\d{2}$/.test(day) && day < deadline ? { deadline: day, quote: `registration ends ${day}` } : null;
 }
+
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** devpost — 공개 목록의 제출 기간(「Jan 23 - 24, 2027」) 끝 날로. 대회가 날짜를 옮기거나 첫날로 실린 것(12/22: 47건 중 10건). 한국 시각으로 하루 넘어간 마감은 맞는 값이라 둔다 */
+export function devpostEnd(url: string, deadline: string, period: string): YearSlip | null {
+  if (!/^https?:\/\/[^/]+\.devpost\.com\//.test(url)) return null;
+  const m = period.trim().match(/^(?:([A-Z][a-z]{2}) \d{1,2}(?:, \d{4})? - )?(?:([A-Z][a-z]{2}) )?(\d{1,2}), (\d{4})$/);
+  const mon = MON.indexOf(m?.[2] ?? m?.[1] ?? '');
+  if (!m || mon < 0) return null;
+  const end = `${m[4]}-${String(mon + 1).padStart(2, '0')}-${m[3]!.padStart(2, '0')}`;
+  const over = (Date.parse(deadline) - Date.parse(end)) / 86_400_000;
+  return over === 0 || over === 1 ? null : { deadline: end, quote: `submission period ${period.trim()}` };
+}
