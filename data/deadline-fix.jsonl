@@ -994,7 +994,7 @@
 {"url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113195", "reported": "2027-02-06", "deadline": "2026-12-06", "quote": "모집 기간 - 2026년 11월 23일(월) ~ 2026년 12월 6일(일) 23:59까지", "checkedAt": "2026-12-23", "time": "23:59"}
 {"url": "https://linkareer.com/activity/354893", "reported": "2027-01-01", "deadline": "2026-12-01", "quote": "활동기간: 10월 20일(화) ~ 12월 1일(화)", "checkedAt": "2026-12-23"}
 {"url": "https://www.superookie.com/activities/6ac5a516922e9672af30fd56", "reported": "2027-01-01", "deadline": "2026-12-01", "quote": "활동기간 10.20~12.1", "checkedAt": "2026-12-23"}
-{"url": "https://linkareer.com/activity/356929", "reported": "2027-01-12", "deadline": "2026-12-31", "quote": "10~12월 운영 · 월별 참여자 모집", "checkedAt": "2026-12-23"}
+{"url": "https://linkareer.com/activity/356929", "reported": "2027-01-12", "deadline": null, "quote": "접수기간 2026.10.14 ~ 모집 시 마감", "checkedAt": "2026-12-23"}
 {"url": "https://onoffmix.com/event/348740", "reported": "2026-12-31", "deadline": "2027-12-29", "quote": "2027.12.29 (수) 19:50 까지 신청가능", "checkedAt": "2026-12-23", "time": "19:50"}
 {"url": "https://unstop.com/hackathons/justcodeit-hackathon-justcode-1850966", "reported": "2026-12-31", "deadline": "2027-01-07", "quote": "end_regn_dt 2027-01-07T00:00:00+05:30", "checkedAt": "2026-12-23", "time": "03:30"}
 {"url": "https://unstop.com/hackathons/hackfortomorrow-hackathon-justcode-1869009", "reported": "2027-01-07", "deadline": "2027-01-17", "quote": "end_regn_dt 2027-01-17T00:00:00+05:30", "checkedAt": "2026-12-23", "time": "03:30"}
@@ -1061,3 +1061,4 @@
 {"url": "https://www.all-con.co.kr/view/contest/545899", "reported": "2027-12-31", "deadline": null, "quote": "모집 기간 : 상시 모집", "checkedAt": "2026-12-23"}
 {"url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112750", "reported": "2027-12-31", "deadline": null, "quote": "모집 기간 - 상시 모집", "checkedAt": "2026-12-23"}
 {"url": "https://www.all-con.co.kr/view/contest/545584", "reported": "2027-12-31", "deadline": null, "quote": "모집 기간 : 상시모집", "checkedAt": "2026-12-23"}
+{"url": "https://www.campuspick.com/activity/view?id=36322", "reported": "2026-12-28", "deadline": null, "quote": "접수 일정 - 상시모집", "checkedAt": "2026-12-23"}

@@ -103186,33 +103186,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-02f4e1bf",
-   "name": "✨푸른어머니학교 자원교사 모집✨",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.campuspick.com/activity/view?id=36322",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "● 참가 자격 - 대학생 , 주부, 직장인 모두모두 환영 💖 (전공 무관, 경력 무관)",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "show-your-charming-1-d6c0e686",
    "name": "⭐Show Your Charming 자민경 글로벌 서포터즈 1기⭐",
    "category": "대외활동",
@@ -107747,34 +107720,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-2fdf4b4e",
-   "name": "[2026 제천에서 리트릿] 청년 참여자 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356929",
-   "organizer": "(주)소프트하우스코리아",
-   "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -155607,6 +155552,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-2fdf4b4e",
+   "name": "[2026 제천에서 리트릿] 청년 참여자 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/356929",
+   "organizer": "(주)소프트하우스코리아",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
+   "tags": [
+    "대학생",
+    "청년"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-bucket-crew-4972d2d6",
    "name": "[2027 상시모집] 제주 BUCKET CREW｜한 달 살기·글로벌 커뮤니티·숙소 제공",
    "category": "대외활동",
@@ -159001,6 +158974,33 @@
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-02f4e1bf",
+   "name": "✨푸른어머니학교 자원교사 모집✨",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.campuspick.com/activity/view?id=36322",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "● 참가 자격 - 대학생 , 주부, 직장인 모두모두 환영 💖 (전공 무관, 경력 무관)",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
