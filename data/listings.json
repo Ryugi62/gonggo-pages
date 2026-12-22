@@ -92825,10 +92825,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=112551",
    "organizer": "삼성생명금융서비스",
    "prize": null,
-   "eligibilityQuote": "대학생 대학원생 일반인",
+   "eligibilityQuote": "금융권 취업 및 대외활동에 관심 있는 대학생, 휴학생 및 취업 준비생 모집 인원: 선착순 10명 마감",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -92836,7 +92835,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -93036,10 +93035,9 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112846",
    "organizer": "잔스포츠",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "패션과 콘텐츠 제작에 관심이 많고, 개인 SNS 채널을 활발하게 운영하는 국내 대학 재학 중인 대학생 자신만의 개성과 스타일로 잔스포츠 브랜드를 표현하고 싶은 분 발대식 및 오프라인 활동에 참여할 수 있는 분",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -93047,7 +93045,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -93878,17 +93876,15 @@
    "url": "https://linkareer.com/activity/370832",
    "organizer": "아트플랫폼",
    "prize": null,
-   "eligibilityQuote": "직장인/일반인",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "남성 20대~40대/여성 20대~30대 초반",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -96779,18 +96775,15 @@
    "url": "https://linkareer.com/activity/369712",
    "organizer": "소요갤러리",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "모집 대상 : 대학 및 대학원 졸업예정자 & 2년 이내 졸업 작가 활발한 창작 활동을 이어가고 있는 신진작가 미술대학 및 예술 관련 학과 졸업예정자 작품 발표 및 전시 경험을 쌓고자 하는 예비 작가 모집인원 : 4명 (선착순 마감)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -96830,18 +96823,17 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112571",
    "organizer": "용인시처인장애인복지관",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "장애인복지에 관심이 있고 홍보활동에 적극적으로 참여할 수 있는 만 19세 이상 지역주민 및 대학생 AI 활용 콘텐츠 제작 및 취재 활동 경험자 우대",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 19,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -99552,9 +99544,9 @@
    "url": "https://linkareer.com/activity/366955",
    "organizer": "더컴퍼니씨 협동조합(The Company C)",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "대학생 및 대구시민 총 30명(3인 1팀, 총 10팀) 반드시 3인 1팀으로 신청 팀 대표 1명이 팀원 3명의 정보를 입력하여 신청서 1회 제출 모든 일정은 팀원 3명 전원 참석 필수",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -99562,7 +99554,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -99885,10 +99877,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113228",
    "organizer": "영진전문대학교",
    "prize": null,
-   "eligibilityQuote": "대학생 대학원생 일반인",
+   "eligibilityQuote": "대학생 및 대구시민 총 30명(3인 1팀, 총 10팀) 반드시 3인 1팀으로 신청 팀 대표 1명이 팀원 3명의 정보를 입력하여 신청서 1회 제출 모든 일정은 팀원 3명 전원 참석 필수",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -99896,7 +99887,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -99936,10 +99927,9 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112569",
    "organizer": "더컴퍼니씨협동조합",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생, 기타",
+   "eligibilityQuote": "대학생 및 대구시민 총 30명(3인 1팀, 총 10팀) 반드시 3인 1팀으로 신청 팀 대표 1명이 팀원 3명의 정보를 입력하여 신청서 1회 제출 모든 일정은 팀원 3명 전원 참석 필수",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -99947,7 +99937,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -100365,18 +100355,18 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113459",
    "organizer": "국립세계문자박물관",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "SNS 활용 및 콘텐츠 제작 경험이 있는 대학생 등 만 19세 이상 34세 이하 청년 외국어 능력 및 문자 관련 전문지식과 무관하게 지원 가능",
    "tags": [
     "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -102233,18 +102223,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113601",
    "organizer": "자민경",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기타",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "한국에 거주하는 일본, 남미 국적의 외국인 (한국어 능통자 우대) 개인 SNS 채널에서 활발하게 활동하는 분 콘텐츠 제작 및 뷰티/마케팅 활동에 관심이 있는 분",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -102572,18 +102559,17 @@
    "url": "https://linkareer.com/activity/367508",
    "organizer": "스터닝",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "공고일 기준 만 19세 이상 34세 이하의 청년 해당 분야에 전문성을 가지고 한국잡월드에서 교육·체험 프로그램 기획 및 운영이 가능한 자 ‘한국잡월드 Y.Class 청년작가 지원사업’ 누적 참여 횟수가 공고일 현재 2회 이하인 자 동일 작가 누적 참여 가능 횟수는 최대 3회로, 3회 이상인 자는 지원이 불가함",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -103094,19 +103080,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113279",
    "organizer": "한국잡월드",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "공고일 기준 만 19세 이상 34세 이하의 청년 해당 분야에 전문성을 가지고 한국잡월드에서 교육·체험 프로그램 기획 및 운영이 가능한 자 ‘한국잡월드 Y.Class 청년작가 지원사업’ 누적 참여 횟수가 공고일 현재 2회 이하인 자 동일 작가 누적 참여 가능 횟수는 최대 3회로, 3회 이상인 자는 지원이 불가함",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -103122,18 +103106,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113724",
    "organizer": "서초구립 한우리정보문화센터",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "만 19세 이상 서울 생활권자 (서울시 거주자 또는 서울 소재 직장·학교 등에 소속된 분) 장애인복지에 관심이 있고 SNS 콘텐츠 제작이 가능한 분",
+   "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 19,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -106050,17 +106031,15 @@
    "url": "https://linkareer.com/activity/371579",
    "organizer": "제주시교육지원청",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "제주도민 누구나",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -107294,18 +107273,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104344",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "일반인, 기타",
+   "eligibilityQuote": "① 구직단념청년: 최근 6개월간 취(창)업 및 교육·직업훈련 참여 이력이 없는 만 18~34세 ② 자립준비청년: 아동복지시설 등에서 보호를 받고 퇴소한 지 5년 이내 청년 또는 퇴소일자를 연장한 만 18~34세 ③ 청소년복지시설 입퇴소 청년: 청소년 복지시설에 입퇴소한 만 18~34세 ④ 북한이탈청년: 북한을 이탈한 만 18~34세 ⑤ 지역특화청년: 아래에 해당하는 청년 *참여인원의 30% 이내 선정 1) 주 30시간 이내 근로 중인 아르바이트 청년(만 18~34세)",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -107463,18 +107441,17 @@
    "url": "https://linkareer.com/activity/368873",
    "organizer": "루프웍스",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "만 19~29세 서울/경기 청년 누구나",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 29,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -108286,17 +108263,15 @@
    "url": "https://linkareer.com/activity/372864",
    "organizer": "주캄보디아 대한민국대사관",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "︎ 캄보디아 내에 거주하는 한국 또는 캄보디아 국적자 ︎ 수상자는 추후 국적 등 증빙자료 제출을 요청받을 수 있습니다.",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -109774,19 +109749,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113180",
    "organizer": "KB국민은행",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "만 19세 ~ 34세 대한민국 청년 (전세사기 피해 경험 관계없이 응모 가능)",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -109830,17 +109803,15 @@
    "url": "https://linkareer.com/activity/368661",
    "organizer": "(주)미래엔",
    "prize": null,
-   "eligibilityQuote": "직장인/일반인",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "초등학교 교사 / 예비 초등학교 교사(개인 또는 3명 이하 팀으로 지원 가능)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -110203,16 +110174,14 @@
    "organizer": "IST엔터테인먼트",
    "prize": null,
    "eligibilityQuote": "만 10세 – 만 23세 미만으로 성별 무관 국적에 관계없이 누구나 지원 가능",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": 10,
     "maxAge": 23,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -110638,17 +110607,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113570",
    "organizer": "건설근로자공제회",
    "prize": null,
-   "eligibilityQuote": "제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "2026년에 자녀를 출산(’26.1.1 이후)한 건설노동자 중 아래의 조건을 모두 충족하는 자 ① 신청일 기준, 퇴직공제 적립일수가 252일 이상인 자 ② 신청일 기준, 최근 12개월 또는 직전년도 적립일수가 100일 이상인 자 단, 여성은 임신기간을 고려하여 최근 24개월 적립일수 100일 이상자 가능 ③ 출산일 기준, 피공제자로 등록된 건설노동자(출산일이 속한 년·월 이전에 근로내역이 있는 경우)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -111554,17 +111521,15 @@
    "url": "https://linkareer.com/activity/370289",
    "organizer": "인천광역시교육청신트리도서관",
    "prize": null,
-   "eligibilityQuote": "직장인/일반인",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "인천 소재 전시 희망기관(단체) 및 개인",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -112804,18 +112769,17 @@
    "url": "https://linkareer.com/activity/366099",
    "organizer": "교통부 관광서 화둥종곡 국가풍경구 관리처",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "(1).연령 및 국적: 국내외 만 20세 이상의 청년 영상 크리에이터,1인 미디어 Vlogger, 시청각 분야 전문가 또는 영상 제작에 관심이 있는 동호인은 국적에 관계없이 팀을 구성하여 참가 신청할 수 있습니다. (2).팀 인원 제한: 팀당 참가 인원은 최대 4명까지로 제한하며, 참가자 명단은 주최 측의 심사 및 승인을 거친 후 참가 등록을 진행할 수 있습니다.",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 20,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -113887,9 +113851,9 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113020",
    "organizer": "미온수 운영진",
    "prize": null,
-   "eligibilityQuote": "제한없음",
+   "eligibilityQuote": "20대 (직장인 / 대학생 무관), 수도권 거주 (홍대·합정·서울대입구 이동 가능하신 분) 이런 분이라면 잘 맞을 거예요 - 노래 들으면서 '저 부분 내가 치면 어떨까' 상상해보며 가슴이 뛰는 분 / '언젠가 악기 하나는 배워야지' 몇 년째 미뤄온 분 / 뭐라도 배우고 싶은데 뭘 배울지 못 정한 분 / 1기 모집 때 망설이다 놓친 분",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -113897,7 +113861,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -114197,19 +114161,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110233",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "19세 ~ 34세 청년",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -115687,17 +115649,15 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112487",
    "organizer": null,
    "prize": "총상금 1,100만원",
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "중·고등학교 미술 선생님",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -115719,17 +115679,15 @@
    "url": "https://linkareer.com/activity/366215",
    "organizer": "(주)해냄에듀",
    "prize": null,
-   "eligibilityQuote": "직장인/일반인",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "중·고등학교 미술 선생님",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -115745,17 +115703,15 @@
    "url": "https://linkareer.com/activity/366084",
    "organizer": "(주)해냄에듀",
    "prize": null,
-   "eligibilityQuote": "직장인/일반인",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "중·고등학교 미술 선생님",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -115795,17 +115751,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113160",
    "organizer": "(주)해냄에듀",
    "prize": null,
-   "eligibilityQuote": "일반인, 기타",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "중·고등학교 미술 선생님",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -116261,10 +116215,9 @@
    "url": "https://www.all-con.co.kr/view/contest/536032",
    "organizer": "구로청년이룸",
    "prize": null,
-   "eligibilityQuote": "○ 지원자격 - 9세~39세 청년 (졸업예정자 및 미취업 청년 환영) - 취업 의지가 있는 청년 누구나",
+   "eligibilityQuote": "9세~39세 청년 (졸업예정자 및 미취업 청년 환영) 취업 의지가 있는 청년 누구나 우선 선발: 구로구 거주 또는 활동 청년",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 9,
@@ -116272,7 +116225,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -116390,9 +116343,9 @@
    "url": "https://linkareer.com/activity/369200",
    "organizer": "진에어",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "대상: 부산·경남 지역 거주자 및 지역 대학생 (개인 또는 팀) AI 사용 불가: 저작권 확보 및 이용 계약을 위해 ‘생성형 AI 활용 제작물은 전면 제외’되며, 순수 인간 창작물만 인정 응모 제한 : 진에어 ID 기준 1인 1회만 참여 가능 (중복 응모 불가)",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -116400,7 +116353,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -116416,9 +116369,9 @@
    "url": "https://linkareer.com/activity/369625",
    "organizer": "진에어",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "대상: 부산·경남 지역 거주자 및 지역 대학생 (개인 또는 팀) AI 사용 불가: 저작권 확보 및 이용 계약을 위해 ‘생성형 AI 활용 제작물은 전면 제외’되며, 순수 인간 창작물만 인정 응모 제한: 진에어 ID 기준 1인 1회만 참여 가능 (중복 응모 불가)",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -116426,7 +116379,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -118540,10 +118493,9 @@
    "url": "https://linkareer.com/activity/367090",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "대학생 (국내 대학교 / 대학원 재학생) *팀 단위 지원 불가",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -118551,7 +118503,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -119559,18 +119511,15 @@
    "url": "https://linkareer.com/activity/364821",
    "organizer": "SINE WAVE Entertainment 스튜디오사인",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "20대에서 30대 여성 노래로 흥과 위로를 전하고 싶은 분 정통, 세미, 댄스, 발라드 트로트 등 전 스타일 처음 시작하는 신인도, 활동 중인 가수도 환영합니다",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -119611,16 +119560,14 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "2008년생 이후 출생 남녀무관, 국적 제한 없음 (2026년 기준 19세 이하)",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": 19,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -119760,18 +119707,15 @@
    "url": "https://linkareer.com/activity/367096",
    "organizer": "STUNX",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "대한민국 국적 보유자 (만 19세 이상 성인)",
+   "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 19,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -120239,18 +120183,17 @@
    "url": "https://linkareer.com/activity/370697",
    "organizer": "우석대학교",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "졸업예정자 졸업생 미취업 지역청년(지역무관/34세이하) 이런 분들에게 추천합니다! AI 시대에 맞는 취업 경쟁력을 갖추고 싶은 분 ChatGPT 등 생성형 AI를 실무에 활용하고 싶은 분 희망 직무에 필요한 실무 역량을 쌓고 싶은 분 프롬프트 작성 및 보고서 작성 능력을 향상하고 싶은 분 공모전 수상 경력과 직무 관련 결과물을 만들고 싶은 분",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -121885,10 +121828,9 @@
    "url": "https://linkareer.com/activity/372944",
    "organizer": "(주)스타트런",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "AI 관련 전공 대학(원)생 AI 기반 창업 아이디어를 발굴하고 싶은 예비·초기 창업가 AI 기반 기업 종사자",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -121896,7 +121838,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122013,18 +121955,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113622",
    "organizer": "시립보라매청소년센터",
    "prize": null,
-   "eligibilityQuote": "동 연령대 청소년, 대학생, 대학원생, 일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "모집 대상 : 청소년활동 기획 및 운영에 관심 있는 만 18~24세 후기 청소년 지원 자격 : 전공 무관! 관심과 열정이 있다면 누구나!",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122356,17 +122295,15 @@
    "url": "https://linkareer.com/activity/371152",
    "organizer": "동아일보사",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "1996년 3월 18일부터 2010년 3월 17일까지 출생한 자(2027년 3월 17일 기준 만 17세 이상 30세 이하)는 국적에 관계없이 누구나 참가할 수 있다.",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 17,
+    "maxAge": 30,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122383,17 +122320,14 @@
    "organizer": "동아일보사",
    "prize": null,
    "eligibilityQuote": "1996년 3월 18일부터 2010년 3월 17일까지 출생한 자(2027년 3월 17일 기준 만 17세 이상 30세 이하)는 국적에 관계없이 누구나 참가할 수 있다.",
-   "tags": [
-    "청년",
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": 17,
     "maxAge": 30,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -123577,17 +123511,15 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112986",
    "organizer": "당진시",
    "prize": null,
-   "eligibilityQuote": "일반인, 기타",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "인생 후반의 새로운 방향을 찾고 있는 45세 이상 신중년 제2의 직업이나 창업을 희망하는 중장년층 건강 관리와 노후 준비, 자기계발에 관심 있는 평생학습 참여자",
+   "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 45,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -128462,18 +128394,15 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112663",
    "organizer": "대구광역시청소년수련원",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생, 청소년",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 9,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -128763,18 +128692,17 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113022",
    "organizer": "대전광역시개발위원회",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "공고일 기준 만 18세 이상 39세 이하인 청년 대전 지역 및 주요 현안에 관심이 있는 사람 영상 콘텐츠 기획·제작에 관심과 역량을 갖춘 사람",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -129076,9 +129004,9 @@
    "url": "https://linkareer.com/activity/372277",
    "organizer": "과학기술정보통신부, NC AI, KTNF, 메가존, AiMX, 스카이칩스, 스마트인재개발원",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "국내외 대학 학부생, 대학원생, 휴학생 개인 또는 5명 이하의 팀 (타 대학 학생과 연합팀 가능) 1인 1팀만 참가 가능 모집 트랙 (접수 시 1개 선택) Track 1. Vision: 객체 검출 및 추적, 불량 검사, 로봇 및 드론 실시간 인식, 엣지 카메라 영상 분석 등 (Model Zoo 529개 모델 제공) Track 2. LLM, VLM: 4B 이하 경량 언어모델 및 시각-언어모델 기반 온디바이스 AI, 이미지 질의응답, 음성 및 텍스트 비서, 경량화 및 양자화 최적화 등",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -129086,7 +129014,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -129328,10 +129256,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113802",
    "organizer": "BDAI",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인",
+   "eligibilityQuote": "'서울권에서 주요 행사 시 활동이 가능한' 전국의 모든 대학생 (재학, 휴학, 졸업생 포함)",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -129339,7 +129266,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -129728,18 +129655,17 @@
    "url": "https://linkareer.com/activity/366624",
    "organizer": "서울공예박물관",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "공예를 주제로 작업하는 청년 공예작가 (개인 및 단체) 청년 공예작가 기준 : 서울시 거주 만 19~39세 전문 청년예술인(대학생 제외)으로, 「예술인복지법」 제2조에 따른 예술활동증명을 완료한 예술인 서울에서 활동한 내역의 포트폴리오 등 예술활동 증명 필요 지원 제외 대상 : 졸업전 및 학위 청구전, 타 기관에서 지원받았거나 받을 예정인 전시는 신청 불가",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -129755,17 +129681,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113170",
    "organizer": "서울공예박물관",
    "prize": null,
-   "eligibilityQuote": "일반인, 지역 제한",
+   "eligibilityQuote": "공예를 주제로 작업하는 청년 공예작가 (개인 및 단체) 청년 공예작가 기준 : 서울시 거주 만 19~39세 전문 청년예술인(대학생 제외)으로, 「예술인복지법」 제2조에 따른 예술활동증명을 완료한 예술인 서울에서 활동한 내역의 포트폴리오 등 예술활동 증명 필요 지원 제외 대상 : 졸업전 및 학위 청구전, 타 기관에서 지원받았거나 받을 예정인 전시는 신청 불가",
    "tags": [
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -130068,18 +129994,15 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112952",
    "organizer": "RESSO",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생, 기타",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "서울·경기 지역 거주자 2002년생~ 2008년생",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -130143,18 +130066,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113550",
    "organizer": "국립청소년해양센터",
    "prize": null,
-   "eligibilityQuote": "대학생 대학원생 일반인",
+   "eligibilityQuote": "해양 교육 및 청소년 활동 지도에 관심 있는 후기 청소년, 대학생 Team Ocean 참여 가능 연령: 만 19 ~ 30세 만 19~ 24세의 후기 청소년은 청소년운영위원회를 선택하여 겸직할 수 있습니다.",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 30,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -130424,11 +130346,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113799",
    "organizer": "사회복지법인블랙야크강태선나눔재단",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기업",
+   "eligibilityQuote": "① 환경과 사회 문제에 진심인 청년 (20~30대) ② SNS에 기록하고 소통하는 것을 즐기는 크리에이터 ③ 함께하는 즐거움을 아는 팀워크 장인 ④ 모든 활동에 책임감 가지고 꾸준히 참여할 수 있는 분",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -130436,7 +130356,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -135136,17 +135056,15 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=110179",
    "organizer": "Da-Ho Construction Co., Ltd.",
    "prize": null,
-   "eligibilityQuote": "제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "대만 국적을 제외한 아시아 국적자. 감독은 비(非)대만 아시아인이어야 하며, 대만에서 유학 중인 아시아 학생도 참가 가능합니다.",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -135162,17 +135080,15 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110179",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "대만 국적을 제외한 아시아 국적자. 감독은 비(非)대만 아시아인이어야 하며, 대만에서 유학 중인 아시아 학생도 참가 가능합니다.",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -135506,17 +135422,15 @@
    "url": "https://linkareer.com/activity/372691",
    "organizer": "인천광역시",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "① 제작 시기: 2025년도 1월 이후에 제작이 완료된 작품에 한한다. ② 장르/시간: 극영화, 다큐멘터리, 애니메이션, 실험영화 등 모든 장르와 상영 시간의 장·단편 영화. ③ 주제/소재: 이주, 이동, 분산, 이산을 뜻하는 ‘디아스포라’를 주제 및 소재로 한 영화. 인종, 국적, 민족, 전쟁과 분쟁, 난민, 세대, 성별, 섹슈얼리티, 환경 등의 이슈를 디아스포라의 관점에서 다룬 영화.",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -136562,18 +136476,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113630",
    "organizer": "대구남구청년센터",
    "prize": null,
-   "eligibilityQuote": "일반인",
+   "eligibilityQuote": "만 18~34세 미취업 청년 만 35~39세 미취업 청년은 지역특화청년 유형으로 후순위 참여 가능",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -136641,9 +136554,9 @@
    "url": "https://linkareer.com/activity/371896",
    "organizer": "강원국제개발협력센터",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "강원특별자치도민 도내 대학 재학생(휴학생 포함)",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -136651,7 +136564,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -140845,18 +140758,15 @@
    "url": "https://linkareer.com/activity/372084",
    "organizer": "루프웍스",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "모집 대상: 20대 초중반",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -140872,18 +140782,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113772",
    "organizer": "루프웍스",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "20대 초중반",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -141656,9 +141563,9 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112774",
    "organizer": "전건작",
    "prize": null,
-   "eligibilityQuote": "제한없음",
+   "eligibilityQuote": "전국 건축 관련 대학(원) 재학생 및 2027년 졸업예정자(건축학, 건축공학, 실내건축, 도시설계 등) · 개인 또는 팀",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -141666,7 +141573,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -142900,10 +142807,9 @@
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612040007",
    "organizer": "캠퍼스 불편수집소",
    "prize": null,
-   "eligibilityQuote": "- 전국 대학교 재학생 및 휴학생 - 개인 또는 2~4인으로 구성된 팀 - 전공 및 학년 제한 없음 - 1인당 1개 작품 출품 가능",
+   "eligibilityQuote": "전국 대학교 재학생 및 휴학생 개인 또는 2~4인으로 구성된 팀 전공 및 학년 제한 없음 1인당 1개 작품 출품 가능",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -142911,7 +142817,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -143260,17 +143166,15 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112300",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "전국 초, 중, 고등학생. 학교 밖 청소년. (대학생은 응모할 수 없음)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -144086,10 +143990,9 @@
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612040049",
    "organizer": "원코리아청년연대, 지피와이 코리아",
    "prize": null,
-   "eligibilityQuote": "- 사회 변화와 한반도 평화에 열정이 있는 만 19~34세 청년 누구나 - 4인 또는 5인으로 구성된 팀 (개인 참가 불가) - 2027년 3월 1일 써밋 전 일정(10:00~15:00) 참여 가능자 - 해외 출국에 결격사유가 없는 자",
+   "eligibilityQuote": "사회 변화와 한반도 평화에 열정이 있는 만 19~34세 청년 누구나 4인 또는 5인으로 구성된 팀 (개인 참가 불가) 2027년 3월 1일 써밋 전 일정(10:00~15:00) 참여 가능자 해외 출국에 결격사유가 없는 자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -144097,7 +144000,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -146608,10 +146511,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113498",
    "organizer": "롯데지주",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "한국 및 일본에 거주하는 대학생 또는 대학원생 누구나 졸업 후 3년 이내",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -146619,7 +146521,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -146711,10 +146613,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113472",
    "organizer": "롯데지주",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인",
+   "eligibilityQuote": "대한민국, 일본에 거주하는 대학생, 대학원생, 졸업 후 3년 이내에 해당하는 지원자 개인 또는 팀 참여 가능 (팀 구성 최대 2인)",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -146722,7 +146623,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -148801,17 +148702,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113795",
    "organizer": "후지필름코리아",
    "prize": null,
-   "eligibilityQuote": "제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "대한민국 국적자(재외동포 포함)로, 후지필름 홈페이지 가입 및 실명 인증을 마친 회원 한국을 기반으로 활동하는 사진가 1인당 1개 작품 출품 가능 미출간(ISBN을 발급받은 적이 없는) 작품의 실물 더미북",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -155893,18 +155792,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111568",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
+   "eligibilityQuote": "서울에 거주하는 만29세 이하 대학생(재/휴학) 강북구민 우대",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 29,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -156665,10 +156563,9 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112750",
    "organizer": "효림의료재단",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "대학생, 휴학생, 졸업생을 환영합니다. 간호학, 사회복지학, 물리치료학 등 노인돌봄 관련 전공자를 우대합니다. 다른 전공과 AI 초보도 환영합니다. 꾸준히 참여한 멤버에게는 효림의료재단 인턴십과 정규직 채용에 지원할 기회를 우선 제공합니다.",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -156676,7 +156573,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"

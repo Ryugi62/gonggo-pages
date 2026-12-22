@@ -52,7 +52,7 @@ jobs:
       - name: 병합(옛 URL 보존)
         run: KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
       - name: 공고 내용 옮기기(새 공고의 원문)
-        run: BUDGET_S=300 node scripts/fill-body.ts
+        run: BUDGET_S=300 node scripts/fill-body.ts && node scripts/body-elig.ts
       - run: npm test
       - run: DEPLOY_TARGET=aws npm run build
       - run: DEPLOY_TARGET=aws npm run test:dist
