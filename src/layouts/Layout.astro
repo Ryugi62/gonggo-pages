@@ -150,14 +150,11 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .body-lines h3 { margin: 20px 0 4px; font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--text); }
   .body-lines h2 + h3 { margin-top: 0; }
   .body-lines .body-en { margin: 0 0 12px; }
-  .body-lines .body-en + .sub { margin-top: 0; }
   .body-lines .lb { color: var(--text); font-weight: 600; }
   .body-src { margin: 12px 0 0; }
-  .body-src a { color: inherit; }
   .body-more { margin-top: 12px; padding-top: 4px; }
   .body-more[open] > summary { display: none; }   /* 펴면 글이 이어지게 — 접기는 끝에 하나만 */
   .body-more[open] { margin-top: 8px; padding-top: 0; border: 0; }
-  .body-more :focus:not(:focus-visible), .body-more [tabindex="-1"]:focus { outline: 0; }
   #body-close { min-width: 44px; padding: 0 12px; margin-left: -12px; }
   .body-more .go { transform: rotate(90deg); }
   #body-h { scroll-margin-top: 16px; }

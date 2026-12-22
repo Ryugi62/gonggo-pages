@@ -164,6 +164,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       sec.append(h, box);
       const anchor = document.querySelector('section[aria-labelledby="rel-h"]') ?? document.querySelector('details.more-door');
       anchor?.parentNode?.insertBefore(sec, anchor);
+      new ResizeObserver(() => sec.parentElement?.style.setProperty('--acts-h', `${sec.offsetHeight}px`)).observe(sec);   // PC 오른쪽 칸 — 아래 상자가 이 상자 20px 밑에 붙는다(wide.css)
     } catch { /* 부가 기능은 덤 — 상세 본문은 그대로 */ }
   })();
 </script>

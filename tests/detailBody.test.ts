@@ -53,9 +53,10 @@ describe('splitBody (SPEC §66)', () => {
     expect(splitBody([l(1), l(2)], `지원 자격: ${l(1)}`).lead).toEqual([l(2)]);
     expect(splitBody(['## 참가 자격', l(1), '## 공모 주제', l(2)], l(1)).lead).toEqual(['## 공모 주제', l(2)]);
   });
-  it('자격 칸과 일부만 겹치면 묶음을 그대로 둔다 — 첫 답만 빠지면 다음 줄이 답이 된다(유스스타 · ADOR)', () => {
-    const r = splitBody(['## 참가 자격', l(1), '예선', l(2)], l(1));
-    expect([...r.lead, ...r.rest]).toEqual(['## 참가 자격', l(1), '예선', l(2)]);
+  it('자격 칸과 일부만 겹치는 자격 묶음은 통째로 「누가 낼 수 있나요?」에 넘긴다 — 첫 답만 빠지지 않는다(유스스타 · ADOR)', () => {
+    const r = splitBody(['## 참가 자격', l(1), '성별 : 남자', '## 공모 주제', l(2)], l(1));
+    expect(r.who).toEqual([l(1), '성별 : 남자']); expect([...r.lead, ...r.rest]).toEqual(['## 공모 주제', l(2)]);
+    expect(splitBody(['## 참가 자격', l(1), '4인 이내', '## 공모 주제', l(2)], `${l(1)} 4인 이내`).who).toBeNull();
   });
   it('되도록 이름표 묶음이 끝나는 곳에서 접는다', () => {
     const r = splitBody(['## 공모 주제', l(1), '## 시상 내역', '대상 300만원', '우수상 100만원', '장려상 50만원', '특별상 10만원', '## 유의 사항', l(2), l(3)], null);
@@ -97,5 +98,17 @@ describe('영어 원문 안내 (12/22 재채점 r3)', () => {
     expect(f({ eligibility: 'Eligibility: Undergraduate, Postgraduate, Engineering Students', lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 대학생, 대학원생이 낼 수 있어요. 상금은 ₹25,000라고 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ organizer: null, category: '해커톤', eligibility: 'Eligibility: All' })).toBe('해외 해커톤이에요. 누구나 낼 수 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ lines: ['1st place: ₹10,000'] })).not.toContain('상금');
+  });
+});
+
+describe('용량·되풀이 (12/22)', () => {
+  it('접은 칸이 없어도 넘치면 보이는 몫의 마지막 줄을 덜고, 한 줄은 남긴다', () => {
+    const p = '<h2 id="body-h">어떤 공고인가요?</h2><p class="sub">하나</p><p class="sub">둘</p><p class="small body-src">안내</p>';
+    expect(trimPage(p, new TextEncoder().encode(p).length - 1)).toBe(p.replace('<p class="sub">둘</p>', ''));
+    expect(trimPage(p, 10)).toContain('하나');
+  });
+  it('첫 줄이 길고 「:」로 끝나도 답까지 보인다', () => {
+    const r = splitBody([`${'가'.repeat(150)}:`, '나'.repeat(80), '다'.repeat(90), '라'.repeat(90)], null);
+    expect(r.lead.at(-1)).toBe('나'.repeat(80));
   });
 });

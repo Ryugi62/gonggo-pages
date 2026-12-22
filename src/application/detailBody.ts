@@ -70,6 +70,8 @@ const LEGAL = /「[^」]*(?:법률?|조례|시행령|규정)」|제\d+조|결격
 const WHO = /(?:기업|업체|자|사람|단체|법인|청년|학생)(?:으?로서|이며|만\s*신청)|소재한|영위하는/;
 const PAY = /지원(?:$|합|함|금|\s*(?:내용|규모|한도))|최대|\d\s*(?:만|천|억|백만)\s*원|상금/;
 
+const WHO_HEAD = /자격|대상|eligib|who can/i;
+
 type Part = { head: string | null; lines: string[] };
 /** 이름표 없는 글 — 첫 줄 다음에 법 조항·자격이 오면 지원 내용이 시작되는 줄부터 앞으로 */
 function payFirst(ls: string[]): string[] {
@@ -98,11 +100,25 @@ function cut(line: string, rows: number): [string, string] {
  * SPEC §66 — 옮긴 공고 내용에서 자격 칸과 같은 줄을 빼고, 무슨 공고인지 → 혜택 → 나머지 순서로 놓은 뒤
  * 보이는 몫(여섯 줄 높이)과 펴서 보는 몫으로 나눈다. 글은 고치지 않는다.
  */
-export function splitBody(lines: readonly string[], quote: string | null | undefined): { lead: string[]; rest: string[] } {
+export function splitBody(lines: readonly string[], quote: string | null | undefined): { lead: string[]; rest: string[]; who: string[] | null } {
+  const { parts, who } = dedupe(lines, quote);
+  return { ...fold(parts), who };
+}
+/** 자격 칸과 겹치는 글 — 이름표 묶음은 통째로만 다룬다(첫 답만 빼면 다음 줄이 답으로 읽힌다). 일부만 겹치는 자격 묶음은 who로 넘겨 「누가 낼 수 있나요?」가 온전히 보인다 */
+function dedupe(lines: readonly string[], quote: string | null | undefined): { parts: Part[]; who: string[] | null } {
   const shown = quote ? norm(quote) : '';
-  const dup = (l: string) => !!shown && l.length >= 14 && shown.includes(norm(l));
-  // 이름표 묶음은 전부 겹칠 때만 뺀다 — 첫 답만 빼면 다음 줄이 답으로 읽힌다
-  const parts = partsOf(lines).map((p) => (p.head ? { ...p, lines: p.lines.every(dup) ? [] : p.lines } : { ...p, lines: p.lines.filter((l) => !dup(l)) })).filter((p) => p.lines.length);
+  const has = (l: string, min: number) => !!shown && norm(l).length >= min && shown.includes(norm(l));
+  let who: string[] | null = null;
+  const parts = partsOf(lines).flatMap((p): Part[] => {
+    if (!p.head) { const ls = p.lines.filter((l) => !(l.length >= 14 && has(l, 1))); return ls.length ? [{ ...p, lines: ls }] : []; }
+    if (!p.lines.some((l) => has(l, 12))) return [p];
+    if (!who && WHO_HEAD.test(p.head) && !p.lines.every((l) => has(l, 1))) who = p.lines;
+    return [];
+  });
+  return { parts, who };
+}
+
+function fold(parts: Part[]): { lead: string[]; rest: string[] } {
   const all = parts.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
     .flatMap(({ p }) => (p.head ? [p.head, ...p.lines] : payFirst(p.lines)));
   if (bodyRows(all) <= LEAD_ROWS + 2) return { lead: all, rest: [] }; // 두 줄 남기고 접지 않는다
@@ -125,6 +141,7 @@ export function splitBody(lines: readonly string[], quote: string | null | undef
     const [a, b] = cut(rest.shift()!, LEAD_ROWS - bodyRows(lead));
     lead.push(a);
     if (b) rest.unshift(b);
+    else while (isBodyLabel(lead.at(-1)!) && rest.length) lead.push(rest.shift()!);
   }
   return bodyRows(rest) <= 2 ? { lead: [...lead, ...rest], rest: [] } : { lead, rest };
 }
@@ -136,7 +153,13 @@ export function trimPage(html: string, max = PAGE_MAX): string {
   let out = html;
   while (size(out) > max) {
     const m = /<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/.exec(out);
-    if (!m) break;
+    if (!m) { // 접은 칸이 없는데도 넘치면 보이는 몫의 마지막 묶음(하나는 남긴다)
+      const from = out.indexOf('<h2 id="body-h"'), to = out.indexOf('<p class="small body-src"', from);
+      const lead = out.slice(from, to), cutAt = Math.max(lead.lastIndexOf('<h3'), lead.includes('<h3') ? -1 : lead.lastIndexOf('<p '));
+      if (from < 0 || to < 0 || !/<p class="sub/.test(lead.slice(0, cutAt))) break;
+      out = out.slice(0, from + cutAt) + out.slice(to);
+      continue;
+    }
     const at = m[0].includes('<h3') ? m[0].lastIndexOf('<h3') : m[0].lastIndexOf('<p '); // 이름표 묶음은 통째로
     const tail = m[0].slice(m[0].lastIndexOf('</p>') + 4); // 끝의 접기 단추
     const less = at < 0 ? '' : m[0].slice(0, at) + tail;
