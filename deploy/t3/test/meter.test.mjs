@@ -23,3 +23,18 @@ test('대시보드: 자동 접속·자체 시험 포함을 밝히고 사용자 �
   assert.match(h, /not a user count/i); assert.match(h, /crawlers/i); assert.match(h, /our own tests/i);
   assert.ok(!/real credit-consuming/i.test(h));
 });
+import { noCredit, shouldTry } from '../src/meter.mjs';
+const NC = 'InsufficientCredit (account=e5, required=10000000000, available=0)';
+test('크레딧 0이면 다시 쓰기를 시도하지 않고, 채워지면 다시 시도한다', () => {
+  assert.ok(noCredit(NC)); assert.ok(!noCredit('fetch failed')); assert.ok(!noCredit(null));
+  assert.equal(shouldTry({ lastError: NC }, 0), false);
+  assert.equal(shouldTry({ lastError: NC }, null), false);
+  assert.equal(shouldTry({ lastError: NC }, 5e9), true);
+  assert.equal(shouldTry({ lastError: null }, 0), true);
+  assert.equal(shouldTry({ lastError: 'fetch failed' }, null), true);
+});
+test('대시보드: 크레딧이 바닥나면 멈춤·기다리는 초안·실패 수의 뜻을 적는다', () => {
+  const h = renderDashboard({ written: 276, failed: 53, queued: 1, balance: 0, startBalance: 19369309600, lastError: NC }, {});
+  assert.match(h, /credit is used up/i); assert.match(h, /will not go up/i); assert.match(h, /Drafts waiting[^]*?<td>1</); assert.match(h, /include retries/i);
+  assert.ok(!/credit is used up/i.test(renderDashboard({ written: 5, balance: 7e9, lastError: null }, {})));
+});

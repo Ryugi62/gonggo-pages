@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { T3nClient, TenantClient, getNodeUrl, setEnvironment, loadWasmComponent, createEthAuthInput, eth_get_address, metamask_sign, fetchTrustedManifest } from '@terminal3/t3n-sdk';
-import { scanNew, allow, renderDashboard } from './meter.mjs';
+import { scanNew, allow, renderDashboard, noCredit, shouldTry } from './meter.mjs';
 
 const ENV = process.env.T3_ENV ?? 'sandbox';
 const KEY = process.env.T3N_DEMO_KEY;
@@ -14,7 +14,8 @@ if (!KEY) { console.error('T3N_DEMO_KEY 없음'); process.exit(1); }
 
 const load = () => { try { return JSON.parse(readFileSync(STATE, 'utf8')); } catch { return null; } };
 const state = load() ?? { since: Date.now(), written: 0, failed: 0, day: '', today: 0, mapMade: false, lastWriteAt: null, lastError: null };
-const save = () => { writeFileSync(STATE + '.tmp', JSON.stringify(state)); renameSync(STATE + '.tmp', STATE); };
+let queue = state.queue ?? []; // 대기 초안도 저장 — 다시 켜도 잃지 않는다
+const save = () => { state.queue = queue; writeFileSync(STATE + '.tmp', JSON.stringify(state)); renameSync(STATE + '.tmp', STATE); };
 save();
 
 setEnvironment(ENV);
@@ -35,10 +36,12 @@ async function write(ev) {
   } catch (e) { session = null; throw e; }
 }
 
-let queue = []; let busy = false;
+let busy = false;
+const balance = async () => { try { if (!session) session = await open(); return (await session.c.getBalance()).available; } catch { session = null; return null; } };
 async function drain() {
   if (busy) return; busy = true;
   try {
+    if (queue.length && noCredit(state.lastError) && !shouldTry(state, await balance())) return;
     while (queue.length) {
       const ev = queue[0];
       if (!allow(state, Date.now(), DAILY_CAP)) { queue = []; state.lastError = 'daily_cap'; break; }
@@ -59,8 +62,7 @@ setInterval(() => { if (queue.length) void drain(); }, 5 * 60_000);
 
 const server = createServer(async (req, res) => {
   if (req.url?.startsWith('/health') || req.url?.startsWith('/dashboard')) {
-    let bal = null;
-    try { if (!session) session = await open(); bal = (await session.c.getBalance()).available; } catch {}
+    const bal = await balance();
     if (typeof bal === 'number' && state.startBalance == null) { state.startBalance = Number(process.env.START_BALANCE) || bal; save(); }
     const h = { ok: true, env: ENV, did: session?.did ?? null, written: state.written, failed: state.failed, today: state.today, queued: queue.length, lastWriteAt: state.lastWriteAt, lastError: state.lastError, balance: bal, startBalance: state.startBalance ?? null };
     if (req.url.startsWith('/dashboard')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(renderDashboard(h, { env: ENV })); }
