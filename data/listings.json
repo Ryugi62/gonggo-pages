@@ -94518,6 +94518,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "prompt-challenge-ideation-challenge-ade6c31d",
+   "name": "Prompt Challenge: Ideation Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-23",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/prompt-challenge-ideation-challenge-thinknest-1881633",
+   "organizer": "Thinknest",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "qatan-the-un-rivaled-strategy-showdown-248dcef5",
    "name": "Qatan: The Un-Rivaled Strategy Showdown",
    "category": "공모전",
@@ -97565,6 +97589,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "data-tales-0fbb8e62",
+   "name": "Data-Tales",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/data-tales-detox-1875005",
+   "organizer": "DETOX",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "dev-conquest-hackathon-technika-27-13e9ce0a",
    "name": "Dev Conquest (Hackathon) Technika'27",
    "category": "해커톤",
@@ -98577,6 +98627,32 @@
    "organizer": "Baton systems",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "beat-the-market-odds-the-weekly-forecasting-chal-187cec27",
+   "name": "Beat the Market Odds: The Weekly Forecasting Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-26",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/beat-the-market-odds-the-weekly-forecasting-challenge-indiastox-1874777",
+   "organizer": "Indiastox",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher",
    "tags": [
     "대학생"
    ],
@@ -101344,6 +101420,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "dreamspark-2026-open-innovation-hackathon-595bcdf4",
+   "name": "DREAMSPARK 2026 – Open Innovation Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/dreamspark-2026-open-innovation-hackathon-infotechiezz-1880853",
+   "organizer": "InfoTechiezz",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ecosphere-11768dde",
    "name": "Ecosphere",
    "category": "공모전",
@@ -101355,6 +101457,30 @@
    "organizer": "IIM Raipur",
    "prize": null,
    "eligibilityQuote": "Eligibility: Postgraduate, Management",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "finertia-10-0-1dae25a9",
+   "name": "Finertia 10.0",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/finertia-100-international-management-institute-imi-new-delhi-1881275",
+   "organizer": "International Management Institute (IMI), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -101590,6 +101716,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "samadhan-1-0-132462bd",
+   "name": "Samadhan 1.0",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/samadhan-10-indian-institute-of-management-lucknow-1881397",
+   "organizer": "Indian Institute of Management Lucknow",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "select-makeathon-2027-04b9ec0a",
    "name": "SELECT Makeathon 2027",
    "category": "해커톤",
@@ -101625,6 +101775,30 @@
    "rolling": false,
    "url": "https://unstop.com/hackathons/the-black-box-protocol-stage-03-system-convergence-techhelp4u-1745778",
    "organizer": "TECHhelp4U",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "winter-data-analytics-hackathon-13b1801b",
+   "name": "Winter Data analytics Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/winter-data-analytics-hackathon-product-space-1881048",
+   "organizer": "Product Space",
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
    "tags": [],
@@ -102242,6 +102416,32 @@
    "organizer": "제주들불축제사무국",
    "prize": null,
    "eligibilityQuote": "제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-266e7c04",
+   "name": "2027 제주들불축제 전국 아이디어 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112996",
+   "organizer": "제주들불축제사무국",
+   "prize": null,
+   "eligibilityQuote": "제한없음",
    "tags": [
     "누구나"
    ],
@@ -104721,6 +104921,30 @@
    "organizer": "Produck",
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "sampatti-2027-825e1c1a",
+   "name": "Sampatti 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/sampatti-2027-fore-school-of-management-new-delhi-1861352",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Fresher",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -122602,6 +122826,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "haat-to-hashtag-17fccec8",
+   "name": "Haat To Hashtag",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/haat-to-hashtag-saarang-2027-sibm-pune-1875207",
+   "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ideastorm-prelims-chandigarh-1b9d2844",
    "name": "Ideastorm-Prelims(Chandigarh)",
    "category": "공모전",
@@ -123860,6 +124110,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "pact-profit-79267e70",
+   "name": "Pact & Profit",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-04",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/pact-profit-saarang-2027-sibm-pune-1874968",
+   "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "skillumni-medical-coding-assesment-27318888",
    "name": "Skillumni Medical Coding Assesment",
    "category": "공모전",
@@ -124839,6 +125115,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "brandwagon-the-business-quiz-b6de981b",
+   "name": "Brandwagon: The Business Quiz",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/brandwagon-the-business-quiz-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1881268",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "business-quiz-medha-manthan-6bde24f1",
    "name": "Business Quiz - Medha Manthan",
    "category": "공모전",
@@ -124969,6 +125269,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "datamania-2k27-53fa71e7",
+   "name": "DataMania 2k27",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/datamania-2k27-national-institute-of-technology-nit-jamshedpur-1880905",
+   "organizer": "National Institute of Technology (NIT), Jamshedpur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "detecting-hidden-underground-utilities-for-safer-216f9cf7",
    "name": "Detecting Hidden Underground Utilities for Safer Rehabilitation in Syria (Innocentive)",
    "category": "공모전",
@@ -124996,6 +125322,30 @@
      "source": "https://www.innocentive.com/challenges/"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "escape-the-office-at-2-am-free-online-game-win-r-8bf7b83c",
+   "name": "Escape the Office at 2 AM: Free Online Game, Win Rs 1,100",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/escape-the-office-at-2-am-free-online-game-win-rs-1100-logicwiz-1881159",
+   "organizer": "LogicWiz",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Fresher, Experienced Professionals",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -128959,6 +129309,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "pm-ai-bdai-10-d8cd51b7",
+   "name": "PM, 마케팅, 영업, 인사, 교육, 데이터 등 '실무경험'이 필요한 사람 주목! AI·빅데이터 학회 BDAI 10기 운영진 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113802",
+   "organizer": "BDAI",
+   "prize": null,
+   "eligibilityQuote": "대학생, 대학원생, 일반인",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "refract-1-0-hackathon-7cdcbb3b",
    "name": "REFRACT 1.0 Hackathon",
    "category": "해커톤",
@@ -129023,6 +129400,32 @@
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "tapmi-quiz-on-the-beach-qotb-c5f02e04",
+   "name": "TAPMI Quiz on The Beach (QoTB®)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/tapmi-quiz-on-the-beach-qotb-t-a-pai-management-institute-tapmi-manipal-1875725",
+   "organizer": "T. A. Pai Management Institute (TAPMI), Manipal",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, Experienced Professionals",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -137294,6 +137697,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "zero-0d4bf9e0",
+   "name": "탄소공(Zero)감(減) 비법 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112998",
+   "organizer": "서울특별시 도봉구",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-agentathon-ebb4c1dd",
    "name": "AI-Agentathon",
    "category": "해커톤",
@@ -137666,6 +138093,32 @@
    "organizer": "Great Lakes Institute of Management (GLIM), Chennai",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "buildandbreak-india-national-hackathon-1a1ab0ea",
+   "name": "BuildAndBreak India National Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-19",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/buildandbreak-india-national-hackathon-buildx-1881636",
+   "organizer": "BuildX",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Fresher, Experienced Professionals, Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others, Management",
    "tags": [
     "대학생"
    ],
@@ -141005,6 +141458,30 @@
    "organizer": "Tata Group",
    "prize": null,
    "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "xyron-flagfall-2027-f1eec1b6",
+   "name": "XYRON FLAGFALL 2027",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/xyron-flagfall-2027-xyronone-1881178",
+   "organizer": "Xyron.one",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144365,6 +144842,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-a8f74f3b",
+   "name": "시민의회 활성화 프로젝트 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113012",
+   "organizer": "시민의회전국포럼",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-ai-20-67b81615",
    "name": "실속플러스 제1회 AI·부업 박람회 '첫선' (총상금 20만 원)",
    "category": "공모전",
@@ -145361,6 +145862,32 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "think-fast-win-big-24c49f64",
+   "name": "Think Fast, Win Big!",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/think-fast-win-big-national-institute-of-technology-nit-srinagar-1881176",
+   "organizer": "National Institute of Technology (NIT), Srinagar",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -147093,6 +147620,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ui-ux-showdown-fd7d3885",
+   "name": "UI/UX Showdown",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-02-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/uiux-showdown-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iiit-bhuba-1881125",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "oda-5794be44",
    "name": "[ODA 공모전] 충청북도 지역자원을 활용한 '국제개발협력 아이디어 공모전'",
    "category": "공모전",
@@ -147305,6 +147858,32 @@
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "neuramorphix-hackforge-2-0-8ce854ce",
+   "name": "NeuraMorphix HackForge 2.0",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-02-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/neuramorphix-hackforge-20-srm-institute-of-science-and-technology-kattankulathur-chennai-1868404",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
