@@ -111,9 +111,9 @@ export function sameContest(a: ContestLike, b: ContestLike): boolean {
   // 이름 앞 [머리표]와 주최 표기(해커온/HACK:ON)만 다르고 이름 본문·마감이 같으면 같은 대회(12/08 웹 10회차 r1)
   const body = (n: string) => contestKey(n.replace(/^\s*\[[^\]]*\]\s*/, ''), 'xx')!;
   const sameDay = !!a.deadline && a.deadline === b.deadline;
-  if (ka && kb) return ka === kb || (sameDay && (body(a.name) === body(b.name) || nestedName(a, b)));
+  if (ka && kb) return ka === kb || (sameDay && (body(a.name) === body(b.name) || nestedName(a, b) || hostWords(a, b)));
   if (!sameDay) return false;
-  if (nestedName(a, b)) return true;
+  if (nestedName(a, b) || hostWords(a, b)) return true;
   if (!a.organizer === !b.organizer) return false;
   const x = squashName(a.name), y = squashName(b.name);
   const dx = x.replace(/\D/g, ''), dy = y.replace(/\D/g, '');
@@ -128,9 +128,10 @@ const orgCore = (o: string | null | undefined): string => (o ?? '').replace(/\(.
 const SUBTITLE = /\([^)]*\)|「[^」]*」|『[^』]*』|<[^>]*>|\[[^\]]*\]/g;
 function nestedName(a: ContestLike, b: ContestLike): boolean {
   const x = nameCore(a.name), y = nameCore(b.name);
-  if (x.replace(/\D/g, '') !== y.replace(/\D/g, '')) return false;
-  const oa = orgCore(a.organizer), ob = orgCore(b.organizer);
-  const min = oa.length >= 2 && oa === ob ? 6 : 8;
+  const oa = orgCore(a.organizer), ob = orgCore(b.organizer), sameOrg = oa.length >= 2 && oa === ob;
+  // 연도가 한쪽에만 있는 건 같은 주최일 때만 봐준다(「Buildathon」↔「Ghanex … Buildathon 2026」처럼 짧은 일반 이름이 남의 대회에 엮이지 않게)
+  if (sameOrg ? !digitsMatch(a.name, b.name) : x.replace(/\D/g, '') !== y.replace(/\D/g, '')) return false;
+  const min = sameOrg ? 6 : 8;
   const inside = (s: string, l: string) => s.length >= min && l.includes(s);
   if (inside(x, y) || inside(y, x)) return true;
   // 부제를 괄호로 감싼 쪽: 괄호 밖 이름과 부제가 둘 다 상대 이름에 있을 때만(어순만 다름). 「[강원]」「(Bihar)」 같은 꼬리표가 다른 별개 공고는 엮지 않는다
@@ -139,6 +140,41 @@ function nestedName(a: ContestLike, b: ContestLike): boolean {
     return sub.length >= min && other.includes(sub) && inside(nameCore(n.replace(SUBTITLE, ' ')), other);
   };
   return reordered(a.name, y) || reordered(b.name, x);
+}
+
+// 12/22 웹 검수 r4 — 사이트마다 이름 앞에 연도를 붙이거나(「2026 크리스마스 캐릭터챗…」↔「캐릭터챗…」) 주최 머리표·조사만 다른 같은 대회(글링 3곳·위메이저 2곳, 원문 대조).
+/** 숫자 묶음(회차·기수)이 같은가 — 연도(20xx)는 한쪽에만 있으면 없는 셈, 둘 다 있으면 같아야 한다 */
+const YEAR = /^20\d\d$/;
+function digitsMatch(a: string, b: string): boolean {
+  const ga = a.match(/\d+/g) ?? [], gb = b.match(/\d+/g) ?? [];
+  const ya = ga.filter((g) => YEAR.test(g)).join(','), yb = gb.filter((g) => YEAR.test(g)).join(',');
+  if (ya && yb && ya !== yb) return false;
+  return ga.filter((g) => !YEAR.test(g)).join(',') === gb.filter((g) => !YEAR.test(g)).join(',');
+}
+const TAIL_PAREN = /\(([^)]*)\)\s*$/;
+/** 주최 — 칸이 비면 이름 끝 괄호(캠퍼스픽 「… (위메이저)」), 그다음 이름 앞 머리표(위비티 「[gling] …」) */
+const hostOf = (l: ContestLike): string => {
+  const n = l.name.normalize('NFC').replace(/\p{Extended_Pictographic}/gu, '').trim();
+  return orgCore(l.organizer) || orgCore(n.match(TAIL_PAREN)?.[1]) || orgCore(n.match(/^\[([^\]]*)\]/)?.[1]);
+};
+/** 이름 낱말 — 주최와 같은 머리표·끝 괄호, 「공모전」류, 연도는 뺀다 */
+function nameWords(n: string, host: string): string[] {
+  let t = n.normalize('NFC').replace(/\p{Extended_Pictographic}/gu, ' ').trim();
+  const head = t.match(/^\[([^\]]*)\]/), tail = t.match(TAIL_PAREN);
+  if (head && orgCore(head[1]) === host) t = t.slice(head[0].length);
+  if (tail && orgCore(tail[1]) === host) t = t.replace(TAIL_PAREN, '');
+  return (t.toLowerCase().replace(/공모전|공모|경진대회|대회|contest|competition/g, ' ').match(/[가-힣]+|[a-z]+|\d+/g) ?? []).filter((w) => !YEAR.test(w));
+}
+/** 같은 주최·같은 마감(부르는 쪽이 확인)에 숫자 묶음이 같고, 한쪽 낱말(2개 이상·6자 이상)이 모두 다른 쪽에 있음 — 조사 차이(「위메이저에서」「기수를」)는 앞머리 2자 이상 일치로 본다.
+ *  낱말이 바뀐 공고(사진/영상, 청소년/대학생, B/D-Track)는 엮지 않는다. */
+function hostWords(a: ContestLike, b: ContestLike): boolean {
+  const ha = hostOf(a), hb = hostOf(b);
+  if (ha.length < 2 || ha !== hb || !digitsMatch(a.name, b.name)) return false;
+  const wa = nameWords(a.name, ha), wb = nameWords(b.name, hb);
+  // 앞머리 일치는 한글 낱말만(조사) — 영문은 통째로 같아야(Robo Race↔Robowars, Agentic↔Agent는 다른 대회)
+  const hit = (t: string, u: string) => t === u || (/^[가-힣]{2,}$/.test(t) && /^[가-힣]{2,}$/.test(u) && (u.startsWith(t) || t.startsWith(u)));
+  const covered = (xs: string[], ys: string[]) => xs.length >= 2 && xs.join('').length >= 6 && xs.every((t) => ys.some((u) => hit(t, u)));
+  return covered(wa, wb) || covered(wb, wa);
 }
 
 /** 초안은 AI 사용이 금지된 공고에서만 막는다 — 허용·규정 없음은 만든다(규정 없음에서 막으면 거의 모든 공고가 막힌다). 원문 전문의 금지 문장(kit.aiBanQuote)도 금지로 본다. */
