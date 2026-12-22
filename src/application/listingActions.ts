@@ -1,0 +1,22 @@
+// §65 공고를 고른 다음의 부가 기능 — 공고별 팀원 찾기·초안 편집기 주소와 행 목록. 판정·글자는 여기 한 곳.
+import type { PublicListing } from '../domain/listing.ts';
+
+export const teamHref = (slug: string): string => `/team/?g=${encodeURIComponent(slug)}`;
+export const boardRow = (slug:string): ActionRow => ({
+  kind:'board', label:'이 공고 팀원 찾기', sub:'모집 중인 팀을 보거나 직접 팀원을 모집해요', href:'/team/?board=1&g='+encodeURIComponent(slug),
+});
+export const draftHref = (slug: string): string => `/start/draft/?g=${encodeURIComponent(slug)}`;
+
+
+/** 상세 「이 공고로 할 수 있어요」 행 목록 — 팀원(팀 대회 규칙 isTeamContest 그대로) · 초안 쓰기/요건 검토(core draftGate). 화면은 이 목록만 그린다 */
+export interface ActionRow { kind: 'board' | 'team' | 'draft' | 'review' | 'ics'; label: string; sub: string; href: string }
+export function actionRows(a: { slug: string; team: boolean; gate: string | null; deadline?: string | null }): ActionRow[] {
+  const out: ActionRow[] = [];
+  if (a.team) out.push({ kind: 'team', label: '이 공고 후보 보기', sub: '이 공고로 필요한 분야 후보를 봐요', href: teamHref(a.slug) });
+  if (a.deadline && /^\d{4}-\d{2}-\d{2}$/.test(a.deadline)) out.push({
+    kind:'ics', label:'캘린더에 마감 넣기 · 일정 파일', sub:'마감 3일 전 알림을 포함해요',
+    href:'/cal/g/'+encodeURIComponent(a.slug)+'.ics',
+  });
+  out.push(a.gate ? { kind: 'review', label: '요건 검토', sub: '원문 자격·제출물·규정을 하나씩 확인해요', href: draftHref(a.slug) } : { kind: 'draft', label: '초안 쓰기·이어 쓰기', sub: '내 아이디어로 항목별 뼈대를 만들고 고쳐 써요', href: draftHref(a.slug) });
+  return out;
+}

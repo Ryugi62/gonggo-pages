@@ -7,7 +7,7 @@ describe('AC-60-3 dist app-data', () => {
   it('catalog.json — 열린 공고만, 키 8개(마감 시각 포함), 가격 0', () => {
     const rows = j('dist/app-data/catalog.json') as Record<string, unknown>[];
     expect(rows.length).toBeGreaterThan(0);
-    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'hasEligibility', 'name', 'organizer', 'rolling', 'slug']);
+    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'hasEligibility', 'name', 'organizer', 'prize', 'rolling', 'slug', 'target']); // §64 목록 행 비교 줄 — 혜택(prize)·대상(target 「대학생 · 청년」, 없으면 null)
     const status = j('dist/status.json');
     expect(rows.length).toBe(status.open);
     expect(JSON.stringify(rows)).not.toMatch(/"[^"]*(price|fee|amount)[^"]*":|(4,?900|9,?900)\s*원/i); // 공고 이름의 「착한가격업소」는 가격 숫자가 아니다

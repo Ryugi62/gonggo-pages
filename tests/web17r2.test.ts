@@ -55,9 +55,11 @@ describe('3 「 · 」 앞 줄바꿈 금지(nbsp) — 미니앱·어플과 같�
 });
 
 describe('4 첫 화면 묶음은 세로 가운데', () => {
-  it('home-hero가 justify-content: center', () => {
-    const s = src('src/pages/index.astro');
-    expect(s).toMatch(/\.home-hero \{[^}]*justify-content: center/);
+  it('PC 3열 모두 화면 폭에 따라 넓어진다',()=>{
+    const s=src('src/pages/index.astro');
+    expect(s).toContain('@media (min-width: 1100px)');
+    expect(s).toContain('grid-template-columns: minmax(180px, 16fr) minmax(0, 46fr) minmax(0, 38fr)');
+    expect(s).toContain('align-items: start');
   });
 });
 

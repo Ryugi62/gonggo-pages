@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { seenRequests, markRequestsSeen } from '../src/application/teamClient.ts';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { TEAM_FIELDS, TEAM_LIMITS, REPORT_REASONS } from '../src/domain/teamForm.ts';
 import { FIELDS, LIMITS, REPORT_REASONS as SERVER_REASONS } from '../deploy/api/src/validate.mjs';
@@ -77,7 +78,19 @@ describe('§51 5회차 검수 반영(r13·r14·r15)', () => {
     expect(s.slice(i, i + 300)).toContain("$('toast').hidden = true");
   });
   it('수락된 후보 카드에 바로 오픈채팅 버튼', () => { expect(hub()).toMatch(/chat: c\.chatUrl/); });
-  it('요청함 배지는 받은 요청 + 새로 수락된 보낸 요청', () => { expect(hub()).toContain('gk_team_seen'); });
+  it('요청함 배지는 받은 요청 + 새로 수락된 보낸 요청', () => {
+    expect(hub()).toContain('seenRequests()');
+    expect(hub()).toContain("if (location.hash === '#reqs') markRequestsSeen(acceptedOut)");
+    expect(hub()).toContain("acceptedOut.filter((id) => !seen.includes(id))");
+    const data = new Map([['gk_team_seen', '{}']]);
+    vi.stubGlobal('localStorage', { getItem: data.get.bind(data), setItem: data.set.bind(data) });
+    try {
+      expect(seenRequests()).toEqual([]);
+      markRequestsSeen(['r0123456789ab']);
+      expect(data.get('gk_team_seen')).toBe('["r0123456789ab"]');
+      expect(seenRequests()).toEqual(['r0123456789ab']);
+    } finally { vi.unstubAllGlobals(); }
+  });
   it('시트 낱말은 버튼과 같게(차단하기)·거절은 거절하기', () => {
     expect(hub()).toContain('<b>차단하기</b>'); expect(hub()).not.toContain('이 분 숨기기');
     expect(hub()).toContain("'거절하기'");
@@ -195,7 +208,7 @@ describe('§51 10회차 — 9회차 검수(gk9a·gk9b·gk9c) 반영', () => {
     expect(hub()).toMatch(/\.tm-chip \{[^}]*background: var\(--card\)/);
   });
   it('프로필 저장 뒤 팀 화면에서 「저장했어요」 알림', () => {
-    expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain("location.href = '/team/?saved=1'");
+    expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain("location.href = teamPathWithListing('/team/?saved=1', ");   // 목적지 그대로(/team/?saved=1) + §65 고른 공고 ?g= 이어 붙임
     expect(hub()).toContain('프로필을 저장했어요');
   });
   it('삭제 문장은 확인 시트에만(본문과 반복 금지)', () => {

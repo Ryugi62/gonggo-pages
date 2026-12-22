@@ -11,7 +11,7 @@ describe('AC-60-5 daily.yml', () => {
     expect(wf).toMatch(/permissions:\s*\n\s+contents: write/);
   });
   it('순서: 수집 → 내보내기 → 시험 → 빌드 → dist 시험 → 화면 잠금 → 배포 → 색인 → 자료 커밋', () => {
-    const order = ['collector/collect.py', 'node scripts/export.ts', 'npm test', 'npm run build', 'npm run test:dist', 'ux-passed', 'rsync', 'npm run indexnow', 'git push'];
+    const order = ['collector/collect.py', 'node scripts/fill-eligibility.ts', 'node scripts/export.ts', 'npm test', 'npm run build', 'npm run test:dist', 'ux-passed', 'rsync', 'npm run indexnow', 'git push'];
     let at = -1;
     for (const k of order) {
       const i = wf.indexOf(k, at + 1);
@@ -20,7 +20,8 @@ describe('AC-60-5 daily.yml', () => {
     }
   });
   it('화면 잠금 — ux-passed 뒤 src·public·astro.config 변경이면 배포 건너뜀 + 안내 문구', () => {
-    expect(wf).toContain('git diff --quiet ux-passed HEAD -- src public astro.config.mjs');
+    expect(wf).toContain('git diff --quiet "$PASSED" HEAD -- src public astro.config.mjs');
+    expect(wf).toContain("git tag -l 'ux-passed*' --sort=-creatordate"); // 배포마다 새 표시(ux-passed-날짜) — 옛 표시 하나에 묶여 배포가 건너뛰어졌다(12/22)
     expect(wf).toContain('화면 변경 — 맥 배포 대기');
     expect(wf).toMatch(/if: steps\.lock\.outputs\.deploy == 'true'/);
   });
@@ -39,6 +40,20 @@ describe('AC-60-5 daily.yml', () => {
     expect(wf).toContain('KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts');
     expect(wf).not.toMatch(/export-prep|npm run export/);
     expect(wf).not.toContain('data/prep.json');
+  });
+  it('자료 양 기준은 회차에서 경고로 — 경고는 실행 요약에 남긴다(12/22)', () => {
+    expect(wf).toMatch(/SUPPLY_ROUND: '1'/);
+    expect(wf).toContain('supply-warnings.jsonl');
+    expect(wf).toContain('GITHUB_STEP_SUMMARY');
+  });
+  it('받은 자격 칸을 자료와 함께 저장한다 — 다음 회차가 다시 받지 않게', () => {
+    expect(wf).toMatch(/git add .*data\/fill\.jsonl data\/fill-miss\.json/);
+  });
+  it('맥 배포가 화면 통과 표시를 새로 남긴다', () => {
+    const sh = readFileSync('deploy/aws/deploy.sh', 'utf8');
+    expect(sh).toContain('git tag "$PASSED"');
+    expect(sh).toContain('git push -q origin "refs/tags/$PASSED"');
+    expect(sh).toContain('git status --porcelain -- src public astro.config.mjs');
   });
   it('LLM·유료 호출 없음', () => {
     expect(wf).not.toMatch(/anthropic|openai|gemini|ANTHROPIC_API_KEY|OPENAI/i);

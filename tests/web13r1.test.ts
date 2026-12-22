@@ -64,11 +64,11 @@ describe('3 무료 안내 같은 문장은 맞는 대회 한 곳만', () => {
 });
 
 describe('4 첫 화면 제목 아래 보조 한 줄 home.sub', () => {
-  it('index.astro가 core 글자를 제목 아래에 쓴다', () => {
-    const idx = src('src/pages/index.astro');
-    expect(idx).toContain('HOME.sub');
-    expect(idx.indexOf('home-title')).toBeLessThan(idx.indexOf('HOME.sub'));
-    expect(SCREEN_COPY.home.sub).toContain('질문 3개');
+  it('검색창 제목 아래에 core 검색 안내를 표시하고 레이블도 같다',()=>{
+    const s=src('src/components/FindScreen.astro');
+    expect(s).toContain('placeholder={home ? HOME_SHELF_COPY.search : FIND.search}');
+    expect(s).toContain('aria-label={home ? HOME_SHELF_COPY.search : FIND.search}');
+    expect(s.indexOf('HOME_SHELF_COPY.exploreTitle')).toBeLessThan(s.indexOf('id="q"'));
   });
 });
 

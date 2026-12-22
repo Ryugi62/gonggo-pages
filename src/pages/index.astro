@@ -1,68 +1,166 @@
 ---
-// 세 문 통일 U2 — 첫 화면은 비운다: 머리줄(오른쪽 위 아이콘 하나) → 제목 → 3D 하나 → 하단 고정 주 버튼 → 글자 링크. 글자는 전부 core(SCREEN_COPY·homeTitle·HEADER_ICON).
-// 처음 보이는 누를 것 3개(머리줄 아이콘·주 버튼·글자 링크). 옛 목록·분류·태그·주별·팀원·포트폴리오·토스 링크는 /find/와 아래 접힌 「분류별로 보기」로 옮겼고, 주소·사이트맵은 그대로다.
+// §64 첫 화면 = 전체 공고 탐색기(12/16 사용자 정정: 「공고콕 방문 목적은 링커리어처럼 공고를 찾고 탐색·비교하는 것 자체 — 추천 몇 건+AI 슬롯처럼 느껴지면 실패」).
+// 아무 설정 없이 열린 공고 전체를 훑고 → 검색·분류·마감·정렬로 좁히고 → 더 보고 → 비교 줄(대상·혜택·주최·기한) → 상세·원문·저장 → 뒤로 와도 위치·조건 유지.
+// 본체는 기존 찾기 화면(FindScreen) 그대로. 그 위에 돌아온 사람 구역(연 준비 틀·저장 목록, 기본 숨김). 맞춤 질문·AI 초안·팀원 찾기는 공고를 고른 뒤 상세·내 정보에서 고르는 부가 기능.
+import '@gonggokok/core/preview.css';
 import Layout from '../layouts/Layout.astro';
-import { SCREEN_COPY, HEADER_ICON, homeTitle } from '@gonggokok/core';
-import { DRAFT_ON } from '../application/draftFlow.ts';
+import FindScreen from '../components/FindScreen.astro';
 import TossMiniappLink from '../components/TossMiniappLink.astro';
 import Chevron from '../components/Chevron.astro';
-import { index, listings, categories, tags } from '../adapters/site/data.ts';
+import { HEADER_ICON, HOME_SHELF_COPY } from '@gonggokok/core';
+import { listings } from '../adapters/site/data.ts';
 import { SITE_NAME } from '../infrastructure/config.ts';
 
-const HOME = SCREEN_COPY.home;
 const title = `${SITE_NAME} — 공모전·해커톤·지원사업 자격·마감·상금 정리`;
-const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 나이·학생·지역만 고르면 낼 수 있는 공고를 골라 드려요.`;
+const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 검색·분야·마감으로 좁혀 한눈에 비교해 보세요.`;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/`, inLanguage: 'ko-KR' }];
 ---
-<Layout title={title} description={description} path="/" jsonLd={jsonLd} bottomCta={{ href: '/start/', label: HOME.cta! }} bottomLink={{ href: '/find/', label: HOME.link! }} headerAction={{ href: '/me/', label: HEADER_ICON.label }}>
-  <section class="home-hero">
-    <div class="home-head"><h1 class="home-title">{homeTitle(DRAFT_ON)}</h1><p class="home-sub">{HOME.sub}</p></div>
-    <img class="home-art" src="https://static.toss.im/3d-emojis/u1F3AF.png" alt="" width="96" height="96" />
+<Layout title={title} description={description} path="/" jsonLd={jsonLd} headerAction={{ href: '/me/', label: HEADER_ICON.label }} toTop wide>
+  <div class="home-grid">
+  {/* §64 옆 칸(PC 왼쪽 고정 · 모바일은 목록 위) — 돌아온 사람 구역(연 준비 틀·저장 목록, 기록 없으면 숨김) + 빠른 길(저장 목록·마감 달력·팀원) */}
+  <div class="home-side" role="complementary" aria-label={HOME_SHELF_COPY.quickTitle}>
+  <section class="home-sec" id="home-continue" aria-labelledby="cont-h" hidden>
+    <h2 id="cont-h">{HOME_SHELF_COPY.continueTitle}</h2>
+    <ul class="rel rows" id="cont-list"></ul>
+    <a class="tm-textbtn" id="cont-more" href="/me/" hidden></a>
   </section>
+  <nav class="home-quick" aria-labelledby="quick-h">
+    <h2 id="quick-h" class="pc-only">{HOME_SHELF_COPY.quickTitle}</h2>
+    <a class="chip gray" href="/me/" data-saved-chip>{HOME_SHELF_COPY.savedLink}</a>
+    <a class="chip gray" href="/week/" role="button" data-due-open aria-expanded="false" aria-controls="due-box" aria-label={HOME_SHELF_COPY.calendarLink}>{HOME_SHELF_COPY.calendarLink.split(' · ')[0]}</a>
+    <a class="chip gray" href="/team/?board=1" aria-label={HOME_SHELF_COPY.teamLink}>{HOME_SHELF_COPY.teamLink.split(' · ')[0]}</a>
+  </nav>
+  <div class="rows door home-appdoor"><TossMiniappLink short="토스 앱 열기" /></div>
+  </div>
+  <div class="home-main">
+  <FindScreen home />
+  </div>
+  <div id="listing-preview" role="region" aria-label="선택한 공고 미리보기"></div>
+  </div>
 
-  {/* 크롤 허브 — 첫 화면 높이(844) 밖의 평범한 구역(접힘 아님: 접힌 안은 눌러 볼 수 없어 walk가 못 누름으로 셌다). 분류·대상·주별·포트폴리오·토스 앱 주소의 내부 링크 유지. 팀원 찾기는 팀 대회 상세로 옮겼다(의도표 6) */}
-  <section class="home-more" aria-labelledby="more-h">
-    <h2 id="more-h">분류별로 보기</h2>
-    <div class="rows" style="margin-top:8px">
-      {categories.map((c) => <a class="row" href={`/c/${c.slug}/`}><span class="rt"><b>{c.name}</b><span>{c.blurb}</span></span><Chevron /></a>)}
-      {index.rolling.length > 0 && <a class="row" href="/rolling/"><span class="rt"><b>상시 모집</b><span>마감일 없이 수시로 받는 대회</span></span><Chevron /></a>}
-      <a class="row" href="/week/"><span class="rt"><b>주별로 보기 · 캘린더로 받기</b><span>이번 주 창업 대회와 마감 주별 목록이 있어요</span></span><Chevron /></a>
-      <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
-    </div>
-    <h2 style="margin-top:24px">누구를 위한 대회인가요</h2>
-    <ul class="chips">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
-    <div class="rows door" style="margin-top:16px"><TossMiniappLink /></div>
-  </section>
+  {/* 탐색 허브 끝 — 포트폴리오·토스 앱 문(공식 앱 문 링크는 모든 화면에 1개, §33) */}
+  <div class="rows door" style="margin-top:16px">
+    <a class="row" href="/team/"><span class="rt"><b>팀원 후보 추천</b><span>필요한 분야로 후보와 받은 요청을 확인해요</span></span><Chevron /></a>
+    <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
+  </div>
 </Layout>
-<script is:inline>
-  // 첫 화면 주 버튼(하단 고정 바)은 첫 화면에서만 — 아래 허브 행을 훑을 땐 바가 행을 덮지 않게 접는다(walk 12/07: 주 버튼에 가려 못 누름 경고 2의 원인은 접힘 안 행과 이 바였다)
-  (function(){var m=document.querySelector('.home-more'),b=document.querySelector('.cta-bar');if(!m||!b)return;var f=function(){var r=m.getBoundingClientRect();b.hidden=r.top<innerHeight-300&&r.bottom>0};f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f)})();   /* 22회차 r1: 21회차 관찰자 안쪽 여백 음수 → 스크롤 위치 셈(같은 동작: 허브가 아래에서 300px 안쪽까지 올라온 뒤에 바를 접는다, 음수 margin 0) */
-</script>
 
 <script>
-  // 돌아온 사용자 지름길(세 문 같은 꼴) — 답이 이 기기에 있으면 주 버튼이 바로 맞는 대회로(누를 것 ≤3: 「답 고치기」는 맞는 대회 화면에). 없으면 위 글자 그대로
-  import { returningShortcut, returnSubFor } from '../application/returning.ts';
-  try {
-    const raw = localStorage.getItem('gk_intake');
-    const s = returningShortcut(raw);
-    const cta = document.querySelector<HTMLAnchorElement>('.cta-bar .cta');
-    if (s && cta) { cta.textContent = s.cta; cta.href = s.href; }
-    const sub = returnSubFor(raw);
-    const subEl = document.querySelector('.home-sub');
-    if (sub && subEl) subEl.textContent = sub;   // 돌아온 사용자는 질문 3개 말 대신 「지난번 답으로…」
-  } catch { /* 저장소를 못 읽으면 질문부터 */ }
+  // §64 돌아온 사람 선반 — 마지막으로 연 준비 틀(gk_usage)·저장 목록(gk_saved)을 공개 상세 JSON으로 이름·마감을 받아 core continueItems 순서로 그린다. 못 읽으면 구역을 숨긴 채 둔다(첫 방문과 같은 화면 — 빈 칸·오류 문구 0)
+  import { teamActivity, BASE } from '../application/teamClient.ts';
+  import { draftLibrary } from '../application/homeShelf.ts';
+  import { draftHref } from '../application/listingActions.ts';
+  import { draftKey } from '../application/draftEditor.ts';
+  import { progressOf, savedProgressText, PROGRESS_PREFIX, latestDraft, LAST_DRAFT_KEY, HOME_SHELF_FETCH_MAX, continueItems, HOME_SHELF_COPY, type ShelfRow } from '../application/homeShelf.ts';
+  import { prioritizeSaved, continueInputOf, continueHrefOf, shelfDetailUrl, savedOpenCount } from '../application/homeShelf.ts';
+  import { recoverSaved, parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
+  import { kstNow } from '../application/startFlow.ts';
+  import { openRowsNow, whenText } from '../application/findFlow.ts';
+  import { badgeClassOfDday } from '../domain/freshness.ts';
+  import { dDayLabel } from '../domain/format.ts';
+  const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
+  teamActivity(document.querySelector<HTMLElement>('.home-quick')!, BASE, '/team/#reqs');
+  draftLibrary(document.querySelector<HTMLElement>('.home-quick')!,draftKey(''),draftHref,async()=>{
+    const r=await fetch('/app-data/explore.json',{signal:AbortSignal.timeout?.(8000)});
+    if(!r.ok)throw Error('목록');
+    return r.json();
+  },recoverSaved);
+  let continueGeneration=0;
+  async function paintContinue() {
+    const current=++continueGeneration;
+    const shelf=document.getElementById('home-continue')!;
+    const clear=()=>{shelf.hidden=true;document.getElementById('cont-list')!.replaceChildren();};
+    const input = continueInputOf(read(SAVED_KEY), read('gk_usage'));
+    prioritizeSaved(input,parseSaved(read(SAVED_KEY)),slug=>progressOf({getItem:read},slug));
+    input.draft = latestDraft(read,draftKey);
+    const slugs = [...new Set([...(input.draft ? [input.draft.slug] : []), ...(input.frameSlug ? [input.frameSlug] : []), ...input.savedSlugs])].slice(0,HOME_SHELF_FETCH_MAX);
+    const fetchedSaved = input.savedSlugs.filter(slug=>slugs.includes(slug));
+    if (!slugs.length) return clear();
+    const fetched = await Promise.all(slugs.map(async (s) => { try { const r = await fetch(shelfDetailUrl(s)); const row = r.ok ? await r.json() as ShelfRow : null; return row?.slug===s ? row : null; } catch { return null; } }));
+    const now = kstNow(), today = now.today;
+    const got = openRowsNow(fetched.filter((x): x is ShelfRow => !!x && typeof x.slug === 'string'), now);
+    const items = continueItems(input, got, today);
+    if(current!==continueGeneration)return;
+    if (!items.length) return clear();
+    const list = document.getElementById('cont-list')!;
+    list.replaceChildren(...items.map((it) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.className = 'row'; a.href = continueHrefOf(it);
+      const bd = document.createElement('span'); bd.className = 'bd';
+      const label = it.row.deadline ? dDayLabel(it.row.deadline, today) : '상시'; bd.textContent = label === 'D-day' ? '오늘 마감' : label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
+      const rt = document.createElement('span'); rt.className = 'rt';
+      const b = document.createElement('b'); b.textContent = it.row.name;
+      const kind = it.kind === 'idea' ? HOME_SHELF_COPY.ideaSub : it.kind === 'draft' ? HOME_SHELF_COPY.draftSub : it.kind === 'frame' ? HOME_SHELF_COPY.frameSub : HOME_SHELF_COPY.savedSub;
+      const m = document.createElement('span'); m.textContent = [it.kind === 'saved' ? savedProgressText(read,it.row.slug,kind) : kind, whenText(it.row, today)].join(' · ');
+      rt.append(b, m); a.append(bd, rt); li.append(a); return li;
+    }));
+    const aliveSaved = got.filter((x) => input.savedSlugs.includes(x.slug)).length;
+    const savedN = savedOpenCount(parseSaved(read(SAVED_KEY)).length, fetchedSaved.length, aliveSaved), savedShown = items.filter((x) => x.kind === 'saved').length;
+    const more = document.getElementById('cont-more') as HTMLAnchorElement;
+    more.hidden = savedN <= savedShown;
+    if (savedN > savedShown) { more.textContent = HOME_SHELF_COPY.savedMore.replace('{n}', savedN.toLocaleString('ko-KR')); more.hidden = false; }
+    document.getElementById('home-continue')!.hidden = false;
+  }
+  addEventListener('saved-change',()=>void paintContinue());
+  addEventListener('storage',e=>{if(!e.key||e.key===SAVED_KEY||e.key.startsWith(PROGRESS_PREFIX)||e.key===LAST_DRAFT_KEY||e.key.startsWith(draftKey('')))void paintContinue();});
+  void paintContinue();
+  // 뒤로 가기로 돌아온 첫 화면(bfcache)도 방금 저장·준비한 대회를 반영한다
+  addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) void paintContinue(); });
 </script>
 
 <style is:global>
-  /* 첫 화면 — 머리줄 아래 첫 화면 높이를 채워 접힌 영역이 844 밖에서 시작한다(57 머리줄 + 24 여백) */
-  /* 8회차 r1: 제목은 머리줄 바로 아래(위 220px 빈 띠 0), 그래픽은 그 아래 가운데에 크게 — 토스 온보딩 꼴 */
-  .home-hero { margin-top: 0; min-height: calc(100vh - 81px); min-height: calc(100dvh - 81px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding-bottom: 0; box-sizing: border-box; }   /* U9 ②(12/08): 21회차의 −250을 되돌린다 — 「분류별로 보기」 묶음이 첫 화면(844) 밖에서 시작해야 처음 보이는 누를 것이 3(머리줄·주 버튼·글자 링크). 묶음은 지우지 않고 아래에 남는다 */   /* 17회차 r1: 제목·보조·그래픽 묶음을 세로 가운데(그래픽 끝~주 버튼 빈칸 49% → 25% 이하) — 아래 96은 하단 고정 바 자리 */
-  .home-head { display: flex; flex-direction: column; gap: 12px; }
-  .home-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--sub); }   /* 제목 아래 보조 한 줄(누를 것 아님) */
-  .home-title { margin: 0; font-size: 28px; line-height: 1.4; white-space: pre-line; }
-  .home-art { display: block; width: 96px; height: 96px; margin: 0; align-self: center; }   /* 14회차 r1: 제목 바로 아래 — 가운데에 띄워 보조 문장과 그래픽 사이가 300px 비던 결함 */
-  .home-more { margin-top: 32px; }
-  .home-more h2 { margin: 0; }
-  @media (min-width: 960px) { .home-title { font-size: 32px; } }
+  .home-grid { display: flex; flex-direction: column; }
+  .home-side { margin-top: 0; }
+  #cont-more[hidden] { display: none; }
+  @media (max-width: 374px) { .home-quick .chip { padding-inline: 8px; } }
+  .home-quick { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }   /* 모바일: 목록 위 한 줄 칩(가로 스크롤) — PC와 같은 기능 */
+  .home-quick::-webkit-scrollbar { display: none; }
+  .home-quick .chip { flex: none; white-space: nowrap; text-decoration: none; }
+  .home-quick .pc-only { display: none; }
+  .home-main { min-width: 0; }
+  @media (min-width: 800px) {
+    body:has(.home-grid) .wrap { max-width: none; padding-inline: clamp(16px, 2vw, 48px); }
+    .home-grid { --peek-top: 80px; display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 16px clamp(16px, 1.8vw, 38px); align-items: start; }
+    .home-side { grid-column: 1 / -1; min-width: 0; }
+    .home-grid + .door { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+  @media (min-width: 1100px) {
+    .home-grid { grid-template-columns: minmax(180px, 16fr) minmax(0, 46fr) minmax(0, 38fr); }
+    .home-side { position: sticky; grid-column: auto; top: 80px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; max-height: calc(100vh - 104px); overflow: auto; }
+    .home-quick { flex-direction: column; overflow: visible; }
+    .home-quick .pc-only { display: block; margin: 0 0 4px; font-size: 16px; }
+    .home-quick .chip { justify-content: flex-start; }
+  }
+  .home-appdoor .row .rt .short { display: none; }
+  .home-appdoor .row .rt .full { display: inline; margin: 0; font: inherit; color: inherit; }
+  .home-side a:focus-visible, .home-side button:focus-visible { outline-offset: -2px; }
+  @media (max-width: 799px) {   /* 12/21 디자이너 확정안: 앱 문은 바로가기 칩 옆 칩, 저장해도 목록이 안 밀린다 */
+    .home-main h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+    .home-main #ai-note { display: none; }
+    body:has(.home-grid) main.wrap { padding-top: 8px; }
+    .home-side { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .home-side::-webkit-scrollbar { display: none; }
+    .home-side #home-continue { display: none; }
+    .home-quick { flex: none; overflow: visible; margin: 0; }
+    .home-side > [data-draft-library]:not([hidden]), .home-side > a[data-team-activity]:not([hidden]), .home-side > .compare-open:not([hidden]) { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--brand-weak); color: var(--brand-text); }
+    .home-side > [data-draft-library]::after { content: none; }
+    .home-appdoor { flex: none; margin: 0; padding: 0; border: 0; background: none; }
+    .home-appdoor .row { display: inline-flex; align-items: center; height: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--brand-weak); }
+    .home-appdoor .row .rt b { font-size: 13px; font-weight: 600; color: var(--brand-text); white-space: nowrap; }
+    .home-appdoor .row .rt > span, .home-appdoor .row .rt .full, .home-appdoor .row .go { display: none; }
+    .home-appdoor .row .rt .short { display: inline; margin: 0; font: inherit; color: inherit; }
+    .home-main .find-search { margin-top: 12px; }
+    .home-main .find-search input, .home-main .find-search .flt-btn { height: 48px; min-height: 48px; }
+    .home-main .find-chips { margin-top: 12px; }
+    .home-main .find-chips .chip { min-height: 40px; padding-block: 0; }
+    .home-main .find-meta { margin-top: 4px; min-height: 36px; }
+    .home-main .find-meta .sort { min-height: 36px; }
+    .home-main #list-wrap > .rel { margin-top: 0; }
+  }
+  .home-sec { margin: 0 0 20px; }
+  .home-sec h2 { margin: 0; font-size: 18px; }
+  #cont-list:empty { display: none; }
+  #cont-list .row .rt b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* 긴 대회명 두 줄까지 */
+  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand-text); font-size: 15px; font-weight: 600; text-decoration: none; }
 </style>

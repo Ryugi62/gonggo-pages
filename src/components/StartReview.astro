@@ -122,7 +122,8 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 </style>
 
 <script>
-  import { attachKit } from '../application/frameBoard.ts';
+  import { attachKit, kitOfDetail } from '../application/frameBoard.ts';
+  import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
   import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, decodePast, pastLine,reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame, pickQueryOf, pickSearchWith } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
@@ -237,7 +238,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
         return;
       }
       if (!slug) { const all = decodePool(await r.json()); $('skeleton').hidden = true; showPicker(all); return; }
-      const kitRes = await fetch('/start/kit.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
+      const kitRes = await fetch(shelfDetailUrl(slug)).then(async (x) => (x.ok ? kitOfDetail(await x.json(), slug) : {})).catch(() => ({}));
       const pool = attachKit(decodePool(await r.json()), kitRes);
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       // 이미 연 틀은 openFrame(횟수 그대로), 안 연 대회는 사용 기록을 건드리지 않고 뼈대만 만든다(무료 1개 소비 0)

@@ -32,7 +32,11 @@ chk "X의 모집 200 → X가 A에게 요청 404(서로 숨김)" "$(req POST $X 
 chk "C가 X 신고" "$(req POST $C /reports '{"targetId":"'$IDX'","reason":"스팸·광고","detail":"smoke"}')" 200
 chk "같은 신고 중복 409" "$(req POST $C /reports '{"targetId":"'$IDX'","reason":"기타"}')" 409
 chk "A 삭제" "$(req DELETE $A /profile)" 200
-chk "삭제 뒤 조회 404" "$(req GET $A /profile)" 404
+chk "삭제 뒤 조회 200·프로필 없음" "$(req GET $A /profile)$(field "['profile']")" 200None
 req GET $C '/requests?box=in' >/dev/null; chk "삭제 뒤 C의 받은함 비어 있음" "$(field "['requests']")" "[]"
-req DELETE $C /profile >/dev/null; req DELETE $X /profile >/dev/null; rm -f "$OUT"
+# 시험 사람이 실서비스 후보에 남지 않게 — 지운 뒤 실제로 없는지 보고, 남으면 3번까지 다시 지운다(12/21 1명 잔류)
+wipe() { local i; for i in 1 2 3; do req DELETE "$1" /profile >/dev/null; [ "$(req GET "$1" /profile)" = 200 ] && [ "$(field "['profile']")" = None ] && { echo gone; return; }; sleep 1; done; echo "left:$1"; }
+chk "시험 프로필 C 정리" "$(wipe $C)" gone
+chk "시험 프로필 X 정리" "$(wipe $X)" gone
+rm -f "$OUT"
 echo "== 통과 $PASS · 실패 $FAIL"; [ "$FAIL" = 0 ]

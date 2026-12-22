@@ -32,6 +32,7 @@ const { doorHref } = Astro.props;
     <ul class="draft-benefits" id="draft-benefits" aria-label="앱에서 열려요" hidden>{DRAFT_SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
     <ul class="draft-benefits" id="draft-benefits-frame" aria-label="앱에서 열려요" hidden>{SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
     <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener" hidden>{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/" hidden>{NEXT_PICKS_LABEL} ›</a></p>
+    <a class="draft-has to-editor" href="/start/draft/" hidden>내 아이디어로 초안 쓰기·이어 쓰기 ›</a>
   </section>
 
   <article id="body" hidden>
@@ -39,7 +40,9 @@ const { doorHref } = Astro.props;
     <a class="prep-info" id="body-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="title-note" hidden></p>
     <p class="sub" id="free-left" hidden></p>
+    <button class="btn secondary block" type="button" id="draft-again" hidden></button>
     <a class="draft-has" id="draft-has" href="/start/picks/?draft=1" hidden>초안이 있는 맞는 대회 보기 ›</a>
+    <a class="draft-has to-editor" href="/start/draft/" hidden>내 아이디어로 초안 쓰기·이어 쓰기 ›</a>
     <p class="forbid-line title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
 
@@ -318,6 +321,8 @@ const { doorHref } = Astro.props;
   #copy-ai { margin-top: 8px; padding: 0; }
   #title-note { margin: 16px 0 0; }
   #title-note[hidden] { display: none; }
+  #draft-again[hidden] { display:none; }
+  #draft-again { margin-top:12px; min-height:44px; }
   #free-left { margin: 8px 0 0; }
   #free-left[hidden] { display: none; }
   .draft-has { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--brand-text); }   /* 16회차 r1: C 준비 틀 「초안이 있는 맞는 대회 보기 ›」(세 문 같은 글자) */
@@ -342,8 +347,11 @@ const { doorHref } = Astro.props;
   import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
   import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
   import { planFunnelPath } from '../application/funnel.ts';
-  import { frameBoard, attachKit, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
+  import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
+  import { showDraftRetry } from '../application/draftEditor.ts';
   import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf, usedNameOf, prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { directFrameListing } from '../application/draftEditor.ts';
+  import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -581,8 +589,15 @@ const { doorHref } = Astro.props;
     try {
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
-      const kitRes = await fetch('/start/kit.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}));   // 인용이 없어도 틀은 열린다
+      const kitRes = await fetch(shelfDetailUrl(slug)).then(async (x) => (x.ok ? kitOfDetail(await x.json(), slug) : {})).catch(() => ({}));   // 인용이 없어도 틀은 열린다
       const pool = attachKit(decodePool(await r.json()), kitRes);
+      if (/^[A-Za-z0-9_-]{1,160}$/.test(slug) && !pool.some(l => l.slug === slug)) {
+        const detail = await fetch(shelfDetailUrl(slug), { signal: AbortSignal.timeout(6000) });
+        if (detail.ok) {
+          const exact = directFrameListing(await detail.json(), slug, today);
+          if (exact) pool.push(exact);
+        } else if (detail.status !== 404) throw new Error(String(detail.status));
+      }
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       organizer = pool.find((l) => l.slug === slug)?.organizer ?? null;
       const infoL = pool.find((l) => l.slug === slug);
@@ -594,12 +609,16 @@ const { doorHref } = Astro.props;
       // U4: 초안이 켜졌으면 서버 경로를 한 번(AI 금지 공고는 0번) — 5초 안에 못 받으면 C로 내려앉는다. 꺼짐이면 아래 기존 흐름 그대로.
       const wantL = pool.find((l) => l.slug === slug);
       let dv: DraftView | null = null;
+      const again = $<HTMLButtonElement>('draft-again');
+      again.hidden = true;
+      let retryDelay: number | null = null;
       let freeLeft = false;
       if (DRAFT_ON && wantL) {
         const free = canOpenFreeFor(await store.get(), slug);
         freeLeft = free;
         const allowed = isDraftAllowed(wantL);
         const result = allowed ? await loadDraft(slug, free, (u, init) => fetch(u, init)) : null;
+        if (free && result?.kind === 'fallback' && result.reason === 'repeated_sections') retryDelay = result.retryAfterMs ?? 60000;
         dv = draftView({ ready: true, name: wantL.name, allowed, free, result, lockedFrame: free ? [] : lockedHeadingsOf(wantL, today) });
       }
       // 감점 5: 무료 1개는 초안 전체가 보이는 A에서만 쓴다 — B·C·맛보기는 기록을 남기지 않고 연다
@@ -607,7 +626,13 @@ const { doorHref } = Astro.props;
       const res = await openFrame(src, shouldConsumeFree(dv) ? store : readOnlyStore, slug, today, 'free');
       $('skeleton').hidden = true;
       const extra = { ban: dv?.state === 'B' && wantL ? banQuoteOf(wantL) : null, url: wantL?.url ?? null, freeLeft, usedName: usedNameOf((await store.get()).framesOpened, slug, pool) };   // 22회차 r1: 잠김 줄에 무료를 쓴 대회 이름
-      if (dv && wantL && res.kind === 'opened') { render(res.frame); paintDraft(dv, null, wantL.name, res.frame, extra); }
+      if (dv && wantL && res.kind === 'opened') {
+        render(res.frame);
+        paintDraft(dv, null, wantL.name, res.frame, extra);
+        if (dv.state === 'C' && retryDelay !== null) {
+          showDraftRetry($('title-note'), again, retryDelay, () => location.reload());
+        }
+      }
       else if (dv && wantL && res.kind === 'locked') paintDraft(dv, frameFrontOf(wantL, today), wantL.name, null, extra);
       else if (res.kind === 'opened') render(res.frame);
       else if (res.kind === 'locked') {
@@ -679,4 +704,18 @@ const { doorHref } = Astro.props;
   $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? MORE_CLOSE_LABEL : MORE_OPEN_LABEL; });
   $('retry').addEventListener('click', load);
   load();
+</script>
+
+<script>
+  // §65 준비 틀 → 공고별 초안 편집기. 편집기와 같은 판정(이 공고 준비 틀을 기존 규칙으로 연 기기 · 초안 금지 아님)일 때만 보인다 — 편집기 「잠김」에서 온 사람이 막다른 길 0
+  import { draftHref } from '../application/listingActions.ts';
+  import { parseUsage, kstToday } from '../application/startFlow.ts';
+  const showEditorLinks = () => {
+    const slug = new URLSearchParams(location.search).get('g') ?? '';
+    if (!/^[A-Za-z0-9_-]{1,160}$/.test(slug)) return;
+    let opened: string[] = []; try { opened = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7)).framesOpened; } catch { opened = []; }
+    const forbidden = !!document.getElementById('title-forbid') && !document.getElementById('title-forbid')!.hidden;
+    document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); const hide = !opened.includes(slug) || forbidden; if (a.hidden !== hide) a.hidden = hide; });
+  };
+  addEventListener('load', () => { showEditorLinks(); new MutationObserver(showEditorLinks).observe(document.getElementById('frame')!, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
 </script>

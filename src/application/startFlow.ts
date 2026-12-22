@@ -39,6 +39,11 @@ export function buildPool(listings: PublicListing[], prep: Record<string, PrepSo
 
 /** 오늘(KST) YYYY-MM-DD — 화면 스크립트가 날짜 계산을 직접 하지 않게(AC-64) */
 export const kstToday = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
+/** 지금(KST) 날짜와 HH:MM — 오늘 마감인 공고가 시각까지 지났는지 볼 때(12/21 검수: 끝난 공고가 「오늘 마감」으로 보임) */
+export const kstNow = (now = new Date()): { today: string; hm: string } => {
+  const kst = new Date(now.getTime() + 9 * 3600_000).toISOString();
+  return { today: kst.slice(0, 10), hm: kst.slice(11, 16) };
+};
 
 /** §55 5회차(검수 4회차 r1·r3): 라디오 한 묶음만 있는 질문은 고르는 순간 다음으로(「다음」 탭 0). 상황(나이 칸)·마지막(지역 칩)·여러 개 고르기(목표)는 그대로. */
 export const AUTO_ADVANCE_STEPS: ReadonlySet<string> = new Set(['field', 'hours']);

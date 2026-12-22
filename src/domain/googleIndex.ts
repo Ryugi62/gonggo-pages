@@ -1,6 +1,10 @@
 import { isOpen } from './freshness.ts';
 import type { PublicListing } from './listing.ts';
 
+/** 사이트가 정해 둔 선택지 낱말만 있는 자격 칸(「대학생, 일반인」「제한없음」「Eligibility: Undergraduate, …」) — 수백 공고가 같은 글자라 고유 본문이 아니다. */
+const CELL_WORDS = /^Eligibility:.*$|동 연령대 청소년|제한\s*없음|어린이|초등학생|중학생|고등학생|청소년|대학생|대학원생|직장인|일반인|기타|[\s,·/]/g;
+const isCellOnly = (quote: string): boolean => quote.trim().replace(CELL_WORDS, '') === '';
+
 /**
  * SPEC §53·§59 — 구글 색인 집중 판정(도메인 순수 함수, I/O 없음).
  * 열려 있고 고유 본문(자격 인용·조항·상금·준비 틀 중 하나 이상)이 있는 공고만 구글 색인·사이트맵 대상으로 삼는다.
@@ -13,7 +17,7 @@ export function isGoogleIndexableListing(
   prepSlugs?: ReadonlySet<string>,
 ): boolean {
   if (l.deadline && !isOpen(l, today, nowHM)) return false;
-  const hasElig = Boolean(l.eligibilityQuote && l.eligibilityQuote.trim().length > 0);
+  const hasElig = Boolean(l.eligibilityQuote && !isCellOnly(l.eligibilityQuote));
   const hasClauses = Array.isArray(l.clauses) && l.clauses.length > 0;
   const hasPrize = Boolean(l.prize && l.prize.trim().length > 0);
   const hasPrep = Boolean(prepSlugs && prepSlugs.has(l.slug));

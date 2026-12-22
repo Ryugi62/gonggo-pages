@@ -5,8 +5,7 @@ import { join, extname } from 'node:path';
 import { homedir } from 'node:os';
 import { chromium, type Browser } from 'playwright-core';
 
-// U9 ② — 웹 첫 화면(390×844) 높이 안에 처음 보이는 누를 것 ≤3(count.py와 같은 셈: a·button·input·select·textarea·[role=button|tab|link]·[tabindex], 크기>0·숨김 아님, top<844 && bottom>0).
-// 「분류별로 보기」 묶음은 첫 화면 밖(스크롤해야 보임)으로 — 지우지 않고 아래에 남는다.
+// §64 홈에서 대회명을 직접 찾아 비교하고 이전 화면으로 돌아올 수 있다.
 const DIST = join(process.cwd(), 'dist');
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
 
@@ -21,16 +20,7 @@ const chromePath = (): string | null => {
   return null;
 };
 
-const COUNT_JS = `() => {
-  const v = [...document.querySelectorAll('a,button,input,select,textarea,[role=button],[role=tab],[role=link],[tabindex]')].filter((e) => {
-    const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden';
-  });
-  const fold = v.filter((e) => { const r = e.getBoundingClientRect(); return r.top < 844 && r.bottom > 0; });
-  const more = document.querySelector('.home-more');
-  return { fold: fold.map((e) => (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 20)), total: v.length, moreTop: more ? more.getBoundingClientRect().top : null };
-}`;
-
-describe('U9 ② 웹 첫 화면 누를 것', () => {
+describe('§64 웹 첫 화면 탐색', () => {
   let srv: Server; let browser: Browser | null = null; let base = '';
   const exe = chromePath();
   beforeAll(async () => {
@@ -49,16 +39,28 @@ describe('U9 ② 웹 첫 화면 누를 것', () => {
 
   it('크롬이 있어야 잰다(없으면 이 시험은 실패 — 건너뛰지 않는다)', () => { expect(exe).not.toBeNull(); });
 
-  it('첫 화면 높이 안 누를 것 ≤3 · 분류 묶음 머리는 844 밖 · 묶음은 문서에 남는다', async () => {
-    const ctx = await browser!.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
-    const pg = await ctx.newPage();
-    await pg.goto(`${base}/index.html`); await pg.waitForTimeout(600);
-    const r = await pg.evaluate(`(${COUNT_JS})()`) as { fold: string[]; total: number; moreTop: number | null };
-    await ctx.close();
-    expect(r.fold, r.fold.join(' | ')).toHaveLength(3);
-    expect(r.fold.length).toBeLessThanOrEqual(3);
-    expect(r.moreTop).not.toBeNull();
-    expect(r.moreTop!).toBeGreaterThanOrEqual(844);
-    expect(r.total).toBeGreaterThan(10);
+  it('390×844에서 설정 없이 비교 가능한 공고 3건 이상과 빠른 길 3개, 검색·필터를 바로 쓴다', async () => {
+    const ctx = await browser!.newContext({viewport:{width:390,height:844}, isMobile:true,hasTouch:true});
+    await ctx.route('**/*', r => r.request().url().startsWith(base+'/') ? r.continue() : r.abort());
+    try {
+      const pg = await ctx.newPage();
+      await pg.goto(base+'/');
+      const rows=pg.locator('#list-wrap a.row');
+      await rows.nth(2).waitFor();
+      expect(await pg.locator('.home-quick a').count()).toBe(3);
+      for (const el of [pg.locator('#q'),pg.locator('#flt'),...await pg.locator('.home-quick a').all(),rows.nth(2)]) {
+        const box=await el.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(box!.y+box!.height).toBeLessThanOrEqual(844);
+      }
+      expect(await pg.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+      expect(await rows.count()).toBeGreaterThan(10);
+      await pg.locator('#q').fill('존재하지않는조건QX709');
+      await pg.waitForFunction(()=>!document.querySelector('#list-wrap a.row'));
+      await pg.locator('#reset-find').first().tap();
+      await rows.nth(2).waitFor();
+      expect(await pg.locator('#q').inputValue()).toBe('');
+    } finally {await ctx.close();}
   });
 });

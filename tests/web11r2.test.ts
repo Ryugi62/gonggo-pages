@@ -27,7 +27,7 @@ describe('2 해가 다른 마감엔 연도', () => {
   });
   it('목록 행·상세·내 정보·찾기 스크립트가 오늘을 넘긴다', () => {
     for (const p of ['src/components/ListingItem.astro', 'src/components/RelatedRows.astro', 'src/components/FindScreen.astro', 'src/components/MeScreen.astro', 'src/pages/g/[slug].astro']) {
-      expect(src(p), p).toMatch(/formatDate\([^)]*,\s*(?:today|generatedAt)\)/);
+      expect(src(p), p).toMatch(/(?:formatDate|whenText)\([^)]*,\s*(?:today|generatedAt)\)/);
     }
   });
 });
@@ -108,8 +108,9 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
   it('경고색은 금지 줄 하나만(「공식 아님」 배지는 회색)', () => {
     expect(src('src/components/StartFrame.astro')).toMatch(/\.src-badge\.default \{ background: var\(--card\)/);
   });
-  it('첫 화면 그래픽은 가운데 정렬이되 제목 바로 아래(14회차 r1: 중간에 띄우지 않음), 내 정보 빈 상태는 작게', () => {
-    expect(src('src/pages/index.astro')).toMatch(/\.home-art \{[^}]*margin: 0; align-self: center/);
+  it('첫 화면은 검색 제목부터 시작, 내 정보 빈 상태는 작게', () => {
+    expect(src('src/pages/index.astro')).not.toMatch(/home-art|home-hero/);
+    expect(src('src/components/FindScreen.astro')).toContain('<h1 style="margin-top:0">');
     expect(src('src/components/MeScreen.astro')).not.toMatch(/#saved-empty img \{[^}]*width: 72px/);   // 12회차: 빈 상태는 세 문 한 규칙 — 가운데 96
   });
 });

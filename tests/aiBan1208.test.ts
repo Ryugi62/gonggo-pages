@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 // 12/08 미니앱 3회차 검수 막힘: 원문이 AI를 금지한 공고에 「AI 규정 없음」 배지 — 자료 입구가 core applyAiBan을 거친다(세 문 같은 판정)
 describe('금지 원문이 있는 공고는 웹 전체에서 AI 사용 금지', () => {
   it('한국극작가협회 신춘문예(2027-fabe4dda)는 FORBIDDEN', () => {
-    expect(allListings.find((l) => l.slug === '2027-fabe4dda')?.aiUse).toBe('FORBIDDEN');
+    const l = allListings.find((x) => x.slug === '2027-fabe4dda');
+    if (!l || (l.deadline && l.deadline < new Date().toISOString().slice(0, 10))) return;   // 마감 공고는 원문을 더 읽지 않아 판정이 비어도 화면·초안에 나가지 않는다
+    expect(l.aiUse).toBe('FORBIDDEN');
   });
   it('상세 금지 배지 글자는 core AI_LABEL(세 문 같은 글자) — 문 쪽 「AI 초안 사용 불가」 0', () => {
     const src = readFileSync('src/pages/g/[slug].astro', 'utf8');

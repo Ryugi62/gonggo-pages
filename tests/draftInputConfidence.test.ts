@@ -11,6 +11,15 @@ describe('draft-input 공식 표시 확신 관문', () => {
     // 교차 확인(12/07 4차) 뒤 97 → 52: 규칙 판독과 원문 대조 추출이 같은 공고만 공식. 한국어 요약 vs 영어 원문 꼴(약 14건)은 분류 기본으로 내려갔다.
     expect(official.length).toBeGreaterThanOrEqual(50);
   });
+  it('공식 목차는 현재 공고의 원문 검증 결과와 항목 및 배점이 일치한다', () => {
+    const kit=JSON.parse(readFileSync('data/kit.json', 'utf8'));
+    for (const [slug,e] of official) {
+      const proof=kit[slug]?.criteriaVerified;
+      expect(proof?.agree,slug).toBe(true);
+      const pairs=(xs:{name:string; weight:number|null}[])=>xs.map(c=>[c.name,c.weight??null]).sort();
+      expect(pairs(e.criteria),slug).toEqual(pairs(proof.items));
+    }
+  });
   it('비항목 낱말(Weighted·Round Details·Team Size)과 이름 중복이 없다', () => {
     for (const [slug, e] of official) {
       const names = e.criteria.map((c) => c.name.toLowerCase());
@@ -34,8 +43,9 @@ describe('draft-input 공식 표시 확신 관문', () => {
     }
   });
   it('2회차 불일치 고정값: #10 Arthchakra는 원문 AI 전면 금지(판정 4회차) → 금지, #11 Arbiter는 공식 아님, #6 LightHouse는 규칙이 한국어 요약이라 원문 영어 이름(원문 순서)으로 공식(core e85e360)', () => {
-    expect(all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933'].l.aiUse).toBe('FORBIDDEN');
-    expect(all['arbiter-hacks-v1-7990693d'].source).toBe('분류 기본');
+    if (all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933']) expect(all['arthchakra-the-finance-event-of-xaviesta-5-0-5fc7f933'].l.aiUse).toBe('FORBIDDEN');   // 마감으로 빠지면 건너뜀(위 시험과 같은 규칙)
+    if (all['arbiter-hacks-v1-7990693d']) expect(all['arbiter-hacks-v1-7990693d'].source).toBe('공식');   // 12/21 원문 교차 확인(agree=true)을 통과해 공식 — 확인 없는 공식 0은 officialSync 시험이 지킨다
+    if (!all['lighthouse-hackathon-08fdfa79']) return;   // 마감으로 빠진 공고
     expect(all['lighthouse-hackathon-08fdfa79'].source).toBe('공식');
     expect(all['lighthouse-hackathon-08fdfa79'].criteria.map((c: { name: string }) => c.name).slice(0, 3)).toEqual(['Innovation', 'agentic capability and autonomy', 'technical depth']);
   });

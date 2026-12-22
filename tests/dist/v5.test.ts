@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { REGIONS, GENDER_CONSENT, IDEA_LINE_LABEL, NO_GHOSTWRITING, buildScreenCopy } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
@@ -26,21 +26,29 @@ describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
   });
 });
 
-describe('§52 AC-261 /start/kit.json', () => {
-  it('빌드 때 만든 정적 파일 — 인용이 있는 열린 공고만, 출처 주소가 있고 금지 토큰 0', () => {
-    expect(existsSync('dist/start/kit.json')).toBe(true);
-    const raw = readFileSync('dist/start/kit.json', 'utf8');
-    const kit = JSON.parse(raw) as Record<string, { criteriaQuote: string | null; purposeQuote: string | null; judgesQuote: string | null; aiBanQuote?: string | null; criteriaVerified?: { agree: boolean } | null; source: string }>;
+describe('§52 AC-261 공고별 인용(/app-data/g/<slug>.json)', () => {
+  // 12/21: 전체 묶음(505KB)을 준비 틀 한 장이 통째로 받던 것 → 그 공고 상세 JSON에 이미 실린 인용만 받는다
+  it('빌드 때 만든 정적 파일 — 인용마다 출처 주소가 있고 금지 토큰 0, 전체 묶음 파일은 없다', () => {
+    expect(existsSync('dist/start/kit.json')).toBe(false);
+    const entries: [string, unknown][] = [];
+    for (const f of readdirSync('dist/app-data/g')) {
+      const file = `dist/app-data/g/${f}`;
+      const doc = JSON.parse(readFileSync(file, 'utf8')) as { slug: string; raw: { kit?: unknown } };
+      if (!doc.raw.kit) continue;
+      entries.push([doc.slug, doc.raw.kit]);
+      expect(Buffer.byteLength(JSON.stringify(doc.raw.kit)), file).toBeLessThan(3_000);
+    }
+    const raw = JSON.stringify(Object.fromEntries(entries));
+    const kit = JSON.parse(raw) as Record<string, { criteriaQuote: string | null; purposeQuote: string | null; judgesQuote: string | null; aiBanQuote?: string | null; brief?: { label: string; text: string } | null; criteriaVerified?: { agree: boolean } | null; source: string }>;
     const keys = Object.keys(kit);
     expect(keys.length).toBeGreaterThan(0);
     for (const k of keys) {
       // AI 금지 원문만 있는 공고도 싣는다 — B 상태 「이 대회는 AI 사용이 금지돼 있어요」의 근거(레이드 71b9)
       // 교차 확인 불일치(agree=false)만 있는 항목도 싣는다 — core prepFrame이 규칙 판독의 거짓 「공식」을 끄는 근거
-      expect(kit[k].criteriaQuote || kit[k].purposeQuote || kit[k].judgesQuote || kit[k].aiBanQuote || kit[k].criteriaVerified).toBeTruthy();
+      expect(kit[k].criteriaQuote || kit[k].purposeQuote || kit[k].judgesQuote || kit[k].aiBanQuote || kit[k].criteriaVerified || kit[k].brief).toBeTruthy();
       expect(kit[k].source).toMatch(/^https?:\/\//);
     }
     expect(findForbidden(raw)).toEqual([]);
-    expect(Buffer.byteLength(raw)).toBeLessThan(300_000);
   });
 });
 

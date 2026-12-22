@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json ./
 COPY src ./src
 COPY vendor ./vendor
-COPY data ./data
+COPY --chown=node:node data ./data
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8090 TEAM_DATA=/data/team.json DRAFT_CACHE=/data/draft-cache
 USER node
 EXPOSE 8090

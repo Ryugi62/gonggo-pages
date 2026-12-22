@@ -15,10 +15,11 @@ describe('A 맨 위로는 4화면 넘는 목록(찾기·저장 목록)에만', (
     expect(layout).toMatch(/toTop\??: boolean/);
     expect(layout).toMatch(/\{toTop && <button[^>]*class="to-top"/);
   });
-  it('찾기·내 정보(저장 목록)만 toTop을 켜고 준비·상세·맞는 대회·구독·후기는 안 켠다', () => {
+  it('탐색 홈·찾기·내 정보(저장 목록)만 toTop을 켜고 준비·상세·맞는 대회·구독·후기는 안 켠다', () => {
+    expect(read('src/pages/index.astro')).toMatch(/<Layout[^>]*\btoTop\b/);
     expect(read('src/pages/find/index.astro')).toMatch(/<Layout[^>]*\btoTop\b/);
     expect(read('src/pages/me/index.astro')).toMatch(/<Layout[^>]*\btoTop\b/);
-    for (const p of ['src/pages/start/frame/index.astro', 'src/pages/start/picks/index.astro', 'src/pages/start/review/index.astro', 'src/pages/start/subscribe/index.astro', 'src/pages/g/[slug].astro', 'src/pages/index.astro']) {
+    for (const p of ['src/pages/start/frame/index.astro', 'src/pages/start/picks/index.astro', 'src/pages/start/review/index.astro', 'src/pages/start/subscribe/index.astro', 'src/pages/g/[slug].astro']) {
       expect(read(p), p).not.toMatch(/<Layout[^>]*\btoTop\b/);
     }
   });

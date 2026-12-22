@@ -1,3 +1,12 @@
+import { linkedRows } from '@gonggokok/core/preview';
+export { linkedRows, type LinkedRow } from '@gonggokok/core/preview';
+export const recoverSaved = linkedRows(fullCatalog);
+export async function fullCatalog() {
+  const response=await fetch('/app-data/catalog.json',{signal:AbortSignal.timeout?.(5000)});
+  if (!response.ok) throw Error('공고 목록 오류');
+  return response.json();
+}
+export { listingPreview, savedComparison, openTeamCounts } from '@gonggokok/core/preview';
 // U5·U6 저장한 대회 — 로그인 없이 이 기기 localStorage 한 키(gk_saved)에 slug 목록.
 import type { Listing } from '@gonggokok/core';
 
@@ -21,3 +30,5 @@ export function savedRows<T extends Pick<Listing, 'slug' | 'deadline'>>(slugs: r
     .sort((a, b) => (a.l.deadline ?? '9999-12-31') < (b.l.deadline ?? '9999-12-31') ? -1 : (a.l.deadline ?? '9999-12-31') > (b.l.deadline ?? '9999-12-31') ? 1 : a.i - b.i)
     .map((x) => x.l);
 }
+
+export { bookmarks, progressList } from '@gonggokok/core/bookmarks';

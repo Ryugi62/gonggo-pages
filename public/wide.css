@@ -1,0 +1,42 @@
+/* 공고를 읽는 칸과 그 공고에서 바로 할 일을 나란히 둔다. */
+@media (min-width: 900px) {
+  body:has(main > :is(#fit,.flt-head,.join-board,#d-title,#saved)) .wrap {
+    max-width: none;
+    padding-inline: clamp(18px, 2vw, 48px);
+  }
+  main.wrap:has(> #fit) {
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    column-gap: clamp(24px, 3vw, 64px);
+    align-items: start;
+    align-content: start;
+  }
+  main.wrap:has(> #fit) > * { grid-column: 1; min-width: 0; }
+  main.wrap:has(> #fit) > .acts {
+    grid-area: 1 / 2 / span 4;
+    margin: 0;
+    padding: 16px 22px 4px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  main.wrap:has(> #fit) > .bridge-card { grid-area: 5 / 2 / span 4; margin-top: 20px; }
+  main.wrap:has(> #fit):not(:has(> .acts)) > .bridge-card { grid-row: 1 / span 5; }
+  main.wrap:has(> .flt-head), main.wrap:has(> #saved) {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-content: start;
+    column-gap: 32px;
+  }
+  main.wrap:has(> .flt-head) > :not(.flt), main.wrap:has(> #saved) > :is(h1,.bl) { grid-column: 1 / -1; }
+  main.wrap:has(> #saved) > #saved { grid-row: span 3; }
+  #sections:not(:empty) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
+}
+@media(min-width:900px){
+  .join-board:has([data-browse]:not([hidden])) { width:100%; max-width:none; }
+  .join-board [data-browse] { display:grid; grid-template-columns:minmax(288px,30fr) minmax(0,70fr); column-gap:clamp(24px,3vw,64px); align-items:start; }
+  .join-board [data-browse] > * { grid-column:1; min-width:0; }
+  .join-board [data-browse] > [data-posts] { grid-area:1/2; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:16px; align-items:start; }
+  .join-board [data-team-filters] { position:sticky; top:72px; max-height:calc(100vh - 90px); overflow:auto; }
+  .join-board [data-browse] > [data-more] { grid-column:2; }
+  .join-board form { max-width:720px; margin:auto; }
+}

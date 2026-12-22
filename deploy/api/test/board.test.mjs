@@ -1,0 +1,105 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createApp} from '../src/app.mjs';
+import {createStore} from '../src/store.mjs';
+test('모집 공개 동의, 비공개 정보, 활동 지역, 지원, 중복, 차단, 수락 정원, 조기 종료와 만료',async t=>{
+  let now=Date.parse('2026-12-16T10:00:00Z');
+  const listings=['x','y','z'].map(slug=>({slug,name:'영상 공모전 '+slug,deadline:'2026-12-23'}));
+  const store=createStore();
+  const srv=createServer(createApp({store,listings,now:()=>now}));
+  await new Promise(r=>srv.listen(0,'127.0.0.1',r)); t.after(()=>srv.close());
+  async function call(i,path,data,status=200){
+    const resp=await fetch('http://127.0.0.1:'+srv.address().port+'/api/team/'+path,{method:data?'POST':'GET',headers:{'x-team-token':String(i).repeat(32),'content-type':'application/json'},body:data?JSON.stringify(data):undefined});
+    const obj=await resp.json();assert.equal(resp.status,status,path+' '+JSON.stringify(obj).slice(0,150));return obj;
+  }
+  const data={slug:'x',role:'디자인',region:'온라인',slots:1,until:'2026-12-21',publish:true};
+  for(const i of [1,2,3,4]) await call(i,'profile',{consent:true,nickname:'테스트'+i,fields:['기획'],bio:'비공개검사',awards:[],chatUrl:['https:','','open.kakao.com','o','localtest'+i].join('/')});
+  await call(1,'recruit',{needFields:['개발'],ideaLine:'비공개 아이디어'});
+  const board=async i=>(await call(i,'board')).posts;
+  assert.deepEqual(await board(5),[]);
+  for(const x of [{slug:'unknown'},{until:'2026-12-24'},{until:'2026-02-30'},{publish:false},{slots:0},{role:'invalid'},{region:'invalid'}]) await call(1,'board',{...data,...x},400);
+  const meta=await call(5,'board');
+  assert.ok(meta.meetings.includes('평일 저녁') && meta.experiences.includes('처음도 환영'));
+  for(const bad of [{meeting:'연락처'},{experience:'비공개'},{meeting:['주말']},{experience:null}]){
+    await call(1,'board',{...data,...bad},400);
+  }
+  const {id}=await call(1,'board',{...data,meeting:'평일 저녁',experience:'처음도 환영'});
+  await call(1,'board',data,409);
+  assert.equal((await board(1))[0].mine,true);
+  const posts=await board(5);assert.equal(posts.length,1);
+  assert.doesNotMatch(JSON.stringify(posts),/테스트|비공개|chatUrl|owner|localtest/);
+  assert.equal(posts[0].meeting,'평일 저녁');
+  assert.equal(posts[0].experience,'처음도 환영');
+  const join='board/'+id+'/join';
+  await call(1,join,{},400);await call(5,join,{},404);
+  const owner=Object.keys(store.db.profiles)[0];store.db.blocks.push({by:Object.keys(store.db.profiles)[3],target:owner});
+  assert.deepEqual(await board(4),[]);await call(4,join,{},404);
+  const a=await call(2,join,{});await call(2,join,{},409);
+  const b=await call(3,join,{});
+  const empty = {pending:0,accepted:[]};
+  await call('z','activity',undefined,401);
+  assert.deepEqual(await call(5,'activity'),empty);
+  assert.deepEqual(await call(1,'activity'),{pending:2,accepted:[]});
+  assert.deepEqual(await call(2,'activity'),empty);
+  const incoming=await call(1,'requests?box=in');
+  assert.equal(incoming.requests.length,2);assert.equal(incoming.requests[0].listingSlug,'x');assert.doesNotMatch(JSON.stringify(incoming),/chatUrl/);
+  assert.equal((await call(1,'requests/'+a.id+'/accept',{})).peer.chatUrl.endsWith('localtest2'),true);
+  await call(1,'requests/'+b.id+'/accept',{},409);assert.equal((await board(5))[0].remaining,0);
+  assert.equal((await board(3))[0].state,'expired');
+  assert.equal((await call(3,'requests?box=out')).requests[0].state,'expired');
+  assert.doesNotMatch(JSON.stringify(await call(3,'requests?box=out')),/chatUrl/);
+  assert.deepEqual(await call(1,'activity'),empty);
+  assert.deepEqual(await call(2,'activity'),{pending:0,accepted:[a.id]});
+  assert.deepEqual(await call(3,'activity'),empty);
+  store.db.blocks.push({by:owner,target:Object.keys(store.db.profiles)[1]});
+  assert.deepEqual(await call(2,'activity'),empty);
+  store.db.blocks.pop();
+  const y=await call(1,'board',{...data,slug:'y'});await call(3,'board/'+y.id+'/close',{},404);
+  const legacy=(await board(5)).find(p=>p.id===y.id);
+  assert.equal(legacy.meeting,undefined);assert.equal(legacy.experience,undefined);
+  const newRequest=await call(3,'board/'+y.id+'/join',{});
+  await call(1,'board/'+y.id+'/close',{});await call(3,'board/'+y.id+'/join',{},409);
+  assert.equal((await board(3)).find(p=>p.id===y.id).state,'expired');
+  await call(1,'requests/'+newRequest.id+'/accept',{},409);
+  const z=await call(1,'board',{...data,slug:'z'});await call(3,'board/'+z.id+'/join',{}); now+=7*86400000;
+  assert.equal((await board(3)).find(p=>p.id===z.id).state,'expired');
+  assert.equal((await call(1,'requests?box=in')).requests.filter(r=>r.state==='pending').length,0);
+  await call(3,'board/'+z.id+'/join',{},409);assert.ok((await board(5)).every(p=>p.remaining===0));
+});
+
+test('목록의 모집 중 팀 수는 공고별로 집계하고, 마감·숨김·차단과 정원을 반영한다',async t=>{
+  const db=createStore();
+  const listings=['x','y','z'].map(slug=>({slug,name:slug,deadline:'2027-01-20'}));
+  let now=Date.parse('2026-12-16T10:00:00Z');
+  const server=createServer(createApp({store:db,listings,now:()=>now}));
+  await new Promise(r=>server.listen(0,'127.0.0.1',r)); t.after(()=>server.close());
+  async function call(i,path,data){
+    const headers=i?{'x-team-token':String(i).repeat(32),'content-type':'application/json'}:{};
+    const resp=await fetch('http://127.0.0.1:'+server.address().port+'/api/team/'+path,{method:data?'POST':'GET',headers,body:JSON.stringify(data)});
+    assert.equal(resp.status,200,path);
+    assert.equal(resp.headers.get('cache-control'),'no-store');
+    return await resp.json();
+  }
+  const count=i=>call(i,'board/counts');
+  assert.deepEqual(await count(),{counts:{}});
+  for(const i of [1,2,3,4])await call(i,'profile',{consent:true,nickname:'지원자'+i,fields:['기획'],bio:'',awards:[],chatUrl:'https://open.kakao.com/o/localtest'+i});
+  const make=(i,slug,slots)=>call(i,'board',{slug,role:'디자인',region:'온라인',slots,until:'2026-12-21',publish:true});
+  const a=await make(1,'x',2),b=await make(2,'x',1);
+  await make(1,'y',1);
+  const [id1,id2,id3,id4]=Object.keys(db.db.profiles);
+  assert.deepEqual(await count(),{counts:{x:2,y:1}});
+  db.db.blocks.push({by:id4,target:id1});
+  assert.deepEqual(await count(4),{counts:{x:1}});
+  const req=await call(3,'board/'+b.id+'/join',{});
+  await call(2,'requests/'+req.id+'/accept',{});
+  assert.deepEqual(await count(4),{counts:{}});
+  assert.deepEqual(await count(3),{counts:{x:1,y:1}});
+  await call(1,'board/'+a.id+'/close',{});
+  assert.deepEqual(await count(),{counts:{y:1}});
+  db.db.reports.push(...[id2,id3,id4].map(by=>({by,target:id1})));
+  assert.deepEqual(await count(),{counts:{}});
+  db.db.reports=[];
+  now+=7*86400000;
+  assert.deepEqual(await count(),{counts:{}});
+});

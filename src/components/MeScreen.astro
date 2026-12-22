@@ -1,6 +1,7 @@
 ---
 // U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 3개(내 상황·관심 분야 / 구독 / 해지 방법) + 후기 틀 행 + 대필 안 함 한 줄.
 // 주 버튼 없음(core me.cta null, U9 2차) — 맞는 대회 길은 첫 화면. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 보내지 않는 기능의 행은 그 기능이 생길 때까지 숨긴다(5회차 r1).
+import '@gonggokok/core/preview.css';
 import Chevron from './Chevron.astro';
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING, GHOSTWRITING_CONTEXT, ME_CANCEL_NOTE } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
 import { SAVED_KEY } from '../application/savedFlow.ts';
@@ -76,23 +77,43 @@ import BackLine from './BackLine.astro';
 </style>
 
 <script>
-  import { parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { decodePool, kstToday } from '../application/startFlow.ts';
+  import { linkedRows, fullCatalog, progressList, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
+  import { decodePool, kstToday, kstNow } from '../application/startFlow.ts';
+  import { openRowsNow, whenText } from '../application/findFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
-  import { dDayLabel, formatDate } from '../domain/format.ts';
+  import { dDayLabel } from '../domain/format.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const empty = () => { $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
+  const tracker=progressList($<HTMLUListElement>('saved-list'),{
+    getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)
+  });
+  let revision=0;
+  const empty = () => { tracker.hide(); $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
 
+  const errLine=$('saved-err').querySelector('p')!;
+  const defaultError=errLine.textContent;
+  const recover=linkedRows(fullCatalog);
   async function load() {
     $('saved-err').hidden = true;
+    errLine.textContent=defaultError;
+    const stamp=++revision;
+    try {
     const slugs = parseSaved(localStorage.getItem(SAVED_KEY));
     if (!slugs.length) { empty(); return; }
-    try {
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
-      const rows = savedRows(slugs, decodePool(await r.json()));
-      if (!rows.length) { empty(); return; }
+      const pool=decodePool(await r.json());
+      const linked=await recover(slugs,pool).catch(()=>null);
+      const rows = openRowsNow(savedRows(slugs, [...pool,...(linked??[])]), kstNow());
+      if(stamp!==revision)return;
+      if (linked===null && rows.length) {
+        errLine.textContent='저장한 항목 일부를 불러오지 못했어요. 저장 기록은 그대로예요.';
+        $('saved-err').hidden=false;
+      }
+      if (!rows.length) {
+        if (linked===null) throw Error('저장 목록 확인 실패');
+        empty(); return;
+      }
       const today = kstToday();
       $('saved-list').replaceChildren(...rows.map((l) => {
         const li = document.createElement('li');
@@ -102,14 +123,19 @@ import BackLine from './BackLine.astro';
         bd.textContent = label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
         const rt = document.createElement('span'); rt.className = 'rt';
         const b = document.createElement('b'); b.textContent = l.name;
-        const m = document.createElement('span'); m.textContent = [l.category, l.deadline ? `${formatDate(l.deadline, today)} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+        const m = document.createElement('span'); m.textContent = [l.category, whenText(l, today), l.prize].filter(Boolean).join(' · ');
         rt.append(b, m); a.append(bd, rt); li.append(a); return li;
       }));
+      tracker.attach(rows);
       $('saved-empty').hidden = true; $('saved-order').hidden = false;
     } catch {
+      if(stamp!==revision)return;
+      tracker.hide(); $('saved-list').replaceChildren();
       $('saved-order').hidden = true; $('saved-empty').hidden = true; $('saved-err').hidden = false;
     }
   }
+  addEventListener('pageshow',e=>{if(e.persisted)void load();});
+  addEventListener('storage',e=>{if(!e.key||e.key===SAVED_KEY)void load();});
   void load();
   $('saved-retry').addEventListener('click', () => void load());
 </script>

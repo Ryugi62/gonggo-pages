@@ -1,0 +1,10 @@
+---
+// §65 공고별 초안 편집기 — 아이디어 → 항목별 뼈대 → 고쳐 쓰기(이 기기 자동 저장·재개). AI 금지 공고는 요건 검토만. 색인 제외(개인 작업 화면).
+import Layout from '../../../layouts/Layout.astro';
+import DraftEditor from '../../../components/DraftEditor.astro';
+import { HEADER_ICON } from '../../../application/startFlow.ts';
+const headerAction = { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label };
+---
+<Layout title="초안 쓰기 — 공고별 항목 뼈대 | 공고콕" description="공고 평가항목 순서대로 내 아이디어를 넣은 뼈대를 만들고 고쳐 써요." path="/start/draft/" noindex bare headerAction={headerAction}>
+  <DraftEditor />
+</Layout>

@@ -23,8 +23,11 @@ for (const l of pool) {
   // 원문 금지 문장(kit.aiBanQuote)으로 막힌 공고도 서버 입력엔 FORBIDDEN — 서버 관문(draftGate)은 이 입력의 aiUse만 본다
   if (!draftAllowed(l)) { out[l.slug] = { l: { name: l.name, aiUse: 'FORBIDDEN' }, criteria: [], purpose: { text: '', fromSource: false } }; forbidden++; continue; }
   const f = buildPrepFrame(l, today);
+  if (f.source === '공식' && l.kit?.criteriaVerified?.agree !== true) {
+    throw Error('원문과 교차 확인한 평가 기준이 없습니다. ' + l.slug);
+  }
   out[l.slug] = {
-    l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote } : null },
+    l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, ...(l.deliverable ? {deliverable:l.deliverable} : {}), aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote, ...(l.kit.brief && l.kit.source === l.url ? { brief: l.kit.brief } : {}) } : null },
     source: f.source,
     // pos = 원문 순서(초안 목차) · evidence = 넣을 근거 후보 2개(프롬프트가 항목 옆에 싣는다)
     criteria: f.criteria.map((c) => ({ name: c.name, weight: c.weight, pos: c.pos ?? 0, evidence: c.evidence.slice(0, 2) })),
@@ -38,5 +41,14 @@ const text = JSON.stringify(out);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }
 mkdirSync('deploy/api/data', { recursive: true });
+// API 컨테이너에는 정적 사이트 dist가 없다. 같은 공개 공고만 배포 자료에 넣는다.
+const live = new Map(allListings.map(l=>[l.slug,l]));
+const team = Object.keys(out).map(slug=>{
+  const { name, deadline, deadlineTime } = live.get(slug)!;
+  return { slug, name, deadline:deadline ?? null, deadlineTime:deadlineTime ?? null };
+});
+const publicInfo = JSON.stringify(team);
+if (findForbidden(publicInfo).length) throw Error('모집 공고에 공개 금지 정보가 있습니다');
+writeFileSync('deploy/api/data/team-catalog.json',publicInfo+'\n');
 writeFileSync('deploy/api/data/draft-input.json', text + '\n');
 console.log(`draft-input: ${pool.length}건 · 원문 재판독 ${ext.count}건 · 초안 가능 ${usable} · 준비 틀만(급부 지원 not_writing) ${notWriting} · AI 금지 ${forbidden} · ${(statSync('deploy/api/data/draft-input.json').size / 1024).toFixed(0)}KB`);

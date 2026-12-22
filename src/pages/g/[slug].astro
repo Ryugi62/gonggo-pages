@@ -96,7 +96,8 @@ const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length
 const rows = infoRows({ deadlineText: l.deadline ? deadlineText : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
 const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹치면 부제 생략(10회차 r1)
 const infoShown = rows;   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
-const team = !closed && isTeamContest(l);---
+const team = !closed && isTeamContest(l);
+---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={!googleIndexable}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
@@ -105,7 +106,7 @@ const team = !closed && isTeamContest(l);---
 
   {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
-  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {!closed && <TossBridgeCard slug={l.slug} name={shownName} category={l.category} aiUse={l.aiUse} readCard={readCard} />}
 
   {closed && (
@@ -131,7 +132,6 @@ const team = !closed && isTeamContest(l);---
   </section>
   )}
 
-  {pf && !closed && (
   {bodyBlocks.map((b) => (
   <section aria-label={BODY_LABEL[b.kind]}>
     <h2>{BODY_LABEL[b.kind]}</h2>
@@ -139,6 +139,7 @@ const team = !closed && isTeamContest(l);---
   </section>
   ))}
 
+  {pf && !closed && (
   <section aria-labelledby="pf-sum-h">
     <h2 id="pf-sum-h">원문에서 정리한 내용</h2>
     <dl class="sum-facts"><dt>참가 대상</dt><dd>{pf.audience}</dd><dt>만들 결과물</dt><dd>{pf.work}</dd><dt>제출 전 확인</dt><dd>{pf.check}</dd></dl>
@@ -171,6 +172,7 @@ const team = !closed && isTeamContest(l);---
   )}
 
 
+
   {team && (
     <section class="rows" aria-label="팀원">
       <a class="row" href="/team/"><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
@@ -201,11 +203,9 @@ const team = !closed && isTeamContest(l);---
 
 </Layout>
 <script is:inline>
-  // 자격 인용은 4줄로 접고, 넘칠 때만 「더 보기」를 보인다(SPEC §34 AC-134)
   (function(){var q=document.getElementById('elig-q'),b=document.getElementById('q-more');if(!q||!b)return;if(q.scrollHeight>q.clientHeight+1)b.hidden=false;b.addEventListener('click',function(){q.classList.remove('clamp');b.hidden=true})})();
 </script>
 <script is:inline define:vars={{ slug: l.slug }}>
-  // from=cal 재방문 — 기본 페이지뷰 뒤에 보낸다
   if(/[?&]from=cal(&|$)/.test(location.search))window.addEventListener('load',function(){setTimeout(function(){try{window.va&&window.va('pageview',{route:'/intent/cal',path:'/intent/cal/return/'+slug})}catch(e){}},1500)});
 </script>
 

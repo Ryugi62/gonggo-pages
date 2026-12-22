@@ -14,6 +14,7 @@ import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, buildDay } from '../src/infrastructure/config.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { extendKitFromOriginals, readOriginal } from './criteria-originals.ts';
+import { koreanCriteria, structuredRules } from './criteria-section.ts';
 import { pageText } from './export-kit-lib.ts';
 import { verifyAll, mergeVerifiedIntoKit, extractViaChain, EXTRACT_PROMPTS, type Candidate, type VerifiedFile } from './criteria-verify-lib.ts';
 
@@ -48,9 +49,16 @@ const cands: Candidate[] = [];
 for (const base of pool0) {
   const full = bySlug.get(base.slug)!;
   const altsFull = ruleCriteriaAlternatives(full);
-  if (!altsFull.length && !ruleCriteriaAlternatives(base).length) continue;   // 규칙이 항목을 못 읽으면 어차피 공식이 아니다(분류 기본) — 호출할 이유 없음
-  const raw = readOriginal(base.url);
-  cands.push({ slug: base.slug, text: raw ? pageText(raw) : null, rules: altsFull.map((cs) => cs.map((c) => ({ name: c.name, weight: c.weight }))) });
+  const hasRule=altsFull.length>0 || ruleCriteriaAlternatives(base).length>0;
+  const devpost=/^https?:\/\/(?:[a-z0-9-]+\.)*devpost\.com\//i.test(base.url);
+  if(!devpost && !hasRule)continue;
+  const raw=readOriginal(base.url);
+  const text=raw?pageText(raw):null;
+  const structured=devpost && raw ? structuredRules(raw) : text ? koreanCriteria(text) : [];
+  if(!hasRule && !structured.length) continue;
+  const rules=altsFull.map(cs=>cs.map(c=>({name:c.name, weight:c.weight})));
+  if(structured.length)rules.unshift(structured);
+  cands.push({slug:base.slug,text,rules});
 }
 // 대조 대기 후보 = 규칙이 항목을 읽은 공고 전부 — 결과 파일에 없으면 kit에 「공식 아님」으로(확인 없이 공식이 되는 길 0)
 const pending = cands.map((c) => c.slug);
@@ -63,7 +71,26 @@ if (process.argv.includes('--apply-only')) {
   process.exit(0);
 }
 const prev = readJson<VerifiedFile>(OUT, {});
-const key = geminiKey();
+// 원문의 지문이 같은 추출만 새 규칙으로 재검증한다. 이전 판정을 그대로 복사한 결과는 반영하지 않는다.
+if (process.argv.includes('--recheck-local')) {
+  const existing = cands.filter(c=>c.text && c.rules.length && prev[c.slug]?.raw.length);
+  const {file,calls}=await verifyAll(existing,prev,async()=>null,1,0);
+  if(calls) throw Error('로컬 대조 중 외부 요청이 발생했습니다');
+  const changes = Object.entries(file).filter(([slug,next])=>next!==prev[slug] && next.agree &&
+    !prev[slug].agree && next.h===prev[slug].h && next.items.length===next.rule.length &&
+    next.items.every((name,i)=>name===next.rule[i]));
+  const checked = Object.fromEntries(changes);
+  if(findForbidden(JSON.stringify(checked)).length) throw Error('검증 결과에 공개할 수 없는 정보가 있습니다');
+  const merged = mergeVerifiedIntoKit(kitFile, checked, urlOf);
+  for (const [slug] of changes)kitFile[slug]=merged[slug];
+  if(changes.length){
+    writeFileSync(OUT,JSON.stringify({...prev,...checked})+'\n');
+    writeFileSync('data/kit.json',JSON.stringify(kitFile)+'\n');
+  }
+  console.log('로컬 원문과 기존 추출이 일치한 새 공고',Object.keys(checked));
+  process.exit(0);
+}
+const key = process.argv.includes('--cache-only') ? '' : geminiKey();
 const t0 = Date.now();
 // 무료 등급 분당 15회 한도 — 4.5초 간격으로 한 줄씩(캐시 적중은 호출 없음)
 let lastCall = 0;

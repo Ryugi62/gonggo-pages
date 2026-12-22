@@ -3,7 +3,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { rankCandidates, publicPrefs } from '../vendor/team.ts';
 import { parseMatchPrefs } from '../vendor/team.ts';
 import { ORIGINS } from './draft.mjs';
-import { LIMITS, isInvalid, parseProfile, parseRecruit, parseRequest, parseTarget, parseReport } from './validate.mjs';
+import { isCrawler } from './crawler.mjs';
+import { FIELDS, LIMITS, isInvalid, parseProfile, parseRecruit, parseRequest, parseTarget, parseReport } from './validate.mjs';
 
 const PREFIX = '/api/team';
 const HIDE_REPORTS = 3;
@@ -14,7 +15,7 @@ const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10)
 class HttpError extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
 const E = (status, code, message) => new HttpError(status, code, message);
 
-export function createApp({ store, now = Date.now, draft = null }) {
+export function createApp({ store, now = Date.now, draft = null, listings = [] }) {
   const db = store.db;
   const me = (th) => Object.values(db.profiles).find((p) => p.th === th) ?? null;
   const reporters = (id) => new Set(db.reports.filter((r) => r.target === id).map((r) => r.by ?? Symbol())).size;
@@ -31,6 +32,7 @@ export function createApp({ store, now = Date.now, draft = null }) {
   function removeProfile(p) {
     delete db.profiles[p.id];
     delete db.recruits[p.id];
+    for (const post of Object.values(db.posts ?? {})) if (post.owner === p.id) delete db.posts[post.id];
     for (const r of Object.values(db.requests)) if (r.fromId === p.id || r.toId === p.id) delete db.requests[r.id];
     db.blocks = db.blocks.filter((x) => x.by !== p.id && x.target !== p.id);
     db.reports = db.reports.filter((r) => r.target !== p.id).map((r) => (r.by === p.id ? { ...r, by: null } : r));
@@ -71,7 +73,7 @@ export function createApp({ store, now = Date.now, draft = null }) {
     const ranked = rankCandidates({ needFields: rc.needFields, prefs: rc.prefs ?? p.prefs, ideaLine: rc.ideaLine }, pool).slice(0, 50);
     const candidates = ranked.map((r) => {
       const q = db.profiles[r.candidate.id];
-      const mine = reqBetween(p.id, q.id)[0];
+      const mine = reqBetween(p.id, q.id).find(request=>requestState(request)!=='expired');
       return { ...pub(q, p), score: r.score, why: r.why, requestState: mine ? (mine.fromId === p.id ? mine.state : `incoming-${mine.state}`) : null, ...(mine?.state === 'accepted' ? { chatUrl: q.chatUrl } : {}), ...(mine && mine.fromId === p.id && mine.state === 'pending' ? { requestId: mine.id } : {}) };
     });
     return [200, { candidates, recruit: rc }];
@@ -85,16 +87,120 @@ export function createApp({ store, now = Date.now, draft = null }) {
     if (!to || blocked(p.id, toId) || hidden(toId)) throw E(404, 'not_found', '찾을 수 없는 사람이에요');
     const rc = db.recruits[p.id];
     if (!rc) throw E(409, 'no_recruit', '필요한 분야를 먼저 골라 주세요');
-    if (reqBetween(p.id, toId).length) throw E(409, 'duplicate', '이미 요청했거나 받은 요청이 있어요. 요청함을 확인해 주세요');
+    return sendRequest(p,toId,rc,message);
+  });
+
+  function sendRequest(p,toId,rc,message,postId=null) {
+    if (reqBetween(p.id, toId).some(q => q.postId && q.postId === postId || (requestState(q)!=='expired' && (!postId || !q.postId || q.state === 'pending')))) throw E(409, 'duplicate', '이미 요청했거나 받은 요청이 있어요. 요청함을 확인해 주세요');
     const dayKey = `${p.th}:${kstDay(now())}`;
     if ((db.daily[dayKey] ?? 0) >= LIMITS.perDay) throw E(429, 'daily_limit', `하루에 ${LIMITS.perDay}번까지 요청할 수 있어요. 내일 다시 해 주세요`);
     // 지난 날 카운터 정리
     for (const k of Object.keys(db.daily)) if (!k.endsWith(kstDay(now()))) delete db.daily[k];
     db.daily[dayKey] = (db.daily[dayKey] ?? 0) + 1;
-    const r = { id: newId('r'), fromId: p.id, toId, message, needFields: rc.needFields, recruitTitle: rc.title, ideaLine: rc.ideaLine ?? '', state: 'pending', createdAt: now() };
+    const r = { id: newId('r'), ...(postId ? {postId} : {}), fromId: p.id, toId, message, needFields: rc.needFields, recruitTitle: rc.title, ideaLine: rc.ideaLine ?? '', listingSlug: rc.listingSlug ?? null, listingName: rc.listingName ?? null, state: 'pending', createdAt: now() }; // §64 어느 공고의 요청인지
     db.requests[r.id] = r;
     store.save();
     return [200, { id: r.id }];
+  }
+
+  // 후보 추천의 내 모집과 별도로, 직접 공개를 선택한 공고·역할·인원·활동 지역만 보여 준다.
+  const catalog = new Map(listings.map(l => [l.slug,l]));
+  const meetings = ['평일 낮','평일 저녁','주말','시간 협의','비동기 위주'];
+  const experiences = ['처음도 환영','경험자 선호','경험 필수'];
+  const regions = ['온라인','서울','경기','인천','강원','대전','세종','충북','충남','광주','전북','전남','대구','경북','부산','울산','경남','제주'];
+  const posts = db.posts ??= {};
+  function remaining(post, accepted) {
+    const l=catalog.get(post.slug);
+    if(!l || post.closed || post.until < kstDay(now())) return 0;
+    if(l.deadline && (l.deadline<kstDay(now()) || (l.deadlineTime && l.deadlineTime!=='00:00' && now()>=Date.parse(l.deadline+'T'+l.deadlineTime+':00+09:00')))) return 0;
+    const filled=accepted ? accepted.get(post.id)??0 : Object.values(db.requests).filter(r => r.postId===post.id && r.state==='accepted').length;
+    return Math.max(0,post.slots-filled);
+  }
+  // 정원이 차거나 마감되면 답이 없는 지원을 대기·거절로 잘못 표시하지 않는다.
+  function requestState(r) {
+    if (r?.state==='pending' && r.postId && (!posts[r.postId] || !remaining(posts[r.postId]))) return 'expired';
+    return r?.state ?? null;
+  }
+  function finishPost(post) {
+    post.closed=true;
+    for(const r of Object.values(db.requests)) {
+      if(r.postId===post.id && r.state==='pending') {r.state='expired'; r.decidedAt=now();}
+    }
+  }
+  // 모든 공고를 한 번에 조회한다. 공개에 동의한 모집의 수만 내보내며 지원 수와 프로필은 포함하지 않는다.
+  function visiblePost(p, viewer) {
+    return catalog.has(p.slug) && db.profiles[p.owner] && !hidden(p.owner) && !(viewer && blocked(p.owner,viewer.id));
+  }
+  route('GET','/board/counts',({th})=>{
+    if(!catalog.size) throw E(503,'catalog','공고 목록을 갱신하고 있어요');
+    const viewer=th?me(th):null, accepted=new Map(), counts=Object.create(null);
+    for(const r of Object.values(db.requests)){
+      if(r.postId && r.state==='accepted') accepted.set(r.postId,(accepted.get(r.postId)??0)+1);
+    }
+    for(const p of Object.values(posts)){
+      if(visiblePost(p,viewer) && remaining(p,accepted)>0) counts[p.slug]=(counts[p.slug]??0)+1;
+    }
+    return [200,{counts}];
+  },{auth:'optional'});
+  route('GET','/board',({th})=>{
+    const viewer=me(th);
+    if(!catalog.size) throw E(503,'catalog','공고 목록을 갱신하고 있어요');
+    const rows=Object.values(posts).filter(p => visiblePost(p,viewer)).map(p=>{
+      const {id,slug,role,region,slots,until}=p;
+      const req=viewer && Object.values(db.requests).find(r=>r.postId===id && r.fromId===viewer.id);
+      return {id,slug,role,region,slots,until,
+        ...(meetings.includes(p.meeting)?{meeting:p.meeting}:{}),
+        ...(experiences.includes(p.experience)?{experience:p.experience}:{}),
+        mine:viewer?.id===p.owner,remaining:remaining(p),state:requestState(req)};
+    });
+    return [200,{posts:rows.sort((a,b)=>a.until.localeCompare(b.until)),registered:!!viewer,regions,roles:FIELDS,meetings,experiences}];
+  });
+  route('POST','/board',({th,body})=>{
+    const owner=must(th).id;
+    const {slug,role,region,slots,until,publish,meeting,experience}=body??{};
+    const l=catalog.get(slug);
+    const day=typeof until==='string' && /^20\d\d-\d\d-\d\d$/.test(until) ? Date.parse(until+'T00:00:00Z') : NaN;
+    if(!l || publish!==true || !FIELDS.includes(role) || !regions.includes(region) || !Number.isInteger(slots) || slots<1 || slots>20
+      || !Number.isFinite(day) || new Date(day).toISOString().slice(0,10)!==until || until<kstDay(now()) || (l.deadline && until>l.deadline))
+      throw E(400,'bad_post','공고, 역할, 모집 인원과 마감일, 공개 동의를 확인해 주세요');
+    if((meeting!==undefined && !meetings.includes(meeting)) || (experience!==undefined && !experiences.includes(experience)))
+      throw E(400,'bad_post','모임 시간과 경험 조건을 다시 선택해 주세요');
+    const post={id:newId('b'),owner,slug,role,region,slots,until,createdAt:now(),
+      ...(meeting?{meeting}:{}),...(experience?{experience}:{})};
+    if(hidden(owner) || !remaining(post)) throw E(409,'closed','모집할 수 없는 공고예요');
+    if(Object.values(posts).some(p=>p.owner===owner && p.slug===slug && remaining(p)>0)) throw E(409,'duplicate','이 공고는 이미 모집 중이에요');
+    posts[post.id]=post; store.save(); return [200,{id:post.id}];
+  });
+  route('POST','/board/(b[0-9a-f]{12})/close',({th,params})=>{
+    const owner=must(th).id;
+    const post=posts[params[0]];
+    if(!post || post.owner!==owner) throw E(404,'missing','내가 올린 모집을 찾지 못했어요');
+    finishPost(post);store.save();return [200,{closed:true}];
+  });
+  route('POST','/board/(b[0-9a-f]{12})/join',({th,params})=>{
+    const p=must(th);
+    const post=posts[params[0]];
+    if(!post || !db.profiles[post.owner] || blocked(p.id,post.owner) || hidden(post.owner) || hidden(p.id)) throw E(404,'missing','모집을 찾지 못했어요');
+    if(p.id===post.owner) throw E(400,'self','내가 올린 모집이에요');
+    if(!remaining(post)) throw E(409,'closed','마감된 모집이에요');
+    const rc={listingSlug:post.slug,listingName:catalog.get(post.slug).name,title:post.role+' 지원',needFields:[post.role]};
+    return sendRequest(p,post.owner,rc,post.role+' 역할로 함께하고 싶어요',post.id);
+  });
+
+  // Home needs counts and opaque IDs for local read receipts only.
+  route('GET', '/activity', ({ th }) => {
+    const p = me(th);
+    const summary = { pending: 0, accepted: [] };
+    if (p) for (const r of Object.values(db.requests)) {
+      if (r.toId !== p.id && r.fromId !== p.id) continue;
+      const incoming = r.toId === p.id;
+      const peer = db.profiles[incoming ? r.fromId : r.toId];
+      if (!peer || blocked(p.id, peer.id)) continue;
+      const state = requestState(r);
+      if (incoming && state === 'pending') summary.pending++;
+      if (!incoming && state === 'accepted') summary.accepted.push(r.id);
+    }
+    return [200, summary];
   });
 
   route('GET', '/requests', ({ th, query }) => {
@@ -106,7 +212,7 @@ export function createApp({ store, now = Date.now, draft = null }) {
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((r) => {
         const o = db.profiles[box === 'in' ? r.fromId : r.toId];
-        const row = { id: r.id, state: r.state, message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', createdAt: r.createdAt, peer: pub(o, p) };
+        const row = { id: r.id, state: requestState(r), message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', listingSlug: r.listingSlug ?? null, listingName: r.listingName ?? null, createdAt: r.createdAt, peer: pub(o, p) };
         if (r.state === 'accepted') row.peer.chatUrl = o.chatUrl;
         return row;
       });
@@ -117,10 +223,12 @@ export function createApp({ store, now = Date.now, draft = null }) {
     const p = must(th);
     const r = db.requests[params[0]];
     if (!r || r.toId !== p.id) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
-    if (r.state !== 'pending') throw E(409, 'decided', '이미 답한 요청이에요');
+    if (requestState(r) !== 'pending') throw E(409, 'decided', '이미 답한 요청이에요');
     const from = db.profiles[r.fromId];
     if (!from || blocked(p.id, from.id)) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
+    if (state==='accepted' && r.postId && (!posts[r.postId] || !remaining(posts[r.postId]) || hidden(from.id) || hidden(p.id))) throw E(409,'closed','마감됐거나 정원이 찼어요');
     r.state = state; r.decidedAt = now();
+    if (r.postId && state==='accepted' && !remaining(posts[r.postId])) finishPost(posts[r.postId]);
     store.save();
     return [200, state === 'accepted' ? { state, peer: { ...pub(from, p), chatUrl: from.chatUrl } } : { state }];
   };
@@ -131,7 +239,7 @@ export function createApp({ store, now = Date.now, draft = null }) {
     const p = must(th);
     const r = db.requests[params[0]];
     if (!r || r.fromId !== p.id) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
-    if (r.state !== 'pending') throw E(409, 'decided', '이미 답한 요청은 취소할 수 없어요');
+    if (requestState(r) !== 'pending') throw E(409, 'decided', '이미 답한 요청은 취소할 수 없어요');
     delete db.requests[params[0]];
     store.save();
     return [200, { cancelled: true }];
@@ -177,8 +285,10 @@ export function createApp({ store, now = Date.now, draft = null }) {
   return async function handle(req, res) {
     // CORS — 초안 경로만 열린다(미니앱·웹 입구 Origin 목록 밖은 헤더 없음 = 브라우저가 막는다)
     const origin = req.headers.origin;
-    const cors = (path) => (path === `${PREFIX}/draft` && ORIGINS.includes(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : {});
-    const send = (status, json, path = '') => {
+    // §65·단위 170: 팀 API도 같은 출처 목록(미니앱·웹 입구)에 연다 — 토스 미니앱이 팀원 모집·요청·수락을 직접 부른다. 목록 밖은 헤더 없음
+    const cors = (path) => ((path === `${PREFIX}/draft` || path.startsWith(`${PREFIX}/`)) && ORIGINS.includes(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : {});
+    let curPath = '';   // 팀 API 응답도 같은 출처 머리(§65) — 경로를 넘기지 않은 send도 지금 요청 경로로 판정
+    const send = (status, json, path = curPath) => {
       const b = JSON.stringify(json);
       res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-length': Buffer.byteLength(b), ...cors(path) });
       res.end(b);
@@ -186,6 +296,7 @@ export function createApp({ store, now = Date.now, draft = null }) {
     try {
       const url = new URL(req.url, 'http://x');
       const path = url.pathname.replace(/\/+$/, '');
+      curPath = path;
       if (path === `${PREFIX}/draft`) {
         if (req.method === 'OPTIONS') {
           res.writeHead(204, { ...cors(path), 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', 'content-length': 0 });
@@ -200,14 +311,18 @@ export function createApp({ store, now = Date.now, draft = null }) {
         // full=1(전체 초안)은 서버가 막지 않는다 — 「무료 1개·구독」 판정은 로그인 없는 서버가 알 수 없어 문(화면) 쪽 몫(SPEC-세문통일 무료 1개)
         const slug = body?.slug ?? q.get('s') ?? undefined;
         const full = body?.full === true || q.get('full') === '1';
-        const r = await draft.handle({ slug, ip, full });
+        const r = await draft.handle({ slug, ip, full, idea: body?.idea ?? '', crawler: isCrawler(req.headers['user-agent']) });   // §65 아이디어는 POST 본문으로만(주소·로그에 남지 않게)
         return send(r.status, r.json, path);
+      }
+      if (req.method === 'OPTIONS' && path.startsWith(`${PREFIX}/`)) {   // 팀 API 사전 요청(미니앱 출처) — x-team-token 머리 허용
+        res.writeHead(204, { ...cors(path), 'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type, x-team-token', 'access-control-max-age': '86400', 'content-length': 0 });
+        return res.end();
       }
       let hit = null;
       for (const r of routes) { const m = r.re.exec(path); if (m && r.method === req.method) { hit = { r, params: m.slice(1) }; break; } }
       if (!hit) { await readBody(req).catch(() => {}); return send(404, err('not_found', '없는 주소예요')); }
       let th = null;
-      if (hit.r.auth) {
+      if (hit.r.auth && !(hit.r.auth==='optional' && req.headers['x-team-token']===undefined)) {
         const t = req.headers['x-team-token'];
         if (typeof t !== 'string' || !/^[a-f0-9]{32,64}$/.test(t)) { await readBody(req).catch(() => {}); return send(401, err('no_token', '이 기기 확인에 실패했어요. 페이지를 새로 열어 주세요')); }
         th = sha(t);

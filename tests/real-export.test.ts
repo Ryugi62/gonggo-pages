@@ -1,3 +1,4 @@
+import { supplyFloor } from './_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { findForbidden } from '../src/domain/privacy.ts';
@@ -20,7 +21,7 @@ describe.runIf(existsSync(path))('AC-9 실제 내보내기 파일', () => {
     const ls = data().listings;
     expect(ls.length).toBeGreaterThanOrEqual(1500);
     const filled = ls.filter((l: any) => l.clauses.length > 0 || l.eligibilityQuote).length;
-    expect(filled / ls.length).toBeGreaterThanOrEqual(0.5);
+    supplyFloor('조항 또는 자격 인용이 있는 공고 비율', filled / ls.length, 0.5);
   });
   it('원문 URL은 http(s)만', () => {
     for (const l of data().listings) expect(l.url).toMatch(/^https?:\/\//);

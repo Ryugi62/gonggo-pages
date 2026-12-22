@@ -47,8 +47,8 @@ describe('팀 API 클라이언트 — 모집 아이디어 한 줄', () => {
     const c = createTeamClient(io);
     await c.saveRecruit(['개발'], '', '소상공인 가격 비교');
     await c.saveRecruit(['개발']);
-    expect(calls[0].body).toEqual({ needFields: ['개발'], title: '', ideaLine: '소상공인 가격 비교' });
-    expect(calls[1].body).toEqual({ needFields: ['개발'], title: '', ideaLine: '' });
+    expect(calls[0].body).toEqual({ needFields: ['개발'], title: '', ideaLine: '소상공인 가격 비교', listingSlug: null, listingName: null });   // §64 공고 없는 모집 = 공고 두 키 null
+    expect(calls[1].body).toEqual({ needFields: ['개발'], title: '', ideaLine: '', listingSlug: null, listingName: null });
   });
 });
 

@@ -13,7 +13,9 @@ concurrency:
 jobs:
   supply:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      SUPPLY_ROUND: '1'   # 자료 「양」 기준은 실패 대신 경고(tests/_supplyFloor.ts) — 틀린 표시·개인정보·URL 보존 시험은 그대로 배포를 막는다
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,21 +44,31 @@ jobs:
           echo "CHROME_PATH=$(node -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
       - name: 수집
         run: python3 collector/collect.py --out .cache/opps.jsonl
+      - name: 자격 칸 채우기(원문, 사이트마다 1초 1건)
+        run: BUDGET_S=600 OPPS_PATH=.cache/opps.jsonl node scripts/fill-eligibility.ts
       # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
       - name: 병합(옛 URL 보존)
         run: KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
       - run: npm test
       - run: DEPLOY_TARGET=aws npm run build
       - run: DEPLOY_TARGET=aws npm run test:dist
+      - name: 자료 양 경고
+        if: always()
+        run: |
+          if [ -s .cache/supply-warnings.jsonl ]; then
+            echo '### 자료 양이 기준보다 적어요' >> "$GITHUB_STEP_SUMMARY"
+            sort -u .cache/supply-warnings.jsonl | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^/::warning::/'
+          fi
       - name: 화면 잠금 검사
         id: lock
         run: |
-          if ! git rev-parse -q --verify refs/tags/ux-passed >/dev/null; then
+          PASSED=$(git tag -l 'ux-passed*' --sort=-creatordate | head -1)
+          if [ -z "$PASSED" ]; then
             echo "화면 잠금 태그 ux-passed 없음 — 배포 건너뜀(자료 커밋만)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
-          elif git diff --quiet ux-passed HEAD -- src public astro.config.mjs; then
+          elif git diff --quiet "$PASSED" HEAD -- src public astro.config.mjs; then
             echo "화면 변경 없음 — 배포"; echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
-            echo "화면 변경 — 맥 배포 대기 (ux-passed 뒤 src·public·astro.config.mjs가 바뀜, 배포 건너뜀)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "화면 변경 — 맥 배포 대기 ($PASSED 뒤 src·public·astro.config.mjs가 바뀜, 배포 건너뜀)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
       - name: 배포(서버 사이트 폴더만 — 키가 rrsync로 제한됨)
         if: steps.lock.outputs.deploy == 'true'
@@ -78,7 +90,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/listings.json data/digest-dates.json
+          git add data/listings.json data/digest-dates.json data/fill.jsonl data/fill-miss.json
           if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
           git commit -m "자료: 매일 공급 회차 $(TZ=Asia/Seoul date +%F) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"

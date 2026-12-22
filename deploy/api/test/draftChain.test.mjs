@@ -63,6 +63,22 @@ describe('모델 대체 사슬', () => {
     assert.equal(r.json.reason, 'llm_error');
     assert.deepEqual(seen, MODEL_CHAIN);
   });
+  it('모델마다 받는 생각 설정이 다르다 — 3.5 이상·latest는 thinkingLevel, 앞 모델은 thinkingBudget 0(12/22 장애: 3.5-flash-lite가 thinkingBudget 0을 400으로 거절해 사슬이 거기서 멈췄다)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'chain-'));
+    const sent = {};
+    const fetchImpl = async (url, init) => {
+      const m = modelOf(url); const t = JSON.parse(init.body).generationConfig.thinkingConfig; sent[m] = t;
+      const newer = /3\.[5-9]|latest/.test(m);
+      if (newer && 'thinkingBudget' in t) return err(400);
+      return m === 'gemini-3.5-flash-lite' ? okRes : err(429);
+    };
+    const svc = createDraftService({ inputs, cacheDir: dir, fetchImpl, apiKey: 'k', waitMs: 500 });
+    const r = await svc.handle({ slug: 'a-1' });
+    assert.equal(r.json.model, 'gemini-3.5-flash-lite');
+    assert.deepEqual(sent['gemini-3.1-flash-lite'], { thinkingBudget: 0 });
+    assert.deepEqual(sent['gemini-2.5-flash'], { thinkingBudget: 0 });
+    assert.deepEqual(sent['gemini-3.5-flash-lite'], { thinkingLevel: 'minimal' });
+  });
   it('400 같은 요청 문제는 다음 모델로 넘기지 않는다(키·요청이 틀린 것)', async () => {
     const { svc, seen } = boot({ [M0]: err(400), [M1]: okRes });
     const r = await svc.handle({ slug: 'a-1' });

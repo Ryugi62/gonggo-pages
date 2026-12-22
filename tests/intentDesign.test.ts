@@ -39,8 +39,11 @@ describe('§55 G1·G3 웹 → 앱 준비 틀 공고별 링크', () => {
 describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () => {
   const home = read('src/pages/index.astro');
   const find = read('src/components/FindScreen.astro');
-  it('홈 하단 고정 CTA = /start/ core 첫 화면 주 버튼(한 화면 한 주 행동) — U2 세 문 통일: 글자는 SCREEN_COPY.home.cta', () => {
-    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/', label: HOME\.cta! \}\}/);
+  it('홈에서 조건 입력 없이 바로 탐색하고 추천 질문은 선택해서 연다',()=>{
+    expect(home.match(/<FindScreen home \/>/g)).toHaveLength(1);
+    expect(home).not.toContain('bottomCta=');
+    expect(find).toContain('id="q"');
+    expect(find).toContain('id="list-wrap"');
   });
   it('같은 행동 두 번 금지 — 홈 본문에 /start/ 행이 CTA와 겹치지 않는다 · 가격 암시(커피 한 잔) 0', () => {
     expect(home).not.toContain('<a class="row" href="/start/">');
@@ -196,8 +199,9 @@ describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
     expect(s).not.toContain('id="next"');
     expect(s).not.toContain('id="auto-hint"');
   });
-  it('추천 입구 = core PICKS_ENTRY_LABEL · 잠김 힌트는 도착 화면 그대로(구독하면 열린다) · 추천 카드 「잠긴」 말 0', () => {
-    expect(read('src/pages/index.astro')).toContain('SCREEN_COPY.home');   // U2: 입구 글자 = core 첫 화면 주 버튼
+  it('홈 입구와 빠른 길은 core 공통 문안 · 잠김 힌트는 도착 화면 그대로(구독하면 열린다) · 추천 카드 「잠긴」 말 0', () => {
+    expect(read('src/components/FindScreen.astro')).toContain('HOME_SHELF_COPY.exploreTitle');
+    expect(read('src/pages/index.astro')).toContain('HOME_SHELF_COPY.savedLink');
     expect(read('src/components/StartFrame.astro')).toContain('토스 앱에서 구독하면 이 공고 준비 틀이 바로 열려요');
     expect(read('src/components/StartPicks.astro')).not.toContain("'잠긴 틀 보기'");
   });

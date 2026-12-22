@@ -30,7 +30,7 @@ export const draftOn = (ready: boolean = DRAFT_READY, force?: string): boolean =
 export interface DraftSection { heading: string; body: string }
 export type DraftResult =
   | { kind: 'ok'; preview: { heading: string; text: string; truncated: boolean }; headings: string[]; sections?: DraftSection[] }
-  | { kind: 'fallback'; reason: string };
+  | { kind: 'fallback'; reason: string; retryAfterMs?: number };
 
 export interface DraftResponse { ok: boolean; status: number; json(): Promise<unknown> }
 export type DraftFetch = (url: string, init: { signal: AbortSignal }) => Promise<DraftResponse>;
@@ -48,7 +48,13 @@ export async function loadDraft(slug: string, full: boolean, fetchImpl: DraftFet
     try {
       const r = await fetchImpl(url, { signal: ctl.signal });
       const b = (await r.json()) as Record<string, unknown> | null;
-      if (b && typeof b === 'object' && b.fallback) return { kind: 'fallback', reason: typeof b.reason === 'string' ? b.reason : 'frame' };
+      if (b && typeof b === 'object' && b.fallback) {
+        const reason = typeof b.reason === 'string' ? b.reason : 'frame';
+        if (reason === 'repeated_sections' && typeof b.retryAfterMs === 'number' && Number.isFinite(b.retryAfterMs)) {
+          return { kind: 'fallback', reason, retryAfterMs: Math.max(0, Math.min(60000, b.retryAfterMs)) };
+        }
+        return { kind: 'fallback', reason };
+      }
       if (!r.ok || !b || b.ok !== true) return { kind: 'fallback', reason: `http_${r.status}` };
       const p = b.preview as { heading?: unknown; text?: unknown; truncated?: unknown } | undefined;
       if (!p || typeof p.heading !== 'string' || typeof p.text !== 'string' || !p.text || !Array.isArray(b.headings)) return { kind: 'fallback', reason: 'bad_format' };
@@ -90,7 +96,7 @@ export interface DraftView {
   cta: { kind: 'subscribe' | 'copy' | 'frame'; label: string | null };
 }
 
-const fill = (s: string | undefined, name: string): string => (s ?? '').replace('{name}', name);
+const fill = (s: string | null | undefined, name: string): string => (s ?? '').replace('{name}', name);
 
 /** 세 상태 판정. 꺼짐이면 null(지금 준비 틀 꼴). allowed=false면 서버를 부르지 않았으므로 result는 쓰지 않는다. */
 export function draftView(o: { ready: boolean; name: string; allowed: boolean; free: boolean; result: DraftResult | null; lockedFrame?: readonly string[] }): DraftView | null {

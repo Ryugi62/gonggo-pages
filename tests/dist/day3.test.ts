@@ -80,7 +80,7 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
   it('앱 부제에 AI 사용 규정 약속이 없고, PC 안내는 앱 줄 안(부제 안)에 있다', () => {
     const h = read(`dist/g/${sample[0].slug}/index.html`);
     const door = h.slice(h.indexOf('class="rows door"'), h.indexOf('class="rows door"') + 2400); /* §55 7회차: onelink 주소가 길다 */
-    expect(door).toMatch(/마감 임박 공고를 앱에서도 봐요|토스 앱에서 이 공고(?: 준비 틀)?이 바로 열려요/); // §55 7회차: 공고별 부제
+    expect(door).toMatch(/마감 임박 공고를 앱에서도 봐요|토스 앱에서 이 공고(?:가| 준비 틀이) 바로 열려요/); // §55 7회차: 공고별 부제
     expect(door).not.toContain('AI 사용 규정');
     expect(door).toMatch(/<span class="pc-note"> · 휴대폰의 토스 앱에서 열려요<\/span>/);
     expect(h).not.toMatch(/<p class="pc-note small">휴대폰/);

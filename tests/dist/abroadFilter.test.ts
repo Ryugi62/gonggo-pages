@@ -1,3 +1,4 @@
+import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
@@ -38,6 +39,6 @@ describe('해외 필터 산출물', () => {
       const w = m[0].match(/「([^」]+)」가 원문에 있어요/);
       expect(w, s).toBeTruthy();
     }
-    expect(n).toBeGreaterThanOrEqual(1);
+    supplyFloor('해외 참가 안내가 있는 상세', n, 1);
   });
 });

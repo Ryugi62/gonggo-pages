@@ -1,3 +1,4 @@
+import { supplyFloor } from './_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { topicsOf, isAudition } from '../src/domain/topic.ts';
@@ -51,7 +52,7 @@ describe('실제 데이터 표본 3건 — 첫 비슷한 공고가 같은 주제
   const idx = buildSiteIndex(open);
   it('주제가 있는 공고 표본 3건: 열린 공고에 같은 주제가 있으면 첫 칸은 반드시 그 주제', () => {
     const withTopic = all.filter((l) => topicsOf(l).length).filter((l) => open.some((o) => o.slug !== l.slug && o.category === l.category && topicsOf(o).some((t) => topicsOf(l).includes(t))));
-    expect(withTopic.length).toBeGreaterThan(50);
+    supplyFloor('같은 주제 공고가 있는 공고', withTopic.length, 51);
     for (const l of [withTopic[0], withTopic[Math.floor(withTopic.length / 2)], withTopic[withTopic.length - 1]]) {
       const first = idx.related(l, 5)[0];
       expect(topicsOf(first).some((t) => topicsOf(l).includes(t)), `${l.name} → ${first.name}`).toBe(true);

@@ -8,11 +8,12 @@ const src = (p: string) => readFileSync(p, 'utf8');
 const used = { draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'b' };
 
 describe('1 음수 margin 0', () => {
-  it('첫 화면 스크립트가 rootMargin 음수 없이 스크롤 위치로 바를 접는다', () => {
+  it('첫 화면에서 음수 여백·하단 고정 바 없이 스크롤한다', () => {
     const h = src('src/pages/index.astro');
     expect(h).not.toMatch(/rootMargin/);
     expect(h).not.toMatch(/(?:margin|padding|gap)[a-z-]*\s*:\s*[^;}]*-\d/i);
-    expect(h).toContain('getBoundingClientRect');
+    expect(h).not.toMatch(/bottomCta|position: fixed/);
+    expect(h).toContain('overflow-x: auto');
   });
 });
 
@@ -46,8 +47,9 @@ describe('2 무료를 쓴 대회 이름', () => {
 
 describe('3 첫 화면 분류 행이 먼저', () => {
   it('분류별로 보기 첫 행은 대회 찾기가 아니다', () => {
-    const h = src('src/pages/index.astro');
-    const after = h.slice(h.indexOf('id="more-h"'));
+    const h = src('src/components/FindScreen.astro');
+    expect(h).toContain('id="cat-h"');
+    const after = h.slice(h.indexOf('id="cat-h"'));
     expect(after.indexOf('categories.map')).toBeGreaterThan(-1);
     expect(after).not.toContain('href="/find/"');   // 23회차 r1: 대회 찾기 행은 없앴다(고정 바 링크 하나)
   });

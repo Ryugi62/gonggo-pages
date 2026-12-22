@@ -76,12 +76,11 @@ describe('4 PC 카드 올림 색은 한 단계 옅은 배경', () => {
 });
 
 describe('5 첫 화면 위 빈 띠 0', () => {
-  it('제목이 머리줄 바로 아래부터(가운데 정렬 아님)', () => {
-    const s = src('src/pages/index.astro');
-    const m = s.match(/\.home-hero \{([^}]*)\}/)!;
-    // 17회차 r1(−2·토스다움 −1): 그래픽 끝~주 버튼 빈칸 49% → 25% 이하라서 묶음을 세로 가운데로(위 빈 띠는 아래 padding-bottom 96으로 절반 이하)
-    expect(m[1]).toContain('justify-content: center');
-    expect(m[1]).toContain('padding-bottom: 0');   // 21회차 r1: 히어로 높이에서 하단 바 몫을 빼서(min-height) 아래 padding은 0
+  it('모바일 탐색 위쪽은 큰 빈칸 없이 빠른 길 한 줄과 제목부터',()=>{
+    const s=src('src/pages/index.astro');
+    expect(s).toContain('.home-side { margin-top: 0; }');
+    expect(s).toContain('display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto');
+    expect(src('src/components/FindScreen.astro')).toContain('h1 style="margin-top:0"');
   });
 });
 

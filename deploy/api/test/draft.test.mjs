@@ -1,7 +1,7 @@
 import { describe, it, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, existsSync, readdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../src/app.mjs';
@@ -11,7 +11,7 @@ import { createDraftService, ORIGINS } from '../src/draft.mjs';
 // SPEC-AI초안맛보기 §2 — 초안 경로: 금지 공고 LLM 0 · 캐시 · 속도 제한 · 위반·시한 초과는 준비 틀 신호 · CORS.
 const KEY = 'test-key-not-real-1234';
 // 뼈대 꼴 — 항목마다 쓸 것 · 넣을 근거 · 예시 문장([내 경험] 자리). 첫 항목은 맛보기 200자를 넘기도록 pad로 늘린다.
-const SK = (n, pad = '') => `- 쓸 것: 심사위원이 ${n}에서 보는 점을 한 줄로 적어요 ${pad}\n- 넣을 근거: 공고 원문 표현 한 군데와 내 자료 한 가지\n- 예시 문장: [내 경험]에서 겪은 일을 한 문장으로 풀어요`;
+const SK = (n, pad = '') => `- 쓸 것: 심사위원이 ${n}에서 보는 점을 한 줄로 적어요 ${pad}\n- 넣을 근거: ${n === '창의성' ? '기존 방식과의 차이를 정리한 비교표' : '단계별 실행 일정과 필요한 자원 목록'}\n- 예시 문장: [내 경험]에서 겪은 일을 한 문장으로 풀어요`;
 const BODY_OK = (pad = '가'.repeat(200)) => `## 창의성\n${SK('창의성', pad)}\n## 실현가능성\n${SK('실현가능성')}`;
 const ok = (text) => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) });
 
@@ -57,9 +57,38 @@ describe('초안 경로', () => {
     assert.ok(!r.text.includes(KEY));
   });
 
+  it('목차가 같아도 제출물 원문이 바뀌면 개인 초안을 갱신한다', async () => {
+    const request = { slug: 'a-1', idea: '감귤 수확 지도', full: true };
+    await svc.handle(request);
+    const updated = structuredClone(inputs);
+    updated['a-1'].l.deliverable = '시연 영상만 제출';
+    const next = createDraftService({ inputs: updated, cacheDir: dir, fetchImpl, apiKey: KEY });
+    await next.handle(request);
+    await next.handle(request);
+    assert.equal(calls.length, 2);
+    assert.match(calls[1].init.body, /시연 영상만 제출/);
+  });
+
+  for (const [kind, corrupt] of Object.entries({
+    '배점과 숫자가 같은 가짜 상금': s => [{...s[0], body: s[0].body.replace('한 줄로', '50만원을 한 줄로')}, s[1]],
+    '머리말만 바꾼 본문': s => [s[0], {...s[1], body: s[0].body.replaceAll('창의성', '실현가능성')}],
+    '중복 항목': s => [s[0], s[0]],
+    '순서 뒤바뀜': s => s.reverse(),
+    '빈 본문': s => [{...s[0], body: ''}, s[1]],
+    '잘못된 자료형': () => [null, null],
+  })) it('캐시 재검사 — ' + kind, async () => {
+    const request = { slug: 'p-1', full: true };
+    const first = await svc.handle(request);
+    const file = join(dir, 'p-1.json');
+    const cached = JSON.parse(readFileSync(file, 'utf8'));
+    cached.sections = corrupt(cached.sections);
+    writeFileSync(file, JSON.stringify(cached));
+    assert.deepEqual((await svc.handle(request)).json.sections, first.json.sections);
+    assert.equal(calls.length, 2);
+  });
+
   // 12/07 판정 4회차: 캐시는 만들 때 한 번만 검사돼 뒤에 강화된 검사(프롬프트 설명 새어 나옴)에 걸리는 옛 초안이 계속 나갔다 → 꺼낼 때 지금 검사로 다시
   it('옛 캐시가 지금 검사(draftViolations)에 걸리면 내보내지 않고 새로 만든다', async () => {
-    const { writeFileSync } = await import('node:fs');
     writeFileSync(join(dir, 'a-1.json'), JSON.stringify({ sections: [{ heading: '창의성', body: '- 쓸 것: 2031년 대상 수상 경력과 777만원 상금을 적어요\n- 예시 문장: [내 경험]' }, { heading: '실현가능성', body: '- 쓸 것: 일정' }] }));
     const r = await get('s=a-1&full=1');
     assert.equal(calls.length, 1, '옛 캐시를 버리고 LLM 1회');
@@ -69,7 +98,6 @@ describe('초안 경로', () => {
 
   // 12/08 어플 8회차 r1: 디카시 캐시가 평가항목을 고치기 전(실현 가능성) 목차 그대로 나갔다 → 캐시 목차가 지금 평가항목과 다르면 버리고 새로
   it('옛 캐시의 목차가 지금 평가항목과 다르면 내보내지 않고 새로 만든다', async () => {
-    const { writeFileSync } = await import('node:fs');
     writeFileSync(join(dir, 'a-1.json'), JSON.stringify({ sections: [{ heading: '창의성', body: SK('창의성') }, { heading: '시장성', body: SK('시장성') }] }));
     const r = await get('s=a-1&full=1');
     assert.equal(calls.length, 1, '목차가 바뀐 옛 캐시를 버리고 LLM 1회');
@@ -129,12 +157,19 @@ describe('초안 경로', () => {
   it('뼈대 꼴이 아닌 줄글·규칙 문구가 새어 나온 글·자리표시 밖 경험 단정은 준비 틀', async () => {
     for (const [text, reason] of [
       ['## 창의성\n' + '가'.repeat(260) + ' [내 경험]\n## 실현가능성\n' + '나'.repeat(120), 'bad_format'],
+      [BODY_OK().replace('단계별 실행 일정과 필요한 자원 목록', '기존 방식과의 차이를 정리한 비교표').replace('실현가능성에서 보는 점을 한 줄로 적어요 ', '실현가능성에서 보는 점을 한 줄로 적어요 ' + '가'.repeat(200)), 'repeated_sections'],
       [BODY_OK('[규칙 준수를 위해 200자 이상으로 작성된 뼈대 예시입니다]'), 'violation'],
       [BODY_OK('저는 3년간 동아리를 운영했습니다.'), 'violation'],
     ]) {
       await stop();
       await boot({ fetchImpl: async () => ok(text) });
-      assert.equal((await get('s=a-1')).json.reason, reason, text.slice(0, 40));
+      const rejection = (await get('s=a-1')).json;
+      assert.equal(rejection.reason, reason, text.slice(0, 40));
+      if (reason === 'repeated_sections') {
+        assert.equal(rejection.retryAfterMs, 60000);
+        clock.now += 49000;
+        assert.equal((await get('s=a-1')).json.retryAfterMs, 11000);
+      }
       assert.equal(readdirSync(dir).filter((f) => f === 'a-1.json').length, 0);
     }
   });

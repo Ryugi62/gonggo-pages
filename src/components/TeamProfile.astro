@@ -181,7 +181,7 @@ import TeamShared from './TeamShared.astro';
 </style>
 
 <script>
-  import { createTeamClient } from '../application/teamClient.ts';
+  import { createTeamClient, teamPathWithListing } from '../application/teamClient.ts';
   import { profileProblem, TEAM_LIMITS } from '../domain/teamForm.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -259,7 +259,7 @@ import TeamShared from './TeamShared.astro';
     if (problemOf(v)) { touched = true; tried = true; paint(); return; }
     const b = $<HTMLButtonElement>('save'); b.disabled = true; b.textContent = '저장하는 중…';
     const r = await client.saveProfile(v);
-    if (r.ok) { location.href = '/team/?saved=1'; return; }
+    if (r.ok) { location.href = teamPathWithListing('/team/?saved=1', new URLSearchParams(location.search).get('g')); return; }   // §65 고른 공고(?g=)로 돌아간다
     b.textContent = existing ? '저장하기' : '등록하기'; paint();
     toast(r.message);
   });

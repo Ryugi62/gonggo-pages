@@ -1,6 +1,10 @@
 // SPEC §60 — 앱이 원격으로 읽는 자료(app-data)·상태 파일. 순수 함수만(파일 I/O는 scripts/app-data.ts).
 import { isOpen, deadlineTimeOf } from '../domain/freshness.ts';
 import type { PublicListing } from '../domain/listing.ts';
+import { applyAiBan } from '@gonggokok/core';
+
+/** §64 앱이 읽는 공고 = 웹 화면과 같은 AI 판정 — 원문 금지 인용(kit.aiBanQuote)이 있으면 FORBIDDEN(core applyAiBan 한 곳, 웹 data.ts와 같은 함수). 12/16 실측: 빠지면 웹 상세 금지 22건이 앱에선 규정 없음 */
+export const appDataListings = <T extends { slug: string; aiUse: string }>(listings: T[], kit: Record<string, { aiBanQuote?: string | null } | undefined> | null | undefined): T[] => applyAiBan(listings, kit);
 
 export interface CatalogRow {
   slug: string;
@@ -12,6 +16,8 @@ export interface CatalogRow {
   hasEligibility: boolean; // 12/15 앱 8차 r1 — 같은 대회 여러 slug를 앱이 합칠 때 자격 인용 있는 행을 남기려고
   rolling: boolean;
   aiUse: string;
+  prize: string | null; // §64 목록 행 비교 줄(혜택)
+  target: string | null; // §64 대상 태그를 「 · 」로 — 앱 번들 목록(target)과 같은 꼴
 }
 export interface StatusDoc {
   generatedAt: string;
@@ -24,6 +30,7 @@ export interface StatusDoc {
 export const catalogRows = (listings: PublicListing[], today: string, nowHM?: string): CatalogRow[] =>
   listings.filter((l) => isOpen(l, today, nowHM)).map((l) => ({
     slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: deadlineTimeOf(l.deadlineTime), hasEligibility: !!l.eligibilityQuote, rolling: l.rolling, aiUse: l.aiUse,
+    prize: l.prize ?? null, target: l.tags.length ? l.tags.join(' · ') : null,
   }));
 
 export const detailDoc = (l: PublicListing) => ({

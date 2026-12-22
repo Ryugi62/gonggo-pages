@@ -22,10 +22,13 @@ describe('1 돌아온 사용자 지름길(미니앱 85d7eba와 같은 꼴)', () 
     expect(returningShortcut('{깨짐')).toBeNull();
     expect(returningShortcut(JSON.stringify({ situation: 'student' }))).toBeNull();
   });
-  it('첫 화면 스크립트가 이 판정으로 주 버튼·글자 링크를 바꾼다', () => {
-    const s = src('src/pages/index.astro');
-    expect(s).toContain('returningShortcut');
-    expect(s).toContain('gk_intake');
+  it('이어서 하기는 실제 저장 목록과 마지막 준비 틀을 읽고 뒤로 갈 때 갱신한다',()=>{
+    const s=src('src/pages/index.astro');
+    expect(s).toContain("continueInputOf(read(SAVED_KEY), read('gk_usage'))");
+    expect(s).toContain('continueItems(input,');
+    expect(s).toContain("addEventListener('pageshow'");
+    expect(s).toContain("addEventListener('saved-change'");
+    expect(s).toContain('if (!items.length) return clear()');
   });
 });
 
@@ -77,15 +80,19 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
 });
 
 describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => {
-  it('첫 화면만 96 가운데', () => {
-    const i = src('src/pages/index.astro');
-    expect(i).toMatch(/class="home-art"[^>]*width="96" height="96"/);
-    expect(i).toMatch(/\.home-art \{[^}]*width: 96px; height: 96px/);
+  it('안내 그림 대신 탐색 화면에 검색 입력 하나를 둔다',()=>{
+    expect(src('src/pages/index.astro')).not.toContain('home-art');
+    const find=src('src/components/FindScreen.astro');
+    expect(find.match(/type="search"/g)).toHaveLength(1);
+    expect(find).toContain('enterkeyhint="search"');
+    expect(find).toContain('autocomplete="off"');
   });
-  it('첫 화면(844)에서 허브가 보이지 않아 하단 주 버튼이 숨지 않는다 — 머리줄 아래 히어로가 한 화면을 채운다(직접 조작: 탭 시간 초과로 발견)', () => {
-    const i = src('src/pages/index.astro');
-    expect(i).toMatch(/\.home-hero \{[^}]*min-height: calc\(100dvh - 81px\);/);   // U9 ②: 히어로가 한 화면을 다 채워 허브는 844 밖
-    expect(i).not.toMatch(/100dvh - 81px - 148px/);
+  it('844px 높이의 첫 화면을 밀어내던 고정 높이와 하단 바로가기를 없앤다',()=>{
+    const i=src('src/pages/index.astro');
+    expect(i).not.toMatch(/100dvh|home-hero|bottomCta=|bottomLink=/);
+    expect(i).toContain('.home-grid { display: flex; flex-direction: column; }');
+    expect(i).toContain('.home-side { margin-top: 0; }');
+    expect(i).toContain('<FindScreen home />');
   });
   it('나머지 화면은 제목 위 왼쪽 40(구독 결정), 빈·오류 상태는 가운데 96(내 정보 포함)', () => {
     const d = src('src/components/StartSubscribeDecision.astro');
@@ -124,12 +131,13 @@ describe('5 날짜에 연도 — 마감일은 오늘을 넘겨 해가 다르면 
   });
 });
 
-describe('6 화면 글자는 「대회」, 원문 링크만 「공고 원문 보기」', () => {
-  it('흐름 화면에서 「공고」가 남은 자리는 원문 링크뿐', () => {
+describe('6 여러 유형을 다루는 탐색·상세는 공고, 준비 흐름의 기존 용어 유지', () => {
+  it('탐색과 상세에서만 승인한 공고 문안을 더 쓴다', () => {
     const files = ['StartFrame', 'StartReview', 'DetailFit', 'FindScreen', 'MeScreen', 'StartPicks'].map((n) => `src/components/${n}.astro`);
     for (const p of files) {
       const body = src(p).split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*|<!--)/.test(l)).map((l) => l.replace(/\/\*.*?\*\//g, '').replace(/\s\/\/ .*$/, '').replace(/\{\/\*.*?\*\/\}/g, '')).join('\n');
-      const bad = body.match(/[^\n]{0,20}공고(?!콕| 원문|원문)[^\n]{0,10}/g)?.filter((x) => !/원문 공고|공고콕|이 공고 (이름|준비 틀이 바로|가 바로)|이 공고가 바로/.test(x)) ?? [];   // 잠긴 화면 도착 글자는 core 앱 열기 버튼(「이 공고 준비 틀 열기」, 시험 고정)과 한 쌍 — core 쪽 글자 변경 때 같이 바꾼다
+      const approved=p.endsWith('/FindScreen.astro')?['저장한 공고만','공고를 불러오고 있어요','검색 조건에 맞는 공고예요','지난 확인 뒤 새로 보이는 공고','지금 목록엔 AI 규정이 적힌 공고가 없어요']:p.endsWith('/DetailFit.astro')?['이 공고 후보 보기','이 공고로 할 수 있어요']:[];
+      const bad = approved.reduce((s,word)=>s.replaceAll(word,''),body).match(/[^\n]{0,20}공고(?!콕| 원문|원문)[^\n]{0,10}/g)?.filter((x) => !/원문 공고|공고콕|이 공고 (이름|준비 틀이 바로|가 바로)|이 공고가 바로/.test(x)) ?? [];   // 잠긴 화면 도착 글자는 core 앱 열기 버튼(「이 공고 준비 틀 열기」, 시험 고정)과 한 쌍 — core 쪽 글자 변경 때 같이 바꾼다
       expect(bad, p).toEqual([]);
     }
     expect(src('src/pages/g/[slug].astro')).not.toMatch(/<h2 id="rel-h">비슷한 공고<\/h2>/);

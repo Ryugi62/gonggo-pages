@@ -30,8 +30,10 @@ interface Props {
   bottomLink?: { href: string; label: string };
   /** 세 문 공통 결정 A(12/08) — 「맨 위로」는 4화면 넘는 목록(찾기·저장 목록)에만. 준비·상세·맞는 대회엔 없다 */
   toTop?: boolean;
+  /** §64 PC(≥1100px)에서 본문 폭을 넓힌다 — 홈 탐색기 2단(목록 + 옆 칸). 다른 화면은 720 그대로 */
+  wide?: boolean;
 }
-const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false, wide = false } = Astro.props;
 // 세 문 통일 「빼거나 옮기는 것 1」 — 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(HEADER_ICON, 필터 화면 같은 bare·내 정보 자신 제외). 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐고 /check/ 주소는 그대로 열려 있다.
 const action = headerAction ?? (path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
 const canonical = new URL(path, origin ?? Astro.site).href;
@@ -58,12 +60,15 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#3182F6" />
   <meta name="naver-site-verification" content="b075ec90d3f456a4ecbac88671fff441169d5b8b" />
+  <link rel="stylesheet" href="/wide.css" media="(min-width:900px)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   {IS_AWS
     ? <script is:inline>window.va=function(e,o){var p=o&&o.path;if(e==='pageview'&&typeof p==='string'&&p.indexOf('/intent/')===0)try{fetch(p,{method:'GET',keepalive:true,credentials:'omit'})}catch(x){}};</script>
     : <script is:inline>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>}
   {analytics && !IS_AWS && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+  {/* §64 깨진 외부 그림 숨김 — 표식(data-broken)은 /door.js(doorScript)가 단다. hidden 토글로 다시 풀리지 않게 전역 CSS */}
+  <style is:global>img[data-broken]{display:none!important}</style>
 </head>
 <body class={`${bottomCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}${bottomLink ? ' has-link' : ''}`.trim()}>
   <header class="top">
@@ -74,7 +79,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
       {action && <nav aria-label="주요 메뉴"><a href={action.href}>{action.label}</a></nav>}
     </div>
   </header>
-  <main class="wrap">
+  <main class={wide ? 'wrap wide' : 'wrap'}>
     <slot />
   </main>
   {!bare && <footer class="foot">
@@ -94,12 +99,12 @@ const ogImage = new URL('/og.png', Astro.site).href;
     </div>
   )}
   {toTop && <button type="button" class="to-top" aria-label="맨 위로" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>}
+  {/* 16회차 r1: 뒤로 꺾쇠가 있는 하위 화면은 왼쪽 위 누를 것 = 꺾쇠 하나 — 로고는 링크가 아닌 글자로(홈으로 튀는 오터치 0) */}
   <script is:inline>
-    // 16회차 r1: 뒤로 꺾쇠가 있는 하위 화면은 왼쪽 위 누를 것 = 꺾쇠 하나 — 로고는 링크가 아닌 글자로(홈으로 튀는 오터치 0)
     (function(){var a=document.querySelector('a.brand');if(a&&document.querySelector('.bl')){var s=document.createElement('span');s.className='brand';s.innerHTML=a.innerHTML;a.replaceWith(s)}})();
   </script>
+  {/* 위로 올리는 스크롤에 나타난다. 입력 이벤트 유무로 거르지 않는다(스크립트 스크롤에도 — 12/08 4회차 r1) — 열린 직후 1초의 복원 스크롤만 뺀다(11/22 검수) */}
   <script is:inline>
-    // 위로 올리는 스크롤에 나타난다. 입력 이벤트 유무로 거르지 않는다(스크립트 스크롤에도 — 12/08 4회차 r1) — 열린 직후 1초의 복원 스크롤만 뺀다(11/22 검수)
     (function(){var b=document.querySelector('.to-top');if(!b)return;var set=function(v){if(v){var bar=document.querySelector('.cta-bar:not([hidden])');if(bar&&bar.offsetHeight){b.style.bottom=(bar.offsetHeight+16)+'px';}else{b.style.bottom='';}}b.hidden=!v;};var y0=window.scrollY,vh=window.innerHeight,u=0,t0=Date.now();['touchstart','touchmove','wheel','keydown','pointerdown'].forEach(function(n){window.addEventListener(n,function(){u=Date.now()},{passive:true})});window.addEventListener('scroll',function(){var y=window.scrollY;if(y<=vh||y>y0)set(false);else if(y<y0&&Date.now()-t0>1000)set(true);y0=y},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});set(false)})})();
   </script>
   <script is:inline>
@@ -124,6 +129,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   body:has(.cta-link) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
   a { color: var(--brand-text); }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 800px) { .wrap.wide { max-width: none; } }
   .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--bg); }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
@@ -297,11 +303,6 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .flt-head .flt-ttl { display: flex; align-items: center; gap: 0; } /* §49 AC-232 */
   .flt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: 36px; height: 44px; border-radius: 12px; color: var(--text); } /* §48 AC-223 아이콘은 본문 왼쪽 선에 */
   /* §47 AC-213 — 구독 주소 한 줄 + 주소 복사 */
-  .cal-addr { margin-top: 16px; }
-  .cal-addr label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
-  .cal-addr .addr-line { display: flex; gap: 8px; align-items: center; }
-  .cal-addr input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; }
-  .cal-addr input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
   .cal-addr .btn { flex: none; width: auto; min-height: 48px; padding: 0 16px; }
   main.wrap { min-height: calc(100vh - 57px); min-height: calc(100dvh - 57px); box-sizing: border-box; } /* §48 AC-225 꼬리말은 늘 첫 화면 아래에서 시작 */
   body:has(#picks) main.wrap { min-height: 0; }   /* 18회차 r1: 맞는 대회는 목록 바로 밑에 고지(내용이 짧을 때 최소 높이가 만든 430px 빈칸 제거) */

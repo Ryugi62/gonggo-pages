@@ -70,12 +70,18 @@ export function attachKit(pool: Listing[], kit: Record<string, unknown>): Listin
   });
 }
 
+/** 공고 상세 JSON(/app-data/g/<slug>.json)에 이미 실린 그 공고 인용만 — 전체 묶음을 받지 않는다 */
+export function kitOfDetail(doc: unknown, slug: string): Record<string, unknown> {
+  const d = doc as { slug?: unknown; raw?: { kit?: unknown } } | null;
+  return d?.slug === slug && d.raw?.kit ? { [slug]: d.raw.kit } : {};
+}
+
 /** 공개용 kit — 열린 공고 slug 중 인용이 하나라도 있는 것만 (원문에 없는 칸을 지어내지 않는다) */
 export function kitFor(kit: Record<string, KitQuotes>, openSlugs: string[]): Record<string, KitQuotes> {
   const out: Record<string, KitQuotes> = {};
   for (const s of openSlugs) {
     const k = parseKit(kit[s]);
-    if (k && (k.criteriaQuote || k.purposeQuote || k.judgesQuote || k.criteriaVerified || k.aiBanQuote)) out[s] = k;
+    if (k && (k.brief || k.criteriaQuote || k.purposeQuote || k.judgesQuote || k.criteriaVerified || k.aiBanQuote)) out[s] = k;
   }
   return out;
 }

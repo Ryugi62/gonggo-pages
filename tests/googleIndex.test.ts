@@ -32,6 +32,8 @@ describe('§53·§59 구글 색인 집중', () => {
     expect(isGoogleIndexableListing(sampleListing({ deadline: '2026-12-01', eligibilityQuote: '대학생 누구나' }), '2026-12-12')).toBe(false);
     expect(isGoogleIndexableListing(sampleListing(), '2026-12-12')).toBe(false);
     expect(isGoogleIndexableListing(sampleListing({ eligibilityQuote: '대학생 누구나' }), '2026-12-12')).toBe(true);
+    // 12/22: 사이트 선택지 낱말만 있는 자격 칸은 고유 본문이 아니다 — 매일 자격 칸을 채워도 사이트맵이 얇은 쪽으로 불어나지 않는다(12/18 사이트맵 확대 보류)
+    for (const q of ['대학생', '대학생, 직장인/일반인', '제한없음', 'Eligibility: Undergraduate, Postgraduate']) expect(isGoogleIndexableListing(sampleListing({ eligibilityQuote: q }), '2026-12-12'), q).toBe(false);
     expect(isGoogleIndexableListing(sampleListing({ prize: '총상금 1,000만원' }), '2026-12-12')).toBe(true);
     expect(isGoogleIndexableListing(sampleListing({ clauses: [{ kind: 'PRIZE', quote: '대상 300만원' }] }), '2026-12-12')).toBe(true);
     expect(isGoogleIndexableListing(sampleListing({ slug: 'in-prep' }), '2026-12-12', undefined, new Set(['in-prep']))).toBe(true);

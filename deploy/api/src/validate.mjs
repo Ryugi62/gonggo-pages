@@ -74,7 +74,15 @@ function ideaLine(v) {
 export function parseRecruit(b) {
   if (!b || typeof b !== 'object') bad('요청 형식이 맞지 않아요');
   return { needFields: fieldList(b.needFields, '필요한 분야', LIMITS.needFields), title: text(b.title, '모집 제목', { max: LIMITS.recruitTitle }), note: text(b.note, '모집 설명', { max: LIMITS.recruitNote }),
-    ideaLine: ideaLine(b.ideaLine), prefs: b.prefs === undefined ? undefined : parseMatchPrefs(b.prefs) };
+    ideaLine: ideaLine(b.ideaLine), prefs: b.prefs === undefined ? undefined : parseMatchPrefs(b.prefs), ...recruitListing(b) };
+}
+
+/** §64 모집이 가리키는 공고(선택) — 요청이 이 공고를 들고 가서 받는 사람이 어느 공고의 요청인지 본다. 없으면 null */
+function recruitListing(b) {
+  if (b.listingSlug === undefined || b.listingSlug === null || b.listingSlug === '') return { listingSlug: null, listingName: null };
+  if (typeof b.listingSlug !== 'string' || !/^[A-Za-z0-9_-]{1,160}$/.test(b.listingSlug)) bad('공고 주소가 맞지 않아요');
+  const name = text(b.listingName, '공고 이름', { max: 200 });
+  return { listingSlug: b.listingSlug, listingName: name || null };
 }
 
 export function parseRequest(b) {

@@ -43,6 +43,12 @@ describe('AC-220 데이터 정합', () => {
     expect(refineCategory('공모전', '건강한겨레 어린이 기자단 모집')).toBe('대외활동');
     expect(refineCategory('공모전', '[EVENT] 별바다부산 유튜브 구독 이벤트')).toBe('대외활동');
     expect(refineCategory('공모전', '음주 기회비용 계산기 결과 인증 이벤트')).toBe('대외활동');
+    // 12/22: 「○○ 모집」은 내는 작품·대회가 아니면 공모전이 아니다
+    expect(refineCategory('공모전', '제12기 고용·산재보험 바로알리미 모집')).toBe('대외활동');
+    expect(refineCategory('공모전', '제5기 공정병역 국민모니터단 모집')).toBe('대외활동');
+    expect(refineCategory('공모전', '2027 한수원 아인슈타인클래스 18기 멘토 모집')).toBe('대외활동');
+    expect(refineCategory('공모전', '[티앤씨재단] 2027년 공감인재 장학생 모집')).toBe('장학');
+    expect(refineCategory('공모전', '대학생 연극 배우 오디션 모집')).toBe('공모전');
     expect(refineCategory('공모전', '2026 제주 국가유산 탐험 후기 공모전')).toBe('공모전');
     expect(refineCategory('공모전', '2026 귀뚜라미 AI 숏폼 영상 챌린지 | 온라인 참여 이벤트')).toBe('공모전');
     expect(refineCategory('공모전', '2026년 멘토링 수기공모전')).toBe('공모전');
@@ -120,4 +126,11 @@ describe('AC-233 주최 정리', () => {
     expect(cleanOrganizer('(주)오픈놀')).toBe('(주)오픈놀');
     expect(cleanOrganizer(null)).toBeNull();
   });
+});
+
+it('권역별 마지막 신청일을 적용하고 같은 URL의 새 회차나 다른 행은 보존한다',()=>{
+  const l={name:'AI 창작대회',category:'공모전' as const,slug:'ai-2b1852be',url:'https://aichallenge4all.or.kr/competitions/ai-creative',deadline:'2026-12-31'};
+  expect(refineListing(l).deadline).toBe('2026-08-09');
+  expect(refineListing({...l,deadline:'2027-12-31'}).deadline).toBe('2027-12-31');
+  expect(refineListing({...l,url:'https://example.org'}).deadline).toBe(l.deadline);
 });

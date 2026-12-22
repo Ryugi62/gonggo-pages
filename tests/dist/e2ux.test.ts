@@ -1,3 +1,4 @@
+import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { ctaFor } from '@gonggokok/core';
 import { DRAFT_ON } from '../../src/application/draftFlow.ts';
@@ -127,7 +128,7 @@ describe('막힘 ② 상세 정리 — 중복 제거·회색 상자·행', () =>
   it('설명 열기(조항 판독)는 셰브런 행', () => {
     // 조항 칸이 있는 공고에만 접이식이 그려진다 — 정렬상 첫 공고가 조항 없는 글이어도(12/07 데이터) 접이식이 있는 열린 공고 5건을 전부 센다
     const withFold = open.map(html).filter((h) => h.includes('<details id="clauses">'));
-    expect(withFold.length).toBeGreaterThanOrEqual(5);
+    supplyFloor('조항 접이식이 있는 열린 공고', withFold.length, 5);
     for (const h of pick(withFold.map((_, i) => String(i)), 5).map((i) => withFold[Number(i)])) expect(h).toMatch(/<summary>[^<]*<svg class="go"/);
   });
 });

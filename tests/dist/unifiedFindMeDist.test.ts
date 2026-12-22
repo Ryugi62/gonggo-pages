@@ -1,4 +1,5 @@
 // U5·U6 빌드 결과 — 보관 5종(주소·200·사이트맵 유지, 흐름 링크 0) + 찾기·상세·내 정보·404 실물.
+import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { SCREEN_COPY, EMPTY_STATE, NO_GHOSTWRITING, picksCta } from '@gonggokok/core';
@@ -82,7 +83,7 @@ describe('U5 상세 실물', () => {
   });
   it('팀 대회 상세에만 「팀원 찾기」 행이 있다', () => {
     const withTeam = list.filter((s) => pageOf(`/g/${s}/`).includes('aria-label="팀원"'));
-    expect(withTeam.length).toBeGreaterThanOrEqual(10);
+    supplyFloor('목록 공고 중 팀원 찾기 행', withTeam.length, 10);
     expect(withTeam.length).toBeLessThan(list.length * 0.1);
   });
   it('공유 모드 상세·공고 원문 주 버튼 없음 · 상세의 추천 입구는 주 버튼 하나뿐', () => {

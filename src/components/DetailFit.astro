@@ -3,8 +3,8 @@
 // 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
 import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
-interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; tagLinks?: { name: string; href: string }[] }
-const { line, rows, sourceUrl, slug, data, closed = false, tagLinks = [] } = Astro.props;
+interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tagLinks?: { name: string; href: string }[] }
+const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tagLinks = [] } = Astro.props;
 const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: 자격 값이 태그 목록 그대로면 값 안에서 링크로(아래 칩 없음 → 「누구나」 한 번)
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
@@ -13,7 +13,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
     {rows.map((r) => {
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
       const links = r.label === DETAIL_ROW_LABELS.eligibility && tagLinks.length > 0 && r.value === tagJoined;
-      return <li class="irow"><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn ${badgeClassOfDday(dd[2]!)}`.trim()}>{dd[2]}</span></> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
+      return <li class="irow"><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span></> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
     })}
   </ul>
   {!closed && (
@@ -128,4 +128,42 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
     });
     window.addEventListener('pageshow', paint);
   }
+
+  // §65 공고를 고른 다음의 부가 기능 「이 공고로 할 수 있어요」 — 정적 HTML 0바이트(상세 ≤40KB, 가장 큰 상세가 이미 한도 30B 앞)라 이미 받는 이 스크립트가 같은 판정으로 그린다.
+  // 팀원 = isTeamContest(기존 팀 대회 규칙) · 초안/요건 검토 = core draftGate. 마감 상세(저장 단추 없음)는 그리지 않는다.
+  import { actionRows, boardRow, teamHref } from '../application/listingActions.ts';
+  import { isTeamContest } from '../application/findFlow.ts';
+  import { draftGate } from '../application/draftEditor.ts';
+  import { buildPrepFrame } from '../application/startFlow.ts';
+  (() => {
+    try {
+      if (!document.getElementById('save-btn')) return;
+      const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
+      if (!l) return;
+      const today = kstToday();
+      const teamRow = document.querySelector<HTMLAnchorElement>('section[aria-label="팀원"] a.row');   // 팀 대회 상세의 정적 「팀원 찾기」 행(바이트 그대로) — 주소만 이 공고로 모집(?g=)
+      if (teamRow) {
+        teamRow.href = teamHref(l.slug);
+        const label=teamRow.querySelector('b');
+        if(label)label.textContent='이 공고 후보 보기';
+      }
+      const rows = actionRows({ slug: l.slug, deadline:l.deadline, team: !teamRow && isTeamContest(l as never), gate: draftGate(l, buildPrepFrame(l, today)) });
+      const sec = document.createElement('section'); sec.setAttribute('aria-labelledby', 'acts-h'); sec.className = 'acts';
+      const h = document.createElement('h2'); h.id = 'acts-h'; h.textContent = '이 공고로 할 수 있어요';
+      const box = document.createElement('div'); box.className = 'rows';
+      for (const r of [boardRow(l.slug),...rows]) {
+        const a = document.createElement('a'); a.className = 'row'; a.dataset.act = r.kind;
+        a.href = r.href;
+        if(r.kind==='board')a.dataset.boardRow='';
+        if (r.kind==='ics') a.download = l.slug+'.ics';
+        const rt = document.createElement('span'); rt.className = 'rt'; const b = document.createElement('b'); b.textContent = r.label; const sp = document.createElement('span'); sp.textContent = r.sub; rt.append(b, sp);
+        const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('width', '20'); chev.setAttribute('height', '20'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('aria-hidden', 'true'); chev.setAttribute('class', 'chev');
+        const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', 'M9 5l7 7-7 7'); pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', 'currentColor'); pth.setAttribute('stroke-width', '2'); chev.append(pth);
+        a.append(rt, chev); box.append(a);
+      }
+      sec.append(h, box);
+      const anchor = document.querySelector('section[aria-labelledby="rel-h"]') ?? document.querySelector('details.more-door');
+      anchor?.parentNode?.insertBefore(sec, anchor);
+    } catch { /* 부가 기능은 덤 — 상세 본문은 그대로 */ }
+  })();
 </script>

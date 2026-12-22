@@ -3,7 +3,9 @@
 // 로그인·개인 저장 없음: 저장하는 건 공고별 초안 캐시(slug 키)뿐.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { draftPrompt, parseDraft, draftViolations, draftPreview, draftGate } from '../vendor/aiDraft.ts';
+import { DRAFT_REPEAT_PREFIX, draftPrompt, parseDraft, draftViolations, draftPreview, draftGate } from '../vendor/aiDraft.ts';
+import { ideaDraftPrompt, draftIdeaProblem } from '../vendor/ideaDraft.ts';
+import { createHash } from 'node:crypto';
 
 /** 허용 Origin — 앱인토스 미니앱(공식 server-api.md: 실서비스 https://<appName>.apps.tossmini.com, SDK cli: .web / .private-web 꼴도 함께) + 웹 입구 정식 주소. appName은 miniApp.ts 가안 gonggokok. */
 export const ORIGINS = [
@@ -21,6 +23,8 @@ export const ORIGINS = [
  */
 export const MODEL_CHAIN = ['gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash'];
 export const DEFAULT_MODEL = MODEL_CHAIN[0];
+/** 생각을 끄는 설정 — 3.5 이상·latest는 thinkingBudget 0을 400으로 거절하고 thinkingLevel만 받는다, 3.8은 minimal도 거절해 low(2026-12-22 실측). 400은 사슬을 멈추므로 모델마다 맞는 꼴로 보낸다. */
+export const thinkingFor = (m) => (/3\.8/.test(m) ? { thinkingLevel: 'low' } : /3\.[5-9]|latest/.test(m) ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 });
 /** 모델 하나를 기다리는 최대 — 응답이 없는 모델이 사슬 전체 시간을 먹지 않게 */
 export const ATTEMPT_MS = 8_000;
 /** 한도·과부하로 막힌 모델을 건너뛰는 시간(404는 하루) */
@@ -46,14 +50,17 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
   const skipUntil = new Map();  // 모델 → 이 시각까지 건너뜀
   const hits = new Map();       // ip → [시각…] (최근 1분)
   const inflight = new Map();   // slug → Promise<{ok, sections}|{fail}>
+  const failedDraft = (reason, remaining) => reason === 'repeated_sections'
+    ? fallback(reason, 200, { retryAfterMs: Math.max(0, Math.ceil(remaining)) })
+    : fallback(reason);
   const failedAt = new Map();   // slug → { at, reason }
   const day = { key: '', n: 0 };
 
   const cacheFile = (slug) => join(cacheDir, `${slug}.json`);
   const readCache = (slug) => { try { return JSON.parse(readFileSync(cacheFile(slug), 'utf8')); } catch { return null; } };
-  const writeCache = (slug, sections, usedModel) => {
+  const writeCache = (slug, sections, usedModel, inputHash) => {
     const tmp = `${cacheFile(slug)}.tmp`;
-    writeFileSync(tmp, JSON.stringify({ sections, model: usedModel, at: now() }));
+    writeFileSync(tmp, JSON.stringify({ sections, model: usedModel, inputHash, at: now() }));
     renameSync(tmp, cacheFile(slug));
   };
 
@@ -84,7 +91,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
         fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 2000, thinkingConfig: { thinkingBudget: 0 } } }),
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 2000, thinkingConfig: thinkingFor(m) } }),
           signal: ctl.signal,
         }),
         new Promise((_, rej) => ctl.signal.addEventListener('abort', () => rej(new Error('timeout')))),
@@ -117,9 +124,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
   }
 
   /** 생성 1회 — 검사 통과분만 캐시. 반환: { sections } | { fail: reason } */
-  async function generate(slug, e) {
-    const frame = { criteria: e.criteria, purpose: e.purpose, source: e.source };
-    const prompt = draftPrompt(e.l, frame);
+  async function generate(key, e, frame, prompt, inputHash) {
     if (!prompt) return { fail: 'no_criteria' };
     // 형식 불합격·위반이면 사슬의 다음 모델로 딱 1회만 다시(공고당 응답 받는 호출 최대 2회) —
     // 12/07 실측: 3.1-flash-lite 한 모델로는 표본 3개가 한 번에 안 통과(violation·bad_format이 확률로 섞임). 2회가 상한인 이유는 비용·시한: 공고 1건 약 0.001달러×2, 두 번째 호출이 waitMs(4.5초)를 넘으면 뒤에서 캐시를 채운다.
@@ -131,8 +136,12 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
       tried.push(got.model);
       const parsed = parseDraft(got.text, frame);
       if (!parsed.ok) { fail = 'bad_format'; continue; }
-      if (draftViolations(parsed, e.l).length) { fail = 'violation'; continue; }
-      writeCache(slug, parsed.sections, got.model);
+      const issues = draftViolations(parsed, e.l);
+      if (issues.length) {
+        fail = issues.some(issue => issue.startsWith(DRAFT_REPEAT_PREFIX)) ? 'repeated_sections' : 'violation';
+        continue;
+      }
+      writeCache(key, parsed.sections, got.model, inputHash);
       return { sections: parsed.sections, model: got.model };
     }
     return { fail };
@@ -140,33 +149,45 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
 
   const okBody = (slug, sections, full, usedModel) => ({ status: 200, json: { ok: true, slug, preview: draftPreview({ sections }), headings: sections.map((s) => s.heading), ...(usedModel ? { model: usedModel } : {}), ...(full ? { sections } : {}) } });
 
-  async function handle({ slug, ip = 'unknown', full = false }) {
+  async function handle({ slug, ip = 'unknown', full = false, idea: rawIdea = '', crawler = false }) {
     if (typeof slug !== 'string' || !/^[a-z0-9-]{1,60}$/.test(slug)) return fallback('unknown_slug', slug === undefined || slug === '' ? 400 : 404);
+    // §65 지원자 아이디어(선택) — 검사(300자·연락처·링크 0) 실패면 LLM 0으로 400. 캐시 키 = 공고 + 아이디어 해시(공통 초안 캐시와 섞이지 않는다)
+    const idea = typeof rawIdea === 'string' ? rawIdea.trim() : '';
+    if (idea && draftIdeaProblem(idea)) return fallback('bad_idea', 400, { error: { code: 'bad_idea', message: draftIdeaProblem(idea) } });
+    const key = idea ? `${slug}~${createHash('sha256').update(idea).digest('hex').slice(0, 12)}` : slug;
     if (rateLimited(ip)) return fallback('rate_limited', 429, { error: { code: 'rate_limited', message: '잠시 뒤에 다시 해 주세요' } });
     const e = inputs[slug];
     if (!e) return fallback('unknown_slug', 404);
     // 금지 → ai_forbidden · 평가항목 없음 → no_criteria · 급부 지원(장려금·대출·수수료 환급) → not_writing — 판정은 core 한 곳(draftGate)
     const gate = draftGate(e.l, { criteria: e.criteria ?? [], source: e.source });
     if (gate) return fallback(gate);
-    const cached = readCache(slug);
-    // 캐시도 꺼낼 때 지금 검사로 다시 — 만든 뒤 강화된 검사(4회차 판정: 프롬프트 설명 새어 나옴)에 걸리는 옛 초안은 버리고 새로 만든다
-    // 목차도 지금 평가항목과 같아야 한다 — 평가항목 규칙을 고치기 전 캐시(12/08 디카시에 「실현 가능성」)가 계속 나가지 않게
-    const sameHeads = (secs) => { const want = new Set((e.criteria ?? []).map((c) => c.name)); return secs.length === want.size && secs.every((s) => want.has(s.heading)); };
-    if (cached?.sections?.length && sameHeads(cached.sections) && !draftViolations(cached, e.l).length) return okBody(slug, cached.sections, full, cached.model);
-    const f = failedAt.get(slug);
-    if (f && now() - f.at < failCooldownMs) return fallback(f.reason);
+    const frame = { criteria: e.criteria, purpose: e.purpose, source: e.source };
+    const prompt = idea ? ideaDraftPrompt(e.l, frame, idea) : draftPrompt(e.l, frame); // §65 아이디어가 있으면 원문 제출물 + 아이디어 칸(core ideaDraftPrompt), 없으면 옛 프롬프트 그대로
+    // 공고 수정·작성 규칙 변경 시 이전 초안은 재사용하지 않는다. 원문과 아이디어는 해시로만 대조한다.
+    const inputHash = createHash('sha256').update(JSON.stringify([e, prompt])).digest('hex');
+    const cached = readCache(key);
+    if (cached?.inputHash === inputHash && Array.isArray(cached.sections) &&
+        cached.sections.every(s => typeof s?.heading === 'string' && typeof s.body === 'string')) {
+      // 새 응답과 같은 검사로 원문 순서, 누락, 중복과 본문 형식을 모두 확인한다.
+      const parsed = parseDraft(cached.sections.map(s => `## ${s.heading}\n${s.body}`).join('\n'), frame);
+      if (parsed.ok && !draftViolations(parsed, e.l).length) return okBody(slug, parsed.sections, full, cached.model);
+    }
+    // 크롤러는 저장된 초안까지만 — 새로 만들면 Gemini와 T3 크레딧이 나간다(12/22 초안 요청의 78%가 봇)
+    if (crawler) return fallback('crawler');
+    const f = failedAt.get(key);
+    if (f && now() - f.at < failCooldownMs) return failedDraft(f.reason, failCooldownMs - (now() - f.at));
     if (!apiKey) return fallback('llm_error');
-    let job = inflight.get(slug);
+    let job = inflight.get(key);
     if (!job) {
       if (!takeDaily()) return fallback('daily_cap');
-      job = generate(slug, e).then((r) => { if (r.fail) failedAt.set(slug, { at: now(), reason: r.fail }); return r; }).finally(() => inflight.delete(slug));
-      inflight.set(slug, job);
+      job = generate(key, e, frame, prompt, inputHash).then((r) => { if (r.fail) failedAt.set(key, { at: now(), reason: r.fail }); return r; }).finally(() => inflight.delete(key));
+      inflight.set(key, job);
     }
     let timer;
     const late = new Promise((r) => { timer = setTimeout(() => r({ fail: 'warming' }), waitMs); });
     const r = await Promise.race([job, late]);
     clearTimeout(timer);
-    return r.sections ? okBody(slug, r.sections, full, r.model) : fallback(r.fail);
+    return r.sections ? okBody(slug, r.sections, full, r.model) : failedDraft(r.fail, failCooldownMs);
   }
 
   return { handle, cached: (slug) => existsSync(cacheFile(slug)) };

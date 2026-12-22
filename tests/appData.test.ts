@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { catalogRows, detailDoc, statusDoc, newOpenSlugs, kstIso, mergeNewSlugs } from '../src/application/appData.ts';
 import type { PublicListing } from '../src/domain/listing.ts';
 
@@ -19,7 +20,7 @@ describe('AC-60-3 앱 자료', () => {
   it('목록은 열린 공고만, 앱 CatalogRow 꼴 키만', () => {
     const rows = catalogRows(listings, TODAY);
     expect(rows.map((r) => r.slug)).toEqual(['open-1', 'rolling-1']);
-    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'hasEligibility', 'name', 'organizer', 'rolling', 'slug']); // 12/15 앱 5차 r2 — 오늘 08:59 마감이 앱 목록에 「오늘 마감」으로 남음 → 마감 시각(KST)을 목록 행에도
+    expect(Object.keys(rows[0]).sort()).toEqual(['aiUse', 'category', 'deadline', 'deadlineTime', 'hasEligibility', 'name', 'organizer', 'prize', 'rolling', 'slug', 'target']); // §64 목록 행 비교 줄 — 혜택(prize)·대상(target 「대학생 · 청년」, 없으면 null) // 12/15 앱 5차 r2 — 오늘 08:59 마감이 앱 목록에 「오늘 마감」으로 남음 → 마감 시각(KST)을 목록 행에도
   });
   it('상세는 열린 공고의 정해진 키만(내부 키 없음)', () => {
     const d = detailDoc(listings[0]);
@@ -56,5 +57,18 @@ describe('detailDoc raw — 앱이 새 공고의 준비 틀 후보를 같은 함
     const d = detailDoc(l) as { raw?: { slug: string; tags: string[] } };
     expect(d.raw?.slug).toBe('s1');
     expect(d.raw?.tags).toEqual(['대학생']);
+  });
+});
+
+describe('§64 AI 금지 유실 0 — app-data도 웹 화면과 같은 원문 금지(core applyAiBan) 반영', () => {
+  it('kit에 금지 인용이 있는 공고는 목록·상세 JSON 모두 FORBIDDEN(12/16 실측: 웹 상세 금지 22건이 app-data엔 규정 없음)', async () => {
+    const { appDataListings } = await import('../src/application/appData.ts');
+    const l = { ...base, slug: 'ban-1', aiUse: 'UNSTATED' } as never;
+    const out = appDataListings([l], { 'ban-1': { aiBanQuote: 'AI 생성물 제출 불가' } });
+    expect(out[0]!.aiUse).toBe('FORBIDDEN');
+    expect(appDataListings([l], null)[0]!.aiUse).toBe('UNSTATED');
+  });
+  it('app-data 스크립트가 appDataListings를 거친다', () => {
+    expect(readFileSync('scripts/app-data.ts', 'utf8')).toMatch(/appDataListings\(/);
   });
 });

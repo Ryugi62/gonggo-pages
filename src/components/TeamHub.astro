@@ -25,6 +25,7 @@ import TeamShared from './TeamShared.astro';
   <section id="need" class="tm-step" hidden>
     <img class="tm-hero" src="https://static.toss.im/3d-emojis/u1F91D.png" alt="" width="48" height="48" />
     <h1>어떤 팀원이 필요해요?</h1>
+    <p class="tm-listing" id="need-listing" hidden></p>
     <p class="sub">필요한 분야를 골라요. 최대 {TEAM_LIMITS.needFields}개까지 고를 수 있어요.</p>
     <div class="tm-opts" id="need-opts" role="group" aria-label="필요한 분야">
       {TEAM_FIELDS.map((f) => <label class="tm-opt"><span class="tm-ot"><b>{f}</b><span>{FIELD_SUB[f]}</span></span><input type="checkbox" name="need" value={f} /></label>)}
@@ -202,6 +203,7 @@ import TeamShared from './TeamShared.astro';
   .tm-main:disabled { opacity: .6; cursor: default; }
   .tm-more { margin-top: 24px; border-top: 1px solid var(--line); }
   .tm-inbox-row { margin: 16px 0 0; }
+  .tm-listing { display: block; margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--brand-text); text-decoration: none; }   /* §64 요청 카드의 공고 줄 */
   .tm-inbox-row[hidden] { display: none; }
   .tm-hint { margin: 16px 0 0; color: var(--sub); text-align: center; }
   .tm-hint[hidden] { display: none; }
@@ -218,9 +220,11 @@ import TeamShared from './TeamShared.astro';
 </style>
 
 <script>
-  import { createTeamClient, type TeamClient } from '../application/teamClient.ts';
+  import { seenRequests, markRequestsSeen, createTeamClient, type TeamClient } from '../application/teamClient.ts';
   import { requestStateOnCard, stateLabel } from '../domain/teamForm.ts';
   import { teamCardText, pickListingSlug } from '../application/teamCard.ts';
+  import { fullCatalog } from '../application/savedFlow.ts';
+  import { mountTeamBoard, requestListingLink, needsNewRecruit, teamPathWithListing } from '../application/teamClient.ts';
   import { decodePool, kstToday } from '../application/startFlow.ts';
   import { renderTeamRoster, listedRequests, showRequestSection, boardTeamSizes } from '../application/teamRoster.ts';
 
@@ -257,7 +261,7 @@ import TeamShared from './TeamShared.astro';
   // 분야별 대표 그림(토스 3D 이모지) — 글자만 있는 카드에 얼굴을 준다(검수 r19)
   const FIELD_EMOJI: Record<string, string> = { 기획: '1F9E0', 디자인: '1F3A8', 개발: '1F4BB', 영상: '1F3AC', 마케팅: '1F4E3', 발표: '1F3A4', 데이터: '1F4CA', 글쓰기: '1F4DD' };
   /** 사람 카드 1장 — 후보·받은 요청·보낸 요청이 같은 틀 */
-  function personCard(p: any, extra: { state?: string; why?: string[]; message?: string; idea?: string; chat?: string }) {
+  function personCard(p: any, extra: { state?: string; why?: string[]; message?: string; idea?: string; chat?: string; listing?: { text: string; href: string } | null }) {
     const li = $<HTMLTemplateElement>('person-tpl').content.firstElementChild!.cloneNode(true) as HTMLElement;
     const q = <T extends HTMLElement>(s: string) => li.querySelector(s) as T;
     q('.tm-nick').textContent = p.nickname;
@@ -275,6 +279,7 @@ import TeamShared from './TeamShared.astro';
     q('.tm-bio').textContent = p.bio ?? '';
     if (extra.idea) { const i = q('.tm-idea'); i.textContent = `아이디어 · ${extra.idea}`; i.hidden = false; }
     if (extra.message) { const m = q('.tm-msg'); m.textContent = extra.message; m.hidden = false; }
+    if (extra.listing) { const a = document.createElement('a'); a.className = 'tm-listing'; a.href = extra.listing.href; a.textContent = extra.listing.text; q('.tm-msg').before(a); }   // §64 어느 공고의 요청인지(누르면 그 공고 상세)
     const why = q('.tm-why');
     const whys = (extra.why ?? []).filter((w) => !/^(필요 분야 일치|자기기재 수상)/.test(w));   // 칩·수상 줄과 같은 말은 빼고 남는 이유만(검수 r16)
     if (whys.length) { const l = document.createElement('li'); l.textContent = whys.join(' · '); why.append(l); }
@@ -325,9 +330,9 @@ import TeamShared from './TeamShared.astro';
     $('in-sk').hidden = true;
     if (!i.ok || !o.ok) { toast((!i.ok ? i : (o as any)).message); return; }
     // 배지 = 내가 답할 받은 요청 + 아직 못 본 「상대가 수락」 보낸 요청(요청한 쪽도 수락을 알아채게, 검수 r15)
-    const seen: string[] = (() => { try { return JSON.parse(localStorage.getItem('gk_team_seen') ?? '[]'); } catch { return []; } })();
+    const seen = seenRequests();
     const acceptedOut = o.data.requests.filter((x) => x.state === 'accepted').map((x) => x.id);
-    if (location.hash === '#reqs') { try { localStorage.setItem('gk_team_seen', JSON.stringify(acceptedOut)); } catch {} }
+    if (location.hash === '#reqs') markRequestsSeen(acceptedOut);
     const pending = i.data.requests.filter((x) => x.state === 'pending').length + (location.hash === '#reqs' ? 0 : acceptedOut.filter((id) => !seen.includes(id)).length);
     const cnt = $('req-count'); cnt.textContent = String(pending); cnt.hidden = !pending;
     // 우리 팀 묶음(12/17 친구 셋) — 공고별로 수락된 사람을 한 팀으로, 모이는 방 = 모집자 오픈채팅. 팀으로 옮긴 요청은 아래 목록에서 뺀다(검수 r1~r3)
@@ -339,7 +344,7 @@ import TeamShared from './TeamShared.astro';
     for (const r of [...i.data.requests, ...o.data.requests]) if (r.state === 'accepted') accepted.set(r.peer.id, { nickname: r.peer.nickname, fields: r.peer.fields, idea: r.ideaLine ?? '' });
     const inbox = $('inbox'); inbox.replaceChildren();
     for (const r of inRows) {
-      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `상대가 찾는 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, idea: r.ideaLine, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
+      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'in'), message: `상대가 찾는 분야 · ${r.needFields.join('·')}${r.recruitTitle ? ` — ${r.recruitTitle}` : ''}`, idea: r.ideaLine, chat: r.state === 'accepted' ? r.peer.chatUrl : undefined, listing: requestListingLink(r) });
       const yes = q<HTMLButtonElement>('.tm-main'), no = q<HTMLButtonElement>('.tm-sub');
       if (r.state === 'pending') {
         yes.textContent = '수락하기'; no.textContent = '거절하기'; no.hidden = false;
@@ -354,7 +359,7 @@ import TeamShared from './TeamShared.astro';
     inbox.hidden = !inRows.length; $('in-empty').hidden = !!inRows.length || !inShow; $('in-h').hidden = !inShow;
     const outbox = $('outbox'); outbox.replaceChildren();
     for (const r of outRows) {
-      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'out'), chat: r.state === 'accepted' ? r.peer.chatUrl : undefined });
+      const { li, q } = personCard(r.peer, { state: stateLabel(r.state, 'out'), chat: r.state === 'accepted' ? r.peer.chatUrl : undefined, listing: requestListingLink(r) });
       const ob = q<HTMLButtonElement>('.tm-main');
       if (r.state === 'pending') { ob.textContent = '요청 취소'; ob.onclick = async () => { ob.disabled = true; const s = await client.cancel(r.id); if (s.ok) { toast('요청을 취소했어요'); loadReqs(); } else { ob.disabled = false; toast(s.message); } }; }
       else ob.hidden = true;
@@ -444,10 +449,18 @@ import TeamShared from './TeamShared.astro';
     $('need-hint').hidden = on.length > 0;   // 꺼진 이유를 한 줄로(검수 gk13b·gk13c)
   }
   needBoxes().forEach((b) => b.addEventListener('change', () => { if (needBoxes().filter((x) => x.checked).length > LIMIT) b.checked = false; paintNeed(); }));
+  /** §64 이 모집이 가리키는 공고 — 주소 ?g= · 마지막으로 본 팀 대회 · 연 준비 틀 순(teamCard.pickListingSlug 한 곳), 이름은 공개 상세 JSON. 못 읽으면 null(모집은 그대로 저장) */
+  const currentSlug = (): string | null => pickListingSlug(location.search, (() => { try { return localStorage.getItem('gk_team_g'); } catch { return null; } })(), (() => { try { return JSON.parse(localStorage.getItem('gk_usage') ?? '{}').framesOpened ?? []; } catch { return []; } })());
+  async function listingForRecruit(): Promise<{ slug: string; name: string } | null> {
+    const slug = currentSlug();
+    if (!slug) return null;
+    // 이름을 못 읽어도 공고(slug)는 싣는다 — 빠지면 needsNewRecruit가 같은 공고를 계속 「다른 공고」로 봐 분야 단계에 갇힌다
+    try { const r = await fetch(`/app-data/g/${encodeURIComponent(slug)}.json`); if (!r.ok) return { slug, name: slug }; const j = await r.json() as { name?: string }; return { slug, name: typeof j.name === 'string' ? j.name : slug }; } catch { return { slug, name: slug }; }
+  }
   async function saveNeed() {
     const fields = needBoxes().filter((b) => b.checked).map((b) => b.value);
     const b = $<HTMLButtonElement>('cta'); b.disabled = true; b.textContent = '저장하는 중…';
-    const r = await client.saveRecruit(fields, '', $<HTMLInputElement>('idea').value.trim());
+    const r = await client.saveRecruit(fields, '', $<HTMLInputElement>('idea').value.trim(), await listingForRecruit());   // §64 공고 상세에서 온 모집이면 그 공고를 싣는다
     if (!r.ok) { b.disabled = false; b.textContent = '후보 보기'; toast(r.message); return; }
     recruit = r.data.recruit;
     // 지금 기록(분야 고르기)을 #need로 바꿔 두고 후보(/team/)를 쌓는다 — 후보에서 뒤로 1번이면 분야로 온다(검수 r14). 첫 진입 주소는 건드리지 않는다.
@@ -478,7 +491,8 @@ import TeamShared from './TeamShared.astro';
   function route() {
     if (!hasProfile) return;
     window.scrollTo(0, 0);
-    if (location.hash !== '#reqs' && (!recruit || location.hash === '#need')) {
+    if (location.hash !== '#reqs' && (location.hash === '#need' || needsNewRecruit(recruit, currentSlug()))) {   // §65 다른 공고(?g=)로 왔으면 이전 공고 모집으로 후보·요청을 내지 않고 이 공고로 다시 저장
+      void listingForRecruit().then((x) => { const el = $('need-listing'); el.hidden = !x; el.textContent = x ? `공고 · ${x.name}` : ''; });
       needBoxes().forEach((b) => { b.checked = !!recruit?.needFields.includes(b.value); });
       $<HTMLInputElement>('idea').value = recruit?.ideaLine ?? '';
       show('need'); paintNeed();
@@ -497,14 +511,63 @@ import TeamShared from './TeamShared.astro';
     if (!p.ok) return fail(p.message, start);
     if (!p.data) {
       hasProfile = false; show('no-profile');
-      cta('프로필 만들고 시작하기', () => { location.href = '/team/me/'; });
+      cta('프로필 만들고 시작하기', () => { location.href = teamPathWithListing('/team/me/', currentSlug()); });   // 고른 공고(?g=)를 프로필 화면에 들고 간다
       return;
     }
     const r = await client.myRecruit();
     if (!r.ok) return fail(r.message, start);
     hasProfile = true; recruit = r.data;
-    if (new URLSearchParams(location.search).get('saved')) { history.replaceState({}, '', location.pathname + location.hash); toast('프로필을 저장했어요'); }   // 저장 결과를 알린다(검수 gk9b)
+    if (new URLSearchParams(location.search).get('saved')) { history.replaceState({}, '', teamPathWithListing(location.pathname, new URLSearchParams(location.search).get('g')) + location.hash); toast('프로필을 저장했어요'); }   // §65 ?g= 는 남긴다   // 저장 결과를 알린다(검수 gk9b)
     route();
   }
-  start();
+  if (new URLSearchParams(location.search).get('board') === '1') {
+    const root=$('team');
+    root.replaceChildren();
+    mountTeamBoard(root,{
+      client, today:kstToday(), scope:new URLSearchParams(location.search).get('g'), allHref:'/team/?board=1',
+      catalog:fullCatalog, listings:async()=>{ const r=await fetch('/app-data/explore.json',{signal:AbortSignal.timeout?.(8000)}); if(!r.ok) throw Error('목록');return r.json(); },
+      candidates:s=>'/team/?g='+encodeURIComponent(s),
+      inbox:s=>'/team/?g='+encodeURIComponent(s)+'#reqs',
+      detail:l=>'/g/'+encodeURIComponent(l.slug)+'/',
+    });
+  } else start();
 </script>
+<style is:global>
+.join-board { max-width: 680px; margin: 0 auto; padding-bottom: 60px; color: inherit; }
+.join-board [hidden] { display: none !important; } /* ds-allow: important — 한 단계만 노출 */
+.join-board header, .join-board .roles, .join-board .modes { display:flex; align-items:center; gap:8px; margin: 12px 0; }
+.join-board header { position:static; justify-content:space-between; padding:0; background:none; height:auto; border:0; }
+.join-board h1, .join-board h2 { margin:0; padding:0; line-height:1.4; text-align:left; }
+.join-board .modes { flex-wrap:wrap; gap:4px; }
+.join-board .modes button { padding-inline:6px; font-size:14px; flex:1 0 auto; }
+.join-board [data-scope-title] { color:inherit; line-height:1.45; font-size:18px; overflow-wrap:anywhere; }
+.join-board [data-context] .roles { justify-content:space-between; flex-wrap:wrap; margin:0; font-size:14px; }
+.join-board h1 { font-size:24px; }
+.join-board h2 { font-size:19px; }
+.join-board p { margin:12px 0; color:var(--muted); font-size:15px; line-height:1.5; }
+.join-board a { display:inline-flex; align-items:center; min-height:44px; color:var(--brand-text); text-decoration:none; font-weight:600; }
+.join-board button { border:0; min-height:44px; padding:8px 12px; border-radius:12px; font:inherit; font-weight:600; color:inherit; font-size:15px; background:var(--card); cursor:pointer; }
+.join-board button.primary, .join-board [aria-pressed="true"] { color:white; background:var(--btn); }
+.join-board input:not([type=checkbox]), .join-board select { box-sizing:border-box; padding:10px 12px; background:transparent; border:1px solid var(--line); min-height:48px; border-radius:12px; width:100%; min-width:0; color:inherit; font:inherit; font-size:16px; }
+.join-board select {
+  -webkit-appearance:none;
+  appearance:none;
+  min-height:48px;
+  padding-right:30px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-size:5px 5px;
+  background-repeat:no-repeat;
+  background-position:right 17px center,right 12px center;
+}
+.join-board input[type=checkbox] { width:20px; height:20px; margin-right:8px; vertical-align:middle; }
+.join-board label { display:block; min-height:44px; margin:16px 0; line-height:1.6; }
+.join-board .roles label { margin:0; min-width:0; flex:1; }
+.join-board article { padding:12px 0; border-top:1px solid var(--line); }
+.join-board article a:first-child { display:flex; font-size:18px; line-height:1.45; color:inherit; margin:0 0 6px; overflow-wrap:anywhere; }
+.join-board article strong { color:var(--brand-text); font-size:15px; }
+.join-board article button { margin-left:8px; }
+.join-board article button:first-of-type { margin-left:0; }
+.join-board article a + button:first-of-type { margin-inline-start:12px; }
+.join-board [data-notice] { background:var(--card); padding:12px; border-radius:12px; }
+.join-board [data-notice]:empty { display:none; }
+</style>

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildPrepFrame, NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, type Listing } from '@gonggokok/core';
-import { frameBoard, attachKit, kitFor, NO_GHOSTWRITING_BAR, shownText, mergedChecks, scorecardNotice } from '../src/application/frameBoard.ts';
+import { frameBoard, attachKit, kitFor, NO_GHOSTWRITING_BAR, shownText, mergedChecks, scorecardNotice, kitOfDetail } from '../src/application/frameBoard.ts';
 
 // SPEC §52 빈칸 1 — 채점표가 준비 틀의 주인공(평가항목 인용 → 주최가 왜 여나 → 심사위원 → 채점표로 점검)
 const L = (o: Partial<Listing> = {}): Listing => ({
@@ -224,4 +224,12 @@ describe('5회차 — 틀 화면 순서·심사위원 원문', () => {
     expect(at('id="more-d"')).toBeGreaterThan(at('id="crit"'));
   });
   it('못 나눈 심사위원은 「원문 그대로」+원문 링크', () => { expect(s).toContain('원문에서 심사위원 보기'); });
+});
+
+describe('kitOfDetail — 그 공고 상세 JSON의 인용만', () => {
+  const kit = { criteriaQuote: '창의성 50점', source: 'https://a.kr' };
+  it('slug가 같고 인용이 있을 때만 붙일 꼴을 준다', () => {
+    expect(kitOfDetail({ slug: 'a', raw: { kit } }, 'a')).toEqual({ a: kit });
+    for (const bad of [null, {}, { slug: 'b', raw: { kit } }, { slug: 'a' }, { slug: 'a', raw: {} }]) expect(kitOfDetail(bad, 'a')).toEqual({});
+  });
 });

@@ -199,3 +199,10 @@ describe('화면 소스 — 글자는 core, 가격 숫자 0, 주 버튼 하나',
   });
   it('첫 화면→초안 누름은 core 상수 ≤6', () => expect(TAPS_TO_PREP).toBeLessThanOrEqual(6));
 });
+
+it('반복된 초안의 남은 대기시간만 전달하고 잘못된 시한을 제한한다', async () => {
+  const request = (retryAfterMs: unknown) => loadDraft('a-1', true, fakeFetch({ fallback:'frame', reason:'repeated_sections', retryAfterMs }));
+  expect(await request(11000)).toEqual({kind:'fallback',reason:'repeated_sections',retryAfterMs:11000});
+  expect(await request(900000)).toMatchObject({retryAfterMs:60000});
+  expect(await request('0')).not.toHaveProperty('retryAfterMs');
+});

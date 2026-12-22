@@ -11,8 +11,8 @@ export function scrubTitle(raw: string): ScrubbedTitle {
   if (HIDDEN_HEAD.test(t)) return { name: t, drop: true, reason: 'hidden' };
   if (DUP_HEAD.test(t)) return { name: t.replace(DUP_HEAD, '').trim(), drop: true, reason: 'duplicate' };
   const m = t.match(MEMO_HEAD);
-  // 메모는 한글이 들어 있고 공백이 낀다(「지혜 //」). 「A//B」·URL은 메모가 아니다.
-  if (!m || !/[가-힣]/.test(m[0]) || !/\s/.test(m[0].replace(/^\s+/, '')) ) return { name: t, drop: false, reason: null };
+  // 메모는 한글이 들어 있거나 소문자 담당자 약자이고(「gjw //」, 12/22) 공백이 낀다(「지혜 //」). 「A//B」·URL은 메모가 아니다.
+  if (!m || !(/[가-힣]/.test(m[0]) || /^[a-z]{2,8}\s+\/\//.test(m[0])) || !/\s/.test(m[0].replace(/^\s+/, '')) ) return { name: t, drop: false, reason: null };
   const rest = t.slice(m[0].length).trim();
   return { name: rest.length >= 2 ? rest : t, drop: rest.length < 2, reason: null };
 }

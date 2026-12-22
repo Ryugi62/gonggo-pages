@@ -13,25 +13,30 @@ describe('U1 웹이 core 새 글자 키를 본다(file: 의존)', () => {
   });
 });
 
-describe('U2 첫 화면 = 제목 + 주 버튼 + 글자 링크 + 머리줄 「내 정보」', () => {
+describe('§64 탐색 첫 화면 · 머리줄 내 정보', () => {
   const home = read('src/pages/index.astro');
-  it('글자는 core에서 import — 문 코드에 손으로 쓰지 않는다(확인 숫자 ①)', () => {
-    expect(home).toContain('homeTitle(');
-    expect(home).toContain('SCREEN_COPY.home');
-    expect(home).toContain('HEADER_ICON');
-    for (const s of [SCREEN_COPY.home.cta!, SCREEN_COPY.home.link!, homeTitle().split('\n')[0], HEADER_ICON.label]) expect(home, s).not.toContain(s);
+  it('제목과 검색 글자는 core에서 받고 머리줄은 내 정보로 연결한다',()=>{
+    const find=read('src/components/FindScreen.astro');
+    expect(find).toContain('HOME_SHELF_COPY.exploreTitle');
+    expect(find).toContain('HOME_SHELF_COPY.search');
+    expect(home).toContain("headerAction={{ href: '/me/', label: HEADER_ICON.label }}");
+    expect(home).toContain('HOME_SHELF_COPY.quickTitle');
+    expect(home).toContain('HOME_SHELF_COPY.continueTitle');
   });
-  it('하단 고정 주 버튼 → /start/, 글자 링크 → /find/', () => {
-    expect(home).toMatch(/bottomCta=\{\{ href: '\/start\/'/);
-    expect(home).toMatch(/bottomLink=\{\{ href: '\/find\/'/);
+  it('검색 목록 한 개와 바로가기 세 개 · 하단 고정 버튼으로 가리지 않는다',()=>{
+    expect(home).not.toMatch(/bottomCta=|bottomLink=/);
+    expect(home.match(/<FindScreen home/g)).toHaveLength(1);
+    const nav=home.split('<nav class="home-quick"')[1].split('</nav>')[0];
+    expect(nav.match(/href="[^"]+"/g)).toEqual(['href="/me/"','href="/week/"','href="/team/?board=1"']);
+    expect(nav).toContain('aria-controls="due-box"');
   });
-  it('옛 목록·분류·태그·주별·포트폴리오·토스 링크는 첫 화면 높이 밖의 허브 구역(접힘 아님)에 있고, 팀원 찾기는 팀 대회 상세로 옮겼다', () => {
-    expect(home).not.toContain('id="soon-h"');
-    expect(home).not.toContain('<ListingList');
-    expect(home).toContain('class="home-more"');
-    expect(home).not.toContain('<details');
-    for (const k of ['categories', 'tags', '/week/', '/portfolio/']) expect(home, k).toContain(k);
-    expect(home).not.toContain('/team/');
+  it('탐색 목록 아래 분류·태그·주별·포트폴리오 링크를 보존한다',()=>{
+    const find=read('src/components/FindScreen.astro');
+    const foot=find.slice(find.indexOf('<section class="find-more"'));
+    expect(find.indexOf('id="list-wrap"')).toBeLessThan(find.indexOf('<section class="find-more"'));
+    for(const key of ['categories.map','tags.map','/week/','/rolling/'])expect(foot).toContain(key);
+    expect(home).toContain('/portfolio/');expect(home).toContain('<TossMiniappLink');
+    expect(home).not.toMatch(/<details|<ListingList|id="soon-h"/);
   });
   it('/find/가 있고 옛 목록(마감 임박)을 보인다 · 사이트맵에 들어 있다', () => {
     expect(existsSync('src/pages/find/index.astro')).toBe(true);
@@ -74,10 +79,13 @@ describe('walk 12/07 — 앞에 슬래시가 겹친 주소(//start/)로 들어�
   it('질문 화면은 pathname 앞 슬래시를 하나로 줄여 pushState 한다', () => {
     expect(read('src/components/StartConditions.astro')).toMatch(/location\.pathname\.replace\(\/\^\\\/\{2,\}\/, '\/'\)/);
   });
-  it('주 버튼이 허브 행을 덮어 못 누르지 않는다 — 허브 구역이 화면에 들어오면 하단 고정 바를 접는다(스크롤 위치 셈 — 22회차 r1: 음수 margin 0)', () => {
-    const h = read('src/pages/index.astro');
-    expect(h).toContain('getBoundingClientRect');
-    expect(h).toMatch(/b\.hidden=r\.top<innerHeight-300&&r\.bottom>0/);
-    expect(h).not.toContain('<details');
+  it('고정 주 버튼 없이 PC 빠른 길과 목록이 서로 다른 열을 사용한다',()=>{
+    const h=read('src/pages/index.astro');
+    expect(h).not.toMatch(/bottomCta|position: fixed|<details/);
+    expect(h).toContain('grid-template-columns: minmax(180px, 16fr) minmax(0, 46fr) minmax(0, 38fr)');
+    expect(h).toContain('.home-side { position: sticky');
+    expect(h).toContain('id="listing-preview"');
+    expect(h).toContain('.home-main { min-width: 0; }');
+    expect(h).toContain('body:has(.home-grid) .wrap { max-width: none;');
   });
 });

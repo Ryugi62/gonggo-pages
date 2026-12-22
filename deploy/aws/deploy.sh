@@ -58,3 +58,11 @@ fi
 docker exec edge-caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 echo "배포 완료"
 REMOTE_EOF
+
+# 화면 통과 표시 — 매일 공급(daily.yml)은 이 표시 뒤 화면이 안 바뀌었을 때만 배포한다. 손으로 옮기다 빠뜨려 12/15에 멈춰 있었다(12/22).
+if [ -n "$(git status --porcelain -- src public astro.config.mjs)" ]; then
+  echo "⚠ 저장 안 된 화면 변경으로 배포했어요 — 커밋·푸시하기 전까지 아침 공급은 배포를 건너뜁니다"
+else
+  PASSED="ux-passed-$(TZ=Asia/Seoul date +%Y%m%d-%H%M)"
+  git tag "$PASSED" && git push -q origin "refs/tags/$PASSED" && echo "화면 통과 표시 $PASSED"
+fi

@@ -20,6 +20,7 @@ const clean = (q: string | null): string | null => {
   return s && !findForbidden(s).length ? s : null;
 };
 
+import { extractBrief } from './brief-originals.ts';
 const out: Record<string, KitQuotes> = {};
 let read = 0;
 for (const l of open) {
@@ -33,7 +34,9 @@ for (const l of open) {
   const banRaw = aiBanQuote(ruleText(raw));
   const ban = banRaw && !findForbidden(banRaw).length ? banRaw : null;
   const q: KitQuotes = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url, ...(ban ? { aiBanQuote: ban } : {}) };
-  if (q.criteriaQuote || q.purposeQuote || q.judgesQuote || ban) out[l.slug] = q;
+  const brief = !ban && l.aiUse !== 'FORBIDDEN' && !q.purposeQuote && extractBrief(l, raw);
+  if (brief) q.brief = brief;
+  if (q.brief || q.criteriaQuote || q.purposeQuote || q.judgesQuote || ban) out[l.slug] = q;
 }
 // 같은 대회가 여러 사이트에 올라와 원문마다 금지 문장 유무가 다르다(문익환 희곡: 씽굿 있음·링커리어 없음, 링커리어 쪽이 추천 1순위로 초안이 나감) — 같은 대회 열쇠로 형제에게도
 const banByKey = new Map<string, string>();

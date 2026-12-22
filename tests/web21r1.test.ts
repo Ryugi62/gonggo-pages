@@ -35,11 +35,12 @@ describe('2 준비 A 끝 「맞는 대회로 돌아가기 ›」 한 행', () =>
 });
 
 describe('3 첫 화면 아래 단서', () => {
-  it('히어로 높이가 머리줄 아래 한 화면을 채워 분류 묶음은 844 밖에서 시작한다(U9 ②, 옛 −250 비침은 걷음)', () => {
-    const h = src('src/pages/index.astro');
-    const rule = h.split('\n').find((l) => /^\s*\.home-hero \{/.test(l)) ?? '';
-    expect(rule).toMatch(/min-height: calc\(100dvh - 81px\)/);
-    expect(rule).toContain('justify-content: center');
+  it('첫 화면에 비어 있는 안내 구역을 두지 않고 목록과 분류를 잇는다',()=>{
+    const h=src('src/pages/index.astro');
+    expect(h).not.toMatch(/100dvh|home-hero|home-art/);
+    const f=src('src/components/FindScreen.astro');
+    expect(f).toContain('id="list-wrap"');
+    expect(f.indexOf('id="list-wrap"')).toBeLessThan(f.indexOf('id="cat-h"'));
   });
 });
 

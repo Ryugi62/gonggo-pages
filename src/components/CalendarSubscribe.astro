@@ -32,3 +32,10 @@ const url = feedUrl(feed);
     b.addEventListener('click',function(){try{navigator.clipboard.writeText(f.value).then(function(){done(true)},function(){done(false)})}catch(x){done(false)}})});
   document.querySelectorAll('[data-cal-addr]').forEach(function(f){f.addEventListener('focus',function(){f.select()})});
 </script>
+<style is:global>
+  .cal-addr { margin-top: 16px; }
+  .cal-addr label { display: block; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
+  .cal-addr .addr-line { display: flex; gap: 8px; align-items: center; }
+  .cal-addr input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; }
+  .cal-addr input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
+</style>

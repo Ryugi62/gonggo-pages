@@ -24,7 +24,7 @@ describe('AC-99 상세 = 읽는 법 한 줄 진입, 4칸은 /read/', () => {
       expect(n, l.slug).toBe(hasCard(l.category, l.name) && !shut ? 1 : 0);
       expect(existsSync(`dist/g/${l.slug}/read/index.html`), l.slug).toBe(hasCard(l.category, l.name));
     }
-  });
+  }, 60_000);
   it('읽는 법 화면: #read-card 1개·4축·4행·noindex·유형 이름 제목', () => {
     for (const l of live.filter((x) => hasCard(x.category, x.name))) {
       const h = readPage(l.slug);
@@ -38,7 +38,7 @@ describe('AC-99 상세 = 읽는 법 한 줄 진입, 4칸은 /read/', () => {
       expect(h, l.slug).not.toContain('이 공고에 맞춘');
       expect(h, l.slug).not.toContain('마감 전날');
     }
-  });
+  }, 60_000); // 열린 공고 2천여 건의 읽는 법 화면을 한 번에 읽는다 — 기본 5초로는 모자란다
   it('이 공고 사실이 읽는 법 맨 위에 있다(주최·마감) — 「이 공고」라는 약속을 지킨다', () => {
     const l = live.find((x) => hasCard(x.category, x.name) && x.organizer && !(x as any).deadline?.startsWith?.('2026-0'))!;
     const h = readPage(l.slug);
@@ -58,7 +58,7 @@ describe('AC-100·106 토스 앱 링크 — 앱에 있는 공고는 딥링크, �
       expect(a[0]).toContain('ping="/intent/app-card"');
       expect(a[0], l.slug).not.toContain('data-intoss'); // SPEC §33: 공고별 딥링크 끔
     }
-  });
+  }, 60_000);
   it('읽는 법 화면의 하단 고정 CTA가 토스 앱 링크 1개', () => {
     const l = live.find((x) => hasCard(x.category, x.name) && (x as any).deadline >= buildDay())!;
     const h = readPage(l.slug);

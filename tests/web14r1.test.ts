@@ -30,10 +30,11 @@ describe('2 돌아온 사용자 첫 화면 보조 문장 = home.returnSub', () =
     expect(returnSubFor(ANS)).toBe(SCREEN_COPY.home.returnSub);
     expect(returnSubFor(null)).toBeNull();
   });
-  it('첫 화면 스크립트가 .home-sub를 바꾼다', () => {
-    const idx = src('src/pages/index.astro');
-    expect(idx).toContain('returnSubFor');
-    expect(idx).toMatch(/\.home-sub/);
+  it('재방문 시 실제 작업 종류에 맞춰 저마다 다른 보조 문장을 붙인다',()=>{
+    const idx=src('src/pages/index.astro');
+    expect(idx).toContain("it.kind === 'frame' ? HOME_SHELF_COPY.frameSub : HOME_SHELF_COPY.savedSub");
+    expect(idx).toContain('continueHrefOf(it)');
+    expect(idx).toContain('more.hidden = savedN <= savedShown');
   });
 });
 

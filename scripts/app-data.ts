@@ -1,20 +1,45 @@
 // 빌드 후처리 — SPEC §60 AC-60-3. dist/app-data/catalog.json · g/<slug>.json · dist/status.json (앱이 원격으로 읽는 자료).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readListings } from '../src/adapters/listingWriter.ts';
-import { catalogRows, detailDoc, statusDoc } from '../src/application/appData.ts';
+import { catalogRows, detailDoc, statusDoc, appDataListings } from '../src/application/appData.ts';
+import { kitFor } from '../src/application/frameBoard.ts';
+import { findForbidden } from '../src/domain/privacy.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
 
 const today = buildDay();
 const nowHM = buildTime();
-const { listings } = readListings(LISTINGS_PATH);
+const kit = existsSync('data/kit.json') ? JSON.parse(readFileSync('data/kit.json', 'utf8')) : null;
+const listings = appDataListings(readListings(LISTINGS_PATH).listings, kit); // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
 const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });
 writeFileSync('dist/app-data/catalog.json', JSON.stringify(rows));
 writeFileSync('dist/app-data/404.json', JSON.stringify({ error: 'not_found' })); // nginx error_page — 없는 공고 404에도 CORS(12/15 앱 검수)
 const bySlug = new Map(listings.map((l) => [l.slug, l]));
-for (const r of rows) writeFileSync(`dist/app-data/g/${r.slug}.json`, JSON.stringify(detailDoc(bySlug.get(r.slug)!)));
+// 앱 상세도 웹에서 공개한 인용·심사 항목만 사용한다. 목록의 무료 필드는 그대로 둔다.
+const prep=existsSync("data/prep.json") ? JSON.parse(readFileSync("data/prep.json","utf8")) : {};
+const quotes=kitFor(kit??{},rows.map(r=>r.slug));
+if(findForbidden(JSON.stringify(quotes)).length)throw Error('공개 인용에 금지된 정보가 있습니다');
+for (const r of rows) {
+  const detail=detailDoc(bySlug.get(r.slug)!);
+  const {judging,deliverable}=prep[r.slug]??{};
+  const requirements={...(judging?{judging}:{}),...(deliverable?{deliverable}:{})};
+  if(findForbidden(JSON.stringify(requirements)).length)throw Error('공개 요건을 확인하세요');
+  const doc={...detail,raw:{...detail.raw,...requirements,...(quotes[r.slug]?{kit:quotes[r.slug]}:{})}};
+  writeFileSync(`dist/app-data/g/${r.slug}.json`,JSON.stringify(doc));
+}
+
+// 웹이 중복과 종료 공고를 거른 공개 순서를 그대로 제공한다. 이전 앱의 catalog 계약은 유지한다.
+const homePool = JSON.parse(readFileSync('dist/start/pool.json', 'utf8')) as unknown[][];
+const catalog = new Map(rows.map(row => [row.slug, row]));
+const explore = homePool.flatMap(row => {
+  const item = catalog.get(String(row[0]));
+  if (!item) return []; // 빌드 도중 접수 시각이 지났을 수 있다.
+  const tags = Array.isArray(row[15]) ? row[15] : [];
+  return [{ ...item, target: tags.join(' · ') || null }];
+});
+writeFileSync('dist/app-data/explore.json', JSON.stringify(explore));
 
 const NEW = process.env.NEW_SLUGS_PATH ?? '.cache/new-slugs.json';
 const REPORT = process.env.COLLECT_REPORT ?? '.cache/collect-report.json';

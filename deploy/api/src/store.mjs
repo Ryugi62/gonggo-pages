@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-const empty = () => ({ profiles: {}, recruits: {}, requests: {}, blocks: [], reports: [], daily: {} });
+const empty = () => ({ profiles: {}, posts: {}, recruits: {}, requests: {}, blocks: [], reports: [], daily: {} });
 
 export function createStore(path) {
   let db = empty();

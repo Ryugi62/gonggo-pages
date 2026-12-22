@@ -1,3 +1,4 @@
+import { POOL_GZIP_MAX, POOL_RAW_MAX, supplyCap } from '../_supplyFloor.ts';
 import { gzipSync } from 'node:zlib';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -57,5 +58,5 @@ describe('§50 AC-243·244 문·사이트맵·재료', () => {
     expect(x).toContain('/start/</loc>');
     expect(x).not.toContain('/start/picks/');
   });
-  it('pool.json 전송(gzip) 200KB 이하·원본 800KB 이하(§55: 12/04 데이터 증가)', () => { const b = readFileSync('dist/start/pool.json'); expect(gzipSync(b).byteLength).toBeLessThan(200_000); expect(b.length).toBeLessThan(800_000); });
+  it('pool.json 전송(gzip)·원본 크기 — 단위 시험과 같은 기준', () => { const b = readFileSync('dist/start/pool.json'); supplyCap('추천 자료 전송 크기', gzipSync(b).byteLength, POOL_GZIP_MAX); supplyCap('추천 자료 원본 크기', b.length, POOL_RAW_MAX); });
 });

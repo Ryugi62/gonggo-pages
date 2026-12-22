@@ -27,8 +27,9 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
     expect(subscribeTitle(false)).toBe(buildScreenCopy(false).subscribe.title);
     expect(subscribeTitle(true)).toBe(SCREEN_COPY.subscribe.title); // 12/08 core DRAFT_READY 켜짐(1535d65) — 실서비스 글자 = 켜짐 꼴
   });
-  it('첫 화면·추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
-    expect(src('src/pages/index.astro')).toContain('homeTitle(DRAFT_ON)');
+  it('홈은 탐색부터 열고 추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
+    expect(src('src/pages/index.astro')).toContain('<FindScreen home />');
+    expect(src('src/pages/index.astro')).not.toMatch(/homeTitle|DRAFT_ON/);
     expect(src('src/components/StartPicks.astro')).toContain('ctaLabelForCard(free');
     expect(src('src/pages/g/[slug].astro')).toContain('ctaFor(l.aiUse, DRAFT_ON)');
   });
