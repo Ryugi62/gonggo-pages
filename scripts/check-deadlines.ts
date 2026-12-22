@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { exportPublicListings } from '../src/application/exportPublicListings.ts';
-import { deadlineTargets } from '../src/application/deadlineFix.ts';
+import { deadlineTargets, saysMidnight } from '../src/application/deadlineFix.ts';
 import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
@@ -90,8 +90,8 @@ await Promise.all([...bySite].map(async ([host, list]) => {
     const hit = yearSlip(l.deadline!, text, { today, posted: postedDate(l.url, html) }) ?? wevityTerm(l.url, l.deadline!, text) ?? unstopRegnEnd(l.url, l.deadline!, html);
     if (!hit) {
       const read = host === 'unstop.com' ? null : termTime(l.deadline!, text); // 접수 기간 줄의 시각
-      const t = read && read.time !== l.deadlineTime && (!l.deadlineTime || ['00:00', '23:59'].includes(l.deadlineTime)) ? read : null; // 모음 사이트는 시각을 모르면 23:59로 적는다
-      if (t && known.get(l.url)?.time !== t.time) { console.log(`마감 시각 ${l.deadline} ${t.time} · ${l.name} · 「${t.quote}」`); appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: l.deadline, deadline: l.deadline, quote: t.quote, checkedAt: today, time: t.time })}\n`); }
+      const t = read && (read.time === '23:59' ? saysMidnight(read.quote) : read.time !== l.deadlineTime) && (!l.deadlineTime || ['00:00', '23:59'].includes(l.deadlineTime)) ? read : null; // 모음 사이트는 시각을 모르면 23:59로 적는다
+      if (t && (known.get(l.url)?.time !== t.time || (t.time === '23:59' && !saysMidnight(known.get(l.url)!.quote)))) { console.log(`마감 시각 ${l.deadline} ${t.time} · ${l.name} · 「${t.quote}」`); appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: l.deadline, deadline: l.deadline, quote: t.quote, checkedAt: today, time: t.time })}\n`); }
       continue;
     }
     s.slip++;

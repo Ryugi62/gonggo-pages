@@ -16,6 +16,20 @@ export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<s
   });
 }
 
+/** 모음 사이트는 시각을 모르면 23:59로 적는다(12/23: 글은 18:00인데 칸은 23:59) — 공고 글에 자정이라고 적힌 근거가 없으면 날짜만 싣는다 */
+const FILLS = /^https?:\/\/(?:[^/]+\.)?(?:thinkcontest|linkareer|wevity|contestkorea|all-con|allforyoung|superookie|thinkyou|campuspick)\./;
+const CELL = /\d{4}-\d{2}-\d{2} \d{2}:\d{2}\s*~\s*\d{4}-\d{2}-\d{2} \d{2}:\d{2}/g;
+const MIDNIGHT = /23\s*:\s*59|24\s*:\s*00|11\s*:\s*59|2[34]\s*시|오후\s*11\s*시|자정/;
+export const saysMidnight = (quote: string): boolean => MIDNIGHT.test(quote.replace(CELL, ' '));
+export function dropFilledTime(listings: PublicListing[], fixes: ReadonlyMap<string, DeadlineFix>): PublicListing[] {
+  return listings.map((l) => {
+    if (l.deadlineTime !== '23:59' || !l.deadline || !FILLS.test(l.url)) return l;
+    const f = fixes.get(l.url);
+    if ((f?.deadline === l.deadline && saysMidnight(f.quote)) || quoteDeadlineTime(l.eligibilityQuote, l.deadline) === '23:59') return l;
+    return { ...l, deadlineTime: null };
+  });
+}
+
 /** 연도를 한 해 뒤로 잘못 적은 공고는 마감이 멀다 — farDays보다 먼 열린 공고만, 새 공고 먼저. seen = 최근에 대조한 주소 */
 export function deadlineTargets(fresh: PublicListing[], published: PublicListing[], today: string, farDays: number, seen: ReadonlySet<string>): PublicListing[] {
   const from = new Date(Date.parse(`${today}T00:00:00Z`) + farDays * 86_400_000).toISOString().slice(0, 10);

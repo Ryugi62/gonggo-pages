@@ -6,7 +6,7 @@ import { exportPublicListings } from '../src/application/exportPublicListings.ts
 import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { writeListings, readListings } from '../src/adapters/listingWriter.ts';
 import { publishedDates } from '../src/application/publishedDates.ts';
-import { applyDeadlineFix, dropForeignTitle } from '../src/application/deadlineFix.ts';
+import { applyDeadlineFix, dropFilledTime, dropForeignTitle } from '../src/application/deadlineFix.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { applyFill } from '../src/application/applyFill.ts';
 import { mergeListings } from '../src/application/mergeListings.ts';
@@ -29,7 +29,7 @@ const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listin
 const fixes = readDeadlineFixes('data/deadline-fix.jsonl');
 const TAKEDOWN = 'data/takedown.json';
 const takedown = existsSync(TAKEDOWN) ? JSON.parse(readFileSync(TAKEDOWN, 'utf8')) : [];
-const listings = mergeListings(applyDeadlineFix(applyFill(dropForeignTitle(prev), fill), fixes), applyDeadlineFix(applyFill(dropForeignTitle(fresh), fill), fixes), takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing);
+const listings = dropFilledTime(mergeListings(applyDeadlineFix(applyFill(dropForeignTitle(prev), fill), fixes), applyDeadlineFix(applyFill(dropForeignTitle(fresh), fill), fixes), takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing), fixes);
 // SPEC §38 — 전 정리 기준일의 날짜 주소(/digest/ 등)를 잃지 않게 기억한다(MERGE=0이어도)
 const DATES = 'data/digest-dates.json';
 const kept: string[] = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : [];
