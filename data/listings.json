@@ -92716,7 +92716,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128326",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "마을기업 지정요건을 갖추고 지정 유형 및 회차별 의무교육을 이수한 공고일 기준 도내 소재 법인",
    "tags": [
     "창업자"
    ],
@@ -92849,7 +92849,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128329",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "5인 이상의 지역주민이 포함된(전체 회원의 70% 이상) 법인기업",
    "tags": [
     "창업자"
    ],
@@ -92929,7 +92929,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128322",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "관할 군ㆍ구 내 소재하고 있는 사업장을 기반으로 마을기업 설립을 희망하는 법인 또는 단체",
    "tags": [
     "창업자"
    ],
@@ -94885,7 +94885,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128319",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "착한가격메뉴가 대덕구 평균가격 이하인 관내 개인서비스 업소(외식업, 이ㆍ미용업, 세탁업 등)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -94895,13 +94895,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "착한가격메뉴가 대덕구 평균가격 이하인 관내 개인서비스 업소(외식업, 이ㆍ미용업, 세탁업 등)",
-     "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128319"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -94915,7 +94909,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128327",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "울산 이차전지 관련 중소ㆍ중견기업",
    "tags": [
     "창업자"
    ],
@@ -95363,13 +95357,13 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128224",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "19 ~ 39세 청년창업가 공고일 기준(1986. 12. 2. ~ 2007. 12. 1.)",
    "tags": [
     "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -95812,6 +95806,30 @@
    "rolling": false,
    "url": "https://www.allforyoung.com/posts/91668",
    "organizer": "하비코 챌린지 휘핑크림",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-704c51f0",
+   "name": "호서대학교 서울창업보육센터 신규입주모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180022",
+   "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -96679,7 +96697,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128206",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "충청북도 내 본사 또는 사업장(공장)을 소재한 제조기업",
    "tags": [
     "창업자"
    ],
@@ -99259,6 +99277,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-b82ccc6e",
+   "name": "[서울시립대학교 캠퍼스타운] 2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180017",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-9bad5bbe",
    "name": "[자뎅] 2026 까페모리 대학생 말차 숏폼 영상 공모전",
    "category": "공모전",
@@ -101812,7 +101858,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128320",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "예비, 1회차, 2회차, 3회차 마을기업",
    "tags": [
     "창업자"
    ],
@@ -102297,14 +102343,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128285",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "주관연구개발기관 :「국가연구개발혁신법」제2조 제3호의3 사목의 기관 중 본사가 국내에 소재한 기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -102396,7 +102446,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128231",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "해외시장 진출을 희망하는 국내 수산식품 수출업체(대기업 제외)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -102472,14 +102522,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128333",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "2026년 이후 방영된 드라마 콘텐츠(’26년 포함), ‘25~’26년 KCA 해외진출형 지원사업 드라마 분야 선정 사업자(비드라마, K-DOCS, 공익형 분야 제외)",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -104049,7 +104103,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128330",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "2027 튀르키에 이스탄불 자동차부품 전시회에 참가를 원하는 기업",
    "tags": [
     "창업자"
    ],
@@ -105898,14 +105952,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128313",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "22.9kV 전용선로를 통해 접속 중이거나 접속을 희망하는 사업자",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -106798,7 +106856,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128025",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "친환경 농업인 등",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -106822,7 +106880,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128169",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "「농업경영체육성법」제4조제1항제1호에 따라 농업경영정보를 등록한 농업인 및 농업법인",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -107725,7 +107783,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128226",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "울산광역시에 본사, 연구소 또는 공장이 소재한 자동차 산업 분야 중소ㆍ중견 부품기업",
    "tags": [
     "창업자"
    ],
@@ -107994,7 +108052,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128267",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "농업경영정보를 등록한 농업경영체",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -110444,7 +110502,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128211",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "기술력은 보유하고 있으나 제조기반이 부족한 국내 제약ㆍ바이오 기업",
    "tags": [
     "창업자"
    ],
@@ -111092,7 +111150,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128137",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "친환경ㆍ에너지 분야 신산업 기술 기반 창업기업",
    "tags": [
     "창업자"
    ],
@@ -112120,7 +112178,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128331",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "중소기업기본법 제2조 및 시행령 제3조에 따른 중소기업",
    "tags": [
     "창업자"
    ],
@@ -112230,14 +112288,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128212",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "화장품, 생활 소비재 국내기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -121774,6 +121836,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "cau-ai-b4afff64",
+   "name": "[참가자 모집] CAU AI 창업 해커톤",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/372944",
+   "organizer": "(주)스타트런",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "9-2-ae69cdff",
    "name": "[커리어샌드박스] 뷰티마케터 나인 9일 챌린지 2기: 실제 뷰티 브랜드 소재를 직접 제작해 광고까지, 숫자는 포트폴리오에 쏙!",
    "category": "공모전",
@@ -125655,7 +125744,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128312",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "부천소재 금형분야 중소기업(본사 또는 공장)",
    "tags": [
     "창업자"
    ],
@@ -125669,13 +125758,7 @@
     ],
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "부천소재 금형분야 중소기업(본사 또는 공장)",
-     "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128312"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -125745,7 +125828,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128284",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "전북특별자치도내 중소ㆍ중견 농ㆍ식품 제조기업 중 스마트공장 구축이 필요한 제조기업(KSIC 코드 C10(식료품제조업), C11(음료제조업))",
    "tags": [
     "창업자"
    ],
@@ -126009,14 +126092,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128085",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "국내 중소ㆍ중견기업 중 스마트공장 구축이 필요한 제조기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -126117,14 +126204,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128296",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "국가연구개발혁신법 시행령 제19조제1항제1호부터 제4호까지(이하 \"영 제19조제1항제1호부터 제4호\")에 해당하는 기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -130207,6 +130298,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "12-f769e46b",
+   "name": "블랙야크청년셰르파 12기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113799",
+   "organizer": "사회복지법인블랙야크강태선나눔재단",
+   "prize": null,
+   "eligibilityQuote": "대학생, 대학원생, 일반인, 기업",
+   "tags": [
+    "대학생",
+    "청년",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ymca-15-ddc6512a",
    "name": "서울YMCA 대학생 자원지도자 15기 모집",
    "category": "대외활동",
@@ -133441,7 +133560,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128286",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "농기자재 수출(예정) 업체",
    "tags": [
     "창업자"
    ],
@@ -136229,6 +136348,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "100-216-1-17-374a3b9b",
+   "name": "[링글] 100인 인플루언서 육성 프로젝트 | 수업권 최대 216만 원 + 광고비 전액 지원 (~1/17)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113798",
+   "organizer": "링글",
+   "prize": null,
+   "eligibilityQuote": "대학생, 대학원생, 일반인, 기업",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-89dd6f89",
    "name": "[메타툰] 여성향 단편 노블코믹스 작화 모집 공모전",
    "category": "공모전",
@@ -136673,6 +136819,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "10-db3c13fc",
+   "name": "한국심장재단 대학생기자단 10기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113800",
+   "organizer": "한국심장재단",
+   "prize": null,
+   "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": true,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "brainbyte-cohort-2-challenge-08ccf6e0",
    "name": "BrainByte Cohort 2 Challenge",
    "category": "공모전",
@@ -136942,7 +137114,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128440",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "[Track1 (지역SW서비스사업화지원 사업)] 도내 강소디지털기업 및 초기스타트업 기업",
    "tags": [
     "창업자"
    ],
@@ -137662,7 +137834,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128399",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "농업인, 농업인단체, 마을, 농업법인 등",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -138119,7 +138291,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128460",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "어업인, 어업인단체, 어촌계, 수협, 영어조합법인 등 (사업지침에 따른 사업대상자)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -139409,7 +139581,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128359",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "도입기업-공급기업 컨소시엄",
    "tags": [
     "창업자"
    ],
@@ -139511,7 +139683,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128401",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "강원특별자치도에 본사를 두거나, 본사가 국방벤처센터가 미 운용중인 지역(서울, 세종, 대구, 제주)에 있으면서 강원특별자치도에 기업부설연구소 또는 공장(사업장)이 있는 중소ㆍ벤처 기업으로 국방분야에 적용 가능한 기술이나 품목을 보유하고 군 사업화를 추진 또는 희망하는 기업",
    "tags": [
     "창업자"
    ],
@@ -139617,7 +139789,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128328",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "군수예산으로 조달 중이거나 조달 가능한 물자ㆍ장비류 관련 업체",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -141637,14 +141809,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128375",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "임상평가 대상 의료기기를 제조한 국내 의료기기 기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -142830,7 +143006,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128357",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "기업당 최소 1회 KT알파 쇼핑 방송 송출 및 수수료 우대 지원",
    "tags": [
     "창업자"
    ],
@@ -146362,14 +146538,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128458",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "「중소기업기본법」제2조 및 동법 시행령 제3조에 따른 중소기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -146386,7 +146566,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128143",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "주관연구개발기관 및 공동연구개발기관",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146995,7 +147175,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128419",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "중소, 중견, 협회, 기관 등 2개사 이상 구성된 컨소시엄 등",
    "tags": [
     "창업자"
    ],
@@ -150829,7 +151009,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128456",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "2026년 창업도시 프로젝트 자금지원 창업기업 및 업력 10년 이내의 로봇 분야 및 로봇 전ㆍ후방 기업",
    "tags": [
     "창업자"
    ],
@@ -150983,7 +151163,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128332",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "세라믹, 첨단 파인세라믹 및 열관리(방열) 등 융복합 관련 소재ㆍ부품ㆍ장비 중소기업",
    "tags": [
     "창업자"
    ],
@@ -151447,7 +151627,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128461",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "관내 식품제조가공업소",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -155511,14 +155691,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128350",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "정보통신융합법 제12조 및 동법 시행령 제12조에 근거한 기업/대학/학생",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -156097,7 +156281,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128425",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "조달사업에 관한 법률 제26조 제1항 제2호 및 우수조달공동상표 물품 지정 관리규정 제3조에 해당하는 제품",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -156199,14 +156383,14 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128302",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "태백 소재 청년 창업자(만18세 이상 49세 이하)",
    "tags": [
     "청년",
     "창업자"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 49,
     "studentOnly": false,
     "region": "강원",
     "business": [
@@ -156915,14 +157099,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127869",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "평창군 내 소재하며 본인 명의의 사업자등록증을 보유하고 사업을 운영 중인 1인 자영업자",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "강원",
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -157008,7 +157196,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128216",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "관내 소재하는 중소기업 및 소상공인",
    "tags": [
     "창업자"
    ],
@@ -157257,7 +157445,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128227",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "네이버 스마트스토어 또는 홈페이지 운영 중인 양평군 소재 중소기업(소상공인 포함)으로 직접 개발ㆍ제조 또는 OEM 생산 기업",
    "tags": [
     "창업자"
    ],
@@ -157314,16 +157502,19 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128208",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "(특례보증) 창업 7년 이하 사업장 소재지가 평택시로 되어 있는 청년창업자(19세 이상 39세 이하)",
    "tags": [
-    "청년"
+    "청년",
+    "창업자"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": "경기",
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -157555,7 +157746,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127285",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "창원시에 본사와 사업장을 둔 중소기업",
    "tags": [
     "창업자"
    ],
@@ -157569,13 +157760,7 @@
     ],
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "창원시에 본사와 사업장을 둔 중소기업",
-     "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127285"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -157816,14 +158001,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128158",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "구미시 내 중소기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": "경북",
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -160817,7 +161006,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128353",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "KCA와 거래ㆍ협력중인 중소기업 중 중소기업기술마켓 인증 획득을 희망하는 기업",
    "tags": [
     "창업자"
    ],
@@ -160845,14 +161034,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128351",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "석유개발사업자, 해외광물자원개발사업자 등",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -160897,14 +161090,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128343",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "신청일 현재 등록된 특허권을 보유하고 사업화하여 활용하고 있는 국내 등록된 사업자(개인사업자 및 법인사업자)",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -160949,8 +161146,9 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128390",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "식품 관련 기업(국가식품클러스터 입주(분양ㆍ벤처)기업, 청년기업, 디지털식품정보플랫폼 가입기업 등)",
    "tags": [
+    "청년",
     "창업자"
    ],
    "constraints": {
@@ -160977,14 +161175,19 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128389",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "식품 관련 기업(국가식품클러스터 입주(분양ㆍ벤처)기업, 청년기업, 그린바이오 신고기업, 푸드테크 신고기업, 디지털식품정보플랫폼 가입기업 등)",
+   "tags": [
+    "청년",
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
