@@ -2,6 +2,34 @@
  "generatedAt": "2026-12-23",
  "listings": [
   {
+   "slug": "2026-b311bd85",
+   "name": "2026년 사회적기업 성장지원센터[경남] 멤버십 회원기업 모집(상시)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-07-10",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.seis.or.kr/subPage.do?menuId=30400&tabId=view&itgrdAplyPbancSn=202600031",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-2b1852be",
    "name": "AI 창작대회",
    "category": "공모전",
@@ -64,6 +92,33 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "1-ab81488c",
+   "name": "[메이저맵] 마켓 플레이스 파운딩 크리에이터 1기 선발 (내 수능 노트로 버는 첫 수익)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-10-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/353907",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "■ 모집 대상 - 대학 재학생 (새내기 환영) - 학교 이메일 인증이 가능한 분",
    "tags": [
     "대학생"
    ],
@@ -180,6 +235,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-fbe1d7cc",
+   "name": "< 관악산 가을 채집일지 >",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-10-25",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/358506",
+   "organizer": "오에이엠스튜디오",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "scribblepad-850eff94",
    "name": "Scribblepad",
    "category": "공모전",
@@ -205,6 +288,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "10-31-d05cc09f",
+   "name": "10/31 책읽는 한강 폐막식 [페이스페인팅봉사자 모집]",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-10-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/355948",
+   "organizer": "뮤비스",
+   "prize": null,
+   "eligibilityQuote": "✅ 모집 대상 - 자원봉사에 관심 있는 모든 대학생 - 그림으로 봉사활동하고 싶은 누구나",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-a3aca697",
    "name": "2026 서울미래컨퍼런스 - 한중 과학기술 미래대화",
    "category": "대외활동",
@@ -214,6 +325,33 @@
    "rolling": false,
    "url": "https://linkareer.com/activity/359121",
    "organizer": "서울미래컨퍼런스 운영사무국",
+   "prize": null,
+   "eligibilityQuote": "대상 제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "art-cfe18080",
+   "name": "방배ART유스센터_연극공연 연극 스텝(자원 봉사자) 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-10-28",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/358308",
+   "organizer": "서초구립방배유스센터",
    "prize": null,
    "eligibilityQuote": "대상 제한 없음",
    "tags": [
@@ -8439,6 +8577,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-58fc7201",
+   "name": "[만월종합사회복지관] 복지사각지대 발굴단 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/356392",
+   "organizer": "만월종합사회복지관",
+   "prize": null,
+   "eligibilityQuote": "복지사각지대 발굴 활동에 관심 있는 누구나 활동일시: 매월 넷째 주 수요일 오후 4시(월 1회)> 월1회 활동으로 활동일시는 변경될 수 있음 신청방법: VMS 신청 또는 유선접수",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-2b9af99a",
    "name": "[무료·온라인] 비전공자도 도전하는 의료 AI 데이터 챌린지",
    "category": "공모전",
@@ -8629,6 +8794,33 @@
    ],
    "constraints": {
     "minAge": 18,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "re-start-835d278c",
+   "name": "[시립노원청소년센터] 청소년과 함께하는 'Re:start' 대학생 헬퍼(멘토) 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/356872",
+   "organizer": "시립노원청소년센터",
+   "prize": null,
+   "eligibilityQuote": "✔️ 모집대상 청소년 활동에 관심 있는 대학생 책임감 있게 꾸준히 참여할 수 있는 분",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -9531,6 +9723,30 @@
    "organizer": "(주)대전일보사/서천군",
    "prize": null,
    "eligibilityQuote": "📅 일시｜2026. 11. 21.(토)📍 집결｜금강하구 주차장👥 대상｜전국 자전거 동호인·가족·개인 🚴 코스 안내• A코스 26.6km｜금강하구 → 신성리갈대밭 → 금강하구• B코스 10km｜금강하구 → 금강대교 → 금강하구 ⏰ 당일 일정09:00~09:40 기념품 수령10:00~10:30 개회식 및 준비운동10:30~13:00 자전거 대행진",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-19f0dece",
+   "name": "2026 성남 기후테크 컨페어",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/89304",
+   "organizer": "성남시/성남산업진흥원",
+   "prize": null,
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -17027,6 +17243,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "24-8ba3e067",
+   "name": "일민미술관 제24기 봉사단 모집 공고 (일민미술관)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.campuspick.com/activity/view?id=36913",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-6e56ac88",
    "name": "자전거 타기 좋은 서울 영상 공모전",
    "category": "공모전",
@@ -17324,6 +17564,36 @@
      "kind": "ELIGIBILITY",
      "quote": "만 20세 이상 ~ 만 39세 이하, 만 40세 이상",
      "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179520"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "destiny-ai-1-8ece5cba",
+   "name": "(주)데스티니 DESTINY AI 크루 1기",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/89459",
+   "organizer": "(주)데스티니",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "학업과 함께 하기 어려운 재학생은 이번 기수에서 받지 않습니다",
+     "source": "https://www.allforyoung.com/posts/89459"
     }
    ],
    "aiUse": "UNSTATED"
@@ -19342,6 +19612,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1200-75513cc0",
+   "name": "[해외기업 서포터즈] 신입생이면 공부하면서 $1200 받을 수 있다고?",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-11",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/359764",
+   "organizer": "Educato",
+   "prize": null,
+   "eligibilityQuote": "대상 제한 없음",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-53412023",
    "name": "[횡성군] 2026년「횡성 숨은 매력 찾기」공모전",
    "category": "공모전",
@@ -19504,6 +19799,30 @@
      "source": "https://www.all-con.co.kr/view/contest/544179"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "next-content-2026-b2c8dbb0",
+   "name": "📢 [참가자 모집] NEXT CONTENT 2026 : 선택받는 콘텐츠",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/89310",
+   "organizer": "광주콘텐츠코리아랩",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -28232,6 +28551,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-7-38a97044",
+   "name": "2026 문화예술후원매개전문가 양성과정 <아트너스클럽 시즌7> 심화교육 참여자 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-16",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/355645",
+   "organizer": "(주)블루버드씨",
+   "prize": null,
+   "eligibilityQuote": "링커리어 대상 직장인/일반인",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -44095,6 +44441,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "etonner-83d2d61c",
+   "name": "에토네(ETONNER) 레스토랑 체험단 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-28",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/358650",
+   "organizer": "유에이치씨",
+   "prize": null,
+   "eligibilityQuote": "대상 제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "10-0cb59094",
    "name": "제10기 우산봉사단 신규 봉사단원 모집공고 분야 : 봉사활동",
    "category": "대외활동",
@@ -44271,6 +44644,30 @@
    "rolling": false,
    "url": "https://www.eventbrite.com/e/emerald-necklace-design-challenge-a-born-global-virtual-hackathon-nov-28-tickets-2004408368387",
    "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "etonner-de96fc0d",
+   "name": "ETONNER 체험단 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-11-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/89221",
+   "organizer": "(주)유에이치씨",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -52186,6 +52583,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "14-bb5694df",
+   "name": "[듀얼소닉] 뷰티에디터 14기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-01",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.superookie.com/activities/6ac5a516922e9672af30fd56",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "job_requirement: 인스타그램 릴스 및 블로그 활동이 활발한 분 about_job: 듀얼소닉 맥시멈 알파를 체험하고 1~4주차 미션 영상 업로드 (활동기간 10.20~12.1) reward: 우수 에디터 1인 상금 30만원",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-90edef90",
    "name": "[전북] 2026년 식품기업 창업프로그램 지원사업 제품 및 서비스 홍보 영상 제작 수혜 기업 모집 공고",
    "category": "지원사업",
@@ -52774,6 +53195,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "14-836233d6",
+   "name": "듀얼소닉 뷰티에디터 14기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-01",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/354893",
+   "organizer": "듀얼소닉",
+   "prize": null,
+   "eligibilityQuote": "[듀얼소닉 뷰티에디터 14기 모집] 💜 듀얼소닉과 함께 나만의 뷰티 루틴을 완성할 뷰티에디터 14기를 모집하고 있단 사실 알고계신가요?✨ 뷰티에 대한 열정과 콘텐츠 감각을 갖춘 분! 주저하지 말고 지금 바로 지원해주세요💌 ✨ 활동 혜택 • 미션 수료 시 EMS 핏업벨트 증정 • 우수 에디터 1인 상금 30만 원 • 듀얼소닉 서포터즈 공식 수료증 발급 • 발",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -59751,6 +60196,30 @@
    "constraints": {
     "minAge": 5,
     "maxAge": 13,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-24e899c2",
+   "name": "톡 라이브 에이전시",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-06",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113195",
+   "organizer": "주식회사 라텐시스",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -93689,30 +94158,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-3b4cc104",
-   "name": "✍️글쓰기 모임 [낙서장]",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2026-12-23",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/91696",
-   "organizer": "낙서장",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "1004-f56babf3",
    "name": "1004섬 분재정원 새 이름 공모",
    "category": "공모전",
@@ -99921,6 +100366,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-4c01ec7c",
+   "name": "[서울시립대학교 캠퍼스타운] 2027년 입주기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-27",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://onoffmix.com/event/355132",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-b82ccc6e",
    "name": "[서울시립대학교 캠퍼스타운] 2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집",
    "category": "지원사업",
@@ -102389,34 +102862,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-62f551f9",
-   "name": "[강원] 2027년 마을기업 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128374",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "마을기업 설립을 희망하는 법인 또는 단체(법인신청 의무조건)",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "강원",
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-5-f4d2beda",
    "name": "[경남] 2026년 5차 뿌리기업 맞춤형 제조로봇 공정연구 및 보급사업 지원대상기업 모집 공고",
    "category": "지원사업",
@@ -102428,34 +102873,6 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "공정연구 지원 및 로봇보급 지원 수요 기업 기준 뿌리 업종 경남 김해시ㆍ사천시 소재 중소기업",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "경남",
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-fa5bf5b3",
-   "name": "[경남] 2027년 마을기업 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128376",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "공고일 기준 지역 내 소재하고 있는 사업장을 기반으로 마을기업 지정(운영)요건을 모두 충족한 법인",
    "tags": [
     "창업자"
    ],
@@ -103764,30 +104181,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "bandai-namco-x-mnet-27ce2df7",
-   "name": "BANDAI NAMCO X Mnet 글로벌 버추얼 보이그룹 서바이벌 오디션",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/370820",
-   "organizer": "반다이 남코 엔터테인먼트",
-   "prize": null,
-   "eligibilityQuote": "청소년",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "beyond-borders-648bedcf",
    "name": "Beyond Borders",
    "category": "공모전",
@@ -104583,33 +104976,6 @@
      "사업자"
     ],
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "1-ab81488c",
-   "name": "[메이저맵] 마켓 플레이스 파운딩 크리에이터 1기 선발 (내 수능 노트로 버는 첫 수익)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-29",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/353907",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "■ 모집 대상 - 대학 재학생 (새내기 환영) - 학교 이메일 인증이 가능한 분",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -105590,6 +105956,62 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-62f551f9",
+   "name": "[강원] 2027년 마을기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128374",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "마을기업 설립을 희망하는 법인 또는 단체(법인신청 의무조건)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "강원",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-fa5bf5b3",
+   "name": "[경남] 2027년 마을기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128376",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "공고일 기준 지역 내 소재하고 있는 사업장을 기반으로 마을기업 지정(운영)요건을 모두 충족한 법인",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "경남",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "6-x-x-uatc-monstera-7f8d3cdf",
    "name": "[골드레벨 공인교육기관] 디지털 콘텐츠 버추얼 프로덕션 전문가 과정 6기 (고용노동부 X 대한상공회의소 X UATC Monstera)",
    "category": "대외활동",
@@ -105868,45 +106290,6 @@
     "open": false
    },
    "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "startup-korea-special-visa-announcement-on-appli-1af21cdf",
-   "name": "[Startup Korea Special Visa] Announcement on Application for Recommendations for the “Startup Korea Special Visa”",
-   "category": "지원사업",
-   "kind": "지원금",
-   "deadline": "2026-12-30",
-   "deadlineTime": "00:00",
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419",
-   "organizer": "창업진흥원",
-   "prize": null,
-   "eligibilityQuote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in th",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in th…",
-     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in the Support for Small and Medium Enterprise Establishment Act.",
-     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419"
-    }
-   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -106598,30 +106981,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-fa72443a",
-   "name": "옷 잘 못 입어도 괜찮아요! 스타일링 체험단 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-30",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/353912",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "모집 대상 ✔️ 패션/스타일링에 관심 있으신 분 ✔️ 자신의 체형에 맞는 스타일을 찾아보고 싶으신 분",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-57ca647b",
    "name": "재생에너지 출력기준 자율접속제도 시범사업 재공고",
    "category": "지원사업",
@@ -106979,30 +107338,6 @@
      "source": "https://unstop.com/hackathons/clone-hackathon-hax-baby-1838869"
     }
    ],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "cpr-12-b72fa2fc",
-   "name": "CPR 메신저스 12기 모여라! 배우고 전달하자!",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-30",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.campuspick.com/activity/view?id=37216",
-   "organizer": "(주)마인드앤매뉴얼",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -107412,6 +107747,34 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2fdf4b4e",
+   "name": "[2026 제천에서 리트릿] 청년 참여자 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/356929",
+   "organizer": "(주)소프트하우스코리아",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
+   "tags": [
+    "대학생",
+    "청년"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -108018,30 +108381,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "100-5ab5b074",
-   "name": "[무료] 개발자국비지원 수강료 100%지원 및 훈련장려금 지급",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://onoffmix.com/event/348740",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-seoulcon-source-seoul-9ddd2a2b",
    "name": "[무료ㆍ사전등록]2026 SEOULCon Source; Seoul",
    "category": "공모전",
@@ -108195,34 +108534,6 @@
     "maxAge": null,
     "studentOnly": false,
     "region": "부산",
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-4c01ec7c",
-   "name": "[서울시립대학교 캠퍼스타운] 2027년 입주기업 모집",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://onoffmix.com/event/355132",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
     "business": [
      "사업자"
     ],
@@ -109246,30 +109557,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-a08f8e16",
-   "name": "🥖🥖 니빵내빵_서울 빵지순례 같이 갈 사람? 🥐",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/91717",
-   "organizer": "니빵내빵",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -111383,34 +111670,6 @@
     ],
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-b311bd85",
-   "name": "2026년 사회적기업 성장지원센터[경남] 멤버십 회원기업 모집(상시)",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.seis.or.kr/subPage.do?menuId=30400&tabId=view&itgrdAplyPbancSn=202600031",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -113537,6 +113796,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-7e9f0bc1",
+   "name": "닭도리탕은 도리당 콘텐츠 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/367578",
+   "organizer": "주식회사 도리당",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-f0415716",
    "name": "닭도리탕은 도리당, 사진리뷰 공모전",
    "category": "공모전",
@@ -113874,6 +114157,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-7ace6c75",
+   "name": "도리당 콘텐츠 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611270039",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-28701320",
    "name": "도서출판 득수 소소한설 공모전",
    "category": "공모전",
@@ -113986,33 +114293,6 @@
    "organizer": "기본소득당 청년위원회, 기본소득당 여성위원회, 용혜인 의원실",
    "prize": null,
    "eligibilityQuote": "AI가 바꿀 세상에서 무엇을 지켜야 할지 고민하는 대학생 노동, 기후, 젠더, 교육 문제에 관심 있는 대학생 AI 시대의 변화에 직접 목소리를 내고 싶은 대학생",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-6e709a13",
-   "name": "마인드러닝크루 메이트 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.campuspick.com/activity/view?id=35426",
-   "organizer": "동래구장애인복지관",
-   "prize": null,
-   "eligibilityQuote": "다. 신청대상: 러닝활동에 관심이 있는 부산지역 일대 대학생 이상 성인 00명 라. 신청기간: 2026년 8월 1일 ~ 2027년 5월 30일 마. 신청방법: QR신청 및 유선 또는 방문신청 바. 활동기간: 2026년 9월 ~ 2027년 5월(주 2회)",
    "tags": [
     "대학생"
    ],
@@ -115342,30 +115622,6 @@
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/544868",
    "organizer": "일민미술관",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "24-8ba3e067",
-   "name": "일민미술관 제24기 봉사단 모집 공고 (일민미술관)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.campuspick.com/activity/view?id=36913",
-   "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -118186,6 +118442,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "cpr-12-b72fa2fc",
+   "name": "CPR 메신저스 12기 모여라! 배우고 전달하자!",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.campuspick.com/activity/view?id=37216",
+   "organizer": "(주)마인드앤매뉴얼",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "craft-n-code-andhra-pradesh-d3f87c81",
    "name": "Craft N Code (Andhra Pradesh)",
    "category": "해커톤",
@@ -119293,31 +119573,6 @@
     "open": false,
     "unsure": true,
     "abroad": "인도에 있는 사람만"
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "justcodeit-hackathon-9dfa7d9d",
-   "name": "JustCodeIt Hackathon",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://unstop.com/hackathons/justcodeit-hackathon-justcode-1850966",
-   "organizer": "JustCode",
-   "prize": null,
-   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -120617,30 +120872,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "14-bb5694df",
-   "name": "[듀얼소닉] 뷰티에디터 14기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-01",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://www.superookie.com/activities/6ac5a516922e9672af30fd56",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "job_requirement: 인스타그램 릴스 및 블로그 활동이 활발한 분 about_job: 듀얼소닉 맥시멈 알파를 체험하고 1~4주차 미션 영상 업로드 (활동기간 10.20~12.1) reward: 우수 에디터 1인 상금 30만원",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "9-a7817987",
    "name": "[법무법인 해율] 해율 대학생 인턴십 9기 모집",
    "category": "대외활동",
@@ -120727,30 +120958,6 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "14-836233d6",
-   "name": "듀얼소닉 뷰티에디터 14기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-01",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/354893",
-   "organizer": "듀얼소닉",
-   "prize": null,
-   "eligibilityQuote": "[듀얼소닉 뷰티에디터 14기 모집] 💜 듀얼소닉과 함께 나만의 뷰티 루틴을 완성할 뷰티에디터 14기를 모집하고 있단 사실 알고계신가요?✨ 뷰티에 대한 열정과 콘텐츠 감각을 갖춘 분! 주저하지 말고 지금 바로 지원해주세요💌 ✨ 활동 혜택 • 미션 수료 시 EMS 핏업벨트 증정 • 우수 에디터 1인 상금 30만 원 • 듀얼소닉 서포터즈 공식 수료증 발급 • 발",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -121629,30 +121836,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "economy-insight-signal-2-4657fe3a",
-   "name": "ECONOMY & INSIGHT 📈 SIGNAL 2기 모집",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-02",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/91810",
-   "organizer": "SIGNAL",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "econova-case-competition-2027-040dd566",
    "name": "EcoNova Case Competition 2027",
    "category": "공모전",
@@ -122258,6 +122441,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2-63d0d7ab",
+   "name": "[연세대학교 고등교육혁신원] 2026학년도 2학기 청소년을 위한 전공 탐색 특강",
+   "category": "대외활동",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.allforyoung.com/posts/91665",
+   "organizer": "연세대학교 고등교육혁신원",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -123312,6 +123519,30 @@
      "source": "https://innovart2027.devpost.com/"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "japan-korea-daily-3-7ec685ce",
+   "name": "Japan Korea Daily 한일 교류 리포터 3기 모집!",
+   "category": "대외활동",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.campuspick.com/activity/view?id=37438",
+   "organizer": "주식회사 벡터컴",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -126098,30 +126329,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "it-e-biz1-1c716dbd",
-   "name": "[대학내일] IT(웹기획자)_E-Biz1팀_신입/경력(전환형)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-06",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/88502",
-   "organizer": "대학내일",
-   "prize": null,
-   "eligibilityQuote": "면접 대상자에 한해 사전과제가 진행될 수 있습니다. 장애인, 국가보훈대상자는 관계 법령에 의거하여 우대하며, 증빙서류는 포트폴리오 란에 함께 첨부해주시기 바랍니다. 이런 회사입니다!",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "12-ai-d1c8321c",
    "name": "[방송미디어통신위원회] 제12회 한국문화AI영상대전",
    "category": "공모전",
@@ -126206,33 +126413,6 @@
      "사업자"
     ],
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-7-38a97044",
-   "name": "2026 문화예술후원매개전문가 양성과정 <아트너스클럽 시즌7> 심화교육 참여자 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-06",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/355645",
-   "organizer": "(주)블루버드씨",
-   "prize": null,
-   "eligibilityQuote": "링커리어 대상 직장인/일반인",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -126911,30 +127091,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "japan-korea-daily-3-7ec685ce",
-   "name": "Japan Korea Daily 한일 교류 리포터 3기 모집!",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-06",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.campuspick.com/activity/view?id=37438",
-   "organizer": "주식회사 벡터컴",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "markettatva-25a735b6",
    "name": "Markettatva",
    "category": "공모전",
@@ -127349,30 +127505,6 @@
    "organizer": "담은금융컨설팅",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ae-7-7e8ab6db",
-   "name": "[대학내일] 마케팅(AE)_마케팅커뮤니케이션7팀_경력(정규직)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-07",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/88547",
-   "organizer": "대학내일",
-   "prize": null,
-   "eligibilityQuote": "조직적합성 면접 대상자에 한하여 레퍼런스 체크가 진행될 예정입니다. 장애인, 국가보훈대상자는 관계 법령에 의거하여 우대하며, 증빙서류는 포트폴리오 란에 함께 첨부해주시기 바랍니다. 이런 회사입니다!",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -128058,31 +128190,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "hackfortomorrow-hackathon-71f88f17",
-   "name": "HackForTomorrow Hackathon",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2027-01-07",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://unstop.com/hackathons/hackfortomorrow-hackathon-justcode-1869009",
-   "organizer": "JustCode",
-   "prize": null,
-   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "hackmor-2027-4bc08f46",
    "name": "HACKMoR 2027",
    "category": "해커톤",
@@ -128104,6 +128211,31 @@
     "open": false,
     "unsure": true,
     "abroad": "인도에 있는 학교 학생만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "justcodeit-hackathon-9dfa7d9d",
+   "name": "JustCodeIt Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-07",
+   "deadlineTime": "03:30",
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/justcodeit-hackathon-justcode-1850966",
+   "organizer": "JustCode",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -129498,30 +129630,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-2-63d0d7ab",
-   "name": "[연세대학교 고등교육혁신원] 2026학년도 2학기 청소년을 위한 전공 탐색 특강",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-09",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/91665",
-   "organizer": "연세대학교 고등교육혁신원",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "1-9-84ee0d54",
    "name": "국제청년센터 광주, 부산, 대구지부 단원 모집 (~1/9)",
    "category": "대외활동",
@@ -129792,61 +129900,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ax-labs-ai-f90d5234",
-   "name": "[AX LABS] 기업 AI 교육 보조강사(코치) 상시 모집 (전공 무관, 대학생·대학원생·취준생 환영)",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/355979",
-   "organizer": "AX LABS (주식회사 사용성연구소)",
-   "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "10-31-d05cc09f",
-   "name": "10/31 책읽는 한강 폐막식 [페이스페인팅봉사자 모집]",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/355948",
-   "organizer": "뮤비스",
-   "prize": null,
-   "eligibilityQuote": "✅ 모집 대상 - 자원봉사에 관심 있는 모든 대학생 - 그림으로 봉사활동하고 싶은 누구나",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -130368,30 +130421,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-a57a2048",
-   "name": "다이어트 챌린지 참여자 모집｜우수 참여자 브랜드 엠버서더 선발",
-   "category": "대외활동",
-   "kind": "대회",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356112",
-   "organizer": "씨몬스터",
-   "prize": null,
-   "eligibilityQuote": "■ 모집 대상 - 건강 관리 및 다이어트 식단에 관심 있는 분 - 개인 SNS를 통해 식단과 경험을 기록할 수 있는 분",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -131914,33 +131943,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-58fc7201",
-   "name": "[만월종합사회복지관] 복지사각지대 발굴단 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-11",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356392",
-   "organizer": "만월종합사회복지관",
-   "prize": null,
-   "eligibilityQuote": "복지사각지대 발굴 활동에 관심 있는 누구나 활동일시: 매월 넷째 주 수요일 오후 4시(월 1회)> 월1회 활동으로 활동일시는 변경될 수 있음 신청방법: VMS 신청 또는 유선접수",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "ai-76f5f564",
    "name": "[왕건카레] 전국 대학생 AI 숏폼 공모전",
    "category": "공모전",
@@ -132495,34 +132497,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-2fdf4b4e",
-   "name": "[2026 제천에서 리트릿] 청년 참여자 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-12",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356929",
-   "organizer": "(주)소프트하우스코리아",
-   "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-a27c2ab5",
    "name": "[산업교육연구소] 2027년 기업 재생에너지 구매ㆍ조달 전략과 도입용량 최적화 세미나",
    "category": "대외활동",
@@ -132546,33 +132520,6 @@
      "사업자"
     ],
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "re-start-835d278c",
-   "name": "[시립노원청소년센터] 청소년과 함께하는 'Re:start' 대학생 헬퍼(멘토) 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-12",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356872",
-   "organizer": "시립노원청소년센터",
-   "prize": null,
-   "eligibilityQuote": "✔️ 모집대상 청소년 활동에 관심 있는 대학생 책임감 있게 꾸준히 참여할 수 있는 분",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -132750,33 +132697,6 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
    "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ltl-global-hangout-buddy-e8a09388",
-   "name": "LTL GLOBAL HANGOUT BUDDY 지원자 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-12",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/356757",
-   "organizer": "LTL Seoul",
-   "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -133466,33 +133386,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "11-25-9a7e4a17",
-   "name": "[강동구청] 11.25.(수)「강동 전진탐험」 대학생 전공·진로 멘토 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-14",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/357493",
-   "organizer": "강동구청",
-   "prize": null,
-   "eligibilityQuote": "2. 모집대상 - 대학 재학생 또는 휴학생 (증명서 제출 필수) - 자연과학·공학·의약·보건 등 이공계열 전공자",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -135002,30 +134895,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "next-content-2026-b2c8dbb0",
-   "name": "📢 [참가자 모집] NEXT CONTENT 2026 : 선택받는 콘텐츠",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-15",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/89310",
-   "organizer": "광주콘텐츠코리아랩",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -136667,33 +136536,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "trippups-trippups-1-a2905ed5",
-   "name": "[TripPups] TripPups 지역 콘텐츠 서포터즈 1기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-17",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/357824",
-   "organizer": "TripPups",
-   "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-00212e0a",
    "name": "📢 2027 남구청년센터 청년도전지원사업 참여자 모집!",
    "category": "대외활동",
@@ -137186,6 +137028,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "hackfortomorrow-hackathon-71f88f17",
+   "name": "HackForTomorrow Hackathon",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-17",
+   "deadlineTime": "03:30",
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/hackfortomorrow-hackathon-justcode-1869009",
+   "organizer": "JustCode",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "portfolio-playoffs-fd4348d5",
    "name": "Portfolio Playoffs",
    "category": "공모전",
@@ -137383,6 +137250,33 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "trippups-trippups-1-a2905ed5",
+   "name": "[TripPups] TripPups 지역 콘텐츠 서포터즈 1기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-18",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/357824",
+   "organizer": "TripPups",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
    "tags": [
     "대학생"
    ],
@@ -137730,33 +137624,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "art-cfe18080",
-   "name": "방배ART유스센터_연극공연 연극 스텝(자원 봉사자) 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-18",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/358308",
-   "organizer": "서초구립방배유스센터",
-   "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "volun-mate-9-155bc051",
    "name": "아름드리 발룬메이트(Volun-mate) 9기 모집",
    "category": "대외활동",
@@ -138055,34 +137922,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-fbe1d7cc",
-   "name": "< 관악산 가을 채집일지 >",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-19",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/358506",
-   "organizer": "오에이엠스튜디오",
-   "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-537f4164",
    "name": "세계한인학생총연합회 청소년유해콘텐츠감시단 위원 모집 분야 : 기타",
    "category": "대외활동",
@@ -138096,33 +137935,6 @@
    "eligibilityQuote": "중, 고등학생, 대학생, 대학원생, 학교 밖 청소년 (국내외) 지원 링크:",
    "tags": [
     "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "etonner-83d2d61c",
-   "name": "에토네(ETONNER) 레스토랑 체험단 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-19",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/358650",
-   "organizer": "유에이치씨",
-   "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
    ],
    "constraints": {
     "minAge": null,
@@ -138965,30 +138777,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-cccef3f6",
-   "name": "누크커피, 이모생각(분식) 방문형 블로그 체험단",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-20",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/358881",
-   "organizer": "(주)애드플래닛커뮤니케이션",
-   "prize": null,
-   "eligibilityQuote": "○ 모집 대상 누크 커피와 이모생각을 직접 체험하고 , 생생한 방문 후기를 개인 블로그에 소개해 주실 블로거를 모집합니다 . • 맛집 및 카페 리뷰에 관심이 많은",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "1-dab227a9",
    "name": "서울, 역사를 걷다 - 1기",
    "category": "대외활동",
@@ -139700,33 +139488,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-376b3eb8",
-   "name": "[진로진학멘토링] 학교로 직접 찾아가는 진로진학멘토링 오픈스카이 대학생 멘토 모집(상시모집)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-21",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/359234",
-   "organizer": "오픈스카이에듀",
-   "prize": null,
-   "eligibilityQuote": "■ 모집 대상 4년제 대학교 재학생, 휴학생, 졸업예정자 및 졸업생 진로·진학(고입·대입) 분야에 관심이 있는 자",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-2b681561",
    "name": "🎓 고려대 의과대학 <사람과 미생물의 상호작용> 강연 /이수증 발급🙆",
    "category": "대외활동",
@@ -139824,30 +139585,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "etonner-de96fc0d",
-   "name": "ETONNER 체험단 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-21",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/89221",
-   "organizer": "(주)유에이치씨",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],
@@ -139953,30 +139690,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-19f0dece",
-   "name": "2026 성남 기후테크 컨페어",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-22",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/89304",
-   "organizer": "성남시/성남산업진흥원",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -140367,63 +140080,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "elmore-1-a79b8abc",
-   "name": "[Elmore] 엘모어와 함께할 1기 앰배서더를 기다려요",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-23",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/89368",
-   "organizer": "데브언리밋",
-   "prize": null,
-   "eligibilityQuote": "■ 모집 대상 - 만 19세 이상 - 제타·크랙 등 AI 캐릭터챗을 즐겨 쓰거나 관심 있는 분",
-   "tags": [],
-   "constraints": {
-    "minAge": 19,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "lone-palm-labs-inc-retro-ugc-1e4eb6e4",
-   "name": "[Lone Palm Labs, Inc.] Retro 서포터즈 모집 | 숏폼 UGC 크리에이터",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-23",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/359537",
-   "organizer": "Lone Palm Labs, Inc.",
-   "prize": null,
-   "eligibilityQuote": "- 모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) - 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 - 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "- 모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) - 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 - 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터…",
-     "source": "https://linkareer.com/activity/359537"
-    }
-   ],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "1388-4-3ad2aa42",
    "name": "1388청소년지원단 발견·구조지원단 '파인더' 4기",
    "category": "공모전",
@@ -140574,33 +140230,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "3-cbcde4f7",
-   "name": "노크선배 3기 모집[활동비 / 활동인증서 지급] (온라인 대학생 멘토링)",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-23",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/359431",
-   "organizer": "노크",
-   "prize": null,
-   "eligibilityQuote": "대학생",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "4-6e03cff0",
    "name": "디지털성범죄예방동아리 부엉이서포터즈 4기 모집",
    "category": "대외활동",
@@ -140742,58 +140371,6 @@
    "organizer": "Jadavpur University (JU), Kolkata",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-8a1c177d",
-   "name": "(교육 활동) 라운드테이블 교육프로그램 봉사,멘토링 인재풀",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-24",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/359683",
-   "organizer": "라운드테이블(Round Table)",
-   "prize": null,
-   "eligibilityQuote": "대학생",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "1200-75513cc0",
-   "name": "[해외기업 서포터즈] 신입생이면 공부하면서 $1200 받을 수 있다고?",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-24",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/359764",
-   "organizer": "Educato",
-   "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -141458,39 +141035,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "retro-ugc-19479ae3",
-   "name": "[Retro] 서포티즈 모집| 숏폼 UGC 크리에이터 🎬",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-25",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/89381",
-   "organizer": "Lone Palm Labs, Inc.",
-   "prize": null,
-   "eligibilityQuote": "📌 모집 개요모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "📌 모집 개요모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터…",
-     "source": "https://www.allforyoung.com/posts/89381"
-    }
-   ],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "emerging-founders-challenge-3-0-4b9e48ba",
    "name": "Emerging Founders' Challenge 3.0",
    "category": "공모전",
@@ -141723,36 +141267,6 @@
     "unsure": true
    },
    "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "destiny-ai-1-8ece5cba",
-   "name": "(주)데스티니 DESTINY AI 크루 1기",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-26",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/89459",
-   "organizer": "(주)데스티니",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "학업과 함께 하기 어려운 재학생은 이번 기수에서 받지 않습니다",
-     "source": "https://www.allforyoung.com/posts/89459"
-    }
-   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -142109,30 +141623,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-b3cec4c6",
-   "name": "더진스 세라듀 오로라 미스트 & 마스크 인스타그램 체험단 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-27",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/360731",
-   "organizer": "메드웰 주식회사",
-   "prize": null,
-   "eligibilityQuote": "■ 모집대상 뷰티·스킨케어에 관심이 많은 분 나만의 감성으로 뷰티 콘텐츠를 만들어보고 싶은 분",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],
@@ -144710,30 +144200,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-7e9f0bc1",
-   "name": "닭도리탕은 도리당 콘텐츠 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/367578",
-   "organizer": "주식회사 도리당",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-298b16d7",
    "name": "대한중환자의학회 2027 중환자실 사랑방 기고문 및 사진공모",
    "category": "공모전",
@@ -144839,30 +144305,6 @@
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/546171",
    "organizer": "대한중환자의학회",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-7ace6c75",
-   "name": "도리당 콘텐츠 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611270039",
-   "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -147511,30 +146953,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-24e899c2",
-   "name": "톡 라이브 에이전시",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-06",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113195",
-   "organizer": "주식회사 라텐시스",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "gsd-hackathon-get-shit-done-623690df",
    "name": "GSD Hackathon - Get Shit Done",
    "category": "해커톤",
@@ -147921,31 +147339,6 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ai-6-7-8-99a415e9",
-   "name": "[효림의료재단] 대학생 AI 마케터 & 서포터즈 6·7·8기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-02-10",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/357881",
-   "organizer": "효림의료재단 효림요양병원",
-   "prize": null,
-   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -150340,84 +149733,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "18-1-53b4cc9d",
-   "name": "(18만원-돈의 설계자 시즌1) 웹툰 캐릭터 & 네이밍 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-24",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/370578",
-   "organizer": "(주)스페이스피플",
-   "prize": null,
-   "eligibilityQuote": "제한 없음",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "18-1-df73f535",
-   "name": "(18만원-돈의 설계자 시즌1) 웹툰 캐릭터 & 네이밍 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-24",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612110018",
-   "organizer": "(주) 스페이스피플",
-   "prize": null,
-   "eligibilityQuote": "누구나 가능합니다",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "18-1-89d9f8dc",
-   "name": "[스페이스피플] 웹툰 캐릭터 & 네이밍 공모전 (18만원-돈의 설계자 시즌1)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-24",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/370492",
-   "organizer": "스페이스피플",
-   "prize": null,
-   "eligibilityQuote": "누구나 참여 가능",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "56-bea48bd6",
    "name": "56회 동백대상국제음악콩쿠르",
    "category": "공모전",
@@ -150462,32 +149777,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "18-1-662fd225",
-   "name": "웹툰캐릭터 & 네이밍 공모전 (18만원-돈의 설계자 시즌1)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-24",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113545",
-   "organizer": "(주) 스페이스피플",
-   "prize": null,
-   "eligibilityQuote": "누구나 참여 가능",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -150580,6 +149869,58 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "18-1-53b4cc9d",
+   "name": "(18만원-돈의 설계자 시즌1) 웹툰 캐릭터 & 네이밍 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/370578",
+   "organizer": "(주)스페이스피플",
+   "prize": null,
+   "eligibilityQuote": "제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "18-1-df73f535",
+   "name": "(18만원-돈의 설계자 시즌1) 웹툰 캐릭터 & 네이밍 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612110018",
+   "organizer": "(주) 스페이스피플",
+   "prize": null,
+   "eligibilityQuote": "누구나 가능합니다",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "18-1-01d52460",
    "name": "(18만원-돈의 설계자 시즌1)을 위한 캐릭터 및 네이밍 공모전 (참가비 있음)",
    "category": "공모전",
@@ -150591,6 +149932,32 @@
    "organizer": "스페이스피플",
    "prize": null,
    "eligibilityQuote": "제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "18-1-89d9f8dc",
+   "name": "[스페이스피플] 웹툰 캐릭터 & 네이밍 공모전 (18만원-돈의 설계자 시즌1)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/370492",
+   "organizer": "스페이스피플",
+   "prize": null,
+   "eligibilityQuote": "누구나 참여 가능",
    "tags": [
     "누구나"
    ],
@@ -150625,6 +149992,32 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "18-1-662fd225",
+   "name": "웹툰캐릭터 & 네이밍 공모전 (18만원-돈의 설계자 시즌1)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113545",
+   "organizer": "(주) 스페이스피플",
+   "prize": null,
+   "eligibilityQuote": "누구나 참여 가능",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -151386,6 +150779,31 @@
    "organizer": "개똥이네 놀이터",
    "prize": null,
    "eligibilityQuote": "누구나(기성 작가, 신인 작가 제한 없음)",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "4-ec62a708",
+   "name": "학산문화사 제4회 장르불문 웹툰 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-26",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/372841",
+   "organizer": "학산문화사",
+   "prize": null,
+   "eligibilityQuote": "신입 및 기성 작가 (개인 또는 팀)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -152445,6 +151863,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "bandai-namco-x-mnet-27ce2df7",
+   "name": "BANDAI NAMCO X Mnet 글로벌 버추얼 보이그룹 서바이벌 오디션",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-28",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://linkareer.com/activity/370820",
+   "organizer": "반다이 남코 엔터테인먼트",
+   "prize": null,
+   "eligibilityQuote": "청소년",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "bandai-namco-x-mnet-8ba38879",
    "name": "BANDAI NAMCO X Mnet 글로벌 버추얼 보이그룹 서바이벌 오디션",
    "category": "공모전",
@@ -152604,32 +152046,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "8-27e4f319",
-   "name": "제8회 뉴스읽기 뉴스일기 공모전 뉴스일기장 배포",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-03-01",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/368013",
-   "organizer": "한국언론진흥재단",
-   "prize": null,
-   "eligibilityQuote": "전 국민 누구나",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -153521,33 +152937,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "znomusic-96d66db1",
-   "name": "ZNOMUSIC 레이블 싱어송라이터 모집",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-03-11",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/370818",
-   "organizer": "ZNOMUSIC",
-   "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "edc-s-blueprint-7-o-47462ffa",
    "name": "eDC's Blueprint 7.O",
    "category": "공모전",
@@ -153991,31 +153380,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "4-ec62a708",
-   "name": "학산문화사 제4회 장르불문 웹툰 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-03-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/372841",
-   "organizer": "학산문화사",
-   "prize": null,
-   "eligibilityQuote": "신입 및 기성 작가 (개인 또는 팀)",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -155540,6 +154904,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-6e709a13",
+   "name": "마인드러닝크루 메이트 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-05-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.campuspick.com/activity/view?id=35426",
+   "organizer": "동래구장애인복지관",
+   "prize": null,
+   "eligibilityQuote": "다. 신청대상: 러닝활동에 관심이 있는 부산지역 일대 대학생 이상 성인 00명 라. 신청기간: 2026년 8월 1일 ~ 2027년 5월 30일 마. 신청방법: QR신청 및 유선 또는 방문신청 바. 활동기간: 2026년 9월 ~ 2027년 5월(주 2회)",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-efd9073a",
    "name": "[자갈치문학상운영위원회] 제1회 자갈치문학상 공모",
    "category": "공모전",
@@ -156440,6 +155831,69 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "100-5ab5b074",
+   "name": "[무료] 개발자국비지원 수강료 100%지원 및 훈련장려금 지급",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-12-29",
+   "deadlineTime": "19:50",
+   "rolling": false,
+   "url": "https://onoffmix.com/event/348740",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "startup-korea-special-visa-announcement-on-appli-1af21cdf",
+   "name": "[Startup Korea Special Visa] Announcement on Application for Recommendations for the “Startup Korea Special Visa”",
+   "category": "지원사업",
+   "kind": "지원금",
+   "deadline": "2027-12-31",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419",
+   "organizer": "창업진흥원",
+   "prize": null,
+   "eligibilityQuote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in th",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in th…",
+     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419"
+    },
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in the Support for Small and Medium Enterprise Establishment Act.",
+     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-ict-2833e0f6",
    "name": "2026년 ICT혁신센터 입주기업 모집공고(상시)",
    "category": "지원사업",
@@ -156838,6 +156292,33 @@
    "organizer": "한국대학생제약바이오산업협회",
    "prize": null,
    "eligibilityQuote": "○ 지원자격 - 전국 대학(원)생 ○ 활동내용",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-8a1c177d",
+   "name": "(교육 활동) 라운드테이블 교육프로그램 봉사,멘토링 인재풀",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/359683",
+   "organizer": "라운드테이블(Round Table)",
+   "prize": null,
+   "eligibilityQuote": "대학생",
    "tags": [
     "대학생"
    ],
@@ -158465,6 +157946,54 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ae-7-7e8ab6db",
+   "name": "[대학내일] 마케팅(AE)_마케팅커뮤니케이션7팀_경력(정규직)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.allforyoung.com/posts/88547",
+   "organizer": "대학내일",
+   "prize": null,
+   "eligibilityQuote": "조직적합성 면접 대상자에 한하여 레퍼런스 체크가 진행될 예정입니다. 장애인, 국가보훈대상자는 관계 법령에 의거하여 우대하며, 증빙서류는 포트폴리오 란에 함께 첨부해주시기 바랍니다. 이런 회사입니다!",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "it-e-biz1-1c716dbd",
+   "name": "[대학내일] IT(웹기획자)_E-Biz1팀_신입/경력(전환형)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.allforyoung.com/posts/88502",
+   "organizer": "대학내일",
+   "prize": null,
+   "eligibilityQuote": "면접 대상자에 한해 사전과제가 진행될 수 있습니다. 장애인, 국가보훈대상자는 관계 법령에 의거하여 우대하며, 증빙서류는 포트폴리오 란에 함께 첨부해주시기 바랍니다. 이런 회사입니다!",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-2-07b97570",
    "name": "[부산] 2026년 2차 기계-부품산업 수출활성화 지원사업 高유가 대응 수출입 물류비 지원사업 공고",
    "category": "지원사업",
@@ -159672,6 +159201,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-376b3eb8",
+   "name": "[진로진학멘토링] 학교로 직접 찾아가는 진로진학멘토링 오픈스카이 대학생 멘토 모집(상시모집)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/359234",
+   "organizer": "오픈스카이에듀",
+   "prize": null,
+   "eligibilityQuote": "■ 모집 대상 4년제 대학교 재학생, 휴학생, 졸업예정자 및 졸업생 진로·진학(고입·대입) 분야에 관심이 있는 자",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-2-1-fbeeee39",
    "name": "[충남] 2026년 2차 1인 자영업자 고용보험료 지원사업 수정 공고",
    "category": "지원사업",
@@ -159859,6 +159415,123 @@
     "open": false
    },
    "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ax-labs-ai-f90d5234",
+   "name": "[AX LABS] 기업 AI 교육 보조강사(코치) 상시 모집 (전공 무관, 대학생·대학원생·취준생 환영)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/355979",
+   "organizer": "AX LABS (주식회사 사용성연구소)",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "elmore-1-a79b8abc",
+   "name": "[Elmore] 엘모어와 함께할 1기 앰배서더를 기다려요",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.allforyoung.com/posts/89368",
+   "organizer": "데브언리밋",
+   "prize": null,
+   "eligibilityQuote": "■ 모집 대상 - 만 19세 이상 - 제타·크랙 등 AI 캐릭터챗을 즐겨 쓰거나 관심 있는 분",
+   "tags": [],
+   "constraints": {
+    "minAge": 19,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "lone-palm-labs-inc-retro-ugc-1e4eb6e4",
+   "name": "[Lone Palm Labs, Inc.] Retro 서포터즈 모집 | 숏폼 UGC 크리에이터",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/359537",
+   "organizer": "Lone Palm Labs, Inc.",
+   "prize": null,
+   "eligibilityQuote": "- 모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) - 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 - 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "- 모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) - 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 - 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터…",
+     "source": "https://linkareer.com/activity/359537"
+    }
+   ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "retro-ugc-19479ae3",
+   "name": "[Retro] 서포티즈 모집| 숏폼 UGC 크리에이터 🎬",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.allforyoung.com/posts/89381",
+   "organizer": "Lone Palm Labs, Inc.",
+   "prize": null,
+   "eligibilityQuote": "📌 모집 개요모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "📌 모집 개요모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터…",
+     "source": "https://www.allforyoung.com/posts/89381"
+    }
+   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -161894,6 +161567,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "3-cbcde4f7",
+   "name": "노크선배 3기 모집[활동비 / 활동인증서 지급] (온라인 대학생 멘토링)",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/359431",
+   "organizer": "노크",
+   "prize": null,
+   "eligibilityQuote": "대학생",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-32b290f2",
    "name": "농식품 바우처 사업",
    "category": "지원사업",
@@ -161923,6 +161623,30 @@
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-a57a2048",
+   "name": "다이어트 챌린지 참여자 모집｜우수 참여자 브랜드 엠버서더 선발",
+   "category": "대외활동",
+   "kind": "대회",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/356112",
+   "organizer": "씨몬스터",
+   "prize": null,
+   "eligibilityQuote": "■ 모집 대상 - 건강 관리 및 다이어트 식단에 관심 있는 분 - 개인 SNS를 통해 식단과 경험을 기록할 수 있는 분",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -162021,6 +161745,30 @@
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213917"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-b3cec4c6",
+   "name": "더진스 세라듀 오로라 미스트 & 마스크 인스타그램 체험단 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/360731",
+   "organizer": "메드웰 주식회사",
+   "prize": null,
+   "eligibilityQuote": "■ 모집대상 뷰티·스킨케어에 관심이 많은 분 나만의 감성으로 뷰티 콘텐츠를 만들어보고 싶은 분",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -163481,6 +163229,32 @@
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213899"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "8-27e4f319",
+   "name": "제8회 뉴스읽기 뉴스일기 공모전 뉴스일기장 배포",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/368013",
+   "organizer": "한국언론진흥재단",
+   "prize": null,
+   "eligibilityQuote": "전 국민 누구나",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -165726,6 +165500,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ltl-global-hangout-buddy-e8a09388",
+   "name": "LTL GLOBAL HANGOUT BUDDY 지원자 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/356757",
+   "organizer": "LTL Seoul",
+   "prize": null,
+   "eligibilityQuote": "대상 제한 없음",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "microsoft-for-startups-founders-hub-37707e24",
    "name": "Microsoft for Startups Founders Hub",
    "category": "지원사업",
@@ -166483,6 +166284,33 @@
      "사업자"
     ],
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "znomusic-96d66db1",
+   "name": "ZNOMUSIC 레이블 싱어송라이터 모집",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://linkareer.com/activity/370818",
+   "organizer": "ZNOMUSIC",
+   "prize": null,
+   "eligibilityQuote": "대학생, 직장인/일반인",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"

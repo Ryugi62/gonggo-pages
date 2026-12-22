@@ -42,6 +42,9 @@ export function scrubListing(l: PublicListing): PublicListing {
 // 괄호 밖 한글이 6자 미만이면(「BrandStorm - Prelims(Delhi)」처럼 괄호가 지역을 가르는 영문 행사) 엮지 않는다.
 // 이른 날이면 놓치는 사람이 없고, 마감이 같아지면 목록의 같은 대회 묶기가 한 줄로 합친다. 상세 주소는 그대로.
 const bodyKey = (n: string) => n.normalize('NFC').replace(/\([^)]*\)|\[[^\]]*\]|「[^」]*」|『[^』]*』|<[^>]*>/g, '').replace(/\s*(?:참여자|참가자|참여팀|참가팀)?\s*모집(?:\s*안내)?\s*$/, '').replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase();
+/** 「[강원] 2027년 마을기업 모집 공고」 — 지역만 다르면 다른 공고다(12/23: 대구 12/28이 강원·경남 12/30에 옮겨 붙었다) */
+const regionOf = (n: string) => n.normalize('NFC').match(/^\s*\[(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)\]/)?.[1];
+const otherRegion = (a: string, b: string) => { const x = regionOf(a), y = regionOf(b); return !!x && !!y && x !== y; };
 const DAY = 86_400_000, NEAR_DAYS = 3;
 const gapDays = (a: string, b: string) => Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / DAY;
 function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>): PublicListing[] {
@@ -51,7 +54,7 @@ function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>): Pub
   for (const g of groups.values()) {
     if (g.length < 2) continue;
     for (const l of g) {
-      const pick = g.filter((o) => o !== l && (stale.has(o.slug) || stale.has(l.slug)) && o.deadline! < l.deadline! && gapDays(o.deadline!, l.deadline!) <= NEAR_DAYS)
+      const pick = g.filter((o) => o !== l && !otherRegion(o.name, l.name) && (stale.has(o.slug) || stale.has(l.slug)) && o.deadline! < l.deadline! && gapDays(o.deadline!, l.deadline!) <= NEAR_DAYS)
         .sort((x, y) => x.deadline!.localeCompare(y.deadline!))[0];
       if (pick) fix.set(l.slug, { deadline: pick.deadline, deadlineTime: pick.deadlineTime });
     }

@@ -173,5 +173,54 @@
   "name": "Digital Safety Hackathon 2026 (Sample Listing)",
   "requestedAt": "2026-12-23",
   "reason": "원 출처 제목이 「Sample Listing」(견본 게시물)"
+ },
+ {
+  "url": "https://www.allforyoung.com/posts/91696",
+  "slug": "g-3b4cc104",
+  "name": "✍️글쓰기 모임 [낙서장]",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(404·410)"
+ },
+ {
+  "url": "https://www.allforyoung.com/posts/91717",
+  "slug": "g-a08f8e16",
+  "name": "🥖🥖 니빵내빵_서울 빵지순례 같이 갈 사람? 🥐",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(404·410)"
+ },
+ {
+  "url": "https://www.allforyoung.com/posts/91810",
+  "slug": "economy-insight-signal-2-4657fe3a",
+  "name": "ECONOMY & INSIGHT 📈 SIGNAL 2기 모집",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(404·410)"
+ },
+ {
+  "url": "https://linkareer.com/activity/353912",
+  "slug": "g-fa72443a",
+  "name": "옷 잘 못 입어도 괜찮아요! 스타일링 체험단 모집",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(사이트 첫 화면으로 넘어감)"
+ },
+ {
+  "url": "https://linkareer.com/activity/357493",
+  "slug": "11-25-9a7e4a17",
+  "name": "[강동구청] 11.25.(수)「강동 전진탐험」 대학생 전공·진로 멘토 모집",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(사이트 첫 화면으로 넘어감, 11/25 행사 끝남)"
+ },
+ {
+  "url": "https://linkareer.com/activity/358881",
+  "slug": "g-cccef3f6",
+  "name": "누크커피, 이모생각(분식) 방문형 블로그 체험단",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(사이트 첫 화면으로 넘어감)"
+ },
+ {
+  "url": "https://linkareer.com/activity/357881",
+  "slug": "ai-6-7-8-99a415e9",
+  "name": "[효림의료재단] 대학생 AI 마케터 & 서포터즈 6·7·8기 모집",
+  "requestedAt": "2026-12-23",
+  "reason": "원문 삭제 확인(사이트 첫 화면으로 넘어감)"
  }
 ]

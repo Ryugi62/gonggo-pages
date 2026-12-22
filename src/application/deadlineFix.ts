@@ -2,7 +2,8 @@
 import type { PublicListing } from '../domain/listing.ts';
 import { isOpen, quoteDeadlineTime } from '../domain/freshness.ts';
 
-export interface DeadlineFix { url: string; reported: string; deadline: string; quote: string; checkedAt: string; time?: string }
+/** deadline null = 원문이 상시 모집(모음 사이트가 올린 날부터 석 달 뒤 날짜를 자동으로 붙인 것, 12/23) */
+export interface DeadlineFix { url: string; reported: string; deadline: string | null; quote: string; checkedAt: string; time?: string }
 
 /** reported = 고칠 때 원 사이트가 적어 둔 값. 그 값이 아니면(사이트가 고쳤거나 다음 회차에 주소를 다시 씀) 건드리지 않는다 */
 export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<string, DeadlineFix>): PublicListing[] {
@@ -10,6 +11,7 @@ export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<s
   return listings.map((l) => {
     const f = fixes.get(l.url);
     if (!f || l.deadline !== f.reported) return l;
+    if (f.deadline === null) return { ...l, deadline: null, deadlineTime: null, rolling: true };
     return { ...l, deadline: f.deadline, deadlineTime: f.time ?? quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? l.deadlineTime };
   });
 }
