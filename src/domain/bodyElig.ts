@@ -7,15 +7,17 @@ const HEAD = /^## .*(?:자격|대상|eligib)/i;
 const NOT_WHO = /시상|수상|제외|유의|주의|우대|대상작|작품/;
 /** 모든 나이를 부문으로 나눠 받는 글 · 제한이 없다고 말하는 글 */
 const DIVISIONS = /일반부|성인부|성인\s*부문|일반$/;
-const OPEN = /누구나|(?:제한|제약)\s*없|무관|불문|전\s*국민|일반인|직장인|많은\s*성인|anyone|open to all/i;
+const OPEN = /누구나|(?:제한|제약)\s*없|무관|불문|전\s*국민|일반인|직장인|많은\s*성인|모든\s*사람|anyone|open to all/i;
 /** 「전공 제한 없음」「국적 무관」「대학생 누구나」는 그 칸 하나, 그 사람들 안의 누구나일 뿐이다 · 국내 거주는 제한으로 치지 않는다 */
-const LOCAL_OPEN = /(?:전공|학년|학과|국적|성별|남녀|경력|학력|거주지?|국가|지역|인원)[^.\n]{0,10}?(?:(?:제한|제약)\s*없(?:음|이)?|무관|불문|관계\s*없이)|(?<=(?:청년|대학생|대학원생|휴학생|재학생|도민|시민)\s*)누구나|(?:대한민국|국내|한국)(?:\s*국내)?\s*거주자?/g;
+const LOCAL_OPEN = /(?:전공|학년|학과|국적|성별|남녀|경력|학력|거주지?|국가|지역|인원)[^.\n]{0,10}?(?:(?:제한|제약)\s*없(?:음|이)?|무관|불문|관계\s*없이)|(?<=(?:청년|대학생|대학원생|휴학생|재학생|도민|시민)\s*)누구나|(?:대한민국|국내|한국)(?:\s*국내)?(?:\s*[·,/]\s*외)?\s*거주자?/g;
 /** 나이를 안 가린다고 적었으면 「누구나」가 맞다 */
 const ANY_AGE = /(?:나이|연령)[^\n]{0,14}?(?:제한\s*없|무관|불문)/;
 const GUARDIAN = /[^.\n]*(?:법정\s*대리인|보호자)[^.\n]*/g;
-const UPPER_AGE = /(?:[~∼–-]|이상)\s*(?:만\s*)?\d{1,2}\s*세|\d{1,2}\s*세\s*(?:이하|미만)|\d0\s*대(?!\s*이상)/;
+const UPPER_AGE = /\d\s*(?:세\s*이상\s*(?:부터\s*)?[~∼–-]?|세?\s*[~∼–-])\s*(?:만\s*)?\d{1,2}\s*세|\d{1,2}\s*세\s*(?:이하|미만)|\d0\s*대(?!\s*이상)/; // 「- 만 19세 이상」의 글머리표는 범위가 아니다
 /** 나이 아래 끝뿐인 조건(만 14세 이상)은 「누구나」와 어긋나지 않는다 */
 const MIN_ONLY = /(?:만\s*)?1\d\s*세\s*이상(?!\s*(?:만\s*)?\d)(?:\s*성인)?/g;
+/** 「누구나」라고 적었어도 겪은 일·등록으로 가리는 조건 */
+const STRONG = /(?:임신|육아|양육)\s*(?:또는|및|·|중|경험)|장애인복지법|등록\s*장애인/;
 const HARD = /\d\s*세|\d0\s*대|남성|여성|거주|소재|도민|시민|재학|휴학|졸업|대학|청소년(?!과|\s*(?:활동|지도))|초등|중학|고등|청년|교사|선생님|노동자|종사자|국적/;
 
 /** 공고 내용의 자격 묶음. 없으면 빈 목록 */
@@ -28,23 +30,60 @@ export function whoLines(lines: readonly string[]): string[] {
 
 export interface BodyElig { eligibilityQuote: string | null; tags: EligibilityTag[]; constraints: Constraints }
 
-/** 「누구나」로 분류됐지만 원문 자격이 제한적이면 원문 자격으로 바꾼 값, 아니면 null */
-export function eligFromBody(l: { name: string; tags: readonly string[] }, lines: readonly string[]): BodyElig | null {
+type Src = { name: string; tags: readonly string[]; eligibilityQuote?: string | null };
+/** 기계가 적은 자격 칸 — 「연령 0~99999」는 나이를 안 가린다는 저장값, 「Unstop 필터」는 우리 수집기 이름표다(12/23 채점: 41쪽) */
+export function tidyElig(q: string | null): string | null {
+  if (!q) return q;
+  const t = q.replace(/^Unstop\s*필터\s*/, 'Eligibility: ').replace(/(^|·\s*)연령\s*0\s*~\s*9{3,}\s*(?:세)?\s*(?:·\s*|$)/g, '$1').replace(/(^|·\s*)연령\s*(\d{1,2})\s*~\s*9{3,}/g, '$1연령 $2세 이상').replace(/(^|·\s*)연령\s*(\d{1,3})\s*~\s*(\d{1,3})(?!\d|\s*세)/g, '$1연령 $2~$3세').replace(/\s*·\s*$/, '').trim();
+  return t || null;
+}
+/** 청년정책 칸(「연령 19~39세 · 학력 제한없음 · 도내 중독자 및 가족」)에서 제한 없는 칸을 빼고 남는 조건 */
+const policyLeft = (q: string): string => q.split(/\s*·\s*/).filter((x) => !/^(?:연령|학력|취업|전공|소득|혼인)\s*(?:제한\s*없음|무관)$/.test(x)).join(' · ');
+
+/** 대학생 말고도 받는 사람들 — 있으면 자격을 「대학생」 하나로 줄여 말하지 않는다 */
+const OTHERS = /직장인|취업\s*준비생|취준생|미취업|구직자|졸업(?:생|자|\s*후)(?!\s*(?:제외|불가))|일반인|일반부|창업가|종사자|프리랜서|(?:^|[,·/]\s*|및\s*|또는\s*|후기\s*|연령대\s*)청소년(?=\s*(?:$|[,·/.(]|및|또는|누구나))(?!\s*,\s*상담)|고등학생|(?:및|또는|[·,/]|과|와|,)\s*[^,.\n]{0,10}(?:시민|도민|군민|구민|주민|거주자)|(?:시민|도민|군민|구민|주민|거주자)\s*(?:및|또는|[·,/])|(?:^|\n)\s*\S{0,10}(?:도민|시민|군민|구민)\s+\S{0,4}\s*대학/;
+const NOT_OTHERS = /(?:일반인|직장인|고등학생|졸업(?:생|자)|청소년)[^.,·()\n]{0,8}(?:제외|불가|없음|외\s)|졸업\s*예정자?|[^\s,·]{0,6}(?:구민|시민|도민|군민|주민|거주자)[^,.·\n]{0,10}우대|중\s*[^\s,.]{0,6}\s*거주자[^.\n]{0,24}|(?:제외|불가)\s*[:：][^\n]*/g;
+export const alsoOthers = (q: string | null | undefined): boolean => !!q && OTHERS.test(q.replace(NOT_OTHERS, ''));
+/** 화면에 적는 대상 — 원문이 대학생 말고도 받으면 「대학생 등」 */
+export const audienceOf = (l: { tags: readonly string[]; eligibilityQuote: string | null }): string[] =>
+  l.tags.filter((t) => t !== '신입생').map((t) => (t === '대학생' && !l.tags.includes('누구나') && alsoOthers(l.eligibilityQuote) ? '대학생 등' : t));
+
+const brief = (who: readonly string[]): string => { let q = ''; for (const x of who) { if (q && q.length + x.length > 280) break; q += (q ? ' ' : '') + x; } return q; };
+const only = (c: Partial<Constraints>): Constraints => ({ minAge: null, maxAge: null, studentOnly: false, region: null, business: null, open: false, ...c });
+
+/** 「누구나」로 분류됐지만 원문 자격이 제한적이면 원문 자격으로 바꾼 값, 아니면 null. said = 싣지 못한 묶음까지 본 원문 자격(whoSaid) */
+export function eligFromBody(l: Src, lines: readonly string[], said: readonly string[] = []): BodyElig | null {
+  const quote0 = l.eligibilityQuote ?? '';
+  if (l.tags.includes('대학생') && !l.tags.includes('누구나') && !l.tags.includes('창업자') && quote0.length < 30 && !alsoOthers(quote0)) { // 「대학생」 칸뿐인데 원문은 졸업생·시민도 받는다
+    const who = whoLines(lines).length ? whoLines(lines) : said;
+    if (!alsoOthers(who.join('\n')) || !/대학생|대학\s*\(원\)\s*생|대학원생|대학교?\s*재학/.test(who.join('\n'))) return null; // 부문별로 나뉜 글에서 한 부문만 옮기지 않는다
+    const { minAge, maxAge } = parseConstraints(brief(who), '');
+    return { eligibilityQuote: brief(who), tags: l.tags.filter((t) => t !== '신입생') as EligibilityTag[], constraints: only({ minAge, maxAge }) };
+  }
   if (!l.tags.includes('누구나')) return null;
-  const who = whoLines(lines);
+  const strict = lines.concat(said).find((x) => /장애인복지법|등록\s*장애인/.test(x));
+  if (strict && /장애인/.test(l.name) && !/인식|이해/.test(l.name)) return { eligibilityQuote: strict, tags: [], constraints: only({}) };
+  if (/(?:^|· )(?:연령|학력|취업) /.test(quote0)) { // 청년정책 칸
+    const left = policyLeft(quote0);
+    const age = /연령 (\d{1,3})(?:~(\d{1,3})세|세 이상)/.exec(left);
+    if (!left) return null;
+    // 아이 나이(「1~6세」)는 신청하는 사람의 나이가 아니라 판정에 쓰지 않는다
+    return { eligibilityQuote: quote0, tags: l.tags.filter((t) => t !== '누구나') as EligibilityTag[], constraints: only(age && Number(age[1]) >= 13 ? { minAge: Number(age[1]), maxAge: age[2] ? Number(age[2]) : null } : {}) };
+  }
+  if (UPPER_AGE.test(quote0) && !whoLines(lines).length && !said.length) said = [quote0]; // 자격 칸에만 나이가 적힌 공고(「만 14세 ~ 26세」)
+  const who = said.length && UPPER_AGE.test(said.join('\n')) && !UPPER_AGE.test(whoLines(lines).join('\n')) ? said : whoLines(lines).length ? whoLines(lines) : said;
   const text = who.join('\n');
   if (!text || DIVISIONS.test(text) || ANY_AGE.test(text)) return null;
-  const said = text.replace(GUARDIAN, '').replace(LOCAL_OPEN, '');
-  if (!UPPER_AGE.test(said) && (OPEN.test(said) || !HARD.test(said.replace(MIN_ONLY, '')))) return null;
-  let quote = '';
-  for (const x of who) { if (quote && quote.length + x.length > 280) break; quote += (quote ? ' ' : '') + x; }
+  const plain = text.replace(GUARDIAN, '').replace(LOCAL_OPEN, '');
+  if (!UPPER_AGE.test(plain) && !STRONG.test(plain) && (OPEN.test(plain) || !HARD.test(plain.replace(MIN_ONLY, '')))) return null;
+  const quote = brief(who);
   const { minAge, maxAge } = parseConstraints(quote, '');
   // 읽어 낸 나이만 조건으로 쓴다 — 「대학생·창업가·종사자」처럼 여럿을 받는 글에서 하나만 골라 「안 맞음」이라 하지 않는다
   const constraints: Constraints = { minAge, maxAge, studentOnly: false, region: null, business: null, open: false };
   const t = text.replace(/대학생[^.,·()]{0,10}(?:제외|없음|불가)/g, '');
   const tags: EligibilityTag[] = [];
   if (/대학생|대학원생|대학\s*\(원\)\s*생|재학생|휴학생/.test(t)) tags.push('대학생');
-  if (/청년/.test(t)) tags.push('청년');
+  if (/청년(?!\s*(?:빈곤|문제|정책|세대))/.test(t)) tags.push('청년');
   // 9~24세 청소년처럼 성인이 드는 나이면 「청소년」 낱말만 보고 대상 밖이라 하지 않게 인용을 비우고 나이로만 판정한다
   return { eligibilityQuote: youthOnly(l.name, quote) && (maxAge ?? 0) >= 19 ? null : quote, tags, constraints };
 }

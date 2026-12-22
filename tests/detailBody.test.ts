@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detailBodyBlocks, splitBody, trimPage, bodyRows, LEAD_ROWS, isEnglishBody, englishIntro } from '../src/application/detailBody.ts';
+import { whoLineOf, detailBodyBlocks, splitBody, trimPage, bodyRows, LEAD_ROWS, isEnglishBody, englishIntro } from '../src/application/detailBody.ts';
 
 // SPEC §64 연결 — 상세 한 건의 자료(kit·prep)에서 고유 본문 블록을 만든다. 원문 부분 문자열만.
 const quote = '창업 초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하는 사업입니다. 심사: 사업성 30점, 지속가능성 70점';
@@ -134,5 +134,35 @@ describe('12/22 세 번째 채점', () => {
   it('자격이 아닌 묶음은 한 줄이 자격 칸과 겹쳐도 통째로 빠지지 않는다', () => {
     const r = splitBody(['## 기술 분야', '맥주·홈브루잉', '맞춤형 화장품(수분크림, 스킨)'], '창업 희망자 - 맞춤형 화장품(수분크림, 스킨) 제작 실습');
     expect(r.lead).toEqual(['## 기술 분야', '맥주·홈브루잉', '맞춤형 화장품(수분크림, 스킨)']);
+  });
+});
+
+describe('영어 안내가 원문보다 넓지 않다 (12/23 채점)', () => {
+  const f = (limit: 'only' | 'student' | null, eligibility: string, line = '') => englishIntro({ organizer: null, category: '공모전', eligibility, lines: [line], limit });
+  it('특정 학교·나이만이면 자격을 말하지 않고, 학생 대회면 「누구나」라 하지 않는다', () => {
+    expect(f('only', 'Eligibility: Undergraduate, Engineering Students')).toContain('낼 수 있는 사람은 아래 원문에서 확인해 주세요.');
+    expect(f('student', 'Eligibility: All')).not.toContain('누구나');
+    expect(f('student', 'Eligibility: Undergraduate')).toContain('대학생이 낼 수 있어요.');
+    expect(f(null, 'Eligibility: All')).toContain('누구나 낼 수 있어요.');
+  });
+  it('「up to」는 최대', () => expect(f(null, '', 'with a prize pool of up to ₹50,000 in total')).toContain('「최대 ₹50,000」'));
+});
+
+it('자격 칸과 같은 글에 이름표만 붙은 줄은 되풀이하지 않는다(12/23)', () => {
+  const q = '만 19세 ~ 34세 대한민국 청년 (피해 경험 관계없이 응모 가능)';
+  expect(splitBody(['전세사기 예방 수기를 모집합니다', `공모대상 : ${q}`], q).lead).toEqual(['전세사기 예방 수기를 모집합니다']);
+  expect(splitBody(['기자단을 모집합니다', '모집대상 : 만 19세 이상 34세 이하 청년'], '만 19세 이상 34세 이하 청년 전공과 무관하게 지원 가능').lead).toEqual(['기자단을 모집합니다']);
+});
+
+describe('자격 줄이 데려갈 자리 (12/23)', () => {
+  const q = '장애인복지법 제32조 규정에 의한 지적장애인 또는 자폐성장애인';
+  it('자격 이름표나 「참가 대상: …」 줄', () => {
+    expect(whoLineOf(['## 시상 대상', '1명', '## 참가 자격', '누구나'])).toBe('## 참가 자격');
+    expect(whoLineOf(['참가 대상: 만 11~25세 청소년'])).toBe('참가 대상: 만 11~25세 청소년');
+    expect(whoLineOf(['## 주제', '자유'])).toBeUndefined();
+  });
+  it('유의사항 속 자격 줄은 자격 칸에서 한 번만 보이고, 건너뛴 번호는 뗀다', () => {
+    const r = splitBody(['## 유의사항', `① ${q}`, '② 작품의 소유권은 신청자 본인에게 있어야 합니다'], `① ${q}`);
+    expect([...r.lead, ...r.rest]).toEqual(['## 유의사항', '작품의 소유권은 신청자 본인에게 있어야 합니다']);
   });
 });

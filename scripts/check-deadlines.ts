@@ -69,7 +69,11 @@ await Promise.all([...bySite].map(async ([host, list]) => {
     if ((budgetMs && Date.now() - started > budgetMs) || streak >= 10) break;
     const file = join(CACHE, `${createHash('sha1').update(l.url).digest('hex')}.html`);
     let html = existsSync(file) && Date.now() - statSync(file).mtimeMs < 86_400_000 ? readFileSync(file, 'utf8') : null; // 하루 지난 사본은 다시 받는다
-    if (html === null && process.env.CACHE_ONLY === '1') continue; // 받아 둔 원문만 다시 대조
+    if (html === null && process.env.CACHE_ONLY === '1') { // 받아 둔 원문만 다시 대조(읽는 규칙이 바뀌었을 때)
+      const old = ['deadline', 'fill', 'orig'].map((d) => file.replace(CACHE, join('.cache', d))).find(existsSync);
+      if (!old) continue;
+      html = readFileSync(old, 'utf8');
+    }
     if (html === null) {
       const at = Date.now();
       try {

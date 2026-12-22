@@ -30,7 +30,7 @@ describe('어떤 공고인가요? 칸', () => {
       let hit = 0, miss = 0;
       const end = () => { const x = hit > 0 && miss > 0; hit = miss = 0; return x; };
       let headed = false, broken = false;
-      for (const l of rows.get(urls.get(s)!) ?? []) { if (l.startsWith('## ')) { broken ||= headed && end(); end(); headed = true; } else if (shown.includes(text(l))) hit++; else miss++; }
+      for (const l of rows.get(urls.get(s)!) ?? []) { if (l.startsWith('## ')) { broken ||= headed && end(); end(); headed = true; } else if (shown.includes(text(l)) || shown.includes(text(l.replace(/^(?:\(?\d{1,2}[.)]|[①-⑳])\s*/, ''))) || (/^\S{0,6}\s?(?:자격|대상)\s*[:：]/.test(l) && shown.includes(text(l.replace(/^[^:：]{1,10}[:：]/, '')))) || (text(elig.get(s) ?? '').length >= 16 && text(l).includes(text(elig.get(s)!)))) hit++; /* 번호를 뗀 줄 · 자격 칸이 대신 보여 주는 줄 */ else miss++; }
       return broken || (headed && end());
     }).map(([s]) => s);
     expect(cut).toEqual([]);

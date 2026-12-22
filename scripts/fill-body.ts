@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { bodyHost, bodyLines } from '../src/domain/bodyExtract.ts';
+import { bodyHost, bodyLines, englishLimit, whoSaid } from '../src/domain/bodyExtract.ts';
 import { fillFetchUrl, fillSiteOf } from '../src/domain/fillExtract.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readBodies, writeBodies } from '../src/adapters/bodyStore.ts';
@@ -23,13 +23,17 @@ const open = readListings(LISTINGS_PATH).listings.filter((l) => (!l.deadline || 
 const have = process.env.REDO ? new Map() as ReturnType<typeof readBodies> : readBodies(); // REDO=1 옮기는 규칙이 바뀌면 받아 둔 원문으로 전부 다시
 const rows = new Map(open.flatMap((l) => { const r = have.get(l.url); return r && (r.lines.length || r.at > again) ? [[l.url, r] as const] : []; }));
 const stat = { kept: rows.size, cache: 0, fetched: 0, none: 0, fail: 0, left: 0 };
-const put = (url: string, lines: string[] | null) => { rows.set(url, { url, lines: lines ?? [], at: today }); if (!lines) stat.none++; };
+const put = (l: (typeof open)[number], lines: string[] | null, raw: string) => {
+  const who = whoSaid(l.url, raw), limit = /unstop\.com/.test(l.url) ? englishLimit(l.url, raw) : null;
+  rows.set(l.url, { url: l.url, lines: lines ?? [], at: today, ...(who.length ? { who } : {}), ...(limit ? { limit } : {}) });
+  if (!lines) stat.none++;
+};
 
 const todo = new Map<string, typeof open>();
 for (const l of open) {
   if (rows.has(l.url)) continue;
-  const lines = ['orig', 'deadline', 'fill'].map((d) => file(d, l.url)).filter(existsSync).map((f) => bodyLines(l.url, l.name, readFileSync(f, 'utf8'))).find(Boolean);
-  if (lines) { put(l.url, lines); stat.cache++; } else { const h = bodyHost(l.url)!; todo.set(h, [...(todo.get(h) ?? []), l]); }
+  const got = ['orig', 'deadline', 'fill'].map((d) => file(d, l.url)).filter(existsSync).map((f) => readFileSync(f, 'utf8')).map((raw) => ({ raw, lines: bodyLines(l.url, l.name, raw, l.deadline) })).find((x) => x.lines);
+  if (got) { put(l, got.lines, got.raw); stat.cache++; } else { const h = bodyHost(l.url)!; todo.set(h, [...(todo.get(h) ?? []), l]); }
 }
 mkdirSync('.cache/fill', { recursive: true });
 await Promise.all([...todo].map(async ([, ls]) => {
@@ -43,8 +47,8 @@ await Promise.all([...todo].map(async ([, ls]) => {
       if (!res.ok) throw Error(String(res.status));
       const raw = await res.text();
       writeFileSync(file('fill', l.url), raw);
-      const lines = bodyLines(l.url, l.name, raw);
-      put(l.url, lines); if (lines) stat.fetched++;
+      const lines = bodyLines(l.url, l.name, raw, l.deadline);
+      put(l, lines, raw); if (lines) stat.fetched++;
       streak = 0;
     } catch { stat.fail++; streak++; }
     await new Promise((r) => setTimeout(r, Math.max(0, 1100 - (Date.now() - at))));

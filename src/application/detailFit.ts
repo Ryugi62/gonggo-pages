@@ -12,6 +12,8 @@ export const ASK_ANSWERS_HREF = '/start/?q=1';
 export const ELIG_FALLBACK = '원문에서 확인해 주세요';
 /** 자격 값은 없지만 같은 화면 아래 공고 내용에 자격이 실려 있을 때 */
 export const ELIG_BELOW = '아래 공고 내용에 있어요';
+/** 자격이 적힌 자리로 데려가는 값 — 「대학생 등」은 누가 더 되는지가 아래에 있다 */
+export const eligJumps = (value: string): boolean => value === ELIG_BELOW || /대학생 등/.test(value);
 
 const squash = (s: string): string => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
 /** 상세 부제 — 제목(titleNameFull)과 겹치면 생략(웹 10회차 r1: 부제가 제목을 그대로 반복). 겹침 = 한쪽이 다른 쪽을 품음 */
@@ -24,7 +26,7 @@ export function subtitleOf(shown: string, original: string): string | null {
 /** 정보 행 3줄 — 마감(날짜 · D-day) · 자격(분류 칩 → 한국어 한 줄 → 안내) · 상금. 영어 원문 인용은 자격 값에 싣지 않는다 */
 export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligLine?: string | null; prize?: string | null }): { label: string; value: string }[] {
   const eligLine = o.eligLine && /[가-힣]/.test(o.eligLine) && o.eligLine.length <= 48 ? o.eligLine : null;
-  const tags = o.tags.filter((t) => t !== '신입생');   // §63 신입생은 입구 분류(파생) — 자격 줄엔 쓰지 않는다
+  const tags = o.tags.filter((t) => t !== '신입생');   // 부르는 곳은 audienceOf(「대학생 등」)를 거친다 · §63 신입생은 입구 분류(파생) — 자격 줄엔 쓰지 않는다
   return [
     { label: DETAIL_ROW_LABELS.deadline, value: o.deadlineText ? (o.ddayLabel ? `${o.deadlineText} · ${o.ddayLabel}` : o.deadlineText) : '상시 모집' },
     { label: DETAIL_ROW_LABELS.eligibility, value: tags.length ? tags.join(' · ') : eligLine ?? ELIG_FALLBACK },

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { bodyLines, HEAD_MARK, BODY_MAX, BODY_MIN } from '../src/domain/bodyExtract.ts';
+import { bodyLines, englishLimit, whoSaid, HEAD_MARK, BODY_MAX, BODY_MIN } from '../src/domain/bodyExtract.ts';
 // SPEC §66 — 열린 상세에 원문의 공고 내용을 옮긴다. 만들지 않고 고르기만 한다.
 const long = '부산의 미래 직업과 평생교육에 대한 창의적인 아이디어를 발굴하고, 생성형 AI를 활용한 새로운 가능성을 공유하기 위해 공모전을 개최합니다.';
 const wev = (inner: string) => `<div class="menu">로그인 회원가입</div><div class="comm-desc" id="viewContents">${inner}</div><div>인기 공모전</div>`;
@@ -193,5 +193,28 @@ describe('bodyLines', () => {
   it('번호로 이어지는 줄의 둘째 번호가 이름표처럼 생겨도 묶음을 가르지 않는다(스프링샤인 2. 성인 부문)', () => {
     expect(go([long, '■ 참가 자격', '1. 아동, 청소년 부문', '- 미취학 아동 및 초등학생', '2. 성인 부문', '- 만 19세 이상'])).toEqual([long, H('참가 자격'), '1. 아동, 청소년 부문', '미취학 아동 및 초등학생', '2. 성인 부문', '만 19세 이상']);
     expect(go([long, '1. 공모 주제', '자유', '2. 참가 자격', '누구나'])).toEqual([long, H('공모 주제'), '자유', H('참가 자격'), '누구나']);
+  });
+});
+
+describe('빠지면 안 되는 줄 (12/23 채점)', () => {
+  const W = 'https://www.wevity.com/?ix=1';
+  const b = (ls: string[], deadline: string | null = '2027-01-10') => bodyLines(W, 'x', wev([long, ...ls].map((x) => `<p>${x}</p>`).join('')), deadline)!;
+  it('마감 날짜가 섞였어도 분량 조건은 남긴다(ALONA)', () => expect(b(['■ 작품 조건', '- 신작만 응모할 수 있습니다', '- 분량: 마감 1월 10일 23시까지 25화 이상 또는 본문 합계 10만 자 이상'])).toContain('분량: 마감 1월 10일 23시까지 25화 이상 또는 본문 합계 10만 자 이상'));
+  it('접수 마감과 다른 날의 제출일은 일정에 남기고, 같은 날이면 마감 칸 하나만 말한다', () => {
+    const ls = ['■ 진행 일정', '- 과제 제출: 2027. 1. 11.(월) ~ 1. 15.(금)', '- 최종 산출물 제출 마감: 2027.02.14(일)', '- 작품 제출: 2027.1.10까지', '- 참가 접수: 2026.12.1 ~ 2027.1.9', '- 심사: 2027. 1. 18.'];
+    expect(b(ls)).toEqual(expect.arrayContaining(['과제 제출: 2027. 1. 11.(월) ~ 1. 15.(금)', '최종 산출물 제출 마감: 2027.02.14(일)', '심사: 2027. 1. 18.']));
+    expect(b(ls).join()).not.toMatch(/작품 제출|참가 접수/);
+  });
+  it('「오디션 일정」의 날짜 줄은 시각만 남기지 않는다', () => expect(b(['■ 오디션 일정', '2027년 1월 16일 토요일', '남자 오후 12시, 여자 오후 1시'])).toContain('2027년 1월 16일 토요일'));
+  it('주소를 빼면 이름만 되풀이되는 채널 칸은 싣지 않는다', () => expect(b(['■ SNS 채널', '모찌가드', '엠매니지먼트', '■ 공모 주제', '자유 주제로 만든 짧은 영상']).join()).not.toMatch(/채널/));
+  it('원문 자격 — 한 줄 이름표, 주소가 섞여 싣지 못한 묶음까지', () => {
+    expect(whoSaid(W, wev(`<p>${long}</p><p>● 모집대상: 19세 ~ 34세 청년 15명</p><p>● 접수</p>`))).toEqual(['19세 ~ 34세 청년 15명']);
+    expect(whoSaid(W, wev('<p>■ 참가자격</p><p>만 19세~34세 청년</p><p>자세한 내용은 https://a.kr 를 보고 신청</p><p>■ 시상 대상</p><p>1명</p>'))).toEqual(['만 19세~34세 청년']);
+  });
+  it('영어 원문이 좁히는 말을 알아본다', () => {
+    const e = (t: string) => englishLimit('https://unstop.com/a-1', JSON.stringify({ data: { competition: { details: `<p>${t}</p>` } } }));
+    for (const t of ['Open exclusively to Engineering Students', 'Open only to IIT Kanpur undergraduate students', 'College students aged 18 years or older', 'This round is exclusively for students enrolled in the BS Degree', 'The competition is open only to postgraduate students.']) expect(e(t), t).toBe('only');
+    expect(e('Students from any college can form a team')).toBe('student');
+    for (const t of ['Open to all', 'Only one entry per team', 'Anyone can join the quiz']) expect(e(t), t).toBeNull();
   });
 });

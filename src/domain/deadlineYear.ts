@@ -100,15 +100,26 @@ export function termTime(deadline: string, text: string): { time: string; quote:
     const start = h.range ? hs[i - 1]!.at : h.at;
     const before = text.slice(Math.max(0, start - 30), start);
     const lastOf = (re: RegExp) => Math.max(-1, ...[...before.matchAll(new RegExp(re.source, 'gi'))].map((k) => k.index ?? -1));
-    if (lastOf(APPLY) <= lastOf(OTHER) || /"\s*:\s*"/.test(before)) continue; // JSON 칸의 시각은 접수 마감이 아닐 수 있다
+    if (/"\s*:\s*"/.test(before)) continue; // JSON 칸의 시각은 접수 마감이 아닐 수 있다
+    const after = text.slice(h.end, h.end + 80);
+    const apply = lastOf(APPLY), other = lastOf(OTHER);
+    // 이름표가 앞에 없으면 「모집공고 : A ~ B」이거나, 날짜 뒤에 「…: 완성본 제출 마감」이라 적은 것만
+    const behind = other < 0 && apply < 0 && (h.range ? /모집/.test(before) : /^[^:：\n]{0,30}[:：]\s*[^:：\n]{0,34}(?:제출|접수|응모|신청)\s*마감/.test(after) && !OTHER.test(after.slice(0, 50)));
+    if (apply <= other && !behind) continue;
+    const apart = /^\s*일?\s*(?:\([^)]{1,6}\))?[^:：\d]{0,8}접수\s*시작\s*\d{1,2}:\d{2}[^\d]{0,8}접수\s*마감\s*(\d{1,2}):(\d{2})/.exec(after); // 「~2월 3일 - 접수 시작 00:00 - 접수 마감 18:00」
+    if (apart) { found.set(`${apart[1].padStart(2, '0')}:${apart[2]}`, text.slice(Math.max(0, start - 20), h.end + apart[0].length).trim()); continue; }
     const t = /^\s*일?\s*[.,]?\s*(?:[([]\s*[월화수목금토일](?:요일)?\s*[)\]])?\s*[,.]?\s*[([]?\s*(오전|오후|낮|밤|자정|정오)?\s*(?:(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{1,2})\s*분)?))?/.exec(text.slice(h.end, h.end + 30));
-    if (!t || (!t[2] && t[1] !== '자정' && t[1] !== '정오') || /^\s*(?::\d{2})?\s*[~∼–-]\s*\d/.test(text.slice(h.end + t[0].length, h.end + t[0].length + 8))) continue;
+    if (!t || (!t[2] && t[1] !== '자정' && t[1] !== '정오') || /^\s*(?::\d{2})?\s*[~∼–-]\s*(?:오전|오후)?\s*\d{1,2}\s*(?::\d|시)/.test(text.slice(h.end + t[0].length, h.end + t[0].length + 14))) continue;
     let hh = t[2] ? Number(t[2]) : t[1] === '정오' ? 12 : 24;
     const mm = Number(t[3] ?? t[4] ?? 0);
-    if (/오후|밤/.test(t[1] ?? '') && hh < 12) hh += 12;
+    const half = /^\s*(?::\d{2})?\s*([ap])\.?m\b/i.exec(text.slice(h.end + t[0].length, h.end + t[0].length + 8))?.[1]?.toLowerCase(); // 「11:59:59pm」
+    if ((/오후|밤/.test(t[1] ?? '') || half === 'p') && hh < 12) hh += 12;
     if (hh > 24 || mm > 59 || (hh === 0 && mm === 0)) continue; // 00:00은 날짜만 적은 칸이다
     found.set(hh === 24 ? '23:59' : `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, text.slice(Math.max(0, start - 20), h.end + t[0].length).trim());
   }
+  if (found.size > 1) found.delete('23:59'); // 모음 사이트가 시각을 모를 때 적는 값 — 본문에 다른 시각이 있으면 그것
+  const min = (x: string) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3));
+  if (found.size === 2) { const [a, b] = [...found.keys()].sort(); if (min(b!) - min(a!) === 1) found.delete(b!); } // 「17:59:59 까지」와 「18:00」은 같은 마감
   if (found.size !== 1) return null;
   const [[time, quote]] = [...found];
   return { time, quote };

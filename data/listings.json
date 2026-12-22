@@ -112,7 +112,7 @@
    "url": "https://unstop.com/hackathons/codequest-national-tech-hackathon-2026-dotrepo-1771441",
    "organizer": "DotRepo",
    "prize": null,
-   "eligibilityQuote": "Unstop 필터 Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
+   "eligibilityQuote": "Eligibility: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
    "tags": [
     "대학생"
    ],
@@ -372,17 +372,14 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "job_requirement: 9~24세 연령이라면 누구나 about_job: '2026 책갈피 추천 인성도서' 중 1권을 읽고 편지 수신자 및 선정 이유, 책을 읽고 난 후 경험한 내적 변화, 책을 읽으며 가장 인상 깊게 다가왔던 '책 속 인생문장'을 포함하여 독서편지 작성 reward: 총 206명 / 총 시상금 2,100만 원 (대상 1명 교보문고 상",
-   "tags": [
-    "청년",
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": 9,
     "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -1494,17 +1491,14 @@
    "organizer": "교보교육재단",
    "prize": "총상금 2,100만원",
    "eligibilityQuote": "○ 지원자격 - 9~24세 연령이라면 누구나 ○ 접수방법 - 교보교육재단 홈페이지에서 공모전 신청 양식 다운로드 및 작성 후 홈페이지 온라인 접수",
-   "tags": [
-    "청년",
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": 9,
     "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -2712,17 +2706,15 @@
    "prize": null,
    "eligibilityQuote": "지원자격: 만 19~39세 대구·경북 거주. 재학생·졸업예정자·취업준비생·직장인·경력보유여성 누구나",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -3200,7 +3192,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179608",
    "organizer": "카이스트청년창업투자지주 주식회사",
    "prize": null,
-   "eligibilityQuote": "신청대상 반도체 분야 (예비)창업자 및 스타트업, 창업지원기관·연구기관·투자 관계자 등 용인 반도체 스타트업 생태계에 관심 있는 누구나 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 온라인 신청 (별도 제출서류 없음) 온라인 신청서(이름·소속·직책·이메일·연락처·소속 구분, 개인정보 수집·",
+   "eligibilityQuote": "신청대상 반도체 분야 (예비)창업자 및 스타트업, 창업지원기관·연구기관·투자 관계자 등 용인 반도체 스타트업 생태계에 관심 있는 누구나 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 온라인 신청 (별도 제출서류 없음) 온라인 신청서(이름·소속·직책·이메일·연락처·소속 구분, 개인정보 수집",
    "tags": [
     "누구나"
    ],
@@ -3544,17 +3536,15 @@
    "prize": null,
    "eligibilityQuote": "지원자격: 만 19~39세 대구·경북 거주. 재학생·졸업예정자·취업준비생·직장인·경력보유여성 누구나 활동내용:",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -5142,16 +5132,15 @@
    "prize": null,
    "eligibilityQuote": "신청대상 - 충청남도 내 창업 예정인 청년 예비창업자 또는 - 충청남도 소재 사업장을 운영 중인 청년 기창업자(업종제한 없음) *(청년) 19세 이상 39세 이하(1986년 1월 3일 ~ 2007년 1월 2일) 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 교육신청서 제출하신 서류는 사업운",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "충남",
+    "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -11114,7 +11103,7 @@
    "url": "https://unstop.com/hackathons/code-conqueror-india-2026-national-hackathon-wecodecoders-1772304",
    "organizer": "WeCodeCoders",
    "prize": null,
-   "eligibilityQuote": "Unstop 필터 Engineering Students, Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
+   "eligibilityQuote": "Eligibility: Engineering Students, Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others",
    "tags": [
     "대학생"
    ],
@@ -13493,8 +13482,7 @@
    "eligibilityQuote": "■ 지원 자격 만 19세 이상 ~ 만 39세 이하 청년 대학생, 재직자, 비전공자 등 누구나 지원 가능",
    "tags": [
     "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -13502,7 +13490,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -14578,8 +14566,7 @@
    "prize": null,
    "eligibilityQuote": "대상 : 19~35 세 청년 누구나 3 가지 테마 부스를 체험하고 선물도 받아가세요 !",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -14587,7 +14574,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -17912,16 +17899,14 @@
    "organizer": "이천시",
    "prize": "총상금 250만원",
    "eligibilityQuote": "● 지원 자격 - 18세 미만 아동 누구나 (전국 공모) ● 참가 부문 및 규격",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": 17,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -29741,8 +29726,7 @@
    "prize": null,
    "eligibilityQuote": "● 참가 자격 및 모집대상 - 만 19세~만 39세 청년 누구나 ● 모집 인원",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -29750,7 +29734,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -30468,8 +30452,7 @@
    "prize": null,
    "eligibilityQuote": "- 모집 대상: 만 16~29세 청년 누구나 - 진행 언어: 영어",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 16,
@@ -30477,7 +30460,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -32312,23 +32295,22 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213801",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 한국장학재단의 학자금대출 부실채무자로 신용유의정보에 등록된 자 - (연령 기준) 만39세 이하 - (기타 조건) 본인 또는 직계존속이 계속하여 1년 이상 도내에",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 한국장학재단의 학자금대출 부실채무자로 신용유의정보에 등록된 자 - (연령 기준) 만39세 이하 - (기타 조건) 본인 또는 직계존속이 계속하여 1년 이상 도내에",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 한국장학재단의 학자금대출 부실채무자로 신용유의정보에 등록된 자 - (연령 기준) 만39세 이하 - (기타 조건) 본인 또는 직계존속이 계속하여 1년 이상 도내에…",
+     "quote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 한국장학재단의 학자금대출 부실채무자로 신용유의정보에 등록된 자 - (연령 기준) 만39세 이하 - (기타 조건) 본인 또는 직계존속이 계속하여 1년 이상 도내에…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213801"
     },
     {
@@ -34430,8 +34412,7 @@
    "eligibilityQuote": "대학생 대학원생 일반인 만 18세 ~ 29세 IT분야 실무 경험과 취업을 희망하는 청년 구직자",
    "tags": [
     "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 18,
@@ -34439,7 +34420,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -35001,8 +34982,7 @@
    "eligibilityQuote": "[지원 대상] 서울·경기권에 거주하는 20대 청년 직장인, 대학생, 휴학생, 쉬었음 청년 등 현재 상황과 관계없이 누구나 지원할 수 있습니다.",
    "tags": [
     "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -35010,7 +34990,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -36910,18 +36890,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112427",
    "organizer": "서울시",
    "prize": null,
-   "eligibilityQuote": "● 참가 자격 9세~24세 청소년 누구나! ● 공모 주제",
-   "tags": [
-    "청년",
-    "누구나"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": 9,
     "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -42211,18 +42188,15 @@
    "url": "https://linkareer.com/activity/364386",
    "organizer": "영동군청소년상담복지센터",
    "prize": null,
-   "eligibilityQuote": "■ 참가대상 만9세~24세 청소년 누구나 (학교밖 청소년 포함)",
-   "tags": [
-    "청년",
-    "누구나"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
     "minAge": 9,
     "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -49838,18 +49812,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113896",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~20 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~20세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 20,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -49871,18 +49844,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213785",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 미취업자,(예비)창업자,단기근로자",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 미취업자,(예비)창업자,단기근로자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -59108,16 +59080,14 @@
    "organizer": "중앙일보",
    "prize": null,
    "eligibilityQuote": "● 참가 자격 - 5~13세 어린이 누구나 • 유치부 (5~7세)",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": 5,
     "maxAge": 13,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -65012,8 +64982,7 @@
    "prize": "시상규모 350만원",
    "eligibilityQuote": "만 19세~39세 청년 누구나",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -65021,7 +64990,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -95623,10 +95592,10 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113715",
    "organizer": "굿네이버스 부산울산경남본부",
    "prize": null,
-   "eligibilityQuote": "동 연령대 청소년, 대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "환경과 지속가능한 미래에 관심 있는 대학생 및 청년",
    "tags": [
     "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -95634,7 +95603,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -95727,7 +95696,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2026-12-24",
-   "deadlineTime": null,
+   "deadlineTime": "14:59",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113097",
    "organizer": "한국스마트그리드협회",
@@ -100382,18 +100351,18 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112737",
    "organizer": "국립세계문자박물관",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "SNS 활용 및 콘텐츠 제작 경험이 있는 대학생 등 만 19세 이상 34세 이하 청년 외국어 능력 및 문자 관련 전문지식과 무관하게 지원 가능",
    "tags": [
     "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -100433,10 +100402,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113599",
    "organizer": "한국소비자포럼",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "취업이라는 정해진 트랙 대신 나만의 판을 짜고 싶은 대학생",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -100444,7 +100412,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -101713,7 +101681,7 @@
    "name": "Samadhan 1.0",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2026-12-27",
+   "deadline": "2026-12-26",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/samadhan-10-indian-institute-of-management-lucknow-1881397",
@@ -104067,7 +104035,7 @@
    "category": "대외활동",
    "kind": "공모",
    "deadline": "2026-12-29",
-   "deadlineTime": null,
+   "deadlineTime": "23:30",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113463",
    "organizer": "모인 해외송금",
@@ -104319,18 +104287,15 @@
    "url": "https://linkareer.com/activity/370548",
    "organizer": "주식회사 라이즈러닝",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
+   "eligibilityQuote": "국민내일배움카드 보유 및 발급 가능자 (졸업예정자, 취준생, 비전공자 모두 가능)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -105541,7 +105506,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2026-12-30",
-   "deadlineTime": null,
+   "deadlineTime": "16:00",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113505",
    "organizer": "한국과학창의재단",
@@ -105828,18 +105793,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113429",
    "organizer": "고양시 토당청소년수련관",
    "prize": null,
-   "eligibilityQuote": "동 연령대 청소년, 대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "스포츠 대회/행사에 관심이 있는 청년(20-24세)",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 20,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -108867,17 +108831,15 @@
    "url": "https://linkareer.com/activity/366456",
    "organizer": "더모자이크엔터테인먼트",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "13세 ~ 30세 이하 남여",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 13,
+    "maxAge": 30,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -109695,19 +109657,17 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112470",
    "organizer": "사단법인사피엔스4.0",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생, 기타",
+   "eligibilityQuote": "만 19세 ~ 34세 대한민국 청년 (전세사기 피해 경험 관계없이 응모 가능)",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -109775,19 +109735,17 @@
    "url": "https://linkareer.com/activity/366375",
    "organizer": "사피엔스4.0",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "만 19세 ~ 34세 대한민국 청년 (전세사기 피해 경험 관계없이 응모 가능)",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -110749,18 +110707,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213757",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -112112,18 +112069,17 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112989",
    "organizer": "고양시일산종합사회복지관",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생, 기타",
+   "eligibilityQuote": "만 29세 이하 청년 10명",
    "tags": [
-    "대학생",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 29,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -112553,19 +112509,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=108654",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "경기도 내 주소(거주 및 소속)가 있는 청년(만19세~34세)",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -115871,17 +115825,15 @@
    "url": "https://linkareer.com/activity/369186",
    "organizer": "더블하트",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "임신 및 육아 경험이 있는 모든 양육자 임신 또는 육아 경험을 바탕으로 에세이 작성이 가능한 누구나",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -115897,17 +115849,15 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113454",
    "organizer": "더블하트(주)",
    "prize": null,
-   "eligibilityQuote": "제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "임신 및 육아 경험이 있는 모든 양육자 임신 또는 육아 경험을 바탕으로 에세이 작성이 가능한 누구나",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -116591,14 +116541,14 @@
    "url": "https://www.all-con.co.kr/view/contest/541198",
    "organizer": "오픈스카이에듀",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "4년제 대학교 재학생, 휴학생, 졸업예정자 및 졸업생 진로·진학(고입·대입) 분야에 관심이 있는 자 책임감 있고 성실하게 활동에 참여 가능한 자",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -117887,7 +117837,7 @@
    "url": "https://unstop.com/hackathons/craft-n-code-delhi-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iiit--1746233",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Unstop 필터 Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
+   "eligibilityQuote": "Eligibility: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
    "tags": [
     "대학생"
    ],
@@ -117913,7 +117863,7 @@
    "url": "https://unstop.com/hackathons/craft-n-code-haryana-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iii-1746142",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Unstop 필터 Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
+   "eligibilityQuote": "Eligibility: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
    "tags": [
     "대학생"
    ],
@@ -117965,7 +117915,7 @@
    "url": "https://unstop.com/hackathons/craft-n-code-tamil-nadu-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology--1746234",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Unstop 필터 Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
+   "eligibilityQuote": "Eligibility: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
    "tags": [
     "대학생"
    ],
@@ -117991,7 +117941,7 @@
    "url": "https://unstop.com/hackathons/craft-n-code-telangana-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-i-1746232",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Unstop 필터 Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
+   "eligibilityQuote": "Eligibility: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law, Arts, Commerce, Sciences & Others",
    "tags": [
     "대학생"
    ],
@@ -121777,10 +121727,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113741",
    "organizer": "십시일밥",
    "prize": null,
-   "eligibilityQuote": "대학생 대학원생 일반인",
+   "eligibilityQuote": "전국의 모든 대학생 (재학·휴학·졸업생 포함) 학기 중·휴학 중 모두 지원 가능하며, 본인의 상황에 맞게 유연하게 활동할 수 있습니다. 청년 빈곤 문제 해결에 관심이 있고, 관련 활동에 적극 참여할 열정이 있는 분 주도적으로 프로젝트를 기획하고 실현해보고 싶은 분 대면 및 비대면 활동에 적극적으로 참여할 수 있는 분",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -121788,7 +121737,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122006,17 +121955,15 @@
    "url": "https://linkareer.com/activity/372231",
    "organizer": "재단법인 넥스트챌린지",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "창업 3년 초과~7년 이내의 서귀포시 소재 혹은 서귀포시에 사업확장을 희망하는 창업 도약기 스타트업 / ※ 소재지 이전 필수 (상세내용은 공고문 6.선정자의 의무 확인)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -124883,7 +124830,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-01-05",
-   "deadlineTime": null,
+   "deadlineTime": "17:59",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113177",
    "organizer": "(주)케이피알앤드어소시에이츠",
@@ -125766,8 +125713,7 @@
    "prize": null,
    "eligibilityQuote": "인원 회차당 30명 내외 (강연의 경우 회차 당 100명 내외)대상 만 19~만 39세 청년 누구나장소 수원 지관서가 신청링크 https://forms.gle/MHMsfJqTSPKh47rHA ※ 세부 일정 및 운영 내용은 운영 여건과 참여자 특성에 따라 일부 조정될 수 있습니다.",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -125775,7 +125721,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -127332,7 +127278,7 @@
    "category": "대외활동",
    "kind": "기타",
    "deadline": "2027-01-07",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/546163",
    "organizer": "DB김준기문화재단",
@@ -127356,7 +127302,7 @@
    "category": "장학",
    "kind": "공모",
    "deadline": "2027-01-07",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112908",
    "organizer": "DB김준기문화재단",
@@ -128285,7 +128231,7 @@
    "category": "대외활동",
    "kind": "기타",
    "deadline": "2027-01-08",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/545383",
    "organizer": "에몬스가구",
@@ -129462,8 +129408,7 @@
    "prize": "시상규모 80만원",
    "eligibilityQuote": "■ 모집 대상 | 만 19~29세 서울/경기 청년 누구나 ■ 모집 기간 | ~2026. 10. 31 ■ 참여 방법 | https://forms.gle/Ra7cUK3icEbMeEp56",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -129471,7 +129416,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -129707,17 +129652,17 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112450",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
+   "eligibilityQuote": "공예를 주제로 작업하는 청년 공예작가(개인 및 단체) 청년 공예작가 : 서울시 거주 19~39세 전문 청년예술인(대학생 제외)으로,「예술인복지법」 제2조에 따른 예술활동증명을 완료한 예술인 서울에서 활동한 내역의 포트폴리오 등 예술활동 증명 필요. 단, 졸업전 및 학위 청구전이나 타 기관에서 지원 받았거나 받을 예정인 전시는 신청 불가",
    "tags": [
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -129763,14 +129708,14 @@
    "url": "https://linkareer.com/activity/365130",
    "organizer": "비디에이아이(BDAI)",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "데이터·AI에 관심 있는 대학(원)생 및 취업 준비생 졸업생 및 BDAI 비회원 참여 가능 / 개인 또는 최대 4인 팀 현직자 등 일반인 참여 불가",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -129813,14 +129758,14 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113007",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "대학생 대학원생",
+   "eligibilityQuote": "데이터·AI에 관심 있는 대학(원)생 및 취업 준비생 졸업생 및 BDAI 비회원 참여 가능 / 개인 또는 최대 4인 팀 현직자 등 일반인 참여 불가",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -131916,7 +131861,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-01-11",
-   "deadlineTime": null,
+   "deadlineTime": "11:00",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113767",
    "organizer": "(주)아캐인, 비비드(VIVID)",
@@ -133389,7 +133334,7 @@
    "category": "대외활동",
    "kind": "공모",
    "deadline": "2027-01-14",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112917",
    "organizer": "문화체육관광부",
@@ -137430,7 +137375,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-01-18",
-   "deadlineTime": null,
+   "deadlineTime": "16:00",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113526",
    "organizer": "SBS문화재단",
@@ -140806,17 +140751,15 @@
    "url": "https://linkareer.com/activity/368167",
    "organizer": "스프링샤인",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "장애인복지법 제32조와 동법 시행령 제2조 규정에 의한 지적장애인 또는 자폐성장애인",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -140856,17 +140799,15 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112548",
    "organizer": "하나금융그룹",
    "prize": null,
-   "eligibilityQuote": "제한없음, 기타",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "① 장애인복지법 제32조와 동법 시행령 제2조 규정에 의한 지적장애인 또는 자폐성장애인",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -144113,7 +144054,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-01-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113297",
    "organizer": "사단법인 한국디자인혁신협회",
@@ -144222,19 +144163,17 @@
    "url": "https://linkareer.com/activity/369284",
    "organizer": "서울특별시의회",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "만 19세 이상 ~ 39세 이하 청년 (지역 제한 없음) 공모 주제 : 추후 공고 (현재 의견 수렴 중)",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -146532,7 +146471,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-02-03",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.thinkyou.co.kr/contest/68496/",
    "organizer": null,
@@ -146587,14 +146526,14 @@
    "url": "https://linkareer.com/activity/369097",
    "organizer": "롯데지주",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "대한민국, 일본에 거주하는 대학생, 대학원생, 졸업 후 3년 이내에 해당하는 지원자 개인 또는 팀 참여 가능 (팀 구성 최대 2인)",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -146634,7 +146573,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-02-03",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612110002",
    "organizer": "롯데지주",
@@ -146660,7 +146599,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-02-03",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/546089",
    "organizer": "롯데지주",
@@ -146684,19 +146623,19 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-02-03",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112709",
    "organizer": "롯데지주",
    "prize": null,
-   "eligibilityQuote": "대학생, 기타",
+   "eligibilityQuote": "대한민국, 일본에 거주하는 대학생, 대학원생, 졸업 후 3년 이내에 해당하는 지원자 접수 시작 00:00",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
     "open": false
@@ -147572,17 +147511,17 @@
    "url": "https://linkareer.com/activity/372885",
    "organizer": "청주대학교 산학협력단 충북국제개발협력센터",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "만 19세~34세 청년 (개인 또는 2~3인 팀) 개인 또는 팀당 1개 작품만 제출 가능, 중복 참여 불가",
    "tags": [
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -148244,19 +148183,17 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113356",
    "organizer": "수원시청소년청년재단",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생, 일반인",
+   "eligibilityQuote": "19세 ~ 34세 청년 15명",
    "tags": [
-    "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -151059,17 +150996,15 @@
    "url": "https://linkareer.com/activity/372078",
    "organizer": "재단법인환경교육재단한국사무소",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": null,
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 11,
+    "maxAge": 25,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -152143,10 +152078,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400113836",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학 · 취업 제한없음 · 사업 시행 연도 농림축산식품부 지원 '대학생 천원의 아침밥' 선정 대학 중 관내 시비 지원 희망 대학",
+   "eligibilityQuote": "학력 대학 재학 · 취업 제한없음 · 사업 시행 연도 농림축산식품부 지원 '대학생 천원의 아침밥' 선정 대학 중 관내 시비 지원 희망 대학",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -152154,7 +152088,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -152181,7 +152115,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213798",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학,석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자",
+   "eligibilityQuote": "학력 대학 재학,석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자",
    "tags": [
     "대학생"
    ],
@@ -152196,7 +152130,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 0~99999 · 학력 대학 재학,석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자…",
+     "quote": "학력 대학 재학,석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213798"
     },
     {
@@ -153824,7 +153758,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-03-20",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/546156",
    "organizer": "(사)사람과세계경영학회",
@@ -154197,8 +154131,7 @@
    "prize": null,
    "eligibilityQuote": "신청대상 18세 이상 ~ 39세 이하로 경북권역 내 농산업 분야 창업 희망자(거주지 제한 없음) (※ 상제자격 요건은 공고문 참조 ) 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 청년농산업 창업지원센터 지원신청서 1부 개인정보 수집활용 동의서 1부 주민등록등본 1부 제출하신 서류는 사업운",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 18,
@@ -154206,7 +154139,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -158252,7 +158185,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213758",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -161181,10 +161114,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113880",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 13~39 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 가족돌봄청년 및 고립은둔청년 - (연령 기준) 가족돌봄청년 : 13~39세, 고립은둔청년 : 19~39세 - (소득 기준) 중위소득 100% (단, 가족돌봄",
+   "eligibilityQuote": "연령 13~39세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 가족돌봄청년 및 고립은둔청년 - (연령 기준) 가족돌봄청년 : 13~39세, 고립은둔청년 : 19~39세 - (소득 기준) 중위소득 100% (단, 가족돌봄",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 13,
@@ -161192,7 +161124,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -161294,17 +161226,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213876",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · 도내 거주하는 혼인·출생일로부터 1년 이내인 부부(가구)",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · 도내 거주하는 혼인·출생일로부터 1년 이내인 부부(가구)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -161632,17 +161562,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213915",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 18~39 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 18~39세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -161674,7 +161602,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213837",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -161711,22 +161639,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213816",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39 · 학력 대학 재학,대졸 예정 · 취업 제한없음 ·",
+     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213816"
     },
     {
@@ -161798,10 +161724,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113897",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 산업단지 근로자 및 인근 지역주민 - (연령 기준) 무관 - (소득 기준) 무관",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 산업단지 근로자 및 인근 지역주민 - (연령 기준) 무관 - (소득 기준) 무관",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -161809,7 +161734,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -161855,18 +161780,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213824",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~30 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~30세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 30,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -161888,17 +161812,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213827",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -161920,18 +161842,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~34 · 학력 제한없음 · 취업 제한없음 · 생계급여 수급가구 중 임산부, 영유아, 아동, 청년 포함 가구",
+   "eligibilityQuote": "연령 19~34세 · 학력 제한없음 · 취업 제한없음 · 생계급여 수급가구 중 임산부, 영유아, 아동, 청년 포함 가구",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -161981,17 +161902,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113779",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 재직자,자영업자,미취업자,프리랜서,일용근로자,(예비)창업자,단기근로자,영농종사자,기타 · ㅇ (대체인력지원금) 출산전후휴가, 유산·사산휴가, 육아휴직 또는 육아기 근로시간 단축을 30일 이상 부여하고, 제도 사용 시작일 전 2개월이 되는 날 이후부터 신규로 대체인력을",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 재직자,자영업자,미취업자,프리랜서,일용근로자,(예비)창업자,단기근로자,영농종사자,기타 · ㅇ (대체인력지원금) 출산전후휴가, 유산·사산휴가, 육아휴직 또는 육아기 근로시간 단축을 30일 이상 부여하고, 제도 사용 시작일 전 2개월이 되는 날 이후부터 신규로 대체인력을",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162013,22 +161932,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213917",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~29 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~29세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 29,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~29 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음 ·",
+     "quote": "연령 19~29세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213917"
     },
     {
@@ -162055,17 +161972,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213817",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162087,7 +162002,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261006005400113907",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "청년",
     "누구나"
@@ -162142,17 +162057,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113869",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학 · 취업 제한없음 · (사업 대상) 학사 (사업 주체) 충북대학교 ※ (주관)충북대 (참여)충남대, 한국기술교육대학교",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 대학 재학 · 취업 제한없음 · (사업 대상) 학사 (사업 주체) 충북대학교 ※ (주관)충북대 (참여)충남대, 한국기술교육대학교",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -162168,7 +162081,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213813",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 미취업자",
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 미취업자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -162181,7 +162094,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 미취업자 ·",
+     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 미취업자",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213813"
     },
     {
@@ -162227,17 +162140,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213840",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 18~20 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 18~20세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 20,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162339,22 +162250,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213818",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사,기타 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사,기타 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사,기타 · 취업 제한없음 ·",
+     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사,기타 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213818"
     },
     {
@@ -162376,7 +162285,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213828",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -162413,18 +162322,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213854",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162446,17 +162354,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213856",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162478,18 +162384,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213855",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162567,10 +162472,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113866",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 고졸 예정,고교 졸업,대학 재학,대졸 예정,고졸 미만,고교 재학 · 취업 제한없음 · 도내 청소년 및 대학생",
+   "eligibilityQuote": "학력 고졸 예정,고교 졸업,대학 재학,대졸 예정,고졸 미만,고교 재학 · 취업 제한없음 · 도내 청소년 및 대학생",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -162578,7 +162482,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -162646,22 +162550,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213834",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · <지원대상> ①,②,③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①,②,③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · <지원대상> ①,②,③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는…",
+     "quote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①,②,③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213834"
     },
     {
@@ -162683,17 +162585,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113886",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · (사업 대상) 영구 불임이 예상되어(난소 또는 고환 절제 수술을 앞둔 경우 등) 가임력 보전이 필요한 도민 ※결혼여부 무관",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · (사업 대상) 영구 불임이 예상되어(난소 또는 고환 절제 수술을 앞둔 경우 등) 가임력 보전이 필요한 도민 ※결혼여부 무관",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162773,17 +162673,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213791",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 재직자,일용근로자,단기근로자",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자,일용근로자,단기근로자",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162914,17 +162812,15 @@
    "url": "https://www.work24.go.kr",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · 추가 신청 자격요건은 고용노동부 일생활균형 홈페이지(https://www.worklife.kr)를 확인하세요",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · 추가 신청 자격요건은 고용노동부 일생활균형 홈페이지(https://www.worklife.kr)를 확인하세요",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -162940,17 +162836,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113871",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음 · (사업 대상) 충북대, 한국교통대(부설 연구소)",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음 · (사업 대상) 충북대, 한국교통대(부설 연구소)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -162972,17 +162866,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213847",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163004,7 +162896,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213916",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -163036,18 +162928,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213926",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 18~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 18~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163069,7 +162960,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213925",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "청년",
     "누구나"
@@ -163096,10 +162987,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213884",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~49 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 인구감소지역(제천, 보은, 영동, 괴산, 단양) 신혼부부 - (연령 기준) 19 ~ 49세 ※ 시군별 청년조례 연령 기준 - (소득 기준) 없음",
+   "eligibilityQuote": "연령 19~49세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 인구감소지역(제천, 보은, 영동, 괴산, 단양) 신혼부부 - (연령 기준) 19 ~ 49세 ※ 시군별 청년조례 연령 기준 - (소득 기준) 없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -163107,7 +162997,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163209,17 +163099,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213839",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163246,7 +163134,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213829",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -163283,23 +163171,22 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113882",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 자립준비청년 - (연령 기준) 만 18세 이상 - (소득 기준) 소득무관 - (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 자립준비청년 - (연령 기준) 만 18세 이상 - (소득 기준) 소득무관 - (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": 18,
+    "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 자립준비청년 - (연령 기준) 만 18세 이상 - (소득 기준) 소득무관 - (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설…",
+     "quote": "학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 자립준비청년 - (연령 기준) 만 18세 이상 - (소득 기준) 소득무관 - (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113882"
     },
     {
@@ -163321,17 +163208,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213841",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 18~20 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 18~20세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 20,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163358,22 +163243,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213893",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~24 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 19~24세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~24 · 학력 대학 재학,대졸 예정 · 취업 제한없음 ·",
+     "quote": "연령 19~24세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213893"
     },
     {
@@ -163475,7 +163358,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213922",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -163512,18 +163395,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213899",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163573,17 +163455,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113888",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · 도내 중독자(알코올, 약물 등) 및 가족 등",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · 도내 중독자(알코올, 약물 등) 및 가족 등",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163633,7 +163513,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213846",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -163665,22 +163545,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213820",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 0~99999 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음 ·",
+     "quote": "학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213820"
     },
     {
@@ -163702,17 +163580,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113870",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학,대졸 예정 · 취업 제한없음 · 도내 18개 대학, 협의체(대학, 참여기업, 연구기관, 시군 등 컨소시엄)",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 대학 재학,대졸 예정 · 취업 제한없음 · 도내 18개 대학, 협의체(대학, 참여기업, 연구기관, 시군 등 컨소시엄)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -163734,17 +163610,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213835",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 재직자,자영업자,프리랜서,일용근로자,단기근로자,영농종사자",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 재직자,자영업자,프리랜서,일용근로자,단기근로자,영농종사자",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164054,22 +163928,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113890",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 대학 재학 · 취업 제한없음",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 0~99999 · 학력 대학 재학 · 취업 제한없음 ·",
+     "quote": "학력 대학 재학 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113890"
     },
     {
@@ -164091,17 +163963,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113867",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학 · 취업 제한없음 · (사업 대상) 학사, 전문학사 ※ (주관)충북대 (참여)부산대, 가천대, 인하대, 경남정보대",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 대학 재학 · 취업 제한없음 · (사업 대상) 학사, 전문학사 ※ (주관)충북대 (참여)부산대, 가천대, 인하대, 경남정보대",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -164117,7 +163987,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213849",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -164181,18 +164051,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213787",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~45 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~45세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 45,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164214,10 +164083,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113875",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~29 · 학력 제한없음 · 취업 제한없음 · 임차급여 또는 수선유지급여를 지급받는 수급가구 내 만 19세 이상 30세 미만의 미혼자녀",
+   "eligibilityQuote": "연령 19~29세 · 학력 제한없음 · 취업 제한없음 · 임차급여 또는 수선유지급여를 지급받는 수급가구 내 만 19세 이상 30세 미만의 미혼자녀",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 19,
@@ -164225,7 +164093,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164252,18 +164120,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213793",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 (예비)창업자",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 (예비)창업자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164290,23 +164157,22 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213808",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39 · 학력 대학 재학,대졸 예정 · 취업 제한없음 ·",
+     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213808"
     },
     {
@@ -164333,18 +164199,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213786",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 미취업자",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 미취업자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164366,18 +164231,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213790",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 재직자",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164404,18 +164268,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113879",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 15~39 · 학력 제한없음 · 취업 재직자 · ㅇ (사업 대상) 연령, 개인소득, 가구소득, 가구재산 4가지 모두 충족한 자 - (연령 기준) 신청당시 만 19~34세(단, 수급자‧차상위자는 15~39세) - (개인 소득) 현",
+   "eligibilityQuote": "연령 15~39세 · 학력 제한없음 · 취업 재직자 · ㅇ (사업 대상) 연령, 개인소득, 가구소득, 가구재산 4가지 모두 충족한 자 - (연령 기준) 신청당시 만 19~34세(단, 수급자‧차상위자는 15~39세) - (개인 소득) 현",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": 19,
-    "maxAge": 34,
+    "minAge": 15,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164437,18 +164300,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213902",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 영농종사자 · 청년농업인",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 영농종사자 · 청년농업인",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164470,18 +164332,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213788",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~45 · 학력 제한없음 · 취업 영농종사자",
+   "eligibilityQuote": "연령 19~45세 · 학력 제한없음 · 취업 영농종사자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 45,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164503,18 +164364,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213811",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~40 · 학력 제한없음 · 취업 영농종사자",
+   "eligibilityQuote": "연령 19~40세 · 학력 제한없음 · 취업 영농종사자",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 40,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164536,18 +164396,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213843",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~34 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~34세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164574,18 +164433,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213851",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164607,18 +164465,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213850",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164677,10 +164534,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113889",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 15~34 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) - 도내 응급의료기관* 내원 청년 자살시도자(15~34세) * 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외) - 본인 거주지 정신건강복지센터 사례",
+   "eligibilityQuote": "연령 15~34세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) - 도내 응급의료기관* 내원 청년 자살시도자(15~34세) * 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외) - 본인 거주지 정신건강복지센터 사례",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 15,
@@ -164688,12 +164544,12 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 15~34 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) - 도내 응급의료기관* 내원 청년 자살시도자(15~34세) * 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외) - 본인 거주지 정신건강복지센터 사례…",
+     "quote": "연령 15~34세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) - 도내 응급의료기관* 내원 청년 자살시도자(15~34세) * 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외) - 본인 거주지 정신건강복지센터 사례…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113889"
     },
     {
@@ -164715,18 +164571,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113887",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~34 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~34세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 34,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164748,10 +164603,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113756",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음",
+   "eligibilityQuote": "학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -164759,12 +164613,12 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 0~99999 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음 ·",
+     "quote": "학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113756"
     }
    ],
@@ -164781,7 +164635,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213853",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "청년",
     "누구나"
@@ -164808,17 +164662,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213842",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 15~24 · 학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 15~24세 · 학력 제한없음 · 취업 제한없음",
+   "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 15,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164840,22 +164692,20 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213883",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 1~6 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 2023년 이후 출생아 - (연령 기준) 1세 ~ 6세 - (소득 기준) 소득무관 - (기타 조건) 주민등록지 기준 도내 거주",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "연령 1~6세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 2023년 이후 출생아 - (연령 기준) 1세 ~ 6세 - (소득 기준) 소득무관 - (기타 조건) 주민등록지 기준 도내 거주",
+   "tags": [],
    "constraints": {
-    "minAge": 1,
-    "maxAge": 6,
+    "minAge": null,
+    "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 1~6 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 2023년 이후 출생아 - (연령 기준) 1세 ~ 6세 - (소득 기준) 소득무관 - (기타 조건) 주민등록지 기준 도내 거주…",
+     "quote": "연령 1~6세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 2023년 이후 출생아 - (연령 기준) 1세 ~ 6세 - (소득 기준) 소득무관 - (기타 조건) 주민등록지 기준 도내 거주…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213883"
     },
     {
@@ -164882,7 +164732,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213924",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -164914,23 +164764,22 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213892",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 13~39 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 청년 작가 - (연령 기준) 19세 이상 ~ 39세 이하 - (소득 기준) 해당사항 없음 - (기타 조건) 서예분야는 45세 이하",
+   "eligibilityQuote": "연령 13~39세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 청년 작가 - (연령 기준) 19세 이상 ~ 39세 이하 - (소득 기준) 해당사항 없음 - (기타 조건) 서예분야는 45세 이하",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": 19,
+    "minAge": 13,
     "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 13~39 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 청년 작가 - (연령 기준) 19세 이상 ~ 39세 이하 - (소득 기준) 해당사항 없음 - (기타 조건) 서예분야는 45세 이하…",
+     "quote": "연령 13~39세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 청년 작가 - (연령 기준) 19세 이상 ~ 39세 이하 - (소득 기준) 해당사항 없음 - (기타 조건) 서예분야는 45세 이하…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213892"
     },
     {
@@ -164952,18 +164801,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213895",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -164985,17 +164833,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213901",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · 충북 도내 학교 및 청소년 기관(중·고·대학(원)생)",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · 충북 도내 학교 및 청소년 기관(중·고·대학(원)생)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -165017,7 +164863,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213900",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -165049,18 +164895,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213903",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -165082,18 +164927,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213878",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 재직자,자영업자,영농종사자 · 도내 미혼청년인 중소(견)기업 근로자·농업인·소상공인",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자,자영업자,영농종사자 · 도내 미혼청년인 중소(견)기업 근로자·농업인·소상공인",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -165120,17 +164964,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113865",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 석·박사 · 취업 제한없음 · (참여 대학) 충북(충북대, 청주대, 한국교통대), 충남(공주대, 순천향대), 대전(충남대, 한밭대)",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 석·박사 · 취업 제한없음 · (참여 대학) 충북(충북대, 청주대, 한국교통대), 충남(공주대, 순천향대), 대전(충남대, 한밭대)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -165146,10 +164988,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213894",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 대학 재학,대졸 예정 · 취업 제한없음 · 도내 대학생",
+   "eligibilityQuote": "학력 대학 재학,대졸 예정 · 취업 제한없음 · 도내 대학생",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -165157,7 +164998,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -165173,18 +165014,17 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213898",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 제한없음",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 19,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -165240,17 +165080,15 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213885",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 인구감소지역에 신청일 현재 거주하는 임신부 - (연령 기준) 해당없음 - (소득 기준) 해당없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 인구감소지역에 신청일 현재 거주하는 임신부 - (연령 기준) 해당없음 - (소득 기준) 해당없음",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
@@ -165305,7 +165143,7 @@
    "url": "https://www.prosports.or.kr/news/m01/main",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 0~99999 · 학력 제한없음 · 취업 제한없음",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
    ],
@@ -165416,10 +165254,9 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213881",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 18~29 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 보호아동 및 자립준비청년 - (연령 기준) 18세 ~ 29세 - (소득 기준) 제한없음 - (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상",
+   "eligibilityQuote": "연령 18~29세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 보호아동 및 자립준비청년 - (연령 기준) 18세 ~ 29세 - (소득 기준) 제한없음 - (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": 18,
@@ -165427,12 +165264,12 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false
    },
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 18~29 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 보호아동 및 자립준비청년 - (연령 기준) 18세 ~ 29세 - (소득 기준) 제한없음 - (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상…",
+     "quote": "연령 18~29세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 보호아동 및 자립준비청년 - (연령 기준) 18세 ~ 29세 - (소득 기준) 제한없음 - (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213881"
     },
     {

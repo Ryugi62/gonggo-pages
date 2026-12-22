@@ -88,3 +88,5 @@ export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, u
 
 /** SPEC §66 — 원문에서 옮긴 공고 내용(data/body.jsonl) */
 export const bodyOf = (url: string): string[] => bodies.get(url)?.lines ?? [];
+/** 영어 원문이 낼 수 있는 사람을 좁히는 정도(§66 AC-66-21) */
+export const bodyLimitOf = (url: string): 'only' | 'student' | null => bodies.get(url)?.limit ?? null;

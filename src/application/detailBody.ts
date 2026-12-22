@@ -51,17 +51,19 @@ export const isEnglishBody = (lines: readonly string[]): boolean => lines.length
 function prizeOf(line: string): string | null {
   const m = /(?:total )?(?:prize|cash|reward)s?\s*(?:pool|money|worth)\b[^.\d₹$]{0,20}((?:₹|INR|Rs\.?|\$|USD)\s?\d[\d,]*(?:\.\d+)?\s?\+?(?:\s?(?:lakhs?|lacs?|crores?|thousand|million|[kKLM])\b)?\+?)(.{0,6})/i.exec(line);
   if (!m) return null;
-  const v = m[1].trim().replace(/,$/, '');
+  const v = (/\bup\s*to\s*$|\bupto\s*$/i.test(line.slice(0, m.index + m[0].indexOf(m[1]))) ? '최대 ' : '') + m[1].trim().replace(/,$/, '');
   return /^\s*\d/.test(m[2]) || (/^[A-Za-z]/.test(m[2]) && !/[\s,]$/.test(m[1])) || /,\d{1,2}$/.test(v) ? null : v;
 }
 
 /** 영어 원문뿐인 공고의 한국어 안내 — 이미 있는 칸(주최·분류·자격)과 원문의 총상금만 쓴다. 값이 없으면 그 문장은 없다 */
-export function englishIntro(l: { organizer: string | null; category: string; eligibility: string | null | undefined; lines: readonly string[] }): string {
+export function englishIntro(l: { organizer: string | null; category: string; eligibility: string | null | undefined; lines: readonly string[]; limit?: 'only' | 'student' | null }): string {
   const kind = l.category === '공모전' ? '대회' : l.category; // unstop 은 퀴즈·사례 풀이까지 「공모전」으로 들어온다
   const e = /^Eligibility:/i.test(l.eligibility ?? '') ? l.eligibility! : '';
   const under = /Undergraduate|Engineering|Management|Arts/i.test(e), post = /Postgraduate/i.test(e), work = /Fresher|Experienced/i.test(e), school = /School Students/i.test(e);
   const who = [school && '중·고등학생', under && '대학생', post && '대학원생', work && '취업 준비생과 직장인'].filter(Boolean).join(', ');
-  const open = /^Eligibility:\s*All\s*$/i.test(e) ? '누구나 낼 수 있어요.' : who ? `${who}이 낼 수 있어요.` : '';
+  const all = /^Eligibility:\s*All\s*$/i.test(e);
+  // 원문이 더 좁게 받으면(특정 학교·전공·나이) 분류칸으로 넘겨짚지 않는다(12/23 채점: 「누구나」 ↔ 「College students aged 18」)
+  const open = l.limit === 'only' || (all && l.limit) ? '낼 수 있는 사람은 아래 원문에서 확인해 주세요.' : all ? '누구나 낼 수 있어요.' : who ? `${who}이 낼 수 있어요.` : '';
   const pool = l.lines.map(prizeOf).find(Boolean);
   return [`${l.organizer ? `${l.organizer}에서 여는 ` : ''}해외 ${kind}예요.`.replace('해커톤예요', '해커톤이에요').replace('활동예요', '활동이에요'), open, pool ? `상금은 원문에 「${pool}」로 적혀 있어요.` : '', '아래는 주최 측이 쓴 영어 원문이에요.'].filter(Boolean).join(' ');
 }
@@ -115,10 +117,20 @@ export function splitBody(lines: readonly string[], quote: string | null | undef
 /** 자격 칸과 겹치는 글 — 이름표 묶음은 통째로만 다룬다(첫 답만 빼면 다음 줄이 답으로 읽힌다). 일부만 겹치는 자격 묶음은 who로 넘겨 「누가 낼 수 있나요?」가 온전히 보인다 */
 function dedupe(lines: readonly string[], quote: string | null | undefined): { parts: Part[]; who: string[] | null } {
   const shown = quote ? norm(quote) : '';
+  /** 「공모대상 : (자격 칸과 같은 글)」 — 이름표만 더 붙은 같은 줄 */
+  const bare = (l: string) => norm(l.replace(/^[^:：]{1,10}[:：]\s*/, ''));
+  const wraps = (l: string) => WHO_LABEL_LINE.test(l) && bare(l).length >= 12 && shown.includes(bare(l)) || shown.length >= 16 && norm(l).includes(shown) && norm(l).length - shown.length <= 12;
   const has = (l: string, min: number) => !!shown && norm(l).length >= min && shown.includes(norm(l));
   let who: string[] | null = null;
-  const parts = partsOf(lines).flatMap((p): Part[] => {
-    if (!p.head) { const ls = p.lines.filter((l) => !(l.length >= 14 && has(l, 1))); return ls.length ? [{ ...p, lines: ls }] : []; }
+  /** 자격이 아닌 묶음 가운데 자격 칸과 같은 줄 하나 — 아래 「누가 낼 수 있나요?」에 그대로 있으니 한 번만 보인다. 번호가 건너뛰면 번호를 뗀다 */
+  const once = (p: Part): Part => {
+    const same = (l: string, i: number) => i >= 0 && shown.length >= 16 && (wraps(l) || norm(l) === shown) && !(i === 0 && p.lines.length === 1);
+    if (!p.head || WHO_HEAD.test(p.head) || !p.lines.some(same)) return p;
+    const num = /^(?:\(?\d{1,2}[.)](?!\d)|[①-⑳])\s*/, cut = p.lines.filter(same).some((l) => num.test(l));
+    return { ...p, lines: p.lines.filter((l, i) => !same(l, i)).map((l) => (cut ? l.replace(num, '') : l)) };
+  };
+  const parts = partsOf(lines).map(once).flatMap((p): Part[] => {
+    if (!p.head) { const ls = p.lines.filter((l) => !(l.length >= 14 && has(l, 1)) && !wraps(l)); return ls.length ? [{ ...p, lines: ls }] : []; }
     if (!p.lines.some((l) => has(l, 12))) return [p];
     const all = p.lines.every((l) => has(l, 1));
     if (!all && !WHO_HEAD.test(p.head)) return [p]; // 자격이 아닌 묶음은 한 줄이 겹쳐도 온전히 둔다
@@ -127,6 +139,12 @@ function dedupe(lines: readonly string[], quote: string | null | undefined): { p
     return [];
   });
   return { parts, who };
+}
+
+const WHO_LABEL_LINE = /^(?:\S{1,6}\s?)?(?:자격|대상)\s*[:：]/;
+/** 실린 글에서 자격이 적힌 줄(이름표나 「참가 대상: …」) — 자격 칸이 이 줄로 데려간다 */
+export function whoLineOf(shown: readonly string[]): string | undefined {
+  return shown.find((l) => (isBodyHead(l) ? WHO_HEAD.test(l) && !/^## (?:시상|수상)/.test(l) : WHO_LABEL_LINE.test(l) && !/^(?:시상|수상|심사)/.test(l)));
 }
 
 function fold(parts: Part[]): { lead: string[]; rest: string[] } {

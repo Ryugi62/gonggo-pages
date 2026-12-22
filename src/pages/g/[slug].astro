@@ -1,9 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
-import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
+import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyLimitOf, bodyUrls } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
-import { detailBodyBlocks, splitBody, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
+import { audienceOf } from '../../domain/bodyElig.ts';
+import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
@@ -39,7 +40,9 @@ const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY �
 const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
 const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
 const elig = body.who?.join('\n') ?? eligQuoteShown(l); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
-const tagLinks = l.tags.filter((t) => t !== '신입생').map((t) => ({ name: t, href: `/t/${tagSlug(t)}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
+const limit = closed ? null : bodyLimitOf(l.url);
+const audience = limit === 'only' ? [] : audienceOf(l); // 영어 원문이 더 좁게 받으면 분류를 자격이라 하지 않는다
+const tagLinks = audience.map((t) => ({ name: t, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
@@ -52,6 +55,8 @@ const clauses = dedupeClauses(l.clauses, eligRaw);
 const heroMeta = [l.organizer, l.prize].filter(Boolean).join(' · ');
 // §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
 const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
+// 자격 줄 → 자격이 적힌 자리. 접힌 칸 안이면 펴고, 글 읽어 주는 도구도 따라가게 초점을 옮긴다
+const WHO_JS = `document.querySelector('.iv-jump')?.addEventListener('click',function(e){var t=document.querySelector(this.hash);if(!t)return;e.preventDefault();var d=t.closest('details');if(d)d.open=true;t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})`;
 const BODY_FOLD_JS = `(function(){var d=document.getElementById('body-more');if(!d)return;var k='body-open:'+location.pathname,n=(performance.getEntriesByType('navigation')[0]||{}).type;try{if(n==='back_forward'||n==='reload'){if(sessionStorage.getItem(k))d.open=true}else sessionStorage.removeItem(k)}catch(e){}d.addEventListener('toggle',function(){if(d.open&&document.activeElement===d.querySelector('summary')){var f=d.querySelector('summary').nextElementSibling;f.tabIndex=-1;f.focus({preventScroll:true})}try{d.open?sessionStorage.setItem(k,'1'):sessionStorage.removeItem(k)}catch(e){}});document.getElementById('body-close').addEventListener('click',function(){d.open=false;document.getElementById('body-h').scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})})})();`;
 const bodyEn = isEnglishBody([...body.lead, ...body.rest]);
 const bodyBlocks = closed ? [] : detailBodyBlocks({ quote: [eligRaw, ...body.lead, ...body.rest].filter(Boolean).join('\n') || null, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §64 고유 본문 블록(공통 행 위)
@@ -96,9 +101,11 @@ const fit0 = fitView(coreL, null);
 // 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
 const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
-const rows = infoRows({ deadlineText: l.deadline ? deadlineText : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: l.tags, eligLine: eligShort, prize: l.prize });
+const rows = infoRows({ deadlineText: l.deadline ? deadlineText : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize });
 const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹치면 부제 생략(10회차 r1)
-const whoBelow = !!body.who || (!!elig && !closed) || body.lead.concat(body.rest).some((x) => isBodyHead(x) && /자격|대상|eligib/i.test(x) && !/^## (?:시상|수상)/.test(x));   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
+const whoBelow = !!limit || !!body.who || (!!elig && !closed) || !!whoLineOf([...body.lead, ...body.rest]);   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
+const whoHeadAt = closed ? undefined : whoLineOf([...body.lead, ...body.rest]);
+const whoHref = closed ? undefined : elig && !limit ? '#who' : whoHeadAt ? '#who-body' : limit ? '#body-h' : undefined;   // 12/23 채점: 자격 답이 세 화면 아래인데 누를 수 없던 것
 const infoShown = rows.map((r) => (r.value === ELIG_FALLBACK && whoBelow ? { ...r, value: ELIG_BELOW } : r));   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
 ---
@@ -110,13 +117,13 @@ const team = !closed && isTeamContest(l);
 
   {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
-  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>
-    {bodyEn && <p class="sub body-en">{englishIntro({ organizer: l.organizer, category: l.category, eligibility: l.eligibilityQuote, lines: bodyOf(l.url) })}</p>}
-    {body.lead.map((ln) => isBodyHead(ln) ? <h3>{bodyText(ln)}</h3> : <p class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}
-    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3>{bodyText(ln)}</h3> : <p class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
+    {bodyEn && <p class="sub body-en">{englishIntro({ organizer: l.organizer, category: l.category, eligibility: l.eligibilityQuote, lines: bodyOf(l.url), limit })}</p>}
+    {body.lead.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}
+    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
     <p class="small body-src">일부만 옮겼어요. 나머지는 위의 「공고 원문 보기」에서 확인해 주세요.</p>
   </section>
   )}
@@ -139,7 +146,7 @@ const team = !closed && isTeamContest(l);
   )}
 
   {elig && !closed && (
-  <section>
+  <section id="who">
     <h2>누가 낼 수 있나요?</h2>
     <blockquote id="elig-q" class="clamp">{(body.who ?? quoteLines(tidyQuote(plainQuote(elig)))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
@@ -216,6 +223,7 @@ const team = !closed && isTeamContest(l);
   </details>   {/* 공식 앱 문 링크는 모든 상세에 1개(§33 문 정책) — 마감 상세는 심사 4가지 행만 뺀다(12/15 검수 2차) */}
 
 </Layout>
+{whoHref && <script is:inline set:html={WHO_JS} />}
 <script is:inline>
   (function(){var q=document.getElementById('elig-q'),b=document.getElementById('q-more');if(!q||!b)return;if(q.scrollHeight>q.clientHeight+1)b.hidden=false;b.addEventListener('click',function(){q.classList.remove('clamp');b.hidden=true})})();
 </script>
