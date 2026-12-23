@@ -1,7 +1,7 @@
 import { supplyFloor } from '../_supplyFloor.ts';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { describe, it, expect } from 'vitest';
-import { picksCta, ctaFor, titleNameFull } from '@gonggokok/core';
+import { ctaFor, titleNameFull, draftGate, buildPrepFrame } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
@@ -10,12 +10,18 @@ import { quoteAddsInfo, tidyQuote } from '../../src/domain/displayText.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { findInternalJudgement } from '../../src/domain/privacy.ts';
 import { isAudition } from '../../src/domain/topic.ts';
+import { attachKit } from '../../src/application/frameBoard.ts';
+import { toCoreListing } from '../../src/application/startFlow.ts';
 import { index as idx, allListings } from '../../src/adapters/site/data.ts';
 
 // SPEC §32 — 토스 UX 3회차 kill(평균 69.7 < 75) 발동: 상세 전면 교체(r1 대안) · 읽는 법 화면 · 목록 첫 화면 · 내부 메모 0
 const file = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { generatedAt: string; listings: any[] };
 file.listings = onScreen(file.listings);
 const today = buildDay(); // SPEC §34
+const byslug = new Map(allListings.map((l) => [l.slug, l]));
+// 화면([slug].astro)과 같은 관문 — 급여·물품 지원처럼 글을 쓰지 않는 공고는 「준비 시작하기」(12/23 11시 마감이 지나 표본이 옮겨 가며 드러남)
+const [prepJson, kitJson] = ['prep', 'kit'].map((n) => JSON.parse(readFileSync(`data/${n}.json`, 'utf8')));
+const canMakeOf = (s: string) => { const l = attachKit([toCoreListing(byslug.get(s)! as never, prepJson[s] as never)], kitJson)[0]!; return !draftGate(l, buildPrepFrame(l, today)); };
 const aiUseOf = new Map(allListings.map((l) => [l.slug, l.aiUse]));   // 화면과 같은 AI 금지 판정(kit 원문 포함)
 const all = file.listings;
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -66,8 +72,8 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       expect((detail(l.slug).match(/class="fit-badge no">마감됐어요/g) ?? []).length, l.slug).toBe(1);   // 5회차: 판정 자리의 배지 1개
     }
   });
-  it('하단 고정 버튼 1개: 열림 = picksCta(이 대회로 …), 마감 = 지금 낼 수 있는 공고 보기', () => {
-    for (const l of pick(open, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h, l.slug).toMatch(new RegExp(`class="cta"[^>]*>${aiUseOf.get(l.slug) === 'FORBIDDEN' ? ctaFor('FORBIDDEN', true) : picksCta()}<`)); }   // AI 금지 공고는 초안 단추가 아니다(core ctaFor) — 표본에 금지 공고가 들면 어긋나던 것(12/21)
+  it('하단 고정 버튼 1개: 열림 = ctaFor(이 대회로 …, 전수), 마감 = 지금 낼 수 있는 공고 보기', () => {
+    for (const l of open) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h, l.slug).toMatch(new RegExp(`class="cta"[^>]*>${ctaFor(canMakeOf(l.slug) ? aiUseOf.get(l.slug) : 'FORBIDDEN', true)}<`)); }   // AI 금지 공고는 초안 단추가 아니다(core ctaFor) — 표본에 금지 공고가 들면 어긋나던 것(12/21)
     for (const l of pick(closed, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>접수 중인 (공모전|해커톤|지원사업|장학|대외활동) [\d,]+건 보기</); }
   });
   it('읽는 법 행: 읽는 법 화면이 있는 공고에만 1개, 오디션·장학엔 0(행도 화면도)', () => {

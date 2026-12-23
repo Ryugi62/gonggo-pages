@@ -74,7 +74,7 @@ describe('U5 상세 실물', () => {
     expect(h).toContain(SCREEN_COPY.detail.source);
     expect(h).toContain('id="save-btn"');
     expect((h.match(/class="cta"/g) ?? []).length).toBe(1);
-    expect(h).toContain(`>${picksCta()}</a>`);
+    expect([picksCta(true), picksCta(false)].some((t) => h.includes(`>${t}</a>`))).toBe(true);   // 맨 앞 공고가 글을 안 쓰는 지원이면 「준비 시작하기」
   });
   it('판정 줄은 제목·마감 요약 바로 아래(첫 화면 안) — AI 배지·누가 낼 수 있나요보다 앞', () => {
     const h = open.find((x) => x.includes('<h2>누가 낼 수 있나요?'))!;
