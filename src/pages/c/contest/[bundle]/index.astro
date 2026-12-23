@@ -87,7 +87,7 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
   .b-all:active, .b-cal:active, .b-side > a:active { opacity: .6; }
   .b-side { display: none; }
   @media (hover: hover) { .b-all:hover, .b-cal:hover { color: var(--brand-text); } }
-  @media (prefers-reduced-motion: no-preference) { html:has(.b-list) { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: no-preference) { html.b-glide { scroll-behavior: smooth; } }
 </style>
 
 <script>
@@ -96,6 +96,8 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
   import { bookmarks, parseSaved, toggleSaved, SAVED_KEY } from '../../../../application/savedFlow.ts';
   arrangeBundle(document, kstToday());
   const list = document.querySelector<HTMLElement>('.b-list')!;
+  // 곧 마감 줄을 누른 때만 부드럽게 내려간다 — 늘 켜 두면 긴 목록에서 맨 위로와 되돌아오기까지 느려진다
+  document.getElementById('b-soon-row')!.addEventListener('click', () => { const h = document.documentElement; h.classList.add('b-glide'); setTimeout(() => h.classList.remove('b-glide'), 1000); });
   const read = () => parseSaved(localStorage.getItem(SAVED_KEY));
   const marks = bookmarks(list, {
     load: async () => read(),
