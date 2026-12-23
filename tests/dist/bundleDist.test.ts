@@ -1,0 +1,30 @@
+// SPEC §72 완성본 — 분야 묶음 다섯 쪽, 캘린더, 공유 단추
+import { describe, it, expect } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { BUNDLES } from '../../src/domain/bundle.ts';
+const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
+describe('§72 분야 묶음', () => {
+  it('다섯 쪽이 열리고 제목·설명·목록·상자의 수가 같다', () => {
+    const counts = BUNDLES.map((b) => {
+      const h = page(`/c/contest/${b.slug}/`), n = (h.match(/<li data-slug=/g) ?? []).length;
+      expect(h).toMatch(new RegExp(`<title>접수 중인 ${b.name} 공모전 ${n}건, 자격과 마감 정리`)); expect(h).toContain(`<span data-b-count>${n}</span>건이에요`);
+      expect(new Set([...h.matchAll(/<li data-slug="([^"]+)"/g)].map((m) => m[1])).size).toBe(n);
+      expect((h.match(/id="soon-h"/g) ?? []).length).toBe(1); expect(h).not.toContain('toss.im/_ul'); expect(h).not.toContain('intoss://');
+      return n;
+    });
+    for (const b of BUNDLES) { const side = page(`/c/contest/${b.slug}/`).match(/<section class="b-side"[\s\S]*?<\/section>/)![0]; for (const n of counts) expect(side).toContain(`>${n}</span>`); }
+    expect(counts[0]).toBeGreaterThan(20);
+  });
+  it('캘린더 담기가 있으면 주소와 화면이 함께 있고, 대학생 전체 캘린더와 주소가 다르다', () => {
+    for (const b of BUNDLES) {
+      const has = existsSync(`dist/cal/contest-${b.slug}.ics`);
+      expect(existsSync(`dist/c/contest/${b.slug}/cal/index.html`)).toBe(has); expect(page(`/c/contest/${b.slug}/`).includes('캘린더로 받기')).toBe(has);
+      if (has) expect(page(`/c/contest/${b.slug}/cal/`)).toContain(`/intent/cal/sub/contest-${b.slug}`);
+    }
+    expect(readFileSync('dist/cal/student.ics', 'utf8').length).toBeGreaterThan(readFileSync('dist/cal/contest-student.ics', 'utf8').length);
+  });
+  it('사이트맵과 공모전 목록에서 이어진다', () => {
+    const map = readFileSync('dist/sitemap.xml', 'utf8'), all = page('/c/contest/');
+    for (const b of BUNDLES) { expect(map).toContain(`/c/contest/${b.slug}/</loc>`); expect(all).toContain(`href="/c/contest/${b.slug}/"`); }
+  });
+});

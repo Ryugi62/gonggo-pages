@@ -23,7 +23,7 @@ const detail = html.filter((f) => f.startsWith('dist/g/'));
 // §12 Pro 4장(AWS 빌드에만)은 sitemap 밖 · 운영자 고지 허용
 const proFiles = PRO_PAGES.map((p) => `dist${p}index.html`);
 // 읽는 법 화면(/g/<slug>/read/, SPEC §30)은 noindex라 sitemap에 넣지 않는다
-const sitePages = html.filter((f) => !proFiles.includes(f) && !/^dist\/g\/[^/]+\/read\//.test(f) && !/^dist\/c\/[^/]+\/(filter|cal)\//.test(f) && !/^dist\/t\/[^/]+\/cal\//.test(f) && !/^dist\/start\/(picks|frame|review|subscribe|draft)\//.test(f) && !/^dist\/team\/me\//.test(f) && !/^dist\/me\//.test(f) && !/^dist\/find\/filter\//.test(f)); // 웹 5회차 수리 ce58b00: 찾기 필터 전체 화면도 noindex · 세 문 통일 U2: /me/(머리줄 내 정보)도 noindex라 사이트맵 밖 // §43·§44 필터·구독 페이지·SPEC v1.0 추천·준비 틀·팀 프로필(§51)은 noindex
+const sitePages = html.filter((f) => !proFiles.includes(f) && !/^dist\/g\/[^/]+\/read\//.test(f) && !/^dist\/c\/(contest\/)?[^/]+\/(filter|cal)\//.test(f) && !/^dist\/t\/[^/]+\/cal\//.test(f) && !/^dist\/start\/(picks|frame|review|subscribe|draft)\//.test(f) && !/^dist\/team\/me\//.test(f) && !/^dist\/me\//.test(f) && !/^dist\/find\/filter\//.test(f)); // 웹 5회차 수리 ce58b00: 찾기 필터 전체 화면도 noindex · 세 문 통일 U2: /me/(머리줄 내 정보)도 noindex라 사이트맵 밖 // §43·§44 필터·구독 페이지·SPEC v1.0 추천·준비 틀·팀 프로필(§51)은 noindex
 const data = siteData();
 data.listings = applyAiBan(data.listings, JSON.parse(readFileSync('data/kit.json', 'utf8')));
 data.listings = onScreen(data.listings); // 화면과 같은 자료 입구(12/08 core applyAiBan — 원문 AI 금지 38건)

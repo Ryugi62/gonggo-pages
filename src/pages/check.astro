@@ -145,7 +145,7 @@ import { listings } from '../adapters/site/data.ts';
       const t = document.createElement('b');
       t.textContent = r.n;
       const m = document.createElement('span');
-      m.textContent = [r.c, r.ts ? dueText({ deadline: r.d, tracks: r.ts }, today, hm) : r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · ');
+      m.textContent = [r.c, r.ts ? dueText({ deadline: r.d, tracks: r.ts }, today, hm) : r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · ').replace(/일\(/g, '일\u2060(');   // 날짜와 요일이 두 줄로 갈라지지 않게
       box.append(t, m);
       a.append(d, box);
       li.append(a);

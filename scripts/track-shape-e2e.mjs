@@ -72,7 +72,8 @@ async function run([nm, opt, colorScheme, br]) {
       await go('/find/?q=' + encodeURIComponent('올림피아드'), `a.row[href^="/g/${KOAI}/"]`); await p.waitForTimeout(400); s = await row(KOAI); ok(`찾기 ${dt}`, hit(s), s); if (now) await shot('3찾기');
       await p.evaluate(([k, x]) => localStorage.setItem(k, JSON.stringify([x])), ['gk_saved', KOAI]);
       await go('/me/', `#saved-list a.row[href^="/g/${KOAI}/"]`); s = await row(KOAI); ok(`저장 목록 ${dt}`, hit(s), s); if (now) await shot('4저장');
-      await p.goto(base + '/'); await p.waitForSelector('#cont-list a.row', { state: 'attached' }); s = await p.locator('#cont-list a.row').first().textContent();   // 폰에서는 숨은 묶음이라 글만 본다 ok(`이어서 하기 ${dt}`, hit(s), s);
+      await p.goto(base + '/'); await p.waitForSelector('#cont-list a.row', { state: 'attached' }); s = await p.locator('#cont-list a.row').first().textContent();   // 폰에서는 숨은 묶음이라 글만 본다
+      ok(`이어서 하기 ${dt}`, hit(s), s);
       await p.evaluate(() => localStorage.clear());
       await go(`/start/frame/?g=${KOAI}`, '#body-info:not([hidden])'); s = (await box(p, '.prep-info')).text;
       ok(`점검표 ${dt}`, (await p.locator('#checks').textContent()).includes(now ? '마감: 고등부 2027-01-08' : '마감: 중등부 2027-01-24'));
@@ -90,7 +91,7 @@ async function run([nm, opt, colorScheme, br]) {
     await empty('/start/frame/?g=not-here-0000', '#missing', '#missing-bar .cta', '없는대회');
     cut = true; await empty(`/start/frame/?g=${G}`, '#err', '#retry', '불러오기실패'); cut = false;
     // 한도 글과 복사 알림
-    await go(`/g/${G}/`, '#cta-note'); let x = await box(p, '#cta-note'), y = await box(p, '.cta-row'); ok('상세 한도 가운데', x.align === 'center' && near(x.c, y.c), [x, y]); await shot('6상세한도');
+    await go(`/g/${G}/`, '#cta-note'); let x = await box(p, '#cta-note'), y = await box(p, wide ? '.acts .cta' : '.cta-row'); ok('상세 한도 가운데', x.align === 'center' && near(x.c, y.c), [x, y]); await shot('6상세한도');
     await go(`/start/frame/?g=${G}`, '#bar:not([hidden])'); x = await box(p, '#nogw'); y = await box(p, '#bar-acts'); ok('준비 한도 가운데', x.align === 'center' && near(x.c, y.c), [x, y]);
     await p.click('#copy-md'); await p.waitForTimeout(120);
     let t = await box(p, '#toast'); const btn = await box(p, '#copy-md'), bar = await box(p, '#bar');

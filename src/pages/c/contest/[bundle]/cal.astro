@@ -1,0 +1,10 @@
+---
+import CalendarPage from '../../../../components/CalendarPage.astro';
+import { bundles, hasFeed } from '../../../../adapters/site/data.ts';
+import { bundlePath, bundleFeed } from '../../../../domain/bundle.ts';
+export function getStaticPaths() {
+  return bundles.filter(({ b }) => hasFeed(bundleFeed(b.slug))).map(({ b, items }) => ({ params: { bundle: b.slug }, props: { b, n: items.length } }));
+}
+const { b, n } = Astro.props;
+---
+<CalendarPage name={`${b.name} 공모전`} feed={bundleFeed(b.slug)} list={bundlePath(b.slug)} n={n} crumbs={[{ name: '공모전', href: '/c/contest/' }, { name: b.name, href: bundlePath(b.slug) }]} />

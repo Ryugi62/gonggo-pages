@@ -14,6 +14,7 @@ import { soloList, SOLO_MIN } from '../../application/soloList.ts';
 import { buildCalendarFeeds } from '../../application/calendarFeeds.ts';
 import { FEED_ORIGIN, SITE_URL, buildDay, buildTime } from '../../infrastructure/config.ts';
 import { CATEGORIES, TAGS } from '../../domain/category.ts';
+import { BUNDLES, bundleItems, bundleFeed, bundlePath } from '../../domain/bundle.ts';
 import { deadlineWeek } from '../../application/buildSiteIndex.ts';
 import { clauseCollections, COLLECTION_PATHS } from '../../domain/clausePreview.ts';
 import type { PublicListing } from '../../domain/listing.ts';
@@ -55,13 +56,15 @@ export const aiOk = aiOkList(listings, today);
 const soloAll = soloList(listings, today);
 export const solo = soloAll.length >= SOLO_MIN ? soloAll : []; // 3건 미만이면 게시하지 않는다(SPEC §23)
 export const collections = clauseCollections(listings);
-export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, '') });
-export const feedUrl = (slug: string) => `${FEED_ORIGIN.replace(/\/$/, '')}/cal/${slug}.ics`;
-export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === slug);
 /** SPEC §59 — 준비 틀(심사 기준·제출물) 데이터가 존재하는 공고 슬러그 집합 */
 export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as { items?: Record<string, unknown> }).items ?? prepFile));
 
 const bodies = shownBodies();
+/** SPEC §72 — 공모전 분야 묶음 다섯 쪽. 비어도 쪽은 남긴다 */
+export const bundles = BUNDLES.map((b) => ({ b, items: bundleItems(index.sorted, b, (l) => (bodies.get(l.url)?.lines.join('').length ?? 0) + [l.organizer, l.prize, l.eligibilityQuote, l.deadlineTime].filter(Boolean).length) }));
+export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, ''), extra: bundles.map(({ b, items }) => ({ slug: bundleFeed(b.slug), name: `공고콕 — ${b.name} 공모전 마감`, items })) });
+export const feedUrl = (slug: string) => `${FEED_ORIGIN.replace(/\/$/, '')}/cal/${slug}.ics`;
+export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === slug);
 export const bodyUrls: ReadonlySet<string> = new Set([...bodies.values()].filter((b) => b.lines.length).map((b) => b.url));
 export function sitePaths(): string[] {
   return [
@@ -79,6 +82,7 @@ export function sitePaths(): string[] {
     `/solo/${generatedAt}/`,
     ...COLLECTION_PATHS,
     ...categories.map((c) => `/c/${c.slug}/`),
+    ...bundles.filter((x) => x.items.length).map((x) => bundlePath(x.b.slug)),
     ...tags.map((t) => `/t/${t.slug}/`),
     ...weeks.map((w) => `/w/${w}/`), // SPEC §59 AC-59-2 0건 빈 주간(/w/) 제외(Soft 404 방지)
     ...(index.rolling.length ? ['/rolling/'] : []),

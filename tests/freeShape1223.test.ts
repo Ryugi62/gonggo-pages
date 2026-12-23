@@ -25,8 +25,8 @@ describe('상세', () => {
   it('질문 줄은 정보 줄 아래, 마감 표시는 위', () => {
     expect(fit.indexOf('fit-badge no')).toBeLessThan(fit.indexOf('class="info-rows"')); expect(fit.indexOf('id="fit-line"')).toBeGreaterThan(fit.indexOf('class="info-rows"'));
   });
-  it('할 일 줄: 팀원 → 캘린더 → 요건 검토. 초안 줄은 쓰던 것이 있을 때만', () => {
-    expect(actionRows({ slug: 'a', team: true, gate: null, deadline: '2027-01-01' }).map((r) => r.kind)).toEqual(['board', 'team', 'ics']);
+  it('할 일 줄: 팀원 → 요건 검토(캘린더는 마감 줄 밑, §72). 초안 줄은 쓰던 것이 있을 때만', () => {
+    expect(actionRows({ slug: 'a', team: true, gate: null }).map((r) => r.kind)).toEqual(['board', 'team']);
     expect(actionRows({ slug: 'a', team: false, gate: 'ai_forbidden' }).map((r) => r.kind)).toEqual(['board', 'review']);
     expect(resumeRow('a')).toMatchObject({ kind: 'draft', label: '내 초안 이어 쓰기' });
   });
@@ -38,8 +38,8 @@ describe('다듬기만 되는 공고', () => {
     expect(page).toContain('aiBanLabel('); expect(ctaLabelFor('FORBIDDEN', null)).toContain('준비 시작하기');
   });
 });
-it('PC 상자의 버튼과 첫 줄은 16 떨어지고, AI 표시는 글자만큼만 넓고, 다듬기는 주황', () => {
-  expect(acts).toContain('@media (max-width: 899px) { .acts .rows { margin-top: 0; } }'); expect(wide).toMatch(/\.acts \.rows \{ margin-top: 16px/);
+it('PC 상자의 저장·공유 줄(높이 44)과 첫 할 일 줄은 8 떨어지고(§72), AI 표시는 글자만큼만 넓고, 다듬기는 주황', () => {
+  expect(acts).toContain('@media (max-width: 899px) { .acts .rows { margin-top: 0; } }'); expect(wide).toMatch(/\.acts \.rows \{ margin-top: 8px/);
   expect(wide).toContain('> .ai-badge { justify-self: start; }'); expect(layout).toContain('.ai-badge.warn { background: var(--warn-bg); color: var(--warn); }');
 });
 describe('초안 상태', () => {

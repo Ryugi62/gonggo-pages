@@ -1,0 +1,19 @@
+---
+// SPEC §72 — 3일 안에 마감하는 것을 접은 회색 줄. 첫 화면과 찾기는 단추(오른쪽 화살표), 묶음 쪽은 같은 쪽 아래로 가는 링크(아래 화살표)
+import { soonLine } from '../application/soonFold.ts';
+interface Props { id: string; n?: number; href?: string; hidden?: boolean }
+const { id, n = 0, href, hidden = false } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={href ? 'b-soon down' : 'b-soon'} id={id} href={href} type={href ? undefined : 'button'} hidden={hidden}><span class="bd soon">곧 마감</span><b>{soonLine(n)}</b><i aria-hidden="true"></i></Tag>
+
+<style is:global>
+  .b-soon { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 8px 0 4px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+  .b-soon[hidden] { display: none; }
+  .b-soon .bd { min-width: 0; }
+  .b-soon b { flex: 1; font-weight: 600; }
+  .b-soon i { flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .b-soon.down i { transform: rotate(135deg); margin-bottom: 4px; }
+  .b-soon:active { background: var(--pressed); transform: scale(0.99); }
+  @media (hover: hover) { .b-soon:hover { background: var(--pressed); } }
+</style>

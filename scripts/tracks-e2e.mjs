@@ -33,7 +33,7 @@ await Promise.all([['폰', webkit, 390], ['PC', chromium, 1280]].map(async ([kin
       }
       await page.clock.setFixedTime(kst(today, '09:00'));
       await page.goto(`${base}/g/${r.slug}/`);
-      const [file] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.locator('a[data-act="ics"]').click()]);
+      const [file] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.locator('#cal-add').click().then(() => page.locator('.cal-pick [data-cal=file]').click())]);
       const text = file ? readFileSync(await file.path(), 'utf8') : '';
       ok(`${kind} ${r.slug} 일정 파일`, left.every((t) => text.includes(`DATE:${t.deadline.replace(/-/g, '')}`)) && text.split('BEGIN:VEVENT').length - 1 === left.length, text.slice(0, 80));
     }

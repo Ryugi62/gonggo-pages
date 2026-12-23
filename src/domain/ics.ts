@@ -3,7 +3,9 @@ import type { PublicListing } from './listing.ts';
 // 마감 캘린더 루프(SPEC §11) — RFC 5545 직렬화와 캘린더 링크. 순수 함수(I/O 없음).
 
 import { nextDay, serializeCalendar, type DeadlineEvent } from '@gonggokok/core/calendar';
-import { tracksLeft, trackPrefix } from './tracks.ts';
+import { tracksLeft, trackPrefix, trackLine, dueText, type DeadlineTrack } from './tracks.ts';
+import { isOpen } from './freshness.ts';
+import { josa } from './josa.ts';
 export { nextDay, escapeText, foldLine, serializeCalendar, type DeadlineEvent, type CalendarInput } from '@gonggokok/core/calendar';
 const compact = (d: string) => d.replace(/-/g, '');
 
@@ -53,8 +55,51 @@ export function listingCalendar(l: PublicListing, site: string, today: string, s
   const cut = (s: string) => s.slice(s.indexOf('BEGIN:VEVENT'), s.indexOf('END:VCALENDAR'));
   return files[0]!.replace(cut(files[0]!), () => files.map(cut).join(''));
 }
+const FILE_NOTE = '일정 파일을 열면 담겨요';
 /** 화면의 알림 글 — 파일에 든 알림과 늘 같다 */
-export const alarmNote = (days: readonly number[]): string => (days.length === 2 ? '7일 전과 하루 전 아침 9시에 알려 줘요' : days.length ? '하루 전 아침 9시에 알려 줘요' : '일정 파일을 열면 담겨요');
+export const alarmNote = (days: readonly number[]): string => (days.length === 2 ? '7일 전과 하루 전 아침 9시에 알려 줘요' : days.length ? '하루 전 아침 9시에 알려 줘요' : FILE_NOTE);
+type Due = Pick<PublicListing, 'deadline' | 'deadlineTime'> & { track?: string; tracks?: readonly DeadlineTrack[] };
+const plusDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const alarmsAt = (l: Due, day: string): { label: string; days: number[] }[] =>
+  (l.tracks ? tracksLeft(l.tracks, day) : [{ label: '', deadline: l.deadline! }]).map((t) => ({ label: t.label, days: alarmDays(t.deadline, day) }));
+/** 만든 날 뒤로 며칠 안에 담길 일정이나 알림이 달라지는 날들(첫 칸 = 만든 날). 그날마다 파일을 따로 만들어 창의 글과 파일이 늘 같다(SPEC §72) */
+export const CALENDAR_AHEAD = 3;
+export function calendarDays(l: Due, today: string): string[] {
+  const out = [today];
+  if (!l.deadline) return out;
+  const last = l.tracks?.at(-1)?.deadline ?? l.deadline;
+  for (let n = 1, was = JSON.stringify(alarmsAt(l, today)); n <= CALENDAR_AHEAD; n++) {
+    const day = plusDays(today, n); if (day > last) break;
+    const now = JSON.stringify(alarmsAt(l, day)); if (now !== was) out.push(day);
+    was = now;
+  }
+  return out;
+}
+const fileDayOf = (days: readonly string[], today: string): string => days.filter((d) => d <= today).at(-1) ?? days[0]!;
+export const calendarPath = (slug: string, days: readonly string[], today: string): string => {
+  const day = fileDayOf(days, today);
+  return `/cal/g/${slug}${day === days[0] ? '' : `.${compact(day)}`}.ics`;
+};
+export interface CalendarChoice { when: string; google: string; googleNote: string; fileDay: string; file: string; fileNote: string }
+const GOOGLE_NOTE = '알림은 구글 캘린더 설정을 따라요';
+/** 고르는 창에 적을 것 — 여는 날 기준. 접수가 끝났으면 null */
+export function calendarChoice(l: PublicListing, days: readonly string[], today: string, hm?: string, site = ''): CalendarChoice | null {
+  if (!l.deadline) return null;
+  const left = l.tracks ? tracksLeft(l.tracks, today, hm) : [{ label: '', deadline: l.deadline, time: l.deadlineTime }];
+  const first = left[0]!;
+  if (!isOpen({ deadline: first.deadline, deadlineTime: first.time, rolling: false }, today, hm)) return null;
+  const fileDay = fileDayOf(days, today), all = alarmsAt(l, fileDay);
+  const kinds = [...new Set(all.map((a) => a.days.length))];
+  const when = (n: number) => (n === 2 ? '7일 전과 하루 전' : '하루 전');
+  const note = kinds.length === 1 ? (kinds[0] ? alarmNote(all[0]!.days) : '')
+    : `${kinds.filter(Boolean).map((n) => `${josa(all.filter((a) => a.days.length === n).map((a) => a.label).join(', '), '은/는')} ${when(n)}`).join(', ')} 아침 9시에 알려 줘요`;
+  return {
+    when: `${l.tracks ? `${trackLine(left, today)} 마감` : dueText(l, today)}을 담아요.`,
+    google: googleAddUrl(deadlineEvent({ ...l, deadline: first.deadline, deadlineTime: first.time ?? null, ...(l.tracks ? { track: first.label } : {}) }, site)!),
+    googleNote: left.length > 1 ? `${first.label} 마감만 담겨요. ${GOOGLE_NOTE}` : GOOGLE_NOTE,
+    fileDay, file: calendarPath(l.slug, days, today), fileNote: `${FILE_NOTE}${note ? `. ${note}` : ''}`,
+  };
+}
 /** 캘린더에 담기를 누른 것을 세는 주소 */
 export const calAddIntent = (slug: string): string => `/intent/cal/add/${slug}`;
 

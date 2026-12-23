@@ -266,6 +266,7 @@ import Toast from './Toast.astro';
 
 <script>
   import { copyFailLine, showToast } from '../application/toast.ts';
+  import { copyText } from '../application/copyText.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
@@ -522,16 +523,7 @@ import Toast from './Toast.astro';
   /** done = 복사 완료 앞마디, kind = 다음 행동 글. 알림은 누른 버튼(at)에 붙는다 — 상자 안 버튼은 폭이 좁아 앞마디만 */
   async function copy(text: string, done: string, kind: 'draft' | 'frame' | 'ai', at: HTMLElement): Promise<boolean> {
     const say = (ok: boolean) => showToast(ok ? copyToast(done, kind) : copyFailLine('화면 글을 길게 눌러 복사해 주세요.'), { at, wide: kind !== 'ai', short: ok ? copyToast(done, 'draft') : undefined });
-    try { await navigator.clipboard.writeText(text); say(true); return true; } catch { /* 아래 대체 */ }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.append(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
+    const ok = await copyText(text);
     say(ok);
     return ok;
   }

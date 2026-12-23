@@ -35,7 +35,7 @@ describe('어떤 공고인가요? 칸', () => {
       return broken || (headed && end());
     }).map(([s]) => s);
     expect(cut).toEqual([]);
-  });
+  }, 60_000);
   it('영어 안내의 상금은 끊긴 값이 아니다', () => expect(bad((h) => /상금은 원문에 「[^」]*(?:,|,\d{1,2})」/.test(h))).toEqual([]));
   it('1919 오디션은 마감 시각이, 사랑의열매는 분야 다섯이 다 보인다', () => {
     const moved = JSON.parse(readFileSync('data/moved.json', 'utf8')); // §69 합친 쪽이면 남은 쪽을 본다

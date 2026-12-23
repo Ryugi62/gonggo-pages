@@ -1,0 +1,109 @@
+---
+// SPEC §72 — 공모전 분야 묶음. 목록은 D-3부터, 3일 안 마감은 맨 끝 묶음으로. PC는 상세와 같은 틀(목록 640 + 상자 340)
+import Layout from '../../../../layouts/Layout.astro';
+import BundleChips from '../../../../components/BundleChips.astro';
+import SoonRow from '../../../../components/SoonRow.astro';
+import { bundles, hasFeed, today, nowHM } from '../../../../adapters/site/data.ts';
+import { bundlePath, bundleFeed, type Bundle } from '../../../../domain/bundle.ts';
+import { foldRows } from '../../../../application/soonFold.ts';
+import { BUNDLE_FOLD_MIN } from '../../../../application/bundleScreen.ts';
+import { dueText, trackData } from '../../../../domain/tracks.ts';
+import { badgeState, deadlineTimeOf } from '../../../../domain/freshness.ts';
+import { displayTitle } from '../../../../domain/displayText.ts';
+import { cleanTitle } from '../../../../application/findFlow.ts';
+import type { PublicListing } from '../../../../domain/listing.ts';
+import { SITE_NAME } from '../../../../infrastructure/config.ts';
+export function getStaticPaths() {
+  return bundles.map(({ b, items }) => ({ params: { bundle: b.slug }, props: { b, items } }));
+}
+interface Props { b: Bundle; items: PublicListing[] }
+const { b, items } = Astro.props;
+const n = items.length, path = bundlePath(b.slug), heading = `${b.name} 공모전`;
+const { soon, rest } = foldRows(items, today, BUNDLE_FOLD_MIN);
+const cal = hasFeed(bundleFeed(b.slug)) ? `${path}cal/` : null;
+const site = Astro.site!.href.replace(/\/$/, '');
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[SITE_NAME, '/'], ['공모전', '/c/contest/'], [heading, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: n, itemListElement: items.slice(0, 50).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${l.slug}/`, name: l.name })) },
+];
+const rowOf = (l: PublicListing) => {
+  const s = l.deadline ? badgeState(l.deadline, today, false, l.deadlineTime, nowHM) : null;
+  return { l, label: s ? (s.label === 'D-day' ? '오늘 마감' : s.label) : '상시', tone: s ? ({ closed: 'closed', urgent: 'soon', warn: 'warn', normal: '' } as const)[s.tone] : '', due: dueText(l, today, nowHM), time: deadlineTimeOf(l.deadlineTime) ?? undefined };
+};
+const CAL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>';
+const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', rows: soon.map(rowOf) }];
+---
+<Layout title={`접수 중인 ${heading} ${n}건, 자격과 마감 정리 | ${SITE_NAME}`} description={`지금 접수 중인 ${heading} ${n}건을 마감이 가까운 차례로 모았어요. 자격 조건과 마감일, 상금을 공고 원문에서 옮겨 정리했어요.`} path={path} jsonLd={jsonLd} googleNoindex={n === 0} toTop={n > 20}>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="/c/contest/">공모전</a> › <span aria-current="page">{b.name}</span></nav>
+  <h1>{heading}</h1>
+  <p class="b-lead" data-b-some hidden={n === 0}>지금 접수 중인 {heading} <span data-b-count>{n}</span>건이에요.</p>
+  <p class="b-lead" data-b-none hidden={n > 0}>지금 접수 중인 {heading}이 없어요.</p>
+  <BundleChips current={b.slug} />
+  <div class="b-head" data-b-some hidden={n === 0}><p class="sub">마감 가까운 순</p>{cal && <a class="b-cal" href={cal}><Fragment set:html={CAL} />캘린더로 받기</a>}</div>
+  <section class={n ? 'b-list' : 'b-list b-empty'} aria-label={`${heading} 목록`}>
+    <SoonRow id="b-soon-row" n={soon.length} href="#soon" hidden={!soon.length} />
+    {lists.map(({ id, rows }) => {
+      const ul = <ul class="b-rows" id={id}>{rows.map(({ l, label, tone, due, time }) => (
+        <li data-slug={l.slug} data-name={l.name} data-group={id} data-tracks={trackData(l, today, false)} data-row-deadline={l.deadline ?? '9999-12-31'} data-row-time={time}>
+          <a class="row" href={`/g/${l.slug}/`}><span class={`bd ${tone}`.trim()} data-deadline={l.deadline ?? undefined} data-deadline-time={time}>{label}</span><span class="rt"><b>{displayTitle(cleanTitle(l.name))}</b><span>{l.tracks ? <><span data-when>{due.replace(/ 마감$/, '')}</span> 마감</> : due}</span>{l.organizer && <span class="org">{l.organizer}</span>}</span></a>
+        </li>))}</ul>;
+      return id === 'b-rest' ? ul : <section id="soon" hidden={!soon.length} aria-labelledby="soon-h"><h2 id="soon-h">3일 안에 마감해요</h2>{ul}</section>;
+    })}
+    <a class="b-all" href="/c/contest/">접수 중인 공모전 전체 보기<i aria-hidden="true"></i></a>
+  </section>
+  <section class="b-side" aria-label="분야와 캘린더">
+    <h2>분야</h2>
+    {bundles.map((x) => <a class={x.b.slug === b.slug ? 'on' : undefined} href={bundlePath(x.b.slug)} aria-current={x.b.slug === b.slug ? 'page' : undefined}>{x.b.name}<span data-b-count={x.b.slug === b.slug ? '' : undefined}>{x.items.length}</span></a>)}
+    {cal && <a class="b-sidecal" href={cal} data-b-some hidden={n === 0}><Fragment set:html={CAL} /><span class="bt"><b>마감을 캘린더로 받기</b><span>새 공고도 알아서 들어와요</span></span></a>}
+  </section>
+</Layout>
+
+<style is:global>
+  body:has(.b-list) main.wrap { padding-top: 8px; }
+  body:has(.b-list) h1 { font-size: 24px; }
+  .b-lead { margin: 0; font-size: 16px; line-height: 24px; color: var(--sub); }
+  .b-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: 12px; }
+  .b-lead[hidden], .b-head[hidden], .b-side > [hidden], #soon[hidden], .b-rows > li[hidden] { display: none !important; }
+  .b-cal { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .b-list { margin-top: 4px; }
+  .b-list > .b-soon { margin-top: 0; }
+  .b-list h2 { margin: 32px 0 4px; }
+  #soon { margin: 0; scroll-margin-top: 0; }
+  .b-rows { list-style: none; margin: 0; padding: 0; }
+  .b-rows > li { position: relative; min-height: 92px; border-bottom: 1px solid var(--line); }
+  .b-rows .row { display: block; min-height: 91px; padding: 16px 88px 16px 0; border: 0; }
+  .b-rows .bd { position: absolute; top: 18px; right: 0; }
+  .b-rows .row .rt b { font-size: 16px; line-height: 22px; font-weight: 600; }
+  .b-rows .row .rt > span { font-size: 13px; line-height: 20px; }
+  .b-rows .row .rt > .org { margin-top: 0; }
+  .b-rows [data-mark] { position: absolute; right: 0; bottom: 6px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; }
+  .b-rows [data-mark][aria-pressed=true] { color: var(--brand-text); }
+  .b-rows [data-mark][aria-pressed=true] svg { fill: currentColor; }
+  .b-rows [data-mark]:active { transform: scale(0.94); }
+  .b-rows .save-feedback:not(:empty) { display: block; padding: 0 0 12px; font-size: 14px; }
+  .b-all { display: flex; align-items: center; justify-content: space-between; min-height: 56px; margin-top: 8px; color: var(--text); font-weight: 600; text-decoration: none; }
+  .b-all i { flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .b-empty .b-all { margin-top: 16px; padding: 0 16px; border-radius: 12px; background: var(--card); }
+  .b-all:active, .b-cal:active, .b-side > a:active { opacity: .6; }
+  .b-side { display: none; }
+  @media (hover: hover) { .b-all:hover, .b-cal:hover { color: var(--brand-text); } }
+  @media (prefers-reduced-motion: no-preference) { html:has(.b-list) { scroll-behavior: smooth; } }
+</style>
+
+<script>
+  import { arrangeBundle } from '../../../../application/bundleScreen.ts';
+  import { kstToday } from '../../../../application/startFlow.ts';
+  import { bookmarks, parseSaved, toggleSaved, SAVED_KEY } from '../../../../application/savedFlow.ts';
+  arrangeBundle(document, kstToday());
+  const list = document.querySelector<HTMLElement>('.b-list')!;
+  const read = () => parseSaved(localStorage.getItem(SAVED_KEY));
+  const marks = bookmarks(list, {
+    load: async () => read(),
+    toggle: async (slug: string) => { const slugs = toggleSaved(read(), slug); localStorage.setItem(SAVED_KEY, JSON.stringify(slugs)); return { slugs }; },
+    changed: () => {},
+  });
+  list.querySelectorAll<HTMLElement>('li[data-slug]').forEach((li) => marks.add(li, li.dataset.slug!, li.dataset.name!));
+  void marks.load();
+  addEventListener('pageshow', (e) => { if (e.persisted) void marks.load(); });
+  addEventListener('storage', (e) => { if (e.key === SAVED_KEY || !e.key) void marks.load(); });
+</script>

@@ -17,7 +17,7 @@ export function copyFailLine(touch: string, mouse: boolean = matchMedia('(hover:
 }
 
 /** at = 누른 버튼, wide = 버튼과 같은 폭으로, short = 버튼에 붙을 때 쓸 짧은 글 */
-export function showToast(msg: string, o: { at?: HTMLElement; wide?: boolean; short?: string } = {}): void {
+export function showToast(msg: string, o: { at?: HTMLElement; wide?: boolean; short?: string; ms?: number; gap?: number } = {}): void {
   const t = document.getElementById('toast');
   if (!t) return;
   const stop = () => { if (follow) { removeEventListener('scroll', follow); removeEventListener('resize', follow); follow = undefined; } };
@@ -35,7 +35,7 @@ export function showToast(msg: string, o: { at?: HTMLElement; wide?: boolean; sh
     };
     follow(); follow();   // 폭이 정해진 뒤의 높이로 한 번 더 잰다
     addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
-  } else t.style.bottom = bar ? `${bar.offsetHeight + GAP}px` : 'calc(32px + env(safe-area-inset-bottom))';   // 바 높이에 아래 안전 여백이 이미 들어 있다
+  } else t.style.bottom = bar ? `${bar.offsetHeight + (o.gap ?? GAP)}px` : 'calc(32px + env(safe-area-inset-bottom))';   // 바 높이에 아래 안전 여백이 이미 들어 있다
   clearTimeout(timer);
-  timer = setTimeout(() => { t.hidden = true; stop(); }, TOAST_MS);
+  timer = setTimeout(() => { t.hidden = true; stop(); }, o.ms ?? TOAST_MS);
 }

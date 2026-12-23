@@ -22,9 +22,9 @@ describe('초안 편집', () => {
   });
 });
 it('PC 준비 화면은 상세와 같은 1060 틀과 340 상자', () => {
-  expect(wide).toContain('body:has(main > :is(#fit,#d-title,#frame)) .wrap { max-width: 1108px;');
-  expect(wide).toContain('body:has(main > :is(#fit,#d-title,#frame)) .bl');
-  expect(wide).toMatch(/main\.wrap:has\(> :is\(#fit,#frame\)\) \{[^}]*340px/);
+  expect(wide).toContain('body:has(main > :is(#fit,#d-title,#frame,.b-list)) .wrap { max-width: 1108px;');
+  expect(wide).toContain('body:has(main > :is(#fit,#d-title,#frame,.b-list)) .bl');
+  expect(wide).toMatch(/main\.wrap:has\(> :is\(#fit,#frame,\.b-list\)\) \{[^}]*340px/);
 });
 it('원문 화살표는 글자가 아니라 그림', () => {
   expect(fit).not.toContain('↗'); expect(fit).toContain('class="iv-src out"'); expect(editor).toContain("classList.add('out')");

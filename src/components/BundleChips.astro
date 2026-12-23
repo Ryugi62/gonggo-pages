@@ -1,0 +1,12 @@
+---
+// SPEC §72 — 공모전 분야 알약 다섯 개. 묶음 쪽과 공모전 전체 목록이 같은 줄을 쓴다
+import { BUNDLES, bundlePath } from '../domain/bundle.ts';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="b-chips" aria-label="공모전 분야"><ul class="chips">{BUNDLES.map((b) => <li><a class={b.slug === current ? 'chip on' : 'chip gray'} href={bundlePath(b.slug)} aria-current={b.slug === current ? 'page' : undefined}>{b.name}</a></li>)}</ul></nav>
+
+<style is:global>
+  .b-chips { margin-top: 16px; }
+  .b-chips .chip { min-height: 40px; padding: 0 13px; }
+</style>

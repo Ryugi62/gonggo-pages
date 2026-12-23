@@ -5,17 +5,17 @@
     padding-inline: clamp(18px, 2vw, 48px);
   }
   /* 상세와 준비와 초안 편집 — 가운데 1060(양옆 24). 머리줄·본문·꼬리말·하단 버튼이 같은 양 끝 */
-  body:has(main > :is(#fit,#d-title,#frame)) .wrap { max-width: 1108px; padding-inline: 24px; }
+  body:has(main > :is(#fit,#d-title,#frame,.b-list)) .wrap { max-width: 1108px; padding-inline: 24px; }
   body:has(main > :is(#d-title,#frame)) .cta-bar { padding-inline: max(24px, calc((100% - 1060px) / 2)); }
   /* 상세와 준비 — 읽는 칸 640 + 사이 80 + 할 일 상자 340 */
-  main.wrap:has(> :is(#fit,#frame)) {
+  main.wrap:has(> :is(#fit,#frame,.b-list)) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 340px;
     column-gap: 80px;
     align-items: start;
     align-content: start;
   }
-  main.wrap:has(> :is(#fit,#frame)) > * { grid-column: 1; min-width: 0; }
+  main.wrap:has(> :is(#fit,#frame,.b-list)) > * { grid-column: 1; min-width: 0; }
   main.wrap:has(> #fit) > .ai-badge { justify-self: start; }
   main.wrap:has(> #fit) > .acts {
     grid-area: 1 / 2 / span 40;
@@ -26,6 +26,20 @@
     border-radius: 16px;
   }
   main.wrap:has(> #fit) > .acts.tall { position: static; }
+  /* 분야 묶음 — 알약과 캘린더가 오른쪽 상자로 */
+  main:has(> .b-list) > :is(.b-chips), .b-head .b-cal { display: none; }
+  main.wrap:has(> :is(#fit,#frame,.b-list)) > .b-side { grid-area: 1 / 2 / span 40; margin: 16px 0 0; position: sticky; top: 80px; display: block; padding: 20px 12px 12px; border: 1px solid var(--line); border-radius: 16px; }
+  .b-side h2 { margin: 0 12px 8px; font-size: 16px; }
+  .b-side > a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--text); font-size: 15px; text-decoration: none; }
+  .b-side > a > span:last-child { margin-left: auto; color: var(--muted); font-size: 14px; }
+  .b-side > a.on { background: var(--brand-weak); color: var(--brand-text); font-weight: 700; }
+  .b-side > a.on > span { color: inherit; }
+  .b-side > a:not(.on, .b-sidecal):hover { background: var(--card); }
+  .b-side > .b-sidecal { align-items: flex-start; gap: 12px; margin-top: 12px; padding: 12px; border-top: 1px solid var(--line); border-radius: 0; }
+  .b-side > .b-sidecal .bt { margin: 0; }
+  .b-sidecal .bt b { display: block; color: var(--text); font-size: 15px; line-height: 20px; font-weight: 600; }
+  .b-sidecal .bt span { display: block; color: var(--muted); font-size: 13px; line-height: 18px; }
+  .b-sidecal:hover .bt b { color: var(--brand-text); }
   /* 준비 — 폰의 하단 바가 오른쪽 상자로. 만들기 → 틀 복사 → 글 차례 */
   body:has(main > #frame) .frame-bar:not([hidden]) {
     grid-area: 1 / 2;
@@ -49,18 +63,25 @@
   #frame > .state .btn { width: 340px; min-height: 56px; margin: 40px auto 0; }
   body:has(main > #frame) .foot { border-top: 1px solid var(--line); }
   .acts .cta-bar { position: static; padding: 0; border: 0; background: none; }
-  .acts .cta-row .cta, .acts .save { height: 52px; }
-  .acts .save { width: 52px; }
-  .acts .cta-below { margin: 8px 0 0; }
+  /* 주 버튼 → 하루 횟수 → 저장과 공유 반반 → 할 일 줄 */
+  .acts .cta-bar { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  .acts .cta-row { display: contents; }
+  .acts .cta-row .cta { grid-column: 1 / -1; order: -2; height: 52px; }
+  .acts .cta-below { grid-column: 1 / -1; order: -1; margin: 8px 0 0; }
+  .acts .save { display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; height: 44px; margin-top: 4px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .acts .save[hidden] { display: none; }
+  .acts .save svg { width: 20px; height: 20px; }
+  .acts .save em { display: inline; }
+  .acts .save[aria-pressed="true"] { background: none; color: var(--brand-text); }
   .acts #acts-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
-  .acts .rows { margin-top: 16px; border-top: 1px solid var(--line); }
+  .acts .rows { margin-top: 8px; border-top: 1px solid var(--line); }
   .acts .rows .row:last-child { min-height: 0; padding-bottom: 0; }
   body.has-cta:has(main > #fit), body.has-cta:has(main > #fit):has(.cta-below:not([hidden])) { padding-bottom: 0; }
   body:has(main > #fit) .foot { border-top: 1px solid var(--line); }
   body:has(main > #fit) .to-top { bottom: 16px; }
   /* 뒤로 화살표도 본문의 왼쪽 끝에 맞춘다 */
   body:has(main > :is(.flt-head,.join-board,#saved)) .bl { left: calc(clamp(18px, 2vw, 48px) - 16px); }
-  body:has(main > :is(#fit,#d-title,#frame)) .bl { left: calc(max(0px, (100% - 1108px) / 2) + 8px); }
+  body:has(main > :is(#fit,#d-title,#frame,.b-list)) .bl { left: calc(max(0px, (100% - 1108px) / 2) + 8px); }
   main.wrap:has(> .flt-head), main.wrap:has(> #saved) {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));

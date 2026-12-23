@@ -27,7 +27,7 @@ describe('2 해가 다른 마감엔 연도', () => {
   });
   it('목록 행·상세·내 정보·찾기 스크립트가 오늘을 넘긴다', () => {
     for (const p of ['src/components/ListingItem.astro', 'src/components/RelatedRows.astro', 'src/components/FindScreen.astro', 'src/components/MeScreen.astro', 'src/pages/g/[slug].astro']) {
-      expect(src(p), p).toMatch(/(?:formatDate|whenText|dueText)\([^)]*,\s*(?:today|generatedAt)(?:, nowHM)?\)/);
+      expect(src(p), p).toMatch(/(?:formatDate|whenText|dueText)\([^)]*,\s*(?:today|generatedAt)(?:, (?:nowHM|kstNow\(\)\.hm))?\)/);
     }
   });
 });

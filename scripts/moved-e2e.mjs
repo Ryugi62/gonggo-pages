@@ -29,10 +29,10 @@ for (const [kind, engine, width] of [['폰', webkit, 390], ['PC', chromium, 1280
   if (shots) await page.screenshot({ path: `${shots}/${kind}-내정보.png` });
   await page.goto(`${base}/g/${to}/`);
   ok(`${kind} 상세의 저장 단추가 켜져 있음`, (await page.locator('#save-btn').getAttribute('aria-pressed')) === 'true');
-  const row = page.locator('a[data-act="ics"]');
+  const row = page.locator('#cal-add');
   await row.scrollIntoViewIfNeeded();
   if (shots) await page.screenshot({ path: `${shots}/${kind}-상세-캘린더줄.png` });
-  const [file] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), row.click()]);
+  const [file] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), row.click().then(() => page.locator('.cal-pick [data-cal=file]').click())]);
   const text = file ? readFileSync(await file.path(), 'utf8') : '';
   ok(`${kind} 파일에 7일 전과 1일 전 알림`, text.includes('TRIGGER:-P6DT15H') && text.includes('TRIGGER:-PT15H'), text.slice(0, 80));
   await page.waitForTimeout(300);

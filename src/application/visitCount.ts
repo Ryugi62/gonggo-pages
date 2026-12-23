@@ -121,7 +121,9 @@ function campaignOf(uri: string): string | null {
   return v === null ? null : /^[\w가-힣.-]{1,60}$/.test(v) ? v : 'other';
 }
 function sourceOf(uri: string, ref: string, host: string): string | null {
-  const candidates = [queryValue(uri, 'utm_source'), ref ? (() => { try { return new URL(ref).hostname; } catch { return null; } })() : null];
+  const from = ref ? (() => { try { return new URL(ref).hostname; } catch { return null; } })() : null;
+  if (from !== host && queryValue(uri, 'from') === 'share') return 'share'; // 상세의 공유 단추로 보낸 주소(SPEC §72)
+  const candidates = [queryValue(uri, 'utm_source'), from];
   for (const c of candidates) {
     if (!c) continue;
     if (c === host) return null; // 사이트 안 이동 — 착지 아님

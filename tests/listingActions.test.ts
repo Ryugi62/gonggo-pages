@@ -64,11 +64,3 @@ describe('행 목록(actionRows) — 판정은 기존 규칙 그대로', () => {
     expect(ban.map((x) => [x.kind, x.label])).toEqual([['board', '이 공고 팀원 찾기'], ['review', '요건 검토']]);
   });
 });
-
-it('마감일이 있을 때만 같은 공고의 일정 파일을 하나 내려받는다',()=>{
-  const rows=(deadline:string|null)=>actionRows({slug:'contest-a',team:true,gate:null,deadline});
-  expect(rows('2026-12-19').map(x=>x.kind)).toEqual(['board','team','ics']);
-  expect(rows('2026-12-19')[2].href).toBe('/cal/g/contest-a.ics');
-  expect(rows(null).map(x=>x.kind)).toEqual(['board','team']);
-  expect(readFileSync('src/components/DetailActs.astro','utf8')).toContain('download={');
-});

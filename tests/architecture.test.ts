@@ -28,7 +28,7 @@ describe('.astro 로직 분리 (AC-64)', () => {
   it('번들 <script>는 domain·application만 import한다', () => {
     for (const f of astroFiles('src')) {
       for (const sc of bundled(readFileSync(f, 'utf8'))) {
-        for (const m of sc.matchAll(/from ['"]([^'"]+)['"]/g)) expect(m[1], f).toMatch(/^\.\.\/(domain|application)\//);
+        for (const m of sc.matchAll(/from ['"]([^'"]+)['"]/g)) expect(m[1], f).toMatch(/^(\.\.\/)+(domain|application)\//);
       }
     }
   });

@@ -89,11 +89,11 @@ describe('SPEC §18 감사 2차 — dist 전수', () => {
   it('AC-60 이중 엔티티 0', () => {
     const bad = htmls.filter((f) => /&amp;(#\d+|#x[0-9a-f]+|lt|gt|quot|amp);/i.test(readFileSync(f, 'utf8')));
     expect(bad).toEqual([]);
-  });
+  }, 60_000);   // 1만 장 전수라 다른 시험과 나란히 돌면 5초를 넘는다
   it('AC-62 btn primary 0 (홈·목록·상세·체커)', () => {
     const bad = htmls.filter((f) => !f.includes('/404') && /class="btn primary(?! block" id="(?:read|sub)-send")/.test(readFileSync(f, 'utf8'))); // 읽는 법 폼 제출 버튼 2개는 주 색(SPEC §35 AC-147)
     expect(bad).toEqual([]);
-  });
+  }, 60_000);
   it('AC-61 체커: 오류·빈 상태·뒤로 문안이 번들에 있다', () => {
     const s = readFileSync('dist/check/index.html', 'utf8') + readdirSync('dist/_astro').filter((f) => f.endsWith('.js')).map((f) => readFileSync(`dist/_astro/${f}`, 'utf8')).join('');
     expect(s).toContain('공고를 불러오지 못했어요');

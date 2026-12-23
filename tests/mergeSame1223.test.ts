@@ -5,7 +5,6 @@ import { moveStored } from '../src/application/movedStore.ts';
 import { movedMaps } from '../src/application/movedMaps.ts';
 import { readBorrow } from '../src/adapters/bodyStore.ts';
 import { alarmDays, alarmNote } from '../src/domain/ics.ts';
-import { actionRows } from '../src/application/listingActions.ts';
 
 // SPEC §69 — 이름·주최·마감이 모두 같은 공고는 한 쪽
 const mk = (slug: string, extra: Record<string, unknown> = {}) => ({
@@ -159,7 +158,6 @@ describe('AC-69-5 저장한 공고도 옮긴다', () => {
 
 describe('AC-69-6 캘린더 알림 두 번', () => {
   const T = '2026-12-23';
-  const sub = (d: string) => actionRows({ slug: 's', team: false, gate: null, deadline: d, today: T }).find((r) => r.kind === 'ics')!;
   it('8일 이상 남으면 둘, 2~7일이면 하루 전만, 오늘·내일은 없음', () => {
     expect(alarmDays('2026-12-31', T)).toEqual([7, 1]);
     expect(alarmDays('2026-12-30', T)).toEqual([1]); // 7일 전 아침 9시가 오늘이라 받는 때에 이미 지났을 수 있다
@@ -170,12 +168,6 @@ describe('AC-69-6 캘린더 알림 두 번', () => {
     expect(alarmNote([7, 1])).toBe('7일 전과 하루 전 아침 9시에 알려 줘요');
     expect(alarmNote([1])).toBe('하루 전 아침 9시에 알려 줘요');
     expect(alarmNote([])).toBe('일정 파일을 열면 담겨요');
-    expect(sub('2026-12-31').sub).toBe(alarmNote([7, 1]));
-    expect(sub('2026-12-24').sub).toBe(alarmNote([]));
-  });
-  it('상세의 캘린더 줄도 누른 것을 센다', () => {
-    expect(sub('2026-12-31').intent).toBe('/intent/cal/add/s');
-    expect(readFileSync('src/components/DetailActs.astro', 'utf8')).toContain('data-intent={r.intent}');
   });
 });
 

@@ -8,6 +8,8 @@ import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, HOME_SHELF_COPY } from '@gonggoko
 import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE, findRows, sortChipLabel } from '../application/findFlow.ts';
 import { index, listings, categories, tags, today as buildToday } from '../adapters/site/data.ts';
 import BackLine from './BackLine.astro';
+import SoonRow from './SoonRow.astro';
+import { foldRows, SOON_CHIP } from '../application/soonFold.ts';
 import { aiPolishOnly } from '@gonggokok/core';
 import { kitOf } from '../adapters/site/data.ts';
 
@@ -16,7 +18,7 @@ const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).m
 // §64 home = 첫 화면이 곧 이 탐색기(뒤로 줄 없음·제목은 core exploreTitle). /find/는 그대로 같은 화면(옛 링크·필터 되감기)
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
-const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday).slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows 그대로 — 오늘 마감이 맨 앞)
+const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday).rest.slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows에서 3일 안 마감을 접은 것 — §72)
 ---
 {!home && <BackLine fallback="/" />}
 <h1 style="margin-top:0">{home ? HOME_SHELF_COPY.exploreTitle : FIND.title}</h1>
@@ -27,6 +29,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
 <div class="find-chips" role="group" aria-label={FIND.title}>
   {FIND_CHIPS.map((c, i) => <button type="button" class={`chip gray${i === 0 ? ' on' : ''}`} data-chip={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
   <button type="button" class="chip gray on applied" id="applied" aria-pressed="true" hidden></button>
+  <button type="button" class="chip gray on applied" id="soon-chip" aria-pressed="true" aria-label={`${SOON_CHIP} 적용 중 · 누르면 풀어요`} hidden>{SOON_CHIP} ✕</button>
 </div>
 <button id="facet-clear" class="chip gray on" type="button" hidden></button>
 <div class="watch-list" data-watch-list role="group" aria-label="저장한 검색" hidden></div>
@@ -54,6 +57,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
 </div>
 
 <p class="sub" id="ai-note" hidden></p>
+<SoonRow id="soon-row" hidden />
 <div id="list-wrap"><RelatedRows items={first} group="find" compare /></div>
 <div id="sentinel" aria-hidden="true"></div>
 
@@ -159,7 +163,11 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
   import { dDayLabel } from '../domain/format.ts';
 
+  import { foldRows, canFold, isSoon, soonLine } from '../application/soonFold.ts';
+
   const KEY = 'gk_find';
+  const SOON_KEY = 'gk_find_soon';
+  let soonOnly = false;   // 접힌 줄을 눌러 3일 안 마감만 보는 중(§72)
   const ANCHOR_KEY = 'gk_find_anchor';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const today = kstToday();
@@ -281,7 +289,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
       b.addEventListener('click', () => {
         const q = shelf.open(i);
         if (!q) return;
-        Object.assign(st,q); apply(); syncSearches();
+        soonOnly = false; Object.assign(st,q); apply(); syncSearches();
         announce(opt.added ? '지난 확인 뒤 새로 보이는 공고 '+opt.added+'건이 포함돼요' : '');
         savedList.querySelectorAll('button')[i]?.focus({preventScroll:true});
       });
@@ -296,10 +304,11 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   // 되살리기 전에는 저장하지 않는다 — 브라우저가 스크롤을 먼저 되돌리며 낸 scroll 이벤트가 기본값으로 저장 값을 덮어쓰던 결함(12/08 4회차 r1, 2,400px에서 재현)
   history.scrollRestoration = 'manual';
   let ready = false;
-  const save = () => { if (!ready) return; try { sessionStorage.setItem(KEY, serializeFind(st, window.scrollY)); } catch { /* 무시 */ } };
+  const save = () => { if (!ready) return; try { sessionStorage.setItem(KEY, serializeFind(st, window.scrollY)); sessionStorage.setItem(SOON_KEY, soonOnly ? '1' : ''); } catch { /* 무시 */ } };
   const restore = (): number | null => {
     let raw: string | null = null;
     try { raw = sessionStorage.getItem(KEY); } catch { raw = null; }
+    try { soonOnly = sessionStorage.getItem(SOON_KEY) === '1'; } catch { soonOnly = false; }
     const p = parseFind(raw);
     if (!p) return null;
     st.topic = p.state.topic; st.audience = p.state.audience;
@@ -321,7 +330,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     const rt = document.createElement('span'); rt.className = 'rt';
     const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
     const m = document.createElement('span');
-    m.textContent = [l.category, whenText(l, today), l.prize].filter(Boolean).join(' · ');
+    m.textContent = [l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · ');
     if (cond && 'constraints' in l && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; m.append(f); }   // 같은 줄 끝에 붙여 행 높이가 안 바뀐다
     if(l.aiUse==='FORBIDDEN' || l.aiUse==='ALLOWED'){
       const ai=document.createElement('span');
@@ -339,11 +348,16 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     syncToggle(); announce('');
     const source = choice.open && choice.saved && linked.length ? [...pool!,...linked] : pool!;
     allMatches = findRows(openRowsNow(source, kstNow()), st, today);
-    result = showDates();
-    const aiCount=result.filter(l=>l.aiUse==='ALLOWED'||l.aiUse==='FORBIDDEN').length;
+    if (soonOnly) allMatches = foldRows(allMatches.filter((l) => isSoon(l, today)), today, 0).soon;
+    const all = showDates();
+    const fold = !soonOnly && !choice.open && canFold(st) ? foldRows(all, today) : null;
+    result = fold ? fold.rest : all;
+    const soonRow = $('soon-row'); soonRow.hidden = !fold?.soon.length; soonRow.querySelector('b')!.textContent = soonLine(fold?.soon.length ?? 0);
+    $('soon-chip').hidden = !soonOnly;
+    const aiCount=all.filter(l=>l.aiUse==='ALLOWED'||l.aiUse==='FORBIDDEN').length;
     $('ai-note').hidden=!result.length;
     $('ai-note').textContent=aiCount?'AI 사용 규정이 원문에 있으면 색으로 표시해요 · '+aiCount+'건':'지금 목록엔 AI 규정이 적힌 공고가 없어요';
-    $('count').textContent = String(result.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    $('count').textContent = String(all.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
     $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
     const label = facetLabel(st);
@@ -388,7 +402,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     $('err').hidden = true;
     $('find-loading').hidden = false;
     $('list-wrap').setAttribute('aria-busy', 'true');
-    $('list-wrap').hidden = $('find-meta').hidden = true;
+    $('list-wrap').hidden = $('find-meta').hidden = $('soon-row').hidden = true;
     try {
       const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
@@ -430,12 +444,15 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   $<HTMLInputElement>('q').addEventListener('input', (e) => { st.text = (e.target as HTMLInputElement).value; touched = true; if (pool) apply(); });
   document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => c.addEventListener('click', () => { st.chip = c.dataset.chip as FindChip; touched = true; if (pool) apply(); }));
   $('applied').addEventListener('click', (e) => { const c = JSON.parse((e.currentTarget as HTMLElement).dataset.clear ?? '{}') as { chip?: FindChip; due?: 'all' }; if (c.chip) st.chip = c.chip; if (c.due) st.due = c.due; touched = true; if (pool) apply(); });
+  const setSoon = (on: boolean) => { soonOnly = on; touched = true; if (pool) apply(); };
+  $('soon-row').addEventListener('click', () => { setSoon(true); $('soon-chip').focus({ preventScroll: true }); $('soon-chip').scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+  $('soon-chip').addEventListener('click', () => { setSoon(false); $('soon-row').focus({ preventScroll: true }); });
   $('facet-clear').addEventListener('click', () => { st.topic = st.audience = ''; touched = true; if (pool) apply(); });
   $('sort').addEventListener('click', () => { st.sort = st.sort === 'soon' ? 'late' : 'soon'; touched = true; if (pool) apply(); });
   $('more-btn').addEventListener('click', () => { more(); save(); });
   $('reset-find').addEventListener('click', () => {
     if (opener) { choice = calendarState(null,today); updateDates(); }
-    Object.assign(st, { text: '', chip: 'all', due: 'all', topic: '', audience: '' }); apply(); $('q').focus();
+    soonOnly = false; Object.assign(st, { text: '', chip: 'all', due: 'all', topic: '', audience: '' }); apply(); $('q').focus();
   });
   $('retry').addEventListener('click', () => void load());
   window.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(save); }, { passive: true });

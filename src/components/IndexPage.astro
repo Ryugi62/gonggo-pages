@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Chevron from './Chevron.astro';
 import ListingList from './ListingList.astro';
 import CalendarSubscribe from './CalendarSubscribe.astro';
+import BundleChips from './BundleChips.astro';
 import { hasFeed, tags as openTags, index } from '../adapters/site/data.ts';
 import type { PublicListing } from '../domain/listing.ts';
 import { CHIP_SCRIPT } from '../infrastructure/chipScript.ts';
@@ -10,8 +11,8 @@ import { SITE_NAME, IS_AWS } from '../infrastructure/config.ts';
 import { EXTRA_TAGS, extraTagNames } from '../application/abroadFilter.ts';
 import { CATEGORIES } from '../domain/category.ts';
 // SPEC §33 — 목록의 /pro 맥락 입구는 가격 숨김으로 없앴다
-interface Props { catChips?: boolean; crumb?: string; heading: string; title: string; description: string; path: string; lead: string; items: PublicListing[]; feed?: string; chips?: boolean; googleNoindex?: boolean }
-const { catChips = false, crumb, heading, title, description, path, lead, items, feed, chips = false, googleNoindex = false } = Astro.props;
+interface Props { catChips?: boolean; crumb?: string; heading: string; title: string; description: string; path: string; lead: string; items: PublicListing[]; feed?: string; chips?: boolean; googleNoindex?: boolean; bundles?: boolean }
+const { catChips = false, crumb, heading, title, description, path, lead, items, feed, chips = false, googleNoindex = false, bundles = false } = Astro.props;
 // §34 AC-136 — 결과 위 칩 ≤5(기존 /t/ 링크, 지금 열린 공고가 많은 순)
 const chipTags = chips ? [...openTags].filter((t) => t.chip !== false && items.some((l) => l.tags.includes(t.name))).sort((a, b) => items.filter((l) => l.tags.includes(b.name)).length - items.filter((l) => l.tags.includes(a.name)).length).slice(0, 5) : []; // 이 목록에 0건인 칩은 숨기고, 숫자는 싣지 않는다(낡을 수 있어서, §37 AC-159)
 // SPEC §43 AC-190 — 칩이 있는 분류 목록에만 필터 아이콘(→ 전체 화면 필터 페이지). 칩 밖 대상 이름은 data-tag-map으로 넘긴다.
@@ -39,6 +40,7 @@ const jsonLd = [
   <h1>{heading}</h1>
   {!filterHref && <p class="sub lead">{lead}</p>}   {/* 12/15 3차 검수: 이 목록이 무엇인지 제목 바로 아래(전엔 목록 끝) */}
   {filterHref && <div class="head-lead"><p class="sub lead" data-head-lead>{lead}</p><div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div></div>}
+  {bundles && <BundleChips />}   {/* §72 분야 묶음 다섯 쪽으로 가는 길 — 대상 알약은 그 밑 */}
   <div class="list-head">
     <p class="sub"><span data-count="list">{items.length}</span>건 · {filterHref ? '마감순' : '마감이 가까운 순서예요'}</p>
     {calHref && <span class="head-acts">{calHref && <a class="flt-btn" href={calHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더로 받기</a>}</span>}

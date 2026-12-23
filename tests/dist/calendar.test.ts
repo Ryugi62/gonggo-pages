@@ -68,7 +68,7 @@ describe('C2 구독 피드', () => {
 
 describe('C3·C4·C6 모든 .ics', () => {
   it('CRLF·≤75옥텟·UID 고유·상세 링크 ?from=cal·금지 토큰 0', () => {
-    expect(icsFiles.length).toBe(listings.filter((l) => l.deadline).length /* 마감 뒤에도 옛 .ics 주소 유지 */ + buildCalendarFeeds(listings.filter((l) => isOpenAt(l as any, buildDay(), buildTime())), buildDay(), feedOpts).length);
+    expect(icsFiles.filter((f) => !/\.\d{8}\.ics$|cal\/contest-/.test(f)).length /* 며칠 뒤에 쓸 파일(§72)과 분야 묶음은 따로 센다 */).toBe(listings.filter((l) => l.deadline).length /* 마감 뒤에도 옛 .ics 주소 유지 */ + buildCalendarFeeds(listings.filter((l) => isOpenAt(l as any, buildDay(), buildTime())), buildDay(), feedOpts).length);
     for (const f of icsFiles) {
       const s = readFileSync(f, 'utf8');
       expect(s.replace(/\r\n/g, ''), f).not.toMatch(/[\r\n]/);

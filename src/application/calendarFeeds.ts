@@ -39,6 +39,8 @@ export interface FeedOptions {
   /** 상세 주소의 호스트. 주면 전체 피드를 실제로 재서 상한을 넘으면 창을 줄인다. */
   site?: string;
   maxBytes?: number;
+  /** 분류와 대상 말고 더 만들 피드(공모전 분야 묶음, §72) — 같은 창 안의 것만 담는다 */
+  extra?: { slug: string; name: string; items: readonly PublicListing[] }[];
 }
 
 /** 상한 안에 드는 가장 넓은 창(0~90일). 전체 피드가 상위 집합이라 분류·태그 피드도 함께 상한 안에 든다. */
@@ -64,5 +66,6 @@ export function buildCalendarFeeds(listings: PublicListing[], today: string, opt
   for (const c of CATEGORIES) feeds.push({ slug: c.slug, name: `공고콕 — ${c.name} 마감`, items: live.filter((l) => l.category === c.name) });
   for (const t of TAGS) feeds.push({ slug: t.slug, name: `공고콕 — ${t.name} 대상 공고 마감`, items: live.filter((l) => l.tags.includes(t.name)) });
   feeds.push({ slug: 'founder-week', name: '공고콕 — 이번 주 창업 공고 마감', items: founderWeek(live, today).items.slice().sort(byDeadline) });
+  for (const x of opts.extra ?? []) { const own = new Set(x.items); feeds.push({ slug: x.slug, name: x.name, items: live.filter((l) => own.has(l)) }); }
   return feeds.filter((f) => f.items.length > 0).map((f) => ({ ...f, windowDays }));
 }

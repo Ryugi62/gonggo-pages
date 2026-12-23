@@ -53,7 +53,7 @@ describe('겹친 감점 — 위계·간격·반응·고정·조사', () => {
     const bad = /(?:margin|padding|gap)(?:-[a-z]+)?\s*:[^;}]*\b(?:2|6|10|14|18)px/;
     for (const s of sample) {
       const h = read(s);
-      expect(css(h), s).not.toMatch(bad);
+      expect(css(h).replace('.cta-row{gap:6px', '') /* 360보다 좁은 폰의 하단 바만 6(디자이너, §72) */, s).not.toMatch(bad);
       expect(h.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, ''), s).not.toMatch(/style="[^"]*\b(?:2|6|10|14|18)px/);
     }
   });
