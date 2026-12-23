@@ -51,26 +51,40 @@ export const aiBadgeAll = (raw: string, detail = false): { label: string; color:
 // ── 원문 전문의 AI 금지 문장(12/07 판정 4회차: 원문 전면 금지인데 aiUse 「규정 없음」 26건) ──
 // 조항 판독은 메모 속 인용만 본다 → 원문 전문을 읽는 kit 단계가 이 함수로 금지 문장 하나를 싣는다. 부분 허용(비율·「~만으로」·완전 생성물만)은 금지로 보지 않는다.
 const AI_TOKEN = /(?<![A-Za-z])AI(?![a-z])|인공지능|ChatGPT|챗\s*GPT|\bLLMs?\b|생성형/i;
-const BAN_VERB = /prohibited|not\s+(?:allowed|permitted|accepted)|disqualif|불가|금지|(?:제출|접수|출품|사용|활용)할\s*수\s*없|심사\s*(?:대상\s*)?(?:에서\s*)?제외|허용되지\s*않/i;
+const BAN_VERB = /prohibited|not\s+(?:allowed|permitted|accepted)|disqualif|불가(?!피)|금지|(?:제출|접수|출품|응모|사용|활용|올릴|낼)(?:할)?\s*수\s*없|(?:심사|수상)\s*(?:대상\s*)?(?:에서\s*)?제외|허용(?:되|하)지\s*않|(?:당선|수상|입상)[을이]?\s*취소/i;
 // 부분 허용(비율·「~만으로」·단독·완전 생성물만)·특정 용도만(실존 인물 얼굴·목소리 합성)·조건부(미신고·과다·검토 없이)·질문 글(후기 Q&A)은 전면 금지가 아니다
-const PARTIAL_MARK = /\d+\s*%|이내|만을|만으로|단순|단독|\bonly\b|\bfully\b|\bentirely\b|\bsolely\b|\babove\b|unverified|\bdumps?\b|\bunless\b|\bwithout\b|overuse|undeclared|declar|subject\s+to|우대|불이익|가능|\bmay\s+use\b|명시|얼굴|목소리|실존\s*인물|하나요|인가요|\baccount\b/i;
+const PARTIAL_MARK = /\d+\s*%|이내|만을|만으로|단순|단독|\bonly\b|\bfully\b|\bentirely\b|\bsolely\b|\babove\b|unverified|\bdumps?\b|\bunless\b|\bwithout\b|overuse|undeclared|declar|subject\s+to|우대|불이익|(?<!불)가능|\bmay\s+use\b|명시|얼굴|목소리|실존\s*인물|사실과\s*다르|하나요|인가요|\baccount\b/i;
 /** 금지 낱말과 AI 낱말 사이 최대 거리(글자) — 긴 문단 속 먼 낱말끼리 엮이지 않게 */
-const NEAR = 120;
+const NEAR = 140;
+/** AI와 금지 낱말 사이에 이것이 있으면 금지는 다른 것 이야기다 — 「AI 활용 필수 … 로고 변형 불가」·「AI 문구 삽입, … 불가」·「※ 중복 제출 불가」·「Note: Plagiarism …」(12/23) */
+const BREAK_AFTER_AI = /필수|삽입|※|\bNote\s*:/;
+/** 금지 낱말 뒤에 오는 AI는 새 줄(※·한글 뒤 「 - 」)이면 다른 규칙이다 */
+const BREAK_BEFORE_AI = /※|[가-힣]\s+[-–]\s/;
+
+/** 공고가 스스로 보조 사용·일부 부문 사용을 허용하면 전면 금지가 아니다 — 부문별 「AI 생성 불가」와 「AI 사용 시 사용 내역 공개」가 함께 있는 공고(12/23) */
+const SOME_ALLOWED = /AI[^\n.]{0,40}(?:보조|부분)[^\n.]{0,12}(?:활용|사용)(?:하는\s*것은)?\s*(?:가능|허용(?!되지|하지))|AI\s*(?:사용|활용)\s*시\s*(?:사용|활용)?\s*내역\s*(?:공개|명시|기재)/;
+/** 「표절/대리 작성/인공지능에 의한 작성」처럼 부정행위 목록에 든 AI 작성 — 벌칙 낱말이 다음 줄에 있어도 금지다 */
+const AI_IN_CHEATING = /(?:표절|대리)[^\n.]{0,20}(?:AI|인공지능)에\s*의한\s*작성/;
 
 /** 한 문장(또는 긴 문단의 창)이 전면 금지인가 — 「AI … 금지」 꼴: AI 낱말이 금지 낱말 앞 NEAR 안(뒤에 오는 AI는 20자 안만: 「분석 불가 … AI를 활용한 영상 제작」 오판 방지) */
 function isBan(s: string): boolean {
+  if (AI_IN_CHEATING.test(s)) return true;
   if (PARTIAL_MARK.test(s)) return false;
   // 심사에서 빠지는 별도 참여 행사는 출품작 금지 조항이 아니다.
   // 해당 표현만 지워 같은 문장에 따로 적힌 사용 금지는 계속 판독한다.
   s = s.replace(/(?:이벤트|행사)로\s*(?:운영|진행)(?:될\s*예정으로|되므로|되어|돼|되며)\s*[,，]?\s*심사\s*(?:대상\s*)?(?:에서\s*)?제외/g, ' ');
   const ais = [...s.matchAll(new RegExp(AI_TOKEN.source, 'gi'))].map((m) => m.index ?? 0);
-  return [...s.matchAll(new RegExp(BAN_VERB.source, 'gi'))].some((v) => ais.some((a) => { const d = (v.index ?? 0) - a; return d >= 0 ? d <= NEAR : -d <= 20; }));
+  return [...s.matchAll(new RegExp(BAN_VERB.source, 'gi'))].some((v) => {
+    const at = v.index ?? 0;
+    return ais.some((a) => (at >= a ? at - a <= NEAR && !BREAK_AFTER_AI.test(s.slice(a, at)) : a - at <= 20 && !BREAK_BEFORE_AI.test(s.slice(at, a))));
+  });
 }
 const clip = (s: string): string => (s.length > 200 ? `${s.slice(0, 199)}…` : s);
 
 /** 원문 글자 → AI 전면 금지 문장 하나(원문 그대로, ≤200자). 없으면 null — 지어내지 않는다. 줄바꿈·글머리표도 문장 경계다.
  *  마침표 없이 이어지는 긴 문단(본문 추출이 줄바꿈을 지운 규칙 목록)은 금지 낱말마다 앞 140자·뒤 60자 창으로 읽는다. */
 export function aiBanQuote(text: string): string | null {
+  if (SOME_ALLOWED.test(text)) return null;
   const sentences = text.split(/\n+|\s[•●▶■◆]\s|(?<=[.。!?\]])\s+/);
   for (const raw of sentences) {
     const s = raw.replace(/\s+/g, ' ').trim();

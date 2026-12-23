@@ -44,7 +44,7 @@ async function ask(url: string, init: { method?: string; headers?: Record<string
   const run = (async (): Promise<DraftResult> => {
     try {
       const r = await fetchImpl(url, { ...init, signal: ctl.signal });
-      const b = (await r.json()) as Record<string, unknown> | null;
+      const b = (await r.json().catch(() => null)) as Record<string, unknown> | null;   // 오류 쪽은 JSON이 아닐 수 있다 — 연결 문제로 말하지 않는다
       if (b && typeof b === 'object' && b.fallback) {
         const reason = typeof b.reason === 'string' ? b.reason : 'frame';
         if (reason === 'repeated_sections' && typeof b.retryAfterMs === 'number' && Number.isFinite(b.retryAfterMs)) {
@@ -133,8 +133,10 @@ export const AI_BAN_BADGE: string = AI_LABEL.FORBIDDEN;
 
 /** 이 공고로 초안을 만들 수 있는가 — 저장된 초안이 있거나, 없어도 만들 수 있는 공고. 아직 모르면(null) 공고의 AI 구분만 본다 */
 export const canDraft = (aiUse: string, r: DraftResult | null): boolean => DRAFT_ON && aiUse !== 'FORBIDDEN' && !(r?.kind === 'fallback' && draftNever(r.reason));
+/** 이미 만든 초안이 있는 대회 — 눌러도 새로 만들지 않고 그것을 연다 */
+export const DRAFT_SEE = '이 대회 초안 보기';
 /** 공고 하나의 주 버튼 글자 — 초안을 만들 수 없는 대회는 「준비 시작하기」(눌렀는데 준비 틀이 열리는 길 0) */
-export const ctaLabelFor = (aiUse: string, r: DraftResult | null): string => ctaFor(canDraft(aiUse, r) ? aiUse : 'FORBIDDEN', DRAFT_ON);
+export const ctaLabelFor = (aiUse: string, r: DraftResult | null): string => canDraft(aiUse, r) && r?.kind === 'ok' ? DRAFT_SEE : ctaFor(canDraft(aiUse, r) ? aiUse : 'FORBIDDEN', DRAFT_ON);
 
 /** 원고 블록 머리 라벨 — core DRAFT_COPY.draftBlockLabel(「예시 문장」) */
 export const DRAFT_BLOCK_LABEL: string = DRAFT_COPY.draftBlockLabel ?? '';
@@ -143,6 +145,12 @@ export const MORE_OPEN_LABEL = '목차와 점검표 보기';
 export const MORE_CLOSE_LABEL = '접기';
 /** 준비 A 끝 다음 행동 — 복사한 뒤 막다른 느낌을 없앤다(글자 뒤 › 는 화면이 붙인다) */
 export const NEXT_PICKS_LABEL = '맞는 대회로 돌아가기';
+/** 질문에 답한 적이 없으면 돌아갈 곳이 없다 — 처음 보는 사람 말로 */
+export const NEXT_FIRST_LABEL = '나한테 맞는 대회 보기';
+/** 편집 화면으로 가는 줄 — 이 기기에 쓰던 것이 있을 때만 「이어 쓰기」 */
+export const editorLinkLabel = (saved: boolean): string => (saved ? '내 초안 이어 쓰기' : '내 아이디어로 직접 쓰기');
+/** 편집 화면 끝 한 줄 */
+export const EDITOR_NOTE = '초안은 뼈대예요. 내 경험으로 바꿔서 내 주세요';
 
 /** 준비 A 항목 블록의 줄 — 이름표는 첫 항목(seen.labeled가 아직 false)에만, 둘째부터는 이름표 없이 같은 순서 + 예시 문장은 인용 꼴 */
 export function labelPlan(rows: readonly { label: string | null; text: string }[], seen: { labeled: boolean }): { label: string | null; text: string; quote: boolean }[] {

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { extractKit, aiBanQuote, contestKey, type KitQuotes } from '@gonggokok/core';
 import { pageText, ruleText } from './export-kit-lib.ts';
+import { readBodies } from '../src/adapters/bodyStore.ts';
 import { sanitizeQuote } from '../src/domain/extract.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { mergeVerifiedIntoKit, type VerifiedFile } from './criteria-verify-lib.ts';
@@ -22,17 +23,23 @@ const clean = (q: string | null): string | null => {
 
 import { extractBrief } from './brief-originals.ts';
 const out: Record<string, KitQuotes> = {};
+const bodies = readBodies();
+const banOf = (text: string): string | null => { const q = aiBanQuote(text); return q && !findForbidden(q).length ? q : null; };
 let read = 0;
 for (const l of open) {
   const f = join('.cache/orig', `${sha(l.url)}.html`);
-  if (!existsSync(f)) continue;
+  const shown = (bodies.get(l.url)?.lines ?? []).join('\n');   // 상세에 옮겨 보여 주는 공고 내용 — 여기 적힌 금지를 놓치면 화면과 초안이 어긋난다(12/23 2차 검수 16쪽)
+  if (!existsSync(f)) {
+    const only = banOf(shown);
+    if (only) out[l.slug] = { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: l.url, aiBanQuote: only };
+    continue;
+  }
   read++;
   const raw = readFileSync(f, 'utf8');
   const k = extractKit(pageText(raw), l.url);
   // AI 전면 금지 문장은 본문 밖(스크립트·JSON 다른 칸)에도 있어 줄 단위 원문 글자(ruleText)로 읽는다 — 12/07 판정 4회차 26건
   // 금지 문장은 화면 인용이 아니라 초안을 막는 신호 — 인용 정리(sanitizeQuote)에 걸려 버려지면 막지 못한다(Crackhunt·Verilog Verse), 개인정보 금지 토큰 검사만
-  const banRaw = aiBanQuote(ruleText(raw));
-  const ban = banRaw && !findForbidden(banRaw).length ? banRaw : null;
+  const ban = banOf(`${shown}\n${ruleText(raw)}`);
   const q: KitQuotes = { criteriaQuote: clean(k.criteriaQuote), purposeQuote: clean(k.purposeQuote), judgesQuote: clean(k.judgesQuote), source: l.url, ...(ban ? { aiBanQuote: ban } : {}) };
   const brief = !ban && l.aiUse !== 'FORBIDDEN' && !q.purposeQuote && extractBrief(l, raw);
   if (brief) q.brief = brief;

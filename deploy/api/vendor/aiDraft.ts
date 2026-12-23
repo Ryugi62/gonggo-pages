@@ -327,7 +327,7 @@ export function draftPreview(d: Pick<ParsedDraft, 'sections'>): { heading: strin
 }
 
 /** AI 금지 원문 인용을 「AI」 대목부터 — 그 대목의 머리(①~⑳·문장 끝·줄머리 기호)가 AI 앞 30자 안이면 거기서, 멀면 AI 앞 12자부터 「…」. 원문 부분 문자열만(12/08 웹 17회차 r1, 세 문 공통) */
-const AI_WORD_RE = /AI|인공지능|생성형|챗\s?GPT|ChatGPT/i;
+const AI_WORD_RE = /(?<![A-Za-z])AI(?![a-z])|인공지능|생성형|챗\s?GPT|ChatGPT/i;
 export function aiBanExcerpt(q: string | null | undefined): string | null {
   const t = (q ?? '').replace(/\s+/g, ' ').trim();
   if (!t) return null;
@@ -340,5 +340,5 @@ export function aiBanExcerpt(q: string | null | undefined): string | null {
     const start = Math.max(0, at - 30) + m.index! + (/^[①-⑳]$/.test(m[0]) ? 0 : m[0].length);
     return t.slice(start).trimStart();
   }
-  return `…${t.slice(at - 12).trimStart()}`;
+  return at <= 12 ? t : `…${t.slice(at - 12).trimStart()}`;   // 앞 글자가 12자 이하면 자르지 않는다(음수 slice로 마침표만 남던 것, 12/23)
 }

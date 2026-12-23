@@ -20,6 +20,9 @@
     border-radius: 16px;
   }
   main.wrap:has(> #fit):has(> .body-lines) > .acts { grid-area: 1 / 2 / span 12; }
+  /* 하단 버튼도 읽는 칸(왼쪽 단) 너비에 맞춘다 */
+  body:has(main > #fit) .cta-bar { padding-inline: clamp(18px, 2vw, 48px); }
+  body:has(main > #fit) .cta-bar > * { margin-left: 0; margin-right: 0; max-width: calc((100% - clamp(24px, 3vw, 64px)) * .56); }
   /* 뒤로 화살표도 넓힌 본문의 왼쪽 끝에 맞춘다 */
   body:has(main > :is(#fit,.flt-head,.join-board,#d-title,#saved)) .bl { left: calc(clamp(18px, 2vw, 48px) - 16px); }
   main.wrap:has(> .flt-head), main.wrap:has(> #saved) {

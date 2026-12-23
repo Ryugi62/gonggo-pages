@@ -124,7 +124,7 @@ describe('검수 r1·r2 — 영어 인용·잘린 인용·화면 조건', () => 
     expect(s).toMatch(/<article id="body" hidden>/);
     expect(s).toMatch(/id="src-badge"><\/span>/);
   });
-  it('인용 블록 아래 안내 문장 위 간격', () => { expect(s).toMatch(/\.quote \+ \.sub[^}]*margin-top: 12px|\.quote-gap/); });
+  it('인용 블록 아래 안내 문장 위 간격', () => { expect(s).toMatch(/\.quote [+~] \.sub[^}]*margin-top: 12px|\.quote-gap/); });
   it('빠른 조건 행은 찾기에서 내렸다(U5: 한 화면 한 과업 — 추천 입구는 첫 화면 주 버튼 하나)', () => { expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toContain('u1F393.png'); });
 });
 

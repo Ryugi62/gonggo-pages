@@ -1,7 +1,7 @@
 ---
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정. 모두 무료이고 잠긴 것이 없다(12/23). 초안은 저장된 것이 있으면 바로, 없으면 「AI 초안 만들기」를 눌렀을 때만 만든다.
-import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OPEN_LABEL, NEXT_PICKS_LABEL } from '../application/draftFlow.ts';
+import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OPEN_LABEL, NEXT_PICKS_LABEL, editorLinkLabel } from '../application/draftFlow.ts';
 import { FRAME_COPY_LABEL, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
@@ -17,14 +17,14 @@ import BackLine from './BackLine.astro';
     <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
     <div id="draft-full"></div>
     <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
-    <a class="draft-has to-editor" href="/start/draft/" hidden>내 아이디어로 초안 쓰기·이어 쓰기 ›</a>
+    <a class="draft-has to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
   </section>
 
   <article id="body" hidden>
     <div class="f-titlerow"><img class="f-hero" id="body-hero" src={SCREEN_GRAPHIC.frame} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"></span><span class="f-ts" id="title-status"></span></h1></div></div>
     <a class="prep-info" id="body-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="title-note" hidden></p>
-    <a class="draft-has to-editor" href="/start/draft/" hidden>내 아이디어로 초안 쓰기·이어 쓰기 ›</a>
+    <a class="draft-has to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
     <p class="forbid-line title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
 
@@ -268,7 +268,7 @@ import BackLine from './BackLine.astro';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
+  import { NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
@@ -286,10 +286,12 @@ import BackLine from './BackLine.astro';
   // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
   const pickN = new URLSearchParams(location.search).get('p');
   const picksHref = picksHrefFor(location.search, pickN);
-  { const bn = document.getElementById('body-next') as HTMLAnchorElement | null; if (bn) bn.href = picksHref; }   // 23회차 r1: B·C 끝 출구도 A와 같은 길
+  function localAnswered(): boolean { try { return !!(localStorage.getItem('gk_start') || localStorage.getItem('gk_intake')); } catch { return false; } }
+  { const bn = document.getElementById('body-next') as HTMLAnchorElement | null; if (bn) bn.href = localAnswered() ? picksHref : '/start/'; }   // 23회차 r1: B·C 끝 출구도 A와 같은 길
   // 8회차 r1 막힘: 상세·맞는 대회·찾기 어디서 왔든 같은 사이트 앞 기록이 있으면 온 곳으로(history.back), 준비 화면끼리 옮겨 왔으면 기록을 바꿔 이동(고리 0),
   // 앞 기록이 없을 때만 링크 — 맞는 대회(답이 없으면 질문). 글자도 실제 갈 곳과 같게(prepBackLabel).
-  let answeredBefore = false; try { answeredBefore = !!(localStorage.getItem('gk_start') || localStorage.getItem('gk_intake')); } catch { answeredBefore = false; }
+  const answeredBefore = localAnswered();
+  if (!answeredBefore) for (const id of ['draft-next', 'body-next']) document.getElementById(id)!.textContent = `${NEXT_FIRST_LABEL} ›`;   // 검색으로 바로 온 사람에게 「돌아가기」라 하지 않는다
   let refPath = '';
   try { const ru = document.referrer ? new URL(document.referrer) : null; refPath = ru && ru.origin === location.origin ? ru.pathname : ''; } catch { refPath = ''; }
   const backAct = prepBackAction(refPath, history.length);
@@ -436,7 +438,7 @@ import BackLine from './BackLine.astro';
         const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body, seen);
         sec.append(h, rows); return sec;
       }));
-      $<HTMLAnchorElement>('draft-src').href = row.url; $<HTMLAnchorElement>('draft-next').href = picksHref;
+      $<HTMLAnchorElement>('draft-src').href = row.url; $<HTMLAnchorElement>('draft-next').href = answeredBefore ? picksHref : '/start/';
       draftText = draftCopyText(row.name, v.sections);
       return;
     }
@@ -455,7 +457,7 @@ import BackLine from './BackLine.astro';
   async function make(row: Row) {
     const b = $<HTMLButtonElement>('draft-make');
     if (b.disabled) return;
-    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('nogw').textContent = DRAFT_MAKE.busyNote;
+    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('title-note').hidden = true; $('nogw').textContent = DRAFT_MAKE.busyNote;
     const r = await makeDraft(slug, deviceId(localStorage), net);
     b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = DRAFT_MAKE.cta;
     const v = draftView({ ready: true, name: row.name, allowed: true, result: r })!;
@@ -469,8 +471,7 @@ import BackLine from './BackLine.astro';
     $('skeleton').hidden = false;
     if (!slug) {   // 공고 없이 열었다(빈 g) — 답을 이미 했으면 「질문에 답하기」 대신 맞는 대회로 가는 버튼(6회차 r1). 답이 없을 때만 질문으로(웹 검수3 r1)
       $('skeleton').hidden = true;
-      let answered = false; try { answered = !!(localStorage.getItem('gk_start') || localStorage.getItem('gk_intake')); } catch { answered = false; }
-      if (answered) { $('missing-title').textContent = '고른 대회가 없어요. 맞는 대회에서 골라 주세요'; $('missing').hidden = false; $('missing-bar').hidden = false; }
+      if (answeredBefore) { $('missing-title').textContent = '고른 대회가 없어요. 맞는 대회에서 골라 주세요'; $('missing').hidden = false; $('missing-bar').hidden = false; }
       else { $('no-answers').hidden = false; $('no-answers-bar').hidden = false; }
       return;
     }
@@ -548,11 +549,15 @@ import BackLine from './BackLine.astro';
 <script>
   // §65 준비 틀 → 공고별 초안 편집기. AI 금지 공고에서는 보이지 않는다
   import { draftHref } from '../application/listingActions.ts';
+  import { editorLinkLabel } from '../application/draftFlow.ts';
+  import { draftKey, parseDraftDoc } from '../application/draftEditor.ts';
   const showEditorLinks = () => {
     const slug = new URLSearchParams(location.search).get('g') ?? '';
     if (!/^[A-Za-z0-9_-]{1,160}$/.test(slug)) return;
     const forbidden = !!document.getElementById('title-forbid') && !document.getElementById('title-forbid')!.hidden;
-    document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); const hide = forbidden; if (a.hidden !== hide) a.hidden = hide; });
+    let saved = false; try { const d = parseDraftDoc(localStorage.getItem(draftKey(slug))); saved = !!d && (d.sections.length > 0 || !!d.idea.trim()); } catch { saved = false; }
+    const label = `${editorLinkLabel(saved)} ›`;
+    document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); if (a.textContent !== label) a.textContent = label; const hide = forbidden; if (a.hidden !== hide) a.hidden = hide; });
   };
   addEventListener('load', () => { showEditorLinks(); new MutationObserver(showEditorLinks).observe(document.getElementById('frame')!, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
 </script>
