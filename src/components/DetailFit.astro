@@ -16,7 +16,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref ? whoHref : null;   // 이 공고의 자격이 아래에 있으면 목록으로 내보내지 않는다(12/23 실조작 검수)
       return <li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv" data-tracks={dd ? tracks : undefined}>{dd ? <>{tracks ? <><span data-when>{dd[1]!.replace(/ \d\d:\d\d$/, '')}</span>{' '}<span data-when-time>{dd[1]!.match(/ (\d\d:\d\d)$/)?.[1]}</span></> : dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span></> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
     })}
-    {!closed && <li class="irow" data-open><span class="il">원문</span><span class="iv"><a class="iv-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li>}
+    {!closed && <li class="irow" data-open><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li>}
   </ul>
   {!closed && <p class="fit-badge unk" id="fit-line">{line}</p>}
   <script type="application/json" id="fit-data" set:html={data}></script>
@@ -45,8 +45,8 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   .iv:has(> .iv-jump, > .iv-src) { padding: 0; }
   .iv-tag { color: inherit; text-decoration: none; }
   .iv-tag:active, .iv-jump:active, .iv-src:active { opacity: .6; }
-  .iv-src::after { content: ' ↗\FE0E'; }
-  .iv-jump, .iv-src { display: inline-block; padding: 8px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 44px) */
+  .iv-jump { display: inline-block; }
+  .iv-jump, .iv-src { padding: 8px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 44px) */
   #who, #who-body { scroll-margin-top: 16px; }
   #who:focus, #who-body:focus { outline: 2px solid transparent; }   /* 스크립트가 옮긴 초점 — 누르는 것이 아니라 테두리가 안 보이게(고대비 모드에서는 보인다) */
 </style>

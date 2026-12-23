@@ -7,6 +7,8 @@ import {
 
 export const DRAFT_API = '/api/team/draft';
 export { titleNameFull, toHaeyo, DRAFT_MAKE, draftDone, draftStopLine };
+/** 누르기 전에 보이는 한도 안내 두 줄 — 같은 인터넷 몫(서버 IP_CAP)이 먼저 찰 수 있다. 서버 숫자는 바뀔 수 있어 적지 않는다 */
+export const DRAFT_NOTE = `${DRAFT_MAKE.note}\n학교처럼 같이 쓰는 인터넷은 더 일찍 끝날 수 있어요`;
 /** 저장된 초안을 묻는 시한 */
 export const DRAFT_TIMEOUT_MS = 5000;
 /** 만드는 동안 다시 묻는 간격과 끝 — 서버는 4.5초가 넘으면 「만드는 중」이라 답하고 뒤에서 마저 만든다 */

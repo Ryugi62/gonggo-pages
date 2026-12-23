@@ -4,18 +4,18 @@
     max-width: none;
     padding-inline: clamp(18px, 2vw, 48px);
   }
-  /* 상세와 초안 편집 — 가운데 1060(양옆 24). 머리줄·본문·꼬리말·하단 버튼이 같은 양 끝 */
-  body:has(main > :is(#fit,#d-title)) .wrap { max-width: 1108px; padding-inline: 24px; }
-  body:has(main > #d-title) .cta-bar { padding-inline: max(24px, calc((100% - 1060px) / 2)); }
-  /* 상세 — 읽는 칸 640 + 사이 80 + 할 일 상자 340 */
-  main.wrap:has(> #fit) {
+  /* 상세와 준비와 초안 편집 — 가운데 1060(양옆 24). 머리줄·본문·꼬리말·하단 버튼이 같은 양 끝 */
+  body:has(main > :is(#fit,#d-title,#frame)) .wrap { max-width: 1108px; padding-inline: 24px; }
+  body:has(main > :is(#d-title,#frame)) .cta-bar { padding-inline: max(24px, calc((100% - 1060px) / 2)); }
+  /* 상세와 준비 — 읽는 칸 640 + 사이 80 + 할 일 상자 340 */
+  main.wrap:has(> :is(#fit,#frame)) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 340px;
     column-gap: 80px;
     align-items: start;
     align-content: start;
   }
-  main.wrap:has(> #fit) > * { grid-column: 1; min-width: 0; }
+  main.wrap:has(> :is(#fit,#frame)) > * { grid-column: 1; min-width: 0; }
   main.wrap:has(> #fit) > .ai-badge { justify-self: start; }
   main.wrap:has(> #fit) > .acts {
     grid-area: 1 / 2 / span 40;
@@ -26,6 +26,20 @@
     border-radius: 16px;
   }
   main.wrap:has(> #fit) > .acts.tall { position: static; }
+  /* 준비 — 폰의 하단 바가 오른쪽 상자로. 만들기 → 틀 복사 → 글 차례 */
+  body:has(main > #frame) .frame-bar:not([hidden]) {
+    grid-area: 1 / 2;
+    position: sticky; top: 80px;
+    display: flex; flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .frame-bar .nogw { order: 2; margin: 8px 0 0; text-align: center; }
+  .frame-bar .bar-acts { grid-template-columns: 1fr; width: 100%; }
+  .frame-bar .bar-acts :is(.cta,.copy-md) { height: 52px; }
+  main > #frame { padding-bottom: 32px; }
+  body:has(main > #frame) .foot { border-top: 1px solid var(--line); }
   .acts .cta-bar { position: static; padding: 0; border: 0; background: none; }
   .acts .cta-row .cta, .acts .save { height: 52px; }
   .acts .save { width: 52px; }
@@ -38,7 +52,7 @@
   body:has(main > #fit) .to-top { bottom: 16px; }
   /* 뒤로 화살표도 본문의 왼쪽 끝에 맞춘다 */
   body:has(main > :is(.flt-head,.join-board,#saved)) .bl { left: calc(clamp(18px, 2vw, 48px) - 16px); }
-  body:has(main > :is(#fit,#d-title)) .bl { left: calc(max(0px, (100% - 1108px) / 2) + 8px); }
+  body:has(main > :is(#fit,#d-title,#frame)) .bl { left: calc(max(0px, (100% - 1108px) / 2) + 8px); }
   main.wrap:has(> .flt-head), main.wrap:has(> #saved) {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -58,3 +72,5 @@
   .join-board [data-browse] > [data-more] { grid-column:2; }
   .join-board form { max-width:720px; margin:auto; }
 }
+
+@media (min-width: 900px) and (max-height: 320px) { body:has(main > #frame) .frame-bar:not([hidden]) { position: static; } }   /* 창이 상자보다 낮으면 붙이지 않는다 */

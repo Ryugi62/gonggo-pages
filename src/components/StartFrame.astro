@@ -5,6 +5,7 @@ import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OP
 import { FRAME_COPY_LABEL, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
+import Toast from './Toast.astro';
 ---
 <div id="frame">
   <BackLine fallback="/start/picks/" id="back" manual />
@@ -95,8 +96,8 @@ import BackLine from './BackLine.astro';
 <div class="cta-bar frame-bar" id="bar" hidden>
   <p class="nogw" id="nogw" role="status">{FRAME_BAR_NOTE}</p>
   <div class="bar-acts one" id="bar-acts">
-    <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
     <button class="cta" id="draft-make" type="button" hidden>{DRAFT_MAKE.cta}</button>
+    <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
   </div>
 </div>
 <div class="cta-bar frame-bar" id="draft-bar" hidden>
@@ -105,11 +106,11 @@ import BackLine from './BackLine.astro';
 </div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">{EMPTY_STATE.cta}</a></div>
 <div class="cta-bar" id="no-answers-bar" hidden><a class="cta" href="/start/">{NO_ANSWERS.cta}</a></div>
-<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+<Toast />
 
 <style is:global>
   /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
-  #frame { padding-bottom: 184px; }
+  #frame { padding-bottom: 202px; }
   body:has(#frame) main.wrap { padding-top: 24px; }   /* 19회차 r1: 상단바 끝 → 그래픽 약 50px 빈칸 → 24 (실측 원인: 안 쓰는 #draft 구역의 margin-top 32가 위로 새어 나왔다) */
   #frame > #draft, #frame > #body { margin-top: 0; }
   .howto { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
@@ -241,10 +242,11 @@ import BackLine from './BackLine.astro';
   .f-titlerow .f-tt { width: 100%; min-width: 0; }
   .f-titlerow h1 { margin: 0; }
   .f-hero { flex: none; }
-  .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+  .nogw { white-space: pre-line; max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); }
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts.one { grid-template-columns: 1fr; }
+  @media (max-width: 899px) { #draft-make { order: 1; } }   /* 폰은 왼쪽 틀 복사, 오른쪽 만들기. PC 상자는 만들기가 위 */
   #draft-make[hidden] { display: none; }
   #draft-make:disabled { opacity: .55; cursor: default; transform: none; }
   #draft-make[aria-busy]::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
@@ -260,16 +262,14 @@ import BackLine from './BackLine.astro';
   #title-note[hidden] { display: none; }
   .draft-has { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--brand-text); }   /* 16회차 r1: C 준비 틀 「초안이 있는 맞는 대회 보기 ›」(세 문 같은 글자) */
   .draft-has[hidden] { display: none; }
-  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
-  .toast[hidden] { display: none; }
-  .toast.low { bottom: calc(120px + env(safe-area-inset-bottom)); }   /* 검수 v4 r3: 잠김 화면에선 하단 버튼 바로 위 — 약속 목록을 가리지 않게 */
 </style>
 
 <script>
+  import { showToast } from '../application/toast.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
+  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
@@ -451,7 +451,7 @@ import BackLine from './BackLine.astro';
     if (!showAiCopy(v)) document.getElementById('copy-ai')?.remove();   // AI 금지(B)엔 AI 점검 버튼이 없다
     const can = v.state === 'M';
     showMake(can);
-    $('nogw').textContent = can ? DRAFT_MAKE.note : FRAME_BAR_NOTE;
+    $('nogw').textContent = can ? DRAFT_NOTE : FRAME_BAR_NOTE;
   }
 
   /** 초안을 만들 수 있으면 틀 복사는 보조 버튼, 없으면 틀 복사하기 하나 */
@@ -519,19 +519,8 @@ import BackLine from './BackLine.astro';
     }
   }
 
-  let timer = 0;
-  function toast(msg: string) {
-    const t = $('toast');
-    t.textContent = msg;
-    t.hidden = false;
-    // 알림은 하단 CTA 바로 위 — 보이는 하단 바 높이 위에 얹는다(5회차 r1: 본문 가운데에 떠서 글을 가렸다)
-    const bar = document.querySelector<HTMLElement>('.cta-bar:not([hidden])');
-    t.style.bottom = `calc(${(bar?.offsetHeight ?? 88) + 8}px + env(safe-area-inset-bottom))`;
-    clearTimeout(timer);
-    timer = window.setTimeout(() => (t.hidden = true), 3200);
-  }
   async function copy(text: string, msg: string): Promise<boolean> {
-    try { await navigator.clipboard.writeText(text); toast(msg); return true; } catch { /* 아래 대체 */ }
+    try { await navigator.clipboard.writeText(text); showToast(msg); return true; } catch { /* 아래 대체 */ }
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -541,7 +530,7 @@ import BackLine from './BackLine.astro';
     ta.select();
     const ok = document.execCommand('copy');
     ta.remove();
-    toast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
+    showToast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
     return ok;
   }
   document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), copyToast(frameCopyDone, 'ai')));

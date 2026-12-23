@@ -14,7 +14,7 @@ describe('3 하단 고정 바는 한 곳(Layout .cta-bar)에서 윗선·흰 띠 
     expect(rule).not.toContain('linear-gradient');
   });
   it('보조 줄이 붙은 맞는 대회 바는 본문 아래 여백이 바 높이 + 24', () => {
-    expect(src('src/components/StartPicks.astro')).toMatch(/#pick-note:not\(\[hidden\]\)\) \{ padding-bottom: 136px/);
+    expect(src('src/components/StartPicks.astro')).toMatch(/#pick-note:not\(\[hidden\]\)\) \{ padding-bottom: 154px/);
   });
   it('화면마다 같은 바 꼴을 다시 쓰지 않는다(복붙 0)', () => {
     expect(src('src/components/StartPicks.astro')).not.toMatch(/\.cta-bar \{ background/);

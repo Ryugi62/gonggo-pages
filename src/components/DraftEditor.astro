@@ -3,7 +3,8 @@
 // 편집: 아이디어(≤300자, core draftIdeaProblem) → POST /api/team/draft {slug, idea, full} → 항목별 편집칸 → 이 기기 자동 저장(gk_draft:<slug>, core draftDocOf) → 다시 열면 재개 → 전체 복사.
 // 없는 사실 0: 생성은 서버의 core 검사(parseDraft·draftViolations)를 통과한 것만 온다. 대필 아님 고지 전문은 「내 정보」에 있고 여기는 할 일 한 줄만.
 import BackLine from './BackLine.astro';
-import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
+import Toast from './Toast.astro';
+import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
 ---
 <BackLine fallback="/" />
 <h1 id="d-title" style="margin-top:0">초안 쓰기</h1>
@@ -31,13 +32,14 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   <textarea id="idea" rows="3" maxlength="300" placeholder="예: 관광지 혼잡도를 알려 주는 지도 앱"></textarea>
   <p class="d-meta"><span id="idea-n">0</span>/300 <span id="idea-err" class="err" role="alert"></span></p>
   <p class="small" id="saved-at" aria-live="polite"></p>
+  <p class="sub" id="gen-msg" role="status">{DRAFT_NOTE}</p>
   <button type="button" class="cta" id="gen">아이디어로 초안 만들기</button>
-  <p class="sub" id="gen-msg" role="status">{DRAFT_MAKE.note}</p>
   <div id="sections"></div>
   <p class="small" id="no-ghost" hidden>{EDITOR_NOTE}</p>
   <div class="cta-bar" id="copy-bar" hidden><button type="button" class="cta" id="copy-all">전체 복사하기</button></div>
   <div class="cta-bar" id="frame-bar" hidden><a class="cta" id="to-frame" href="/start/picks/">준비 틀 보기</a></div>
 </section>
+<Toast />
 
 <style is:global>
 .draft-tools { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:6px 0; font-size:14px; line-height:1.5; }
@@ -80,7 +82,8 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   #gen[aria-busy]::before { content: ''; width: 16px; height: 16px; margin-right: 8px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: gen-spin .8s linear infinite; }
   @keyframes gen-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { #gen[aria-busy]::before { animation-duration: 3s; } }
-  #gen-msg { scroll-margin-top: 16px; margin-top: 8px; font-size: 14px; }
+  #gen-msg { scroll-margin-top: 16px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 36px; margin: 8px 0; font-size: 13px; line-height: 18px; white-space: pre-line; }   /* 두 줄 자리를 늘 잡아 글이 한 줄로 바뀌어도 누른 버튼이 안 움직인다 */
+  #gen { margin-top: 0; }
   .d-sec { margin-top: 24px; }
   .d-sec h3 { margin: 0; font-size: 17px; }
   .d-sec textarea { min-height: 160px; }
@@ -99,6 +102,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   import { draftTopic, draftTools, fullDraft, rejectedDraft, draftRequest, draftSource, draftOutline, rememberDraft, editorListing, draftKey, docSectionsText, draftIdeaProblem, reviewChecklist, draftDocOf, parseDraftDoc, draftGate, type DraftDoc } from '../application/draftEditor.ts';
   import { toCoreListing, buildPrepFrame, kstToday } from '../application/startFlow.ts';
   import { DRAFT_API, DRAFT_AGAIN, DRAFT_MAKE, makeIdeaDraft, banLineOf, deviceId, draftDone, draftStopLine } from '../application/draftFlow.ts';
+  import { showToast } from '../application/toast.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -172,7 +176,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
     if (doc?.sections.length && !confirm('지금 고쳐 쓴 초안을 새 초안으로 바꿀까요?')) return;
     const version = revision;
     const previous = read(draftKey(slug));
-    const b = $<HTMLButtonElement>('gen'); const label = b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('gen-msg').textContent = DRAFT_MAKE.busyNote;
+    const b = $<HTMLButtonElement>('gen'); const label = b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('gen-msg').textContent = DRAFT_MAKE.busyNote; $('gen-msg').scrollIntoView({ block: 'nearest' });
     let at: ScrollLogicalPosition = 'center';
     const fail = (line: string) => { $('gen-msg').textContent = line; b.textContent = DRAFT_AGAIN; };
     try {
@@ -216,6 +220,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
     const outline = draftOutline(frame);
     const basis = document.querySelector<HTMLElement>('.d-basis')!;
     draftTopic(basis, l);
+    const origin = basis.querySelector('[data-topic] a'); if (origin) { origin.textContent = '공고 원문'; origin.classList.add('out'); }   // 글자 화살표 대신 그림
     basis.querySelector('[data-outline] summary')!.textContent = outline.title;
     for (const row of outline.rows) {
       const li = document.createElement('li');
@@ -245,7 +250,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
       save();
     });
     $('gen').addEventListener('click', () => void generate());
-    $('copy-all').addEventListener('click', async () => { if (!doc) return; try { await navigator.clipboard.writeText(docSectionsText(doc.sections)); $('gen-msg').textContent = '전체를 복사했어요'; } catch { $('gen-msg').textContent = '복사하지 못했어요. 칸을 길게 눌러 직접 복사해 주세요'; } });
+    $('copy-all').addEventListener('click', async () => { if (!doc) return; try { await navigator.clipboard.writeText(docSectionsText(doc.sections)); showToast('전체를 복사했어요'); } catch { showToast('복사하지 못했어요. 칸을 길게 눌러 직접 복사해 주세요'); } });
   }
   void boot();
 </script>

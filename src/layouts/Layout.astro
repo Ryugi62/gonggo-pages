@@ -123,7 +123,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
   body.has-cta { padding-bottom: 116px; }   /* 하단 고정 바 높이 + 24 — 푸터가 바에 가리지 않게(7회차 r1) */
-  body.has-cta:has(.cta-below:not([hidden])) { padding-bottom: 144px; }
+  body.has-cta:has(.cta-below:not([hidden])) { padding-bottom: 162px; }
   body.has-link { padding-bottom: 172px; }
   .cta-link { display: flex; justify-content: center; align-items: center; min-height: 44px; max-width: 680px; margin: 4px auto 0; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; }
   body:has(.cta-link) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
@@ -265,8 +265,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .d-hero { display: block; margin: 0 0 12px; }   /* 14회차: 위 여백은 구독·준비 화면(f-hero·sd-hero)과 같은 0 — 제목 위 그래픽 시작 높이 한 값 */   /* 상세 맨 위 그래픽 1개 40px(6회차 r1) */
   .item:active, .tile:active { background: var(--pressed); }   /* 6회차 r1: 눌림은 배경 한 단계 어둡게 */
   .item, .tile, .row { cursor: pointer; }
-  .cta-below { max-width: 680px; margin: 8px auto 0; text-align: center; font-size: 13px; line-height: 1.4; color: var(--muted); }   /* 주 버튼 아래 보조 글자(초안 하루 횟수) */
+  .cta-below { white-space: pre-line; max-width: 680px; margin: 8px auto 0; text-align: center; font-size: 13px; line-height: 1.4; color: var(--muted); }   /* 주 버튼 아래 보조 글자(초안 하루 횟수) */
   .cta-below[hidden] { display: none; }
+  .out { display: inline-flex; align-items: center; gap: 4px; }   /* 바깥으로 나가는 링크 — 글자 화살표는 글꼴마다 크기와 높이가 달라 그림으로 */
+  .out::after { content: ''; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--out) center/16px no-repeat; mask: var(--out) center/16px no-repeat; --out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l8-8M5.5 4H12v6.5'/%3E%3C/svg%3E"); }
   .row:active .rt b { color: var(--brand-text); }
   .row:active { background: var(--card); outline: 8px solid var(--card); border-radius: 4px; border-top-color: var(--card); }
   @media (hover: hover) {

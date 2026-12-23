@@ -114,7 +114,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   .state .btn { margin-top: 24px; }
   #picks { min-height: calc(100dvh - 60px); }   /* 22회차 r1: 맞는 대회 본문이 첫 화면을 채워 면책 푸터는 하단 고정 바 아래로(상태가 바뀌어도 푸터가 움직이지 않는다) */
   #picks:has(#cards:not([hidden])) { min-height: 0; }   /* 23회차 r1: 결과가 있는 화면은 마지막 행 바로 아래에 면책(끝 빈칸 1/3 없앰) — 최소 높이는 빈·로딩 상태에서만 */
-  body:has(#pick-bar:not([hidden])):has(#pick-note:not([hidden])) { padding-bottom: 136px; }   /* 바 107(보조 줄 있음) + 24 — 푸터 글자가 바에 반쯤 가리지 않게 */
+  body:has(#pick-bar:not([hidden])):has(#pick-note:not([hidden])) { padding-bottom: 154px; }   /* 바 125(보조 줄 있음) + 24 — 푸터 글자가 바에 반쯤 가리지 않게 */
   body:has(#pick-bar:not([hidden])), body:has(#empty-bar:not([hidden])), body:has(#no-answers-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 */
 </style>
 
@@ -123,7 +123,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, type ListingSource, type Conditions } from '../application/startFlow.ts';
   import { cardMeta, conditionLine } from '../application/picksNav.ts';
-  import { canDraft, ctaLabelFor, loadDraft, markPressed, titleNameFull, DRAFT_MAKE, type DraftResult } from '../application/draftFlow.ts';
+  import { canDraft, ctaLabelFor, loadDraft, markPressed, titleNameFull, DRAFT_NOTE, type DraftResult } from '../application/draftFlow.ts';
   import { hasAnswers } from '../application/returning.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -178,7 +178,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     const cta = $<HTMLAnchorElement>('pick-cta');
     const aiUse = aiUses[i] ?? 'UNSTATED', got = drafts[i] ?? null;
     cta.textContent = ctaLabelFor(aiUse, got);   // 초안을 만들 수 없는 대회는 「준비 시작하기」
-    const nb = $('pick-note'); nb.hidden = !(canDraft(aiUse, got) && got?.kind !== 'ok'); nb.textContent = nb.hidden ? '' : DRAFT_MAKE.note;
+    const nb = $('pick-note'); nb.hidden = !(canDraft(aiUse, got) && got?.kind !== 'ok'); nb.textContent = nb.hidden ? '' : DRAFT_NOTE;
     [...$('cards').children].forEach((c, k) => { (c as HTMLElement).hidden = k !== i; });   // 지금 고른 대회 카드 1장만
     $<HTMLAnchorElement>('pick-cta').href = hrefs[i] ?? '/start/';
     try { sessionStorage.setItem('gk_picks_i', String(i)); } catch { /* 무시 */ }

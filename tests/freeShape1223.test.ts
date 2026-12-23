@@ -20,7 +20,7 @@ describe('상세', () => {
   });
   it('정보 줄: 값은 이름 옆 왼쪽, 줄 높이 44, 선 없음, 원문은 정보 줄에', () => {
     expect(fit).not.toContain('text-align: right'); expect(fit).toMatch(/\.irow \{[^}]*min-height: 44px/); expect(fit).not.toMatch(/\.irow \{[^}]*border-top/);
-    expect(fit).toContain('class="iv-src"');
+    expect(fit).toContain('class="iv-src out"');
   });
   it('질문 줄은 정보 줄 아래, 마감 표시는 위', () => {
     expect(fit.indexOf('fit-badge no')).toBeLessThan(fit.indexOf('class="info-rows"')); expect(fit.indexOf('id="fit-line"')).toBeGreaterThan(fit.indexOf('class="info-rows"'));

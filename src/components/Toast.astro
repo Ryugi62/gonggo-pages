@@ -1,0 +1,10 @@
+---
+// 화면 아래 알림 — 띄우는 것은 application/toast.ts 의 showToast 하나
+---
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<style is:global>
+  .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; line-height: 22px; text-align: center; z-index: 40; }
+  .toast[hidden] { display: none; }
+  @media (min-width: 900px) { .toast { width: fit-content; max-width: 420px; } }
+</style>

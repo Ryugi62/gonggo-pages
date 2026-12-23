@@ -57,7 +57,7 @@ describe('4 준비 화면', () => {
     expect(frame).not.toContain('질문까지 담았으니');
     expect(frame).toContain('frameCopyDone');
     expect(frame).not.toMatch(/\.toast \{[^}]*bottom: calc\(176px/);
-    expect(frame).toContain('offsetHeight');   // 보이는 하단 바 높이 위에 얹는다
+    expect(src('src/application/toast.ts')).toContain('offsetHeight');   // 보이는 하단 바 높이 위에 얹는다
     expect(buildScreenCopy(true).prep.frameCopyDone).toBe('틀을 복사했어요');
   });
 });
