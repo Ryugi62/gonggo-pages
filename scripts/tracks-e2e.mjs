@@ -18,7 +18,7 @@ await Promise.all([['폰', webkit, 390], ['PC', chromium, 1280]].map(async ([kin
     const ctx = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: scheme, acceptDownloads: true, extraHTTPHeaders: { 'x-gk-test': '1' } });
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    const line = () => page.locator('[data-tracks]:not([data-row-deadline])').first().innerText();
+    const line = () => page.locator('[data-tracks]:not([data-row-deadline])').first().innerText().then((x) => x.replace(/\u2060/g, '').replace(/\u00a0/g, ' '));
     for (const r of rows) {
       const left = r.tracks.filter((t) => t.deadline >= today);
       // 지금, 그리고 앞 부문이 끝난 다음 날마다
@@ -45,7 +45,7 @@ await Promise.all([['폰', webkit, 390], ['PC', chromium, 1280]].map(async ([kin
         await page.goto(`${base}/c/contest/`);
         const row = page.locator(`a[href^="/g/${r.slug}/"]`).first();
         if (!(await row.count())) continue;
-        const s = await row.evaluate((e) => (e.closest('[data-row-deadline]') ?? e).textContent);
+        const s = await row.evaluate((e) => (e.closest('[data-row-deadline]') ?? e).textContent.replace(/\u2060/g, '').replace(/\u00a0/g, ' '));
         ok(`${kind} 목록 ${r.slug} ${day}`, s.includes(dday(t.deadline, day)), s);
         if (shots && r === rows[0]) { await row.scrollIntoViewIfNeeded().catch(() => {}); await page.screenshot({ path: `${shots}/${kind}-${scheme}-목록-${day}.png` }); }
       }

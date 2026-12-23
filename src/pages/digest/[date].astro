@@ -2,7 +2,7 @@
 import { trackPrefix } from '../../domain/tracks.ts';
 import Layout from '../../layouts/Layout.astro';
 import { digest, generatedAt, datedPaths, today } from '../../adapters/site/data.ts';
-import { formatDate, dDayLabel } from '../../domain/format.ts';
+import { formatDate, dDayLabel, keepDate } from '../../domain/format.ts';
 import SubscribeEntry from '../../components/SubscribeEntry.astro';
 import { SITE_NAME, IS_AWS } from '../../infrastructure/config.ts';
 export function getStaticPaths() {
@@ -25,7 +25,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'ItemList', numberO
     {digest.map((l) => (
       <li style="margin:16px 0">
         <b><a href={`/g/${l.slug}/`}>{l.name}</a></b><br />
-        <span class="sub">{trackPrefix(l)}{formatDate(l.deadline!)} 마감 ({dDayLabel(l.deadline, today)}) · {l.category} · {l.prize}</span><br />
+        <span class="sub">{trackPrefix(l)}{keepDate(formatDate(l.deadline!))} 마감 ({dDayLabel(l.deadline, today)}) · {l.category} · {l.prize}</span><br />
         <a href={l.url} rel="noopener nofollow" target="_blank">원문 공고 보기</a>
       </li>
     ))}

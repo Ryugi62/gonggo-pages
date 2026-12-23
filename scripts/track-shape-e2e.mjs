@@ -31,7 +31,7 @@ let n = 0, bad = 0;
 const box = (p, q) => p.evaluate((s) => {
   const x = [...document.querySelectorAll(s)].find((y) => y.getClientRects().length); if (!x) return null;
   const r = x.getBoundingClientRect();
-  return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height, c: (r.left + r.right) / 2, text: x.innerText.replace(/\s+/g, ' ').trim(), align: getComputedStyle(x).textAlign };
+  return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height, c: (r.left + r.right) / 2, text: x.innerText.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim(), align: getComputedStyle(x).textAlign };
 }, q);
 
 async function run([nm, opt, colorScheme, br]) {
@@ -50,7 +50,7 @@ async function run([nm, opt, colorScheme, br]) {
   const day = (s) => p.clock.setFixedTime(new Date(`${s}T09:00:00+09:00`));
   const go = async (u, s) => { await p.goto(base + u, { waitUntil: 'load' }); await p.waitForSelector(s); await p.waitForTimeout(250); ok(`${u} 옆 밀림`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); };
   const shot = (t) => OUT && p.screenshot({ path: `${OUT}/${nm}-${colorScheme}-${t}.png` });
-  const row = (s) => p.evaluate((x) => { const a = document.querySelector(`a.row[href^="/g/${x}/"]`); a?.scrollIntoView({ block: 'center' }); return a?.querySelector('.rt > span')?.textContent.replace(/\s+/g, ' ') ?? null; }, s);
+  const row = (s) => p.evaluate((x) => { const a = document.querySelector(`a.row[href^="/g/${x}/"]`); a?.scrollIntoView({ block: 'center' }); return a?.querySelector('.rt > span')?.textContent.replace(/\u2060/g, '').replace(/\s+/g, ' ') ?? null; }, s);
   try {
     // 목록
     await day('2026-12-23'); await go('/c/contest/', 'li:not([hidden]) > a.row');
@@ -58,7 +58,7 @@ async function run([nm, opt, colorScheme, br]) {
     await day('2027-01-09'); await go('/c/contest/', 'li:not([hidden]) > a.row'); s = await row(KOAI); ok('목록 1/9', J9.test(s ?? '') && !s.includes('고등부'), s);
     // 상세
     await day('2026-12-23'); await go(`/g/${KOAI}/`, '#fit');
-    const first = await box(p, '[data-when]'), t1 = await p.locator('.trk:visible').allTextContents(), r1 = await box(p, '.trk');
+    const first = await box(p, '[data-when]'), t1 = (await p.locator('.trk:visible').allTextContents()).map((y) => y.replace(/\u2060/g, '').replace(/\s+/g, ' ')), r1 = await box(p, '.trk');
     ok('상세 첫 줄', first.text === '고등부 2027년 1월 8일(금)', first);
     ok('상세 둘째 줄', t1.join() === '중등부 1월 24일(일)까지' && near(r1.l, first.l) && r1.h === 24 && r1.t >= first.b - 4 && r1.b <= H, [t1, r1, first]);
     await shot('2상세');
@@ -72,7 +72,8 @@ async function run([nm, opt, colorScheme, br]) {
       await go('/find/?q=' + encodeURIComponent('올림피아드'), `a.row[href^="/g/${KOAI}/"]`); await p.waitForTimeout(400); s = await row(KOAI); ok(`찾기 ${dt}`, hit(s), s); if (now) await shot('3찾기');
       await p.evaluate(([k, x]) => localStorage.setItem(k, JSON.stringify([x])), ['gk_saved', KOAI]);
       await go('/me/', `#saved-list a.row[href^="/g/${KOAI}/"]`); s = await row(KOAI); ok(`저장 목록 ${dt}`, hit(s), s); if (now) await shot('4저장');
-      await p.goto(base + '/'); await p.waitForSelector('#cont-list a.row', { state: 'attached' }); s = await p.locator('#cont-list a.row').first().textContent();   // 폰에서는 숨은 묶음이라 글만 본다 ok(`이어서 하기 ${dt}`, hit(s), s);
+      await p.goto(base + '/'); await p.waitForSelector('#cont-list a.row', { state: 'attached' }); s = await p.locator('#cont-list a.row').first().textContent();   // 폰에서는 숨은 묶음이라 글만 본다
+      s = s.replace(/\u2060/g, '').replace(/\s+/g, ' '); ok(`이어서 하기 ${dt}`, hit(s), s);
       await p.evaluate(() => localStorage.clear());
       await go(`/start/frame/?g=${KOAI}`, '#body-info:not([hidden])'); s = (await box(p, '.prep-info')).text;
       ok(`점검표 ${dt}`, (await p.locator('#checks').textContent()).includes(now ? '마감: 고등부 2027-01-08' : '마감: 중등부 2027-01-24'));

@@ -19,6 +19,9 @@ export function formatDate(date: string, today?: string): string {
   return `${year}${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${DOW[d.getUTCDay()]})`;
 }
 
+/** 화면에 그릴 때만 — 「1월 24일(일)」이 두 줄로 갈라지지 않게 묶는다(SPEC §71 AC-71-7). 복사하는 글과 검색에 내는 글에는 쓰지 않는다 */
+export const keepDate = (text: string): string => text.replace(/(\d월) (\d+일)(\()?/g, (_, m, d, p) => `${m}\u00a0${d}${p ? '\u2060(' : ''}`);
+
 export function weekLabel(monday: string): string {
   const s = at(monday);
   const e = new Date(s.getTime() + 6 * 86_400_000);

@@ -57,8 +57,8 @@ export function conditionLine(c: { status: string; field: string; goals: readonl
 }
 
 /** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 주최만(배지 「상시」·맞는 이유가 이미 말한다 — 「상시」 세 번 0) */
-export function cardMeta(l: { deadline: string | null; organizer?: string | null; tracks?: readonly DeadlineTrack[] }, today?: string): string {
-  return [l.deadline ? (l.tracks && today ? dueText(l, today) : `${formatDate(l.deadline, today)} 마감`) : null, l.organizer].filter(Boolean).join(' · ');
+export function cardMeta(l: { deadline: string | null; organizer?: string | null; tracks?: readonly DeadlineTrack[] }, today?: string, hm?: string): string {
+  return [l.deadline ? (l.tracks && today ? dueText(l, today, hm) : `${formatDate(l.deadline, today)} 마감`) : null, l.organizer].filter(Boolean).join(' · ');
 }
 
 /** 준비 화면 머리의 「대회 정보 한 줄」(세 문 공통 결정 B) — D-day · 마감 · 자격 요약. 마감이 없으면 「상시 모집」. 누르면 상세 */

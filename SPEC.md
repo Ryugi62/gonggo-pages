@@ -1009,4 +1009,6 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-71-3: 상세는 마감 줄 바로 밑에 남은 부문을 모두 한 줄씩(15/24) 적고 접지 않는다. 날이 지나면 첫 줄·둘째 줄·외 N개가 함께 당겨진다(DAY_SCRIPT `data-trk`).
 - AC-71-4: PC(900 이상)에서 보여 줄 대회가 없는 준비 화면은 두 칸 틀을 쓰지 않고 그림·글·버튼을 가운데 한 줄로 둔다. 버튼은 글 아래 40, 340×56. 상세와 준비의 한도 글은 가운데 정렬.
 - AC-71-5: 떠 있는 하단 바가 없는 화면의 복사 알림은 누른 버튼 아래 8(자리가 없으면 위 8)이고 스크롤하면 따라간다. 상자 버튼에는 같은 폭으로 앞마디만. 마우스를 쓰는 기기에는 길게 누르라고 하지 않는다.
-- 검사: `tests/trackShape1223.test.ts`, `scripts/track-shape-e2e.mjs`.
+- AC-71-6: 마감 시각이 지난 부문은 그날 바로 뺀다. 찾기·저장 목록·후기 고르기·맞는 대회도 지금 시각을 넘겨 배지와 글이 같은 부문을 말한다.
+- AC-71-7: 화면에 그리는 마감 날짜 「1월 24일(일)」은 한 덩어리다(`keepDate`). 복사하는 글과 검색에 내는 글은 그대로.
+- 검사: `tests/trackShape1223.test.ts`, `tests/dateKeep1223.test.ts`, `scripts/track-shape-e2e.mjs`.

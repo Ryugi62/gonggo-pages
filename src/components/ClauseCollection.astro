@@ -1,7 +1,7 @@
 ---
 import { trackPrefix } from '../domain/tracks.ts';
 import Layout from '../layouts/Layout.astro';
-import { formatDate } from '../domain/format.ts';
+import { formatDate, keepDate } from '../domain/format.ts';
 import ReadRequestEntry from './ReadRequestEntry.astro';
 import { SITE_NAME, IS_AWS } from '../infrastructure/config.ts';
 import { generatedAt } from '../adapters/site/data.ts';
@@ -34,7 +34,7 @@ const jsonLd = [
             <li>
               <span class="ck">{it.label}</span>
               <a href={`/g/${it.listing.slug}/`}>{it.listing.name}</a>
-              <span class="small"> · {it.listing.deadline ? `${trackPrefix(it.listing)}${formatDate(it.listing.deadline, generatedAt)} 마감` : '상시 모집'}</span>
+              <span class="small"> · {it.listing.deadline ? keepDate(`${trackPrefix(it.listing)}${formatDate(it.listing.deadline, generatedAt)} 마감`) : '상시 모집'}</span>
               <q>{it.quote}</q>
               <span class="small">{generatedAt} 판독 · <a href={it.listing.url} target="_blank" rel="noopener">원문 공고</a></span>
             </li>
