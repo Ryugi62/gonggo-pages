@@ -4,7 +4,7 @@
 // AI 금지 공고는 초안 대신 원문에서 읽은 요건 검토 목록(reviewChecklist)만 준다.
 import type { Listing } from './listing.ts';
 import type { PrepFrame } from './prepFrame.ts';
-import { draftCriteria, draftPrompt, type DraftSection } from './aiDraft.ts';
+import { DRAFT_LABELS, MY_EXPERIENCE, draftCriteria, draftPrompt, type DraftSection } from './aiDraft.ts';
 
 /** 아이디어 입력 최대 글자 */
 export const DRAFT_IDEA_MAX = 300;
@@ -33,6 +33,9 @@ export function ideaDraftPrompt(l: Listing, frame: PrepFrame, idea: string): str
     '[아이디어 규칙]',
     '- 예시 문장은 위 아이디어를 주제로 써요. 아이디어에 없는 기능·수치·성과를 덧붙이지 마세요.',
     '- 아이디어가 이미 이뤄진 일처럼 쓰지 마세요(「~할 계획이에요」「~를 보여 줄 수 있어요」).',
+    // 이 줄이 없으면 모델이 [내 경험] 자리에 아이디어를 채워 넣어 검사에서 버려진다(12/23 실측: 첫 모델 24번 중 3번만 통과)
+    `- 모든 예시 문장에는 ${MY_EXPERIENCE} 표시를 그대로 한 번 넣어요. 아이디어나 다른 말로 바꾸거나 채우지 마세요. 아이디어는 그 자리 밖에 써요.`,
+    `  꼴: - ${DRAFT_LABELS.example}: ${MY_EXPERIENCE}에서 얻은 생각으로 <아이디어의 한 부분>을 보여 줄 수 있어요`,
   ];
   return `${head}\n${extra.join('\n')}\n\n[목차]\n${toc}`;
 }

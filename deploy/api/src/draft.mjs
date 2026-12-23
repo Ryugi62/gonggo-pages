@@ -46,13 +46,15 @@ export const PERSON_CAP = 3;
 export const IP_CAP = 30;
 /** 데우기 도구(warm-draft)가 하루에 쓰는 최대 — 나머지는 늘 사람 몫 */
 export const WARM_CAP = 150;
-/** 위반·오류 직후 같은 공고를 다시 부르는 비용 폭주 방지(캐시는 안 함, 호출만 쉰다) */
+/** 실패한 까닭을 묻기만 하는 요청에 알려 주는 시간 */
 export const FAIL_COOLDOWN_MS = 60_000;
+/** 실패 직후 다시 눌러도 새로 안 만드는 시간 — 연달아 누른 것만 막는다. 60초였을 때는 「다시 눌러 주세요」대로 눌러도 같은 실패만 돌아왔다(12/23). 비용은 분당·하루 상한이 막는다 */
+export const PRESS_REST_MS = 3_000;
 
 const fallback = (reason, status = 200, extra = {}) => ({ status, json: { fallback: 'frame', reason, ...extra } });
 const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, openRpm = OPEN_RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
+export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, openRpm = OPEN_RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, pressRestMs = PRESS_REST_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
   mkdirSync(cacheDir, { recursive: true });
   const chain = model ? [model, ...MODEL_CHAIN.filter((m) => m !== model)] : MODEL_CHAIN;
   const skipUntil = new Map();  // 모델 → 이 시각까지 건너뜀
@@ -96,7 +98,8 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
       if (day.warm >= warmCap) return { stop: 'warm_cap' };
       day.warm += 1;
     } else {
-      if ((day.who[person] ?? 0) >= personCap || (day.who[addr] ?? 0) >= ipCap) return { stop: 'person_cap' };
+      if ((day.who[person] ?? 0) >= personCap) return { stop: 'person_cap' };
+      if ((day.who[addr] ?? 0) >= ipCap) return { stop: 'addr_cap' };   // 내가 쓴 3번이 아니라 같은 인터넷을 쓰는 사람들의 몫
       for (const x of [person, addr]) day.who[x] = (day.who[x] ?? 0) + 1;
     }
     day.n += 1; saveDay();
@@ -147,7 +150,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
   }
 
   /** 생성 1회 — 검사 통과분만 캐시. 반환: { sections } | { fail: reason } */
-  async function generate(key, e, frame, prompt, inputHash) {
+  async function generate(key, e, frame, prompt, inputHash, idea) {
     if (!prompt) return { fail: 'no_criteria' };
     // 형식 불합격·위반이면 사슬의 다음 모델로 딱 1회만 다시(공고당 응답 받는 호출 최대 2회) —
     // 12/07 실측: 3.1-flash-lite 한 모델로는 표본 3개가 한 번에 안 통과(violation·bad_format이 확률로 섞임). 2회가 상한인 이유는 비용·시한: 공고 1건 약 0.001달러×2, 두 번째 호출이 waitMs(4.5초)를 넘으면 뒤에서 캐시를 채운다.
@@ -159,7 +162,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
       tried.push(got.model);
       const parsed = parseDraft(got.text, frame);
       if (!parsed.ok) { fail = 'bad_format'; continue; }
-      const issues = draftViolations(parsed, e.l);
+      const issues = draftViolations(parsed, e.l, { idea, frame });
       if (issues.length) {
         fail = issues.some(issue => issue.startsWith(DRAFT_REPEAT_PREFIX)) ? 'repeated_sections' : 'violation';
         continue;
@@ -193,27 +196,27 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
         cached.sections.every(s => typeof s?.heading === 'string' && typeof s.body === 'string')) {
       // 새 응답과 같은 검사로 원문 순서, 누락, 중복과 본문 형식을 모두 확인한다.
       const parsed = parseDraft(cached.sections.map(s => `## ${s.heading}\n${s.body}`).join('\n'), frame);
-      if (parsed.ok && !draftViolations(parsed, e.l).length) return okBody(slug, parsed.sections, full, cached.model);
+      if (parsed.ok && !draftViolations(parsed, e.l, { idea, frame }).length) return okBody(slug, parsed.sections, full, cached.model);
     }
     // 화면이 열리기만 한 요청은 저장된 초안까지만 — 이름을 숨긴 로봇이 화면을 한 장씩 열어 하루 몫을 17분 만에 다 썼다(12/23). 새로 만들기는 사람이 누를 때만
-    const f = failedAt.get(key), resting = f && now() - f.at < failCooldownMs;
-    if (!make) return inflight.has(key) ? fallback('warming') : resting ? failedDraft(f.reason, failCooldownMs - (now() - f.at)) : fallback('not_made');   // 만드는 중이면 화면이 잠시 뒤 다시 묻는다
+    const f = failedAt.get(key), since = f ? now() - f.at : Infinity;
+    if (!make) return inflight.has(key) ? fallback('warming') : since < failCooldownMs ? failedDraft(f.reason, pressRestMs - since) : fallback('not_made');   // 만드는 중이면 화면이 잠시 뒤 다시 묻는다
     // 크롤러는 저장된 초안까지만 — 새로 만들면 Gemini와 T3 크레딧이 나간다(12/22 초안 요청의 78%가 봇)
     if (crawler) return fallback('crawler');
-    if (resting) return failedDraft(f.reason, failCooldownMs - (now() - f.at));
+    if (since < pressRestMs) return failedDraft(f.reason, pressRestMs - since);
     if (!apiKey) return fallback('llm_error');
     let job = inflight.get(key);
     if (!job) {
       const seat = takeDaily({ ip, who, warm });
       if (seat.stop) return fallback(seat.stop);
-      job = generate(key, e, frame, prompt, inputHash).then((r) => { if (r.fail) { failedAt.set(key, { at: now(), reason: r.fail }); seat.undo(); } return r; }).finally(() => inflight.delete(key));
+      job = generate(key, e, frame, prompt, inputHash, idea).then((r) => { if (r.fail) { console.log(`초안 실패 ${slug} ${r.fail}${idea ? ' 아이디어' : ''}`); failedAt.set(key, { at: now(), reason: r.fail }); seat.undo(); } return r; }).finally(() => inflight.delete(key));
       inflight.set(key, job);
     }
     let timer;
     const late = new Promise((r) => { timer = setTimeout(() => r({ fail: 'warming' }), waitMs); });
     const r = await Promise.race([job, late]);
     clearTimeout(timer);
-    return r.sections ? okBody(slug, r.sections, full, r.model) : failedDraft(r.fail, failCooldownMs);
+    return r.sections ? okBody(slug, r.sections, full, r.model) : failedDraft(r.fail, pressRestMs);
   }
 
   return { handle, cached: (slug) => existsSync(cacheFile(slug)) };

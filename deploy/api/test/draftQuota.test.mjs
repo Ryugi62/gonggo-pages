@@ -93,6 +93,39 @@ describe('새 초안은 사람이 누를 때만', () => {
     assert.equal((await press('a-4', { who: B })).ok, true);
     assert.equal((await press('a-5', { who: B })).reason, 'daily_cap');
   });
+  it('같은 인터넷에서 하루치를 다 쓰면 내가 3번 썼다고 하지 않는다', async () => {
+    await off(); await boot({ ipCap: 1 });
+    assert.equal((await press('a-1', { who: A })).ok, true);
+    assert.equal((await press('a-2', { who: B })).reason, 'addr_cap');
+  });
+  it('실패 뒤 사람이 다시 누르면 새로 만든다 — 연달아 누른 3초 안만 쉬고, 묻기만 하면 까닭을 그대로 알린다', async () => {
+    const idea = '남는 감귤 껍질로 포장재 만들기';
+    reply = () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '## 엉뚱' }] } }] }) });
+    assert.equal((await press('a-1', { who: A, idea })).reason, 'bad_format');
+    const n = calls; reply = good; clock += 1000;
+    assert.equal((await press('a-1', { who: A, idea })).reason, 'bad_format'); assert.equal(calls, n);
+    clock += 3000;
+    assert.equal((await press('a-1', { who: A, idea, make: false })).reason, 'bad_format'); assert.equal(calls, n);
+    assert.equal((await press('a-1', { who: A, idea })).ok, true); assert.equal(calls, n + 1);
+  });
+  it('아이디어 초안이 오래 걸리면 make:false로 물어 이어 받는다 — 새로 만들지도, 만들기 횟수로 세지도 않는다', async () => {
+    const idea = '남는 감귤 껍질로 포장재 만들기';
+    let go; const gate = new Promise((r) => { go = r; });
+    reply = () => gate.then(good);
+    await off(); await boot({ waitMs: 30, rpm: 1 });
+    assert.equal((await press('a-1', { who: A, idea, make: false })).reason, 'not_made'); assert.equal(calls, 0);
+    assert.equal((await press('a-1', { who: A, idea })).reason, 'warming');
+    assert.equal((await press('a-1', { who: A, idea, make: false })).reason, 'warming');
+    go(); await new Promise((r) => setTimeout(r, 30));
+    assert.equal((await press('a-1', { who: A, idea, make: false })).ok, true); assert.equal(calls, 1);
+  });
+  it('아이디어에 적은 영문 이름을 되쓴 초안을 버리지 않고, 저장된 것도 다시 준다', async () => {
+    const body = text.replace('기존 방식과의 차이', 'Blender 모형과의 차이');
+    reply = () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: body }] } }] }) });
+    const idea = 'Blender로 만든 감귤 모형';
+    assert.equal((await press('a-1', { who: A, idea })).ok, true);
+    assert.equal((await press('a-1', { who: A, idea })).ok, true); assert.equal(calls, 1);
+  });
   it('서버를 다시 켜도 오늘 쓴 횟수를 잊지 않고, 파일에 주소나 기기 이름을 남기지 않는다', async () => {
     for (let i = 0; i < 3; i++) await press(`a-${i}`, { who: A });
     await off(); await boot();

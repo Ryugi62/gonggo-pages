@@ -167,9 +167,9 @@ describe('초안 경로', () => {
       const rejection = (await get('s=a-1')).json;
       assert.equal(rejection.reason, reason, text.slice(0, 40));
       if (reason === 'repeated_sections') {
-        assert.equal(rejection.retryAfterMs, 60000);
-        clock.now += 49000;
-        assert.equal((await get('s=a-1')).json.retryAfterMs, 11000);
+        assert.equal(rejection.retryAfterMs, 3000);
+        clock.now += 2000;
+        assert.equal((await get('s=a-1')).json.retryAfterMs, 1000);
       }
       assert.equal(readdirSync(dir).filter((f) => f === 'a-1.json').length, 0);
     }
@@ -269,7 +269,7 @@ describe('초안 경로', () => {
 
 describe('초안 입력·vendor', () => {
   it('vendor 초안 모듈은 core 원본과 바이트가 같다', () => {
-    for (const f of ['aiDraft.ts', 'aiUse.ts']) {
+    for (const f of ['aiDraft.ts', 'aiUse.ts', 'ideaDraft.ts']) {
       const core = new URL(`../../../../gonggokok/packages/core/src/domain/${f}`, import.meta.url);
       if (!existsSync(core)) return; // 저장소 밖(컨테이너)에서는 건너뜀
       assert.equal(readFileSync(new URL(`../vendor/${f}`, import.meta.url), 'utf8'), readFileSync(core, 'utf8'), f);

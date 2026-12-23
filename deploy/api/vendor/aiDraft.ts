@@ -227,9 +227,11 @@ function repeatedSections(sections: DraftSection[]): string[] {
   return repeats;
 }
 
-/** 원문에 없는 숫자(연도·금액·%·배점·순위·날짜)·수상 낱말·기관명 꼴, 규칙 문구·글자 수 새어 나옴, 자리표시 밖 경험 단정. 「[내 경험]」과 원문에 있는 것은 허용. 빈 배열이면 통과. */
-export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing): string[] {
-  const src = sourceText(l).replace(/,/g, '');
+/** 원문에 없는 숫자(연도·금액·%·배점·순위·날짜)·수상 낱말·기관명 꼴, 규칙 문구·글자 수 새어 나옴, 자리표시 밖 경험 단정. 「[내 경험]」과 원문에 있는 것은 허용. 빈 배열이면 통과.
+ * given = 모델에 함께 준 것. 지원자가 적은 아이디어(idea)의 이름·숫자는 지어낸 사실이 아니고, 근거 후보(frame)와 제출물의 말은 규칙이 새어 나온 것이 아니다(후보의 숫자는 예시라 사실로 치지 않는다). */
+export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing, given: { idea?: string; frame?: Pick<PrepFrame, 'criteria'> } = {}): string[] {
+  const src = [sourceText(l), given.idea].filter(Boolean).join('\n').replace(/,/g, '');
+  const wordsGiven = [src, l.deliverable, ...(given.frame?.criteria ?? []).flatMap((c) => c.evidence ?? [])].filter(Boolean).join('\n');
   const quantities = new Set<string>();
   const unitSrc = [src, l.prize, l.deliverable].filter(Boolean).join('\n').replace(/(\d),(?=\d{3})/g, '$1');
   for (const { kind, re } of NUMBER_PATTERNS) {
@@ -269,7 +271,7 @@ export function draftViolations(draft: Pick<ParsedDraft, 'sections'>, l: Listing
     }
     for (const m of body.matchAll(AWARD_RE)) if (!src.includes(m[0])) out.push(`원문에 없는 수상 낱말: ${m[0]}`);
     for (const m of body.matchAll(ORG_RE)) if (!src.includes(m[0].replace(/^(?:㈜|\(주\)|주식회사)\s*/, '')) && !src.includes(m[0])) out.push(`원문에 없는 기관명: ${m[0]}`);
-    for (const m of sec.body.matchAll(LEAK_RE)) if (!src.includes(m[0])) out.push(`규칙 문구·글자 수 표기: ${m[0].trim()}`);
+    for (const m of sec.body.matchAll(LEAK_RE)) if (!wordsGiven.includes(m[0])) out.push(`규칙 문구·글자 수 표기: ${m[0].trim()}`);
     for (const line of sec.body.split('\n')) if (/^[-*•]?\s*예시 문장\s*[:：].*[았었였했](?:습니다|어요|다)[.]?\s*$/.test(line)) out.push(`예시 문장이 이미 한 일처럼 끝나요: ${line.replace(/^[-*•]?\s*예시 문장\s*[:：]\s*/, '').slice(0, 24)}`);
     for (const sentence of sec.body.split(/(?<=[.!?。])\s+|\n/)) {
       if (!sentence.trim() || sentence.includes(MY_EXPERIENCE)) continue;

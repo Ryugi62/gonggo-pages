@@ -308,10 +308,10 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
         const q = url.searchParams;
         // 속도 제한 키 = X-Forwarded-For 첫 값(nginx가 넘김, 없으면 소켓 주소)
         const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
-        // GET = 화면이 열림(저장된 초안만) · POST make/아이디어 = 사람이 누름(새로 만들기). full=1이면 전체 항목
+        // GET = 화면이 열림(저장된 초안만) · POST make/아이디어 = 사람이 누름(새로 만들기) · POST 아이디어 + make:false = 만드는 중인 것을 다시 묻기. full=1이면 전체 항목
         const slug = body?.slug ?? q.get('s') ?? undefined;
         const full = body?.full === true || q.get('full') === '1';
-        const r = await draft.handle({ slug, ip, full, idea: body?.idea ?? '', make: body?.make === true || !!body?.idea, who: typeof body?.who === 'string' ? body.who : '', warm: body?.warm === true, crawler: isCrawler(req.headers['user-agent']) });   // §65 아이디어는 POST 본문으로만(주소·로그에 남지 않게)
+        const r = await draft.handle({ slug, ip, full, idea: body?.idea ?? '', make: body?.make === true || (body?.make !== false && !!body?.idea), who: typeof body?.who === 'string' ? body.who : '', warm: body?.warm === true, crawler: isCrawler(req.headers['user-agent']) });   // §65 아이디어는 POST 본문으로만(주소·로그에 남지 않게)
         return send(r.status, r.json, path);
       }
       if (req.method === 'OPTIONS' && path.startsWith(`${PREFIX}/`)) {   // 팀 API 사전 요청(미니앱 출처) — x-team-token 머리 허용
