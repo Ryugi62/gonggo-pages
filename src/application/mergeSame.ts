@@ -17,7 +17,8 @@ const lentTime = (t: string | null) => (t === '23:59' ? null : realTime(t));
 /** 남는 쪽에 없는 칸만 사라지는 쪽에서 채운다. AI 금지는 한 곳에만 적혀 있어도 금지로 안다 */
 function fill(w: PublicListing, x: PublicListing, says: (l: PublicListing, quote: string) => boolean): PublicListing {
   const out = { ...w, prize: w.prize ?? x.prize, deadlineTime: realTime(w.deadlineTime) ?? lentTime(x.deadlineTime) ?? w.deadlineTime };
-  if (!w.eligibilityQuote && x.eligibilityQuote && !says(w, x.eligibilityQuote)) Object.assign(out, { eligibilityQuote: x.eligibilityQuote, constraints: x.constraints, tags: x.tags });
+  // 자격 문장이 남는 쪽의 글에 이미 있으면 문장은 두고 판정과 찾기 표시만 옮긴다
+  if (!w.eligibilityQuote && x.eligibilityQuote) Object.assign(out, { constraints: x.constraints, tags: x.tags }, says(w, x.eligibilityQuote) ? {} : { eligibilityQuote: x.eligibilityQuote });
   const ai = x.aiUse !== w.aiUse && (w.aiUse === 'UNSTATED' || x.aiUse === 'FORBIDDEN');
   if (ai) out.aiUse = x.aiUse;
   const own = w.clauses.filter((c) => !(ai && c.kind === 'AI_USE'));
@@ -69,6 +70,36 @@ export function mergeSame(listings: PublicListing[], o: MergeSameOptions): { lis
     listings: listings.filter((l) => !gone.has(l.slug)).map((l) => next.get(l.slug) ?? l),
     moved: Object.fromEntries(Object.entries(moved).sort(([a], [b]) => (a < b ? -1 : 1))),
   };
+}
+
+const HEAD = '## ';
+const MONEY = /\d[\d,.]*\s*[억천백십만]*\s*(?:원|포인트|달러|USD|유로)|[$₩]\s?\d/i;
+const AI_RULE = (l: string) => /(?<![A-Za-z])AI(?![A-Za-z])|인공지능|챗\s?GPT/i.test(l) && /활용|사용|도구|생성/.test(l) && /금지|불가|허용|가능|표기|명시|제외|실격/.test(l);
+/** 나이·학년으로 사람을 가리는 줄 */
+const AGE = (l: string) => /만?\s*\d{1,2}\s*세\s*(?:이상|이하|미만|부터|~)|\d\s*학년|학년\s*무관/.test(l);
+/** 자격을 말하는 제목 아래의 줄만 — 혜택 글의 「2학년은 계속 지원」은 조건이 아니다 */
+const who = (lines: readonly string[]) => { let on = false; return lines.filter((l) => (l.startsWith(HEAD) ? (on = /자격|대상/.test(l)) : on)); };
+/** 사라지는 쪽의 글에만 있는 돈(상금·참가비), AI 규정, 나이·학년 조건 — 남는 쪽 글에 그 이야기가 하나도 없을 때만, 원문 줄 그대로 제목과 함께 돌려준다 */
+export function borrowLines(kept: readonly string[], others: readonly (readonly string[])[], prize: string | null = null, quote = ''): string[] {
+  const flat = (s: string) => s.replace(/\s+/g, ''), out: string[] = [];
+  for (const [has, topic] of [[(l: string) => MONEY.test(l), /시상|상금|혜택|특전|상품|참가비|비용/], [AI_RULE, /AI|인공지능/i], [AGE, /^$/]] as const) {
+    if ((has === AGE ? who(kept) : kept).some(has) || has(quote) || (topic.source.startsWith('시상') && prize)) continue;
+    const picks = others.map((all0) => {
+      const lines = has === AGE ? who(all0) : all0;
+      const parts: string[][] = [];
+      for (const l of lines) if (l.startsWith(HEAD) || !parts.length) parts.push([l]); else parts.at(-1)!.push(l);
+      return parts.flatMap((p) => {
+        if (!p.some(has)) return [];
+        const head = p[0]!.startsWith(HEAD) ? p[0]! : null, body = head ? p.slice(1) : p;
+        const all = flat([...kept, ...out].join('\n'));
+        const label = (i: number) => has !== AI_RULE && /(?:비|료|상금|금액)$/.test(body[i]!) && !!body[i + 1] && has(body[i + 1]!); // 「전형료」 다음 줄이 금액
+        const fresh = body.filter((l, i) => ((head && topic.test(head)) || has(l) || label(i)) && !all.includes(flat(l)));
+        return fresh.length ? [head ?? `${HEAD}안내`, ...fresh] : [];
+      });
+    });
+    out.push(...picks.reduce((a, b) => (b.join('').length > a.join('').length ? b : a), []));
+  }
+  return out;
 }
 
 /** 원문을 다시 읽을 때 — 사라진 쪽의 원문도 남은 공고의 것으로 함께 읽는다(결과는 foldMoved로 합친다) */

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { noticeKey, mergeSame, withMoved, foldMoved } from '../src/application/mergeSame.ts';
+import { borrowLines, noticeKey, mergeSame, withMoved, foldMoved } from '../src/application/mergeSame.ts';
 import { moveStored } from '../src/application/movedStore.ts';
 import { movedMaps } from '../src/application/movedMaps.ts';
 import { alarmDays, alarmNote } from '../src/domain/ics.ts';
@@ -51,6 +51,29 @@ describe('AC-69-2 남는 쪽과 빈칸 채우기', () => {
   });
   it('남은 쪽이 다시 합쳐지면 옛 주소도 마지막 쪽으로 바로 간다', () => {
     expect(run([mk('b'), mk('c')], { keep: ['c'], moved: { a: { to: 'b', url: 'ua' } } }).moved).toEqual({ a: { to: 'c', url: 'ua' }, b: { to: 'c', url: 'https://x.test/b' } });
+  });
+});
+
+describe('AC-69-7 글에만 있던 상금과 AI 규정도 남는다', () => {
+  const kept = ['## 주제', '바다 사진', '누구나'];
+  it('남는 글에 없는 이야기만 제목째 옮긴다', () => {
+    expect(borrowLines(kept, [['## 시상 내역', '대상 1명: 100만 원', '누구나', '상장 수여', '## AI 활용 규정', '사진형: AI 활용 불가', '영상형: AI 부분 활용 가능', '## 주제', '바다']])).toEqual(['## 시상 내역', '대상 1명: 100만 원', '상장 수여', '## AI 활용 규정', '사진형: AI 활용 불가', '영상형: AI 부분 활용 가능']);
+  });
+  it('다른 제목 아래의 한 줄은 그 줄만', () => {
+    expect(borrowLines(kept, [['## 유의 사항', '표절 금지', 'AI 도구 사용 불가']])).toEqual(['## 유의 사항', 'AI 도구 사용 불가']);
+  });
+  it('금액 앞의 이름표와 학년 조건도 옮긴다', () => {
+    expect(borrowLines(kept, [['## 접수 방법', '온라인', '전형료', '고등부: 90,000원', '## 대상', '이공계 2~3학년']])).toEqual(['## 접수 방법', '전형료', '고등부: 90,000원', '## 대상', '이공계 2~3학년']);
+    expect(borrowLines(kept, [['## 대상', '2~3학년']], null, '3학년만')).toEqual([]);
+    expect(borrowLines([...kept, '## 혜택', '2학년은 3학년까지 지원'], [['## 선발대상', '2~3학년']])).toEqual(['## 선발대상', '2~3학년']);
+    expect(borrowLines(['## 자격', '학년 무관'], [['## 자격', '3, 4학년']])).toEqual([]);
+  });
+  it('이미 있으면 옮기지 않는다', () => {
+    expect(borrowLines([...kept, '총상금 50만원', 'AI 사용 금지'], [['## 상금', '100만 원', '## AI', 'AI 허용']])).toEqual([]);
+    expect(borrowLines(kept, [['## 상금', '100만 원']], '100만 원')).toEqual([]);
+  });
+  it('자격 문장이 이미 글에 있어도 찾기 표시는 옮긴다', () => {
+    expect(run([mk('a'), mk('b', { eligibilityQuote: '대학생', tags: ['대학생'] })], { keep: ['a'], says: () => true }).listings[0]).toMatchObject({ eligibilityQuote: null, tags: ['대학생'] });
   });
 });
 

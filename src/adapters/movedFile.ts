@@ -1,9 +1,9 @@
 // SPEC §69 — data/moved.json 읽고 쓰기 + 공고 주소로 묶인 자료 파일 옮기기.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { foldMoved, mergeSame, type Moved } from '../application/mergeSame.ts';
+import { borrowLines, foldMoved, mergeSame, type Moved } from '../application/mergeSame.ts';
 import type { PublicListing } from '../domain/listing.ts';
 import { OPPORTUNITIES, TRACKS } from '../portfolio/content.ts';
-import { shownBodies } from './bodyStore.ts';
+import { BORROW_PATH, readBorrow, shownBodies } from './bodyStore.ts';
 
 export const MOVED_PATH = 'data/moved.json';
 export const readMoved = (): Moved => (existsSync(MOVED_PATH) ? (JSON.parse(readFileSync(MOVED_PATH, 'utf8')) as Moved) : {});
@@ -11,15 +11,27 @@ export const readMoved = (): Moved => (existsSync(MOVED_PATH) ? (JSON.parse(read
 /** 공고 주소(slug)가 열쇠인 자료 — 합칠 때 같이 옮긴다 */
 const KEYED = ['data/kit.json', 'data/prep.json', 'data/criteria-verified.json'];
 
+/** 모음 사이트끼리 자격이 어긋날 때 주최 원문에 맞는 쪽을 남긴다 — 까닭과 함께 하나씩 적는다 */
+const RIGHT = ['uniqlo-global-management-program-2027-1da7edee']; // 다른 쪽은 3·4학년만이라 적음. 주최 공고에는 학년 제한이 없다(12/23)
+
 /** 같은 공고를 합치고 옛 주소와 준비 자료까지 저장한다. retire=false(매일 회차)면 새 사본만 버린다 */
 export function mergeAndRemember(listings: PublicListing[], published: ReadonlySet<string>, retire: boolean): PublicListing[] {
   const bodies = shownBodies();
   const weight = (l: PublicListing) => (bodies.get(l.url)?.lines.join('').length ?? 0) + (l.eligibilityQuote?.length ?? 0);
   const flat = (s: string) => s.replace(/\s+/g, '');
   const says = (l: PublicListing, quote: string) => flat(bodies.get(l.url)?.lines.join('') ?? '').includes(flat(quote).replace(/…$/, ''));
-  const keep = TRACKS.flatMap((t) => OPPORTUNITIES[t].map((o) => o.slug)).filter((s): s is string => !!s);
+  const keep = TRACKS.flatMap((t) => OPPORTUNITIES[t].map((o) => o.slug)).filter((s): s is string => !!s).concat(RIGHT);
   const r = mergeSame(listings, { moved: readMoved(), weight, says, keep, published, retire });
   if (!retire) return r.listings;
+  const linesOf = (u: string) => bodies.get(u)?.lines ?? [];
+  const gone = new Map<string, string[]>();
+  for (const m of Object.values(r.moved)) gone.set(m.to, [...(gone.get(m.to) ?? []), m.url]);
+  const old = new Map(readBorrow().map((b) => [b.url, b])); // 앞서 합칠 때 가져온 줄은 그대로 둔다(그 글은 이제 자료에 없다)
+  for (const l of r.listings) {
+    const from = gone.get(l.slug), add = from && linesOf(l.url).length ? borrowLines(linesOf(l.url), from.map(linesOf), l.prize, l.eligibilityQuote ?? '') : [];
+    if (add.length) old.set(l.url, { url: l.url, lines: [...(old.get(l.url)?.lines ?? []), ...add], from: from! });
+  }
+  writeFileSync(BORROW_PATH, [...old.values()].map((b) => JSON.stringify(b) + '\n').join(''));
   writeFileSync(MOVED_PATH, JSON.stringify(r.moved, null, 1) + '\n');
   for (const p of KEYED) if (existsSync(p)) writeFileSync(p, JSON.stringify(foldMoved(JSON.parse(readFileSync(p, 'utf8')), r.moved)) + '\n');
   return r.listings;

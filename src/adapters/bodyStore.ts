@@ -18,9 +18,14 @@ export interface LateRow { url: string; lines: string[]; /** 내용을 못 옮�
 export function readLate(path = LATE_PATH): LateRow[] {
   return existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as LateRow) : [];
 }
-/** 화면이 쓰는 공고 내용 = 자동으로 옮긴 글 + 사람이 옮긴 접수 뒤 날짜. off: 새 칸을 끈 주소 */
-export function shownBodies(bodies = readBodies(), late = readLate(), off: readonly string[] = readOff()): Map<string, BodyRow> {
+/** data/body-borrow.jsonl — 같은 공고를 합칠 때 사라진 쪽의 글에만 있던 상금·참가비·AI 규정(SPEC §69) */
+export const BORROW_PATH = 'data/body-borrow.jsonl';
+export interface BorrowRow { url: string; lines: string[]; from: string[] }
+export const readBorrow = (path = BORROW_PATH): BorrowRow[] => (existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as BorrowRow) : []);
+/** 화면이 쓰는 공고 내용 = 자동으로 옮긴 글 + 합친 쪽에서 가져온 줄 + 사람이 옮긴 접수 뒤 날짜. off: 새 칸을 끈 주소 */
+export function shownBodies(bodies = readBodies(), late = readLate(), off: readonly string[] = readOff(), borrow = readBorrow()): Map<string, BodyRow> {
   const m = new Map(bodies);
+  for (const r of borrow) { const b = m.get(r.url); if (b?.lines.length && !r.lines.every((l) => b.lines.includes(l))) m.set(r.url, { ...b, lines: [...b.lines, ...r.lines] }); }
   for (const r of late) {
     const b = m.get(r.url) ?? { url: r.url, lines: [], at: r.checkedAt };
     const base = b.lines.length ? b.lines : r.intro ?? [];

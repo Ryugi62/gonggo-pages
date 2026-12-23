@@ -97968,14 +97968,17 @@
    "organizer": "영진전문대학교",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -118174,14 +118177,17 @@
    "organizer": "데이콘",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -119025,14 +119031,16 @@
    "organizer": "아트파이즈",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -120202,7 +120210,8 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -125180,14 +125189,16 @@
    "organizer": "왕건카레",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -141212,7 +141223,8 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -141600,17 +141612,17 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "uniqlo-global-management-program-2027-4a671b91",
+   "slug": "uniqlo-global-management-program-2027-1da7edee",
    "name": "[UNIQLO] GLOBAL MANAGEMENT PROGRAM 2027",
-   "category": "공모전",
-   "kind": "공모",
+   "category": "대외활동",
+   "kind": "기타",
    "deadline": "2027-02-28",
    "deadlineTime": null,
    "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112583",
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113788",
    "organizer": "에프알엘코리아 주식회사",
    "prize": null,
-   "eligibilityQuote": "대학생_ 3, 4학년 재학생 및 휴학생 (학부 무관 및 졸업 유예자 지원 가능) 해외여행에 결격사유가 없는 분 영어 회화 가능자(*전형 및 프로그램은 영어로 진행됩니다) 다양한 문화적 배경을 가진 학생들과 적극적으로 협업할 수 있는 분 프로그램의 각 세션에 성실하게 참여할 수 있는 분",
+   "eligibilityQuote": "대학생: 학년 무관 재학생 및 휴학생 (학부 무관 및 졸업 유예자 지원 가능) 해외여행에 결격사유가 없는 분 영어 회화 가능자 (*전형 및 프로그램은 영어로 진행됩니다) 다양한 문화적 배경을 가진 학생들과 적극적으로 협업할 수 있는 분 프로그램의 각 세션에 성실하게 참여할 수 있는 분",
    "tags": [
     "대학생"
    ],
