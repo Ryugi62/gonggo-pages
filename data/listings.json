@@ -98026,6 +98026,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "10-57afbd08",
+   "name": "성장 커뮤니티 슈크림마을 서포터즈 슈포터즈 10기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546362",
+   "organizer": "슈크림마을",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "27-2-b3dc1051",
    "name": "월간 「삶의 온기」 27. 2월 호 원고 모집",
    "category": "공모전",
@@ -101893,6 +101917,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-4266ab53",
+   "name": "예술의전당 서울서예박물관 미라, 봉인된신비 온느뮤지엄 서포터즈 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546341",
+   "organizer": "온느뮤지엄",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -107151,6 +107199,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "zeropick-1-5b3eff4d",
+   "name": "제로픽 ZeroPick 트래블픽 공식 체험단 1기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546375",
+   "organizer": "제로픽",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -128541,6 +128613,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-b6f13459",
+   "name": "[시흥시] 2027년 봄편 「쓰담글판」 문안 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/373090",
+   "organizer": "시흥시",
+   "prize": null,
+   "eligibilityQuote": "시흥시민 또는 시흥 소재 직장인 및 학생",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-31742928",
    "name": "[시흥시] 2027년 봄편 쓰담글판 문안 공모전",
    "category": "공모전",
@@ -129120,6 +129217,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-f58a714d",
+   "name": "대전광역시개발위원회 개발위 서포터즈 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546371",
+   "organizer": "대전광역시개발위원회",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-c64a7f01",
    "name": "뿌리 파묘 프로젝트 1기",
    "category": "대외활동",
@@ -129302,6 +129423,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "cm-1-8a2de3af",
+   "name": "CM병원 서포터즈 1기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546357",
+   "organizer": "cm병원",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -150710,6 +150855,31 @@
      "사업자"
     ],
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "4-e980cb5b",
+   "name": "[한국그림책출판협회] 제4회 그림책 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-26",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/373093",
+   "organizer": "한국그림책출판협회",
+   "prize": null,
+   "eligibilityQuote": "그림책 출판 이력이 없는 신인 작가(글그림 동일 저자)",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
