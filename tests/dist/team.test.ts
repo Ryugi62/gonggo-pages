@@ -37,7 +37,7 @@ describe('§51 /team/ 산출물', () => {
     expect(page('/')).toContain('팀원 후보 추천');
     expect(page('/find/')).not.toContain('href="/team/"');
     expect(readFileSync('dist/sitemap.xml', 'utf8')).toContain('<loc>https://gonggo.oaksoo.com/team/</loc>');
-    const withTeam = readdirSync('dist/g').filter((d) => existsSync(`dist/g/${d}/index.html`) && readFileSync(`dist/g/${d}/index.html`, 'utf8').includes('aria-label="팀원"'));
+    const withTeam = readdirSync('dist/g').filter((d) => existsSync(`dist/g/${d}/index.html`) && readFileSync(`dist/g/${d}/index.html`, 'utf8').includes('data-act="team"'));
     supplyFloor('팀원 찾기 행이 있는 상세', withTeam.length, 10);
   });
 });

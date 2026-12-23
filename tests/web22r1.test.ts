@@ -56,14 +56,6 @@ describe('6 내 정보 접힘 제목 꼴', () => {
   });
 });
 
-describe('7 상세 저장·원문 한 꼴', () => {
-  it('둘 다 글자 버튼(저장 아이콘 없음), 같은 글자 크기·굵기', () => {
-    const d = src('src/components/DetailFit.astro');
-    expect(d).not.toMatch(/\.save::before/);
-    expect(d).toMatch(/\.fit-acts > \* \{[^}]*font-size: 15px; font-weight: 700/);   // 23회차: 둘이 한 규칙(같은 크기·굵기)
-  });
-});
-
 describe('8 후기 틀 주 버튼은 켜 두고 안내', () => {
   it('disabled 없이 상을 안 골랐으면 안내 토스트', () => {
     const r = src('src/components/StartReview.astro');

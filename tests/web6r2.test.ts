@@ -43,7 +43,7 @@ describe('2 공고 하나의 주 버튼 — core ctaFor', () => {
   });
   it('맞는 대회 카드·상세는 ctaFor(aiUse, DRAFT_ON)를 쓴다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('ctaFor(');
-    expect(src('src/pages/g/[slug].astro')).toContain('ctaFor(l.aiUse, DRAFT_ON)');
+    expect(src('src/pages/g/[slug].astro')).toContain("ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)");
     expect(src('src/pages/g/[slug].astro')).not.toContain('picksCta(DRAFT_ON)');
   });
 });

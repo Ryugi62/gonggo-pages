@@ -113,7 +113,7 @@ describe('draftView — 네 상태, 잠김 없음', () => {
     expect(v).toMatchObject({ state: 'A', title: '해커톤 A 초안이에요', sections, forbiddenLine: null });
   });
   it('M 아직 없음·실패·횟수 끝 — 만들기 버튼이 있는 상태', () => {
-    for (const reason of ['not_made', 'timeout', 'network', 'person_cap']) expect(draftView({ ...base, result: { kind: 'fallback', reason } }), reason).toMatchObject({ state: 'M', note: DRAFT_MAKE.frameNote, sections: [] });
+    for (const reason of ['not_made', 'timeout', 'network', 'person_cap']) expect(draftView({ ...base, result: { kind: 'fallback', reason } }), reason).toMatchObject({ state: 'M', note: null, sections: [] });
     expect(draftView({ ...base, result: null })!.state).toBe('M');
   });
   it('B AI 금지 — 서버 답과 상관없이 금지 한 줄', () => {

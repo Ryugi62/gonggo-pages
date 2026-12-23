@@ -66,11 +66,11 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
     let withClause = 0, without = 0;
     for (const l of sample) {
       const h = read(`dist/g/${l.slug}/index.html`);
-      const door = h.indexOf('class="rows door"');
+      const door = h.indexOf(`href="/g/${l.slug}/read/"`);
       if (door < 0) { expect(['해커톤', '공모전', '지원사업', '대외활동'].includes(l.category) && !isAudition({ name: l.name }), l.slug).toBe(false); continue; }   // 읽는 법이 없는 분류
       expect(door, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>'));
       const rel = h.indexOf('id="rel-h"');
-      if (rel > 0) expect(door, l.slug).toBeGreaterThan(rel); // §45 AC-202 문+읽는 법은 비슷한 공고 뒤
+      if (rel > 0) expect(door, l.slug).toBeLessThan(rel); // 12/23 정한 모양: 읽는 법은 할 일 묶음의 마지막 줄 — 비슷한 대회 앞
       const cl = h.indexOf('id="clauses"');
       if (cl > 0) { withClause++; expect(cl, l.slug).toBeLessThan(door); expect(cl, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>')); }
       else { without++; expect(h, l.slug).not.toContain('조항 판독 —'); }

@@ -82,7 +82,7 @@ describe('U5 상세 실물', () => {
     expect(h.indexOf('id="fit-line"')).toBeGreaterThan(h.indexOf('aria-label="마감"'));
   });
   it('팀 대회 상세에만 「팀원 찾기」 행이 있다', () => {
-    const withTeam = list.filter((s) => pageOf(`/g/${s}/`).includes('aria-label="팀원"'));
+    const withTeam = list.filter((s) => pageOf(`/g/${s}/`).includes('data-act="team"'));
     supplyFloor('목록 공고 중 팀원 찾기 행', withTeam.length, 10);
     expect(withTeam.length).toBeLessThan(list.length * 0.1);
   });

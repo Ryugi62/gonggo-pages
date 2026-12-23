@@ -51,13 +51,8 @@ describe('6 상을 고르면 토스트 닫기', () => {
   });
 });
 
-describe('1 상세 저장·원문 버튼 둘', () => {
+describe('1 상세 자격 값', () => {
   const d = src('src/components/DetailFit.astro');
-  it('같은 너비 회색 채움 버튼 2개, 높이 48, 표와 간격 24', () => {
-    expect(d).toMatch(/\.fit-acts \{[^}]*display: flex[^}]*gap: 8px[^}]*margin: 24px 0 0/);
-    expect(d).toMatch(/\.fit-acts > \* \{[^}]*flex: 1[^}]*min-height: 48px[^}]*background: var\(--card\)/);
-    expect(d).not.toMatch(/\.fit-acts \{[^}]*justify-content: space-between/);
-  });
   it('「누구나」 한 번 — 태그는 행 값 안 링크, 아래 칩 없음', () => {
     expect(d).toContain('tagLinks');
     const g = src('src/pages/g/[slug].astro');

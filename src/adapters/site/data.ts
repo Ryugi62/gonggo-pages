@@ -84,7 +84,7 @@ export function sitePaths(): string[] {
 }
 
 /** SPEC §64 — 상세 고유 본문 블록 재료(kit·prep 인용 칸). 자료에 없으면 undefined */
-export const kitOf = (slug: string) => (kitFile as Record<string, { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null }>)[slug];
+export const kitOf = (slug: string) => (kitFile as Record<string, { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null; aiBanQuote?: string | null }>)[slug];
 export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, unknown> }).items ?? prepFile as Record<string, unknown>)[slug] as { judging?: string | null; deliverable?: string | null } | undefined;
 
 /** SPEC §66 — 원문에서 옮긴 공고 내용(data/body.jsonl) */

@@ -1,7 +1,7 @@
 // 준비 화면의 초안 — 저장된 초안은 바로 보이고(GET), 없으면 사람이 누를 때만 만든다(POST make). 네 상태(A 초안·M 만들 수 있음·B AI 금지·C 초안 없는 공고) 판정.
 // 모두 무료다(12/23). 화면 글자는 core에서만 꺼낸다. 이 파일은 DOM·저장소·fetch 구현을 모른다(대역을 받는다).
 import {
-  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
+  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
   type Listing,
 } from '@gonggokok/core';
 
@@ -113,6 +113,12 @@ export interface DraftView {
   forbiddenLine: string | null;
 }
 
+/** 금지 공고의 제목 아래 한 줄과 색 — 다듬기만 되는 공고는 주황 */
+export const banLineOf = (q: string | null | undefined): string => (aiPolishOnly(q) ? AI_POLISH_LINE : PREP.draftForbidden ?? '');
+export const banToneOf = (q: string | null | undefined): 'warn' | 'no' => (aiPolishOnly(q) ? 'warn' : 'no');
+/** 만들기에 실패한 뒤의 버튼 글자 */
+export const DRAFT_AGAIN = '다시 만들기';
+
 /** 네 상태 판정. 꺼짐이면 null(준비 틀만). allowed=false면 서버를 부르지 않았으므로 result는 쓰지 않는다. */
 export function draftView(o: { ready: boolean; name: string; allowed: boolean; result: DraftResult | null }): DraftView | null {
   if (!o.ready) return null;
@@ -122,7 +128,7 @@ export function draftView(o: { ready: boolean; name: string; allowed: boolean; r
   const r = o.result;
   if (r?.kind === 'ok' && r.sections?.length) return { ...base, state: 'A', title: fill(PREP.draftTitle), sections: r.sections };
   if (r?.kind === 'fallback' && draftNever(r.reason)) return { ...base, state: 'C', note: DRAFT_COPY.draftFailNote };
-  return { ...base, state: 'M', note: DRAFT_MAKE.frameNote };
+  return { ...base, state: 'M' };
 }
 
 /** 준비 화면 맨 위 그래픽 1개 — A 📝 · B 🚫 · 준비 틀 📑. 주소는 core SCREEN_GRAPHIC 한 곳 */

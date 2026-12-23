@@ -8,15 +8,17 @@ export const boardRow = (slug:string): ActionRow => ({
 export const draftHref = (slug: string): string => `/start/draft/?g=${encodeURIComponent(slug)}`;
 
 
-/** 상세 「이 공고로 할 수 있어요」 행 목록 — 팀원(팀 대회 규칙 isTeamContest 그대로) · 초안 쓰기/요건 검토(core draftGate). 화면은 이 목록만 그린다 */
+/** 상세 할 일 묶음의 행 — 팀원 → (팀 대회) 후보 → 캘린더 → 요건 검토(core draftGate에 걸린 공고). 초안은 주 버튼이 맡아 행이 없다 */
 export interface ActionRow { kind: 'board' | 'team' | 'draft' | 'review' | 'ics'; label: string; sub: string; href: string }
 export function actionRows(a: { slug: string; team: boolean; gate: string | null; deadline?: string | null }): ActionRow[] {
-  const out: ActionRow[] = [];
+  const out: ActionRow[] = [boardRow(a.slug)];
   if (a.team) out.push({ kind: 'team', label: '이 공고 후보 보기', sub: '이 공고로 필요한 분야 후보를 봐요', href: teamHref(a.slug) });
   if (a.deadline && /^\d{4}-\d{2}-\d{2}$/.test(a.deadline)) out.push({
     kind:'ics', label:'캘린더에 마감 넣기 · 일정 파일', sub:'마감 3일 전 알림을 포함해요',
     href:'/cal/g/'+encodeURIComponent(a.slug)+'.ics',
   });
-  out.push(a.gate ? { kind: 'review', label: '요건 검토', sub: '원문 자격·제출물·규정을 하나씩 확인해요', href: draftHref(a.slug) } : { kind: 'draft', label: '초안 쓰기·이어 쓰기', sub: '내 아이디어로 항목별 뼈대를 만들고 고쳐 써요', href: draftHref(a.slug) });
+  if (a.gate) out.push({ kind: 'review', label: '요건 검토', sub: '원문 자격·제출물·규정을 하나씩 확인해요', href: draftHref(a.slug) });
   return out;
 }
+/** 이 기기에 쓰던 초안이 있을 때만 맨 앞에 */
+export const resumeRow = (slug: string): ActionRow => ({ kind: 'draft', label: '내 초안 이어 쓰기', sub: '이 기기에 쓰던 초안을 열어요', href: draftHref(slug) });

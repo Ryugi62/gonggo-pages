@@ -32,6 +32,7 @@ export {
   DATE_KEY, moveMonth, deadlineGrid, calendarState, createSearchShelf, EXPLORE_FACETS, FACET_NOTE, facetLabel, FIND_CHIPS, FILTER_CATEGORIES, FILTER_DUES, chipOfListing, sortChipLabel, activeFilterCount, inDueRange,
   findQueryToSearch, findQueryFromSearch, serializeFind, parseFind, FIND_PAGE, FIND_AUTO, FIND_SORT_LINE, findRows,
 } from '@gonggokok/core';
+export { AI_POLISH_LABEL } from '@gonggokok/core';
 export type { FindChip, FindSort, FindDue, FindQuery } from '@gonggokok/core';
 import { FIND_CHIPS as CHIPS, FILTER_CATEGORIES as CATS, FILTER_DUES as DUES, type FindQuery as Query, type FindChip as Chip, type FindDue as Due } from '@gonggokok/core';
 

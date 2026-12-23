@@ -191,6 +191,7 @@ import BackLine from './BackLine.astro';
   .title-forbid { margin: 12px 0 0; font-weight: 700; }   /* B: 상세와 같은 작은 AI 배지(.ai-badge.no — 19회차 r1: 큰 빨간 알약은 눌리는 칩처럼 보였다) */
   .title-forbid[hidden] { display: none; }
   .forbid-line { font-size: 15px; line-height: 1.5; color: var(--no); }   /* 27회차 r1: 금지 줄은 core 문장 한 줄(배지 없음) */
+  .forbid-line.warn { color: var(--warn); }
   .forbid-line[hidden] { display: none; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
@@ -268,7 +269,7 @@ import BackLine from './BackLine.astro';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
+  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
@@ -442,28 +443,33 @@ import BackLine from './BackLine.astro';
       draftText = draftCopyText(row.name, v.sections);
       return;
     }
-    $<HTMLImageElement>('body-hero').src = heroOf(v.state);
+    const tone = v.state === 'B' ? banToneOf(row.kit?.aiBanQuote) : null;
+    $<HTMLImageElement>('body-hero').src = heroOf(tone === 'warn' ? 'C' : v.state);   // 다듬기만 되는 공고는 금지 그림이 아니다
     paintTitle($('title'), shown.name, status, shown.full);
     const line = (id: string, text: string | null) => { $(id).textContent = text ?? ''; $(id).hidden = !text; };
-    line('title-note', v.note); line('title-forbid', v.forbiddenLine); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);
+    line('title-note', v.note); line('title-forbid', tone ? banLineOf(row.kit?.aiBanQuote) : null); $('title-forbid').classList.toggle('warn', tone === 'warn'); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);
     if (!showAiCopy(v)) document.getElementById('copy-ai')?.remove();   // AI 금지(B)엔 AI 점검 버튼이 없다
     const can = v.state === 'M';
-    $('draft-make').hidden = !can;
-    $('bar-acts').classList.toggle('one', !can); $('copy-md').className = can ? 'copy-md' : 'cta';   // 초안을 만들 수 있으면 틀 복사는 보조 버튼
+    showMake(can);
     $('nogw').textContent = can ? DRAFT_MAKE.note : FRAME_BAR_NOTE;
   }
+
+  /** 초안을 만들 수 있으면 틀 복사는 보조 버튼, 없으면 틀 복사하기 하나 */
+  function showMake(can: boolean) { $('draft-make').hidden = !can; $('bar-acts').classList.toggle('one', !can); $('copy-md').className = can ? 'copy-md' : 'cta'; }
+  /** 오늘은 더 눌러도 소용없다 — 흐린 버튼을 남기지 않는다 */
+  const stopMaking = () => showMake(false);
 
   /** 초안 만들기 — 누른 사람에게만. 만드는 동안에도 준비 틀은 그대로 읽을 수 있다 */
   async function make(row: Row) {
     const b = $<HTMLButtonElement>('draft-make');
     if (b.disabled) return;
-    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('title-note').hidden = true; $('nogw').textContent = DRAFT_MAKE.busyNote;
+    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('nogw').textContent = DRAFT_MAKE.busyNote;
     const r = await makeDraft(slug, deviceId(localStorage), net);
-    b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = DRAFT_MAKE.cta;
+    b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = r.kind === 'ok' ? DRAFT_MAKE.cta : DRAFT_AGAIN;
     const v = draftView({ ready: true, name: row.name, allowed: true, result: r })!;
     paint(v, row);
     if (v.state === 'A') { window.scrollTo(0, 0); $('draft-title').setAttribute('tabindex', '-1'); $('draft-title').focus({ preventScroll: true }); return; }
-    if (v.state === 'M' && r.kind === 'fallback') { $('nogw').textContent = draftStopLine(r.reason); if (draftDone(r.reason)) { b.disabled = true; $('title-note').hidden = true; } }
+    if (v.state === 'M' && r.kind === 'fallback') { $('nogw').textContent = draftStopLine(r.reason); if (draftDone(r.reason)) stopMaking(); }
   }
 
   async function load() {

@@ -52,7 +52,7 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
   it('마감 상세: 하단 고정 버튼 「지금 낼 수 있는 공고 보기」, 캘린더·3일 전 알림·원문 CTA 없음', () => {
     for (const s of pick(closed, 40)) {
       const h = html(s);
-      const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400);
+      const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 1000);
       expect(bar, s).toMatch(/접수 중인 (공모전|해커톤|지원사업|장학|대외활동) [\d,]+건 보기/); // 12/15 3차 검수: 도착지(분류 목록) 그대로 말한다
       expect(bar, s).toMatch(/href="\/(c\/[^"]*\/)?"/);
       expect(bar, s).not.toContain('원문 공고 보기');
@@ -74,7 +74,7 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
   it('열린 상세: 주 버튼은 ctaFor(화면과 같은 글자), 원문은 글자 링크, 비슷한 공고는 열린 것만', () => {
     for (const s of pick(open, 40)) {
       const h = html(s);
-      const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 400);
+      const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 1000);
       // 화면과 같은 함수 ctaFor — AI 사용 규정(원문 AI 금지 반영 applyAiBan 뒤 값)에 따라 「초안 만들기」/「준비 시작하기」 중 하나
       expect(['ALLOWED', 'UNSTATED', 'FORBIDDEN'].map((a) => ctaFor(a as never, DRAFT_ON)).some((t) => bar.includes(t)), s).toBe(true);
       expect(h, s).toContain('공고 원문 보기');
@@ -117,13 +117,13 @@ describe('막힘 ② 상세 정리 — 중복 제거·회색 상자·행', () =>
       expect([...i].sort((a, b) => a - b), s).toEqual(i);
     }
   });
-  it('캘린더 두 링크는 읽는 법 화면 맨 아래 묶음(SPEC §32), 열린 공고에만 — 상세엔 없다', () => {
+  it('캘린더 두 링크는 읽는 법 화면 맨 아래 묶음(SPEC §32), 열린 공고에만 — 상세엔 할 일 묶음에 일정 파일 하나', () => {
     const s = open.find((x) => existsSync(`dist/g/${x}/read/index.html`) && readFileSync(`dist/g/${x}/read/index.html`, 'utf8').includes('/cal/g/'))!;
     expect(s).toBeTruthy();
     const h = body(readFileSync(`dist/g/${s}/read/index.html`, 'utf8'));
     expect(h.indexOf('/cal/g/')).toBeGreaterThan(h.indexOf('id="more-h"'));
     expect(h).toContain('id="cal-note"');
-    expect(html(s)).not.toContain('/cal/g/');
+    expect(html(s).match(/href="\/cal\/g\//g)).toHaveLength(1);
   });
   it('설명 열기(조항 판독)는 셰브런 행', () => {
     // 조항 칸이 있는 공고에만 접이식이 그려진다 — 정렬상 첫 공고가 조항 없는 글이어도(12/07 데이터) 접이식이 있는 열린 공고 5건을 전부 센다

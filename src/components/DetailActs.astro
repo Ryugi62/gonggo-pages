@@ -1,0 +1,42 @@
+---
+// 상세의 할 일 묶음 — 저장·주 버튼(폰은 하단 고정 바, PC는 오른쪽 상자 맨 위)과 그 밑 할 일 줄. 저장과 주 버튼은 이 한 곳에만 있다.
+// 폰과 PC는 CSS로만 자리가 갈린다(폰 = Layout .cta-bar, PC = public/wide.css). 서버가 다 그리고, 스크립트는 저장 상태·쓰던 초안·초안 유무만 바꾼다.
+import { DETAIL_COPY } from '../application/detailFit.ts';
+import type { ActionRow } from '../application/listingActions.ts';
+interface Props { slug: string; closed: boolean; cta: { href: string; label: string; note?: string; attrs?: Record<string, string> }; rows: ActionRow[]; readHref: string | null }
+const { slug, closed, cta, rows, readHref } = Astro.props;
+---
+<section class="acts" aria-label="할 일">
+  <div class="cta-bar">
+    <div class="cta-row">
+      {!closed && <button type="button" class="save" id="save-btn" aria-label={DETAIL_COPY.save} aria-pressed="false" data-slug={slug} data-open><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></button>}
+      <a class="cta" href={cta.href} {...(cta.attrs ?? {})}>{cta.label}</a>
+    </div>
+    {!closed && <p class="cta-below" id="cta-note" hidden={!cta.note}>{cta.note}</p>}
+  </div>
+  {!closed && (
+  <div data-open>
+    <h2 id="acts-h">이 공고로 할 수 있어요</h2>
+    <div class="rows" id="acts-rows">
+      {rows.map((r) => <a class="row" data-act={r.kind} data-board-row={r.kind === 'board' ? '' : undefined} href={r.href} download={r.kind === 'ics' ? `${slug}.ics` : undefined}><span class="rt"><b>{r.label}</b><span>{r.sub}</span></span></a>)}
+      {readHref && <a class="row" href={readHref}><span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>대회가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span></a>}
+    </div>
+  </div>
+  )}
+</section>
+
+<style is:global>
+  .cta-row { display: flex; gap: 8px; max-width: 680px; margin: 0 auto; }
+  .cta-row .cta { flex: 1; max-width: none; margin: 0; }
+  .acts .cta-bar { z-index: 10; }
+  .save { flex: none; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--sub); cursor: pointer; transition: background-color .15s ease, color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+  .save[aria-pressed="true"] { border-color: transparent; background: var(--brand-weak); color: var(--brand-text); }
+  .save[aria-pressed="true"] path { fill: currentColor; }
+  .save:active { transform: scale(0.98); }
+  .save[hidden] { display: none; }
+  @media (hover: hover) { .save:hover { background: var(--card); } .save[aria-pressed="true"]:hover { background: var(--brand-weak); filter: brightness(0.96); } }
+  .acts { margin-top: 32px; }
+  @media (max-width: 899px) { .acts .rows { margin-top: 0; } }   /* PC는 wide.css가 버튼과 첫 줄 사이 16을 준다 */
+  .acts .row::after { content: ''; flex: none; width: 20px; height: 20px; background: var(--muted); -webkit-mask: var(--chev) center/20px no-repeat; mask: var(--chev) center/20px no-repeat; --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); transition: transform .15s ease; }
+  @media (hover: hover) { .acts .row:hover::after { transform: translateX(4px); } }
+</style>

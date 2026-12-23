@@ -8,8 +8,11 @@ import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, HOME_SHELF_COPY } from '@gonggoko
 import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE, findRows, sortChipLabel } from '../application/findFlow.ts';
 import { index, listings, categories, tags, today as buildToday } from '../adapters/site/data.ts';
 import BackLine from './BackLine.astro';
+import { aiPolishOnly } from '@gonggokok/core';
+import { kitOf } from '../adapters/site/data.ts';
 
 const FIND = SCREEN_COPY.find;
+const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).map((l) => l.slug).join(' ');   // 다듬기만 되는 공고 — 줄에서도 「금지」라 하지 않는다
 // §64 home = 첫 화면이 곧 이 탐색기(뒤로 줄 없음·제목은 core exploreTitle). /find/는 그대로 같은 화면(옛 링크·필터 되감기)
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
@@ -17,7 +20,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
 ---
 {!home && <BackLine fallback="/" />}
 <h1 style="margin-top:0">{home ? HOME_SHELF_COPY.exploreTitle : FIND.title}</h1>
-<div class="find-search">
+<div class="find-search" id="find-search" data-polish={polish}>
   <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={home ? HOME_SHELF_COPY.search : FIND.search} aria-label={home ? HOME_SHELF_COPY.search : FIND.search} />
   <a class="flt-btn find-flt" id="flt" href="/find/filter/" aria-label="필터"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>필터<span class="flt-badge" id="flt-badge" hidden>0</span></a>
 </div>
@@ -127,6 +130,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   #list-wrap .save-row .row { min-height:94px; }
   #list-wrap .row .rt span[data-find-ai] { display:inline; font-weight:600; margin:0; color:var(--brand-text); }
   #list-wrap .row .rt span[data-find-ai=red] { color:var(--no); }
+  #list-wrap .row .rt span[data-find-ai=orange] { color:var(--warn); }
   .save-row { position:relative; }
   .save-row [data-mark] { position:absolute; top:50%; right:5px; width:48px; height:44px; padding:0; border:0; display:grid; place-items:center; background:transparent; color:var(--muted); cursor:pointer; border-radius:12px; }
   .save-row [data-mark][aria-pressed=true] { color:var(--brand-text); }
@@ -148,7 +152,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   import { boardRow, draftHref } from '../application/listingActions.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, listingPreview, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { AI_POLISH_LABEL, DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { compareLine } from '../application/homeShelf.ts';
@@ -307,6 +311,7 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
   const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; };
   window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); restore(); fromUrl(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
 
+  const polish = new Set(($('find-search').dataset.polish ?? '').split(' '));
   function rowOf(l: Visible): HTMLLIElement {
     const li = document.createElement('li');
     const a = document.createElement('a'); a.className = 'row'; a.href = `/g/${l.slug}/`;
@@ -320,8 +325,9 @@ const first = findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, bu
     if (cond && 'constraints' in l && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; m.append(f); }   // 같은 줄 끝에 붙여 행 높이가 안 바뀐다
     if(l.aiUse==='FORBIDDEN' || l.aiUse==='ALLOWED'){
       const ai=document.createElement('span');
-      ai.dataset.findAi=l.aiUse==='FORBIDDEN'?'red':'green';
-      ai.textContent=l.aiUse==='FORBIDDEN'?' · AI 사용 금지':' · AI 사용 가능';m.append(ai);
+      const only=polish.has(l.slug);
+      ai.dataset.findAi=only?'orange':l.aiUse==='FORBIDDEN'?'red':'green';
+      ai.textContent=only?` · ${AI_POLISH_LABEL}`:l.aiUse==='FORBIDDEN'?' · AI 사용 금지':' · AI 사용 가능';m.append(ai);
     }
     rt.append(b, m);
     const cl = compareLine({ organizer: l.organizer, target: targets.get(l.slug) ?? ('target' in l && l.target ? l.target.split(' · ') : []) });   // §64 둘째 줄 비교: 주최 · 대상

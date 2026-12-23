@@ -61,7 +61,7 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
       const s = src(p);
       expect(s, p).toMatch(/ctaLabelFor(?:Card)?\(/);   // 19회차 r1: 맞는 대회는 초안 유무를 더한 ctaLabelForCard(안에서 ctaLabelFor를 부른다)
     }
-    expect(src('src/layouts/Layout.astro')).toContain('cta-note');   // 상세의 아래 한 줄 자리(DetailFit이 채운다)
+    expect(src('src/components/DetailActs.astro')).toContain('cta-note');   // 상세의 아래 한 줄 자리(DetailFit이 채운다)
   });
 });
 

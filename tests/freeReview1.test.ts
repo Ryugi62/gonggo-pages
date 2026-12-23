@@ -13,7 +13,6 @@ describe('무료판 1차 검수', () => {
   });
   it('빈 아이디어로는 만들기를 시작하지 않는다', () => { expect(editor).toContain('아이디어를 한 줄만 적어 주세요'); });
   it('다 만들면 초안 자리로 내려 준다', () => { expect(editor).toContain('scrollIntoView'); });
-  it('만드는 중에는 「아래 버튼을 누르면」을 숨긴다', () => { expect(frame).toMatch(/busyCta; \$\('title-note'\)\.hidden = true/); });
   it('이미 있는 초안은 「초안 보기」', () => {
     const ok = { kind: 'ok' as const, preview: { heading: 'a', text: 'b', truncated: false }, headings: ['a'] };
     expect(ctaLabelFor('UNSTATED', ok)).toBe(DRAFT_SEE);

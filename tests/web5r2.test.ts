@@ -81,8 +81,8 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
   });
   it('보조 = 저장 + detail.source, 주 버튼은 하단 1개(detail.cta = picksCta)', () => {
     expect(detailFit).toContain('DETAIL_COPY.source');
-    expect(detailFit).toContain('id="save-btn"');
-    expect(detail).toContain('ctaFor(l.aiUse, DRAFT_ON)');
+    expect(src('src/components/DetailActs.astro')).toContain('id="save-btn"');
+    expect(detail).toContain("ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)");
   });
   it('맞는 대회 카드에 상세로 가는 셰브론 1개', () => {
     expect((picks.match(/class="go"/g) ?? []).length).toBe(1);

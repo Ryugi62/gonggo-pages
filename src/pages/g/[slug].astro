@@ -63,7 +63,11 @@ const catSlug = categorySlug(l.category);
 const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug && isOpen(x, today, nowHM)).length; // §61 마감 카드 「접수 중인 N건」 — 빌드 값
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 // 주 버튼 = core picksCta() 하나(준비 틀 화면으로). 원문은 글자 링크(detail.source)로 내렸다. 마감된 공고는 지금 낼 수 있는 공고로.
-const cta = closed ? { href: openCat, label: `접수 중인 ${l.category} ${openInCategory.toLocaleString('ko-KR')}건 보기` } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(l.aiUse, DRAFT_ON), below: DRAFT_ON && l.aiUse !== 'FORBIDDEN' ? DRAFT_MAKE.note : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
+const kit = kitOf(l.slug);
+const full = attachKit([toCoreListing(l, prepOf(l.slug) as never)], { [l.slug]: kit })[0]!;
+const gate = closed ? null : draftGate(full, buildPrepFrame(full, today));   // 서버 초안 관문과 같은 판정 — 만들 수 없는 공고는 처음부터 「준비 시작하기」
+const canMake = DRAFT_ON && !gate;
+const cta = closed ? { href: openCat, label: `접수 중인 ${l.category} ${openInCategory.toLocaleString('ko-KR')}건 보기` } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON), note: canMake ? DRAFT_MAKE.note : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };
 const shownName = titleNameFull(l.name);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull) — 원문 이름은 보조 한 줄
 const path = `/g/${l.slug}/`;
 const site = Astro.site!.href.replace(/\/$/, '');
@@ -82,10 +86,13 @@ const jsonLd = [
   },
   ...(faq.length ? [faqJsonLd(faq)] : []),
 ];
-import { ctaFor, AI_LABEL, titleNameFull } from '@gonggokok/core';
-import { DRAFT_ON, DRAFT_MAKE } from '../../application/draftFlow.ts';
+import { ctaFor, aiBanLabel, titleNameFull, draftGate, buildPrepFrame } from '@gonggokok/core';
+import { DRAFT_ON, DRAFT_MAKE, banToneOf } from '../../application/draftFlow.ts';
 import { detailGraphicOf } from '../../application/emptyGraphics.ts';
 import DetailFit from '../../components/DetailFit.astro';
+import DetailActs from '../../components/DetailActs.astro';
+import { actionRows } from '../../application/listingActions.ts';
+import { attachKit } from '../../application/frameBoard.ts';
 import BackLine from '../../components/BackLine.astro';
 import { toCoreListing } from '../../application/startFlow.ts';
 import { fitView, infoRows, subtitleOf, ELIG_FALLBACK, ELIG_BELOW } from '../../application/detailFit.ts';
@@ -106,14 +113,16 @@ const whoHeadAt = bodyWho;
 const whoHref = closed ? undefined : elig ? '#who' : whoHeadAt ? '#who-body' : undefined;   // 12/23 채점: 자격 답이 세 화면 아래인데 누를 수 없던 것
 const infoShown = rows.map((r) => (r.value === ELIG_FALLBACK && whoBelow ? { ...r, value: ELIG_BELOW } : r));   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
+const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer : null;   // 제목에 이미 있으면 되풀이하지 않는다
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={cta} googleNoindex={!googleIndexable} toTop={body.lead.length > 0}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta googleNoindex={!googleIndexable} toTop={body.lead.length > 0}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
   <h1>{shownName}</h1>
   {subtitle && <p class="d-orig small">{subtitle}</p>}
 
-  {l.aiUse === 'FORBIDDEN' && <p class="ai-badge no">{AI_LABEL.FORBIDDEN}</p>}
+  {organizer && <p class="d-org">{organizer}</p>}
+  {l.aiUse === 'FORBIDDEN' && <p class={`ai-badge ${banToneOf(kit?.aiBanQuote)}`}>{aiBanLabel(kit?.aiBanQuote)}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
   <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
@@ -189,26 +198,12 @@ const team = !closed && isTeamContest(l);
   )}
 
 
-
-  {team && (
-    <section class="rows" aria-label="팀원">
-      <a class="row" href="/team/"><span class="rt"><b>팀원 찾기</b><span>필요한 분야를 고르면 후보를 보여 드려요</span></span><Chevron /></a>
-    </section>
-  )}
+  <DetailActs slug={l.slug} closed={closed} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate, deadline: l.deadline })} readHref={readCard ? `/g/${l.slug}/read/` : null} />
 
   {!closed && related.length > 0 && (
     <section aria-labelledby="rel-h">
       <h2 id="rel-h">비슷한 대회</h2>
       <RelatedRows items={related} group="rel" />
-    </section>
-  )}
-
-  {readCard && !closed && (
-    <section class="rows door" aria-label="읽는 법">
-      <a class="row" href={`/g/${l.slug}/read/`}>
-        <span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>대회가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span>
-        <Chevron />
-      </a>
     </section>
   )}
 

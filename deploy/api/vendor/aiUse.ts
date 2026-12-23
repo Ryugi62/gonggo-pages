@@ -66,9 +66,26 @@ const SOME_ALLOWED = /AI[^\n.]{0,40}(?:보조|부분)[^\n.]{0,12}(?:활용|사�
 /** 「표절/대리 작성/인공지능에 의한 작성」처럼 부정행위 목록에 든 AI 작성 — 벌칙 낱말이 다음 줄에 있어도 금지다 */
 const AI_IN_CHEATING = /(?:표절|대리)[^\n.]{0,20}(?:AI|인공지능)에\s*의한\s*작성/;
 
+/** 「must not use …, AI tools, …」 — 쓰지 말라는 목록에 든 AI(12/23) */
+const NOT_USE_LIST = /(?:must|may|can|should|do)\s*not\s+use\b[^\n.]{0,60}(?<![A-Za-z])AI(?![a-z])/i;
+/** AI 작품을 받는 부문이 따로 있는 대회 — 「일반 부문에 출품할 수 없다」는 부문을 가르는 말이다(12/23) */
+const AI_TRACK = /AI(?:\s*(?:생성|활용|창작))?\s*(?:이미지|영상|사진|그림|음악|콘텐츠)?\s*부문/;
+const OTHER_TRACK_ONLY = /부문(?:에|에는|에서는?|으로)\s*(?:출품|제출|응모|접수)/;
+/** 다듬기는 되고 대신 쓰기는 안 되는 공고 — 허용과 금지가 두 문장으로 나뉘어 있다 */
+const POLISH_OK = /(?:맞춤법|다듬기|윤문)[^\n.]{0,40}AI[^\n.]{0,20}(?:허용|가능)[^\n]{0,120}?대필[^\n.]{0,20}(?:금지|불가|안\s*[되돼])/;
+
+/** 금지 근거가 「다듬기만 된다」는 말인가 — 초안은 똑같이 막고, 표시만 금지와 다르게 한다 */
+export const aiPolishOnly = (q: string | null | undefined): boolean =>
+  !!q && !/전면/.test(q) && /맞춤법|다듬기|윤문/.test(q) && /허용|보조/.test(q) && /대필|본문/.test(q);
+export const AI_POLISH_LABEL = 'AI는 다듬기만 돼요';
+/** 준비 화면 제목 아래 한 줄 */
+export const AI_POLISH_LINE = '이 대회는 AI로 문장 다듬기만 할 수 있어요';
+/** 금지 공고의 표시 글자 — 다듬기만 되면 그렇게 말한다 */
+export const aiBanLabel = (q: string | null | undefined): string => (aiPolishOnly(q) ? AI_POLISH_LABEL : AI_LABEL.FORBIDDEN);
+
 /** 한 문장(또는 긴 문단의 창)이 전면 금지인가 — 「AI … 금지」 꼴: AI 낱말이 금지 낱말 앞 NEAR 안(뒤에 오는 AI는 20자 안만: 「분석 불가 … AI를 활용한 영상 제작」 오판 방지) */
 function isBan(s: string): boolean {
-  if (AI_IN_CHEATING.test(s)) return true;
+  if (AI_IN_CHEATING.test(s) || NOT_USE_LIST.test(s)) return true;
   if (PARTIAL_MARK.test(s)) return false;
   // 심사에서 빠지는 별도 참여 행사는 출품작 금지 조항이 아니다.
   // 해당 표현만 지워 같은 문장에 따로 적힌 사용 금지는 계속 판독한다.
@@ -84,11 +101,14 @@ const clip = (s: string): string => (s.length > 200 ? `${s.slice(0, 199)}…` : 
 /** 원문 글자 → AI 전면 금지 문장 하나(원문 그대로, ≤200자). 없으면 null — 지어내지 않는다. 줄바꿈·글머리표도 문장 경계다.
  *  마침표 없이 이어지는 긴 문단(본문 추출이 줄바꿈을 지운 규칙 목록)은 금지 낱말마다 앞 140자·뒤 60자 창으로 읽는다. */
 export function aiBanQuote(text: string): string | null {
+  const polish = text.match(POLISH_OK);
+  if (polish) return clip(polish[0]);
   if (SOME_ALLOWED.test(text)) return null;
+  const tracked = AI_TRACK.test(text);
   const sentences = text.split(/\n+|\s[•●▶■◆]\s|(?<=[.。!?\]])\s+/);
   for (const raw of sentences) {
     const s = raw.replace(/\s+/g, ' ').trim();
-    if (!s) continue;
+    if (!s || (tracked && OTHER_TRACK_ONLY.test(s))) continue;
     if (s.length <= 300) { if (isBan(s)) return clip(s); continue; }
     for (const v of s.matchAll(new RegExp(BAN_VERB.source, 'gi'))) {
       const at = v.index ?? 0;

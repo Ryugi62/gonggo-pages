@@ -36,6 +36,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   <div id="sections"></div>
   <p class="small" id="no-ghost">{EDITOR_NOTE}</p>
   <div class="cta-bar" id="copy-bar" hidden><button type="button" class="cta" id="copy-all">전체 복사하기</button></div>
+  <div class="cta-bar" id="frame-bar" hidden><a class="cta" id="to-frame" href="/start/picks/">준비 틀 보기</a></div>
 </section>
 
 <style is:global>
@@ -66,7 +67,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
 .d-basis ol { list-style: decimal; padding: 0 0 12px 22px; margin: 0; }
 .d-basis [data-delivery]:not(:empty) { border-top: 1px solid rgba(120,135,155,.23); padding: 10px 0 13px; }
 
-  #copy-all, #failed-go, #gen.cta { width:100%; max-width:none; min-height:56px; border:0; border-radius:16px; }
+  #copy-all, #failed-go, #to-frame, #gen.cta { width:100%; max-width:none; min-height:56px; border:0; border-radius:16px; }
   #saved-at:not(:empty) { font-size:14px; margin:12px 0; color:var(--sub); }
   #loading .sk { height: 56px; margin-top: 16px; border-radius: 12px; background: var(--card); animation: sk 1.2s ease-in-out infinite; }
   @keyframes sk { 50% { opacity: .5; } }
@@ -74,7 +75,12 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   #idea, .d-sec textarea { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; }
   .d-meta { margin: 4px 0 12px; font-size: 13px; color: var(--muted); }
   .d-meta .err { color: var(--danger, #f04452); }
-  #gen-msg { scroll-margin-top: 72px; margin-top: 8px; font-size: 14px; }
+  #gen[hidden], #frame-bar[hidden] { display: none; }
+  #gen:disabled { opacity: .55; cursor: default; transform: none; }
+  #gen[aria-busy]::before { content: ''; width: 16px; height: 16px; margin-right: 8px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: gen-spin .8s linear infinite; }
+  @keyframes gen-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #gen[aria-busy]::before { animation-duration: 3s; } }
+  #gen-msg { scroll-margin-top: 16px; margin-top: 8px; font-size: 14px; }
   .d-sec { margin-top: 24px; }
   .d-sec h3 { margin: 0; font-size: 17px; }
   .d-sec textarea { min-height: 160px; }
@@ -85,14 +91,14 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   .rv-list b { display: block; font-size: 15px; }
   .rv-list q { display: block; margin-top: 4px; font-size: 14px; color: var(--sub); quotes: none; }
   #no-ghost { margin-top: 24px; color: var(--muted); }
-  body:has(#copy-bar:not([hidden])), body:has(#failed:not([hidden])) { padding-bottom: 116px; }
+  body:has(#copy-bar:not([hidden])), body:has(#frame-bar:not([hidden])), body:has(#failed:not([hidden])) { padding-bottom: 116px; }
   .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand-text); font-size: 15px; font-weight: 600; text-decoration: none; }
 </style>
 
 <script>
   import { draftTopic, draftTools, fullDraft, rejectedDraft, draftRequest, draftSource, draftOutline, rememberDraft, editorListing, draftKey, docSectionsText, draftIdeaProblem, reviewChecklist, draftDocOf, parseDraftDoc, draftGate, type DraftDoc } from '../application/draftEditor.ts';
   import { toCoreListing, buildPrepFrame, kstToday } from '../application/startFlow.ts';
-  import { DRAFT_API, deviceId, draftStopLine } from '../application/draftFlow.ts';
+  import { DRAFT_API, DRAFT_AGAIN, DRAFT_MAKE, banLineOf, deviceId, draftDone, draftStopLine } from '../application/draftFlow.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -153,7 +159,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
 
   let current: ReturnType<typeof toCoreListing> | undefined;
   function reviewReason(reason: string | null) {
-    if (reason === 'ai_forbidden') return '이 공고는 AI 사용을 금지해요. 원문과 제출 요건을 확인해 주세요.';
+    if (reason === 'ai_forbidden') return `${banLineOf(current?.kit?.aiBanQuote)}. 원문과 제출 요건을 확인해 주세요.`;
     if (reason === 'not_writing') return '지원 자격과 제출 서류를 확인하는 공고예요. 원문과 하나씩 대조해 보세요.';
     return '평가 항목을 확인할 수 없어 요건만 표시해요.';
   }
@@ -166,23 +172,25 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
     if (doc?.sections.length && !confirm('지금 고쳐 쓴 초안을 새 초안으로 바꿀까요?')) return;
     const version = revision;
     const previous = read(draftKey(slug));
-    const b = $<HTMLButtonElement>('gen'); b.disabled = true; $('gen-msg').textContent = '초안을 만드는 중이에요…';
+    const b = $<HTMLButtonElement>('gen'); const label = b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('gen-msg').textContent = DRAFT_MAKE.busyNote;
+    const fail = (line: string) => { $('gen-msg').textContent = line; b.textContent = DRAFT_AGAIN; };
     try {
       const { status, json } = await draftRequest(DRAFT_API, { slug, idea, full: true, make: true, who: deviceId(localStorage) });
       const j = json as { ok?: boolean; reason?: string; error?: { message?: string } };
       if (j?.ok && current) {
         if (version!==revision || previous!==read(draftKey(slug))) {
-          $('gen-msg').textContent = '작성 중에 내용이 바뀌어 새 초안을 적용하지 않았어요. 수정한 내용을 확인해 주세요';
+          $('gen-msg').textContent = '작성 중에 내용이 바뀌어 새 초안을 적용하지 않았어요. 수정한 내용을 확인해 주세요'; b.textContent = label;
           return;
         }
         const sections = fullDraft(status, json, slug, buildPrepFrame(current, today));
-        if (!sections) { $('gen-msg').textContent = rejectedDraft; return; }
+        if (!sections) { fail(rejectedDraft); return; }
         doc = draftDocOf(slug, idea, sections, new Date().toISOString()); save(); paintSections(); $('gen-msg').textContent = '초안을 만들었어요. [내 경험] 자리를 본인 이야기로 바꿔 써요';
         $('gen-msg').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
       else if (j.reason === 'ai_forbidden' || j.reason === 'no_criteria' || j.reason === 'not_writing') { if(current) paintReview(current, reviewReason(j.reason)); }
-      else $('gen-msg').textContent = j.error?.message ?? REASON[j.reason ?? ''] ?? draftStopLine(j.reason ?? '');
-    } catch (err) { $('gen-msg').textContent = err instanceof Error && err.name === 'TimeoutError' ? '초안이 늦어지고 있어요. 다시 시도해 주세요.' : draftStopLine('network'); }
-    finally { b.disabled = false; }
+      else if (draftDone(j.reason ?? '')) { $('gen-msg').textContent = draftStopLine(j.reason!); b.hidden = true; $('frame-bar').hidden = !!doc?.sections.length; }   // 오늘은 더 못 만든다 — 버튼 자리에 까닭만
+      else fail(j.error?.message ?? REASON[j.reason ?? ''] ?? draftStopLine(j.reason ?? ''));
+    } catch (err) { fail(err instanceof Error && err.name === 'TimeoutError' ? '초안이 늦어지고 있어요. 다시 눌러 주세요' : draftStopLine('network')); }
+    finally { b.disabled = false; b.removeAttribute('aria-busy'); }
   }
 
   async function boot() {
@@ -199,7 +207,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
       return;
     }
     current = l;
-    $('d-title').textContent = `${l.name} 초안`;
+    $('d-title').textContent = `${l.name} 초안`; $('to-frame').setAttribute('href', `/start/frame/?g=${encodeURIComponent(slug)}`);
     const frame = buildPrepFrame(l, today);
     const gate = draftGate(l, frame);
     if (gate) { $('d-title').textContent = `${l.name} 요건 검토`; paintReview(l, reviewReason(gate)); return; }

@@ -18,7 +18,7 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
     expect(src('src/pages/index.astro')).toContain('<FindScreen home />');
     expect(src('src/pages/index.astro')).not.toMatch(/homeTitle|DRAFT_ON/);
     expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(aiUse');
-    expect(src('src/pages/g/[slug].astro')).toContain('ctaFor(l.aiUse, DRAFT_ON)');
+    expect(src('src/pages/g/[slug].astro')).toContain("ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)");
   });
   it('내 정보 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)', () => {
     const me = src('src/components/MeScreen.astro');
@@ -96,8 +96,8 @@ describe('5 추천 카드 — 빈 칸 0·묻지 않은 조건 0', () => {
 
 describe('6 상세 — 주 버튼 1 + 보조(저장·원문)', () => {
   const d = src('src/pages/g/[slug].astro');
-  it('심사 4가지 진입 행은 비슷한 공고 아래 한 줄로 남는다', () => {
-    expect(d).toContain('<section class="rows door" aria-label="읽는 법">');
+  it('심사 4가지는 할 일 묶음의 마지막 줄', () => {
+    expect(d).toContain('readHref={readCard ?');
     expect(d).not.toMatch(/toss-door|TossMiniappLink/);
   });
   it('자격 인용은 한 번만(아래 인용이 있으면 위 판정 줄에는 싣지 않는다) · 이모지는 걷는다', () => {

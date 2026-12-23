@@ -70,12 +70,12 @@ describe('AC-132·133 배지 스크립트·여백', () => {
 });
 
 describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
-  it('열린 상세: 제목 → 누가 낼 수 있나요 → 비슷한 공고 → 읽는 법(§45)', () => {
+  it('열린 상세: 제목 → 누가 낼 수 있나요 → 읽는 법(할 일 묶음) → 비슷한 공고', () => {
     for (const l of open.filter((x: any) => x.deadline && x.eligibilityQuote).slice(0, 150)) {
       const h = read(`dist/g/${l.slug}/index.html`);
       // 23회차 r1(a454907): 인용이 칩(자격 행 값)과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 그리지 않고 자격은 정보 행 칩 링크로 남는다 — 인용을 싣는 상세는 아래 순서가 그대로
       const shown = !!shownElig(l);
-      const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), h.indexOf('id="rel-h"'), ...(h.includes('class="rows door"') ? [h.indexOf('class="rows door"')] : [])]; // 읽는 법이 없는 분류(장학)는 행도 없다
+      const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), ...(h.includes('/read/"') ? [h.indexOf('/read/"')] : []), h.indexOf('id="rel-h"')]; // 읽는 법이 없는 분류(장학)는 행도 없다
       expect(i.every((v) => v > 0), l.slug).toBe(true);
       expect([...i].sort((a, b) => a - b), l.slug).toEqual(i);
       if (shown) expect(h, l.slug).toContain('id="elig-q"'); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김

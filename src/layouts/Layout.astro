@@ -4,9 +4,9 @@ import { SITE_NAME, REPO_URL, IS_AWS } from '../infrastructure/config.ts';
 import { generatedAt } from '../adapters/site/data.ts';
 import LegalFooter from '../components/LegalFooter.astro';
 import { DAY_SCRIPT } from '../infrastructure/dayScript.ts';
-import { cssVariables, HEADER_ICON } from '@gonggokok/core';
+import { cssVariables, WEB_DARK_VARS, HEADER_ICON } from '@gonggokok/core';
 // §55 G4: 색·라운드·모션 변수는 core designTokens 한 곳(앱 문과 같은 값, 글자 대비 4.5:1 시험) — 여기서 손으로 쓰지 않는다
-const TOKENS = `:root{${cssVariables('light')}color-scheme:light dark;}@media (prefers-color-scheme:dark){:root{${cssVariables('dark')}}}`;
+const TOKENS = `:root{${cssVariables('light')}color-scheme:light dark;}@media (prefers-color-scheme:dark){:root{${cssVariables('dark')}${WEB_DARK_VARS}}}`;
 
 interface Props {
   title: string;
@@ -16,7 +16,7 @@ interface Props {
   noindex?: boolean;
   /** SPEC §53 — 구글에만 noindex(마감 상세, 네이버 색인은 유지) */
   googleNoindex?: boolean;
-  bottomCta?: { href: string; label: string; external?: boolean; note?: string; below?: string; attrs?: Record<string, string | undefined> };
+  bottomCta?: { href: string; label: string; external?: boolean; note?: string; attrs?: Record<string, string | undefined> };
   /** canonical 호스트를 바꿀 때(Pro 4장 = AWS 주소, SPEC §12) */
   origin?: string;
   /** Vercel 분석 스크립트 — AWS 빌드엔 없다(정식 주소는 va → 같은 출처 /intent/ 비콘, SPEC §13 R4) */
@@ -27,6 +27,8 @@ interface Props {
   bare?: boolean;
   /** 세 문 통일 U2 — 첫 화면 머리줄: 오른쪽 「내 정보」 하나(HEADER_ICON), 로고는 링크가 아니다(누를 것 ≤3) */
   headerAction?: { href: string; label: string };
+  /** 하단 고정 바를 본문이 직접 그린다(상세 — PC에서는 오른쪽 상자 안으로) */
+  pageCta?: boolean;
   /** 하단 고정 주 버튼 아래 글자 링크 하나(첫 화면) */
   bottomLink?: { href: string; label: string };
   /** 세 문 공통 결정 A(12/08) — 「맨 위로」는 4화면 넘는 목록(찾기·저장 목록)와 공고 내용이 실려 길어진 열린 상세(§66)에만. 준비·맞는 대회엔 없다 */
@@ -34,7 +36,7 @@ interface Props {
   /** §64 PC(≥1100px)에서 본문 폭을 넓힌다 — 홈 탐색기 2단(목록 + 옆 칸). 다른 화면은 720 그대로 */
   wide?: boolean;
 }
-const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false, wide = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, pageCta = false, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false, wide = false } = Astro.props;
 // 세 문 통일 「빼거나 옮기는 것 1」 — 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(HEADER_ICON, 필터 화면 같은 bare·내 정보 자신 제외). 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐고 /check/ 주소는 그대로 열려 있다.
 const action = headerAction ?? (path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
 const canonical = new URL(path, origin ?? Astro.site).href;
@@ -71,7 +73,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   {/* §64 깨진 외부 그림 숨김 — 표식(data-broken)은 /door.js(doorScript)가 단다. hidden 토글로 다시 풀리지 않게 전역 CSS */}
   <style is:global>img[data-broken]{display:none!important}</style>
 </head>
-<body class={`${bottomCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}${bottomLink ? ' has-link' : ''}`.trim()}>
+<body class={`${bottomCta || pageCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}${bottomLink ? ' has-link' : ''}`.trim()}>
   <header class="top">
     <div class="wrap top-in">
       {path === '/'
@@ -95,7 +97,6 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <div class={`cta-bar${bottomCta.note ? ' has-note' : ''}`}>
       {bottomCta.note && <p class="pc-note small">{bottomCta.note}</p>}
       <a class="cta" href={bottomCta.href} {...(bottomCta.external ? { target: '_blank', rel: 'noopener' } : {})} {...(bottomCta.attrs ?? {})}>{bottomCta.label}</a>
-      {bottomCta.below && <p class="cta-below" id="cta-note" data-notice={bottomCta.below} hidden></p>}
       {bottomLink && <a class="cta-link" href={bottomLink.href}>{bottomLink.label}</a>}
     </div>
   )}
@@ -149,6 +150,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .body-lines h3 { margin: 20px 0 4px; font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--text); }
   .body-lines h2 + h3 { margin-top: 0; }
   .body-lines .body-en { margin: 0 0 12px; }
+  .body-lines p:not(.lb, .body-en, .small) { color: var(--text); font-size: 16px; line-height: 26px; }   /* 공고 내용은 읽는 글 — 보조색이 아니다 */
   .body-lines .lb { color: var(--text); font-weight: 600; }
   .body-src { margin: 12px 0 0; }
   .body-more { margin-top: 12px; padding-top: 4px; }
@@ -172,6 +174,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .badge { display: inline-block; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; font-weight: 700; margin: 0; }   /* 상세 자격 배지(.fit-badge)와 한 꼴 — 테두리 없음, 색으로만 구분 */
   .ai-badge { display: inline-block; margin: 12px 0 0; padding: 0 8px; border-radius: 6px; font-size: 13px; line-height: 24px; font-weight: 700; }   /* 16회차 r1: 상세 AI 배지 = TDS Badge 작은 꼴(높이 24, 테두리 없음, 눌리는 것처럼 안 보이게) */
   .ai-badge.no { background: var(--no-bg); color: var(--no); }
+  .ai-badge.warn { background: var(--warn-bg); color: var(--warn); }
   .ai-badge.ok { background: var(--ok-bg); color: var(--ok); }
   .badge.no { background: var(--no-bg); color: var(--no); }
   .fit-badge.no { font-size: 13px; padding: 4px 8px; border-radius: 8px; background: var(--card); color: var(--sub); }   /* 8차 검수: 끝난 상태는 회색(빨강은 오늘 마감 D-day 전용) */   /* 7차 검수 r3: 「마감됐어요」는 상태 표시 — 버튼처럼 크지 않게 */

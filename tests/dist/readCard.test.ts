@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { buildDay } from '../../src/infrastructure/config.ts';
+import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
+import { isOpen } from '../../src/domain/freshness.ts';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 
 // SPEC §29·§30 — 빌드 산출물: 상세엔 읽는 법 한 줄 진입, 4칸은 /g/<slug>/read/ 별도 화면
@@ -17,7 +18,7 @@ describe('AC-99 상세 = 읽는 법 한 줄 진입, 4칸은 /read/', () => {
       const h = page(l.slug);
       expect((h.match(/id="read-card"/g) ?? []).length, l.slug).toBe(0);
       const n = (h.match(new RegExp(`href="/g/${l.slug}/read/"`, 'g')) ?? []).length;
-      const shut = (l as any).deadline && (l as any).deadline < buildDay(); // 12/15 검수 2차: 마감 상세엔 심사 4가지 진입 행 없음(/read/ 화면은 남김)
+      const shut = !isOpen(l as any, buildDay(), buildTime()); // 12/15 검수 2차: 마감 상세엔 심사 4가지 진입 행 없음(/read/ 화면은 남김)
       expect(n, l.slug).toBe(hasCard(l.category, l.name) && !shut ? 1 : 0);
       expect(existsSync(`dist/g/${l.slug}/read/index.html`), l.slug).toBe(hasCard(l.category, l.name));
     }

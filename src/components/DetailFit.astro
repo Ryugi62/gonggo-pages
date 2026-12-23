@@ -1,5 +1,5 @@
 ---
-// U5 상세 새 꼴(웹 검수5 r1) — 판정 배지 → 정보 행 3줄(마감·자격·상금, ListRow 하나 꼴) → 보조(저장 · 공고 원문 보기). 주 버튼은 하단 고정 1개(detail.cta, 페이지가 맡는다).
+// 상세 첫머리 — (마감 표시) → 정보 줄(마감·자격·상금·원문) → 판정 한 줄. 저장과 주 버튼은 DetailActs가 맡는다.
 // 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
 import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
@@ -8,7 +8,7 @@ const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, dead
 const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: 자격 값이 태그 목록 그대로면 값 안에서 링크로(아래 칩 없음 → 「누구나」 한 번)
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
-  {closed ? <p class="fit-badge no">마감됐어요</p> : <p class="fit-badge unk" id="fit-line">{line}</p>}
+  {closed && <p class="fit-badge no">마감됐어요</p>}
   <ul class="info-rows" aria-label="대회 정보">
     {rows.map((r) => {
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
@@ -16,13 +16,9 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref ? whoHref : null;   // 이 공고의 자격이 아래에 있으면 목록으로 내보내지 않는다(12/23 실조작 검수)
       return <li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv">{dd ? <>{dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span></> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
     })}
+    {!closed && <li class="irow" data-open><span class="il">원문</span><span class="iv"><a class="iv-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li>}
   </ul>
-  {!closed && (
-  <div class="fit-acts">
-    <button type="button" class="save" id="save-btn" aria-pressed="false" data-slug={slug}>{DETAIL_COPY.save}</button>
-    <a class="tl fit-src" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a>
-  </div>
-  )}   {/* 마감이면 저장·원문 줄 자체를 없앤다 — 원문은 아래 「끝난 원문 공고 보기」 행 한 번(12/15 검수, 빈 틈 0) */}
+  {!closed && <p class="fit-badge unk" id="fit-line">{line}</p>}
   <script type="application/json" id="fit-data" set:html={data}></script>
 </section>
 
@@ -38,50 +34,49 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   @media (hover: hover) { .fit-ask:hover { opacity: .8; } }
   .fit-badge.ok { background: var(--ok-bg); color: var(--ok); }
   .fit-badge.no { background: var(--card); color: var(--sub); font-size: 13px; padding: 4px 8px; border-radius: 8px; }   /* 9차 검수 r1: 끝난 상태는 회색 — 이 규칙이 Layout 규칙을 덮던 것 */
-  .info-rows { list-style: none; margin: 16px 0 0; padding: 0; }
-  .irow { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; border-top: 1px solid var(--line); }
-  .irow:first-child { border-top: 0; }
-  .il { flex: none; width: 56px; font-size: 15px; color: var(--muted); }
-  .iv { flex: 1; min-width: 0; font-size: 16px; line-height: 1.5; font-weight: 600; text-align: right; }
+  .info-rows { list-style: none; margin: 0; padding: 0; }
+  .fit-badge.no + .info-rows { margin-top: 12px; }
+  #fit-line { margin-top: 8px; }
+  .d-org { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--sub); }
+  .irow { display: flex; align-items: baseline; gap: 12px; min-height: 44px; }   /* 값은 이름 바로 옆 — 멀리 떨어지면 눈이 줄을 놓친다 */
+  .il { flex: none; width: 56px; font-size: 15px; line-height: 24px; color: var(--muted); }
+  .iv { flex: 1; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 28px; font-weight: 600; }
+  .iv:has(> .iv-jump, > .iv-src) { padding: 0; }
   .iv-tag { color: inherit; text-decoration: none; }
-  .iv-tag:active, .iv-jump:active { opacity: .6; }
-  .irow.to { padding: 4px 0; }
-  .iv-jump { display: inline-block; padding: 12px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 48px) */
+  .iv-tag:active, .iv-jump:active, .iv-src:active { opacity: .6; }
+  .iv-src::after { content: ' ↗\FE0E'; }
+  .iv-jump, .iv-src { display: inline-block; padding: 8px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 44px) */
   #who, #who-body { scroll-margin-top: 16px; }
   #who:focus, #who-body:focus { outline: 2px solid transparent; }   /* 스크립트가 옮긴 초점 — 누르는 것이 아니라 테두리가 안 보이게(고대비 모드에서는 보인다) */
-  .fit-acts { display: flex; align-items: stretch; gap: 8px; margin: 24px 0 0; }   /* 23회차 r1: 표(이름·값 행)와 다른 꼴 — 같은 너비 회색 채움 버튼 둘을 표와 24 떼어 나란히(세 검수 1순위) */
-  .fit-acts > * { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
-  .fit-acts > *:active { transform: scale(0.98); }
-  .fit-src { color: var(--text); }
-  .save[aria-pressed="true"] { background: var(--brand-weak); color: var(--brand-text); }   /* 11회차: 저장·원문은 같은 무게의 글자 도구(주 버튼은 아래 고정 하나) — 저장해야 색이 켜진다 */
-  .save:active { transform: scale(0.98); }
-  @media (hover: hover) { .save:hover { filter: brightness(0.96); } }
 </style>
 
 <script>
-  import { DETAIL_COPY, ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
+  import { ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
-  import { canDraft, ctaLabelFor, loadDraft, markPressed, DRAFT_MAKE, type DraftResult } from '../application/draftFlow.ts';
+  import { canDraft, ctaLabelFor, loadDraft, markPressed, type DraftResult } from '../application/draftFlow.ts';
   import { kstToday } from '../application/startFlow.ts';
 
   // 주 버튼 — 초안을 만들 수 있는 대회면 「초안 만들기」와 하루 횟수 한 줄, 아니면 「준비 시작하기」. 누른 것을 준비 화면에 알려 두 번 누르지 않게 한다
   const notice = document.getElementById('cta-note');
-  const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
+  const line0 = document.getElementById('fit-line');
+  const main = document.querySelector<HTMLAnchorElement>('.cta-bar a.cta');
   try {
     const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
     const toFrame = () => !!main?.getAttribute('href')?.startsWith('/start/frame/');   // 마감되면 dayScript가 주소와 글자를 바꾼다 — 그 뒤엔 건드리지 않는다
     if (l && main && toFrame()) {
       let got: DraftResult | null = null;
+      const makes = !!notice && !notice.hidden;   // 만들 수 있는 공고인지는 서버가 그릴 때 정해 두었다
       const paintCta = () => {
         if (!toFrame()) return;
         main.textContent = ctaLabelFor(l.aiUse, got);
-        if (notice) { notice.hidden = !(canDraft(l.aiUse, got) && got?.kind !== 'ok'); notice.textContent = notice.hidden ? '' : DRAFT_MAKE.note; }
+        if (notice) notice.hidden = !canDraft(l.aiUse, got) || got?.kind === 'ok';
       };
-      paintCta();
-      main.addEventListener('click', () => { if (toFrame() && canDraft(l.aiUse, got)) markPressed(sessionStorage, l.slug); });
-      if (canDraft(l.aiUse, null)) void loadDraft(l.slug, false, (u, init) => fetch(u, init)).then((r) => { got = r; paintCta(); });
+      main.addEventListener('click', () => { if (makes && toFrame() && canDraft(l.aiUse, got)) markPressed(sessionStorage, l.slug); });
+      if (makes) void loadDraft(l.slug, false, (u, init) => fetch(u, init)).then((r) => { got = r; paintCta(); });
     }
+    // 만든 날 뒤에 마감됐으면 저장·원문·할 일 줄을 걷고 버튼 하나만(끝난 원문 줄은 dayScript가 보인다)
+    if (l && main && !toFrame() && document.getElementById('save-btn')) { document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => { el.hidden = true; }); if (notice) notice.hidden = true; if (line0) line0.hidden = true; }
   } catch { /* 자료를 못 읽으면 처음 글자 그대로 */ }
 
   const line = document.getElementById('fit-line');
@@ -111,7 +106,6 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       let on = false;
       try { on = parseSaved(localStorage.getItem(SAVED_KEY)).includes(slug); } catch { on = false; }
       btn.setAttribute('aria-pressed', String(on));
-      btn.textContent = on ? DETAIL_COPY.saved! : DETAIL_COPY.save!;
     };
     paint();
     btn.addEventListener('click', () => {
@@ -121,41 +115,24 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
     window.addEventListener('pageshow', paint);
   }
 
-  // §65 공고를 고른 다음의 부가 기능 「이 공고로 할 수 있어요」 — 정적 HTML 0바이트(상세 ≤40KB, 가장 큰 상세가 이미 한도 30B 앞)라 이미 받는 이 스크립트가 같은 판정으로 그린다.
-  // 팀원 = isTeamContest(기존 팀 대회 규칙) · 초안/요건 검토 = core draftGate. 마감 상세(저장 단추 없음)는 그리지 않는다.
-  import { actionRows, boardRow, teamHref } from '../application/listingActions.ts';
-  import { isTeamContest } from '../application/findFlow.ts';
-  import { draftGate } from '../application/draftEditor.ts';
-  import { buildPrepFrame } from '../application/startFlow.ts';
-  (() => {
+  // 이 기기에 쓰던 초안이 있을 때만 할 일 묶음 맨 앞에 「내 초안 이어 쓰기」
+  import { resumeRow } from '../application/listingActions.ts';
+  import { draftKey, parseDraftDoc } from '../application/draftEditor.ts';
+  const rowsBox = document.getElementById('acts-rows');
+  if (btn && rowsBox && !rowsBox.querySelector('[data-act="review"]')) {
     try {
-      if (!document.getElementById('save-btn')) return;
-      const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
-      if (!l) return;
-      const today = kstToday();
-      const teamRow = document.querySelector<HTMLAnchorElement>('section[aria-label="팀원"] a.row');   // 팀 대회 상세의 정적 「팀원 찾기」 행(바이트 그대로) — 주소만 이 공고로 모집(?g=)
-      if (teamRow) {
-        teamRow.href = teamHref(l.slug);
-        const label=teamRow.querySelector('b');
-        if(label)label.textContent='이 공고 후보 보기';
+      const doc = parseDraftDoc(localStorage.getItem(draftKey(btn.dataset.slug ?? '')));
+      const row = rowsBox.querySelector('a.row');
+      if (row && doc && (doc.sections.length > 0 || doc.idea.trim())) {
+        const r = resumeRow(btn.dataset.slug ?? '');
+        const a = row.cloneNode(true) as HTMLAnchorElement;
+        a.href = r.href; a.dataset.act = r.kind; delete a.dataset.boardRow;
+        a.querySelector('b')!.textContent = r.label; a.querySelector('.rt span')!.textContent = r.sub;
+        rowsBox.prepend(a);
       }
-      const rows = actionRows({ slug: l.slug, deadline:l.deadline, team: !teamRow && isTeamContest(l as never), gate: draftGate(l, buildPrepFrame(l, today)) });
-      const sec = document.createElement('section'); sec.setAttribute('aria-labelledby', 'acts-h'); sec.className = 'acts';
-      const h = document.createElement('h2'); h.id = 'acts-h'; h.textContent = '이 공고로 할 수 있어요';
-      const box = document.createElement('div'); box.className = 'rows';
-      for (const r of [boardRow(l.slug),...rows]) {
-        const a = document.createElement('a'); a.className = 'row'; a.dataset.act = r.kind;
-        a.href = r.href;
-        if(r.kind==='board')a.dataset.boardRow='';
-        if (r.kind==='ics') a.download = l.slug+'.ics';
-        const rt = document.createElement('span'); rt.className = 'rt'; const b = document.createElement('b'); b.textContent = r.label; const sp = document.createElement('span'); sp.textContent = r.sub; rt.append(b, sp);
-        const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('width', '20'); chev.setAttribute('height', '20'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('aria-hidden', 'true'); chev.setAttribute('class', 'chev');
-        const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', 'M9 5l7 7-7 7'); pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', 'currentColor'); pth.setAttribute('stroke-width', '2'); chev.append(pth);
-        a.append(rt, chev); box.append(a);
-      }
-      sec.append(h, box);
-      const anchor = document.querySelector('section[aria-labelledby="rel-h"]') ?? document.querySelector('details.more-door');
-      anchor?.parentNode?.insertBefore(sec, anchor);
-    } catch { /* 부가 기능은 덤 — 상세 본문은 그대로 */ }
-  })();
+    } catch { /* 저장소를 못 읽으면 줄 없이 */ }
+  }
+  // PC 상자가 창보다 길면 따라오지 않는다(아래 줄을 못 누르게 되는 것 방지)
+  const acts = document.querySelector<HTMLElement>('.acts');
+  if (acts) { const fitBox = () => acts.classList.toggle('tall', acts.offsetHeight + 96 > innerHeight); fitBox(); new ResizeObserver(fitBox).observe(acts); addEventListener('resize', fitBox); }
 </script>

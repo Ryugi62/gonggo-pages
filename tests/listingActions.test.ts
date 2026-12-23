@@ -28,12 +28,12 @@ describe('초안 편집기 판정 — 기존 금지·무료 규칙 그대로', (
 });
 
 describe('화면 구조', () => {
-  it('상세 「이 공고로 할 수 있어요」 = DetailFit 스크립트가 actionRows로 그린다 — 정적 HTML 0바이트(상세 ≤40KB, 가장 큰 상세가 이미 40,930B)', () => {
+  it('상세 「이 공고로 할 수 있어요」 = 서버가 actionRows로 그리고, 스크립트는 쓰던 초안 줄만 더한다', () => {
     const d = readFileSync('src/pages/g/[slug].astro', 'utf8');
     const fit = readFileSync('src/components/DetailFit.astro', 'utf8');
     expect(d).not.toContain('ListingActions');
-    expect(fit).toContain('actionRows(');
-    expect(fit).toContain("'acts-h'");
+    expect(d).toContain('actionRows('); expect(fit).toContain('resumeRow(');
+    expect(readFileSync('src/components/DetailActs.astro', 'utf8')).toContain('id="acts-h"');
   });
   it('초안 편집기 화면이 있다(색인 제외), 아이디어·생성·편집·자동 저장·복사·요건 검토 꼴', () => {
     expect(existsSync('src/pages/start/draft/index.astro')).toBe(true);
@@ -56,19 +56,19 @@ describe('준비 틀 → 편집기 길(잠김에서 온 사람 막다른 길 0)'
 });
 
 describe('행 목록(actionRows) — 판정은 기존 규칙 그대로', () => {
-  it('팀 대회(TEAM 조항)만 팀원 행, 초안 금지면 요건 검토 — 달력 행은 만들지 않는다(사용자 몫 12/16 19:26)', () => {
+  it('팀원 모집은 늘, 후보 보기는 팀 대회만, 초안 금지면 요건 검토', () => {
     const team = actionRows({ slug: 'ai-1', team: true, gate: null });
-    expect(team.map((x) => x.kind)).toEqual(['team', 'draft']);
-    expect(team[0]!.href).toBe('/team/?g=ai-1');
+    expect(team.map((x) => x.kind)).toEqual(['board', 'team']);
+    expect(team[1]!.href).toBe('/team/?g=ai-1');
     const ban = actionRows({ slug: 'ai-1', team: false, gate: 'ai_forbidden' });
-    expect(ban.map((x) => [x.kind, x.label])).toEqual([['review', '요건 검토']]);
+    expect(ban.map((x) => [x.kind, x.label])).toEqual([['board', '이 공고 팀원 찾기'], ['review', '요건 검토']]);
   });
 });
 
 it('마감일이 있을 때만 같은 공고의 일정 파일을 하나 내려받는다',()=>{
   const rows=(deadline:string|null)=>actionRows({slug:'contest-a',team:true,gate:null,deadline});
-  expect(rows('2026-12-19').map(x=>x.kind)).toEqual(['team','ics','draft']);
-  expect(rows('2026-12-19')[1].href).toBe('/cal/g/contest-a.ics');
-  expect(rows(null).map(x=>x.kind)).toEqual(['team','draft']);
-  expect(readFileSync('src/components/DetailFit.astro','utf8')).toContain('a.download');
+  expect(rows('2026-12-19').map(x=>x.kind)).toEqual(['board','team','ics']);
+  expect(rows('2026-12-19')[2].href).toBe('/cal/g/contest-a.ics');
+  expect(rows(null).map(x=>x.kind)).toEqual(['board','team']);
+  expect(readFileSync('src/components/DetailActs.astro','utf8')).toContain('download={');
 });

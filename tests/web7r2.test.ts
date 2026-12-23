@@ -11,7 +11,7 @@ describe('1 무료를 다른 대회에 쓴 뒤 — 눌러야 아는 길 0', () =
   it('카드·상세 화면이 ctaLabelFor로 글자를 바꾼다', () => {
     expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(');
     expect(src('src/components/DetailFit.astro')).toContain('ctaLabelFor(');
-    expect(src('src/components/DetailFit.astro')).toContain(".cta-bar > a.cta");
+    expect(src('src/components/DetailFit.astro')).toContain(".cta-bar a.cta");
   });
 });
 

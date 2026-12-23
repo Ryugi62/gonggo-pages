@@ -979,3 +979,5 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-68-6: AI를 금지한 대회와 글을 내지 않는 대회에는 초안 버튼을 보이지 않고 준비 틀만 연다.
 - AC-68-7: 옛 구독 주소(/start/subscribe/)는 준비 화면으로 넘긴다. /pro/는 무료 안내로 남긴다.
 - 검사: `tests/draftFlow.test.ts`, `tests/dist/oneDoor.test.ts`, `deploy/api/test/draftQuota.test.mjs`, `node scripts/free-e2e.ts <주소>`(폰 390·PC 1280에서 처음부터 초안까지).
+- AC-68-8: 화면 모양은 볼트 「정한 모양 — 모두 무료」(12/23) 표를 따른다. 저장과 주 버튼은 상세에 한 번씩만 있고 폰은 하단 바, PC(900 이상)는 오른쪽 340 상자(위 80에 붙음)다. 원문은 정보 줄에 둔다. 3번을 다 쓰면 흐린 AI 버튼 없이 틀 복사하기 하나만, 실패하면 「다시 만들기」. 검사 `tests/freeShape1223.test.ts`.
+- AC-68-9: AI로 다듬기만 되는 대회는 주황 「AI는 다듬기만 돼요」로 보이고 초안 버튼이 없다. AI를 써야 하는 대회와 AI 부문이 있는 대회는 금지로 보지 않는다.
