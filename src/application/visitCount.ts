@@ -18,7 +18,7 @@ export interface CountOptions {
 
 export const TEST_MARK = TEST_QUERY_RE;
 
-const kstDay = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(d);
+export const kstDay = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(d);
 const firstIp = (xff: string) => xff.split(',')[0].trim();
 const operatorsOf = (o: CountOptions): OperatorEntry[] =>
   parseOperatorRegistry({ operatorIps: o.operators, selfIps: o.selfIps });
@@ -86,6 +86,13 @@ export interface ExcludedLandings {
   operatorByCode: Record<string, number>;
 }
 
+export interface DayLandings {
+  visitors: number;
+  pageviews: number;
+  bySource: Record<string, number>;
+  byCampaign: Record<string, number>;
+}
+
 export interface Landings {
   visitors: number;
   pageviews: number;
@@ -93,19 +100,28 @@ export interface Landings {
   bySource: Record<string, number>;
   byDay: Record<string, number>;
   pages: Record<string, number>;
+  /** 글마다(utm_campaign) 사람·하루 1. 한 사람이 두 글로 오면 글마다 1 */
+  byCampaign: Record<string, number>;
+  days: Record<string, DayLandings>;
   excluded: ExcludedLandings;
 }
 
 const SOURCES: [string, RegExp][] = [
+  ['blog', /^naver_blog$/], // 우리 블로그 글의 utm_source
   ['google', /(^|\.)google\./],
   ['naver', /(^|\.)naver\.(com|net)$/],
   ['daum', /(^|\.)(daum\.net|kakao\.com)$/],
   ['bing', /(^|\.)bing\.com$/],
   ['chatgpt', /(^|\.)(chatgpt\.com|openai\.com)$/],
 ];
+const queryValue = (uri: string, key: string): string | null => new URLSearchParams(uri.split('?')[1] ?? '').get(key) || null;
+/** 장부 칸을 깨지 않는 이름만 그대로, 나머지는 other */
+function campaignOf(uri: string): string | null {
+  const v = queryValue(uri, 'utm_campaign');
+  return v === null ? null : /^[\w가-힣.-]{1,60}$/.test(v) ? v : 'other';
+}
 function sourceOf(uri: string, ref: string, host: string): string | null {
-  const utm = /[?&]utm_source=([^&]+)/.exec(uri)?.[1];
-  const candidates = [utm ? decodeURIComponent(utm) : null, ref ? (() => { try { return new URL(ref).hostname; } catch { return null; } })() : null];
+  const candidates = [queryValue(uri, 'utm_source'), ref ? (() => { try { return new URL(ref).hostname; } catch { return null; } })() : null];
   for (const c of candidates) {
     if (!c) continue;
     if (c === host) return null; // 사이트 안 이동 — 착지 아님
@@ -162,9 +178,12 @@ export function countLandings(text: string, o: CountOptions): Landings {
     bySource: {},
     byDay: {},
     pages: {},
+    byCampaign: {},
+    days: {},
     excluded: { operator: 0, test: 0, operatorByCode: {} },
   };
   const visitors = new Set<string>();
+  const campaignSeen = new Set<string>();
   const excludedOp = new Set<string>();
   const excludedTest = new Set<string>();
   for (const x of rows.sort((a, b) => a.ts - b.ts)) {
@@ -186,6 +205,14 @@ export function countLandings(text: string, o: CountOptions): Landings {
     }
     if (scanners.has(x.ip) || (perDay.get(`${x.ip}|${x.day}`) ?? 0) > MAX_PAGES_PER_DAY) continue;
     r.pageviews++;
+    const day = (r.days[x.day] ??= { visitors: 0, pageviews: 0, bySource: {}, byCampaign: {} });
+    day.pageviews++;
+    const camp = campaignOf(x.uri);
+    if (camp && !campaignSeen.has(`${v}|${camp}`)) {
+      campaignSeen.add(`${v}|${camp}`);
+      r.byCampaign[camp] = (r.byCampaign[camp] ?? 0) + 1;
+      day.byCampaign[camp] = (day.byCampaign[camp] ?? 0) + 1;
+    }
     const path = x.uri.split('?')[0];
     r.pages[path] = (r.pages[path] ?? 0) + 1;
     if (MOBILE.test(x.ua) && /^\/g\/[^/]+\/?$/.test(path)) r.mobileDetailViews++; // SPEC §33 AC-129 — 12/09 판정 분모(휴대폰 상세 보기, 읽는 법 제외)
@@ -195,6 +222,8 @@ export function countLandings(text: string, o: CountOptions): Landings {
     visitors.add(v);
     r.bySource[src] = (r.bySource[src] ?? 0) + 1;
     r.byDay[x.day] = (r.byDay[x.day] ?? 0) + 1;
+    day.visitors++;
+    day.bySource[src] = (day.bySource[src] ?? 0) + 1;
   }
   r.visitors = visitors.size;
   return r;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 // SPEC §60 AC-60-5 — 매일 공급 워크플로의 계약(화면 잠금·배포 범위·자료 커밋)과 CI용 core 사본
 const wf = existsSync('.github/workflows/daily.yml') ? readFileSync('.github/workflows/daily.yml', 'utf8') : '';
@@ -21,6 +21,12 @@ describe('AC-60-5 daily.yml', () => {
   });
   it('화면 잠금 — ux-passed 뒤 src·public·astro.config 변경이면 배포 건너뜀 + 안내 문구', () => {
     expect(wf).toContain('git diff --quiet "$PASSED" HEAD -- src public astro.config.mjs');
+    const skipped = [...wf.matchAll(/':!(src\/[^']+)'/g)].map((m) => m[1]);
+    expect(skipped).toEqual(['src/application/visitCount.ts', 'src/application/visitLedger.ts', 'src/application/edgeLogs.ts']);
+    // 화면이 이 파일을 쓰기 시작하면 잠금이 새므로 여기서 막는다
+    const users = (readdirSync('src', { recursive: true }) as string[]).filter((f) => /\.(ts|astro|mjs)$/.test(f) && !skipped.includes(`src/${f}`))
+      .filter((f) => /from ['"][^'"]*\/(visitCount|visitLedger|edgeLogs)(\.ts)?['"]/.test(readFileSync(`src/${f}`, 'utf8')));
+    expect(users).toEqual([]);
     expect(wf).toContain("git tag -l 'ux-passed*' --sort=-creatordate"); // 배포마다 새 표시(ux-passed-날짜) — 옛 표시 하나에 묶여 배포가 건너뛰어졌다(12/22)
     expect(wf).toContain('화면 변경 — 맥 배포 대기');
     expect(wf).toMatch(/if: steps\.lock\.outputs\.deploy == 'true'/);

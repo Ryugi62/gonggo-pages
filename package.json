@@ -15,6 +15,7 @@
     "sub:digest": "node scripts/sub-digest.ts",
     "deploy:aws": "DEPLOY_TARGET=aws npm run build && DEPLOY_TARGET=aws npm run test:dist && bash deploy/aws/deploy.sh",
     "visits": "node scripts/visits.ts",
+    "visits:daily": "node scripts/visits.ts --since $(date -v-3d +%F) --ledger \"$HOME/jarvis/projects/공고콕-앱인토스-2026/웹방문-날짜별.csv\"",
     "indexnow": "node scripts/indexnow.ts",
     "release:aws": "npm run export && npm test && npm run deploy:aws && npm run indexnow"
   },

@@ -1,18 +1,31 @@
 // 사람 방문 집계(SPEC §15 Q5 · §57) — /pro 사람 방문(intent.log) + 무료 페이지 사람 착지(엣지 로그, 유입원별). 봇 제외 규칙 = src/domain/visitor.ts 한 곳.
 // 사용: node scripts/visits.ts [--since 2026-10-07] [--intent 파일] [--edge 파일]   (파일을 안 주면 SSH로 읽는다, DEPLOY_HOST 기본 daboyeong)
+//   --ledger 파일 = 날짜별 숫자를 그 CSV에 이어 적는다(하루 한 번). 온종일 잰 날은 나중에 기록이 지워져도 줄지 않는다.
 // 운영자 IP는 저장소에 두지 않는다 — privacy.local.json 의 "operatorIps"([{code,ip}])/"selfIps"(gitignore) 또는 환경 변수 GONGGO_SELF_IPS(쉼표, code=ip 또는 ip).
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countBridgeIntents, bridgeFunnelLine, countPortfolioSteps } from '../src/application/visitCount.ts';
 import { parseOperatorRegistry } from '../src/domain/traffic.ts';
 import { verdict } from '../src/application/verdict.ts';
-import { isEdgeLog, edgeReadCommand } from '../src/application/edgeLogs.ts';
+import { dayRows, mergeLedger, parseLedger, renderLedger } from '../src/application/visitLedger.ts';
+import { edgeFilesSince, edgeReadAllCommand } from '../src/application/edgeLogs.ts';
 import { CANONICAL_ORIGIN } from '../src/infrastructure/config.ts';
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const host = process.env.DEPLOY_HOST ?? 'daboyeong';
 const since = arg('--since') ?? '2026-10-07'; // 14일 검증 D0
 const local = existsSync('privacy.local.json') ? JSON.parse(readFileSync('privacy.local.json', 'utf8')) : {};
+// 우리 집 인터넷 주소는 자주 바뀐다 — 서버가 보는 지금 주소가 등록된 주소와 같은 대역(앞 세 마디)이면 스스로 등록한다. 다른 곳(학교·카페)은 남들과 같이 쓰는 주소라 넣지 않는다.
+if (!arg('--edge')) {
+  const mine = execFileSync('ssh', [host, 'echo "${SSH_CONNECTION%% *}"'], { encoding: 'utf8' }).trim();
+  const known: { code: string; ip: string }[] = Array.isArray(local.operatorIps) ? local.operatorIps : [];
+  const net = (ip: string) => ip.split('.').slice(0, 3).join('.');
+  if (/^\d+(\.\d+){3}$/.test(mine) && known.some((x) => net(x.ip) === net(mine)) && !known.some((x) => x.ip === mine)) {
+    local.operatorIps = [{ code: `op-home-${new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' }).replaceAll('-', '')}`, ip: mine }, ...known];
+    writeFileSync('privacy.local.json', JSON.stringify(local, null, 2) + '\n');
+    console.log('우리 새 주소 1개를 빼는 목록에 넣었어요');
+  }
+}
 const operators = parseOperatorRegistry({
   operatorIps: Array.isArray(local.operatorIps) ? local.operatorIps : [],
   selfIps: Array.isArray(local.selfIps) ? local.selfIps : [],
@@ -23,11 +36,14 @@ const read = (file: string | undefined, remote: string) =>
   file ? readFileSync(file, 'utf8') : execFileSync('ssh', [host, remote], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
 
 const intent = read(arg('--intent'), 'cat /home/ubuntu/gonggo/logs/intent.log 2>/dev/null || true');
-// 엣지 로그 전부(회전·.gz 포함) — 파일마다 따로 읽어 버퍼를 나눈다. 아이피는 출력하지 않는다.
-const edgeFiles = (): string[] => execFileSync('ssh', [host, 'docker exec edge-caddy ls /data/logs 2>/dev/null || true'], { encoding: 'utf8' }).split('\n').map((x) => x.trim()).filter(isEdgeLog);
-const edge = arg('--edge')
-  ? readFileSync(arg('--edge')!, 'utf8')
-  : edgeFiles().map((f) => execFileSync('ssh', [host, `docker exec edge-caddy sh -c "${edgeReadCommand(f)}" 2>/dev/null || true`], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })).join('\n');
+// 엣지 로그(회전·.gz 포함) — 서버에서 거른 줄만 한 번에 받는다. 읽기가 실패하면 0명으로 적지 않고 멈춘다. 아이피는 출력하지 않는다.
+const readEdge = (): string => {
+  const names = execFileSync('ssh', [host, 'docker exec edge-caddy ls /data/logs'], { encoding: 'utf8' }).split('\n').map((x) => x.trim());
+  const files = edgeFilesSince(names, since);
+  if (!files.length) throw new Error('접속 기록 파일이 없어요');
+  return execFileSync('ssh', [host, 'docker exec -i edge-caddy sh -s'], { input: edgeReadAllCommand(files), encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+};
+const edge = arg('--edge') ? readFileSync(arg('--edge')!, 'utf8') : readEdge();
 const opts = { since, selfIps, operators, host: new URL(CANONICAL_ORIGIN).host, origin: CANONICAL_ORIGIN };
 const pro = countProVisits(intent, opts);
 const land = countLandings(edge, opts);
@@ -46,3 +62,12 @@ const search = ['google', 'naver', 'daum', 'bing', 'chatgpt'].reduce((n, k) => n
 console.log(`검색 착지(google+naver+daum+bing+chatgpt) ${search} — 목표 10/21 ≥ 30 · /pro 목표 ≥ 5`);
 console.log(`14일 검증 판정(검증설계 §4) — ${verdict(pro, new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })).line}`);
 for (const [track, actions] of Object.entries(countPortfolioSteps(intent, opts))) console.log(`포트폴리오 모바일 · ${track} · ${fmt(actions)}`);
+console.log(`글마다(utm_campaign) 사람 방문: ${fmt(land.byCampaign)} (사람·하루·글마다 1)`);
+const ledger = arg('--ledger');
+if (ledger) {
+  const now = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16);
+  const rows = mergeLedger(existsSync(ledger) ? parseLedger(readFileSync(ledger, 'utf8')) : [], dayRows(edge, opts, now));
+  writeFileSync(`${ledger}.tmp`, renderLedger(rows));
+  renameSync(`${ledger}.tmp`, ledger);
+  console.log(`날짜별 장부 ${rows.length}줄: ${ledger}`);
+}

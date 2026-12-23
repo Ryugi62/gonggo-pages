@@ -66,10 +66,11 @@ jobs:
       - name: 화면 잠금 검사
         id: lock
         run: |
+          # 방문 세는 파일 3개는 화면에 안 들어가므로 뺀다(tests/ciWorkflow.test.ts가 화면이 안 쓰는지 본다)
           PASSED=$(git tag -l 'ux-passed*' --sort=-creatordate | head -1)
           if [ -z "$PASSED" ]; then
             echo "화면 잠금 태그 ux-passed 없음 — 배포 건너뜀(자료 커밋만)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
-          elif git diff --quiet "$PASSED" HEAD -- src public astro.config.mjs; then
+          elif git diff --quiet "$PASSED" HEAD -- src public astro.config.mjs ':!src/application/visitCount.ts' ':!src/application/visitLedger.ts' ':!src/application/edgeLogs.ts'; then
             echo "화면 변경 없음 — 배포"; echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "화면 변경 — 맥 배포 대기 ($PASSED 뒤 src·public·astro.config.mjs가 바뀜, 배포 건너뜀)"; echo "deploy=false" >> "$GITHUB_OUTPUT"
