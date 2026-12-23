@@ -8,11 +8,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../src/app.mjs';
 import { createStore } from '../src/store.mjs';
-import { createDraftService, PERSON_CAP, IP_CAP, WARM_CAP, DAILY_CAP } from '../src/draft.mjs';
+import { createDraftService, PERSON_CAP, IP_CAP, WARM_CAP, DAILY_CAP, FIRST_RESERVE } from '../src/draft.mjs';
 
 const text = ['창의성', '실현가능성'].map((n) => `## ${n}\n- 쓸 것: 심사위원이 ${n}에서 보는 점을 한 줄로 적어요\n- 넣을 근거: ${n === '창의성' ? '기존 방식과의 차이를 정리한 비교표' : '단계별 실행 일정과 필요한 자원 목록'}\n- 예시 문장: [내 경험]에서 겪은 일을 한 문장으로 풀어요`).join('\n');
 const entry = { l: { name: '감귤 아이디어 공모전', organizer: '제주', eligibilityQuote: '누구나', judging: '창의성 50 실현가능성 50', aiUse: 'UNSTATED', kit: null }, criteria: [{ name: '창의성', weight: 50 }, { name: '실현가능성', weight: 50 }], purpose: { text: '', fromSource: false } };
-const inputs = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`a-${i}`, entry]));
+const inputs = Object.fromEntries(Array.from({ length: 460 }, (_, i) => [`a-${i}`, entry]));
 const A = 'aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa', B = 'bbbbbbbb-1111-4111-8111-bbbbbbbbbbbb';
 const good = () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) });
 
@@ -73,6 +73,18 @@ describe('새 초안은 사람이 누를 때만', () => {
     let ok = 0;
     for (let i = 0; i < IP_CAP + 5; i++) if ((await press(`a-${i}`, { who: `cccccccc-1111-4111-8111-${String(i).padStart(12, '0')}` })).ok) ok += 1;
     assert.equal(ok, IP_CAP);
+  });
+  it('학교처럼 33명이 한 주소를 써도 저마다 3번씩 만든다', async () => {
+    let n = 0;
+    for (let p = 0; p < 33; p++) for (let i = 0; i < 3; i++) assert.equal((await press(`a-${n++}`, { who: `dddddddd-1111-4111-8111-${String(p).padStart(12, '0')}` })).ok, true, `${p}번째 사람`);
+  });
+  it('주소 14개로 하루치를 몰아 써도, 처음 온 주소는 3번 만들 수 있다', async () => {
+    let n = 0, ok = 0;
+    for (let a = 0; a < 14; a++) for (let i = 0; i < IP_CAP && n < 440; i++) if ((await press(`a-${n}`, { ip: `9.9.9.${a}`, who: `eeeeeeee-1111-4111-8111-${String(n++).padStart(12, '0')}` })).ok) ok += 1;
+    assert.ok(ok <= DAILY_CAP - FIRST_RESERVE + 14 * PERSON_CAP, `몰아 쓴 곳이 ${ok}번`);
+    for (let i = 0; i < PERSON_CAP; i++) assert.equal((await press(`a-${450 + i}`, { ip: '8.8.8.8', who: A })).ok, true);
+    assert.equal((await press('a-455', { ip: '9.9.9.3', who: B })).reason, 'daily_cap');
+    assert.equal((await press('a-456', { ip: '7.7.7.7', warm: true })).reason, 'warm_cap', '데우기는 남겨 둔 몫을 못 쓴다');
   });
   it('기기 이름이 없거나 이상하면 주소를 한 사람으로 센다', async () => {
     for (let i = 0; i < 3; i++) await press(`a-${i}`, { who: i ? '<x>' : undefined });

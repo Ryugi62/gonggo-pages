@@ -42,8 +42,10 @@ export const OPEN_RPM = 60;
 export const DAILY_CAP = 400;
 /** 한 사람이 하루에 새로 만드는 초안 — 이미 만들어진 초안을 보는 것은 세지 않는다(사용자 12/23: 전부 무료, 초안만 사람별 하루 한도) */
 export const PERSON_CAP = 3;
-/** 한 주소(IP)가 하루에 새로 만드는 초안 — 학교·통신사는 여러 사람이 한 주소를 쓰므로 사람 한도의 10배, 기기 이름을 바꿔 가며 부르는 것만 막는다 */
-export const IP_CAP = 30;
+/** 한 주소(IP)가 하루에 새로 만드는 초안 — 학교·통신사는 여러 사람이 한 주소를 쓴다. 33명이 저마다 3번 쓸 몫(30이었을 때는 10명이면 막혔다, 12/23) */
+export const IP_CAP = 100;
+/** 하루치 가운데 처음 온 주소에 남겨 두는 몫 — 여기부터는 주소마다 PERSON_CAP번까지만. 몇 주소가 몰아 써도 처음 온 사람은 만든다 */
+export const FIRST_RESERVE = 100;
 /** 데우기 도구(warm-draft)가 하루에 쓰는 최대 — 나머지는 늘 사람 몫 */
 export const WARM_CAP = 150;
 /** 실패한 까닭을 묻기만 하는 요청에 알려 주는 시간 */
@@ -54,7 +56,7 @@ export const PRESS_REST_MS = 3_000;
 const fallback = (reason, status = 200, extra = {}) => ({ status, json: { fallback: 'frame', reason, ...extra } });
 const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, openRpm = OPEN_RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, pressRestMs = PRESS_REST_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
+export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, openRpm = OPEN_RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, reserve = Math.min(FIRST_RESERVE, Math.floor(dailyCap / 4)), warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, pressRestMs = PRESS_REST_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
   mkdirSync(cacheDir, { recursive: true });
   const chain = model ? [model, ...MODEL_CHAIN.filter((m) => m !== model)] : MODEL_CHAIN;
   const skipUntil = new Map();  // 모델 → 이 시각까지 건너뜀
@@ -94,12 +96,14 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const mark = (s) => createHash('sha256').update(`${k}|${s}`).digest('hex').slice(0, 16);
     const person = mark(/^[0-9a-f-]{36}$/.test(who ?? '') ? `who:${who}` : `ip-only:${ip}`), addr = mark(`ip:${ip}`);
     if (day.n >= dailyCap) return { stop: 'daily_cap' };
+    const reserved = day.n >= dailyCap - reserve;
     if (warm) {
-      if (day.warm >= warmCap) return { stop: 'warm_cap' };
+      if (reserved || day.warm >= warmCap) return { stop: 'warm_cap' };
       day.warm += 1;
     } else {
       if ((day.who[person] ?? 0) >= personCap) return { stop: 'person_cap' };
       if ((day.who[addr] ?? 0) >= ipCap) return { stop: 'addr_cap' };   // 내가 쓴 3번이 아니라 같은 인터넷을 쓰는 사람들의 몫
+      if (reserved && (day.who[addr] ?? 0) >= personCap) return { stop: 'daily_cap' };
       for (const x of [person, addr]) day.who[x] = (day.who[x] ?? 0) + 1;
     }
     day.n += 1; saveDay();
