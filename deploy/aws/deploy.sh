@@ -20,7 +20,7 @@ test -f dist/pro/index.html || { echo "AWS 빌드 아님 — DEPLOY_TARGET=aws n
 
 ssh "$HOST" "mkdir -p $REMOTE/site $REMOTE/conf/nginx $REMOTE/logs"
 rsync -az --delete dist/ "$HOST:$REMOTE/site/"
-MOVED="$(mktemp -d)" && node scripts/moved-maps.ts "$MOVED" && ssh "$HOST" "mkdir -p $REMOTE/conf/nginx/moved" && rsync -az --chmod=D755,F644 "$MOVED/" "$HOST:$REMOTE/conf/nginx/moved/"   # 옛 주소 표(SPEC §69)
+MOVED="$(mktemp -d)" && node scripts/moved-maps.ts "$MOVED" && ssh "$HOST" "mkdir -p $REMOTE/conf/nginx/moved" && chmod 755 "$MOVED" && chmod 644 "$MOVED"/* && rsync -az "$MOVED/" "$HOST:$REMOTE/conf/nginx/moved/"   # 옛 주소 표(SPEC §69)
 rsync -az deploy/aws/nginx.conf "$HOST:$REMOTE/conf/nginx/default.conf"
 scp -q deploy/aws/gonggo.caddy "$HOST:$REMOTE/conf/gonggo.caddy"
 scp -q deploy/aws/logguard.sh "$HOST:$REMOTE/conf/logguard.sh"
