@@ -23,6 +23,10 @@ describe('무료판 1차 검수', () => {
     expect(editorLinkLabel(true)).toContain('이어 쓰기'); expect(editorLinkLabel(false)).not.toContain('이어');
     expect(NEXT_FIRST_LABEL).not.toContain('돌아가기'); expect(frame).toContain('NEXT_FIRST_LABEL');
   });
+  it('초안이 없으면 「초안은 뼈대예요」도 「내 초안 이어 쓰기」도 말하지 않는다', () => {
+    expect(editor).toMatch(/id="no-ghost" hidden/); expect(editor).toContain("$('no-ghost').hidden = !doc?.sections.length");
+    expect(frame).toContain('saved = !!d && d.sections.length > 0;');
+  });
   it('편집 화면 끝 글은 해요체 한 줄', () => { expect(EDITOR_NOTE).toMatch(/요$/); expect(editor).toContain('{EDITOR_NOTE}'); });
   it('서버가 글이 아닌 503을 주면 연결 문제로 말하지 않는다', async () => {
     const r = await loadDraft('abc', true, async () => ({ ok: false, status: 503, json: async () => { throw new SyntaxError('html'); } }));

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildScreenCopy, NO_GHOSTWRITING, TAPS_TO_PREP, DRAFT_MAKE, DRAFT_PER_DAY, draftStopLine } from '@gonggokok/core';
 import {
-  loadDraft, makeDraft, deviceId, markPressed, takePressed, draftView, draftOn, canDraft, ctaLabelFor, DRAFT_TIMEOUT_MS, DRAFT_API, draftCopyText,
+  loadDraft, makeDraft, makeIdeaDraft, deviceId, markPressed, takePressed, draftView, draftOn, canDraft, ctaLabelFor, DRAFT_TIMEOUT_MS, DRAFT_API, draftCopyText,
   type DraftFetch,
 } from '../src/application/draftFlow.ts';
 
@@ -76,6 +76,16 @@ describe('makeDraft — 누를 때만 POST make', () => {
     n = 0;
     const slow: DraftFetch = async () => { n++; return res({ fallback: 'frame', reason: 'warming' }); };
     expect((await makeDraft('a-1', 'w', slow, async () => {})).kind).toBe('fallback');
+    expect(n).toBe(16);
+  });
+  it('편집 화면: 아이디어 초안이 오래 걸리면 다 될 때까지 묻는다. 새로 만들기는 처음 한 번, 물음 하나가 끊겨도 이어 묻는다', async () => {
+    const seen: { make: boolean; idea: string }[] = [];
+    const replies = [{ reason: 'warming' }, null, { reason: 'warming' }, { ok: true }];
+    const r = await makeIdeaDraft('a-1', '감귤 지도', 'w', async (b) => { seen.push(b); const j = replies[seen.length - 1]; if (!j) throw new Error('끊김'); return { status: 200, json: j }; }, async () => {});
+    expect(r.json).toEqual({ ok: true });
+    expect(seen.map((b) => [b.make, b.idea])).toEqual([[true, '감귤 지도'], [false, '감귤 지도'], [false, '감귤 지도'], [false, '감귤 지도']]);
+    let n = 0;
+    await makeIdeaDraft('a-1', '감귤 지도', 'w', async () => { n++; return { status: 200, json: { reason: 'warming' } }; }, async () => {});
     expect(n).toBe(16);
   });
   it('여는 길(loadDraft)은 만들기를 싣지 않는다', async () => {

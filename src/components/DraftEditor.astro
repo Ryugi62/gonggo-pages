@@ -34,7 +34,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
   <button type="button" class="cta" id="gen">아이디어로 초안 만들기</button>
   <p class="sub" id="gen-msg" role="status">{DRAFT_MAKE.note}</p>
   <div id="sections"></div>
-  <p class="small" id="no-ghost">{EDITOR_NOTE}</p>
+  <p class="small" id="no-ghost" hidden>{EDITOR_NOTE}</p>
   <div class="cta-bar" id="copy-bar" hidden><button type="button" class="cta" id="copy-all">전체 복사하기</button></div>
   <div class="cta-bar" id="frame-bar" hidden><a class="cta" id="to-frame" href="/start/picks/">준비 틀 보기</a></div>
 </section>
@@ -98,7 +98,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
 <script>
   import { draftTopic, draftTools, fullDraft, rejectedDraft, draftRequest, draftSource, draftOutline, rememberDraft, editorListing, draftKey, docSectionsText, draftIdeaProblem, reviewChecklist, draftDocOf, parseDraftDoc, draftGate, type DraftDoc } from '../application/draftEditor.ts';
   import { toCoreListing, buildPrepFrame, kstToday } from '../application/startFlow.ts';
-  import { DRAFT_API, DRAFT_AGAIN, DRAFT_MAKE, banLineOf, deviceId, draftDone, draftStopLine } from '../application/draftFlow.ts';
+  import { DRAFT_API, DRAFT_AGAIN, DRAFT_MAKE, makeIdeaDraft, banLineOf, deviceId, draftDone, draftStopLine } from '../application/draftFlow.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -125,7 +125,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
     $('saved-at').textContent = doc.sections.length ? `이 기기에 저장됨 ${t}` : doc.idea.trim() ? '아이디어를 이 기기에 저장했어요' : '';
   }
   function paintSections() {
-    const box = $('sections'); box.replaceChildren();
+    const box = $('sections'); box.replaceChildren(); $('no-ghost').hidden = !doc?.sections.length;   // 초안이 없는데 「초안은 뼈대예요」라고 하지 않는다
     if (!doc?.sections.length) { $('copy-bar').hidden = true; return; }
     const context = current && buildPrepFrame(current, today);
     doc.sections.forEach((s, i) => {
@@ -175,7 +175,7 @@ import { DRAFT_MAKE, EDITOR_NOTE } from '../application/draftFlow.ts';
     const b = $<HTMLButtonElement>('gen'); const label = b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('gen-msg').textContent = DRAFT_MAKE.busyNote;
     const fail = (line: string) => { $('gen-msg').textContent = line; b.textContent = DRAFT_AGAIN; };
     try {
-      const { status, json } = await draftRequest(DRAFT_API, { slug, idea, full: true, make: true, who: deviceId(localStorage) });
+      const { status, json } = await makeIdeaDraft(slug, idea, deviceId(localStorage), (body) => draftRequest(DRAFT_API, body));
       const j = json as { ok?: boolean; reason?: string; error?: { message?: string } };
       if (j?.ok && current) {
         if (version!==revision || previous!==read(draftKey(slug))) {

@@ -561,7 +561,7 @@ import BackLine from './BackLine.astro';
     const slug = new URLSearchParams(location.search).get('g') ?? '';
     if (!/^[A-Za-z0-9_-]{1,160}$/.test(slug)) return;
     const forbidden = !!document.getElementById('title-forbid') && !document.getElementById('title-forbid')!.hidden;
-    let saved = false; try { const d = parseDraftDoc(localStorage.getItem(draftKey(slug))); saved = !!d && (d.sections.length > 0 || !!d.idea.trim()); } catch { saved = false; }
+    let saved = false; try { const d = parseDraftDoc(localStorage.getItem(draftKey(slug))); saved = !!d && d.sections.length > 0; } catch { saved = false; }
     const label = `${editorLinkLabel(saved)} ›`;
     document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); if (a.textContent !== label) a.textContent = label; const hide = forbidden; if (a.hidden !== hide) a.hidden = hide; });
   };

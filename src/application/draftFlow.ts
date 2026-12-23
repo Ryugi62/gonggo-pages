@@ -81,6 +81,18 @@ export async function makeDraft(slug: string, who: string, fetchImpl: DraftFetch
   return r;
 }
 
+export type DraftAsk = (body: { slug: string; idea: string; full: true; make: boolean; who: string }) => Promise<{ status: number; json: unknown }>;
+/** 편집 화면의 만들기 — 아이디어로 새로 만들고, 오래 걸리면 다 될 때까지 make:false로 묻는다(아이디어는 주소에 남지 않게 늘 본문으로). 잠깐 끊긴 물음은 다음에 다시 묻는다 */
+export async function makeIdeaDraft(slug: string, idea: string, who: string, ask: DraftAsk, wait: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms))): Promise<{ status: number; json: unknown }> {
+  const body = { slug, idea, full: true, who } as const;
+  let r = await ask({ ...body, make: true });
+  for (let spent = 0; (r.json as { reason?: unknown } | null)?.reason === 'warming' && spent < MAKE_MAX_MS; spent += MAKE_POLL_MS) {
+    await wait(MAKE_POLL_MS);
+    r = await ask({ ...body, make: false }).catch(() => r);
+  }
+  return r;
+}
+
 const WHO = 'gk_who';
 /** 하루 횟수를 세는 이 기기의 무작위 번호 — 이름·연락처와 이어지지 않는다. 저장이 막힌 기기는 빈 값(서버가 주소로 센다) */
 export function deviceId(store: Pick<Storage, 'getItem' | 'setItem'>, fresh: () => string = () => crypto.randomUUID()): string {
