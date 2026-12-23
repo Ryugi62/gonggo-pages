@@ -59,8 +59,10 @@ it('AC-71-2 점검표 줄에 부문 이름, 상시와 다른 줄은 그대로', 
 
 describe('AC-71-3 상세 둘째 줄부터', () => {
   it('남은 부문을 모두 한 줄씩, 끝에 까지', () => {
-    expect(trackRest(at(KOAI, D), D)).toEqual([{ i: 1, text: '중등부 1월 24일(일)까지' }]);
-    expect(trackRest(at(AEL, D), D).map((x) => x.text)).toEqual(['4월 경연 4월 20일(화) 18:00까지', '5월 경연 5월 18일(화) 18:00까지', '6월 12일 경연 6월 8일(화) 18:00까지', '6월 26일 경연 6월 22일(화) 18:00까지']);
+    const plain = (t: string) => t.replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
+    expect(trackRest(at(KOAI, D), D).map((x) => ({ ...x, text: plain(x.text) }))).toEqual([{ i: 1, text: '중등부 1월 24일(일)까지' }]);
+    expect(trackRest(at(AEL, D), D)[0]!.text).toBe('4월 경연 4월\u00a020일\u2060(화)\u00a018:00까지'); // 좁은 폰에서 날짜와 시각이 한 줄
+    expect(trackRest(at(AEL, D), D).map((x) => plain(x.text))).toEqual(['4월 경연 4월 20일(화) 18:00까지', '5월 경연 5월 18일(화) 18:00까지', '6월 12일 경연 6월 8일(화) 18:00까지', '6월 26일 경연 6월 22일(화) 18:00까지']);
     expect(trackRest(at(KOAI, '2027-01-09'), '2027-01-09')).toEqual([]);
     expect(trackRest({ deadline: '2027-01-01' }, D)).toEqual([]);
   });

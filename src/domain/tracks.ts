@@ -46,7 +46,9 @@ export function trackRest(l: Due, today: string, hm?: string): { i: number; text
   const [first, ...rest] = tracksLeft(l.tracks, today, hm);
   return rest.map((t) => {
     const time = deadlineTimeOf(t.time);
-    return { i: l.tracks!.indexOf(t), text: `${t.label} ${formatDate(t.deadline, first!.deadline)}${time ? ` ${time}` : ''}까지` };
+    // 좁은 폰에서 날짜와 시각이 두 줄로 갈리지 않게 한 덩어리로(모찌가드 320, 12/23)
+    const when = `${formatDate(t.deadline, first!.deadline)}${time ? ` ${time}` : ''}`.replace(/(월) (\d+일)\(/, '$1\u00a0$2\u2060(').replace(/ (\d\d:\d\d)$/, '\u00a0$1');
+    return { i: l.tracks!.indexOf(t), text: `${t.label} ${when}까지` };
   });
 }
 
