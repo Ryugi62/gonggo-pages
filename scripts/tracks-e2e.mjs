@@ -9,7 +9,7 @@ const rows = readFileSync('data/deadline-tracks.jsonl', 'utf8').trim().split('\n
 const kst = (d, hm) => new Date(`${d}T${hm}:00+09:00`), today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
 const next = (d) => new Date(Date.parse(`${d}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
 const dday = (d, t) => { const n = (Date.parse(d) - Date.parse(t)) / 864e5; return n ? `D-${n}` : 'D-day'; };
-const ko = (d) => `${+d.slice(0, 4)}년 ${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
+const ko = (d) => `${d.slice(0, 4) === today.slice(0, 4) ? '' : `${+d.slice(0, 4)}년 `}${+d.slice(5, 7)}월 ${+d.slice(8)}일`; // 올해는 연도를 안 적는다
 let bad = 0, n = 0;
 const ok = (name, v, got = '') => { n++; if (!v) { bad++; console.log(`안 됨 · ${name} · ${got}`); } };
 await Promise.all([['폰', webkit, 390], ['PC', chromium, 1280]].map(async ([kind, engine, width]) => {
