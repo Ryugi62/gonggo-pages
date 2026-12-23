@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildScreenCopy } from '@gonggokok/core';
-import { draftView, lockedCtaHref, type DraftResult } from '../src/application/draftFlow.ts';
+import { type DraftResult } from '../src/application/draftFlow.ts';
 import { prepBackAction, prepBackLabel } from '../src/application/picksNav.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
@@ -13,9 +13,6 @@ describe('1 막힘 — 준비 화면 「이전으로」는 온 곳으로', () =>
     expect(prepBackAction('/g/2027-503d9ac8/', 3)).toBe('back');
     expect(prepBackAction('/start/picks/', 2)).toBe('back');
     expect(prepBackAction('/find/', 5)).toBe('back');
-  });
-  it('구독 결정에서 왔으면 기록을 바꿔 이동(고리 0)', () => {
-    expect(prepBackAction('/start/subscribe/', 4)).toBe('replace');
   });
   it('앞 기록이 없거나 다른 사이트면 링크 그대로(맞는 대회, 답 없으면 질문)', () => {
     expect(prepBackAction('', 1)).toBe('link');
@@ -33,23 +30,6 @@ describe('1 막힘 — 준비 화면 「이전으로」는 온 곳으로', () =>
   });
 });
 
-describe('2 잠김 화면 = SPEC 47줄 — 주 버튼 webCta + 혜택 목록', () => {
-  const copy = buildScreenCopy(true);
-  it('잠긴 맛보기 주 버튼은 prep.webCta', () => {
-    const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: ok })!;
-    expect(v.cta).toEqual({ kind: 'subscribe', label: copy.prep.webCta });
-  });
-  it('모바일은 바로 토스 앱 이어받기, PC는 QR이 있는 구독 결정 화면', () => {
-    expect(lockedCtaHref({ isPC: false, decisionHref: '/d', continueHref: '/c' })).toBe('/c');
-    expect(lockedCtaHref({ isPC: true, decisionHref: '/d', continueHref: '/c' })).toBe('/d');
-  });
-  it('잠김 화면에 혜택 목록(DRAFT_SUBSCRIPTION_BENEFITS)이 주 버튼 위에 있다', () => {
-    const s = src('src/components/StartFrame.astro');
-    expect(s).toContain('DRAFT_SUBSCRIPTION_BENEFITS');
-    expect(s).toContain('id="draft-benefits"');
-    expect(s.indexOf('id="draft-benefits"')).toBeLessThan(s.indexOf('id="draft-bar"'));
-  });
-});
 
 describe('3 맞는 대회 = 카드 1장 + 「다른 맞는 대회」 행(옆 넘김·점 0)', () => {
   const s = src('src/components/StartPicks.astro');

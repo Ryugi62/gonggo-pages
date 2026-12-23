@@ -17,7 +17,7 @@ describe('준비 B 금지 줄은 core 문장 한 줄뿐', () => {
   });
   it('금지 줄 요소 하나(title-forbid)에 forbiddenLine이 들어간다', () => {
     expect(f).toMatch(/class="forbid-line title-forbid" id="title-forbid"/);
-    expect(f).toMatch(/\$\('title-forbid'\);\s*tf\.textContent = v\.forbiddenLine \?\? ''/);
+    expect(f).toMatch(/line\('title-forbid', v\.forbiddenLine\)/);
   });
   it('dist: 준비 틀 화면에 배지 글자 「AI 사용 금지」가 정적으로 없다', () => {
     if (!existsSync('dist/start/frame/index.html')) return;

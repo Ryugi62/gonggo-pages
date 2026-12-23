@@ -1,7 +1,7 @@
 // 12/08 웹 22회차 r1(82점·막힘 0) — 음수 margin 0 · 무료를 쓴 대회 이름 · 첫 화면 분류 먼저 · 출구 한 꼴 · AI 금지 한 꼴 · 접힘 제목 · 저장·원문 · 후기 틀 안내 · 빈 상태 면책 · 마감 한 번.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { freeNoticeFor, prepLockLineFor, usedNameOf, FREE_OPENED_ROW_LINE, AI_BAN_BADGE } from '../src/application/draftFlow.ts';
+import { AI_BAN_BADGE } from '../src/application/draftFlow.ts';
 import { infoRows } from '../src/application/detailFit.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
@@ -17,33 +17,6 @@ describe('1 음수 margin 0', () => {
   });
 });
 
-describe('2 무료를 쓴 대회 이름', () => {
-  it('이름을 알면 잠김 줄에 「<이름>」에 썼어요', () => {
-    expect(freeNoticeFor({ ...used, usedName: '2027 오픈 공모전' })).toBe('무료 1개는 「2027 오픈 공모전」에 썼어요');
-  });
-  it('이름을 모르면 원래 줄', () => {
-    expect(freeNoticeFor(used)).toBe('무료 1개는 다른 대회에 썼어요');
-  });
-  it('C 잠김 줄도 이름이 들어간다', () => {
-    expect(prepLockLineFor('C', '2027 오픈 공모전')).toContain('「2027 오픈 공모전」에 썼어요');
-    expect(prepLockLineFor('C')).toContain('다른 대회에 썼어요');
-  });
-  it('usedNameOf: 이 대회가 아닌 무료 쓴 대회 slug의 이름', () => {
-    const pool = [{ slug: 'a', name: 'A 대회' }, { slug: 'b', name: 'B 대회' }];
-    expect(usedNameOf(['a'], 'b', pool)).toBe('A 대회');
-    expect(usedNameOf(['b'], 'b', pool)).toBeNull();
-    expect(usedNameOf([], 'b', pool)).toBeNull();
-    expect(usedNameOf(['z'], 'b', pool)).toBeNull();
-  });
-  it('맞는 대회 행 보조 줄 글자와 화면 연결', () => {
-    expect(FREE_OPENED_ROW_LINE).toBe('무료로 열었어요');
-    const p = src('src/components/StartPicks.astro');
-    expect(p).toContain('FREE_OPENED_ROW_LINE');
-    expect(p).toContain('usedName');
-    expect(src('src/components/DetailFit.astro')).toContain('usedNameOf(');
-    expect(src('src/components/StartFrame.astro')).toContain('usedNameOf(');
-  });
-});
 
 describe('3 첫 화면 분류 행이 먼저', () => {
   it('분류별로 보기 첫 행은 대회 찾기가 아니다', () => {

@@ -1,5 +1,5 @@
 import { TO_TOP_SCRIPT } from '../src/application/doorScript.ts';
-import { subscriptionOffer } from '@gonggokok/core';
+
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 
@@ -91,13 +91,6 @@ describe('§50 6회차 — 5회차 검수(r13·r14·r15) 반영', () => {
   it('추천 머리: 보조 줄은 한 줄(무료·순서 합침), 그림은 48px 이하', () => {
     expect(picks()).not.toContain('id="order"');   // U3b: 머리 보조 줄은 조건 한 줄뿐, 3D 그래픽은 빈·오류 꼴 하나
   });
-  it('잠김 화면 제목은 사실만(무료 틀을 다 썼다), 보조 문구는 앱 문이 실제로 가는 곳(앱 첫 화면)에 맞춘다', () => {
-    expect(frame()).toContain('무료 틀 1개를 다 썼어요');
-    expect(frame()).not.toContain('틀은 토스 앱에서 볼 수 있어요');
-    // §54부터 부제는 core subscriptionOffer('web').headline — 「찾으면」 안내(앱 첫 화면으로 감)는 그대로 지킨다
-    expect(frame()).toContain('{OFFER.headline}');
-    expect(subscriptionOffer('web').headline).toBe('구독하면 모든 공고의 준비 틀이 열려요');   // §55 2회차: 두 문 같은 약속(core PROMISE_HEADLINE)
-  });
 });
 
 describe('§50 7회차 — 6회차 검수(r18) 반영', () => {
@@ -117,10 +110,6 @@ describe('§50 7회차 — 6회차 검수(r16) 반영', () => {
     const s = readFileSync('src/components/StartPicks.astro', 'utf8');
     expect(s).toContain('<h1 id="h1" data-no-answers={NO_ANSWERS.title}>{PICKS.title}</h1>');   // U3b: 제목 줄은 core picks.title 한 줄(그림은 빈·오류 꼴에서만)
   });
-  it('잠김 화면: 공용 앱 링크로 연 뒤 바로 찾게 이름 복사 — §54 검수 v4 2회차부터 하단 버튼 하나가 복사+앱 열기(중복 글자 버튼 없음)', () => {
-    const s = readFileSync('src/components/StartFrame.astro', 'utf8');
-    expect(s).not.toContain('id="copy-name"'); expect(s).toMatch(/lockedCta\.addEventListener\('click'/);
-  });
 });
 
 describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 카드 3장', () => {
@@ -132,10 +121,6 @@ describe('§50 8회차 — 7회차 검수(r19·r20·r21) 반영: 첫 화면에 �
     expect(picks()).not.toContain('.burden');   // U3b: 카드는 이름·이유 한 줄·마감만 — 준비 부담은 준비 틀에서
   });
   it('카드에 자격 인용 줄·고정 높이 없음(12/07 재검수 — 빈 회색 판 0)', () => { expect(picks()).not.toContain('.elig'); expect(picks()).not.toMatch(/\.pick \{[^}]*min-height/); });
-  it('잠김 화면: 회색 상자 대신 흰 바탕 목록, 보조 행동은 글자 버튼', () => {
-    expect(frame()).not.toMatch(/\.gain \{[^}]*background: var\(--card\)/);
-    expect(frame()).toContain('class="reopen" id="reopen"');
-  });
 });
 
 describe('§50 9회차 — 8회차 검수(r22·r23·r24) 반영', () => {
@@ -148,9 +133,6 @@ describe('§50 9회차 — 8회차 검수(r22·r23·r24) 반영', () => {
   it('무료 틀은 쓰기 전에 확인 시트(예고 없이 소모되지 않게)', () => {
     expect(picks()).not.toContain('id="free-sheet"');   // U3b: 무료 확인 시트는 누름을 늘려 없앴다
     expect(picks()).not.toContain('이 공고에 무료 틀을 쓸까요?');
-  });
-  it('잠김 그래픽은 자물쇠(선물 상자는 「다 썼어요」와 뜻이 반대)', () => {
-    expect(frame()).toContain('u1F512.png'); expect(frame()).not.toContain('u1F381.png');
   });
 });
 
@@ -201,7 +183,6 @@ describe('§50 14회차 — 13회차 검수 반영', () => {
   const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
   it('점검표 체크 칸에 항목 이름(화면 읽기 도구가 「on」으로 읽지 않게)', () => { expect(frame()).toContain("input.setAttribute('aria-label', t)"); });
   it('출처 배지는 자격 배지(초록)와 다른 색', () => { expect(frame()).toMatch(/\.src-badge \{[^}]*background: var\(--brand-weak\)/); });
-  it('잠김 화면 보조 행동은 세로 정렬', () => { expect(frame()).toMatch(/\.lock-acts \{[^}]*flex-direction: column/); });
 });
 
 describe('§50 15회차 — 14회차 검수(gk14a·gk14b·gk14c) 반영', () => {
@@ -210,9 +191,6 @@ describe('§50 15회차 — 14회차 검수(gk14a·gk14b·gk14c) 반영', () => 
   it('카드 안 누르는 곳은 하나 — 「원문 보기」는 카드에서 빼고 준비 틀에서(gk14a·gk14b·gk14c)', () => {
     expect(picks()).not.toMatch(/<a class="src"/);
     expect(picks()).not.toContain("q<HTMLAnchorElement>('.src')");
-  });
-  it('PC 잠김 캡션은 버튼과 같은 폭 가운데(gk14a·gk14b·gk14c)', () => {
-    expect(frame()).toMatch(/#locked-bar \.pc-note \{[^}]*max-width: 680px; margin: 8px auto 0;/);
   });
 });
 

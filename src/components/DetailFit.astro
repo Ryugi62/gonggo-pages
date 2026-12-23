@@ -62,40 +62,27 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   import { DETAIL_COPY, ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
   import { answersToConditions } from '../application/startFlow.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
-  import { freeNoticeFor, ctaLabelFor, ctaLabelForCard, freeNoticeForCard, loadDraft, nbspDot, usedNameOf, DRAFT_ON } from '../application/draftFlow.ts';
-  import { parseUsage, kstToday, decodePool } from '../application/startFlow.ts';
+  import { canDraft, ctaLabelFor, loadDraft, markPressed, DRAFT_MAKE, type DraftResult } from '../application/draftFlow.ts';
+  import { kstToday } from '../application/startFlow.ts';
 
-  // 무료 초안 예고 — 주 버튼 바로 아래 한 줄. 무료 1개를 아직 안 썼고 AI 금지가 아닐 때만 보인다(쓴 뒤엔 숨김)
-  const notice = document.getElementById('cta-free-notice');
-  if (notice) {
-    try {
-      const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
-      const usage = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7));
-      const free = l ? { draft: DRAFT_ON, aiUse: l.aiUse, opened: usage.framesOpened, slug: l.slug } : null;
-      const text = free ? freeNoticeFor(free) : null;
-      if (text) { notice.textContent = nbspDot(text); notice.hidden = false; }
-      // 22회차 r1: 무료를 다른 대회에 썼으면 그 대회 이름을 공고 목록에서 찾아 줄에 넣는다(저장 꼴은 slug 목록 그대로)
-      if (text && free && usage.framesOpened.length > 0 && !usage.framesOpened.includes(free.slug)) {
-        void fetch('/start/pool.json').then((r) => r.json()).then((j) => {
-          const nm = usedNameOf(usage.framesOpened, free.slug, decodePool(j));
-          const t2 = nm ? freeNoticeFor({ ...free, usedName: nm }) : null;
-          if (t2 && !notice.hidden) notice.textContent = nbspDot(t2);
-        }).catch(() => { /* 이름을 못 찾으면 원래 줄 */ });
-      }
-      const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
-      // 마감된 공고는 dayScript가 글자를 바꾼다 — 그때(data-closed-href가 적용된 뒤)는 건드리지 않는다
-      if (free && main && main.getAttribute('href')?.startsWith('/start/frame/')) main.textContent = ctaLabelFor(free);
-      // 웹 21회차 r1: 초안이 없는 대회는 맞는 대회 카드와 같은 loadDraft 판정으로 「준비 시작하기」 — 눌렀는데 준비 틀(C)이 열리는 길 0
-      if (free && main && DRAFT_ON && l && l.aiUse !== 'FORBIDDEN' && main.getAttribute('href')?.startsWith('/start/frame/')) {
-        void loadDraft(l.slug, false, ((u: string, init?: RequestInit) => fetch(u, init)) as never).then((x) => x.kind === 'ok', () => true).then((ok) => {
-          if (ok || main.getAttribute('href')?.startsWith('/start/frame/') !== true) return;   // 있거나 모르면 그대로 · 마감 글자로 바뀐 뒤엔 건드리지 않는다
-          main.textContent = ctaLabelForCard(free, false);
-          const t = freeNoticeForCard(free, false);
-          if (!t) { notice.hidden = true; notice.textContent = ''; }
-        });
-      }
-    } catch { /* 이 기기 기록을 못 읽으면 예고를 보이지 않는다 */ }
-  }
+  // 주 버튼 — 초안을 만들 수 있는 대회면 「초안 만들기」와 하루 횟수 한 줄, 아니면 「준비 시작하기」. 누른 것을 준비 화면에 알려 두 번 누르지 않게 한다
+  const notice = document.getElementById('cta-note');
+  const main = document.querySelector<HTMLAnchorElement>('.cta-bar > a.cta');
+  try {
+    const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
+    const toFrame = () => !!main?.getAttribute('href')?.startsWith('/start/frame/');   // 마감되면 dayScript가 주소와 글자를 바꾼다 — 그 뒤엔 건드리지 않는다
+    if (l && main && toFrame()) {
+      let got: DraftResult | null = null;
+      const paintCta = () => {
+        if (!toFrame()) return;
+        main.textContent = ctaLabelFor(l.aiUse, got);
+        if (notice) { notice.hidden = !(canDraft(l.aiUse, got) && got?.kind !== 'ok'); notice.textContent = notice.hidden ? '' : DRAFT_MAKE.note; }
+      };
+      paintCta();
+      main.addEventListener('click', () => { if (toFrame() && canDraft(l.aiUse, got)) markPressed(sessionStorage, l.slug); });
+      if (canDraft(l.aiUse, null)) void loadDraft(l.slug, false, (u, init) => fetch(u, init)).then((r) => { got = r; paintCta(); });
+    }
+  } catch { /* 자료를 못 읽으면 처음 글자 그대로 */ }
 
   const line = document.getElementById('fit-line');
   const btn = document.getElementById('save-btn') as HTMLButtonElement | null;
@@ -169,7 +156,6 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       sec.append(h, box);
       const anchor = document.querySelector('section[aria-labelledby="rel-h"]') ?? document.querySelector('details.more-door');
       anchor?.parentNode?.insertBefore(sec, anchor);
-      new ResizeObserver(() => sec.parentElement?.style.setProperty('--acts-h', `${sec.offsetHeight}px`)).observe(sec);   // PC 오른쪽 칸 — 아래 상자가 이 상자 20px 밑에 붙는다(wide.css)
     } catch { /* 부가 기능은 덤 — 상세 본문은 그대로 */ }
   })();
 </script>

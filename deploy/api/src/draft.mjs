@@ -36,6 +36,8 @@ export const WAIT_MS = 4500;
 export const LLM_TIMEOUT_MS = 25_000;
 /** IP당 분당 요청 — 추천 카드 3장을 사람이 넘겨 보는 속도(분당 3~4회)의 3배. nginx(분당 60·burst 20)는 엣지 방어, 이건 초안 전용 */
 export const RPM = 10;
+/** 저장된 초안을 보기만 하는 요청의 분당 상한(주소마다) — 학교 와이파이처럼 주소 하나를 여럿이 쓴다. 모델을 부르지 않아 넉넉히 둔다 */
+export const OPEN_RPM = 60;
 /** 하루 새 생성 상한 — 열린 공고 약 700건 × 1회(캐시)가 정상 총량이라, 데우기 + 자연 유입을 덮되 폭주(1건 약 0.001달러 기준 하루 약 0.4달러)를 끊는다 */
 export const DAILY_CAP = 400;
 /** 한 사람이 하루에 새로 만드는 초안 — 이미 만들어진 초안을 보는 것은 세지 않는다(사용자 12/23: 전부 무료, 초안만 사람별 하루 한도) */
@@ -50,7 +52,7 @@ export const FAIL_COOLDOWN_MS = 60_000;
 const fallback = (reason, status = 200, extra = {}) => ({ status, json: { fallback: 'frame', reason, ...extra } });
 const kstDay = (ms) => new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
+export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fetch, apiKey = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || '', now = Date.now, waitMs = WAIT_MS, rpm = RPM, openRpm = OPEN_RPM, dailyCap = DAILY_CAP, personCap = PERSON_CAP, ipCap = IP_CAP, warmCap = WARM_CAP, llmTimeoutMs = LLM_TIMEOUT_MS, failCooldownMs = FAIL_COOLDOWN_MS, attemptMs = ATTEMPT_MS, skipMs = SKIP_MS }) {
   mkdirSync(cacheDir, { recursive: true });
   const chain = model ? [model, ...MODEL_CHAIN.filter((m) => m !== model)] : MODEL_CHAIN;
   const skipUntil = new Map();  // 모델 → 이 시각까지 건너뜀
@@ -74,11 +76,11 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     renameSync(tmp, cacheFile(slug));
   };
 
-  function rateLimited(ip) {
+  function rateLimited(who, max) {
     const t = now();
-    const list = (hits.get(ip) ?? []).filter((x) => t - x < 60_000);
-    if (list.length >= rpm) { hits.set(ip, list); return true; }
-    list.push(t); hits.set(ip, list);
+    const list = (hits.get(who) ?? []).filter((x) => t - x < 60_000);
+    if (list.length >= max) { hits.set(who, list); return true; }
+    list.push(t); hits.set(who, list);
     if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((x) => t - x < 60_000)) hits.delete(k);
     return false;
   }
@@ -176,7 +178,7 @@ export function createDraftService({ inputs, cacheDir, fetchImpl = globalThis.fe
     const idea = typeof rawIdea === 'string' ? rawIdea.trim() : '';
     if (idea && draftIdeaProblem(idea)) return fallback('bad_idea', 400, { error: { code: 'bad_idea', message: draftIdeaProblem(idea) } });
     const key = idea ? `${slug}~${createHash('sha256').update(idea).digest('hex').slice(0, 12)}` : slug;
-    if (rateLimited(ip)) return fallback('rate_limited', 429, { error: { code: 'rate_limited', message: '잠시 뒤에 다시 해 주세요' } });
+    if (make ? rateLimited(ip, rpm) : rateLimited(`open:${ip}`, openRpm)) return fallback('rate_limited', 429, { error: { code: 'rate_limited', message: '잠시 뒤에 다시 해 주세요' } });
     const e = inputs[slug];
     if (!e) return fallback('unknown_slug', 404);
     // 금지 → ai_forbidden · 평가항목 없음 → no_criteria · 급부 지원(장려금·대출·수수료 환급) → not_writing — 판정은 core 한 곳(draftGate)

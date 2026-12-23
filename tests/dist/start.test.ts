@@ -38,7 +38,7 @@ describe('§50 AC-241·242 추천·준비 틀', () => {
     // core 1535d65 DRAFT_READY 켜짐: copyNote = 「본인 경험으로 바꿔 써야 제출할 수 있어요」(초안 바), 복사 바 줄은 FRAME_BAR_NOTE. 꺼짐 꼴(「원고는 대신 쓰지 않아요.」)은 buildScreenCopy(false) 경계로만 남긴다
     expect(buildScreenCopy(true).prep.copyNote).toBe('본인 경험으로 바꿔 써야 제출할 수 있어요');
     expect(buildScreenCopy(false).prep.copyNote).toBe('원고는 대신 쓰지 않아요.');
-    expect(bar).toContain(`id="nogw">${FRAME_BAR_NOTE}</p>`);
+    expect(bar).toContain(`id="nogw" role="status">${FRAME_BAR_NOTE}</p>`);
     expect(bar).toContain(`id="draft-nogw">${buildScreenCopy(true).prep.copyNote}</p>`);
     expect(bar).not.toContain('원고는 대신 쓰지 않아요');
     expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(0);

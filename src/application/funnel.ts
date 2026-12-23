@@ -20,10 +20,3 @@ export type SubFunnelEvent = 'CLICK' | 'REQUEST';
 export function subFunnelPath(event: SubFunnelEvent): string {
   return `/intent/sub/${event.toLowerCase()}`;
 }
-
-// 구독 메인 v4(SPEC §54) — 웹 입구 잠김 화면 보기 · 「토스 앱에서 구독하기」 누름. 메일 구독(/intent/sub/)과 겹치지 않게 /intent/plan/.
-export type PlanFunnelEvent = 'LOCK' | 'DOOR';
-
-export function planFunnelPath(event: PlanFunnelEvent): string {
-  return `/intent/plan/${event.toLowerCase()}`;
-}

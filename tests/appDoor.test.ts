@@ -1,29 +1,9 @@
-import { readFileSync } from 'node:fs';
+// 옛 문 클릭 기록을 계속 셀 수 있어야 한다(문은 12/23에 없앴고 기록만 남음)
+
 import { describe, it, expect } from 'vitest';
-import { appDoor, TOSS_MINIAPP_URL } from '../src/domain/tossLink.ts';
 import { countAppCardClicks, countAppCardBySurface, surfaceOf, countLandings } from '../src/application/visitCount.ts';
 
 // SPEC §33 AC-126~129
-describe('AC-126 문 appDoor', () => {
-  const d = appDoor();
-  it('href는 첫 화면 공식 링크, 문구는 「토스 앱에서 공고콕 열기」', () => {
-    expect(d.href).toBe(TOSS_MINIAPP_URL);
-    expect(d.label).toBe('토스 앱에서 공고콕 열기');
-  });
-  it('토스 로고·제휴·공식·인증 표현 0, 딥링크 없음', () => {
-    const all = JSON.stringify(d);
-    expect(all).not.toMatch(/제휴|공식|인증|로고|intoss:/);
-    expect(d).not.toHaveProperty('deep');
-  });
-  it('AC-127 PC 안내 한 줄', () => {
-    expect(d.pcNote).toBe('휴대폰의 토스 앱에서 열려요');
-  });
-  it('AC-128 ping과 data-intent는 같은 경로 /intent/app-card', () => {
-    expect(d.ping).toBe('/intent/app-card');
-    expect(d.intent).toBe('/intent/app-card');
-  });
-});
-
 const CHROME = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1';
 const HEADLESS = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36';
@@ -66,10 +46,5 @@ describe('AC-129 모바일 상세 보기', () => {
     const t = [caddy('1.1.1.1', '/g/a/', IPHONE), caddy('2.2.2.2', '/g/b/', CHROME), caddy('3.3.3.3', '/g/a/read/', IPHONE), caddy('4.4.4.4', '/', IPHONE)].join('\n');
     const r = countLandings(t, { since: '2026-11-01', selfIps: [] });
     expect(r.mobileDetailViews).toBe(1);
-  });
-  it('/pro 원천 — 문 두 개 문구, 토스 그래픽·가격 낱말 0', () => {
-    const src = readFileSync('src/pro/pro.astro', 'utf8');
-    expect(src).toContain('공고콕, 토스 앱에서도 써 보세요');
-    expect(src).not.toMatch(/static\.toss\.im|19,900|창립가/);
   });
 });

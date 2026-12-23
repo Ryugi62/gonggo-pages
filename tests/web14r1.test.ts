@@ -1,10 +1,10 @@
 // 12/08 웹 14회차 r1 — 미니앱 12회차 r1에서 나온 세 문 공통 결정(core 26af404·3dbfb75·92e3ccd·2a515a3).
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { SCREEN_COPY, DRAFT_COPY } from '@gonggokok/core';
+import { SCREEN_COPY } from '@gonggokok/core';
 import { findRows } from '../src/application/findFlow.ts';
 import { RETURN_SUB, returnSubFor } from '../src/application/returning.ts';
-import { freeLeftLineFor } from '../src/application/draftFlow.ts';
+
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const ANS = JSON.stringify({ situation: 'student', interest: 'it', goal: 'prize' });
@@ -38,22 +38,6 @@ describe('2 돌아온 사용자 첫 화면 보조 문장 = home.returnSub', () =
   });
 });
 
-describe('3 C 준비 화면 무료 남음 한 줄(draftFreeLeft)', () => {
-  it('C이면서 무료가 남았을 때만', () => {
-    expect(freeLeftLineFor('C', true)).toBe(DRAFT_COPY.draftFreeLeft);
-    expect(freeLeftLineFor('C', false)).toBeNull();
-    expect(freeLeftLineFor('A', true)).toBeNull();
-    expect(freeLeftLineFor('B', true)).toBeNull();
-  });
-  it('StartFrame이 그 줄을 그린다', () => {
-    const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('freeLeftLineFor');
-    expect(f).toContain('id="free-left"');
-  });
-  it('C 준비 틀은 무료를 쓰지 않는다(shouldConsumeFree 그대로)', () => {
-    expect(src('src/application/draftFlow.ts')).toMatch(/shouldConsumeFree[^\n]*v\.state === 'A'/);
-  });
-});
 
 describe('4 A 준비 화면 끝 글자 링크 사이 간격', () => {
   it('링크 줄은 줄 나눔·간격 16', () => {
@@ -87,18 +71,10 @@ describe('6 맞는 대회 카드 — 둘째 줄 이유, 자격 배지는 그 아
 });
 
 describe('7 화면 위 여백 — 제목 위 그래픽 시작 높이 한 값', () => {
-  it('상세·구독·준비 그래픽 위 여백이 모두 0', () => {
+  it('상세·준비 그래픽 위 여백이 모두 0', () => {
     const top = (css: string, sel: string) => (css.match(new RegExp(`\\${sel} \\{[^}]*margin: (\\d+)(?:px)? `)) ?? [])[1];
     expect(top(src('src/layouts/Layout.astro'), '.d-hero')).toBe('0');
-    expect(top(src('src/components/StartSubscribeDecision.astro'), '.sd-hero')).toBe('0');
     expect(src('src/components/StartFrame.astro')).not.toMatch(/\.f-hero \{[^}]*margin/);
   });
 });
 
-describe('8 구독 결정 — 초안 없는 길(k=f) 제목은 core subscribe.frameTitle', () => {
-  it('data-frame-title 출처가 frameTitle', () => {
-    expect(SCREEN_COPY.subscribe.frameTitle).toBeTruthy();
-    const s = src('src/components/StartSubscribeDecision.astro');
-    expect(s).toMatch(/data-frame-title=\{SUB\.frameTitle\}/);
-  });
-});

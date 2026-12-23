@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DRAFT_COPY, aiBanExcerpt } from '@gonggokok/core';
-import { banQuoteLine, nbspDot, freeLeftLineFor } from '../src/application/draftFlow.ts';
+import { banQuoteLine } from '../src/application/draftFlow.ts';
 import { searchEmptyLine } from '../src/application/findFlow.ts';
 import { awardCandidates } from '../src/application/awardFlow.ts';
 
@@ -36,19 +36,6 @@ describe('2 검색어가 있는 0건 빈 상태엔 해결 한 줄', () => {
 });
 
 describe('3 「 · 」 앞 줄바꿈 금지(nbsp) — 미니앱·어플과 같은 처리', () => {
-  it('「·」 앞 공백만 nbsp로', () => {
-    expect(nbspDot('가 · 나 · 다')).toBe('가 · 나 · 다');
-    expect(nbspDot('가 나')).toBe('가 나');
-  });
-  it('무료 남음 줄은 core 한 문장(「·」 없음)', () => {
-    expect(freeLeftLineFor('C', true)).toBe(DRAFT_COPY.draftFreeLeft);
-    expect(DRAFT_COPY.draftFreeLeft).toBe('무료 1개는 그대로 있어요');   // core 0f93ea4 — 원인은 바로 위 draftFailNote 한 줄(웹 20회차 r1)
-  });
-  it('주 버튼 아래·무료 남음·상세 안내가 nbspDot을 거친다', () => {
-    expect(src('src/components/StartPicks.astro')).toContain('nbspDot(');
-    expect(src('src/components/StartFrame.astro')).toContain('nbspDot(');
-    expect(src('src/components/DetailFit.astro')).toContain('nbspDot(');
-  });
   it('맞는 대회 주 버튼 아래는 core 「무료 1개」 문장', () => {
     expect(DRAFT_COPY.draftFreeNotice).toBe('무료는 대회 1개예요 · 이 대회에 쓰면 다른 대회는 첫 항목만 보여요');
   });

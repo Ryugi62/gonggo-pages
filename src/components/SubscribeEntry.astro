@@ -18,11 +18,11 @@ import Chevron from './Chevron.astro';
         {SUB_TOPICS.map((t) => <option value={t}>{SUB_TOPIC_LABEL[t]}</option>)}
       </select>
     </label>
-    <label class="rc"><input id="sub-consent" type="checkbox" /><span>[필수] 개인정보 수집·이용 동의 — 이메일과 관심 분야를 마감 임박 공고 메일을 보내는 데에만 쓰고, 구독을 끊는 날(답장으로 「수신 거부」) 또는 <span class="nw">2027-11-02</span> 중 빠른 날 지워요. 동의를 거부해도 무료 기능은 그대로 쓸 수 있고, 메일 구독만 못 해요. <a href="/privacy/">자세히</a></span></label>
-    <button class="btn primary block" id="sub-send" type="button">구독하기</button>
-    <p class="small" id="sub-msg" role="status" aria-live="polite">동의해야 구독할 수 있어요.</p>
+    <label class="rc"><input id="sub-consent" type="checkbox" /><span>[필수] 개인정보 수집·이용 동의 — 이메일과 관심 분야를 마감 임박 공고 메일을 보내는 데에만 쓰고, 그만 받는 날(답장으로 「수신 거부」) 또는 <span class="nw">2027-11-02</span> 중 빠른 날 지워요. 동의를 거부해도 다른 기능은 그대로 쓸 수 있고, 메일만 못 받아요. <a href="/privacy/">자세히</a></span></label>
+    <button class="btn primary block" id="sub-send" type="button">메일 받기</button>
+    <p class="small" id="sub-msg" role="status" aria-live="polite">동의해야 메일을 받을 수 있어요.</p>
   </form>
-  <p id="sub-done" hidden role="status"><strong>구독 신청이 접수됐어요.</strong> 운영자가 다음에 공고를 정리할 때 마감이 가까운 공고를 골라 메일로 보낼게요. 끊고 싶으면 그 메일에 「수신 거부」라고 답장해 주세요.</p>
+  <p id="sub-done" hidden role="status"><strong>신청이 접수됐어요.</strong> 운영자가 다음에 공고를 정리할 때 마감이 가까운 공고를 골라 메일로 보낼게요. 끊고 싶으면 그 메일에 「수신 거부」라고 답장해 주세요.</p>
 </section>
 <style>
   .rf input:focus-visible, .rc input:focus-visible, .sub-entry select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

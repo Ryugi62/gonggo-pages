@@ -31,7 +31,7 @@ export function llmsTxt(site: string, i: LlmsInput): string {
     ...(i.hasRolling ? [link('상시 모집 공고', '/rolling/', '마감일이 없는 공고')] : []),
     ...i.categories.map((c) => link(`${c.name} 공고`, `/c/${c.slug}/`, `${c.count}건`)),
     link('사이트맵', '/sitemap.xml', '공고 페이지 주소 목록'),
-    link('마감 캘린더 구독', '/cal/all.ics', '전체 공고의 마감일 일정 파일'),
+    link('마감 캘린더 받기', '/cal/all.ics', '전체 공고의 마감일 일정 파일'),
     '',
     `## 이번 주 마감 창업 공고 (${i.weekRange})`,
     ...i.weekItems.slice(0, LLMS_WEEK_MAX).map((l) => link(l.name, `/g/${l.slug}/`, `${deadlineLabel(l) ?? '상시'} 마감 · ${aiUseSentence(l.aiUse)}`)),

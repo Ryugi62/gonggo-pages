@@ -14,10 +14,10 @@ const open = data.listings.filter((l: any) => isOpenAt(l, T, buildTime()));
 const rowDays = (h: string) => [...h.matchAll(/data-row-deadline="([^"]+)"/g)].map((m) => m[1]);
 
 describe('AC-131 기준일 = 빌드 날', () => {
-  it('열린 상세(빌드 날 기준)는 전부 문 1개, 지난 공고는 목록·홈에 행으로 없다', () => {
+  it('열린 상세(빌드 날 기준)에 앱 문 0, 지난 공고는 목록·홈에 행으로 없다', () => {
     let n = 0;
-    for (const l of open) { const h = read(`dist/g/${l.slug}/index.html`); expect((h.match(/<a\b[^>]*data-intent="\/intent\/app-card"/g) ?? []).length, l.slug).toBe(1); /* §55 7회차: 공고별 문 */ n++; }
-    console.log(`열린 상세(${T}) ${n}건, 문 링크 ${n}건`);
+    for (const l of open) { const h = read(`dist/g/${l.slug}/index.html`); expect((h.match(/<a\b[^>]*data-intent="\/intent\/app-card"/g) ?? []).length, l.slug).toBe(0); n++; }
+    console.log(`열린 상세(${T}) ${n}건`);
     expect(n).toBeGreaterThan(1500);
   }, 120_000);
   it('홈 「마감 임박」·목록 행은 전부 오늘 이후', () => {
@@ -70,12 +70,12 @@ describe('AC-132·133 배지 스크립트·여백', () => {
 });
 
 describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
-  it('열린 상세: 제목 → 누가 낼 수 있나요 → 비슷한 공고 → 문·읽는 법(§45)', () => {
+  it('열린 상세: 제목 → 누가 낼 수 있나요 → 비슷한 공고 → 읽는 법(§45)', () => {
     for (const l of open.filter((x: any) => x.deadline && x.eligibilityQuote).slice(0, 150)) {
       const h = read(`dist/g/${l.slug}/index.html`);
       // 23회차 r1(a454907): 인용이 칩(자격 행 값)과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 그리지 않고 자격은 정보 행 칩 링크로 남는다 — 인용을 싣는 상세는 아래 순서가 그대로
       const shown = !!shownElig(l);
-      const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), h.indexOf('id="rel-h"'), h.indexOf('class="rows door"')]; // §45 AC-202 문은 비슷한 공고 뒤
+      const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), h.indexOf('id="rel-h"'), ...(h.includes('class="rows door"') ? [h.indexOf('class="rows door"')] : [])]; // 읽는 법이 없는 분류(장학)는 행도 없다
       expect(i.every((v) => v > 0), l.slug).toBe(true);
       expect([...i].sort((a, b) => a - b), l.slug).toEqual(i);
       if (shown) expect(h, l.slug).toContain('id="elig-q"'); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김
@@ -85,10 +85,6 @@ describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
         for (const t of audienceOf(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
       }
     }
-  });
-  it('문 행 PC 안내는 앱 줄 부제 안(§35)', () => {
-    const h = read(`dist/g/${open[0].slug}/index.html`);
-    expect(h).toMatch(/<span class="pc-note"> · 휴대폰의 토스 앱에서 열려요<\/span>/); // §35: 앱 줄 부제 안
   });
   it('read: 더 해 볼 수 있어요는 접힘(details), 안의 구독·조항 요청 id 그대로', () => {
     const f = readdirSync('dist/g').find((s) => existsSync(`dist/g/${s}/read/index.html`) && open.some((l: any) => l.slug === s))!;

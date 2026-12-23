@@ -1,7 +1,7 @@
 // 세 문 통일 U2·U3b(SPEC-세문통일 2026-12-07) — 웹 첫 화면은 core 글자로 비우고, 맞는 대회는 카드 1장씩 넘긴다.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import { SCREEN_COPY, homeTitle, picksCta, EMPTY_STATE, HEADER_ICON, ERROR_LINE } from '@gonggokok/core';
+import { SCREEN_COPY, picksCta, EMPTY_STATE, HEADER_ICON, ERROR_LINE } from '@gonggokok/core';
 import { sitePaths } from '../src/adapters/site/data.ts';
 
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -35,7 +35,7 @@ describe('§64 탐색 첫 화면 · 머리줄 내 정보', () => {
     const foot=find.slice(find.indexOf('<section class="find-more"'));
     expect(find.indexOf('id="list-wrap"')).toBeLessThan(find.indexOf('<section class="find-more"'));
     for(const key of ['categories.map','tags.map','/week/','/rolling/'])expect(foot).toContain(key);
-    expect(home).toContain('/portfolio/');expect(home).toContain('<TossMiniappLink');
+    expect(home).toContain('/portfolio/');expect(home).not.toMatch(/toss/i);
     expect(home).not.toMatch(/<details|<ListingList|id="soon-h"/);
   });
   it('/find/가 있고 옛 목록(마감 임박)을 보인다 · 사이트맵에 들어 있다', () => {

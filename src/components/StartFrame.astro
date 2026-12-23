@@ -1,37 +1,22 @@
 ---
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
-// 대필 금지 문장 하단 고정, 무료 1개 넘으면 잠금 안내(가격 표시 없음 — 11/24 「가격 숨겨」).
-import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_BENEFITS_HEADING, MORE_OPEN_LABEL, NEXT_PICKS_LABEL } from '../application/draftFlow.ts';
-import { DRAFT_SUBSCRIPTION_BENEFITS, SUBSCRIPTION_BENEFITS, subscriptionOffer, FRAME_COPY_LABEL, BENEFITS_HEADING, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
-import { planFunnelPath } from '../application/funnel.ts';
+// 대필 금지 문장 하단 고정. 모두 무료이고 잠긴 것이 없다(12/23). 초안은 저장된 것이 있으면 바로, 없으면 「AI 초안 만들기」를 눌렀을 때만 만든다.
+import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OPEN_LABEL, NEXT_PICKS_LABEL } from '../application/draftFlow.ts';
+import { FRAME_COPY_LABEL, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
 import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
-// SPEC §54 구독 메인 v4 — 잠김 화면은 앱 문 결제 블록과 같은 구독 약속(core 한 곳), 가격 숫자 없음.
-const OFFER = subscriptionOffer('web');
-interface Props { doorHref: string }
-const { doorHref } = Astro.props;
 ---
 <div id="frame">
   <BackLine fallback="/start/picks/" id="back" manual />
 
   <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div><div class="sk s2"></div><div class="sk s2"></div></div>
 
-  <!-- U4 초안 맛보기(꺼짐이면 숨김) — A 초안·B AI 금지·C 실패가 같은 자리, 주 버튼은 아래 #draft-cta 하나 -->
+  <!-- 초안 전체(상태 A) — 그 밖의 상태는 아래 준비 틀 -->
   <section id="draft" hidden>
     <div class="f-titlerow"><img class="f-hero" id="draft-hero" src={SCREEN_GRAPHIC.draft} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
     <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
-    <p class="sub" id="draft-note" hidden></p>
-    <p class="forbid-line draft-line" id="draft-line" hidden></p>
-    <p class="ban-quote" id="draft-ban" hidden></p>
-    <article class="draft-text" id="draft-text" hidden><h2 id="draft-h"></h2><div class="rows" id="draft-rows"></div></article>
-    <div id="draft-full" hidden></div>
-    <ol class="crit" id="draft-front" hidden></ol>
-    <p class="sub draft-lockline" id="draft-lockline" hidden></p>
-    <ul class="draft-locks" id="draft-locks" aria-label="잠긴 항목" hidden></ul>
-    <h2 class="draft-benefits-h" id="draft-benefits-h" hidden>{DRAFT_BENEFITS_HEADING}</h2>
-    <ul class="draft-benefits" id="draft-benefits" aria-label="앱에서 열려요" hidden>{DRAFT_SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
-    <ul class="draft-benefits" id="draft-benefits-frame" aria-label="앱에서 열려요" hidden>{SUBSCRIPTION_BENEFITS.map((b) => <li>{b}</li>)}</ul>
-    <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener" hidden>{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/" hidden>{NEXT_PICKS_LABEL} ›</a></p>
+    <div id="draft-full"></div>
+    <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
     <a class="draft-has to-editor" href="/start/draft/" hidden>내 아이디어로 초안 쓰기·이어 쓰기 ›</a>
   </section>
 
@@ -39,9 +24,6 @@ const { doorHref } = Astro.props;
     <div class="f-titlerow"><img class="f-hero" id="body-hero" src={SCREEN_GRAPHIC.frame} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"></span><span class="f-ts" id="title-status"></span></h1></div></div>
     <a class="prep-info" id="body-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="title-note" hidden></p>
-    <p class="sub" id="free-left" hidden></p>
-    <button class="btn secondary block" type="button" id="draft-again" hidden></button>
-    <a class="draft-has" id="draft-has" href="/start/picks/?draft=1" hidden>초안이 있는 맞는 대회 보기 ›</a>
     <a class="draft-has to-editor" href="/start/draft/" hidden>내 아이디어로 초안 쓰기·이어 쓰기 ›</a>
     <p class="forbid-line title-forbid" id="title-forbid" hidden></p>
     <p class="ban-quote" id="title-ban" hidden></p>
@@ -92,23 +74,6 @@ const { doorHref } = Astro.props;
 
   </article>
 
-  <section id="locked" class="state" hidden>
-    <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
-    <h2 id="lock-title">무료 틀 1개를 다 썼어요</h2>
-    <p class="lock-name" id="lock-name" hidden></p>
-    <p class="sub" id="lock-sub">{OFFER.headline}</p>
-    <figure class="lock-qr" id="lock-qr" hidden><div class="qr-img" id="lock-qr-img"></div><figcaption class="small" id="lock-qr-cap">휴대폰 카메라로 찍으면 토스 앱이 열려요</figcaption></figure>
-    <div class="gain">
-      <p class="gain-h">{BENEFITS_HEADING}</p>
-      <ul>
-        {OFFER.benefits.map((b) => <li>{b}</li>)}
-      </ul>
-    </div>
-    <p class="name-label small" id="name-label" hidden>토스 앱에서 검색할 이름 · 누르면 복사돼요</p>
-    <p class="name-box" id="name-box" hidden></p>
-    <p class="lock-acts"><a class="reopen" id="reopen" hidden>무료로 연 틀 다시 보기</a></p>
-  </section>
-
   <section id="missing" class="state" hidden>
     <img src={EMPTY_GRAPHIC.missing} alt="" width="96" height="96" />
     <h2 id="missing-title">이 대회는 마감됐거나 목록에 없어요</h2>
@@ -128,16 +93,16 @@ const { doorHref } = Astro.props;
 </div>
 
 <div class="cta-bar frame-bar" id="bar" hidden>
-  <p class="nogw" id="nogw">{DRAFT_ON ? FRAME_BAR_NOTE : copyNote(DRAFT_ON)}</p>
-  <div class="bar-acts one">
+  <p class="nogw" id="nogw" role="status">{FRAME_BAR_NOTE}</p>
+  <div class="bar-acts one" id="bar-acts">
     <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
+    <button class="cta" id="draft-make" type="button" hidden>{DRAFT_MAKE.cta}</button>
   </div>
 </div>
 <div class="cta-bar frame-bar" id="draft-bar" hidden>
   <p class="nogw" id="draft-nogw">{copyNote(DRAFT_ON)}</p>
-  <div class="bar-acts one"><a class="cta" id="draft-cta" href="#" role="button"></a></div>
+  <div class="bar-acts one"><button class="cta" id="draft-cta" type="button">{DRAFT_COPY_CTA}</button></div>
 </div>
-<div class="cta-bar" id="locked-bar" hidden><a class="cta" href={doorHref} target="_blank" rel="noopener" data-intent={planFunnelPath('DOOR')}><span class="m-only" id="m-cta">{OFFER.ctaHome}</span><span class="pc-only">휴대폰 토스 앱으로 열기</span></a><p class="pc-note small"><span class="m-only" id="m-hint">공고콕 첫 화면이 열려요 · 위 이름으로 검색해요</span><span class="pc-only">휴대폰 토스 앱 공고콕 검색칸에 입력해요 · <b id="pc-name">이 공고 이름</b></span></p></div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">{EMPTY_STATE.cta}</a></div>
 <div class="cta-bar" id="no-answers-bar" hidden><a class="cta" href="/start/">{NO_ANSWERS.cta}</a></div>
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
@@ -157,9 +122,6 @@ const { doorHref } = Astro.props;
   .prep-info .pi-d.soon { color: var(--no); }
   .prep-info .pi-d.warn { color: var(--warn); }
   @media (hover: hover) { .prep-info:hover { color: var(--text); } }
-  .draft-benefits-h { margin: 24px 0 0; font-size: 17px; }
-  .draft-benefits-h[hidden] { display: none; }
-  .draft-benefits-h + .draft-benefits { margin-top: 8px; }
   .more-d:not([open]) + .draft-srcrow.body-exits { margin-top: 0; }   /* 23회차 r1: B·C 출구 행 묶음(공고 원문 보기 · 맞는 대회로 돌아가기)은 펼친 내용 아래(페이지 끝) — A와 같은 꼴·같은 자리 */
   .orig::after { content: ' ›'; white-space: pre; }
   .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
@@ -170,6 +132,7 @@ const { doorHref } = Astro.props;
   .src-badge.default { background: var(--card); color: var(--sub); }   /* 11회차: 경고색은 B의 금지 줄 하나만 — 「공식 아님」 배지까지 주황이면 한 화면에 경고가 셋 */
   #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }
   /* 10회차 r1: 이름 줄(core titleName 24자)과 상태 줄을 나눠 상태가 2줄 말줄임에 잘리지 않는다 */
+  #draft-title:focus { outline: none; }   /* 초안이 다 되면 스크립트가 옮긴 초점 — 누르는 것이 아니다 */
   .f-tn { display: inline; }
   .f-ts { display: inline; }
   .f-tn::after { content: ' '; white-space: pre-wrap; }   /* 이름과 상태 말 사이 공백 — 줄이 바뀌면 줄 머리에서 접힌다(마진은 줄 머리에 남아 들여써 보였다) */
@@ -219,7 +182,7 @@ const { doorHref } = Astro.props;
   .check-notice[hidden] { display: none; }
   .en-note { margin: 8px 0 0; color: var(--muted); }
   .en-note[hidden] { display: none; }
-  .quote + .sub { margin-top: 12px; }
+  .quote ~ .sub { margin-top: 12px; }
   .more-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .more-d[open] summary::after { transform: rotate(-135deg); }
   .more-d { margin-top: 0; border-top: 1px solid var(--line); }
@@ -231,42 +194,23 @@ const { doorHref } = Astro.props;
   .forbid-line[hidden] { display: none; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
   .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
-  .src-top { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; }
-  .src-top[hidden] { display: none; }
-  .src-top .small { color: var(--muted); }
   .quote-line.none { color: var(--muted); }
   .kit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
   #body .kit { margin-top: 24px; }
   #body .kit:first-of-type { margin-top: 24px; }
-  .after-links { margin: 32px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
   .state { text-align: center; padding: 32px 0; }
-  .reopen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; font-size: 15px; font-weight: 600; text-decoration: none; }
-  .reopen[hidden] { display: none; }
-  #locked-bar .pc-note { display: block; text-align: center; max-width: 680px; margin: 8px auto 0; }
-  #locked-bar .pc-only { display: none; }
-  #locked-bar .cta .pc-only { display: none; }
-  @media (hover: hover) and (pointer: fine) { #locked-bar .pc-only, #locked-bar .cta .pc-only { display: inline; } #locked-bar .m-only { display: none; } }   /* 검수 v4: 휴대폰에서도 도착 안내(r2·r3) */
-  .gain { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); text-align: left; }   /* 회색 상자 대신 흰 바탕 목록(검수 r20) */
-  #locked { padding-bottom: 120px; }   /* 하단 고정 바에 목록이 가리지 않게 */
-  .lock-acts { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0 0; }
   .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
   .tm-textbtn[hidden] { display: none; }
-  .gain-h { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
-  .gain ul { margin: 0; padding: 0; list-style: none; }
-  .gain li { position: relative; padding: 8px 0 8px 36px; font-size: 15px; line-height: 1.5; }
-  .gain li::before { content: ''; position: absolute; left: 0; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-weak); }
-  .gain li::after { content: ''; position: absolute; left: 7px; top: 14px; width: 9px; height: 5px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }   /* §55 4회차(4회차 r2): 앱 구독 안내·결제 블록과 같은 「연파랑 원 안 체크」 한 모양 */
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; }
   .state .btn { margin-top: 12px; }
   .state .btn { margin-top: 24px; }
   /* 하단 바는 단색 + 위 1px 선 — Layout의 그라데이션 바와 같은 우선순위라 한 겹 더 좁힌다(검수 r10·r11: 본문 글자 비침) */
-  .frame-bar[hidden] { display: none; }
+  .frame-bar[hidden], #missing-bar[hidden], #no-answers-bar[hidden] { display: none; }
   /* U4 초안 맛보기 — 회색 상자 없이 여백·Border로 구분, 글자 3단(제목>본문>보조) */
   #draft[hidden], #draft [hidden], .f-titlerow[hidden] { display: none; }
   #draft .sub { margin: 16px 0 0; }
-  .draft-line { margin: 12px 0 0; font-weight: 700; }
   .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
   .draft-text { padding-bottom: 16px; margin-top: 8px; }   /* 16회차 r1: 평가항목/초안 첫 항목이 첫 화면 40% 안에서 시작 */
   /* 14회차 결정 E: 블록 머리의 「예시 문장」 이름은 그리지 않는다 — 항목 소제목(core 이름표) 한 번만 */
@@ -283,76 +227,51 @@ const { doorHref } = Astro.props;
   .draft-text .rows p:first-child, #draft-full .rows p:first-child { margin-top: 0; }
   .rows .lab { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }   /* 이름표(쓸 것·넣을 근거·예시 문장) — 보조 단 */
   .ban-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* 15회차: 원문 근거는 두 줄까지 — 평가항목이 첫 화면 위쪽에서 시작 */   /* B 근거 — 금지 강조 줄 아래 원문 한 줄(보조 단) */
-  .ban-quote[hidden], .draft-srcrow:has(#draft-src[hidden]):has(#draft-next[hidden]) { display: none; }
+  .ban-quote[hidden] { display: none; }
   .draft-srcrow { display: flex; flex-direction: column; margin: 16px 0 0; border-top: 1px solid var(--line); }   /* 21회차 r1: 글자 링크가 둘 이상이면 C와 같은 아래 행 묶음(같은 높이·구분선 한 줄씩) */
-  .draft-benefits:not([hidden]) ~ .draft-srcrow { margin-top: 0; border-top: 0; }   /* 혜택 목록 맨 밑 선이 이미 있다 — 선 두 줄 0 */
   .draft-srcrow .orig, .draft-srcrow .draft-next { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; text-decoration: none; }
   .draft-srcrow .orig:not([hidden]) + .draft-next { border-top: 1px solid var(--line); }
   .draft-srcrow .draft-next { color: var(--brand-text); }
   .draft-srcrow .orig[hidden], .draft-srcrow .draft-next[hidden] { display: none; }
   .draft-srcrow .draft-next:active { opacity: .6; }
   @media (hover: hover) { .draft-srcrow .draft-next:hover, .draft-srcrow .orig:hover { opacity: .8; } }
-  .draft-lockline { margin: 24px 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
-  .draft-lockline[hidden] { display: none; }
-  .draft-benefits { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .draft-benefits[hidden] { display: none; }
-  .draft-benefits li { position: relative; padding: 16px 0 16px 36px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
-  .draft-benefits li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233182f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/20px no-repeat; }
-  .draft-locks { list-style: none; margin: 0; padding: 0; }
-  .draft-locks li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-  .draft-locks li::before { content: ''; flex: none; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/20px no-repeat; }
-  #draft-front { margin-top: 24px; }
-  .bar-acts.one { grid-template-columns: 1fr; }
   #draft-bar .cta { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-  .gain-h + ul { margin-top: 0; }
   .f-titlerow { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .f-titlerow .f-tt { width: 100%; min-width: 0; }
   .f-titlerow h1 { margin: 0; }
   .f-hero { flex: none; }
-  .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }   /* 하단 바 높이 줄임(검수 gk10a) */
+  .nogw { max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); }
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
+  .bar-acts.one { grid-template-columns: 1fr; }
+  #draft-make[hidden] { display: none; }
+  #draft-make:disabled { opacity: .55; cursor: default; transform: none; }
+  #draft-make[aria-busy]::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #draft-make[aria-busy]::before { animation-duration: 3s; } }
   .bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }
   .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
   .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--card); color: var(--sub); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   .cta:active, .copy-md:active, .btn:active { transform: scale(0.98); }
   @media (hover: hover) { .copy-md:hover { background: var(--pressed); } .cta:hover { filter: brightness(1.08); } }
-  #locked-bar[hidden], #missing-bar[hidden], #no-answers-bar[hidden] { display: none; }
   #copy-ai { margin-top: 8px; padding: 0; }
   #title-note { margin: 16px 0 0; }
   #title-note[hidden] { display: none; }
-  #draft-again[hidden] { display:none; }
-  #draft-again { margin-top:12px; min-height:44px; }
-  #free-left { margin: 8px 0 0; }
-  #free-left[hidden] { display: none; }
   .draft-has { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--brand-text); }   /* 16회차 r1: C 준비 틀 「초안이 있는 맞는 대회 보기 ›」(세 문 같은 글자) */
   .draft-has[hidden] { display: none; }
   .toast { position: fixed; left: 20px; right: 20px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; background: var(--toast-bg); color: var(--on-brand); font-size: 15px; text-align: center; z-index: 40; }
   .toast[hidden] { display: none; }
-  .name-box { margin: 16px auto 0; max-width: 680px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; text-align: center; user-select: all; -webkit-user-select: all; }
-  .name-box[hidden], .name-label[hidden] { display: none; }
-  #locked { padding-bottom: 160px; }   /* §55 3회차: 이름 칸·다시 보기가 하단 고정 바(버튼+안내 줄)에 가리지 않게 */
-  .lock-qr { margin: 16px 0 0; } .lock-qr .qr-img { width: 160px; height: 160px; padding: 8px; background: var(--on-brand); border: 1px solid var(--line); border-radius: 12px; } .lock-qr .qr-img svg { display: block; width: 100%; height: 100%; } .lock-qr figcaption { margin-top: 8px; color: var(--sub); }   /* §55 4회차: PC QR */
-  #locked { text-align: left; } #locked img { margin: 0 0 16px; }   /* §55 4회차(3회차 r1): 앱 잠긴 틀 머리와 같은 왼쪽 정렬(토스 Top 꼴) — 같은 잠김 상태 두 배치 금지 */
-  .lock-name { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: var(--sub); }   /* 제목 아래 한 줄(6회차 r1: 메타가 제목 위로 올라가지 않게) */
-  #locked .lock-name[hidden] { display: none; }   /* §55 2회차: 공고 이름 한 줄 */
-  .name-label { margin: 24px auto 0; max-width: 680px; text-align: left; color: var(--sub); }
-  .name-box { cursor: pointer; }
   .toast.low { bottom: calc(120px + env(safe-area-inset-bottom)); }   /* 검수 v4 r3: 잠김 화면에선 하단 버튼 바로 위 — 약속 목록을 가리지 않게 */
 </style>
 
 <script>
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
-  import { prepFrameLink, carryFromWeb, LOCK_SUB_NO_PREP, WEB_OFFER as OFFER } from '../domain/tossLink.ts';
-  import { qrSvg } from '../application/qrSvg.ts';   // §55: 잠김 버튼 글자(앱 틀로 바로 / 앱 첫 화면)는 core 한 곳
-  import { planFunnelPath } from '../application/funnel.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { showDraftRetry } from '../application/draftEditor.ts';
-  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING as LOCKED_HEAD, labelPlan, heroOf, usedNameOf, prepLockLineFor, freeLeftLineFor, nbspDot, DRAFT_ON, continueHref, lockedCtaHref, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, draftView, draftCopyText, canOpenFreeFor, frameFrontOf, isDraftAllowed, aLockNoteOf, draftRowsOf, toHaeyo, shouldConsumeFree, showAiCopy, lockedHeadingsOf, type DraftView } from '../application/draftFlow.ts';
+  import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
-  import { decodePool, openFrame, toMarkdown, toAiPrompt, frameSourceLabel, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
+  import { decodePool, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const slug = new URLSearchParams(location.search).get('g') ?? '';
@@ -368,7 +287,7 @@ const { doorHref } = Astro.props;
   const pickN = new URLSearchParams(location.search).get('p');
   const picksHref = picksHrefFor(location.search, pickN);
   { const bn = document.getElementById('body-next') as HTMLAnchorElement | null; if (bn) bn.href = picksHref; }   // 23회차 r1: B·C 끝 출구도 A와 같은 길
-  // 8회차 r1 막힘: 상세·맞는 대회·찾기 어디서 왔든 같은 사이트 앞 기록이 있으면 온 곳으로(history.back), 구독 결정에서 왔으면 기록을 바꿔 이동(고리 0),
+  // 8회차 r1 막힘: 상세·맞는 대회·찾기 어디서 왔든 같은 사이트 앞 기록이 있으면 온 곳으로(history.back), 준비 화면끼리 옮겨 왔으면 기록을 바꿔 이동(고리 0),
   // 앞 기록이 없을 때만 링크 — 맞는 대회(답이 없으면 질문). 글자도 실제 갈 곳과 같게(prepBackLabel).
   let answeredBefore = false; try { answeredBefore = !!(localStorage.getItem('gk_start') || localStorage.getItem('gk_intake')); } catch { answeredBefore = false; }
   let refPath = '';
@@ -498,82 +417,51 @@ const { doorHref } = Astro.props;
     }));
   }
 
-  /** U4 — 세 상태가 같은 자리. B·C는 틀 앞부분(열린 사람은 아래 틀 전체), A는 초안만. 주 버튼은 #draft-cta 하나(열린 B·C는 틀 복사 바가 주 버튼) */
-  function paintDraft(v: DraftView, front: ReturnType<typeof frameFrontOf> | null, name: string, f: PrepFrame | null, extra: { ban: string | null; url: string | null; freeLeft?: boolean; usedName?: string | null }) {
-    const show = (id: string, on: boolean) => { $(id).hidden = !on; };
-    $('draft').hidden = false;
-    $<HTMLImageElement>('draft-hero').src = heroOf(v.state); $<HTMLImageElement>('body-hero').src = heroOf(v.state);   // 상태마다 그래픽 1개(A 📝 · B 🚫 · C 📑)
-    const tp = prepTitleParts(name, v.title.replace(titleNameFull(name), '{name}'));   // 이름 줄 + 상태 줄(10회차 r1: 상태 말이 말줄임에 잘리던 결함)
-    const shown = prepTitleShown(name);   // 16회차 r1: 이름 18자+「…」 뒤에 상태 말이 이어 붙고(제목 2줄), 전체 이름은 제목 아래 한 줄
-    paintTitle($('draft-title'), shown.name, tp.status, shown.full);   // 14회차 r1: 이름은 전체 한 번(잘린 이름 + 보조 줄 전체 이름 중복 0, 제목은 두 줄까지 허용)
-    // A의 제목 아래 고지 한 줄은 하단 CTA 위 copyNote와 같은 말 — 한 번만(CTA 위 것을 남긴다, 5회차 r1)
-    // 15회차 r2: 무료를 다른 대회에 쓴 뒤 열린 잠긴 A — 주 버튼이 왜 토스 앱인지(잠긴 이유)를 스크롤 없이 제목 아래에
-    const aLockNote = v.state === 'A' && !!v.lockLine;
-    show('draft-note', (!!v.note && v.state !== 'A') || aLockNote); $('draft-note').textContent = aLockNote ? aLockNoteOf(v.lockLine!) : (v.note ?? '');
-    show('draft-ban', !!extra.ban); $('draft-ban').textContent = extra.ban ?? '';
-    const ds = $<HTMLAnchorElement>('draft-src'); ds.hidden = !extra.url || (!!f && v.state !== 'A'); if (extra.url) ds.href = extra.url;   // 열린 B·C는 아래 틀의 「공고 원문 보기」가 같은 일
-    show('draft-line', !!v.forbiddenLine); $('draft-line').textContent = v.forbiddenLine ?? '';   // 27회차 r1: 배지와 같은 말이 겹쳤다 — 미니앱·어플처럼 core 문장 한 줄뿐
-    const preview = !!v.body;
-    show('draft-text', preview); $('draft-h').textContent = v.heading ?? ''; const seenLabels = { labeled: false }; paintRows($('draft-rows'), v.body ?? '', seenLabels);
-    const full = $('draft-full'); full.replaceChildren();
-    for (const s of v.sections) { const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading; const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body, seenLabels); sec.append(h, rows); full.append(sec); }
-    show('draft-next', v.state === 'A'); $<HTMLAnchorElement>('draft-next').href = picksHref;   // 21회차 r1: A 끝 다음 행동 — 복사한 뒤 막다른 느낌 0
-    show('draft-full', v.sections.length > 0);
-    show('draft-lockline', false);   // 잠김 이유(draftLocked)는 버튼 바로 위 한 곳에서만(9회차 r1: 같은 말 세 번 0)
-    const locks = $('draft-locks'); locks.replaceChildren(...v.lockedHeadings.map(li)); show('draft-locks', v.lockedHeadings.length > 0);
-    const fr = $('draft-front'); fr.replaceChildren();
-    if (front && v.showFrame) for (const c of front) {
-      const item = document.createElement('li'); const head = document.createElement('div'); head.className = 'ch';
-      const b = document.createElement('b'); b.textContent = c.name; head.append(b);
-      if (c.weight !== null) { const w = document.createElement('span'); w.className = 'w'; w.textContent = `${c.weight}점`; head.append(w); }
-      const ev = document.createElement('ul'); ev.className = 'ev'; c.evidence.forEach((e) => ev.append(li(e))); item.append(head, ev); fr.append(item);
-    }
-    show('draft-front', fr.childElementCount > 0);
-    if (f) {   // 열린 사람: A는 초안만(틀은 숨김), B·C는 틀 전체가 아래에 — 제목만 이 화면 글자로
-      $('body').hidden = v.state === 'A';
-      paintTitle($('title'), shown.name, tp.status, shown.full);
-      if (v.state !== 'A') {
-        ($('draft-title').closest('.f-titlerow') as HTMLElement).hidden = true;
-        show('draft-info', false);   // 15회차: 대회 정보 줄도 아래 틀 쪽(#body-info) 한 번만 — 그래픽 위에 또 그려지던 중복
-        show('draft-note', false);   // 제목이 아래 틀 쪽으로 옮겨 가므로 제목 아래 한 줄(C)도 같이
-        show('draft-line', false);   // B 금지 줄도 틀 쪽 제목 바로 아래 강조 줄로(배지보다 위)
-        show('draft-ban', false);
-        const tn = $('title-note'); tn.textContent = v.note ?? ''; tn.hidden = !v.note;
-        const tf = $('title-forbid'); tf.textContent = v.forbiddenLine ?? ''; tf.hidden = !v.forbiddenLine;
-        const tb = $('title-ban'); tb.textContent = extra.ban ?? ''; tb.hidden = !extra.ban || !v.forbiddenLine;   // 금지 강조 줄 아래 원문 근거 한 줄
-      }
-    }
-    const fl = freeLeftLineFor(v.state, !!extra.freeLeft);   // C 준비 틀은 무료를 쓰지 않는다 — 무료가 남았다는 한 줄만(core draftFreeLeft)
-    const fle = $('free-left'); fle.textContent = fl ? nbspDot(fl) : ''; fle.hidden = !fl || !f;
-    $('draft-has').hidden = !fl || !f;   // 무료를 쓴 뒤엔 행도 없다(무료 남음 줄과 같은 조건)
-    if (!showAiCopy(v)) { $('copy-ai').remove(); $('copy-md').parentElement!.classList.add('one'); }   // 막힘 1: AI 금지(B)엔 AI 점검 버튼·안내가 없다 — 「틀 복사하기」만
-    const cta = $<HTMLAnchorElement>('draft-cta');
-    if (v.cta.kind === 'frame') { $('draft-bar').hidden = true; $('bar').hidden = false; return; }
-    $('bar').hidden = true; $('draft-bar').hidden = false;
-    cta.textContent = v.cta.label ?? '';
-    if (v.cta.kind === 'subscribe') {
-      // 10회차 r1(−2): 초안이 없는 길(B·C)은 초안을 약속하지 않는다 — 잠김 줄·혜택·구독 제목 모두 준비 틀 말(k=f)
-      const frameOnly = v.state !== 'A';
-      const decision = `/start/subscribe/?g=${encodeURIComponent(slug)}${pickN && /^\d$/.test(pickN) ? `&p=${pickN}` : ''}${frameOnly ? '&k=f' : ''}`;
-      cta.href = decision;   // 이어받기 링크를 구하기 전·실패해도 구독 결정 화면으로는 갈 수 있다
-      const nogw = prepLockLineFor(v.state, extra.usedName); $('draft-nogw').textContent = nogw ?? ''; $('draft-nogw').hidden = !nogw;   // 버튼 위 줄 = 이 버튼을 누르면 열리는 이유 — A는 맞는 대회·상세 주 버튼 아래가 이미 말했으니 비운다(한 곳만)
-      show('draft-benefits-h', true); $('draft-benefits-h').textContent = aLockNote ? LOCKED_HEAD : DRAFT_BENEFITS_HEADING;   // 21회차 r1: 잠긴 A는 이유 줄이 이미 「열려요」를 말해 짧은 머리 「구독하면」 — 자물쇠 행과 혜택 3줄이 구분된다
-      show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);   // 무엇이 열리는지 — 주 버튼 위 체크 목록 3줄(8회차 r1, SPEC 47줄)
-      void (async () => {
-        const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
-        const [inAppPrep, inAppDetail] = await Promise.all([getSet('/start/app-prep.json'), getSet('/start/app-detail.json')]);
-        const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
-        const usage = parseUsage(read('gk_usage'), today.slice(0, 7));
-        const now = prepFrameLink(slug, inAppPrep, carryFromWeb(read('gk_start')), inAppDetail);
-        const go = continueHref({ slug, answers: read('gk_intake'), freeUsed: usage.framesOpened[0] ?? null, fallback: now });
-        const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;
-        cta.href = lockedCtaHref({ isPC, decisionHref: decision, continueHref: go });
-        if (!isPC) { cta.target = '_blank'; cta.rel = 'noopener'; }
-      })();
+  type Row = { name: string; url: string } & Parameters<typeof isDraftAllowed>[0] & Parameters<typeof banQuoteOf>[0];
+  const net: DraftFetch = (u, init) => fetch(u, init);
+  let draftText = '';
+
+  /** 네 상태 — A는 초안만, M·B·C는 준비 틀 전체. 제목·한 줄·아래 버튼만 달라진다 */
+  function paint(v: DraftView, row: Row) {
+    const shown = prepTitleShown(row.name);
+    const status = prepTitleParts(row.name, v.title.replace(titleNameFull(row.name), '{name}')).status;
+    const a = v.state === 'A';
+    $('draft').hidden = !a; $('draft-bar').hidden = !a;
+    $('body').hidden = a; $('bar').hidden = a;
+    if (a) {
+      paintTitle($('draft-title'), shown.name, status, shown.full);
+      const seen = { labeled: false };
+      $('draft-full').replaceChildren(...v.sections.map((s) => {
+        const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading;
+        const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body, seen);
+        sec.append(h, rows); return sec;
+      }));
+      $<HTMLAnchorElement>('draft-src').href = row.url; $<HTMLAnchorElement>('draft-next').href = picksHref;
+      draftText = draftCopyText(row.name, v.sections);
       return;
     }
-    cta.removeAttribute('href');
-    cta.addEventListener('click', (e) => { e.preventDefault(); void copy(draftCopyText(name, v.sections), copyToast(copyDone, 'draft')); });
+    $<HTMLImageElement>('body-hero').src = heroOf(v.state);
+    paintTitle($('title'), shown.name, status, shown.full);
+    const line = (id: string, text: string | null) => { $(id).textContent = text ?? ''; $(id).hidden = !text; };
+    line('title-note', v.note); line('title-forbid', v.forbiddenLine); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);
+    if (!showAiCopy(v)) document.getElementById('copy-ai')?.remove();   // AI 금지(B)엔 AI 점검 버튼이 없다
+    const can = v.state === 'M';
+    $('draft-make').hidden = !can;
+    $('bar-acts').classList.toggle('one', !can); $('copy-md').className = can ? 'copy-md' : 'cta';   // 초안을 만들 수 있으면 틀 복사는 보조 버튼
+    $('nogw').textContent = can ? DRAFT_MAKE.note : FRAME_BAR_NOTE;
+  }
+
+  /** 초안 만들기 — 누른 사람에게만. 만드는 동안에도 준비 틀은 그대로 읽을 수 있다 */
+  async function make(row: Row) {
+    const b = $<HTMLButtonElement>('draft-make');
+    if (b.disabled) return;
+    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('nogw').textContent = DRAFT_MAKE.busyNote;
+    const r = await makeDraft(slug, deviceId(localStorage), net);
+    b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = DRAFT_MAKE.cta;
+    const v = draftView({ ready: true, name: row.name, allowed: true, result: r })!;
+    paint(v, row);
+    if (v.state === 'A') { window.scrollTo(0, 0); $('draft-title').setAttribute('tabindex', '-1'); $('draft-title').focus({ preventScroll: true }); return; }
+    if (v.state === 'M' && r.kind === 'fallback') { $('nogw').textContent = draftStopLine(r.reason); if (draftDone(r.reason)) { b.disabled = true; $('title-note').hidden = true; } }
   }
 
   async function load() {
@@ -606,68 +494,18 @@ const { doorHref } = Astro.props;
         if (dm && tone) { const d = document.createElement('b'); d.className = `pi-d ${tone}`; d.textContent = dm[1]; pt.replaceChildren(d, line.slice(dm[1].length)); } else pt.textContent = line;   // 15회차 r2: D-n 색 규칙을 정보 줄에도(0 이하 빨강·1~3 주황)
         a.hidden = false;
       }
-      // U4: 초안이 켜졌으면 서버 경로를 한 번(AI 금지 공고는 0번) — 5초 안에 못 받으면 C로 내려앉는다. 꺼짐이면 아래 기존 흐름 그대로.
-      const wantL = pool.find((l) => l.slug === slug);
-      let dv: DraftView | null = null;
-      const again = $<HTMLButtonElement>('draft-again');
-      again.hidden = true;
-      let retryDelay: number | null = null;
-      let freeLeft = false;
-      if (DRAFT_ON && wantL) {
-        const free = canOpenFreeFor(await store.get(), slug);
-        freeLeft = free;
-        const allowed = isDraftAllowed(wantL);
-        const result = allowed ? await loadDraft(slug, free, (u, init) => fetch(u, init)) : null;
-        if (free && result?.kind === 'fallback' && result.reason === 'repeated_sections') retryDelay = result.retryAfterMs ?? 60000;
-        dv = draftView({ ready: true, name: wantL.name, allowed, free, result, lockedFrame: free ? [] : lockedHeadingsOf(wantL, today) });
-      }
-      // 감점 5: 무료 1개는 초안 전체가 보이는 A에서만 쓴다 — B·C·맛보기는 기록을 남기지 않고 연다
-      const readOnlyStore: UsageStore = { get: store.get, set: async () => {} };
-      const res = await openFrame(src, shouldConsumeFree(dv) ? store : readOnlyStore, slug, today, 'free');
-      $('skeleton').hidden = true;
-      const extra = { ban: dv?.state === 'B' && wantL ? banQuoteOf(wantL) : null, url: wantL?.url ?? null, freeLeft, usedName: usedNameOf((await store.get()).framesOpened, slug, pool) };   // 22회차 r1: 잠김 줄에 무료를 쓴 대회 이름
-      if (dv && wantL && res.kind === 'opened') {
+      const res = await openFrame(src, store, slug, today, 'open');   // 연 준비 틀 기록은 첫 화면 「이어서 하기」가 쓴다
+      if (res.kind === 'opened' && infoL) {
+        const allowed = isDraftAllowed(infoL);
+        const result = DRAFT_ON && allowed ? await loadDraft(slug, true, net) : null;   // 저장된 초안만 — AI 금지 공고는 묻지 않는다
+        $('skeleton').hidden = true;
         render(res.frame);
-        paintDraft(dv, null, wantL.name, res.frame, extra);
-        if (dv.state === 'C' && retryDelay !== null) {
-          showDraftRetry($('title-note'), again, retryDelay, () => location.reload());
-        }
+        const v = draftView({ ready: DRAFT_ON, name: infoL.name, allowed, result });
+        if (v) paint(v, infoL);
+        $('draft-make').onclick = () => void make(infoL);
+        if (v?.state === 'M' && takePressed(sessionStorage, slug)) void make(infoL);
       }
-      else if (dv && wantL && res.kind === 'locked') paintDraft(dv, frameFrontOf(wantL, today), wantL.name, null, extra);
-      else if (res.kind === 'opened') render(res.frame);
-      else if (res.kind === 'locked') {
-        $('locked').hidden = false; $('locked-bar').hidden = false;
-        const want = pool.find((l) => l.slug === slug);
-        try { (window as unknown as { va?: (e: string, o: object) => void }).va?.('pageview', { route: '/intent/plan', path: planFunnelPath('LOCK') }); } catch { /* 계측 실패는 화면에 영향 없음 */ }
-        // §55 G3: 앱 번들에 이 공고 준비 틀이 있으면 버튼 하나로 토스 앱 그 틀에 바로(검색·붙여넣기 0). 없으면 앱 첫 화면 + 이름 표시(§54 그대로).
-        $('toast').classList.add('low');
-        const getSet = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : [])).catch(() => []).then((a) => new Set<string>(a as string[]));
-        const inAppPrep = await getSet('/start/app-prep.json');
-        const inAppDetail = inAppPrep.has(slug) ? new Set<string>() : await getSet('/start/app-detail.json');   // §55 4회차(4회차 r1): 준비 틀이 없어도 앱에 상세가 있으면 그 공고로
-        const prepDirect = inAppPrep.has(slug);
-        const direct = prepDirect || inAppDetail.has(slug);   // 바로 가는 공고(준비 틀 또는 상세) — 이름 검색·복사 없음
-        let carry = {}; try { carry = carryFromWeb(JSON.parse(localStorage.getItem('gk_start') ?? 'null')); } catch { /* 답 없음 */ }
-        const lockHref = prepFrameLink(slug, inAppPrep, carry, inAppDetail);
-        $<HTMLAnchorElement>('locked-bar').querySelector('a')!.href = lockHref;   // §55 4회차: 웹 답 2개를 앱 조건 빈 칸으로
-        $('m-cta').textContent = prepDirect ? OFFER.cta : direct ? OFFER.ctaDetail : OFFER.ctaHome;
-        if (!prepDirect) $('lock-sub').textContent = direct ? LOCK_SUB_NO_PREP.detail : LOCK_SUB_NO_PREP.home;   // §55 7회차(6회차 r1 심각도 3): 앱에 이 공고 틀이 없으면 지킬 수 있는 말만
-        $('m-hint').textContent = prepDirect ? '토스 앱에서 구독하면 이 공고 준비 틀이 바로 열려요' : direct ? '토스 앱이 열리면 이 공고가 바로 보여요' : '공고콕 첫 화면이 열려요 · 위 이름으로 검색해요';
-        const isPC = matchMedia('(hover: hover) and (pointer: fine)').matches;   // PC 클립보드는 휴대폰에 없다 — PC는 이름을 화면에 보여 준다(검수 v4 2회차 r2·r3)
-        if (want) $('pc-name').textContent = `「${want.name}」`;
-        if (isPC) { $('lock-qr-img').innerHTML = qrSvg(lockHref); $('lock-qr').hidden = false; $('locked-bar').hidden = true; }   // §55 4회차(r1·r2·r3): PC는 같은 링크 QR — 폰 카메라 1번 · PC에서 눌러도 폰이 안 열리는 버튼·같은 안내 두 번은 없앤다(4회차 r2)
-        if (isPC && direct) { $('lock-qr-cap').textContent = prepDirect ? '휴대폰 카메라로 찍으면 토스 앱에서 이 대회 준비 틀이 열려요' : '휴대폰 카메라로 찍으면 토스 앱에서 이 대회가 열려요'; document.querySelector('#locked-bar .pc-note .pc-only')!.textContent = '위 QR을 휴대폰 카메라로 찍으면 바로 열려요'; }
-        if (want && direct) { $('lock-name').textContent = want.name; $('lock-name').hidden = false; }   // §55 2회차(r1·r2): 어느 공고인지 한 줄 — 앱 도착 화면 맨 위 이름과 같은 공고
-        const lockedCta = $('locked-bar').querySelector('a');
-        // 바로 가는 공고는 이름을 조용히만 복사해 둔다(앱이 첫 화면으로 열려도 붙여 넣을 수 있게, 알림 없음). 첫 화면으로 가는 공고는 §54처럼 복사+알림.
-        if (want && lockedCta) lockedCta.addEventListener('click', () => { if (isPC) return; if (direct) { try { void navigator.clipboard?.writeText(want.name).catch(() => {}); } catch { /* 복사 못 해도 링크가 그 틀로 간다 */ } return; } void copy(want.name, '대회 이름을 복사했어요').then((ok) => { if (!ok) showNameBox(want.name); }); });
-        // 검수 v4 3회차(r1·r3): 복사가 안 되면 돌아왔을 때 이름을 바로 고를 수 있게(user-select: all)
-        function showNameBox(name: string) { const b = $('name-box'); b.textContent = name; b.hidden = false; $('name-label').hidden = false; $('name-box').onclick = () => { void copy(name, '대회 이름을 복사했어요'); }; }
-        if (want && !direct) showNameBox(want.name);   // 5회차(r1·r2·r3): 첫 화면으로 가는 공고는 검색할 이름이 보인다 · §55: 바로 가는 공고는 이름 칸 없음
-        const u = await store.get();
-        const first = u.framesOpened[0];
-        if (first) { const a = $<HTMLAnchorElement>('reopen'); a.href = `/start/frame/?g=${encodeURIComponent(first)}&p=${pickN && /^\d$/.test(pickN) ? pickN : ''}${new URLSearchParams(location.search).get('m') === 'liberal' ? '&m=liberal' : ''}`; a.hidden = false; }
-      }
-      else { $('missing').hidden = false; $('missing-bar').hidden = false; }
+      else { $('skeleton').hidden = true; $('missing').hidden = false; $('missing-bar').hidden = false; }
     } catch {
       $('skeleton').hidden = true;
       $('err').hidden = false;
@@ -700,6 +538,7 @@ const { doorHref } = Astro.props;
     return ok;
   }
   document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), copyToast(frameCopyDone, 'ai')));
+  $('draft-cta').addEventListener('click', () => void copy(draftText, copyToast(copyDone, 'draft')));
   $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), copyToast(frameCopyDone, 'frame')));
   $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? MORE_CLOSE_LABEL : MORE_OPEN_LABEL; });
   $('retry').addEventListener('click', load);
@@ -707,15 +546,13 @@ const { doorHref } = Astro.props;
 </script>
 
 <script>
-  // §65 준비 틀 → 공고별 초안 편집기. 편집기와 같은 판정(이 공고 준비 틀을 기존 규칙으로 연 기기 · 초안 금지 아님)일 때만 보인다 — 편집기 「잠김」에서 온 사람이 막다른 길 0
+  // §65 준비 틀 → 공고별 초안 편집기. AI 금지 공고에서는 보이지 않는다
   import { draftHref } from '../application/listingActions.ts';
-  import { parseUsage, kstToday } from '../application/startFlow.ts';
   const showEditorLinks = () => {
     const slug = new URLSearchParams(location.search).get('g') ?? '';
     if (!/^[A-Za-z0-9_-]{1,160}$/.test(slug)) return;
-    let opened: string[] = []; try { opened = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7)).framesOpened; } catch { opened = []; }
     const forbidden = !!document.getElementById('title-forbid') && !document.getElementById('title-forbid')!.hidden;
-    document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); const hide = !opened.includes(slug) || forbidden; if (a.hidden !== hide) a.hidden = hide; });
+    document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); const hide = forbidden; if (a.hidden !== hide) a.hidden = hide; });
   };
   addEventListener('load', () => { showEditorLinks(); new MutationObserver(showEditorLinks).observe(document.getElementById('frame')!, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
 </script>

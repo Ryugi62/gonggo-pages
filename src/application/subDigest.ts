@@ -20,7 +20,7 @@ export function renderSubDigest(items: PublicListing[], today: string, origin: s
   lines.push('공고는 수정될 수 있어요. 지원 전에 원문 공고에서 자격과 마감을 꼭 다시 확인해 주세요.');
   lines.push('');
   lines.push('— 수신 거부: 이 메일에 「수신 거부」라고 답장해 주시면 그날 이메일을 지우고 더는 보내지 않아요.');
-  lines.push('— 이 메일은 공고콕 마감 임박 메일 구독에 동의하신 분께만 주 1회 보내요. 보관 기간 등은 ' + `${origin}/privacy/ 에 있어요.`);
+  lines.push('— 이 메일은 공고콕 마감 임박 메일 받기에 동의하신 분께만 주 1회 보내요. 보관 기간 등은 ' + `${origin}/privacy/ 에 있어요.`);
   lines.push(`— 운영자 ${operator.name} · 문의 ${operator.email}`);
   return lines.join('\n');
 }

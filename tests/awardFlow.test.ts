@@ -51,8 +51,8 @@ describe('StartReview 화면 소스', () => {
     expect(s).toContain('글은 직접 쓰고 올려요');
     expect(s).not.toMatch(/blog\.naver|tistory|share\.(?:twitter|x)/);
   });
-  it('뒤로 = 준비 틀, 이미 연 틀만(잠김이면 열지 않음)', () => {
-    expect(s).toContain('openFrame');
+  it('뒤로 = 준비 틀, 틀 읽기는 한 함수', () => {
+    expect(s).toContain('reviewFrameOf');
     expect(s).toContain('reviewBackOf(');   // 12/08: 뒤로 글자·주소는 awardFlow.reviewBackOf 한 곳(공고 없이 열리면 내 정보)
     expect(readFileSync('src/application/awardFlow.ts', 'utf8')).toContain('/start/frame/?g=');
   });

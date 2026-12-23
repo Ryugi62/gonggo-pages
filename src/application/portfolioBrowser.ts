@@ -1,4 +1,4 @@
-import { PORTFOLIO, PORTFOLIO_TOSS_URL, TRACKS, type Track } from '../portfolio/content.ts';
+import { PORTFOLIO, TRACKS, type Track } from '../portfolio/content.ts';
 import { portfolioHref } from '../portfolio/render.ts';
 import { selectedExampleId } from '../portfolio/select.ts';
 
@@ -126,7 +126,7 @@ export function bindPortfolio(surface: Surface, log: Measure, nativeShare?: Nati
     const url = new URL(page.dataset.pfShareUrl!);
     url.searchParams.set('from', 'share');
     url.hash = id;
-    const fallbackUrl = surface === 'toss' ? PORTFOLIO_TOSS_URL : url.href;
+    const fallbackUrl = url.href;
     const text = `${title}\n${description}`;
     try {
       if (nativeShare) await nativeShare(text, track, id);

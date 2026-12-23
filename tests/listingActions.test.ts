@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { teamHref, draftHref, actionRows } from '../src/application/listingActions.ts';
-import { draftKey, editorMode, docSectionsText } from '../src/application/draftEditor.ts';
+import { draftKey, docSectionsText } from '../src/application/draftEditor.ts';
 import type { PublicListing } from '../src/domain/listing.ts';
 
 const L = (o: Partial<PublicListing> = {}): PublicListing => ({
@@ -21,15 +21,6 @@ describe('행이 가는 곳', () => {
 });
 
 describe('초안 편집기 판정 — 기존 금지·무료 규칙 그대로', () => {
-  it('AI 금지·평가항목 없음 = 요건 검토(생성 0)', () => {
-    expect(editorMode({ gate: 'ai_forbidden', framesOpened: ['ai-1'], slug: 'ai-1' })).toBe('review');
-    expect(editorMode({ gate: 'no_criteria', framesOpened: ['ai-1'], slug: 'ai-1' })).toBe('review');
-  });
-  it('이 공고 준비 틀을 기존 규칙(무료 1개)으로 연 기기만 편집, 아니면 잠김 → 준비 틀 화면으로(새 결제 경로 0)', () => {
-    expect(editorMode({ gate: null, framesOpened: ['ai-1'], slug: 'ai-1' })).toBe('edit');
-    expect(editorMode({ gate: null, framesOpened: ['other'], slug: 'ai-1' })).toBe('locked');
-    expect(editorMode({ gate: null, framesOpened: [], slug: 'ai-1' })).toBe('locked');
-  });
   it('저장 키는 공고마다, 복사 글은 머리말 + 본문', () => {
     expect(draftKey('ai-1')).toBe('gk_draft:ai-1');
     expect(docSectionsText([{ heading: '창의성', body: '- 쓸 것: a' }, { heading: '완성도', body: 'b' }])).toBe('## 창의성\n- 쓸 것: a\n\n## 완성도\nb');
@@ -47,7 +38,7 @@ describe('화면 구조', () => {
   it('초안 편집기 화면이 있다(색인 제외), 아이디어·생성·편집·자동 저장·복사·요건 검토 꼴', () => {
     expect(existsSync('src/pages/start/draft/index.astro')).toBe(true);
     const e = readFileSync('src/components/DraftEditor.astro', 'utf8');
-    for (const id of ['id="idea"', 'id="gen"', 'id="sections"', 'id="saved-at"', 'id="copy-all"', 'id="review"', 'id="locked"']) expect(e, id).toContain(id);
+    for (const id of ['id="idea"', 'id="gen"', 'id="sections"', 'id="saved-at"', 'id="copy-all"', 'id="review"', 'id="failed"']) expect(e, id).toContain(id);
     expect(e).toContain('draftIdeaProblem(');
     expect(e).toContain('parseDraftDoc(');
     expect(e).toContain('reviewChecklist(');
@@ -56,11 +47,11 @@ describe('화면 구조', () => {
 });
 
 describe('준비 틀 → 편집기 길(잠김에서 온 사람 막다른 길 0)', () => {
-  it('준비 틀 화면에 편집기 행(to-editor) — 편집기와 같은 판정으로만 보인다', () => {
+  it('준비 틀 화면에 편집기 행(to-editor) — 연 기록과 상관없이 보인다', () => {
     const f = readFileSync('src/components/StartFrame.astro', 'utf8');
     expect((f.match(/class="draft-has to-editor"/g) ?? []).length).toBe(2);
     expect(f).toContain('draftHref(slug)');
-    expect(f).toMatch(/opened\.includes\(slug\)/);
+    expect(f).not.toMatch(/opened\.includes\(slug\)/);
   });
 });
 

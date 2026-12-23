@@ -2,7 +2,7 @@ import { TO_TOP_SCRIPT } from '../src/application/doorScript.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { prepInfoLine } from '../src/application/picksNav.ts';
-import { DRAFT_BENEFITS_HEADING } from '../src/application/draftFlow.ts';
+
 
 // 웹 14회차 r1 감점 + 세 문 공통 결정 A~E(12/08 09:25) — 원천 시험
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -47,7 +47,6 @@ describe('B 준비 머리 = 제목 → 대회 정보 한 줄(누르면 상세) �
 describe('D AI 배지는 한 꼴 · E 예시 문장 한 번', () => {
   it('B 금지 줄은 상세의 AI 배지와 같은 .badge.no 꼴', () => {
     expect(frame).toMatch(/class="forbid-line title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
-    expect(frame).toMatch(/class="forbid-line draft-line"/);
   });
   it('블록 머리에 「예시 문장」(DRAFT_BLOCK_LABEL)을 그리지 않는다 — 항목 소제목 한 번만', () => {
     expect(frame).not.toMatch(/class="ms-label"[^>]*>\{DRAFT_BLOCK_LABEL\}/);
@@ -59,11 +58,6 @@ describe('나머지 감점', () => {
   it('첫 화면 그래픽은 제목 바로 아래 — margin:auto로 중간에 띄우지 않는다', () => {
     const idx = read('src/pages/index.astro');
     expect(idx).not.toMatch(/\.home-art \{[^}]*margin: auto/);
-  });
-  it('잠긴 화면 혜택 목록 앞에 머리말 1줄', () => {
-    expect(frame).toContain('draft-benefits-h');
-    expect(DRAFT_BENEFITS_HEADING).toBe('구독하면 열려요');
-    expect(frame).toContain('{DRAFT_BENEFITS_HEADING}');
   });
   it('찾기 칩 줄은 순서 칩을 빼 한 줄 — 순서 칩은 결과 수 줄 오른쪽', () => {
     const chips = find.slice(find.indexOf('<div class="find-chips"'), find.indexOf('</div>', find.indexOf('<div class="find-chips"')));

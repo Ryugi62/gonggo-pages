@@ -100,9 +100,8 @@ describe('7 잔손질', () => {
     expect(f).toContain('alignAnchor()');
     expect(f).toContain('getBoundingClientRect().top');
   });
-  it('내 정보 두 접힘 행 위아래 여백이 같다', () => {
+  it('내 정보 접힘 행 위아래 여백', () => {
     const m = src('src/components/MeScreen.astro');
-    expect(m).toMatch(/details\.cancel > summary \{ min-height: 56px/);
     expect(m).toMatch(/\.notice > summary \{[^}]*min-height: 56px/);
     expect(m).toMatch(/\.notice \{ margin-top: 0;/);
   });

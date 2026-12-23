@@ -46,7 +46,7 @@ describe.skipIf(!aws)('§33 /pro/ 산출물 (AWS)', () => {
     const pv = read('dist/privacy/index.html');
     for (const w of ['이메일', '접속 기록', '받은 날부터 30일', 'Amazon Web Services', '서울', '열람', '삭제']) expect(pv, w).toContain(w);
     const rf = read('dist/refund/index.html');
-    for (const w of ['30일', '무조건', '지금은 돈이 나가지 않아요']) expect(rf, w).toContain(w);
+    for (const w of ['무료', '30일']) expect(rf, w).toContain(w);
   });
   it('AC-25 sitemap엔 4장을 넣지 않는다', () => {
     const xml = read('dist/sitemap.xml');

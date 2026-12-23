@@ -4,8 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { SCREEN_COPY, EMPTY_STATE, buildScreenCopy } from '@gonggokok/core';
 import { FILTER_DUES, FILTER_CATEGORIES, findRows, sortChipLabel, activeFilterCount, parseFind, serializeFind, FIND_PAGE, cleanTitle, type FindQuery } from '../src/application/findFlow.ts';
-import { nextPickStart } from '../src/application/picksNav.ts';
-import { banQuoteLine, draftView } from '../src/application/draftFlow.ts';
+import { banQuoteLine } from '../src/application/draftFlow.ts';
 import { infoRows } from '../src/application/detailFit.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
@@ -13,7 +12,6 @@ const frame = src('src/components/StartFrame.astro');
 const picks = src('src/components/StartPicks.astro');
 const find = src('src/components/FindScreen.astro');
 const me = src('src/components/MeScreen.astro');
-const sub = src('src/components/StartSubscribeDecision.astro');
 const conds = src('src/components/StartConditions.astro');
 const detail = src('src/pages/g/[slug].astro');
 const detailFit = src('src/components/DetailFit.astro');
@@ -22,24 +20,10 @@ describe('1 알림 약속 0', () => {
   it('내 정보에 알림 행·안내문이 없다 · 구독 화면에도 없다', () => {
     expect(me).not.toContain('alertRow');
     expect(me).not.toMatch(/알림/);
-    expect(sub).not.toMatch(/알림/);
-    expect(SCREEN_COPY.subscribe.title).not.toMatch(/알림/);
   });
 });
 
 describe('2 「다른 대회 먼저 볼게요」 = 다음 카드', () => {
-  it('p+1, 마지막이면 첫 카드(0칸 기준)', () => {
-    expect(nextPickStart(1, 3)).toBe(1);
-    expect(nextPickStart(2, 3)).toBe(2);
-    expect(nextPickStart(3, 3)).toBe(0);
-    expect(nextPickStart(1, 1)).toBe(0);
-    expect(nextPickStart(0, 3)).toBe(0);
-    expect(nextPickStart(2, 0)).toBe(0);
-  });
-  it('구독 화면 링크가 p를 싣고 추천 화면이 읽는다', () => {
-    expect(sub).toContain('after=');
-    expect(picks).toContain('nextUnusedPick');   // 20회차 r1: nextPickStart 위에 무료를 쓴 대회 건너뛰기
-  });
   it('뒤로 가는 줄이 추천·찾기·상세·내 정보에도 같은 자리(본문 맨 위)에 있다', () => {
     expect(existsSync('src/components/BackLine.astro')).toBe(true);
     for (const s of [picks, find, me]) expect(s).toContain('<BackLine');
@@ -47,18 +31,6 @@ describe('2 「다른 대회 먼저 볼게요」 = 다음 카드', () => {
   });
 });
 
-describe('3 웹 잠김 CTA = prep.webCta', () => {
-  it('맛보기 잠김 주 버튼 글자는 prep.webCta', () => {
-    const copy = buildScreenCopy(true).prep;
-    const v = draftView({ ready: true, name: '대회', allowed: true, free: false, result: { kind: 'ok', preview: { heading: 'h', text: 't', truncated: false }, headings: ['h', 'x'] } });
-    expect(v!.cta).toEqual({ kind: 'subscribe', label: copy.webCta });   // 8회차 r1: SPEC 47줄 — 웹 잠김 주 버튼은 webCta
-    expect(v!.cta.label).toBe('토스 앱에서 이어서 보기');
-  });
-  it('모바일은 바로 이어받기(lockedCtaHref), PC는 구독 결정 화면(QR) — 혜택 목록은 잠김 화면 안에', () => {
-    expect(frame).toContain('lockedCtaHref');
-    expect(readFileSync('src/components/StartSubscribeDecision.astro', 'utf8')).toContain('SCREEN_COPY.prep.webCta');
-  });
-});
 
 describe('4 준비 화면', () => {
   it('A에도 공고 원문 보기(detail.source), 원문 링크 글자는 core', () => {
@@ -87,12 +59,6 @@ describe('4 준비 화면', () => {
     expect(frame).not.toMatch(/\.toast \{[^}]*bottom: calc\(176px/);
     expect(frame).toContain('offsetHeight');   // 보이는 하단 바 높이 위에 얹는다
     expect(buildScreenCopy(true).prep.frameCopyDone).toBe('틀을 복사했어요');
-  });
-  it('잠김 안내 위 여백 ≥16px', () => {
-    expect(frame).toMatch(/\.draft-lockline \{ margin: (2[4-9]|[3-9]\d)px/);
-  });
-  it('A 맨 위 「뼈대 예시예요」와 CTA 위 copyNote가 같은 말을 두 번 하지 않는다', () => {
-    expect(frame).toContain("v.state !== 'A'");
   });
 });
 
@@ -180,10 +146,6 @@ describe('7 글자·꼴 정리', () => {
     expect(conds).toMatch(/\.opt \{[^}]*border-top: 1px solid var\(--line\)/);
     expect(conds).not.toMatch(/\.opt \{[^}]*border-radius: 16px/);
     expect(conds).toMatch(/\.opt:active/);
-  });
-  it('구독 🎫 제목 위 왼쪽 40(12회차: 첫 화면만 96 가운데, 나머지 화면은 제목 위 왼쪽 40)', () => {
-    expect(sub).toMatch(/\.sd-hero \{[^}]*margin: 0 0 12px/);
-    expect(sub).toMatch(/#sd-body \{ text-align: left/);
   });
   it('cleanTitle은 core cleanName 하나 — 문 쪽 임시 이모지 걷기 0', () => {
     expect(src('src/application/findFlow.ts')).not.toContain('Extended_Pictographic');

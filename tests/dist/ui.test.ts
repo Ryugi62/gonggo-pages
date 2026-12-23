@@ -53,11 +53,11 @@ describe('SPEC §8 UI 수용기준 — 자동 검사 가능 항목', () => {
     else expect(head).toMatch(/class="iv">[^<]*(?:<span class="dn[^"]*">)?(?:D-|마감)/);
     expect(css(s)).toMatch(/\.bd\{[^}]*border-radius:8px/);
   });
-  it('6 /pro는 앱 안내 + 문 1개(SPEC §33, 가격 카드 폐지)', () => {
+  it('6 /pro는 무료 안내(가격 카드 폐지)', () => {
     if (!aws) return;
     const s = read(pages.pro);
     expect(s).not.toContain('data-arm=');
-    expect(s).toContain('토스 앱에서 공고콕 열기');
+    expect(s).toContain('공고콕은 모두 무료예요');
   });
   it('7 근거는 접힘: 모든 <details>는 닫힘(open 속성 0)', () => {
     for (const f of Object.values(pages)) {

@@ -93,8 +93,8 @@ describe('U5 상세 실물', () => {
 
 describe('U6 내 정보·404 실물', () => {
   const m = pageOf('/me/');
-  it('행: 저장한 대회(첫 줄) → 내 상황·관심 분야 → 구독 → 해지 방법 + 대필 안 함 한 줄(전문 그대로) — 알림 행은 기능이 생길 때까지 숨김(5회차)', () => {
-    const at = ['savedRow', 'answersRow', 'subRow', 'cancelRow'].map((k) => m.indexOf(SCREEN_COPY.me[k]!));
+  it('행: 저장한 대회(첫 줄) → 내 상황·관심 분야 + 대필 안 함 한 줄(전문 그대로) — 알림 행은 기능이 생길 때까지 숨김(5회차)', () => {
+    const at = ['savedRow', 'answersRow'].map((k) => m.indexOf(SCREEN_COPY.me[k]!));
     expect(at.every((i) => i > 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     expect(m).toContain(NO_GHOSTWRITING);   // 웹 검수3 r1: 세 문 같은 글자 — core NO_GHOSTWRITING 바이트 그대로

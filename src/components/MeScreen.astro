@@ -1,9 +1,9 @@
 ---
-// U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행 3개(내 상황·관심 분야 / 구독 / 해지 방법) + 후기 틀 행 + 대필 안 함 한 줄.
+// U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행(내 상황·관심 분야) + 후기 틀 행 + 대필 안 함 한 줄.
 // 주 버튼 없음(core me.cta null, U9 2차) — 맞는 대회 길은 첫 화면. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 보내지 않는 기능의 행은 그 기능이 생길 때까지 숨긴다(5회차 r1).
 import '@gonggokok/core/preview.css';
 import Chevron from './Chevron.astro';
-import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING, GHOSTWRITING_CONTEXT, ME_CANCEL_NOTE } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
+import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING, GHOSTWRITING_CONTEXT } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
 import { SAVED_KEY } from '../application/savedFlow.ts';
 import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 
@@ -32,9 +32,7 @@ import BackLine from './BackLine.astro';
 </section>
 <div class="rows">
   <a class="row" href="/start/"><span class="rt"><b>{ME.answersRow}</b><span>고른 값은 이 기기에만 저장돼요</span></span><Chevron /></a>
-  <a class="row" href="/start/subscribe/"><span class="rt"><b>{ME.subRow}</b><span>{ME.subOff}</span></span><Chevron /></a>
   <a class="row" href="/start/review/"><span class="rt"><b>수상했어요 — 후기 틀 만들기</b><span>받은 상을 고르면 블로그에 쓸 뼈대를 드려요</span></span><Chevron /></a>
-  <details class="cancel"><summary>{ME.cancelRow}</summary><p>{ME_CANCEL_NOTE}</p></details>
 </div>
 
 <details class="notice" aria-label="초안 쓰임"><summary>초안은 어떻게 쓰이나요?</summary><p class="notice-h" id="ghost-context">{GHOSTWRITING_CONTEXT}</p><p class="small" id="no-ghost">{NO_GHOSTWRITING}</p></details>
@@ -57,17 +55,9 @@ import BackLine from './BackLine.astro';
   #saved-empty img { margin-bottom: 8px; }
   .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand-text); font-size: 15px; font-weight: 600; text-decoration: none; }
   @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
-  details.cancel { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
-  details.cancel > summary { min-height: 56px; color: var(--text); font-size: 16px; font-weight: 700; }
-  details.cancel p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--text); }   /* 눌러서 펼친 한 곳만 — 행 목록 사이에 회색 여러 줄 본문을 두지 않는다 */
-  /* 펼침 표시 — 닫힘은 아래 방향, 펼치면 위(오른쪽 화살표는 「이동」이라 쓰지 않는다) */
-  details.cancel > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
-  details.cancel > summary::-webkit-details-marker { display: none; }
-  details.cancel > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
-  details.cancel[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   /* 10회차 r1: 합니다체 고지가 해요체 안내 밑에 섞이지 않게 — 위 구분선 + 라벨 「안내」, 글자는 그대로(바이트) */
   .notice { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }   /* 19회차 r1: 대필 고지+안내 두 덩어리 → 한 접힘 */
-  .notice > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 16px; font-weight: 700; color: var(--text); list-style: none; cursor: pointer; }   /* 22회차 r1: 「구독 해지 방법」 접힘 제목과 같은 꼴 */
+  .notice > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 16px; font-weight: 700; color: var(--text); list-style: none; cursor: pointer; }
   .notice > summary::-webkit-details-marker { display: none; }
   .notice > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
   .notice[open] > summary::after { transform: translateY(2px) rotate(-135deg); }

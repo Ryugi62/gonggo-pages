@@ -4,7 +4,7 @@ import BackLine from './BackLine.astro';
 import { AWARD_CHOICES, CUSTOM_AWARD, AWARD_CUSTOM_MAX } from '../application/awardFlow.ts';
 import { SITE_URL } from '../infrastructure/config.ts';
 import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
-import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
+import { SCREEN_COPY, EMPTY_STATE } from '@gonggokok/core';
 ---
 <div id="review" data-origin={SITE_URL}>
   <BackLine fallback="/start/picks/" id="back" manual />
@@ -56,11 +56,6 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
     <p class="small own">공고콕은 뼈대만 드려요. 글은 직접 쓰고 올려요.</p>
   </article>
 
-  <section id="locked" class="state" hidden>
-    <img src="https://static.toss.im/3d-emojis/u1F512.png" alt="" width="96" height="96" />
-    <h2>먼저 준비 틀을 열어 주세요</h2>
-    <p class="sub">후기 틀은 이미 연 준비 틀로 만들어요.</p>
-  </section>
   <section id="missing" class="state" hidden>
     <img src="https://static.toss.im/3d-emojis/u1F50D.png" alt="" width="96" height="96" />
     <h2>이 대회를 찾지 못했어요</h2>
@@ -124,7 +119,7 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
 <script>
   import { attachKit, kitOfDetail } from '../application/frameBoard.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
-  import { decodePool, openFrame, kstToday, parseUsage, type ListingSource, type UsageStore } from '../application/startFlow.ts';
+  import { decodePool, kstToday, parseUsage } from '../application/startFlow.ts';
   import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, decodePast, pastLine,reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame, pickQueryOf, pickSearchWith } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
   import { cardMeta } from '../application/picksNav.ts';
@@ -135,10 +130,6 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
   const today = kstToday();
   const origin = $('review').dataset.origin ?? '';
   const UKEY = 'gk_usage';
-  const store: UsageStore = {
-    get: async () => { try { return parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)); } catch { return parseUsage(null, today.slice(0, 7)); } },
-    set: async (u) => { try { localStorage.setItem(UKEY, JSON.stringify(u)); } catch { /* 저장 실패해도 보기는 된다 */ } },
-  };
   // 뒤로 글자는 실제 돌아갈 곳과 같다 — 공고 없이 열렸으면 「내 정보로」, 대회 고르기에서 왔으면 「대회 고르기로」, 아니면 「준비 틀로」
   const back = reviewBackOf(slug, new URLSearchParams(location.search).get('from'));
   const backHref = back.href;
@@ -240,26 +231,18 @@ import { SCREEN_COPY, SCREEN_GRAPHIC, EMPTY_STATE } from '@gonggokok/core';
       if (!slug) { const all = decodePool(await r.json()); $('skeleton').hidden = true; showPicker(all); return; }
       const kitRes = await fetch(shelfDetailUrl(slug)).then(async (x) => (x.ok ? kitOfDetail(await x.json(), slug) : {})).catch(() => ({}));
       const pool = attachKit(decodePool(await r.json()), kitRes);
-      const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
-      // 이미 연 틀은 openFrame(횟수 그대로), 안 연 대회는 사용 기록을 건드리지 않고 뼈대만 만든다(무료 1개 소비 0)
-      let usedFrames: string[] = [];
-      try { usedFrames = parseUsage(JSON.parse(localStorage.getItem(UKEY) ?? 'null'), today.slice(0, 7)).framesOpened; } catch { usedFrames = []; }
-      const target = pool.find((l) => l.slug === slug);
-      const res: Awaited<ReturnType<typeof openFrame>> = usedFrames.includes(slug) || !target
-        ? await openFrame(src, store, slug, today, 'free')
-        : { kind: 'opened', frame: reviewFrameOf(target, today) };
+      const target = pool.find((l) => l.slug === slug);   // 뼈대만 만든다 — 연 준비 틀 기록은 건드리지 않는다
       $('skeleton').hidden = true;
-      if (res.kind === 'opened') {
-        frame = res.frame;
+      if (target) {
+        frame = reviewFrameOf(target, today);
         $('r-sub').textContent = `${frame.title}`;
         $('body').hidden = false; $('bar').hidden = false;
         paint();
       } else {
-        const locked = res.kind === 'locked';
-        $(locked ? 'locked' : 'missing').hidden = false;
+        $('missing').hidden = false;
         $('alt-bar').hidden = false;
-        $<HTMLAnchorElement>('alt-cta').href = locked ? '/start/picks/' : '/start/review/';   // 못 찾았으면 다른 대회 고르기로
-        if (!locked) $('alt-cta').textContent = '대회 고르기';
+        $<HTMLAnchorElement>('alt-cta').href = '/start/review/';   // 못 찾았으면 다른 대회 고르기로
+        $('alt-cta').textContent = '대회 고르기';
       }
     } catch { $('skeleton').hidden = true; $('err').hidden = false; }
   }

@@ -101,11 +101,3 @@ describe('5 맞는 대회', () => {
   });
 });
 
-describe('6 내 정보 — 해지 방법 펼침 표시', () => {
-  it('summary에 오른쪽 화살표(Chevron) 없음, 아래 방향 표시 + 펼치면 위', () => {
-    const s = me.slice(me.indexOf('<details class="cancel">'), me.indexOf('</details>'));
-    expect(s).not.toContain('<Chevron');
-    expect(me).toMatch(/details\.cancel > summary::after/);
-    expect(me).toMatch(/details\.cancel\[open\] > summary::after/);
-  });
-});

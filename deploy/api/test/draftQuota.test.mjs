@@ -49,6 +49,13 @@ describe('새 초안은 사람이 누를 때만', () => {
     assert.equal((await open('a-1')).ok, true);
     assert.equal(calls, 1);
   });
+  it('보기만 하는 요청은 만들기와 따로 센다 — 주소 하나를 여럿이 써도 막히지 않는다', async () => {
+    await off(); await boot({ rpm: 1, openRpm: 5 });
+    assert.equal((await press('a-1', { who: A })).ok, true);
+    for (let i = 0; i < 5; i++) assert.equal((await open('a-1')).ok, true);
+    assert.equal((await open('a-1')).reason, 'rate_limited');
+    assert.equal((await press('a-2', { who: B })).reason, 'rate_limited');
+  });
   it('make도 아이디어도 없는 POST는 만들지 않고, 아이디어가 있으면 사람이 누른 것이다', async () => {
     assert.equal((await press('a-1', { make: undefined })).reason, 'not_made');
     assert.equal((await press('a-1', { make: undefined, idea: '남는 감귤 껍질로 포장재 만들기', who: A })).ok, true);

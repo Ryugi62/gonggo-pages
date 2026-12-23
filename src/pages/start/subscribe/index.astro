@@ -1,9 +1,11 @@
 ---
+// 옛 「구독 결정」 주소 — 모두 무료가 돼(12/23) 그 대회 준비 화면으로 보낸다. 남은 링크·즐겨찾기가 막다른 길이 되지 않게 주소만 살려 둔다.
 import Layout from '../../../layouts/Layout.astro';
-import StartSubscribeDecision from '../../../components/StartSubscribeDecision.astro';
-import { HEADER_ICON } from '../../../application/startFlow.ts';
-const headerAction = { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label };   // 세 문 같은 자리 「내 정보」(웹 검수3 r1)
 ---
-<Layout title="구독 결정 — 토스 앱에서 이어서 | 공고콕" description="구독은 토스 앱에서 해요. 고른 답과 본 대회가 그대로 이어져요." path="/start/subscribe/" noindex bare headerAction={headerAction}>
-  <StartSubscribeDecision />
+<Layout title="준비 화면으로 가요 | 공고콕" description="준비 틀과 AI 초안을 모두 무료로 써요." path="/start/subscribe/" noindex bare bottomCta={{ href: '/start/picks/', label: '맞는 대회 보기' }}>
+  <h1>준비 틀과 AI 초안을 모두 무료로 써요</h1>
+  <p class="sub">곧 준비 화면으로 넘어가요.</p>
 </Layout>
+<script is:inline>
+  (function(){var g=new URLSearchParams(location.search).get('g');location.replace(g&&/^[A-Za-z0-9_-]{1,160}$/.test(g)?'/start/frame/?g='+encodeURIComponent(g):'/start/picks/')})();
+</script>

@@ -1,8 +1,8 @@
 // 12/08 웹 10회차 r1(81점·막힘 0) — C 길 잠김 이유 한 말·무료 뒤 주 버튼 이유·목록 위치 복원·뒤로 한 꼴·picks 카드·준비 제목·상세 부제·해지 고지.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { DRAFT_COPY, SUBSCRIPTION_BENEFITS } from '@gonggokok/core';
-import { freeNoticeFor, DRAFT_LOCK_FRAME_LINE, subscribeTitle } from '../src/application/draftFlow.ts';
+
+
 import { prepBackLabel, BACK_LABEL, prepTitleParts } from '../src/application/picksNav.ts';
 import { reviewBackOf } from '../src/application/awardFlow.ts';
 import { subtitleOf, ELIG_FALLBACK } from '../src/application/detailFit.ts';
@@ -11,31 +11,7 @@ import { restoreSteps } from '../src/application/findRestore.ts';
 const src = (p: string) => readFileSync(p, 'utf8');
 const frame = () => src('src/components/StartFrame.astro');
 
-describe('1 C(초안 없음)에서 잠김 이유는 준비 틀 말', () => {
-  it('상수에 초안 낱말이 없고, 화면은 B·C(초안이 아닌 길)에서 이 상수와 초안 아닌 혜택 목록을 쓴다', () => {
-    expect(DRAFT_LOCK_FRAME_LINE).toBe('구독하면 나머지 준비 틀 항목이 열려요');
-    expect(DRAFT_LOCK_FRAME_LINE).not.toContain('초안');
-    const s = frame();
-    expect(s).toContain('prepLockLineFor');   // 13회차: B는 이 상수, C는 core draftFailLocked, A는 비움(prepLockLineFor)
-    expect(s).toContain('SUBSCRIPTION_BENEFITS');
-    expect(s).toContain('id="draft-benefits-frame"');
-    expect(s).toMatch(/&k=f/);
-    const d = src('src/components/StartSubscribeDecision.astro');
-    expect(d).toContain("get('k') === 'f'");
-    expect(subscribeTitle(false)).not.toContain('초안');
-    expect(SUBSCRIPTION_BENEFITS[0]).not.toContain('초안');
-  });
-});
 
-describe('2 무료를 쓴 뒤 주 버튼 아래 이유 한 줄', () => {
-  it('다른 대회에 썼으면 draftLocked, 안 썼으면 예고, 이 대회에 쓴 것·금지·꺼짐은 없다', () => {
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 16회차: 앞 반쪽만
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBe(DRAFT_COPY.draftFreeNotice);
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: ['b'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: false, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBeNull();
-  });
-});
 
 describe('3 목록 위치 복원은 떠난 자리 그대로', () => {
   it('높이가 모자라면 닿을 때까지 다시 맞추고, 사람이 움직였으면 멈춘다', () => {
@@ -56,7 +32,7 @@ describe('4 뒤로는 어느 화면이나 같은 꼴 「이전으로」', () => 
     expect(reviewBackOf('').label).toBe('이전으로');
     expect(reviewBackOf('a', 'pick').label).toBe('이전으로');
     expect(reviewBackOf('a').label).toBe('이전으로');
-    for (const p of ['StartFrame', 'StartReview', 'StartSubscribeDecision', 'StartConditions', 'FindFilter']) {
+    for (const p of ['StartFrame', 'StartReview', 'StartConditions', 'FindFilter']) {
       const s = src(`src/components/${p}.astro`);
       expect(s, p).toContain('<BackLine');
       expect(s, p).not.toContain('class="topline"');

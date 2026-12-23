@@ -1,10 +1,10 @@
 // 12/08 웹 12회차 r1 — 세 문 차이 0(돌아온 사용자 지름길·행 「바꿔 보기」·무료 소진 주 버튼) + 장부 남음 3줄(그래픽 한 규칙·필터 칩 켜짐·내 정보 주 버튼) + 연도·대회/공고.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { SCREEN_COPY, ctaFor, DRAFT_COPY } from '@gonggokok/core';
+import { SCREEN_COPY, DRAFT_COPY } from '@gonggokok/core';
 import { returningShortcut, RETURN_CTA, RETURN_FIX_LINK, meCtaFor } from '../src/application/returning.ts';
 import { appliedChip } from '../src/application/findFlow.ts';
-import { ctaLabelFor, freeNoticeFor } from '../src/application/draftFlow.ts';
+import { ctaLabelFor } from '../src/application/draftFlow.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const ANS = JSON.stringify({ situation: 'student', interest: 'it', goal: 'prize' });
@@ -50,19 +50,6 @@ describe('2 맞는 대회 「다른 맞는 대회」 행 — 오른쪽 「바꿔
 
 describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
   const o = { draft: true, aiUse: 'UNSTATED', opened: ['other'], slug: 'this' };
-  it('주 버튼 = core ctaFor(…, true) 「이 대회 첫 항목만 보기」, 아래 한 줄 = draftLocked', () => {
-    expect(ctaLabelFor(o)).toBe(ctaFor('UNSTATED', true, true));
-    expect(ctaLabelFor(o)).toBe('이 대회 첫 항목만 보기');
-    expect(freeNoticeFor(o)).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 16회차: 앞 반쪽만
-  });
-  it('무료를 바로 이 대회에 쓴 채 돌아오면 「이 대회 초안 다시 보기」(core ctaFor 4번째 인자), AI 금지·초안 꺼짐은 그대로', () => {
-    const here = { draft: true, aiUse: 'UNSTATED', opened: ['this'], slug: 'this' };
-    expect(ctaLabelFor(here)).toBe(ctaFor('UNSTATED', true, false, true));
-    expect(ctaLabelFor(here)).toBe('이 대회 초안 다시 보기');
-    expect(freeNoticeFor(here)).toBeNull();
-    expect(ctaLabelFor({ ...here, aiUse: 'FORBIDDEN' })).toBe('이 대회로 준비 시작하기');
-    expect(ctaLabelFor({ ...here, draft: false })).not.toBe('이 대회 초안 다시 보기');
-  });
   it('원고 블록 라벨은 core DRAFT_COPY.draftBlockLabel — 화면에 직접 쓴 「초안 원고」 0', () => {
     expect(DRAFT_COPY.draftBlockLabel).toBe('예시 문장');
     const s = src('src/components/StartFrame.astro');
@@ -73,9 +60,8 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
     for (const p of ['src/components/StartPicks.astro', 'src/components/DetailFit.astro']) {
       const s = src(p);
       expect(s, p).toMatch(/ctaLabelFor(?:Card)?\(/);   // 19회차 r1: 맞는 대회는 초안 유무를 더한 ctaLabelForCard(안에서 ctaLabelFor를 부른다)
-      expect(s, p).toMatch(/freeNoticeFor(?:Card)?\(/);
     }
-    expect(src('src/layouts/Layout.astro')).toContain('cta-free-notice');   // 상세의 아래 한 줄 자리(DetailFit이 채운다)
+    expect(src('src/layouts/Layout.astro')).toContain('cta-note');   // 상세의 아래 한 줄 자리(DetailFit이 채운다)
   });
 });
 
@@ -94,10 +80,7 @@ describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => 
     expect(i).toContain('.home-side { margin-top: 0; }');
     expect(i).toContain('<FindScreen home />');
   });
-  it('나머지 화면은 제목 위 왼쪽 40(구독 결정), 빈·오류 상태는 가운데 96(내 정보 포함)', () => {
-    const d = src('src/components/StartSubscribeDecision.astro');
-    expect(d).toMatch(/class="sd-hero"[^>]*width="40" height="40"/);
-    expect(d).toMatch(/\.sd-hero \{[^}]*margin: 0 0 12px/);
+  it('빈·오류 상태는 가운데 96(내 정보 포함)', () => {
     const m = src('src/components/MeScreen.astro');
     expect(m).not.toMatch(/#saved-empty img \{[^}]*72px/);
   });

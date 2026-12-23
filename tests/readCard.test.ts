@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { READ_KINDS, AXES, readCardFor, assertReadCardClean, readCardTitle, APP_CARD_PING, type ReadCardData } from '../src/domain/readCard.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { countAppCardClicks } from '../src/application/visitCount.ts';
-import { TOSS_MINIAPP_URL } from '../src/domain/tossLink.ts';
 
 // SPEC §29 — 공고 상세 「공모 읽는 법」 맛보기 카드
 const raw = readFileSync('data/readcards.json', 'utf8');
@@ -33,7 +32,6 @@ describe('AC-100 읽는 법 제목·앱 연결', () => {
     expect(readCardTitle('공모전')).toBe('공모전 공고는 이렇게 읽어요');
     for (const k of READ_KINDS) { expect(readCardTitle(k)).toMatch(/요$/); expect(readCardTitle(k)).not.toContain('이 공고는'); }
     expect(APP_CARD_PING).toBe('/intent/app-card');
-    expect(TOSS_MINIAPP_URL).toBe('https://minion.toss.im/L5iKJAEk');
   });
 });
 

@@ -2,8 +2,8 @@
 // 순수 판정은 시험이, 화면 배선은 소스 검사가 잡는다.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildScreenCopy, SCREEN_COPY } from '@gonggokok/core';
-import { draftView, subscribeTitle, DRAFT_LOCK_LINE, type DraftResult } from '../src/application/draftFlow.ts';
+import { buildScreenCopy } from '@gonggokok/core';
+import { type DraftResult } from '../src/application/draftFlow.ts';
 import { listRows } from '@gonggokok/core';
 import { findQueryToSearch, findQueryFromSearch, chipOfListing } from '../src/application/findFlow.ts';
 import { cardMeta, conditionLine } from '../src/application/picksNav.ts';
@@ -14,27 +14,11 @@ const ok: DraftResult = { kind: 'ok', preview: { heading: '문제 정의', text:
 
 describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   const copy = buildScreenCopy(true);
-  it('맛보기 주 버튼은 webCta — 구독 화면 주 버튼과 같은 글자라 모바일은 구독 결정을 건너뛰고 바로 이어받기(5회차 r1)', () => {
-    const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: ok })!;
-    expect(v.cta.kind).toBe('subscribe');
-    expect(v.cta.label).toBe(copy.prep.webCta);   // 8회차 r1: SPEC 47줄 — 웹 잠김 주 버튼은 webCta, 모바일은 바로 이어받기
-    expect(src('src/components/StartFrame.astro')).toContain('lockedCtaHref');
-    expect(src('src/components/StartSubscribeDecision.astro')).toContain('SCREEN_COPY.prep.webCta');
-  });
-  it('구독 제목: 초안이 켜지면 「모든 준비 틀」 대신 「나머지 초안 항목」, 꺼짐이면 core 그대로', () => {
-    expect(subscribeTitle(true)).toContain('나머지 초안');
-    expect(subscribeTitle(true)).not.toContain('준비 틀');
-    expect(subscribeTitle(false)).toBe(buildScreenCopy(false).subscribe.title);
-    expect(subscribeTitle(true)).toBe(SCREEN_COPY.subscribe.title); // 12/08 core DRAFT_READY 켜짐(1535d65) — 실서비스 글자 = 켜짐 꼴
-  });
   it('홈은 탐색부터 열고 추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
     expect(src('src/pages/index.astro')).toContain('<FindScreen home />');
     expect(src('src/pages/index.astro')).not.toMatch(/homeTitle|DRAFT_ON/);
-    expect(src('src/components/StartPicks.astro')).toContain('ctaLabelForCard(free');
+    expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(aiUse');
     expect(src('src/pages/g/[slug].astro')).toContain('ctaFor(l.aiUse, DRAFT_ON)');
-  });
-  it('구독 화면은 켜짐이면 subscribeTitle을 쓴다', () => {
-    expect(src('src/components/StartSubscribeDecision.astro')).toContain('subscribeTitle(DRAFT_ON)');
   });
   it('내 정보 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)', () => {
     const me = src('src/components/MeScreen.astro');
@@ -43,30 +27,8 @@ describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   });
 });
 
-describe('2 잠긴 초안 이유 한 줄', () => {
-  it('무료 1개를 쓴 맛보기(A)에는 잠긴 이유 줄이 있다', () => {
-    const v = draftView({ ready: true, name: 'X', allowed: true, free: false, result: ok })!;
-    expect(v.lockLine).toBe(DRAFT_LOCK_LINE);
-    expect(DRAFT_LOCK_LINE).toBe('무료 1개는 다른 대회에 썼어요 · 구독하면 나머지 항목이 열려요'); // core a489e4f(무료 한 이름 「무료 1개」, 옛 「무료 준비 틀은」)
-  });
-  it('잠긴 항목이 없거나 열린 A·B에는 줄이 없다', () => {
-    const open = draftView({ ready: true, name: 'X', allowed: true, free: true, result: { ...ok, sections: [{ heading: 'a', body: 'b' }] } })!;
-    expect(open.lockLine).toBeNull();
-    const b = draftView({ ready: true, name: 'X', allowed: false, free: false, result: null })!;
-    expect(b.lockLine).toBeNull();
-  });
-  it('화면이 잠긴 목록 위에 줄을 그린다', () => {
-    const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('id="draft-lockline"');
-    expect(f).toContain('prepLockLineFor');   // 13회차: 상수 대신 상태별 줄(A 비움·B·C) 한 함수. 9회차: 이유 줄은 버튼 바로 위 draft-nogw 한 곳(lockline 칸은 숨김)
-  });
-});
 
 describe('4 구독 흐름 고리 제거', () => {
-  it('구독 화면 뒤로는 이전 주소로 replace(기록을 쌓지 않는다)', () => {
-    const s = src('src/components/StartSubscribeDecision.astro');
-    expect(s).toContain('location.replace(');
-  });
   it('화면 안 뒤로 글자는 「이전으로」 한 가지', () => {
     const frame = src('src/components/StartFrame.astro');
     expect(frame).toContain('<BackLine fallback="/start/picks/" id="back" manual />');   // 10회차: 글자는 BackLine(BACK_LABEL) 한 곳
@@ -134,8 +96,9 @@ describe('5 추천 카드 — 빈 칸 0·묻지 않은 조건 0', () => {
 
 describe('6 상세 — 주 버튼 1 + 보조(저장·원문)', () => {
   const d = src('src/pages/g/[slug].astro');
-  it('앱 문·심사 4가지 진입 행은 접힌 「더 보기」 안(링크는 DOM에 남는다 — 두 문 정책)', () => {
-    expect(d).toMatch(/<details class="more-door">[\s\S]*<TossMiniappLink slug=\{l\.slug\}[^>]*\/>[\s\S]*<\/details>/);
+  it('심사 4가지 진입 행은 비슷한 공고 아래 한 줄로 남는다', () => {
+    expect(d).toContain('<section class="rows door" aria-label="읽는 법">');
+    expect(d).not.toMatch(/toss-door|TossMiniappLink/);
   });
   it('자격 인용은 한 번만(아래 인용이 있으면 위 판정 줄에는 싣지 않는다) · 이모지는 걷는다', () => {
     expect(d).not.toContain('fitQuote');   // 5회차: 판정 아래 인용 대신 정보 행(자격은 분류·한국어 한 줄)

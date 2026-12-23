@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildScreenCopy, titleName, NO_ANSWERS, NO_GHOSTWRITING, listRows, HEADER_ICON } from '@gonggokok/core';
-import { draftView, copyNote, lockedFrameHeadings, DRAFT_LOCK_LINE, type DraftResult } from '../src/application/draftFlow.ts';
+import { draftView, copyNote, type DraftResult } from '../src/application/draftFlow.ts';
 import { withoutAnyoneForYouth } from '../src/application/listClean.ts';
 import { tagsFor, parseConstraints } from '../src/domain/eligibility.ts';
 
@@ -14,39 +14,14 @@ const fail: DraftResult = { kind: 'fallback', reason: 'timeout' };
 
 describe('1 제목 이름 — titleName', () => {
   it('C 제목은 titleName 이름 + 준비 틀이에요, 제목 아래 draftFailNote 한 줄, 「초안 대신」 0', () => {
-    const v = draftView({ ready: true, name: LONG, allowed: true, free: false, result: fail })!;
+    const v = draftView({ ready: true, name: LONG, allowed: true, result: { kind: 'fallback', reason: 'no_criteria' } })!;
     expect(v.title).toBe(copy.draftFailTitle!.replace('{name}', titleName(LONG)));
     expect(v.title.length).toBeLessThan(40);
     expect(v.title).not.toContain('초안 대신');
     expect(v.note).toBe(copy.draftFailNote);
   });
-  it('B·A 제목도 titleName', () => {
-    expect(draftView({ ready: true, name: LONG, allowed: false, free: false, result: null })!.title).toBe(copy.title.replace('{name}', titleName(LONG)));
-    const ok: DraftResult = { kind: 'ok', preview: { heading: 'h', text: 't', truncated: true }, headings: ['h', 'x'] };
-    expect(draftView({ ready: true, name: LONG, allowed: true, free: false, result: ok })!.title).toBe(`${titleName(LONG)} 초안이에요`);   // U9 2차: 잠금 A도 core draftTitle
-  });
 });
 
-describe('2 잠긴 화면 이유 — B·C도', () => {
-  it('무료를 쓴 뒤 B·C는 draftLocked 한 줄 + 잠긴 항목 제목', () => {
-    const rest = ['해결 방식', '기대 효과'];
-    for (const o of [{ allowed: false, result: null }, { allowed: true, result: fail }] as const) {
-      const v = draftView({ ready: true, name: 'X', free: false, lockedFrame: rest, ...o })!;
-      expect(v.lockLine).toBe(o.allowed ? buildScreenCopy(true).prep.draftFailLocked : DRAFT_LOCK_LINE);   // 13회차: C(초안 없는 대회)는 draftFailLocked, B는 draftLocked 그대로
-      expect(v.lockedHeadings).toEqual(rest);
-      const open = draftView({ ready: true, name: 'X', free: true, lockedFrame: rest, ...o })!;
-      expect(open.lockLine).toBeNull();
-      expect(open.lockedHeadings).toEqual([]);
-    }
-  });
-  it('잠긴 제목 = 틀 앞 2개 뒤 평가항목 이름', () => {
-    expect(lockedFrameHeadings({ criteria: [{ name: 'a' }, { name: 'b' }, { name: 'c' }, { name: 'd' }] } as never)).toEqual(['c', 'd']);
-  });
-  it('화면: 틀 앞부분 → 잠김 줄 → 잠긴 목록 순서', () => {
-    const s = src('src/components/StartFrame.astro');
-    expect(s.indexOf('id="draft-front"')).toBeLessThan(s.indexOf('id="draft-lockline"'));
-  });
-});
 
 describe('3 C 하단 주 버튼 1개', () => {
   it('하단 바에는 복사 주 버튼만, 「AI 점검」은 본문 글자 링크', () => {
@@ -61,9 +36,8 @@ describe('3 C 하단 주 버튼 1개', () => {
 });
 
 describe('3·10 core 새 키', () => {
-  it('본문 링크 이름 = FRAME_COPY_LABEL.secondaryLink, 내 정보 구독 행 보조 줄 = me.subOff', () => {
+  it('본문 링크 이름 = FRAME_COPY_LABEL.secondaryLink', () => {
     expect(src('src/components/StartFrame.astro')).toContain('{FRAME_COPY_LABEL.secondaryLink}');
-    expect(src('src/components/MeScreen.astro')).toContain('<span>{ME.subOff}</span>');
   });
 });
 
@@ -140,8 +114,8 @@ describe('9 상세 자격 칩 — 초·중·고 누구나', () => {
 });
 
 describe('11 머리줄 「내 정보」 같은 자리', () => {
-  it('질문·준비·구독 화면도 headerAction', () => {
-    for (const p of ['src/pages/start/index.astro', 'src/pages/start/frame/index.astro', 'src/pages/start/subscribe/index.astro']) {
+  it('질문·준비 화면도 headerAction', () => {
+    for (const p of ['src/pages/start/index.astro', 'src/pages/start/frame/index.astro']) {
       expect(src(p)).toContain('headerAction');
       expect(src(p)).toContain('HEADER_ICON');
     }

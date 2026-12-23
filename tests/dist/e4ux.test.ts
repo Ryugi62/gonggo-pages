@@ -141,8 +141,8 @@ describe('읽는 법 화면 — 마감 표시·빈칸 0·칸별 행·글자 3단
       for (const m of ['class="row" href="/check/"', ...(aws ? ['href="/pro/?from=g"'] : []), '/cal/g/']) { const i = h.indexOf(m); if (i >= 0) expect(i, `${l.slug} ${m}`).toBeGreaterThan(more); }
     }
   });
-  it('토스 링크는 화면에 정확히 1개(열림=하단 버튼, 마감=묶음 행)', () => {
-    for (const l of [...cl, ...op]) expect((readPage(l.slug).match(/href="https:\/\/minion\.toss\.im\/L5iKJAEk"/g) ?? []).length, l.slug).toBe(1);
+  it('토스 앱 링크 0', () => {
+    for (const l of [...cl, ...op]) expect((readPage(l.slug).match(/href="https:\/\/minion\.toss\.im\/L5iKJAEk"/g) ?? []).length, l.slug).toBe(0);
   });
   it('「맨 위로」는 행 폭을 바꾸지 않는다 — tt-on 여백 규칙 없음(SPEC §35 AC-141, 목록이 튀던 원인이라 §32의 52px 규칙을 뺌)', () => {
     expect((readPage(op[0].slug).match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join('\n')).not.toMatch(/tt-on/);

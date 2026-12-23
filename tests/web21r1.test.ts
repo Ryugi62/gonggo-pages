@@ -2,34 +2,24 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { infoRows } from '../src/application/detailFit.ts';
-import { ctaLabelForCard, freeNoticeForCard, labelPlan, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, LOCKED_BENEFITS_HEADING, NEXT_PICKS_LABEL } from '../src/application/draftFlow.ts';
+import { labelPlan, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, NEXT_PICKS_LABEL } from '../src/application/draftFlow.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const free = { draft: true, aiUse: 'UNSTATED', opened: [] as string[], slug: 'x' };
 
 describe('1 상세 주 버튼은 맞는 대회 카드와 같은 판정(loadDraft)', () => {
-  it('초안이 없다고 확인되면 「이 대회로 준비 시작하기」·무료 예고 줄 없음', () => {
-    expect(ctaLabelForCard(free, false)).toBe('이 대회로 준비 시작하기');
-    expect(freeNoticeForCard(free, false)).toBeNull();
-  });
-  it('아직 모르거나 있으면 기존 글자', () => {
-    expect(ctaLabelForCard(free, true)).toBe('이 대회로 초안 만들기');
-    expect(ctaLabelForCard(free, undefined)).toBe('이 대회로 초안 만들기');
-  });
   it('상세 스크립트가 loadDraft로 초안 유무를 알아내 글자를 바꾼다', () => {
     const d = src('src/components/DetailFit.astro');
     expect(d).toContain('loadDraft(');
-    expect(d).toContain('ctaLabelForCard(');
-    expect(d).toContain('freeNoticeForCard(');
+    expect(d).toContain('ctaLabelFor(');
   });
 });
 
 describe('2 준비 A 끝 「맞는 대회로 돌아가기 ›」 한 행', () => {
-  it('글자와 행이 있고 A에서만 보인다', () => {
+  it('글자와 행이 있다', () => {
     expect(NEXT_PICKS_LABEL).toBe('맞는 대회로 돌아가기');
     const f = src('src/components/StartFrame.astro');
     expect(f).toContain('id="draft-next"');
-    expect(f).toContain("show('draft-next'");
     expect(f).toMatch(/\.draft-srcrow \.orig, \.draft-srcrow \.draft-next/);
   });
 });
@@ -70,14 +60,6 @@ describe('4 준비 A 라벨은 첫 항목에만, 둘째부터 예시는 인용 �
   });
 });
 
-describe('5 잠긴 화면 혜택 머리 「구독하면」', () => {
-  it('글자 상수와 화면 연결', () => {
-    expect(LOCKED_BENEFITS_HEADING).toBe('구독하면');
-    const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('LOCKED_BENEFITS_HEADING');
-    expect(f).not.toContain("show('draft-benefits-h', !aLockNote)");
-  });
-});
 
 describe('6 「더 보기」가 펼치는 것', () => {
   it('목차와 점검표 보기 / 접기', () => {

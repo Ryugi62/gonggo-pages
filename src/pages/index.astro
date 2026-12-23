@@ -5,7 +5,6 @@
 import '@gonggokok/core/preview.css';
 import Layout from '../layouts/Layout.astro';
 import FindScreen from '../components/FindScreen.astro';
-import TossMiniappLink from '../components/TossMiniappLink.astro';
 import Chevron from '../components/Chevron.astro';
 import { HEADER_ICON, HOME_SHELF_COPY } from '@gonggokok/core';
 import { listings } from '../adapters/site/data.ts';
@@ -31,7 +30,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <a class="chip gray" href="/week/" role="button" data-due-open aria-expanded="false" aria-controls="due-box" aria-label={HOME_SHELF_COPY.calendarLink}>{HOME_SHELF_COPY.calendarLink.split(' · ')[0]}</a>
     <a class="chip gray" href="/team/?board=1" aria-label={HOME_SHELF_COPY.teamLink}>{HOME_SHELF_COPY.teamLink.split(' · ')[0]}</a>
   </nav>
-  <div class="rows door home-appdoor"><TossMiniappLink short="토스 앱 열기" /></div>
   </div>
   <div class="home-main">
   <FindScreen home />
@@ -39,7 +37,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   <div id="listing-preview" role="region" aria-label="선택한 공고 미리보기"></div>
   </div>
 
-  {/* 탐색 허브 끝 — 포트폴리오·토스 앱 문(공식 앱 문 링크는 모든 화면에 1개, §33) */}
+  {/* 탐색 허브 끝 — 포트폴리오 */}
   <div class="rows door" style="margin-top:16px">
     <a class="row" href="/team/"><span class="rt"><b>팀원 후보 추천</b><span>필요한 분야로 후보와 받은 요청을 확인해요</span></span><Chevron /></a>
     <a class="row" href="/portfolio/"><span class="rt"><b>포트폴리오 준비</b><span>팀플·진로 프로젝트·업무 경험을 지원서에 낼 한 장으로</span></span><Chevron /></a>
@@ -132,8 +130,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     .home-quick .pc-only { display: block; margin: 0 0 4px; font-size: 16px; }
     .home-quick .chip { justify-content: flex-start; }
   }
-  .home-appdoor .row .rt .short { display: none; }
-  .home-appdoor .row .rt .full { display: inline; margin: 0; font: inherit; color: inherit; }
   .home-side a:focus-visible, .home-side button:focus-visible { outline-offset: -2px; }
   @media (max-width: 799px) {   /* 12/21 디자이너 확정안: 앱 문은 바로가기 칩 옆 칩, 저장해도 목록이 안 밀린다 */
     .home-main h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
@@ -145,11 +141,6 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     .home-quick { flex: none; overflow: visible; margin: 0; }
     .home-side > [data-draft-library]:not([hidden]), .home-side > a[data-team-activity]:not([hidden]), .home-side > .compare-open:not([hidden]) { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--brand-weak); color: var(--brand-text); }
     .home-side > [data-draft-library]::after { content: none; }
-    .home-appdoor { flex: none; margin: 0; padding: 0; border: 0; background: none; }
-    .home-appdoor .row { display: inline-flex; align-items: center; height: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--brand-weak); }
-    .home-appdoor .row .rt b { font-size: 13px; font-weight: 600; color: var(--brand-text); white-space: nowrap; }
-    .home-appdoor .row .rt > span, .home-appdoor .row .rt .full, .home-appdoor .row .go { display: none; }
-    .home-appdoor .row .rt .short { display: inline; margin: 0; font: inherit; color: inherit; }
     .home-main .find-search { margin-top: 12px; }
     .home-main .find-search input, .home-main .find-search .flt-btn { height: 48px; min-height: 48px; }
     .home-main .find-chips { margin-top: 12px; }

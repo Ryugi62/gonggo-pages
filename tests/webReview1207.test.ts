@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { EMPTY_STATE } from '@gonggokok/core';
-import { shouldConsumeFree, showAiCopy, draftRowsOf, type DraftView } from '../src/application/draftFlow.ts';
+import { showAiCopy, draftRowsOf, type DraftView } from '../src/application/draftFlow.ts';
 import { stepPick, metaLine } from '../src/application/picksNav.ts';
 
 const view = (o: Partial<DraftView>): DraftView => ({
@@ -78,19 +78,6 @@ describe('감점 4 — 카드 이유 core pickWhy · 메타 한 줄', () => {
   });
 });
 
-describe('감점 5 — 무료 1개는 A에서만 쓴다', () => {
-  it('shouldConsumeFree: 초안 전체가 보이는 A만', () => {
-    expect(shouldConsumeFree(view({ state: 'A', sections: [{ heading: 'h', body: 'b' }] }))).toBe(true);
-    expect(shouldConsumeFree(view({ state: 'A', heading: 'h', body: 'b' }))).toBe(false);
-    expect(shouldConsumeFree(view({ state: 'B' }))).toBe(false);
-    expect(shouldConsumeFree(view({ state: 'C' }))).toBe(false);
-  });
-  it('꺼짐(null)이면 기존대로 소모', () => expect(shouldConsumeFree(null)).toBe(true));
-  it('화면이 B·C는 읽기 전용 저장소로 연다', () => {
-    expect(frameSrc).toContain('shouldConsumeFree(');
-    expect(frameSrc).toContain('readOnlyStore');
-  });
-});
 
 describe('감점 6 — 빈 상태 그림은 core EMPTY_STATE', () => {
   it('core 그림은 📬(u1F4EC)', () => expect(EMPTY_STATE.emoji).toContain('u1F4EC'));

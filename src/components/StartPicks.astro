@@ -1,20 +1,17 @@
 ---
 // 세 문 통일 U3b(명세 §3) — 맞는 대회 = 카드 1장 크게(이름·맞는 이유 한 줄·마감) + 아래 「다른 맞는 대회」 행(8회차: 옆 넘김·점 0) + 점 3 + 하단 고정 주 버튼 하나(core picksCta()).
-// 무료 확인 시트는 없앴다(누름 +1) — 무료·잠김 판정은 준비 틀 화면이 맡는다. 답이 없거나 못 찾으면 /start/로 쫓지 않고 빈·오류 공통 꼴(그림+한 줄+버튼).
+// 답이 없거나 못 찾으면 /start/로 쫓지 않고 빈·오류 공통 꼴(그림+한 줄+버튼).
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, ctaFor, NO_ANSWERS } from '@gonggokok/core';
-import { appDoor } from '../domain/tossLink.ts';
 import { DRAFT_ON } from '../application/draftFlow.ts';
 import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
-const door = appDoor().href;
 const PICKS = SCREEN_COPY.picks;
 const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 그 공고의 aiUse로 ctaFor를 다시 부른다(금지 공고는 준비 시작하기)
 ---
-<div id="picks" data-door={door}>
+<div id="picks">
   <BackLine fallback="/start/" />
   <h1 id="h1" data-no-answers={NO_ANSWERS.title}>{PICKS.title}</h1>
   <p class="sub" id="cond-line">&nbsp;</p>
-  <p class="sub" id="draft-line" hidden></p>
   <a class="redo" id="redo" href="/start/?q=1" hidden>{PICKS.redo}</a>
 
   <div id="skeleton" aria-hidden="true"><div class="sk"></div></div>
@@ -62,8 +59,6 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   /* 템플릿 복제 뒤 스크립트가 만드는 줄에도 붙게 전역 — /start/picks/에만 쓰인다 */
   #picks h1 { margin-top: 8px; }
   #cond-line { font-size: 14px; margin-top: 4px; }
-  #draft-line { font-size: 14px; margin-top: 4px; }
-  #draft-line[hidden] { display: none; }
   /* 「답 고치기」 — 토스 텍스트 버튼(밑줄 없음, 파란 글자, 터치 44). 첫 화면 누를 것 ≤3이라 돌아온 사용자의 답 고치기 길은 여기에 둔다 */
   .redo { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--brand-text); text-decoration: none; transition: opacity .15s ease; }
   .redo[hidden] { display: none; }
@@ -126,9 +121,9 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
 <script>
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
-  import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, parseUsage, type ListingSource, type Conditions } from '../application/startFlow.ts';
-  import { cardMeta, conditionLine, nextUnusedPick } from '../application/picksNav.ts';
-  import { FREE_OPENED_ROW_LINE, usedNameOf, ctaLabelForCard, freeNoticeForCard, draftPicksLine, nbspDot, titleNameFull, DRAFT_ON, loadDraft, wantDraftFromSearch, draftPickIndex } from '../application/draftFlow.ts';
+  import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, type ListingSource, type Conditions } from '../application/startFlow.ts';
+  import { cardMeta, conditionLine } from '../application/picksNav.ts';
+  import { canDraft, ctaLabelFor, loadDraft, markPressed, titleNameFull, DRAFT_MAKE, type DraftResult } from '../application/draftFlow.ts';
   import { hasAnswers } from '../application/returning.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -148,18 +143,15 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   const showEmpty = () => { $('skeleton').hidden = true; $('cond-line').hidden = true; $('empty').hidden = false; $('empty-bar').hidden = false; };
 
   const hrefs: string[] = [];
-  const aiUses: string[] = [];   // 카드마다 그 공고의 AI 사용 구분 — 주 버튼 글자(ctaFor)와 무료 초안 예고가 카드를 따라 바뀐다
+  const aiUses: string[] = [];   // 카드마다 그 공고의 AI 사용 구분 — 주 버튼 글자가 카드를 따라 바뀐다
   const slugs: string[] = [];
-  let opened: string[] = [];
-  try { opened = parseUsage(JSON.parse(localStorage.getItem('gk_usage') ?? 'null'), kstToday().slice(0, 7)).framesOpened; } catch { opened = []; }
   const names: string[] = [];
-  let poolRows: { slug: string; name: string }[] = [];
   const ddays: string[] = [];
   let active = 0;
-  const hasDraft: (boolean | undefined)[] = [];   // 카드마다 초안 유무(loadDraft 판정 한 곳) — 모르면 undefined
+  const drafts: (DraftResult | undefined)[] = [];   // 카드마다 저장된 초안을 한 번 물은 답 — 초안을 만들 수 없는 대회를 가른다
   const checkDraft = (i: number) => {
-    if (!DRAFT_ON || hasDraft[i] !== undefined || aiUses[i] === 'FORBIDDEN' || !slugs[i]) return;
-    void loadDraft(slugs[i]!, false, ((u: string, init?: RequestInit) => fetch(u, init)) as never).then((x) => x.kind === 'ok', () => false).then((ok) => { hasDraft[i] = ok; if (active === i) setActive(i); });
+    if (drafts[i] !== undefined || !slugs[i] || !canDraft(aiUses[i] ?? 'UNSTATED', null)) return;
+    void loadDraft(slugs[i]!, false, (u, init) => fetch(u, init)).then((r) => { drafts[i] = r; if (active === i) setActive(i); });
   };
   // 카드 아래 빈 자리 — 지금 카드가 아닌 나머지 맞는 대회를 짧은 행(이름·마감 배지)으로. 누르면 그 카드로 간다(more 목록 → goTo)
   const paintMore = (cur: number) => {
@@ -173,7 +165,6 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const tone = badgeClassOfDday(ddays[k] ?? ''); if (tone) bd.classList.add(tone);
       const rt = document.createElement('span'); rt.className = 'rt';
       const t = document.createElement('b'); t.textContent = n; rt.append(t);
-      if (opened.includes(slugs[k] ?? '')) { const s = document.createElement('span'); s.className = 'row-used'; s.textContent = FREE_OPENED_ROW_LINE; rt.append(s); }   // 무료 1개를 쓴 대회 표시(22회차 r1)
       const act = document.createElement('span'); act.className = 'row-act'; act.textContent = rowAction;   // 오른쪽 회색 글자 — 카드 꺾쇠(=상세로)와 동작이 달라 글자로 가른다(미니앱 r1)
       b.append(bd, rt, act);
       b.addEventListener('click', () => { goTo(k); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
@@ -185,11 +176,9 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     active = i;
     paintMore(i);
     const cta = $<HTMLAnchorElement>('pick-cta');
-    const usedName = usedNameOf(opened, slugs[i] ?? '', poolRows);   // 무료를 쓴 대회 이름(저장 꼴은 slug 목록 그대로, 이름은 공고 목록에서)
-    const free = { draft: DRAFT_ON, aiUse: aiUses[i] ?? 'UNSTATED', opened, slug: slugs[i] ?? '', usedName };   // 무료를 다른 대회에 썼으면 버튼 글자·보조 글자가 잠김 쪽으로(눌러야 아는 길 0)
-    cta.textContent = ctaLabelForCard(free, hasDraft[i]);   // 초안이 없는 대회는 「준비 시작하기」(19회차 r1) — 준비 화면과 같은 loadDraft 판정
-    const note = freeNoticeForCard(free, hasDraft[i]);
-    const nb = $('pick-note'); nb.textContent = note ? nbspDot(note) : ''; nb.hidden = !note;
+    const aiUse = aiUses[i] ?? 'UNSTATED', got = drafts[i] ?? null;
+    cta.textContent = ctaLabelFor(aiUse, got);   // 초안을 만들 수 없는 대회는 「준비 시작하기」
+    const nb = $('pick-note'); nb.hidden = !(canDraft(aiUse, got) && got?.kind !== 'ok'); nb.textContent = nb.hidden ? '' : DRAFT_MAKE.note;
     [...$('cards').children].forEach((c, k) => { (c as HTMLElement).hidden = k !== i; });   // 지금 고른 대회 카드 1장만
     $<HTMLAnchorElement>('pick-cta').href = hrefs[i] ?? '/start/';
     try { sessionStorage.setItem('gk_picks_i', String(i)); } catch { /* 무시 */ }
@@ -212,7 +201,6 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
       const pool = decodePool(await r.json());
-      poolRows = pool.map((l) => ({ slug: l.slug, name: l.name }));
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       const today = kstToday();
       const recs = quick ? recommendQuick(await src.all(), quick, today) : await recommendFor(src, cond, today);
@@ -250,17 +238,6 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       if (recs.length < 3) { $('widen').textContent = `조건에 꼭 맞는 대회가 ${recs.length}개예요. 질문을 다시 고르면 더 찾아요.`; $('widen').hidden = false; }
       let start = 0;
       try { start = Math.min(Number(sessionStorage.getItem('gk_picks_i') ?? '0') || 0, recs.length - 1); } catch { /* 처음 */ }
-      const after = new URLSearchParams(location.search).get('after');   // 구독 화면 「다른 대회 먼저 볼게요」 — 잠긴 카드의 다음 카드로(마지막이면 첫 카드)
-      if (after !== null) start = nextUnusedPick(Number(after), slugs, opened);   // 무료를 쓴 대회·방금 잠긴 대회는 건너뛰고 다음 맞는 대회(행 목록에는 남는다)
-      // 16회차 r1(세 문 맞추기): C 준비 틀 「초안이 있는 맞는 대회 보기」(?draft=1) — 후보 카드의 초안을 한 번씩 확인해 초안이 있는 첫 카드로. 하나도 없으면 원래 자리 그대로
-      if (DRAFT_ON && wantDraftFromSearch(location.search)) {
-        const fetchImpl = (u: string, init?: RequestInit) => fetch(u, init);
-        const has = await Promise.all(recs.map((r, i) => (aiUses[i] === 'FORBIDDEN' ? Promise.resolve(false) : loadDraft(slugs[i]!, false, fetchImpl as never).then((x) => x.kind === 'ok', () => false))));
-        const hit = draftPickIndex(has);
-        if (hit !== null) start = hit;
-        has.forEach((h, i) => { if (aiUses[i] !== 'FORBIDDEN') hasDraft[i] = h; });
-        $('draft-line').textContent = draftPicksLine(hit); $('draft-line').hidden = false;   // 순서가 바뀐 이유 한 줄(19회차 r1)
-      }
       setActive(start);   // 뒤로 오면 보던 카드
       // 14회차 r1: 카드가 늦게 그려져 브라우저가 되돌린 스크롤이 어긋났다(364→248) — 떠날 때 저장한 위치를 카드가 그려진 뒤 다시 맞춘다
       try {
@@ -273,6 +250,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       $('err').hidden = false;
     }
   }
+  $('pick-cta').addEventListener('click', () => { if (canDraft(aiUses[active] ?? 'UNSTATED', drafts[active] ?? null)) markPressed(sessionStorage, slugs[active] ?? ''); });   // 준비 화면이 바로 만들기 시작한다
   window.addEventListener('pagehide', () => { try { sessionStorage.setItem('gk_picks_y', String(Math.floor(window.scrollY))); } catch { /* 무시 */ } });
   load();
   $('retry').addEventListener('click', load);

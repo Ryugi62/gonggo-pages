@@ -12,19 +12,7 @@ const find = read('src/components/FindScreen.astro');
 const review = read('src/components/StartReview.astro');
 const picks = read('src/components/StartPicks.astro');
 
-describe('1 B 준비 화면 대회 정보 줄은 한 번', () => {
-  it('열린 B·C는 제목 줄이 아래 틀 쪽으로 옮겨 가므로 위쪽 #draft-info도 같이 숨긴다', () => {
-    const branch = frame.slice(frame.indexOf("if (v.state !== 'A') {"));
-    expect(branch.slice(0, 700)).toContain("show('draft-info', false)");
-  });
-});
 
-describe('2 잠긴 A 화면 첫 화면에 잠긴 이유', () => {
-  it('제목 아래 한 줄(draft-note)에 core 잠김 줄을 보인다', () => {
-    expect(frame).toMatch(/aLockNote/);
-    expect(frame).toMatch(/\$\('draft-note'\)\.textContent = aLockNote \? aLockNoteOf\(v\.lockLine/);
-  });
-});
 
 describe('3 뒤로 가기는 고정 상단바 안 왼쪽', () => {
   it('BackLine은 화면 맨 위에 고정(상단바 높이 56) · 글자는 화면 읽기용 숨김', () => {

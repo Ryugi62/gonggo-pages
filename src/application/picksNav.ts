@@ -13,29 +13,10 @@ export function stepPick(i: number, key: string, n: number): number | null {
   return null;
 }
 
-/** 구독 화면 「다른 대회 먼저 볼게요」 — 방금 잠긴 카드(1부터 p)의 다음 카드. 0부터 센 번호를 돌려주고, 마지막이면 첫 카드(0). 모르면 0 */
-export function nextPickStart(after: number, n: number): number {
-  if (n < 1 || !Number.isFinite(after) || after < 1) return 0;
-  return after >= n ? 0 : after;
-}
-
-/** 구독 화면 「다른 대회 먼저 볼게요」 도착 — 방금 잠긴 카드(p=after, 1부터)와 무료를 쓴 대회(opened)를 빼고 그 뒤로 도는 첫 카드. 남는 카드가 없으면 nextPickStart */
-export function nextUnusedPick(after: number, slugs: readonly string[], opened: readonly string[]): number {
-  const n = slugs.length;
-  const base = nextPickStart(after, n);
-  if (n < 1 || !Number.isFinite(after) || after < 1) return base;
-  for (let k = 0; k < n; k++) {
-    const i = (base + k) % n;
-    if (i === after - 1 || opened.includes(slugs[i]!)) continue;
-    return i;
-  }
-  return base;
-}
-
-/** 준비 화면 「이전으로」 — 같은 사이트 앞 기록이 있으면 기록 되감기(상세·맞는 대회·찾기 어디서 왔든 온 곳으로), 구독 결정에서 왔으면 기록을 바꿔 이동(고리 0), 앞 기록이 없을 때만 링크(맞는 대회·질문). referrerPath = 같은 출처일 때 경로, 아니면 '' */
+/** 준비 화면 「이전으로」 — 같은 사이트 앞 기록이 있으면 기록 되감기(상세·맞는 대회·찾기 어디서 왔든 온 곳으로), 준비 화면끼리 옮겨 왔으면 기록을 바꿔 이동(고리 0), 앞 기록이 없을 때만 링크(맞는 대회·질문). referrerPath = 같은 출처일 때 경로, 아니면 '' */
 export function prepBackAction(referrerPath: string, historyLength: number): 'back' | 'replace' | 'link' {
   if (!referrerPath || historyLength <= 1) return 'link';
-  return /^\/start\/(?:frame|subscribe)\//.test(referrerPath) ? 'replace' : 'back';
+  return /^\/start\/frame\//.test(referrerPath) ? 'replace' : 'back';
 }
 
 /** 화면 안 뒤로 줄 글자 — 어느 화면이나 한 글자(웹 10회차 r1: 「이전으로」·「질문으로」·「내 정보로」가 섞였다). 실제 도착지는 주소가 맡는다 */

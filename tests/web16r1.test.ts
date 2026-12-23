@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { DRAFT_COPY } from '@gonggokok/core';
+
 import { prepTitleShown, TITLE_NAME_LIMIT } from '../src/application/picksNav.ts';
-import { freeNoticeFor, aLockNoteOf, wantDraftFromSearch, draftPickIndex, DRAFT_HAS_LABEL, toHaeyo } from '../src/application/draftFlow.ts';
+import { toHaeyo } from '../src/application/draftFlow.ts';
 
 // 웹 16회차 r1(81, 막힘 0) 감점 — 원천 시험
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -47,33 +47,7 @@ describe('2 준비 화면 제목', () => {
   });
 });
 
-describe('3 잠긴 이유는 한 번', () => {
-  it('맞는 대회·상세 주 버튼 아래 = 잠김 줄 앞 반쪽, 잠긴 준비 화면 = 뒤 반쪽(글자 반복 0)', () => {
-    const [a, b] = DRAFT_COPY.draftLocked.split(' · ');
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(a);
-    expect(aLockNoteOf(DRAFT_COPY.draftLocked)).toBe(b);
-    expect(aLockNoteOf(DRAFT_COPY.draftLocked)).not.toContain(a!);
-  });
-  it('잠긴 A 화면은 혜택 머리말 「구독하면 열려요」를 숨긴다(같은 뜻 세 번 0)', () => {
-    expect(frame).toMatch(/draft-benefits-h', !aLockNote|show\('draft-benefits-h', v\.state !== 'A'|aLockNote \? LOCKED_HEAD : DRAFT_BENEFITS_HEADING/);
-  });
-});
 
-describe('4 C 준비 틀 「초안이 있는 맞는 대회 보기 ›」', () => {
-  it('글자·주소·맞는 대회가 읽는 규칙', () => {
-    expect(DRAFT_HAS_LABEL).toBe('초안이 있는 맞는 대회 보기');
-    expect(wantDraftFromSearch('?draft=1')).toBe(true);
-    expect(wantDraftFromSearch('?x=1')).toBe(false);
-    expect(draftPickIndex([false, true, true])).toBe(1);
-    expect(draftPickIndex([false, false])).toBeNull();
-  });
-  it('준비 화면에 행이 있고 무료 남음 줄과 함께만 보인다 · 맞는 대회는 ?draft=1을 처리한다', () => {
-    expect(frame).toContain('/start/picks/?draft=1');
-    expect(frame).toMatch(/draft-has'\)[^;]*hidden = !fl \|\| !f/);
-    expect(picks).toContain('wantDraftFromSearch(location.search)');
-    expect(picks).toContain('draftPickIndex');
-  });
-});
 
 describe('6 남은 줄', () => {
   it('하위 화면 로고는 눌리지 않는다 · 공식 아님 칩은 인용 없을 때 숨김 · 틀 바 문구 · 색 없는 D-n 정렬', () => {

@@ -1,3 +1,4 @@
+import { isAudition } from '../../src/domain/topic.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
@@ -61,29 +62,21 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
     expect(h).toContain('DOMContentLoaded');
     expect(h).toContain('aria-label="대상으로 좁히기"');
   });
-  it('상세: 자격 → (조항 있을 때만) 조항 → 문+읽는 법 한 묶음 → 비슷한 공고, 못 찾은 조항 줄은 숨김', () => {
+  it('상세: 자격 → (조항 있을 때만) 조항 → 읽는 법 → 비슷한 공고, 못 찾은 조항 줄은 숨김', () => {
     let withClause = 0, without = 0;
     for (const l of sample) {
       const h = read(`dist/g/${l.slug}/index.html`);
       const door = h.indexOf('class="rows door"');
+      if (door < 0) { expect(['해커톤', '공모전', '지원사업', '대외활동'].includes(l.category) && !isAudition({ name: l.name }), l.slug).toBe(false); continue; }   // 읽는 법이 없는 분류
       expect(door, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>'));
       const rel = h.indexOf('id="rel-h"');
       if (rel > 0) expect(door, l.slug).toBeGreaterThan(rel); // §45 AC-202 문+읽는 법은 비슷한 공고 뒤
       const cl = h.indexOf('id="clauses"');
       if (cl > 0) { withClause++; expect(cl, l.slug).toBeLessThan(door); expect(cl, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>')); }
       else { without++; expect(h, l.slug).not.toContain('조항 판독 —'); }
-      expect(h.slice(door, door + 1500), l.slug).toMatch(/minion\.toss\.im|toss\.onelink\.me/); // §55 7회차: 공고별 onelink 또는 첫 화면
     }
     console.log(`조항 있음 ${withClause} · 없음(줄 숨김) ${without}`);
     expect(without).toBeGreaterThan(0);
-  });
-  it('앱 부제에 AI 사용 규정 약속이 없고, PC 안내는 앱 줄 안(부제 안)에 있다', () => {
-    const h = read(`dist/g/${sample[0].slug}/index.html`);
-    const door = h.slice(h.indexOf('class="rows door"'), h.indexOf('class="rows door"') + 2400); /* §55 7회차: onelink 주소가 길다 */
-    expect(door).toMatch(/마감 임박 공고를 앱에서도 봐요|토스 앱에서 이 공고(?:가| 준비 틀이) 바로 열려요/); // §55 7회차: 공고별 부제
-    expect(door).not.toContain('AI 사용 규정');
-    expect(door).toMatch(/<span class="pc-note"> · 휴대폰의 토스 앱에서 열려요<\/span>/);
-    expect(h).not.toMatch(/<p class="pc-note small">휴대폰/);
   });
   it('/pro: 「그대로」·「AI 사용 규정」 약속 없음, 앱 설명 3행은 뺌(§37 AC-162)', () => {
     const h = read('dist/pro/index.html');

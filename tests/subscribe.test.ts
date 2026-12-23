@@ -65,7 +65,7 @@ describe('AC-89 계측 경로', () => {
 describe('AC-91 처리방침 · nginx', () => {
   it('처리방침에 구독 목적 1줄 + 보유 기간', () => {
     const s = readFileSync('src/pro/privacy.astro', 'utf8');
-    expect(s.match(/마감 임박 메일 구독/g)?.length).toBe(1);
+    expect(s.match(/마감 임박 메일/g)?.length).toBeGreaterThan(0);
     expect(s).toContain('2027-11-02');
   });
   it('nginx 새 location 없음', () => {

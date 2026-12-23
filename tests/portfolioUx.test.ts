@@ -3,7 +3,6 @@ import { renderPortfolio } from '../src/portfolio/render.ts';
 import { selectedExampleId } from '../src/portfolio/select.ts';
 import { PORTFOLIO, OPPORTUNITIES } from '../src/portfolio/content.ts';
 import { quoteAddsInfo } from '../src/domain/displayText.ts';
-import { appDoor } from '../src/domain/tossLink.ts';
 
 // SPEC §42 — 12/01 검수 3인(51·55·48) 반영
 const NOW = Date.parse('2026-12-01T00:00:00+09:00');
@@ -22,7 +21,7 @@ describe('§42 포트폴리오 화면', () => {
     expect(h).not.toContain('pf-opportunity');
     expect(h).not.toContain('data-pf-op-share');
     expect(h).toContain(`<p class="pf-muted">위 예시는 가상이에요`);
-    expect(h).toContain(appDoor().label);
+    expect(h).not.toMatch(/토스|toss/i);
     const open = OPPORTUNITIES.university.filter((o) => Date.parse(o.closes) > NOW);
     if (open.length) expect(h).toMatch(new RegExp(`<a class="row" href="/g/${open[0].slug}/"`));
   });

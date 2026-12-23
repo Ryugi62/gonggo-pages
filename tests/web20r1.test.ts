@@ -1,31 +1,10 @@
 // 12/08 웹 20회차 r1(84점·막힘 0) — 다른 대회 먼저 볼게요 도착·고정 바 한 꼴·준비 머리 이름 한 번·상시 카드·PC 호버·잠긴 C·자물쇠.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { nextUnusedPick, cardMeta, prepTitleShown } from '../src/application/picksNav.ts';
+import { cardMeta, prepTitleShown } from '../src/application/picksNav.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 
-describe('1 「다른 대회 먼저 볼게요」는 무료를 쓴 대회가 아닌 다음 대회로', () => {
-  const slugs = ['a', 'b', 'c'];
-  it('마지막 카드(p=3)에서 오면 첫 카드가 무료를 쓴 대회라 건너뛰고 둘째로', () => {
-    expect(nextUnusedPick(3, slugs, ['a'])).toBe(1);
-  });
-  it('방금 잠긴 카드(p=2 → b)와 무료를 쓴 대회는 건너뛰고 다음 맞는 대회', () => {
-    expect(nextUnusedPick(2, slugs, ['a'])).toBe(2);
-    expect(nextUnusedPick(1, slugs, ['a'])).toBe(1);
-  });
-  it('모두 썼거나 한 건뿐이면 옛 규칙(nextPickStart)으로', () => {
-    expect(nextUnusedPick(3, slugs, ['a', 'b', 'c'])).toBe(0);
-    expect(nextUnusedPick(1, ['a'], ['a'])).toBe(0);
-  });
-  it('쓴 대회가 없으면 옛 규칙 그대로', () => {
-    expect(nextUnusedPick(1, slugs, [])).toBe(1);
-    expect(nextUnusedPick(3, slugs, [])).toBe(0);
-  });
-  it('맞는 대회 화면이 쓴다', () => {
-    expect(src('src/components/StartPicks.astro')).toContain('nextUnusedPick(Number(after), slugs, opened)');
-  });
-});
 
 describe('3 하단 고정 바는 한 곳(Layout .cta-bar)에서 윗선·흰 띠 한 꼴', () => {
   const layout = src('src/layouts/Layout.astro');
@@ -71,18 +50,5 @@ describe('6 PC 호버·잠긴 C', () => {
     expect(picks).toMatch(/#more-list \.row:hover[^}]*outline: 0/);
     expect(picks).toMatch(/#more-list \.row:active[^}]*outline: 0/);
   });
-  it('잠긴 C의 혜택 줄 목록을 머리말과 함께 보인다(머리말 홀로 0)', () => {
-    const f = src('src/components/StartFrame.astro');
-    expect(f).toContain("show(frameOnly ? 'draft-benefits-frame' : 'draft-benefits', true);");
-    expect(f).not.toMatch(/\/\/[^\n]*show\(frameOnly/);
-  });
 });
 
-describe('7 잠긴 항목 자물쇠 20px', () => {
-  it('아이콘 칸 20px', () => {
-    const f = src('src/components/StartFrame.astro');
-    const rule = f.split('\n').find((l) => l.includes('.draft-locks li::before')) ?? '';
-    expect(rule).toContain('width: 20px; height: 20px');
-    expect(rule).toContain('center/20px no-repeat');
-  });
-});

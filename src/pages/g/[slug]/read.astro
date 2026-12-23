@@ -1,17 +1,15 @@
 ---
-// SPEC §30·§32 — 공고 읽는 법 화면(/g/<slug>/read/): 4칸 + 맨 아래 「더 해 볼 수 있어요」 한 묶음(판독 요청·구독·Pro·조건 찾기·캘린더·토스).
+// SPEC §30·§32 — 공고 읽는 법 화면(/g/<slug>/read/): 4칸 + 맨 아래 「더 해 볼 수 있어요」 한 묶음(판독 요청·메일·조건 찾기·캘린더).
 // 마감 공고면 맨 위에 「마감됐어요」 + 열린 비슷한 공고. 검색 착지는 상세(/g/<slug>/)가 맡으므로 이 화면은 noindex.
 import Layout from '../../../layouts/Layout.astro';
 import ReadCard from '../../../components/ReadCard.astro';
 import RelatedRows from '../../../components/RelatedRows.astro';
 import ReadRequestEntry from '../../../components/ReadRequestEntry.astro';
 import SubscribeEntry from '../../../components/SubscribeEntry.astro';
-import TossMiniappLink from '../../../components/TossMiniappLink.astro';
 import Chevron from '../../../components/Chevron.astro';
 import { allListings as listings, index, generatedAt, today, nowHM } from '../../../adapters/site/data.ts';
 import { readCardOf } from '../../../adapters/site/readCards.ts';
 import { readCardTitle } from '../../../domain/readCard.ts';
-import { appDoor } from '../../../domain/tossLink.ts';
 import { formatDate } from '../../../domain/format.ts';
 import { isOpen, deadlineDisplay } from '../../../domain/freshness.ts';
 import { displayTitle } from '../../../domain/displayText.ts';
@@ -56,8 +54,6 @@ const cta = closed
       {related.length > 0 ? <RelatedRows items={related} group="rel" /> : <p class="sub">지금 접수 중인 비슷한 공고가 없어요.</p>}
     </section>
   )}
-
-  <section class="rows door" aria-label="토스 앱"><TossMiniappLink /></section>
 
   <details class="fold" id="more" aria-labelledby="more-h">
     <summary><span id="more-h">더 해 볼 수 있어요</span><Chevron /></summary>

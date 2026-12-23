@@ -1,5 +1,4 @@
-import { OPPORTUNITIES, PORTFOLIO, PORTFOLIO_ORIGIN, PORTFOLIO_TOSS_URL, TRACKS, portfolioPath, type Track } from './content.ts';
-import { appDoor } from '../domain/tossLink.ts';
+import { OPPORTUNITIES, PORTFOLIO, PORTFOLIO_ORIGIN, TRACKS, portfolioPath, type Track } from './content.ts';
 
 // SPEC §42 — 메인 부품(.row·.chip·.btn·.crumb)으로 그린다. 상자 겹 ≤1, 토스 3D 이모지 없음(AC-185).
 type Surface = 'web' | 'toss';
@@ -56,9 +55,6 @@ export function renderPortfolio(surface: Surface, track?: Track, now = Date.now(
   const empty = `<div class="pf-empty" data-pf-empty${opportunities ? ' hidden' : ''}>${glyph('empty')}<p>지금 이어갈 공고가 없어요. 양식으로 먼저 정리해 두면 다음 공고에 바로 쓸 수 있어요.</p><a class="btn secondary" href="/c/contest/">공모전 둘러보기</a></div>`;
   const admissions = track === 'school'
     ? `<div class="rows">${row('https://www.adiga.kr/', '대입정보포털에서 모집요강 찾기', '<span>대입에 낼 자료는 대학별 요강을 확인해요</span>', ' target="_blank" rel="noopener" data-open-origin data-pf-action="source"')}</div>` : '';
-  const door = appDoor();
-  const toss = surface === 'web'
-    ? `<div class="rows">${row(PORTFOLIO_TOSS_URL, door.label, '<span>토스의 공고콕 홈에서 포트폴리오 준비를 골라요</span>', ' target="_blank" rel="noopener" data-pf-action="toss"')}</div>` : '';
   return `<div class="pf-page" data-pf-track="${track}" data-pf-share-url="${PORTFOLIO_ORIGIN}${portfolioPath(track)}">
     ${crumb(surface, track)}${surface === 'web' ? '' : `<a class="pf-back" href="${portfolioHref(surface)}">다른 포트폴리오 보기</a>`}
     <header class="pf-hero">${glyph(track)}<p class="pf-audience">${esc(c.audience)}</p><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p></header>
@@ -66,6 +62,6 @@ export function renderPortfolio(surface: Surface, track?: Track, now = Date.now(
     <nav aria-label="${esc(c.pick)}"><ul class="chips">${c.examples.map((e) => `<li><a class="chip gray" href="#${e.id}" data-pf-choice="${e.id}">${esc(e.choice)}</a></li>`).join('')}</ul></nav>
     ${examples}<p class="pf-muted">${esc(c.note)}</p>${admissions}
     <section class="pf-opportunities"><h2>이 작업을 이어갈 공고</h2><div class="rows">${opportunities}</div>${empty}</section>
-    ${toss}<p class="pf-status" role="status" data-pf-status></p>
+    <p class="pf-status" role="status" data-pf-status></p>
   </div>`;
 }

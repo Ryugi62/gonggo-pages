@@ -2,9 +2,9 @@
 // 순수 판정은 시험이, 화면 배선은 소스 검사가 잡는다.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { ctaFor, titleNameFull, SCREEN_GRAPHIC, DRAFT_COPY, DRAFT_SUBSCRIPTION_BENEFITS, SUBSCRIPTION_BENEFITS, type Listing } from '@gonggokok/core';
+import { ctaFor, titleNameFull, SCREEN_GRAPHIC, type Listing } from '@gonggokok/core';
 import { findRows, isFit, cleanTitle, isTeamContest } from '../src/application/findFlow.ts';
-import { draftView, freeNoticeFor, heroOf, type DraftResult } from '../src/application/draftFlow.ts';
+import { draftView, heroOf, type DraftResult } from '../src/application/draftFlow.ts';
 import { moreSections } from '../src/application/frameBoard.ts';
 import { awardCandidates, reviewBackOf } from '../src/application/awardFlow.ts';
 
@@ -48,22 +48,6 @@ describe('2 공고 하나의 주 버튼 — core ctaFor', () => {
   });
 });
 
-describe('7 무료 초안 예고 — 쓰기 전·금지 아닌 공고만', () => {
-  it('아직 안 썼고 금지가 아니면 core draftFreeNotice 한 줄', () => {
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBe(DRAFT_COPY.draftFreeNotice);
-  });
-  it('초안 꺼짐·AI 금지·이 대회에 이미 씀이면 null, 다른 대회에 썼으면 draftLocked(7회차 r1)', () => {
-    expect(freeNoticeFor({ draft: false, aiUse: 'UNSTATED', opened: [], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'FORBIDDEN', opened: [], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'a' })).toBeNull();
-    expect(freeNoticeFor({ draft: true, aiUse: 'UNSTATED', opened: ['b'], slug: 'a' })).toBe(DRAFT_COPY.draftLocked.split(' · ')[0]);   // 10회차: 바뀐 버튼 이유를 버튼 아래에서 한 번
-  });
-  it('카드·상세 화면에 예고 자리가 있다', () => {
-    expect(src('src/components/StartPicks.astro')).toContain('pick-note');
-    expect(src('src/components/DetailFit.astro')).toContain('freeNoticeFor');
-    expect(src('src/layouts/Layout.astro')).toContain('cta-below');
-  });
-});
 
 describe('3 준비 화면 제목 — 말줄임 없이 최대 2줄', () => {
   const long = '제12회 전국 대학생 인공지능 서비스 아이디어 공모전 본선 참가자 모집';
@@ -150,19 +134,6 @@ describe('W2 카드 넘김 단서 — 다음 카드 끝 16px', () => {
   });
 });
 
-describe('W3 구독 결정 — 무엇이 열리는지 목록', () => {
-  it('초안 켜짐은 DRAFT_SUBSCRIPTION_BENEFITS, 아니면 SUBSCRIPTION_BENEFITS', () => {
-    const s = src('src/components/StartSubscribeDecision.astro');
-    expect(s).toContain('DRAFT_SUBSCRIPTION_BENEFITS');
-    expect(s).toContain('SUBSCRIPTION_BENEFITS');
-    expect(DRAFT_SUBSCRIPTION_BENEFITS.length).toBe(SUBSCRIPTION_BENEFITS.length);
-  });
-  it('가격·결제 글자는 끌어오지 않는다', () => {
-    const s = src('src/components/StartSubscribeDecision.astro');
-    expect(s).not.toContain('SUBSCRIBE_LABEL');
-    expect(s).not.toMatch(/\d,\d{3}원/);
-  });
-});
 
 describe('6 눌림·올림 반응', () => {
   it('목록 행(.item)·추천 카드(.pick)에 눌림 배경과 호버, 커서 pointer', () => {

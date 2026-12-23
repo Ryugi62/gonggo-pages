@@ -57,11 +57,6 @@ describe('AC-151 자격 줄·대체·안내', () => {
 });
 
 describe('AC-152·155 고정 바·read', () => {
-  it('/pro: PC 안내는 제목 아래(바 안 안내 없음 — 푸터와 겹칠 일이 없다, §37 AC-162)', () => {
-    const h = read('dist/pro/index.html');
-    expect(h).not.toContain('has-note"');
-    expect(h).toMatch(/<\/h1>[\s\S]{0,300}<p class="pc-note small">휴대폰의 토스 앱에서 열려요<\/p>/);
-  });
   it('read: 마감이면 비슷한 공고가 읽는 법 본문 뒤, 폼 열림 시 고정 CTA 감춤·초점 파랑', () => {
     const c = data.listings.find((l: any) => !isOpen(l, T, NOW) && l.deadline && existsSync(`dist/g/${l.slug}/read/index.html`));
     const h = read(`dist/g/${c.slug}/read/index.html`);
@@ -111,7 +106,7 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
 describe('AC-158 글', () => {
   it('/pro: 한 문장·행 하나·설명 3행 없음, check에 개 단위 없음', () => {
     const h = read('dist/pro/index.html');
-    expect(text(h)).toContain('마감 임박 공고를 앱에서도 봐요. 이 사이트의 공고는 계속 무료예요.');
+    expect(text(h)).toContain('공고콕은 모두 무료예요');
     expect(h).not.toContain('app-fact');
     expect(text(read('dist/check/index.html'))).not.toMatch(/\d개/);
   });

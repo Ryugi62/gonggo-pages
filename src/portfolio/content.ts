@@ -1,4 +1,3 @@
-export const PORTFOLIO_TOSS_URL = 'https://minion.toss.im/L5iKJAEk';
 export const PORTFOLIO_ORIGIN = 'https://gonggo.oaksoo.com';
 
 export const TRACKS = ['university', 'school', 'career'] as const;

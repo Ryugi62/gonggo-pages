@@ -119,8 +119,6 @@ describe('정리 — 임시 글자 교체', () => {
     expect('DRAFT_WEB_LINES' in draftFlow).toBe(false);
     expect(buildScreenCopy(true).prep.copyDone).toBe('초안을 복사했어요');
     expect(SCREEN_COPY.subscribe.back).toBe('이전으로');
-    expect(read('src/components/StartSubscribeDecision.astro')).not.toContain('>이전으로<');
-    expect(read('src/components/StartSubscribeDecision.astro')).toContain('<BackLine');   // 10회차: 뒤로 글자는 BackLine(BACK_LABEL) 한 곳
     expect(read('src/components/StartFrame.astro')).toContain('copyDone');
   });
 });
@@ -169,16 +167,16 @@ describe('U5 상세 소스', () => {
 
 describe('U6 내 정보·404 소스', () => {
   const m = read('src/components/MeScreen.astro');
-  it('행 5개 글자는 core me 키 · NO_GHOSTWRITING 전문 한 줄은 core import', () => {
-    for (const k of ['savedRow', 'answersRow', 'subRow', 'cancelRow']) expect(m, k).toContain(`ME.${k}`);   // alertRow는 알림이 생길 때까지 숨긴다(5회차 r1)
+  it('행 글자는 core me 키 · NO_GHOSTWRITING 전문 한 줄은 core import', () => {
+    for (const k of ['savedRow', 'answersRow']) expect(m, k).toContain(`ME.${k}`);   // alertRow는 알림이 생길 때까지 숨긴다(5회차 r1)
     expect(m).toContain('NO_GHOSTWRITING');
     expect(m).not.toContain(NO_GHOSTWRITING);
   });
-  it('저장한 대회가 첫 줄이고 빈 상태는 공통 꼴, 질문 다시는 /start/, 구독은 구독 결정', () => {
+  it('저장한 대회가 첫 줄이고 빈 상태는 공통 꼴, 질문 다시는 /start/, 구독 행 0', () => {
     expect(m.indexOf('ME.savedRow')).toBeLessThan(m.indexOf('ME.answersRow'));
     expect(m).toContain('EMPTY_STATE');
     expect(m).toContain('/start/');
-    expect(m).toContain('/start/subscribe/');
+    expect(m).not.toMatch(/subscribe|구독|해지/);
     expect(m).toContain('SAVED_KEY');
     expect(m).not.toContain(`'${SAVED_KEY}'`);
   });

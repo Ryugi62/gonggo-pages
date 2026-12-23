@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { pickQueryOf, pickSearchWith, reviewDraft, namedReviewFrame } from '../src/application/awardFlow.ts';
-import { ctaLabelForCard, freeNoticeForCard, draftPicksLine } from '../src/application/draftFlow.ts';
+
 import { ASK_ANSWERS_LINE, ASK_ANSWERS_HREF } from '../src/application/detailFit.ts';
 import { detailGraphicOf, DETAIL_GRAPHIC } from '../src/application/emptyGraphics.ts';
 
@@ -28,25 +28,10 @@ describe('1 후기 틀 검색어는 주소 ?q=로 되살린다', () => {
 
 describe('2 초안 없는 카드는 「이 대회로 준비 시작하기」', () => {
   const free = { draft: true, aiUse: 'UNSTATED', opened: [] as string[], slug: 'a' };
-  it('초안이 없다고 확인된 카드는 AI 금지 카드와 같은 글자, 예고 줄 없음', () => {
-    expect(ctaLabelForCard(free, false)).toBe('이 대회로 준비 시작하기');
-    expect(ctaLabelForCard({ ...free, aiUse: 'FORBIDDEN' }, undefined)).toBe('이 대회로 준비 시작하기');
-    expect(freeNoticeForCard(free, false)).toBeNull();
-  });
-  it('초안이 있거나 아직 모르면 「초안 만들기」·예고 줄', () => {
-    expect(ctaLabelForCard(free, true)).toBe('이 대회로 초안 만들기');
-    expect(ctaLabelForCard(free, undefined)).toBe('이 대회로 초안 만들기');
-    expect(freeNoticeForCard(free, true)).toContain('무료는 대회 1개예요');
-  });
-  it('?draft=1 보조 줄 — 초안 있는 대회가 있으면 「부터 보여 드려요」, 없으면 아직 없다는 한 줄', () => {
-    expect(draftPicksLine(1)).toBe('초안이 있는 대회부터 보여 드려요');
-    expect(draftPicksLine(null)).toMatch(/아직 초안이 없어요$/);
-  });
   it('맞는 대회 화면은 같은 판정 loadDraft로 카드마다 초안 유무를 알아낸다', () => {
     const s = src('src/components/StartPicks.astro');
-    expect(s).toContain('ctaLabelForCard(');
-    expect(s).toContain('draftPicksLine(');
-    expect(s).toContain('id="draft-line"');
+    expect(s).toContain('loadDraft(');
+    expect(s).toContain('ctaLabelFor(');
   });
 });
 
@@ -70,10 +55,9 @@ describe('4 후기 틀 0건 화면 — 그래픽 1개·제목 고정', () => {
 });
 
 describe('5 B 금지 줄은 눌리는 칩이 아니라 작은 배지', () => {
-  it('title-forbid·draft-line은 ai-badge 꼴(.badge 큰 알약 아님)', () => {
+  it('title-forbid는 ai-badge 꼴(.badge 큰 알약 아님)', () => {
     const f = src('src/components/StartFrame.astro');
     expect(f).toMatch(/class="forbid-line title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
-    expect(f).toMatch(/class="forbid-line draft-line"/);
   });
 });
 

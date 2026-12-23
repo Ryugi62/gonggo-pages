@@ -15,10 +15,10 @@ describe('대상 목록 분야 칩(12/15 3차 검수 r1~r3)', () => {
   });
 });
 describe('대상 캘린더 화면(7차 검수)', () => {
-  it('3D 이모지 · 위치에 캘린더 구독 · 돌아가기는 뒤로', () => {
+  it('3D 이모지 · 위치에 캘린더 이름 · 돌아가기는 뒤로', () => {
     const h = readFileSync('dist/t/freshman/cal/index.html', 'utf8');
     expect(h).toContain('static.toss.im/3d-emojis/u1F4EC.png');
-    expect(h).toMatch(/신입생<\/a> › 캘린더 구독/);
+    expect(h).toMatch(/신입생<\/a> › 캘린더/);
     expect(h).toContain('class="bl"'); // 8차: 위쪽 뒤로 꺾쇠(서비스 공통 BackLine)
     expect(h).not.toContain('목록으로 돌아가기'); // 8차: 본문 가운데 돌아가기 행 없음
   });

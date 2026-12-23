@@ -1,15 +1,10 @@
 // §65 공고별 초안 편집기 판정 — 순수 함수(저장소·fetch·DOM 모름). 기존 규칙을 그대로 따른다:
 //  · 초안 금지 판정 = core draftGate(AI 금지·평가항목 없음·비경쟁 지원사업) → 요건 검토만(생성 0)
-//  · 편집기는 이 공고 준비 틀을 기존 무료·구독 규칙으로 이미 연 기기(gk_usage.framesOpened)에서만 — 아니면 잠김 → 준비 틀 화면(그곳이 무료 1개·토스 구독을 판정). 새 결제 경로 0
+//  · 그 밖의 공고는 누구나 바로 쓴다(12/23 전부 무료)
 export { draftOutline, rememberDraft, draftIdeaProblem, DRAFT_IDEA_MAX, reviewChecklist, draftDocOf, draftGate, NO_GHOSTWRITING, type DraftDoc } from '@gonggokok/core';
 
 export { showDraftRetry, draftTopic, draftTools, fullDraft, rejectedDraft, draftRequest, draftSource } from '@gonggokok/core/draft-response';
 export const draftKey = (slug: string): string => `gk_draft:${slug}`;
-export type EditorMode = 'review' | 'locked' | 'edit';
-export function editorMode(a: { gate: string | null; framesOpened: readonly string[]; slug: string }): EditorMode {
-  if (a.gate) return 'review';
-  return a.framesOpened.includes(a.slug) ? 'edit' : 'locked';
-}
 /** 전체 복사 글 — 「## 머리말」 + 본문, 항목 사이 빈 줄 */
 export const docSectionsText = (sections: readonly { heading: string; body: string }[]): string => sections.map((s) => `## ${s.heading}\n${s.body}`).join('\n\n');
 

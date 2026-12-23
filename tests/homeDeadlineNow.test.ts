@@ -33,14 +33,8 @@ describe('지금 열린 줄만', () => {
 
 describe('홈 첫 화면 확정안(디자이너 12/21)', () => {
   const home = readFileSync('src/pages/index.astro', 'utf8');
-  const door = readFileSync('src/components/TossMiniappLink.astro', 'utf8');
-  it('앱 문은 짧은 글자 칩, 읽어 주는 이름은 온전한 글자', () => {
-    expect(home).toContain('<TossMiniappLink short="토스 앱 열기" />');
-    expect(door).toContain('aria-label={short ? d.label : undefined}');
-  });
-  it('폰: 앱 문 44 · 검색칸 48 · 분류 칩 40 · 저장해도 목록 위 줄이 안 생긴다', () => {
+  it('폰: 검색칸 48 · 분류 칩 40 · 저장해도 목록 위 줄이 안 생긴다', () => {
     const m = home.split('@media (max-width: 799px)').slice(1).join('');
-    expect(m).toMatch(/\.home-appdoor \.row \{[^}]*height: 44px/);
     expect(m).toMatch(/\.find-search \.flt-btn \{ height: 48px/);
     expect(m).toMatch(/\.find-chips \.chip \{ min-height: 40px/);
     expect(m).toContain('.home-side #home-continue { display: none; }');
