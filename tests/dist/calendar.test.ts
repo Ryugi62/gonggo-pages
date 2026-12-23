@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen } from './_screen.ts';
 import { dedupeSameTitle } from '../../src/domain/topic.ts';
@@ -10,11 +11,12 @@ import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { findForbidden } from '../../src/domain/privacy.ts';
 import { buildCalendarFeeds } from '../../src/application/calendarFeeds.ts';
+import { tracksLeft } from '../../src/domain/tracks.ts';
 import { SITE_URL } from '../../src/infrastructure/config.ts';
 const feedOpts = { site: SITE_URL.replace(/\/$/, '') };
 
 // SPEC §11 마감 캘린더 루프 — 빌드 산출물 검사(AC-22·23, C1~C4·C6)
-const data = JSON.parse(readFileSync('data/listings.json', 'utf8'));
+const data = siteData();
 const listings = onScreen(data.listings).map((l) => withFreshmanTag(l)); // 사이트 적재와 같은 변환(신입생 입구, data.ts)
 const dated = listings.filter((l) => l.deadline && isOpenAt(l as any, buildDay(), buildTime())); // 마감된 상세는 캘린더 숨김(SPEC §31)
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
@@ -44,11 +46,11 @@ describe('C1 상세 페이지 캘린더 추가', () => {
 
 describe('C2 구독 피드', () => {
   const feeds = buildCalendarFeeds(listRows(dedupeSameTitle(listings.map(withoutAnyoneForYouth).filter((l) => isOpenAt(l as any, buildDay(), buildTime()))) as any, buildDay()) as any, buildDay(), feedOpts);   // 12/07 재검수: 공개 목록은 시험·퀴즈 제외 + 같은 대회 하나(data.ts와 같은 식) // §37: 공개 목록은 중복 한 줄
-  it('피드마다 VEVENT 수 = 목록 공고 수, ≤1MB', () => {
+  it('피드마다 VEVENT 수 = 목록 공고의 남은 부문 수, ≤1MB', () => {
     expect(feeds.length).toBeGreaterThanOrEqual(5);
     for (const f of feeds) {
       const s = readFileSync(`dist/cal/${f.slug}.ics`, 'utf8');
-      expect((s.match(/BEGIN:VEVENT/g) ?? []).length, f.slug).toBe(f.items.length);
+      expect((s.match(/BEGIN:VEVENT/g) ?? []).length, f.slug).toBe(f.items.reduce((n: number, l: any) => n + (l.tracks ? tracksLeft(l.tracks, buildDay()).length : 1), 0)); // §70 부문마다 하나
       expect(bytes(s), f.slug).toBeLessThanOrEqual(1024 * 1024);
     }
   });

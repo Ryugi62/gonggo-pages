@@ -5,12 +5,16 @@ import { buildPrepFrame, draftAllowed, draftGate } from '@gonggokok/core';
 import { buildPool } from '../src/application/startFlow.ts';
 import { attachKit } from '../src/application/frameBoard.ts';
 import { readFileSync } from 'node:fs';
+import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
+import { withTrack } from '../src/domain/tracks.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, buildDay } from '../src/infrastructure/config.ts';
 const kit = JSON.parse(readFileSync('data/kit.json', 'utf8'));
 const prep = JSON.parse(readFileSync('data/prep.json', 'utf8'));
 const today = buildDay();
-const allListings = readListings(LISTINGS_PATH).listings;
+// §70 초안과 팀 모집은 마지막 부문이 끝날 때까지 연다
+const tracks = readDeadlineTracks();
+const allListings = readListings(LISTINGS_PATH).listings.map((l) => withTrack(l, tracks.get(l.url)?.slice(-1), today));
 import { findForbidden } from '../src/domain/privacy.ts';
 import { extendKitFromOriginals, keepLongerQuotes } from './criteria-originals.ts';
 

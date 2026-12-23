@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
@@ -87,7 +88,7 @@ describe('§49 산출물', () => {
 
 describe('AC-233 데이터', () => {
   it('공개 데이터 주최에 내부 메모 0', () => {
-    const d = JSON.parse(read('data/listings.json')).listings as any[];
+    const d = siteData().listings as any[];
     expect(d.filter((l) => l.organizer && /미열람|미확정|열람 필요| — /.test(l.organizer)).map((l) => l.organizer)).toEqual([]);
   });
 });

@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { isAudition } from '../../src/domain/topic.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -7,7 +8,7 @@ import { isOpen, deadlineTimeOf } from '../../src/domain/freshness.ts';
 // SPEC §35 — dist 전수
 const T = buildDay(), NOW = buildTime();
 const read = (f: string) => readFileSync(f, 'utf8');
-const data = JSON.parse(read('data/listings.json'));
+const data = siteData();
 const open = data.listings.filter((l: any) => isOpen(l, T, NOW));
 const css = (h: string) => (h.match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join('\n');
 const sample = open.filter((l: any) => l.deadline).slice(0, 200);

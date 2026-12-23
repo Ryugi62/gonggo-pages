@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync } from 'node:fs';
@@ -29,7 +30,7 @@ describe('§42 AC-184 상세', () => {
     // 23회차 r1(a454907): 칩과 같은 말뿐인 인용은 절 제목째 숨기고, 자격은 정보 행 「자격」의 칩 링크(「대학생」)로 남는다 — 같은 말을 두 번 싣지 않는다
     const cell = read('dist/g/2026-78ea4251/index.html'); // 원문 문장이 없는 분류칸 「대학생」 — 단정하지 않는다
     expect(cell).not.toContain('id="elig-q"'); expect(cell).not.toMatch(/<span class="il">자격<\/span><span class="iv"><a class="iv-tag"/);
-    const l = onScreen(JSON.parse(read('data/listings.json')).listings).find((x) => audienceOf(x).join() === '대학생' && x.eligibilityQuote && !shownElig(x) && !read(`dist/g/${x.slug}/index.html`).includes('iv-jump'));
+    const l = onScreen(siteData().listings).find((x) => audienceOf(x).join() === '대학생' && x.eligibilityQuote && !shownElig(x) && !read(`dist/g/${x.slug}/index.html`).includes('iv-jump'));
     if (!l) return; // 그런 공고가 없는 날
     const h = read(`dist/g/${l.slug}/index.html`);
     expect(h).not.toContain('id="elig-q"');

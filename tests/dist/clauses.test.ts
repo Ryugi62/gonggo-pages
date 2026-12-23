@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { dedupeSameTitle } from '../../src/domain/topic.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
@@ -8,7 +9,7 @@ import { listRows } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
 // AC-70·71 (SPEC §19) — AWS 빌드 여부는 pro 링크로 판별
-const data = JSON.parse(readFileSync('data/listings.json', 'utf8'));
+const data = siteData();
 const ls = dedupeSameTitle((data.listings as any[]).filter((l) => isOpenAt(l, buildDay(), buildTime()))); // §37: 공개 목록은 중복 한 줄 // 목록·모음은 열린 공고만(SPEC §31)
 const aws = existsSync('dist/pro/index.html');
 const page = (slug: string) => readFileSync(`dist/g/${slug}/index.html`, 'utf8');

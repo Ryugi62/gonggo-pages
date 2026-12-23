@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { describe, it, expect } from 'vitest';
@@ -15,7 +16,7 @@ import { toCoreListing } from '../../src/application/startFlow.ts';
 import { index as idx, allListings } from '../../src/adapters/site/data.ts';
 
 // SPEC §32 — 토스 UX 3회차 kill(평균 69.7 < 75) 발동: 상세 전면 교체(r1 대안) · 읽는 법 화면 · 목록 첫 화면 · 내부 메모 0
-const file = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { generatedAt: string; listings: any[] };
+const file = siteData() as { generatedAt: string; listings: any[] };
 file.listings = onScreen(file.listings);
 const today = buildDay(); // SPEC §34
 const byslug = new Map(allListings.map((l) => [l.slug, l]));

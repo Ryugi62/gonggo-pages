@@ -8,6 +8,13 @@ var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()
 var hm=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
 var at=function(d){return Date.parse(d+'T12:00:00Z')};
 var diff=function(d,tm){var n=Math.round((at(d)-at(t))/864e5);if(n===0&&tm&&tm<=hm)n=-1;return n};
+document.querySelectorAll('[data-tracks]').forEach(function(el){try{
+var ts=JSON.parse(el.getAttribute('data-tracks')),k=0;while(k<ts.length-1&&diff(ts[k][0],ts[k][1])<0)k++;
+var set=function(e,a,v){if(v)e.setAttribute(a,v);else e.removeAttribute(a)},b=el.querySelector('[data-deadline]'),w=el.querySelector('[data-when]'),c=el.querySelector('[data-when-time]');
+if(c)c.textContent=ts[k][1];
+if(el.hasAttribute('data-row-deadline')){set(el,'data-row-deadline',ts[k][0]);set(el,'data-row-time',ts[k][1])}
+if(b){set(b,'data-deadline',ts[k][0]);set(b,'data-deadline-time',ts[k][1])}
+if(w)ts.forEach(function(x){if(x!==ts[k])w.textContent=w.textContent.replace(x[2],ts[k][2])})}catch(e){}});
 var closedNow=false;
 document.querySelectorAll('[data-deadline]').forEach(function(el){
 var n=diff(el.getAttribute('data-deadline'),el.getAttribute('data-deadline-time'));var lg=el.classList.contains('lg');

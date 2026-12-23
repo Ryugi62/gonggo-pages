@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 // SPEC §66 AC-66-6~9 — 12/22 독립 채점 r1~r3 지적이 산출물에서 0인지 전수로 본다
@@ -22,8 +23,8 @@ describe('어떤 공고인가요? 칸', () => {
   it('표 머리글이 이름표의 답으로 나오지 않는다', () => expect(bad((h) => /<\/h3>\s*<p[^>]*>\s*(?:구\s*분|인원|상금|비고|부문|수상 팀)\s*<\/p>/.test(panel(h)))).toEqual([]));
   it('용량 때문에 공고 내용이 잘린 쪽이 없다 — 저장된 이름표 묶음은 화면에 온전하다', () => {
     const text = (s: string) => s.replace(/<\/?[a-z][^>]*>/gi, '').replace(/&(?:#34|quot|#39|lt|gt|amp);/g, '').replace(/[^\p{L}\p{N}]/gu, '');
-    const elig = new Map((JSON.parse(readFileSync('data/listings.json', 'utf8')) as { listings: { slug: string; eligibilityQuote: string | null }[] }).listings.map((l) => [l.slug, l.eligibilityQuote]));   // 자격 칸과 같은 묶음은 그 칸이 보여 준다
-    const urls = new Map((JSON.parse(readFileSync('data/listings.json', 'utf8')) as { listings: { slug: string; url: string }[] }).listings.map((l) => [l.slug, l.url]));
+    const elig = new Map((siteData() as { listings: { slug: string; eligibilityQuote: string | null }[] }).listings.map((l) => [l.slug, l.eligibilityQuote]));   // 자격 칸과 같은 묶음은 그 칸이 보여 준다
+    const urls = new Map((siteData() as { listings: { slug: string; url: string }[] }).listings.map((l) => [l.slug, l.url]));
     const rows = new Map(readFileSync('data/body.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { url: string; lines: string[] }).map((r) => [r.url, r.lines]));
     const cut = pages.filter(([s, h]) => {
       const shown = text(h.slice(h.indexOf('<h1')).replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<summary[\s\S]*?<\/summary>/g, '')) + text(elig.get(s) ?? '');

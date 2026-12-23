@@ -1,14 +1,15 @@
 // SPEC v1.0 AC-40~42 — 내 조건 → 추천 3개 → 준비 틀. 판단은 전부 공용 core(@gonggokok/core, 앱·미니앱과 같은 코드),
 // 여기는 웹 공개 공고 → core 공고 옮기기와 화면 모델만.
 import {
-  isAudition, isOpen, type Listing as CoreListing, type ClauseKind,
+  isAudition, isOpen, decodePool as decodeCore, type Listing as CoreListing, type ClauseKind,
 } from '@gonggokok/core';
 import type { PublicListing } from '../domain/listing.ts';
+import { rollRows } from '../domain/tracks.ts';
 import type { PrepSource } from './prepSources.ts';
 
 export {
   recommend, buildPrepFrame, hasOfficialCriteria, toMarkdown, toAiPrompt, NO_GHOSTWRITING, recommendFor, openFrame,
-  parseConditions, parseUsage, emptyUsage, canOpenFrame, FREE_LIMITS, encodePool, decodePool,
+  parseConditions, parseUsage, emptyUsage, canOpenFrame, FREE_LIMITS, encodePool,
   NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, buildAwardReview, LIBERAL_ARTS, isLiberalArtsPick, liberalArtsConditions,
   MEET_MODES, MIX_PREFS, GRADES, GENDERS, GENDER_CONSENT, PREFS_NOTE, parseMatchPrefs, publicPrefs, IDEA_LINE_LABEL, IDEA_LINE_MAX, ideaLineProblem, toTeamCard,
   START_STEPS, canAdvance, answersToConditions, progressText, pickCard, pickWhy, frameSourceLabel, STATUSES, FIELDS, GOALS, HOURS, MODES, REGIONS,
@@ -16,6 +17,9 @@ export {
 } from '@gonggokok/core';
 export type { IntakeAnswers } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';
+
+/** pool.json을 풀면서 부문마다 마감이 다른 공고는 지금 마감으로(§70) — 화면이 모두 이 함수로 푼다 */
+export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): CoreListing[] => rollRows(decodeCore(rows), rows as unknown as unknown[][], now.today, now.hm);
 
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);

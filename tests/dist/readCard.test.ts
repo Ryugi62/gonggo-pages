@@ -1,10 +1,11 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen } from '../../src/domain/freshness.ts';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 
 // SPEC §29·§30 — 빌드 산출물: 상세엔 읽는 법 한 줄 진입, 4칸은 /g/<slug>/read/ 별도 화면
-const data = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { slug: string; name: string; category: string; organizer: string | null }[];
+const data = siteData().listings as { slug: string; name: string; category: string; organizer: string | null }[];
 import { isAudition } from '../../src/domain/topic.ts';
 const hasCard = (c: string, name = '') => ['해커톤', '공모전', '지원사업', '대외활동'].includes(c) && !isAudition({ name });
 const page = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');

@@ -1,7 +1,7 @@
 import type { PublicListing } from '../domain/listing.ts';
 import { CATEGORIES, TAGS } from '../domain/category.ts';
 import { founderWeek } from './founderWeek.ts';
-import { deadlineEvent, serializeCalendar } from '../domain/ics.ts';
+import { deadlineEvents, serializeCalendar } from '../domain/ics.ts';
 
 // 구독 피드 구성(SPEC §11 C2): 전체 + 분류 + 대상 태그 + 이번 주 창업. 마감일 ≥ 오늘인 공고만, 빈 피드는 만들지 않는다.
 
@@ -32,7 +32,7 @@ const utf8Bytes = (s: string) => new TextEncoder().encode(s).length;
 
 /** 전체 피드를 실제 직렬화해 잰 바이트 — 피드 페이지(/cal/<slug>.ics)와 같은 함수·같은 인자. */
 export function feedBytes(name: string, items: PublicListing[], site: string, stamp: string): number {
-  return utf8Bytes(serializeCalendar({ name, events: items.map((l) => deadlineEvent(l, site, { brief: true })), stamp }));
+  return utf8Bytes(serializeCalendar({ name, events: items.flatMap((l) => deadlineEvents(l, site, stamp, { brief: true })), stamp }));
 }
 
 export interface FeedOptions {

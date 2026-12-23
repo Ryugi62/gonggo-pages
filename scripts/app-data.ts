@@ -6,13 +6,16 @@ import { sureTags, withoutCell } from '../src/domain/eligConfirm.ts';
 import { kitFor } from '../src/application/frameBoard.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { isOpen } from '../src/domain/freshness.ts';
+import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
+import { withTrack } from '../src/domain/tracks.ts';
 import { readMoved } from '../src/adapters/movedFile.ts';
 import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
 
 const today = buildDay();
 const nowHM = buildTime();
+const tracks = readDeadlineTracks();
 const kit = existsSync('data/kit.json') ? JSON.parse(readFileSync('data/kit.json', 'utf8')) : null;
-const listings = appDataListings(readListings(LISTINGS_PATH).listings.map(withoutCell), kit); // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
+const listings = appDataListings(readListings(LISTINGS_PATH).listings.map(withoutCell).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)), kit); // §70 부문별 마감 · // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
 const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });

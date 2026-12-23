@@ -1,4 +1,5 @@
 ---
+import { trackPrefix, trackData } from '../../domain/tracks.ts';
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
 import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
@@ -33,7 +34,7 @@ const relLater = relPool.filter((x) => x.rolling || (x.deadline ?? '') > today);
 const related = closed ? [...relLater, ...relPool.filter((x) => !relLater.includes(x))].slice(0, 3) : index.related(l, 5); // 오늘 마감은 뒤로 보내되 3건은 채운다(e4ux) // 12/15 검수: 마감 상세의 대안은 오늘 마감 제외 // 색인은 열린 공고만이라 마감 공고에도 열린 것만 나온다
 const readCard = isAudition(l) ? null : readCardOf(l.category); // 오디션·캐스팅류는 읽는 법 행 없음(SPEC §32) // SPEC §30 — 4칸은 /g/<slug>/read/ 별도 화면, 상세엔 한 줄 진입(장학은 4칸 데이터가 없어 진입 행 없음)
 const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-142, 안내 문구는 §37에서 뺌)
-const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
+const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
 const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
 const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
 const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
@@ -124,7 +125,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   {organizer && <p class="d-org">{organizer}</p>}
   {l.aiUse === 'FORBIDDEN' && <p class={`ai-badge ${banToneOf(kit?.aiBanQuote)}`}>{aiBanLabel(kit?.aiBanQuote)}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
-  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} tracks={trackData(l, today, true)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>

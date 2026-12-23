@@ -992,3 +992,11 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-69-5: 이 기기의 저장 목록·연 기록·준비 상태·체크·초안을 새 주소로 옮긴다. 새 주소에 이미 쓴 글이 있으면 둘 다 남긴다.
 - AC-69-6: 단건 캘린더 파일의 알림은 7일 전과 1일 전 아침 9시다. 그 아침이 오늘이거나 지났으면 넣지 않는다(7일 남으면 1일 전만, 오늘·내일 마감은 일정만). 화면의 알림 글은 파일과 같은 함수로 만든다. 상세의 캘린더 줄도 `/intent/cal/add/<slug>`로 센다.
 - 검사: `tests/mergeSame1223.test.ts`, `tests/calendar.test.ts`, `tests/dist/movedDist.test.ts`.
+
+## §70 부문마다 마감이 다른 공고 (2026-12-23)
+용어: 부문 마감 `DeadlineTrack` · 자료 `data/deadline-tracks.jsonl`(주최 원문 문장과 함께) · 지금 부문 `currentTrack` · 붙이기 `withTrack` · 남은 부문 `tracksLeft`.
+- AC-70-1: 부문·회차·지역마다 접수 마감이 다르면, 아직 안 지난 가장 이른 마감을 그 공고의 마감으로 쓰고 상세의 마감 줄 앞에 부문 이름을 붙인다. 목록의 남은 날과 차례도 같은 날을 따른다. 모두 지나면 마지막 부문으로 마감 처리한다. 참가비만 달라지는 얼리버드, 신청 뒤에 내는 결과물 마감은 부문이 아니다.
+- AC-70-2: 캘린더 파일과 구독 달력에는 안 지난 부문마다 일정을 하나씩 담는다. 알림은 일정마다 §69 규칙 그대로다. 마지막 부문은 전부터 쓰던 일정 번호를 이어 쓴다.
+- AC-70-3: 화면을 만든 뒤 날이나 시각이 지나도 상세·목록·찾기가 다음 부문으로 바뀐다(DAY_SCRIPT `data-tracks`, pool.json 18번째 칸).
+- AC-70-4: `listings.json`의 마감은 모은 값 그대로 둔다(같은 공고 열쇠와 마감 고침이 그 값을 쓴다). 초안과 팀 모집은 마지막 부문이 끝날 때까지 연다.
+- 검사: `tests/tracks1223.test.ts`, `tests/dist/tracksDist.test.ts`.

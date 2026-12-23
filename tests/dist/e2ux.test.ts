@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { ctaFor } from '@gonggokok/core';
@@ -8,7 +9,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { isOpen, quoteDeadlineTime } from '../../src/domain/freshness.ts';
 
 // SPEC §31 — 11/22 2회차 검수(r1 61·r2 58·r3 57, 3/3 겹침) 고정: 마감 흐름·상세 정리·돌아가기·시각·동의 문구
-const file = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { generatedAt: string; listings: any[] };
+const file = siteData() as { generatedAt: string; listings: any[] };
 const T = buildDay(); // SPEC §34: 열림 판정 기준일 = 빌드 날
 const by = new Map(file.listings.map((l) => [l.slug, l]));
 const html = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');

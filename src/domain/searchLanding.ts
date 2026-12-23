@@ -1,5 +1,6 @@
 // 검색 착지 문구(SPEC §15) — 고객이 검색창에 치는 말(「받을 수 있나요?」「중복 수혜 가능한가요?」)로 상세 페이지 제목·설명·자주 묻는 질문을 단다.
 // 답은 공고 원문 인용이나 「찾지 못했어요」뿐 — 우리가 지어낸 결론은 싣지 않는다.
+import { trackPrefix } from './tracks.ts';
 import type { PublicListing } from './listing.ts';
 import type { AiUseVerdict, ClauseKind } from './clause.ts';
 import { dedupeClauses, clausesFound } from './clause.ts';
@@ -64,7 +65,7 @@ export function searchTitle(l: PublicListing): string {
 const MAX_DESC = 158;
 export function searchDescription(l: PublicListing): string {
   const head = `${l.name}, ${verb(l.category).ask}`;
-  const deadline = `마감 ${l.deadline ? `${l.deadline}${l.deadlineTime ? ' ' + l.deadlineTime : ''}` : '상시'}`;
+  const deadline = `${trackPrefix(l)}마감 ${l.deadline ? `${l.deadline}${l.deadlineTime ? ' ' + l.deadlineTime : ''}` : '상시'}`;
   const topic = titleTopic(l);
   const tail = [deadline, topic ? `${topic} 조항 원문 인용` : null, l.organizer ? `주최 ${l.organizer}` : null].filter(Boolean).join(' · ');
   if (!l.eligibilityQuote) return `${head} 자격은 원문 공고에서 확인 · ${tail}`.slice(0, MAX_DESC);

@@ -24,5 +24,5 @@ describe('AC-77 판독 요청 입구', () => {
       expect(e, p).not.toMatch(/19,900|49,000|카드|결제하기/);
       expect(e).toContain('24시간');
     }
-  });
+  }, 60_000);
 });

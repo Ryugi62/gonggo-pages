@@ -1,6 +1,7 @@
 ---
 // SPEC §30·§32 — 공고 읽는 법 화면(/g/<slug>/read/): 4칸 + 맨 아래 「더 해 볼 수 있어요」 한 묶음(판독 요청·메일·조건 찾기·캘린더).
 // 마감 공고면 맨 위에 「마감됐어요」 + 열린 비슷한 공고. 검색 착지는 상세(/g/<slug>/)가 맡으므로 이 화면은 noindex.
+import { trackPrefix } from '../../../domain/tracks.ts';
 import Layout from '../../../layouts/Layout.astro';
 import ReadCard from '../../../components/ReadCard.astro';
 import RelatedRows from '../../../components/RelatedRows.astro';
@@ -31,7 +32,7 @@ const closed = !!l.deadline && !isOpen(l, today, nowHM);
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const related = closed ? index.related(l, 3, anchor) : [];
 const dispTime = deadlineDisplay(l);
-const deadlineText = l.deadline ? `${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
+const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
 const facts = axisFacts(l, today);
 const site = Astro.site!.href.replace(/\/$/, '');
 const calEvent = closed ? null : deadlineEvent(l, site);

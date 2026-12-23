@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { eligibilityText } from '../../src/domain/displayText.ts';
 // SPEC §36 — dist 전수
 const T = buildDay(), NOW = buildTime();
 const read = (f: string) => readFileSync(f, 'utf8');
-const data = JSON.parse(read('data/listings.json'));
+const data = siteData();
 data.listings = onScreen(data.listings);
 const open = data.listings.filter((l: any) => isOpen(l, T, NOW) && existsSync(`dist/g/${l.slug}/index.html`));
 const text = (h: string) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

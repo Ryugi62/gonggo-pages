@@ -1,3 +1,4 @@
+import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { quoteAddsInfo, tidyQuote, eligibilityText } from '../../src/domain/disp
 // SPEC §34 — dist 전수(기준일 = 빌드 날)
 const T = buildDay();
 const read = (f: string) => readFileSync(f, 'utf8');
-const data = JSON.parse(read('data/listings.json'));
+const data = siteData();
 data.listings = onScreen(data.listings);
 const open = data.listings.filter((l: any) => isOpenAt(l, T, buildTime()));
 const rowDays = (h: string) => [...h.matchAll(/data-row-deadline="([^"]+)"/g)].map((m) => m[1]);
