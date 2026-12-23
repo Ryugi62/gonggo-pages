@@ -73,31 +73,58 @@ export function mergeSame(listings: PublicListing[], o: MergeSameOptions): { lis
 }
 
 const HEAD = '## ';
-const MONEY = /\d[\d,.]*\s*[억천백십만]*\s*(?:원|포인트|달러|USD|유로)|[$₩]\s?\d/i;
+const MONEY = /\d[\d,.]*\s*(?:[억천백십만]+\s*(?:원|포인트|달러)?(?=[^가-힣]|상당|$)|\d\s*(?:원|포인트|달러)(?=[^가-힣]|상당|$)|USD|유로)|[$₩]\s?\d/i;
 const AI_RULE = (l: string) => /(?<![A-Za-z])AI(?![A-Za-z])|인공지능|챗\s?GPT/i.test(l) && /활용|사용|도구|생성/.test(l) && /금지|불가|허용|가능|표기|명시|제외|실격/.test(l);
-/** 나이·학년으로 사람을 가리는 줄 */
+const PRIZE_HEAD = /시상|상금|혜택|특전|상품|부상/, WHO_HEAD = /자격|대상/, FEE = /참가비|전형료|응시료|등록비|참가 ?비용/;
+/** 낼 수 있는지를 가르는 줄 — 제목이 달라도 옮긴다 */
+const LIMIT = /만\s*\d{1,2}\s*세|(?:참가|신청|지원|응모|출품)\s*(?:불가|제한)|대상에서\s*제외/;
+/** 나이·학년으로 가리는 줄. 자격 제목 아래만 본다 — 혜택 글의 「2학년은 계속 지원」은 조건이 아니다 */
 const AGE = (l: string) => /만?\s*\d{1,2}\s*세\s*(?:이상|이하|미만|부터|~)|\d\s*학년|학년\s*무관/.test(l);
-/** 자격을 말하는 제목 아래의 줄만 — 혜택 글의 「2학년은 계속 지원」은 조건이 아니다 */
-const who = (lines: readonly string[]) => { let on = false; return lines.filter((l) => (l.startsWith(HEAD) ? (on = /자격|대상/.test(l)) : on)); };
-/** 사라지는 쪽의 글에만 있는 돈(상금·참가비), AI 규정, 나이·학년 조건 — 남는 쪽 글에 그 이야기가 하나도 없을 때만, 원문 줄 그대로 제목과 함께 돌려준다 */
+const who = (lines: readonly string[]) => { let on = false; return lines.filter((l) => (l.startsWith(HEAD) ? (on = WHO_HEAD.test(l)) : on)); };
+/** 옮겨도 알려 주는 것이 없는 줄 */
+const CHAT = /확인해 주세요|확인하실 수|관심과 참여|별도 안내|개별 안내|^접수 시작|상세 안내/;
+const AWARD = /^(?:대상|최우수|우수|장려|금상|은상|동상|입선|특별|\d등)/;
+
+/**
+ * 사라지는 쪽의 글에만 있는 상금·참가비, AI 규정, 자격 줄 — 원문 그대로 제목과 함께 돌려준다.
+ * 상금·참가비·AI 이야기가 남는 글에 아예 없으면 그 대목을 통째로, 있으면 글자 두 개씩 견줘 겹침이 적은 줄만 옮긴다(낱말만 보면 「고등부 자격이 있으니 중등부도 있다」로 믿는다).
+ */
 export function borrowLines(kept: readonly string[], others: readonly (readonly string[])[], prize: string | null = null, quote = ''): string[] {
-  const flat = (s: string) => s.replace(/\s+/g, ''), out: string[] = [];
-  for (const [has, topic] of [[(l: string) => MONEY.test(l), /시상|상금|혜택|특전|상품|참가비|비용/], [AI_RULE, /AI|인공지능/i], [AGE, /^$/]] as const) {
-    if ((has === AGE ? who(kept) : kept).some(has) || has(quote) || (topic.source.startsWith('시상') && prize)) continue;
-    const picks = others.map((all0) => {
-      const lines = has === AGE ? who(all0) : all0;
-      const parts: string[][] = [];
-      for (const l of lines) if (l.startsWith(HEAD) || !parts.length) parts.push([l]); else parts.at(-1)!.push(l);
-      return parts.flatMap((p) => {
-        if (!p.some(has)) return [];
-        const head = p[0]!.startsWith(HEAD) ? p[0]! : null, body = head ? p.slice(1) : p;
-        const all = flat([...kept, ...out].join('\n'));
-        const label = (i: number) => has !== AI_RULE && /(?:비|료|상금|금액)$/.test(body[i]!) && !!body[i + 1] && has(body[i + 1]!); // 「전형료」 다음 줄이 금액
-        const fresh = body.filter((l, i) => ((head && topic.test(head)) || has(l) || label(i)) && !all.includes(flat(l)));
-        return fresh.length ? [head ?? `${HEAD}안내`, ...fresh] : [];
-      });
+  const text = [...kept, prize ?? '', quote];
+  const pairs = (s: string) => { const t = plain(s.normalize('NFKC')); return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2)); };
+  const seen = new Set(text.flatMap(pairs)), nums = new Set(text.flatMap((l) => l.match(/\d[\d,.]*/g) ?? []));
+  const same = (l: string) => { const p = pairs(l); return p.length ? p.filter((x) => seen.has(x)).length / p.length : 1; };
+  const said = (l: string) => l.length > 10 && same(l) >= 0.8 && !AWARD.test(l) && (l.match(/\d[\d,.]*/g) ?? []).every((n) => nums.has(n));
+  const none = {
+    prize: !prize && !kept.some((l) => MONEY.test(l) || (l.startsWith(HEAD) && PRIZE_HEAD.test(l))),
+    fee: !kept.some((l) => FEE.test(l)), ai: !AI_RULE(quote) && !kept.some(AI_RULE), age: !AGE(quote) && !who(kept).some(AGE),
+  };
+  const out: string[] = [];
+  // 글이 긴 쪽부터 — 앞에서 옮긴 줄은 뒤에서 다시 옮기지 않는다
+  for (const lines of [...others].sort((a, b) => b.join('').length - a.join('').length)) {
+    let head = '', rich = false; // rich: 이 상금 대목의 새 줄이 셋 이상 — 앞뒤가 이어지게 조금 더 옮긴다
+    const got = { prize: false, fee: false, ai: false, age: false };
+    lines.forEach((l, i) => {
+      if (l.startsWith(HEAD)) {
+        head = l;
+        const end = lines.findIndex((x, n) => n > i && x.startsWith(HEAD));
+        rich = lines.slice(i + 1, end < 0 ? undefined : end).filter((x) => same(x) < 0.35).length >= 3;
+        return;
+      }
+      if (CHAT.test(l) || pairs(l).length < 2) return;
+      const prev = lines[i - 1] ?? '';
+      const isPrize = PRIZE_HEAD.test(head.replace(/시상식/g, '')) || (!head && none.prize && MONEY.test(l)), isFee = FEE.test(l) || (FEE.test(prev) && prev.length <= 10) || (FEE.test(lines[i - 2] ?? '') && lines[i - 2]!.length <= 10 && MONEY.test(l)) || /환불/.test(l);
+      const isAi = AI_RULE(l) || /(?<![A-Za-z])AI (?:활용|사용)/.test(head), isWho = WHO_HEAD.test(head) || LIMIT.test(l);
+      const take = (isPrize && none.prize && !said(l) && (got.prize = true)) || (isFee && none.fee && (got.fee = true)) || (isAi && none.ai && !said(l) && (got.ai = true))
+        || (isWho && WHO_HEAD.test(head) && none.age && AGE(l) && (got.age = true)) || (isWho && same(l) <= 0.61) || (isPrize && same(l) < (rich ? 0.5 : 0.35));
+      if (!take) return;
+      const h = head || `${HEAD}안내`;
+      if (out.findLast((x) => x.startsWith(HEAD)) !== h) out.push(h);
+      out.push(l);
+      for (const p of pairs(l)) seen.add(p);
+      for (const n of l.match(/\d[\d,.]*/g) ?? []) nums.add(n);
     });
-    out.push(...picks.reduce((a, b) => (b.join('').length > a.join('').length ? b : a), []));
+    for (const k of ['prize', 'fee', 'ai', 'age'] as const) if (got[k]) none[k] = false;
   }
   return out;
 }

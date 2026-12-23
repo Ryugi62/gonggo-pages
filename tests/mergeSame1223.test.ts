@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { borrowLines, noticeKey, mergeSame, withMoved, foldMoved } from '../src/application/mergeSame.ts';
 import { moveStored } from '../src/application/movedStore.ts';
 import { movedMaps } from '../src/application/movedMaps.ts';
+import { readBorrow } from '../src/adapters/bodyStore.ts';
 import { alarmDays, alarmNote } from '../src/domain/ics.ts';
 import { actionRows } from '../src/application/listingActions.ts';
 
@@ -54,23 +55,33 @@ describe('AC-69-2 남는 쪽과 빈칸 채우기', () => {
   });
 });
 
-describe('AC-69-7 글에만 있던 상금과 AI 규정도 남는다', () => {
-  const kept = ['## 주제', '바다 사진', '누구나'];
-  it('남는 글에 없는 이야기만 제목째 옮긴다', () => {
-    expect(borrowLines(kept, [['## 시상 내역', '대상 1명: 100만 원', '누구나', '상장 수여', '## AI 활용 규정', '사진형: AI 활용 불가', '영상형: AI 부분 활용 가능', '## 주제', '바다']])).toEqual(['## 시상 내역', '대상 1명: 100만 원', '상장 수여', '## AI 활용 규정', '사진형: AI 활용 불가', '영상형: AI 부분 활용 가능']);
+describe('AC-69-7 글에만 있던 상금·AI 규정·자격도 남는다', () => {
+  const kept = ['## 주제', '바다 사진', '2. 원본 작품 뒷면에 이름을 적어 주세요'];
+  it('남는 글에 없는 이야기는 제목째 옮긴다(「2. 원본」은 금액이 아니다)', () => {
+    const other = ['## 시상 내역', '대상 1명: 100만 원', '상장 수여', '## AI 활용 규정', '사진형: AI 활용 불가', '영상형: AI 부분 활용 가능'];
+    expect(borrowLines(kept, [[...other, '## 주제', '바다']])).toEqual(other);
   });
-  it('다른 제목 아래의 한 줄은 그 줄만', () => {
+  it('다른 제목 아래의 AI 규정은 그 줄만', () => {
     expect(borrowLines(kept, [['## 유의 사항', '표절 금지', 'AI 도구 사용 불가']])).toEqual(['## 유의 사항', 'AI 도구 사용 불가']);
   });
-  it('금액 앞의 이름표와 학년 조건도 옮긴다', () => {
-    expect(borrowLines(kept, [['## 접수 방법', '온라인', '전형료', '고등부: 90,000원', '## 대상', '이공계 2~3학년']])).toEqual(['## 접수 방법', '전형료', '고등부: 90,000원', '## 대상', '이공계 2~3학년']);
-    expect(borrowLines(kept, [['## 대상', '2~3학년']], null, '3학년만')).toEqual([]);
-    expect(borrowLines([...kept, '## 혜택', '2학년은 3학년까지 지원'], [['## 선발대상', '2~3학년']])).toEqual(['## 선발대상', '2~3학년']);
-    expect(borrowLines(['## 자격', '학년 무관'], [['## 자격', '3, 4학년']])).toEqual([]);
+  it('전형료는 이름표와 함께', () => {
+    expect(borrowLines(kept, [['## 접수 방법', '온라인', '전형료', '고등부: 90,000원', '불합격하면 60,000원 환불']])).toEqual(['## 접수 방법', '전형료', '고등부: 90,000원', '불합격하면 60,000원 환불']);
   });
-  it('이미 있으면 옮기지 않는다', () => {
-    expect(borrowLines([...kept, '총상금 50만원', 'AI 사용 금지'], [['## 상금', '100만 원', '## AI', 'AI 허용']])).toEqual([]);
-    expect(borrowLines(kept, [['## 상금', '100만 원']], '100만 원')).toEqual([]);
+  it('고등부 자격이 있어도 중등부 자격과 대표 요건은 옮긴다', () => {
+    const k = ['## 참가 자격', '고등학교 재학생, 만 20세 이하'];
+    expect(borrowLines(k, [['## 참가 자격', '고등학교 재학생, 만 20세 이하', '중학교 검정고시에 합격한 경우 참가 제한', '팀 대표는 박사학위 취득 7년 이내']])).toEqual(['## 참가 자격', '중학교 검정고시에 합격한 경우 참가 제한', '팀 대표는 박사학위 취득 7년 이내']);
+  });
+  it('시상 대목은 부문 이름표째 옮기고, 시상식 날짜는 상금이 아니다', () => {
+    const o = ['## 시상 내역', '고등부', '대상: 1명', '중등부', '대상: 1명'];
+    expect(borrowLines([...kept, '고등부 중등부 모집'], [[...o, '## 시상식', '2027년 4월 중']])).toEqual(o);
+  });
+  it('학년 조건은 혜택 글에 학년 이야기가 있어도 옮긴다', () => {
+    expect(borrowLines(['이공계 전공 대학생 2027년도', '## 혜택', '대학교 2학년은 3학년까지 지원'], [['## 선발대상', '2027년도 이공계 전공 대학교 2~3학년']])).toEqual(['## 선발대상', '2027년도 이공계 전공 대학교 2~3학년']);
+    expect(borrowLines(['## 자격', '대학생: 학년 무관 재학생 및 휴학생 (학부 무관 및 졸업 유예자 지원 가능)'], [['## 자격', '대학생_ 3, 4학년 재학생 및 휴학생 (학부 무관 및 졸업 유예자 지원 가능)']])).toEqual([]);
+  });
+  it('이미 있거나 모양만 다른 줄은 옮기지 않는다', () => {
+    expect(borrowLines([...kept, '## 상금', '총상금 50만원', 'AI 사용 금지', '## 자격', '대한민국 국민 누구나'], [['## 상금', '총상금: 50만 원', '## AI', 'AI 사용은 금지', '## 자격', '대한민국 국민이면 누구나']])).toEqual([]);
+    expect(borrowLines(kept, [['## 상금', '자세한 것은 홈페이지에서 확인해 주세요']])).toEqual([]);
   });
   it('자격 문장이 이미 글에 있어도 찾기 표시는 옮긴다', () => {
     expect(run([mk('a'), mk('b', { eligibilityQuote: '대학생', tags: ['대학생'] })], { keep: ['a'], says: () => true }).listings[0]).toMatchObject({ eligibilityQuote: null, tags: ['대학생'] });
@@ -165,6 +176,14 @@ describe('AC-69-6 캘린더 알림 두 번', () => {
 });
 
 describe('실제 자료', () => {
+  it('12/23 검수에서 사라졌던 줄이 남은 쪽에 실린다', () => {
+    const L = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as any[];
+    const lines = new Map(readBorrow().map((b) => [b.url, b.lines.join('\n')]));
+    for (const [slug, want] of [['g-1834fe0e', 'AI 활용 불가'], ['3-5-27681a22', '1,100만 원'], ['2-e6e4571d', '400만 원'], ['1-ai-cm-sns-d22c842a', '총상금 100만 원'], ['20-957842ee', '200만 원 상당'], ['koai-2027-0526024d', '중학교 검정고시'], ['koai-2027-0526024d', '전형료'], ['ai-co-scientist-challenge-korea-2027-ai-ddc0d5b5', '신진연구자'], ['2027-2-ddf6ffe8', '2~3학년'], ['1-ai-a4edc117', '만 18세 이상']]) {
+      const l = L.find((x) => x.slug === slug);
+      if (l) expect(lines.get(l.url), slug).toContain(want); // 공고가 내려가면 볼 것이 없다
+    }
+  });
   it('겹친 묶음 0, 옛 주소는 모두 있는 쪽을 가리킨다', () => {
     const moved = JSON.parse(readFileSync('data/moved.json', 'utf8')) as Record<string, { to: string }>;
     const L = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as any[];
