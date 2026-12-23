@@ -76,55 +76,94 @@ const HEAD = '## ';
 const MONEY = /\d[\d,.]*\s*(?:[억천백십만]+\s*(?:원|포인트|달러)?(?=[^가-힣]|상당|$)|\d\s*(?:원|포인트|달러)(?=[^가-힣]|상당|$)|USD|유로)|[$₩]\s?\d/i;
 const AI_RULE = (l: string) => /(?<![A-Za-z])AI(?![A-Za-z])|인공지능|챗\s?GPT/i.test(l) && /활용|사용|도구|생성/.test(l) && /금지|불가|허용|가능|표기|명시|제외|실격/.test(l);
 const PRIZE_HEAD = /시상|상금|혜택|특전|상품|부상/, WHO_HEAD = /자격|대상/, FEE = /참가비|전형료|응시료|등록비|참가 ?비용/;
-/** 낼 수 있는지를 가르는 줄 — 제목이 달라도 옮긴다 */
-const LIMIT = /만\s*\d{1,2}\s*세|(?:참가|신청|지원|응모|출품)\s*(?:불가|제한)|대상에서\s*제외/;
 /** 나이·학년으로 가리는 줄. 자격 제목 아래만 본다 — 혜택 글의 「2학년은 계속 지원」은 조건이 아니다 */
 const AGE = (l: string) => /만?\s*\d{1,2}\s*세\s*(?:이상|이하|미만|부터|~)|\d\s*학년|학년\s*무관/.test(l);
 const who = (lines: readonly string[]) => { let on = false; return lines.filter((l) => (l.startsWith(HEAD) ? (on = WHO_HEAD.test(l)) : on)); };
-/** 옮겨도 알려 주는 것이 없는 줄 */
-const CHAT = /확인해 주세요|확인하실 수|관심과 참여|별도 안내|개별 안내|^접수 시작|상세 안내/;
+/** 옮겨도 알려 주는 것이 없는 줄 — 인사, 다른 데를 보라는 말, 원래 화면의 단추 글자 */
+const CHAT = /확인해 ?주세요|확인하실 수|확인 ?가능|참고해|참고 ?바랍니다|관심과|기다리|기다릴|바랍니다!|응원|주목|만나보세요|지원하세요|참여하세요|도전하세요|별도 안내|개별 (?:안내|연락|통보)|상세 안내|첨부파일|^접수 시작|^(?:[>▶]\s*)?(?:홈페이지|접수 ?홈페이지|바로가기|문의|이메일|링크|접수처|주최|주관|후원|공고문)\s*(?:[:：].*)?$|\p{Extended_Pictographic}|^[-*]?\s*#|https?:|\S@\S/u;
 const AWARD = /^(?:대상|최우수|우수|장려|금상|은상|동상|입선|특별|\d등)/;
+/** 견줄 값 — 날짜(1/3 = 2027년 1월 3일), 시각, 단위가 붙은 숫자(300매) */
+export function factsOf(l: string): string[] {
+  let t = l.normalize('NFKC').replace(/(\d),(?=\d{3})/g, '$1');
+  const out: string[] = [], take = (re: RegExp, f: (m: RegExpMatchArray) => string) => { t = t.replace(re, (...m) => { out.push(f(m as unknown as RegExpMatchArray)); return '|'; }); };
+  take(/(?:(?:20)?\d{2}\s*[년.\-/]\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일/g, (m) => `d${+m[1]!}-${+m[2]!}`);
+  take(/(?:20)?\d{2}\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})(?!\d)\.?/g, (m) => `d${+m[1]!}-${+m[2]!}`);
+  take(/(?<![\d.])(1[0-2]|0?[1-9])\s*[./]\s*(3[01]|[12]\d|0?[1-9])(?![\d%])/g, (m) => `d${+m[1]!}-${+m[2]!}`);
+  take(/(\d{1,2})\s*:\s*(\d{2})(?!\d)/g, (m) => `t${+m[1]!}:${m[2]}`);
+  take(/(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/g, (m) => `t${+m[1]!}:${(m[2] ?? '0').padStart(2, '0')}`);
+  take(/(\d+(?:\.\d+)?)\s*(만|천|억|세|학년|년생|명|인|팀|편|매|자|화|점|초|분|개|부|호|곡|쪽|장|주|회|차|원|MB|GB|cm|mm|px|%|달러|포인트|크레딧)/gi, (m) => `${+m[1]!}${m[2]!.toLowerCase()}`);
+  return out;
+}
+/** 지키지 않으면 못 내거나 떨어지는 말 */
+const MUST = /불가|금지|제한|제외|취소|필수|이상|이하|이내|이후|미만|까지|반드시|해야|안 ?[되됩]|허용|귀속|무료|무관|한함|한하|않[습아은]|동의|서류|신청서|증명/;
+/** 알맹이가 없는 대목 */
+const FLUFF = /인사말|개요|소개|주최|주관|후원|문의|공모전명|이벤트|기타|!|\?|？/;
+const KINDS: [string, RegExp][] = [['who', WHO_HEAD], ['prize', PRIZE_HEAD], ['ai', /AI\s*(?:활용|사용)/], ['spec', /규격|제출|서류|형식|출품|양식/], ['how', /접수|신청|지원 ?방법|응모 ?방법|참여 ?방법/], ['when', /일정|일시|기간|발표|시상식/], ['judge', /심사|평가|기준/], ['note', /유의|주의/], ['topic', /주제|분야|부문|내용|활동/]];
+const kindOf = (h: string) => KINDS.find(([, re]) => re.test(h))?.[0] ?? '';
+/** 「고등부」「전형료」처럼 다음 줄들을 묶는 이름표 */
+const isLabel = (l: string) => l.length <= 10 && !/\d|[.!?]$/.test(l);
+const topicOf = (h: string) => plain(h).replace(/내역|안내|내용|사항|방법|및/g, '');
 
 /**
- * 사라지는 쪽의 글에만 있는 상금·참가비, AI 규정, 자격 줄 — 원문 그대로 제목과 함께 돌려준다.
- * 상금·참가비·AI 이야기가 남는 글에 아예 없으면 그 대목을 통째로, 있으면 글자 두 개씩 견줘 겹침이 적은 줄만 옮긴다(낱말만 보면 「고등부 자격이 있으니 중등부도 있다」로 믿는다).
+ * 사라지는 쪽의 글에만 있는 줄 — 원문 그대로 제목·이름표와 함께 돌려준다. 옮길 종류를 정해 두지 않는다(정해 두면 그 밖의 마감·규격·서류가 사라진다. 12/23 검수 세 번).
+ * 글자 두 개씩 견줘 겹침이 61% 이하인 조건 줄이거나, 남는 글에 없는 날짜·숫자가 든 줄을 옮긴다. 그런 대목이 남는 글에 아예 없으면 대목째, 있으면 조건이나 값이 든 줄만(줄만 떼면 뜻이 뒤집히는 「이런 영상은 안 돼요」 목록 때문). 상금·참가비·AI 규정·나이 이야기가 아예 없으면 겹쳐 보여도 옮긴다.
  */
 export function borrowLines(kept: readonly string[], others: readonly (readonly string[])[], prize: string | null = null, quote = ''): string[] {
   const text = [...kept, prize ?? '', quote];
   const pairs = (s: string) => { const t = plain(s.normalize('NFKC')); return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2)); };
-  const seen = new Set(text.flatMap(pairs)), nums = new Set(text.flatMap((l) => l.match(/\d[\d,.]*/g) ?? []));
+  const seen = new Set(text.flatMap(pairs)), nums = new Set(text.flatMap(factsOf)), kinds = new Set(kept.filter((l) => l.startsWith(HEAD)).map(kindOf));
   const same = (l: string) => { const p = pairs(l); return p.length ? p.filter((x) => seen.has(x)).length / p.length : 1; };
-  const said = (l: string) => l.length > 10 && same(l) >= 0.8 && !AWARD.test(l) && (l.match(/\d[\d,.]*/g) ?? []).every((n) => nums.has(n));
+  const fresh = (l: string) => factsOf(l).some((n) => !nums.has(n));
   const none = {
     prize: !prize && !kept.some((l) => MONEY.test(l) || (l.startsWith(HEAD) && PRIZE_HEAD.test(l))),
     fee: !kept.some((l) => FEE.test(l)), ai: !AI_RULE(quote) && !kept.some(AI_RULE), age: !AGE(quote) && !who(kept).some(AGE),
   };
-  const out: string[] = [];
+  const out: { head: string; lines: string[] }[] = [];
   // 글이 긴 쪽부터 — 앞에서 옮긴 줄은 뒤에서 다시 옮기지 않는다
   for (const lines of [...others].sort((a, b) => b.join('').length - a.join('').length)) {
-    let head = '', rich = false; // rich: 이 상금 대목의 새 줄이 셋 이상 — 앞뒤가 이어지게 조금 더 옮긴다
+    let head = '', label = '', last = -1, whole = false; // whole: 남는 글에 그런 대목이 없어 통째로 옮긴다
     const got = { prize: false, fee: false, ai: false, age: false };
-    lines.forEach((l, i) => {
+    for (const [i, l] of lines.entries()) {
       if (l.startsWith(HEAD)) {
-        head = l;
-        const end = lines.findIndex((x, n) => n > i && x.startsWith(HEAD));
-        rich = lines.slice(i + 1, end < 0 ? undefined : end).filter((x) => same(x) < 0.35).length >= 3;
-        return;
+        head = l; label = '';
+        const end = lines.findIndex((x, n) => n > i && x.startsWith(HEAD)), part = lines.slice(i + 1, end < 0 ? undefined : end), k = kindOf(l);
+        const size = (ls: string[]) => ls.join('').length;
+        whole = !!k && k !== 'topic' && !FLUFF.test(l) && !kinds.has(k) && size(part.filter((x) => same(x) <= 0.61 || fresh(x))) >= size(part) * 0.4;
+        continue;
       }
-      if (CHAT.test(l) || pairs(l).length < 2) return;
-      const prev = lines[i - 1] ?? '';
-      const isPrize = PRIZE_HEAD.test(head.replace(/시상식/g, '')) || (!head && none.prize && MONEY.test(l)), isFee = FEE.test(l) || (FEE.test(prev) && prev.length <= 10) || (FEE.test(lines[i - 2] ?? '') && lines[i - 2]!.length <= 10 && MONEY.test(l)) || /환불/.test(l);
-      const isAi = AI_RULE(l) || /(?<![A-Za-z])AI (?:활용|사용)/.test(head), isWho = WHO_HEAD.test(head) || LIMIT.test(l);
-      const take = (isPrize && none.prize && !said(l) && (got.prize = true)) || (isFee && none.fee && (got.fee = true)) || (isAi && none.ai && !said(l) && (got.ai = true))
-        || (isWho && WHO_HEAD.test(head) && none.age && AGE(l) && (got.age = true)) || (isWho && same(l) <= 0.61) || (isPrize && same(l) < (rich ? 0.5 : 0.35));
-      if (!take) return;
-      const h = head || `${HEAD}안내`;
-      if (out.findLast((x) => x.startsWith(HEAD)) !== h) out.push(h);
-      out.push(l);
+      if (isLabel(l)) label = l;
+      if (CHAT.test(l) || pairs(l).length < 2) continue;
+      const isPrize = PRIZE_HEAD.test(head.replace(/시상식/g, '')) || (!head && MONEY.test(l));
+      const said = l.length > 10 && same(l) >= 0.8 && !AWARD.test(l) && !fresh(l);
+      const topic = (isPrize && none.prize && !said && 'prize') || ((FEE.test(l) || FEE.test(label)) && none.fee && 'fee')
+        || ((AI_RULE(l) || /(?<![A-Za-z])AI (?:활용|사용)/.test(head)) && none.ai && !said && 'ai') || (WHO_HEAD.test(head) && AGE(l) && none.age && 'age');
+      if (topic) got[topic] = true;
+      else if (isLabel(l) && !whole) continue;
+      else if (MONEY.test(l) && last === i - 1 && !kept.includes(l)) { /* 바로 앞 상금 줄과 한 목록 — 한 부문 것만 옮기면 다른 부문은 상금이 없는 줄 안다 */ }
+      else if (!(whole && !said) && !(fresh(l) && same(l) <= 0.95 && !FLUFF.test(head)) && !(MUST.test(l) && same(l) <= 0.61)) continue;
+      const h = head || `${HEAD}안내`, box = out.find((x) => topicOf(x.head) === topicOf(h)) ?? out[out.push({ head: h, lines: [] }) - 1]!;
+      if (label && label !== l && box.lines.findLast(isLabel) !== label) box.lines.push(label);
+      box.lines.push(l);
+      last = i;
       for (const p of pairs(l)) seen.add(p);
-      for (const n of l.match(/\d[\d,.]*/g) ?? []) nums.add(n);
-    });
+      for (const n of factsOf(l)) nums.add(n);
+    }
     for (const k of ['prize', 'fee', 'ai', 'age'] as const) if (got[k]) none[k] = false;
+  }
+  return out.flatMap((x) => [x.head, ...x.lines]);
+}
+
+/** 옮긴 줄을 공고 내용에 넣는다 — 같은 제목이 있으면 그 대목 끝에, 없으면 맨 끝에 */
+export function putBorrowed(base: readonly string[], borrowed: readonly string[]): string[] {
+  const out = [...base];
+  for (let i = 0; i < borrowed.length;) {
+    const head = borrowed[i]!, end = borrowed.findIndex((l, n) => n > i && l.startsWith(HEAD)), lines = borrowed.slice(i + 1, end < 0 ? undefined : end).filter((l) => isLabel(l) || !base.includes(l));
+    i = end < 0 ? borrowed.length : end;
+    if (!lines.some((l) => !isLabel(l) || !base.includes(l))) continue;
+    const at = out.findIndex((l) => l.startsWith(HEAD) && topicOf(l) === topicOf(head));
+    if (at < 0) { out.push(head, ...lines); continue; }
+    const next = out.findIndex((l, n) => n > at && l.startsWith(HEAD));
+    out.splice(next < 0 ? out.length : next, 0, ...lines);
   }
   return out;
 }

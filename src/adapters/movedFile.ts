@@ -14,6 +14,9 @@ const KEYED = ['data/kit.json', 'data/prep.json', 'data/criteria-verified.json']
 /** 모음 사이트끼리 자격이 어긋날 때 주최 원문에 맞는 쪽을 남긴다 — 까닭과 함께 하나씩 적는다 */
 const RIGHT = ['uniqlo-global-management-program-2027-1da7edee']; // 다른 쪽은 3·4학년만이라 적음. 주최 공고에는 학년 제한이 없다(12/23)
 
+/** 주최 원문과 어긋나 옮기지 않는 줄 */
+const WRONG = ['대학생_ 3, 4학년 재학생 및 휴학생']; // 유니클로 — 위와 같은 까닭
+
 /** 같은 공고를 합치고 옛 주소와 준비 자료까지 저장한다. retire=false(매일 회차)면 새 사본만 버린다 */
 export function mergeAndRemember(listings: PublicListing[], published: ReadonlySet<string>, retire: boolean): PublicListing[] {
   const bodies = shownBodies();
@@ -28,7 +31,7 @@ export function mergeAndRemember(listings: PublicListing[], published: ReadonlyS
   for (const m of Object.values(r.moved)) gone.set(m.to, [...(gone.get(m.to) ?? []), m.url]);
   const old = new Map(readBorrow().map((b) => [b.url, b])); // 앞서 합칠 때 가져온 줄은 그대로 둔다(그 글은 이제 자료에 없다)
   for (const l of r.listings) {
-    const from = gone.get(l.slug), add = from && linesOf(l.url).length ? borrowLines(linesOf(l.url), from.map(linesOf), l.prize, l.eligibilityQuote ?? '') : [];
+    const from = gone.get(l.slug), add = from && linesOf(l.url).length ? borrowLines(linesOf(l.url), from.map((u) => linesOf(u).filter((x) => !WRONG.some((w) => x.startsWith(w)))), l.prize, l.eligibilityQuote ?? '') : [];
     if (add.length) old.set(l.url, { url: l.url, lines: [...(old.get(l.url)?.lines ?? []), ...add], from: from! });
   }
   writeFileSync(BORROW_PATH, [...old.values()].map((b) => JSON.stringify(b) + '\n').join(''));
