@@ -95,11 +95,11 @@ async function run([nm, opt, colorScheme, br]) {
     await go(`/start/frame/?g=${G}`, '#bar:not([hidden])'); x = await box(p, '#nogw'); y = await box(p, '#bar-acts'); ok('준비 한도 가운데', x.align === 'center' && near(x.c, y.c), [x, y]);
     await p.click('#copy-md'); await p.waitForTimeout(120);
     let t = await box(p, '#toast'); const btn = await box(p, '#copy-md'), bar = await box(p, '#bar');
-    if (wide) ok('알림 버튼 아래 8', near(t.t - btn.b, 8) && near(t.l, btn.l) && near(t.w, btn.w) && t.text === '틀을 복사했어요', [t, btn]);
+    if (wide) ok('알림 버튼 아래 8', near(t.t - btn.b, 8) && near(t.l, btn.l) && near(t.w, btn.w) && near(t.h, 36) && t.text === '틀을 복사했어요', [t, btn]);
     else ok('알림 바 위 8', near(bar.t - t.b, 8) && t.text.includes('이제 문서에'), [t, bar]);
     await shot('7알림');
     await p.evaluate(() => { window.__block = true; document.execCommand = () => false; }); await p.click('#copy-md'); await p.waitForTimeout(120); t = await box(p, '#toast');
-    ok('복사 실패 글', wide ? t.text.includes('끌어서') && t.b <= bar.b && near(t.w, btn.w) : t.text.includes('길게 눌러'), t); await shot('8복사실패');
+    ok('복사 실패 글', wide ? t.text.includes('끌어서') && near(t.h, 48) && bar.b - t.b >= 12 && near(t.w, btn.w) : t.text.includes('길게 눌러'), t); await shot('8복사실패');
     await p.evaluate(() => { window.__block = false; }); await p.click('#more-sum'); await p.locator('#copy-ai').scrollIntoViewIfNeeded(); await p.click('#copy-ai'); await p.waitForTimeout(120);
     t = await box(p, '#toast'); const ai = await box(p, '#copy-ai'), stuck = (a, b) => near(a.t - b.b, 8) || near(b.t - a.b, 8);
     if (wide) {
