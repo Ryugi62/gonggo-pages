@@ -73,6 +73,15 @@ describe('unstop 신청 마감', () => {
     expect(unstopRegnEnd(u, '2027-01-08', j(null))).toBeNull();
     expect(unstopRegnEnd(u, '2027-01-08', '<html>')).toBeNull();
   });
+  it('인도 0시에 닫히면 마지막 날은 하루 앞(12/23: 열린 708쪽 가운데 256쪽)', () => {
+    expect(unstopRegnEnd(u, '2026-12-27', j('2026-12-27T00:00:00+05:30'))?.deadline).toBe('2026-12-26');
+    expect(unstopRegnEnd(u, '2027-01-01', j('2027-01-01T00:01:00+05:30'))?.deadline).toBe('2026-12-31');
+    expect(unstopRegnEnd(u, '2026-12-26', j('2026-12-27T00:00:00+05:30'))).toBeNull();
+  });
+  it('낮에 닫히면 한국 시각을 함께, 밤이면 날짜만', () => {
+    expect(unstopRegnEnd(u, '2027-01-30', j('2026-12-25T12:59:00+05:30'))).toMatchObject({ deadline: '2026-12-25', time: '16:29' });
+    expect(unstopRegnEnd(u, '2027-01-30', j('2026-12-25T23:59:00+05:30'))?.time).toBeUndefined();
+  });
 });
 
 describe('devpost 제출 기간', () => {

@@ -12,7 +12,7 @@ export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<s
     const f = fixes.get(l.url);
     if (!f || l.deadline !== f.reported) return l;
     if (f.deadline === null) return { ...l, deadline: null, deadlineTime: null, rolling: true };
-    return { ...l, deadline: f.deadline, deadlineTime: f.time ?? quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? l.deadlineTime };
+    return { ...l, deadline: f.deadline, deadlineTime: f.time ?? quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? (f.deadline === f.reported ? l.deadlineTime : null) }; // 날이 바뀌면 옛 날의 시각은 버린다
   });
 }
 

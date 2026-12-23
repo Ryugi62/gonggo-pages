@@ -70,13 +70,19 @@ export function wevityTerm(url: string, deadline: string, text: string): YearSli
   return Math.abs(Date.parse(m[1]!) - Date.parse(deadline)) <= NEAR_DAYS * 86_400_000 ? { deadline: m[1]!, quote: m[0] } : null;
 }
 
-/** unstop — 싣던 값은 대회 끝나는 날(end_date)이라 참가 신청이 끝난 대회도 열려 보였다(12/22). 상세 API의 신청 마감이 더 이르면 그날로 */
-export function unstopRegnEnd(url: string, deadline: string, json: string): YearSlip | null {
+/** unstop — 싣던 값은 대회 끝나는 날(end_date)이라 참가 신청이 끝난 대회도 열려 보였다(12/22). 상세 API의 신청 마감이 더 이르면 그날로.
+ *  인도 시각 새벽(0~7시)에 닫히면 마지막 날은 하루 앞이다(12/23: 0시로 닫히는 256쪽이 그날 하루 종일 되는 것처럼 보임). 낮에 닫히면 한국 시각(+3:30)을 함께 준다 */
+export function unstopRegnEnd(url: string, deadline: string, json: string): (YearSlip & { time?: string }) | null {
   if (!/^https?:\/\/(?:www\.)?unstop\.com\//.test(url)) return null;
   let end: unknown;
   try { end = (JSON.parse(json) as { data?: { competition?: { regnRequirements?: { end_regn_dt?: unknown } } } })?.data?.competition?.regnRequirements?.end_regn_dt; } catch { return null; }
-  const day = typeof end === 'string' ? end.slice(0, 10) : '';
-  return /^\d{4}-\d{2}-\d{2}$/.test(day) && day < deadline ? { deadline: day, quote: `registration ends ${day}` } : null;
+  const m = typeof end === 'string' ? end.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/) : null;
+  if (!m) return null;
+  const min = Number(m[2]) * 60 + Number(m[3]), kst = min + 210;
+  const day = min < 420 ? new Date(Date.parse(`${m[1]}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10) : m[1]!;
+  if (day >= deadline) return null;
+  const time = min >= 420 && kst < 1440 ? { time: `${String(Math.floor(kst / 60)).padStart(2, '0')}:${String(kst % 60).padStart(2, '0')}` } : {};
+  return { deadline: day, quote: `registration ends ${m[1]}T${m[2]}:${m[3]} IST`, ...time };
 }
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

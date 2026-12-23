@@ -29,9 +29,11 @@ const fresh = existsSync(source) ? exportPublicListings(readSourceRows(source), 
 const published = existsSync(LISTINGS_PATH) ? readListings(LISTINGS_PATH).listings : [];
 const targets = deadlineTargets(fresh, published, today, farDays, new Set(Object.keys(seen)));
 
-const save = (l: (typeof targets)[number], hit: { deadline: string; quote: string }) => {
+const save = (l: (typeof targets)[number], hit: { deadline: string; quote: string; time?: string }) => {
   console.log(`마감 바로잡음 ${l.deadline} → ${hit.deadline} · ${l.name} · 「${hit.quote}」 · ${l.url}`);
-  if (known.get(l.url)?.reported !== l.deadline) appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: l.deadline, deadline: hit.deadline, quote: hit.quote, checkedAt: today })}\n`);
+  const old = known.get(l.url), auto = (q?: string) => !!q?.startsWith('registration ends');
+  const moved = auto(old?.quote) && auto(hit.quote) && old!.deadline !== hit.deadline; // 주최가 신청 칸을 옮긴 것. 글을 읽고 정한 고침은 그대로 둔다
+  if (old?.reported !== l.deadline || moved) appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: l.deadline, deadline: hit.deadline, quote: hit.quote, checkedAt: today, ...(hit.time ? { time: hit.time } : {}) })}\n`);
 };
 // devpost는 상세가 자동 접속을 막아(403) 공개 목록 API의 제출 기간으로 맞춘다. 목록에 없는 대회는 지워졌거나 주소가 바뀐 것 — 이름만 알린다
 const isDevpost = (u: string) => /^https?:\/\/[^/]+\.devpost\.com\//.test(u), slim = (u: string) => u.replace(/[/?#]*$/, '').toLowerCase();
