@@ -58,9 +58,10 @@ for (const [name, opt] of Object.entries(VIEW)) {
   for (let i = 0; i < 3; i++) { await page.locator('#q-list button:visible, .opt:visible, [role=radio]:visible').first().click(); await page.waitForTimeout(500); }
   await page.waitForURL('**/start/picks/**', { timeout: 8000 }); await page.waitForSelector('#pick-cta:visible'); await page.waitForTimeout(600);
   await clean(page, `${name} 맞는 대회`); await shot('1-맞는대회');
-  const label = await page.locator('#pick-cta').innerText(); assert.equal(label, '이 대회로 초안 만들기'); assert.equal(await page.locator('#pick-note').innerText(), '하루에 3번까지 만들 수 있어요');
+  const label = await page.locator('#pick-cta').innerText(); const ready = live && label === '이 대회 초안 보기'; // 실제 서버에는 앞에서 만든 초안이 남아 있다
+  if (!ready) { assert.equal(label, '이 대회로 초안 만들기'); assert.equal(await page.locator('#pick-note').innerText(), '하루에 3번까지 만들 수 있어요'); }
   // 버튼 하나로 초안까지
-  await page.click('#pick-cta'); await page.waitForSelector('#draft-make[aria-busy]', { timeout: 8000 }); await shot('2-만드는중');
+  await page.click('#pick-cta'); if (!ready) { await page.waitForSelector('#draft-make[aria-busy]', { timeout: 8000 }); await shot('2-만드는중'); }
   await page.waitForSelector('#draft:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(300); await clean(page, `${name} 초안`); await shot('3-초안');
   assert.ok(await page.locator('#draft-full section').count() >= 1); assert.ok(await page.locator('#draft-cta').isVisible());
   const slug = new URL(page.url()).searchParams.get('g')!;
