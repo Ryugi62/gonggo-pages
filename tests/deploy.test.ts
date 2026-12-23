@@ -36,7 +36,7 @@ describe('AC-60-4 nginx /app-data/', () => {
   it('Access-Control-Allow-Origin * · Cache-Control max-age=600 · 없으면 404', () => {
     expect(block).toContain('add_header Access-Control-Allow-Origin "*" always;');
     expect(block).toContain('add_header Cache-Control "public, max-age=600";');
-    expect(block).toContain('try_files $uri =404;');
+    expect(block).toContain('try_files $uri $moved_app =404;');
   });
   it('없는 공고 404에도 CORS 헤더 — 같은 location 안 전용 404 JSON(앱이 「없음」과 「연결 끊김」을 가른다, 12/15 앱 검수)', () => {
     expect(block).toContain('error_page 404 /app-data/404.json;');

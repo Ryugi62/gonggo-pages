@@ -6,10 +6,13 @@ import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { buildPrepSources } from '../src/application/prepSources.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
+import { readMoved } from '../src/adapters/movedFile.ts';
+import { foldMoved, withMoved } from '../src/application/mergeSame.ts';
 import { LISTINGS_PATH } from '../src/infrastructure/config.ts';
 
 const source = process.env.OPPS_PATH ?? join(homedir(), 'jarvis/_system/data/opportunities.jsonl');
-const prep = buildPrepSources(readSourceRows(source), readListings(LISTINGS_PATH).listings);
+const moved = readMoved();
+const prep = foldMoved(buildPrepSources(readSourceRows(source), withMoved(readListings(LISTINGS_PATH).listings, moved)), moved);
 const text = JSON.stringify(prep);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }

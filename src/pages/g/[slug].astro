@@ -198,7 +198,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   )}
 
 
-  <DetailActs slug={l.slug} closed={closed} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate, deadline: l.deadline })} readHref={readCard ? `/g/${l.slug}/read/` : null} />
+  <DetailActs slug={l.slug} closed={closed} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate, deadline: l.deadline, today })} readHref={readCard ? `/g/${l.slug}/read/` : null} />
 
   {!closed && related.length > 0 && (
     <section aria-labelledby="rel-h">

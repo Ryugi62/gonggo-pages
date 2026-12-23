@@ -16,7 +16,7 @@ import { displayTitle } from '../../../domain/displayText.ts';
 import { axisFacts } from '../../../domain/readFacts.ts';
 import { isAudition } from '../../../domain/topic.ts';
 import { categorySlug } from '../../../domain/category.ts';
-import { deadlineEvent, googleAddUrl } from '../../../domain/ics.ts';
+import { deadlineEvent, googleAddUrl, alarmDays, alarmNote, calAddIntent } from '../../../domain/ics.ts';
 import { IS_AWS } from '../../../infrastructure/config.ts';
 import type { PublicListing } from '../../../domain/listing.ts';
 
@@ -60,8 +60,8 @@ const cta = closed
     <div class="rows">
       {calEvent && (
         <>
-          <a class="row" href={googleAddUrl(calEvent)} target="_blank" rel="noopener" data-intent={`/intent/cal/add/${l.slug}`}><span class="rt"><b>구글 캘린더에 마감 넣기</b><span>일정에 이 공고 링크가 같이 들어가요</span></span><Chevron /></a>
-          <a class="row" href={`/cal/g/${l.slug}.ics`} data-intent={`/intent/cal/add/${l.slug}`} data-cal-ics><span class="rt"><b>애플·아웃룩 캘린더 파일 받기</b><span id="cal-note" role="status" aria-live="polite">파일은 마감 3일 전에 알려 줘요</span></span><Chevron /></a>
+          <a class="row" href={googleAddUrl(calEvent)} target="_blank" rel="noopener" data-intent={calAddIntent(l.slug)}><span class="rt"><b>구글 캘린더에 마감 넣기</b><span>일정에 이 공고 링크가 같이 들어가요</span></span><Chevron /></a>
+          <a class="row" href={`/cal/g/${l.slug}.ics`} data-intent={calAddIntent(l.slug)} data-cal-ics><span class="rt"><b>애플·아웃룩 캘린더 파일 받기</b><span id="cal-note" role="status" aria-live="polite">{alarmNote(alarmDays(l.deadline!, today))}</span></span><Chevron /></a>
         </>
       )}
       {IS_AWS && <ReadRequestEntry />}

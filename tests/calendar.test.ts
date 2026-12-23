@@ -31,7 +31,7 @@ describe('AC-19 마감 일정', () => {
 
 describe('AC-20 직렬화 규칙', () => {
   const ev = deadlineEvent(mk({ name: '제18회 한국고전종합DB 활용 공모전, 고전명구; 부문\\특별\n둘째 줄 아주 아주 긴 이름입니다 아주 아주 긴 이름입니다', prize: '총상금 1,000만 원' }), SITE)!;
-  const ics = serializeCalendar({ name: '전체 마감', events: [ev], stamp: '2026-10-06', alarmDaysBefore: 3 });
+  const ics = serializeCalendar({ name: '전체 마감', events: [ev], stamp: '2026-10-06', alarmMornings: [7, 1] });
   it('CRLF·모든 줄 ≤75옥텟', () => {
     expect(ics.endsWith('\r\n')).toBe(true);
     expect(ics.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
@@ -46,8 +46,8 @@ describe('AC-20 직렬화 규칙', () => {
     for (const l of f.split('\r\n')) expect(bytes(l)).toBeLessThanOrEqual(75);
     expect(f.replace(/\r\n /g, '')).toBe('DESCRIPTION:' + '가'.repeat(60));
   });
-  it('필수 속성·VALARM 3일 전', () => {
-    for (const k of ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:전체 마감', 'BEGIN:VEVENT', 'UID:x-1@gonggo', 'DTSTAMP:20261006T000000Z', 'TRIGGER:-P3D', 'END:VCALENDAR'])
+  it('필수 속성·VALARM 7일 전·1일 전 아침 9시', () => {
+    for (const k of ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:전체 마감', 'BEGIN:VEVENT', 'UID:x-1@gonggo', 'DTSTAMP:20261006T000000Z', 'TRIGGER:-P6DT15H', 'TRIGGER:-PT15H', 'END:VCALENDAR'])
       expect(unfold(ics)).toContain(k);
   });
 });

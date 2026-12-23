@@ -14,6 +14,7 @@ import { newOpenSlugs, mergeNewSlugs } from '../src/application/appData.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readFill } from '../src/adapters/fillStore.ts';
 import { refineListing } from '../src/domain/listingQuality.ts';
+import { mergeAndRemember } from '../src/adapters/movedFile.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 
 const source = process.env.OPPS_PATH ?? join(homedir(), 'jarvis/_system/data/opportunities.jsonl');
@@ -29,7 +30,9 @@ const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listin
 const fixes = readDeadlineFixes('data/deadline-fix.jsonl');
 const TAKEDOWN = 'data/takedown.json';
 const takedown = existsSync(TAKEDOWN) ? JSON.parse(readFileSync(TAKEDOWN, 'utf8')) : [];
-const listings = dropFilledTime(mergeListings(applyDeadlineFix(applyFill(dropForeignTitle(prev), fill), fixes), applyDeadlineFix(applyFill(dropForeignTitle(fresh), fill), fixes), takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing), fixes);
+const all = dropFilledTime(mergeListings(applyDeadlineFix(applyFill(dropForeignTitle(prev), fill), fixes), applyDeadlineFix(applyFill(dropForeignTitle(fresh), fill), fixes), takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing), fixes);
+// SPEC §69 — 같은 공고는 한 쪽. 매일 회차(KEEP_PREV)는 새 사본만 버리고, 이미 나간 쪽을 합치는 것은 맥에서만
+const listings = mergeAndRemember(all, new Set(prev.map((l) => l.slug)), process.env.KEEP_PREV !== '1');
 // SPEC §38 — 전 정리 기준일의 날짜 주소(/digest/ 등)를 잃지 않게 기억한다(MERGE=0이어도)
 const DATES = 'data/digest-dates.json';
 const kept: string[] = existsSync(DATES) ? JSON.parse(readFileSync(DATES, 'utf8')) : [];

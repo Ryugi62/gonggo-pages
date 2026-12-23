@@ -8,10 +8,13 @@ import { pageText, ruleText } from './export-kit-lib.ts';
 import { readBodies } from '../src/adapters/bodyStore.ts';
 import { sanitizeQuote } from '../src/domain/extract.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
+import { readMoved } from '../src/adapters/movedFile.ts';
+import { foldMoved, withMoved } from '../src/application/mergeSame.ts';
 import { mergeVerifiedIntoKit, type VerifiedFile } from './criteria-verify-lib.ts';
 
 const today = process.env.TODAY ?? new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const all = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { slug: string; url: string; rolling: boolean; deadline: string | null; name: string; organizer: string | null; aiUse?: string; clauses?: { kind: string; quote: string }[] }[];
+const moved = readMoved(); // §69 합쳐서 없앤 쪽의 원문도 읽어 남은 쪽에 보탠다
+const all = withMoved(JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { slug: string; url: string; rolling: boolean; deadline: string | null; name: string; organizer: string | null; aiUse?: string; clauses?: { kind: string; quote: string }[] }[], moved);
 const open = all.filter((l) => l.rolling || (l.deadline && l.deadline >= today));
 const sha = (u: string) => createHash('sha1').update(u).digest('hex');
 
@@ -64,7 +67,7 @@ for (const l of open) {
 // 평가항목 교차 확인 결과(data/criteria-verified.json — verify-criteria.ts가 만든다)는 이 파일을 다시 써도 잃지 않게 합친다
 const verified = existsSync('data/criteria-verified.json') ? (JSON.parse(readFileSync('data/criteria-verified.json', 'utf8')) as VerifiedFile) : {};
 const urlOf = Object.fromEntries(all.map((l) => [l.slug, l.url]));
-const merged = mergeVerifiedIntoKit(out, verified, urlOf);
+const merged = mergeVerifiedIntoKit(foldMoved(out, moved), verified, urlOf);
 const text = JSON.stringify(merged);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }

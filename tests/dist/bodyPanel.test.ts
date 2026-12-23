@@ -37,7 +37,8 @@ describe('어떤 공고인가요? 칸', () => {
   });
   it('영어 안내의 상금은 끊긴 값이 아니다', () => expect(bad((h) => /상금은 원문에 「[^」]*(?:,|,\d{1,2})」/.test(h))).toEqual([]));
   it('1919 오디션은 마감 시각이, 사랑의열매는 분야 다섯이 다 보인다', () => {
-    const p = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');
+    const moved = JSON.parse(readFileSync('data/moved.json', 'utf8')); // §69 합친 쪽이면 남은 쪽을 본다
+    const p = (s: string) => readFileSync(`dist/g/${moved[s]?.to ?? s}/index.html`, 'utf8');
     expect(p('1919-c1a128ed')).toContain('13:00');
     if (p('g-991d81d2').includes('id="body-h"')) for (const w of ['환경', '기타']) expect(panel(p('g-991d81d2'))).toContain(w);
   });

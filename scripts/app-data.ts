@@ -6,6 +6,7 @@ import { sureTags, withoutCell } from '../src/domain/eligConfirm.ts';
 import { kitFor } from '../src/application/frameBoard.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { isOpen } from '../src/domain/freshness.ts';
+import { readMoved } from '../src/adapters/movedFile.ts';
 import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
 
 const today = buildDay();
@@ -16,6 +17,7 @@ const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });
 writeFileSync('dist/app-data/catalog.json', JSON.stringify(rows));
+writeFileSync('dist/app-data/moved.json', JSON.stringify(Object.fromEntries(Object.entries(readMoved()).map(([a, m]) => [a, m.to])))); // §69 저장한 공고를 남은 쪽으로 옮길 때 읽는다
 writeFileSync('dist/app-data/404.json', JSON.stringify({ error: 'not_found' })); // nginx error_page — 없는 공고 404에도 CORS(12/15 앱 검수)
 const bySlug = new Map(listings.map((l) => [l.slug, l]));
 // 앱 상세도 웹에서 공개한 인용·심사 항목만 사용한다. 목록의 무료 필드는 그대로 둔다.

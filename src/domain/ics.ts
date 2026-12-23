@@ -32,6 +32,16 @@ export function deadlineEvent(l: PublicListing, site: string, opts: { brief?: bo
   };
 }
 
+/** 알림 = 며칠 전 아침 9시(SPEC §69). 그 아침이 오늘이거나 지났으면 넣지 않는다 — 받는 때에 이미 지난 알림이 되지 않게 */
+export const alarmDays = (deadline: string, today: string): number[] => {
+  const left = (Date.parse(`${deadline}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000;
+  return [7, 1].filter((n) => left > n);
+};
+/** 화면의 알림 글 — 파일에 든 알림과 늘 같다 */
+export const alarmNote = (days: readonly number[]): string => (days.length === 2 ? '7일 전과 하루 전 아침 9시에 알려 줘요' : days.length ? '하루 전 아침 9시에 알려 줘요' : '일정 파일을 열면 담겨요');
+/** 캘린더에 담기를 누른 것을 세는 주소 */
+export const calAddIntent = (slug: string): string => `/intent/cal/add/${slug}`;
+
 export function googleAddUrl(ev: DeadlineEvent): string {
   const p = new URLSearchParams({
     action: 'TEMPLATE',

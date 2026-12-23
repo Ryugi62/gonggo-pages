@@ -18,7 +18,7 @@ const { slug, closed, cta, rows, readHref } = Astro.props;
   <div data-open>
     <h2 id="acts-h">이 공고로 할 수 있어요</h2>
     <div class="rows" id="acts-rows">
-      {rows.map((r) => <a class="row" data-act={r.kind} data-board-row={r.kind === 'board' ? '' : undefined} href={r.href} download={r.kind === 'ics' ? `${slug}.ics` : undefined}><span class="rt"><b>{r.label}</b><span>{r.sub}</span></span></a>)}
+      {rows.map((r) => <a class="row" data-act={r.kind} data-intent={r.intent} data-board-row={r.kind === 'board' ? '' : undefined} href={r.href} download={r.kind === 'ics' ? `${slug}.ics` : undefined}><span class="rt"><b>{r.label}</b><span>{r.sub}</span></span></a>)}
       {readHref && <a class="row" href={readHref}><span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>대회가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span></a>}
     </div>
   </div>
