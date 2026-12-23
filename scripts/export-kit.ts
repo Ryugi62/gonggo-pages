@@ -3,8 +3,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { extractKit, aiBanQuote, contestKey, type KitQuotes } from '@gonggokok/core';
-import { pageText, ruleText } from './export-kit-lib.ts';
+import { extractKit, aiBanQuote, type KitQuotes } from '@gonggokok/core';
+import { pageText, ruleText, spreadBans } from './export-kit-lib.ts';
 import { readBodies } from '../src/adapters/bodyStore.ts';
 import { sanitizeQuote } from '../src/domain/extract.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
@@ -49,21 +49,7 @@ for (const l of open) {
   if (q.brief || q.criteriaQuote || q.purposeQuote || q.judgesQuote || ban) out[l.slug] = q;
 }
 // 같은 대회가 여러 사이트에 올라와 원문마다 금지 문장 유무가 다르다(문익환 희곡: 씽굿 있음·링커리어 없음, 링커리어 쪽이 추천 1순위로 초안이 나감) — 같은 대회 열쇠로 형제에게도
-const banByKey = new Map<string, string>();
-for (const l of open) {
-  // 씨앗 = 원문 금지 문장, 없으면 조항 판독이 이미 금지로 본 공고의 AI 조항 인용(원문 글자)
-  const b = out[l.slug]?.aiBanQuote ?? (l.aiUse === 'FORBIDDEN' ? l.clauses?.find((c) => c.kind === 'AI_USE' || c.kind === 'ORIGINALITY_PLEDGE')?.quote ?? null : null);
-  const k = contestKey(l.name, l.organizer);
-  if (b && k && !banByKey.has(k)) banByKey.set(k, b);
-}
-let sibling = 0;
-for (const l of open) {
-  const k = contestKey(l.name, l.organizer);
-  const b = k ? banByKey.get(k) : undefined;
-  if (!b || out[l.slug]?.aiBanQuote) continue;
-  out[l.slug] = { ...(out[l.slug] ?? { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: l.url }), aiBanQuote: b };
-  sibling++;
-}
+const sibling = spreadBans(open, out).length;
 // 평가항목 교차 확인 결과(data/criteria-verified.json — verify-criteria.ts가 만든다)는 이 파일을 다시 써도 잃지 않게 합친다
 const verified = existsSync('data/criteria-verified.json') ? (JSON.parse(readFileSync('data/criteria-verified.json', 'utf8')) as VerifiedFile) : {};
 const urlOf = Object.fromEntries(all.map((l) => [l.slug, l.url]));

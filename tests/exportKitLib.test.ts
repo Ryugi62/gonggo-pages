@@ -1,6 +1,6 @@
 // v5 빈칸 1 — 채점표 원문 글자 읽기(scripts/export-kit-lib.ts). 메인 세션 소유 시험.
 import { describe, expect, it } from 'vitest';
-import { decodeTwice, pageText, ruleText } from '../scripts/export-kit-lib.ts';
+import { decodeTwice, pageText, ruleText, spreadBans } from '../scripts/export-kit-lib.ts';
 
 describe('채점표 원문 글자 읽기', () => {
   it('unstop 공개 API JSON은 details 본문을 글자로 읽는다', () => {
@@ -34,5 +34,22 @@ describe('ruleText — AI 금지 판독용 원문 글자(본문 + 스크립트 �
     const t = ruleText(j);
     expect(t).toContain(pageText(j));
     expect(t.split('\n').some((x) => x.includes('AI tools') && x.includes('strictly prohibited'))).toBe(true);
+  });
+});
+
+// 12/23 검수: 주최를 달리 적은 같은 대회(더블피원 ↔ 한국토요타자동차)는 한 쪽만 막혀 다른 쪽에 초안 단추가 나왔다
+describe('같은 대회의 AI 금지는 모든 쪽에 옮긴다', () => {
+  const L = (slug: string, name: string, organizer: string | null, deadline: string, aiUse = 'UNSTATED') => ({ slug, name, organizer, deadline, aiUse, url: `https://x/${slug}` });
+  const q = '생성형 AI를 활용한 작품은 응모할 수 없음.';
+  const kit = () => ({ a: { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: 'https://x/a', aiBanQuote: q } }) as Record<string, any>;
+  it('주최 이름이 달라도 옮긴다', () => {
+    const k = kit();
+    expect(spreadBans([L('a', '제20회 토요타 드림 카 아트 콘테스트', '한국토요타자동차', '2027-01-13'), L('b', '제20회 토요타 드림 카 아트 콘테스트', '더블피원', '2027-01-13')], k)).toEqual(['b']);
+    expect(k.b.aiBanQuote).toBe(q);
+  });
+  it('회차가 다르거나, 다른 대회거나, AI를 허용한다고 적은 쪽은 그대로 둔다', () => {
+    const k = kit();
+    expect(spreadBans([L('a', '제20회 토요타 드림 카 아트 콘테스트', '한국토요타자동차', '2027-01-13'), L('b', '제19회 토요타 드림 카 아트 콘테스트', '더블피원', '2027-01-13'),
+      L('c', '제20회 바다 그림 공모전', '한국해양재단', '2027-01-13'), L('d', '제20회 토요타 드림 카 아트 콘테스트', '더블피원', '2027-01-13', 'ALLOWED')], k)).toEqual([]);
   });
 });

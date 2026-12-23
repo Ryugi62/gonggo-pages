@@ -1,3 +1,4 @@
+import { sameContest, type KitQuotes } from '@gonggokok/core';
 import { textOf } from '../src/domain/fillExtract.ts';
 
 /** 원문 파일 → 한 줄 글자. unstop은 공개 API JSON의 details, Next.js 쪽은 __NEXT_DATA__ 안 글자까지 */
@@ -49,3 +50,19 @@ function pageText0(raw: string): string {
   return s;
 }
 
+
+type BanListing = { slug: string; name: string; organizer?: string | null; deadline?: string | null; url: string; aiUse?: string; clauses?: readonly { kind: string; quote: string }[] };
+/** 한 쪽 원문에만 있는 AI 금지 문장을 같은 대회의 다른 쪽에도 싣는다. 사이트마다 주최를 달리 적으므로 화면이 쓰는 같은 대회 판정(sameContest)으로 엮는다. 새로 막은 쪽을 돌려준다 */
+export function spreadBans(open: readonly BanListing[], kit: Record<string, KitQuotes>): string[] {
+  const quote = (l: BanListing) => kit[l.slug]?.aiBanQuote ?? (l.aiUse === 'FORBIDDEN' ? l.clauses?.find((c) => c.kind === 'AI_USE' || c.kind === 'ORIGINALITY_PLEDGE')?.quote : null) ?? null;
+  const seeds = open.flatMap((l) => { const q = quote(l); return q ? [{ l, q }] : []; });
+  const added: string[] = [];
+  for (const l of open) {
+    if (kit[l.slug]?.aiBanQuote || l.aiUse === 'ALLOWED') continue;
+    const q = seeds.find((s) => sameContest(s.l, l))?.q;
+    if (!q) continue;
+    kit[l.slug] = { ...(kit[l.slug] ?? { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: l.url }), aiBanQuote: q };
+    added.push(l.slug);
+  }
+  return added;
+}
