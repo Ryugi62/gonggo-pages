@@ -122,6 +122,7 @@ import { SCREEN_COPY, EMPTY_STATE } from '@gonggokok/core';
   import { decodePool, kstToday, parseUsage } from '../application/startFlow.ts';
   import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, decodePast, pastLine,reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame, pickQueryOf, pickSearchWith } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
+  import { copyFailLine } from '../application/toast.ts';
   import { cardMeta } from '../application/picksNav.ts';
   import { parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
 
@@ -164,7 +165,7 @@ import { SCREEN_COPY, EMPTY_STATE } from '@gonggokok/core';
     ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.append(ta); ta.select();
     const ok = document.execCommand('copy'); ta.remove();
-    toast(ok ? '후기 틀을 복사했어요. 블로그에 붙여 넣어 보세요.' : '복사하지 못했어요. 미리보기 글을 길게 눌러 복사해 주세요.');
+    toast(ok ? '후기 틀을 복사했어요. 블로그에 붙여 넣어 보세요.' : copyFailLine('미리보기 글을 길게 눌러 복사해 주세요.'));
   }
   chips().forEach((c) => c.addEventListener('click', () => { hideToast(); choice = c.dataset.award ?? null; paint(); if (choice === CUSTOM_AWARD) $('aw-input').focus(); }));
   $('aw-input').addEventListener('input', paint);

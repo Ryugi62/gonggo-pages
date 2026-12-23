@@ -1,5 +1,5 @@
 ---
-import { trackPrefix, trackData } from '../../domain/tracks.ts';
+import { trackPrefix, trackData, trackRest } from '../../domain/tracks.ts';
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
 import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
@@ -125,7 +125,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   {organizer && <p class="d-org">{organizer}</p>}
   {l.aiUse === 'FORBIDDEN' && <p class={`ai-badge ${banToneOf(kit?.aiBanQuote)}`}>{aiBanLabel(kit?.aiBanQuote)}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
-  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} tracks={trackData(l, today, true)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} tracks={trackData(l, today, true)} rest={trackRest(l, today, nowHM)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>

@@ -82,7 +82,7 @@ async function run([nm, opt, colorScheme, br]) {
     } else ok('폰 버튼 차례', cp.r < mk.l && nt.b <= mk.t, [mk, cp, nt]);
     await footSeen('준비');
     await p.click('#copy-md'); let t = await rect(p, '#toast');
-    ok('준비 복사 알림', t && (wide ? H - t.b === 32 : (await rect(p, '#bar')).t - t.b === 8), t);
+    ok('준비 복사 알림', t && (wide ? t.t - cp.b === 8 : (await rect(p, '#bar')).t - t.b === 8), t);
 
     await open(`/start/draft/?g=${G}`, '#edit:not([hidden])'); await p.fill('#idea', '동네 어르신 이야기를 모은 문구');
     await p.locator('#gen').scrollIntoViewIfNeeded(); await two('편집', '#gen-msg'); await arrow('편집', '[data-topic] a'); await common('편집');

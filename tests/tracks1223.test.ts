@@ -64,7 +64,7 @@ describe('AC-70-3 만든 뒤 날이 지나도 다음 부문', () => {
   it('추천 재료를 풀 때 지금 마감으로', () => {
     const rows = attachTracks([['a'], ['b']], new Map([['a', [{ label: 'x', deadline: '2027-01-03', time: '23:59' }, { label: 'y', deadline: '2027-01-10' }]]]));
     const pool = [{ deadline: '2027-01-03', deadlineTime: '23:59' }, { deadline: '2027-01-02', deadlineTime: null }];
-    expect(rollRows(pool, rows, '2027-01-04', '00:10')).toEqual([{ deadline: '2027-01-10', deadlineTime: null }, pool[1]]);
+    expect(rollRows(pool, rows, '2027-01-04', '00:10')).toMatchObject([{ deadline: '2027-01-10', deadlineTime: null, track: 'y' }, pool[1]]);
   });
   it('화면 스크립트가 마감 글자와 남은 날을 함께 바꾼다', () => {
     const el = (a: Record<string, string>, kids: Record<string, unknown> = {}) => ({

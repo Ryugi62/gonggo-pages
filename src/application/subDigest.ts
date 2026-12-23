@@ -1,5 +1,6 @@
 import type { PublicListing } from '../domain/listing.ts';
 import { dDayLabel, formatDate } from '../domain/format.ts';
+import { trackPrefix } from '../domain/tracks.ts';
 
 // 주간 구독 메일 본문(SPEC §25 U6, 초안 — 발송은 메인 세션 손). 가격·광고 문구 0, 수신 거부 안내와 운영자 고지 포함.
 export function renderSubDigest(items: PublicListing[], today: string, origin: string, operator: { name: string; email: string }): string {
@@ -12,7 +13,7 @@ export function renderSubDigest(items: PublicListing[], today: string, origin: s
   lines.push('');
   items.forEach((l, i) => {
     lines.push(`${i + 1}. ${l.name}`);
-    lines.push(`   ${formatDate(l.deadline!)}${l.deadlineTime ? ` ${l.deadlineTime}` : ''} 마감 (${dDayLabel(l.deadline, today)})${l.prize ? ` · ${l.prize}` : ''}`);
+    lines.push(`   ${trackPrefix(l)}${formatDate(l.deadline!)}${l.deadlineTime ? ` ${l.deadlineTime}` : ''} 마감 (${dDayLabel(l.deadline, today)})${l.prize ? ` · ${l.prize}` : ''}`);
     lines.push(`   자격·조항 정리: ${origin}/g/${l.slug}/`);
     lines.push(`   원문 공고: ${l.url}`);
     lines.push('');

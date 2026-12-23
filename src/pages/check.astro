@@ -99,7 +99,8 @@ import { listings } from '../adapters/site/data.ts';
 <script>
   import { type Profile } from '../domain/match.ts';
   import { dDayLabel, formatDate } from '../domain/format.ts';
-  import { ERROR_COPY, isPastRow, checkerCounts, emptyCopy, groupRows, nextLabel, nextStep, prevStep, progressLabel, visibleRows, type CheckerRow, type CheckerStep, type Groups } from '../domain/checker.ts';
+  import { dueText } from '../domain/tracks.ts';
+  import { ERROR_COPY, rollChecker, isPastRow, checkerCounts, emptyCopy, groupRows, nextLabel, nextStep, prevStep, progressLabel, visibleRows, type CheckerRow, type CheckerStep, type Groups } from '../domain/checker.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   let step: CheckerStep = 1;
@@ -107,7 +108,7 @@ import { listings } from '../adapters/site/data.ts';
   let groups: Groups = { 맞음: [], '확인 필요': [], '안 맞음': [] };
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
   const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
-  const load = () => fetch('/checker.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((j: CheckerRow[]) => (rows = j.filter((r) => !isPastRow(r, today, hm))));
+  const load = () => fetch('/checker.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((j: CheckerRow[]) => (rows = rollChecker(j, today, hm).filter((r) => !isPastRow(r, today, hm))));
   let loading: Promise<CheckerRow[]> = load();
   loading.catch(() => {});
 
@@ -144,7 +145,7 @@ import { listings } from '../adapters/site/data.ts';
       const t = document.createElement('b');
       t.textContent = r.n;
       const m = document.createElement('span');
-      m.textContent = [r.c, r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · ');
+      m.textContent = [r.c, r.ts ? dueText({ deadline: r.d, tracks: r.ts }, today, hm) : r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · ');
       box.append(t, m);
       a.append(d, box);
       li.append(a);

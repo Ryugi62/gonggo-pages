@@ -1,19 +1,15 @@
 // U5 찾기(화면명세 §7) — 검색칸 + 칩 한 줄(전체·공모전·지원사업) + 순서 토글의 순수 규칙, 팀 대회 판별.
 // 화면 글자는 core SCREEN_COPY.find. 이 파일은 DOM을 모른다(목록은 열린 공고 pool 그대로).
 import { SCREEN_COPY, judgeEligibility, cleanName, type Listing, type Conditions } from '@gonggokok/core';
-import { isOpen, deadlineTimeOf } from '../domain/freshness.ts';
-import { formatDate } from '../domain/format.ts';
+import { isOpen } from '../domain/freshness.ts';
+import { dueText } from '../domain/tracks.ts';
 
 type When = { deadline: string | null; deadlineTime?: string | null };
 /** 지금 열린 줄만 — 오늘 마감이고 적힌 시각이 지났으면 뺀다. 홈 목록·건수·달력·필터 건수·저장 목록이 이 함수 하나를 거친다 */
 export const openRowsNow = <T extends When>(rows: readonly T[], now: { today: string; hm: string }): T[] =>
   rows.filter((l) => !l.deadline || isOpen({ deadline: l.deadline, deadlineTime: l.deadlineTime, rolling: false }, now.today, now.hm));
-/** 행의 마감 글자 — 시각이 있으면 시각까지(서버가 먼저 그리는 RelatedRows와 같은 꼴) */
-export const whenText = (l: When, today: string): string => {
-  if (!l.deadline) return '상시 모집';
-  const time = deadlineTimeOf(l.deadlineTime);
-  return `${formatDate(l.deadline, today)}${time ? ` ${time}` : ''} 마감`;
-};
+/** 행의 마감 글자 — 서버가 먼저 그리는 RelatedRows와 같은 함수(domain dueText) */
+export const whenText = dueText;
 
 /** 카드·목록 제목 — core cleanName 한 곳(꼬리표·마감 괄호·이모지 걷음). 상세 화면 제목은 원문 이름 그대로 */
 export const cleanTitle = (name: string): string => cleanName(name);   // core 8fcfe7f가 이모지·국기를 먼저 걷는다 — 문 쪽 임시 걷기는 걷었다(12/08 5회차)

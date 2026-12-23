@@ -102,7 +102,7 @@ import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
   import { draftTopic, draftTools, fullDraft, rejectedDraft, draftRequest, draftSource, draftOutline, rememberDraft, editorListing, draftKey, docSectionsText, draftIdeaProblem, reviewChecklist, draftDocOf, parseDraftDoc, draftGate, type DraftDoc } from '../application/draftEditor.ts';
   import { toCoreListing, buildPrepFrame, kstToday } from '../application/startFlow.ts';
   import { DRAFT_API, DRAFT_AGAIN, DRAFT_MAKE, makeIdeaDraft, banLineOf, deviceId, draftDone, draftStopLine } from '../application/draftFlow.ts';
-  import { showToast } from '../application/toast.ts';
+  import { copyFailLine, showToast } from '../application/toast.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -250,7 +250,7 @@ import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
       save();
     });
     $('gen').addEventListener('click', () => void generate());
-    $('copy-all').addEventListener('click', async () => { if (!doc) return; try { await navigator.clipboard.writeText(docSectionsText(doc.sections)); showToast('전체를 복사했어요'); } catch { showToast('복사하지 못했어요. 칸을 길게 눌러 직접 복사해 주세요'); } });
+    $('copy-all').addEventListener('click', async () => { if (!doc) return; try { await navigator.clipboard.writeText(docSectionsText(doc.sections)); showToast('전체를 복사했어요'); } catch { showToast(copyFailLine('칸을 길게 눌러 직접 복사해 주세요')); } });
   }
   void boot();
 </script>

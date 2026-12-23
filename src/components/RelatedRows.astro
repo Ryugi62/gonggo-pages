@@ -1,11 +1,10 @@
 ---
-import { trackData } from '../domain/tracks.ts';
+import { dueText, trackData } from '../domain/tracks.ts';
 import { audienceOf } from '../domain/bodyElig.ts';
 // SPEC §31·§34 — 비슷한 공고·목록 행: 구분선 행(TDS ListRow) + D-day 배지. 행마다 마감일을 달아 날이 지나면 화면에서 걷는다(DAY_SCRIPT).
 import type { PublicListing } from '../domain/listing.ts';
 import { badgeState, deadlineTimeOf } from '../domain/freshness.ts';
 import { displayTitle } from '../domain/displayText.ts';
-import { formatDate } from '../domain/format.ts';
 import { today, nowHM } from '../adapters/site/data.ts';
 import { extraTagNames } from '../application/abroadFilter.ts';
 import { cleanTitle } from '../application/findFlow.ts';
@@ -13,7 +12,8 @@ import { compareLine } from '@gonggokok/core';
 interface Props { items: PublicListing[]; group?: string; cap?: number; hideCategory?: boolean; compare?: boolean }
 const { items, group = 'rel', cap, hideCategory = false, compare = false } = Astro.props;   // §64 compare = 둘째 줄 비교(주최 · 대상) — 탐색 목록
 // §49 AC-230 분류 목록은 분류 이름을 되풀이하지 않고 주최를 앞에
-const meta = (l: PublicListing) => [hideCategory ? l.organizer : l.category, l.deadline ? `${formatDate(l.deadline, today)}${deadlineTimeOf(l.deadlineTime) ? ` ${deadlineTimeOf(l.deadlineTime)}` : ''} 마감` : '상시 모집', l.prize].filter(Boolean).join(' · ');
+const lead = (l: PublicListing) => (hideCategory ? l.organizer : l.category);
+const due = (l: PublicListing) => dueText(l, today, nowHM);
 ---
 <ul class="rel rows" data-rows={group}>
   {items.map((l) => {
@@ -22,7 +22,7 @@ const meta = (l: PublicListing) => [hideCategory ? l.organizer : l.category, l.d
     <li data-tracks={trackData(l, today, false)} data-row-deadline={l.deadline ?? '9999-12-31'} data-group={group} data-cap={cap ? String(cap) : undefined} data-row-time={deadlineTimeOf(l.deadlineTime) ?? undefined} data-tags={[...l.tags, ...extraTagNames(l), l.category].join(',')}>
       <a class="row" href={`/g/${l.slug}/`}>
         {b ? <span class={`bd ${b.tone === 'closed' ? 'closed' : b.tone === 'urgent' ? 'soon' : b.tone === 'warn' ? 'warn' : ''}`} data-deadline={l.deadline} data-deadline-time={deadlineTimeOf(l.deadlineTime) ?? undefined}>{b.label}</span> : <span class="bd">상시</span>}
-        <span class="rt"><b>{displayTitle(cleanTitle(l.name))}</b><span data-when={l.tracks ? '' : undefined}>{meta(l)}</span>{compare && compareLine({ organizer: l.organizer, target: audienceOf(l) }) && <span class="cmp">{compareLine({ organizer: l.organizer, target: audienceOf(l) })}</span>}</span>
+        <span class="rt"><b>{displayTitle(cleanTitle(l.name))}</b><span>{lead(l) && `${lead(l)} · `}{l.tracks ? <><span data-when>{due(l).replace(/ 마감$/, '')}</span> 마감</> : due(l)}{l.prize && ` · ${l.prize}`}</span>{compare && compareLine({ organizer: l.organizer, target: audienceOf(l) }) && <span class="cmp">{compareLine({ organizer: l.organizer, target: audienceOf(l) })}</span>}</span>
       </a>
     </li>
   );})}

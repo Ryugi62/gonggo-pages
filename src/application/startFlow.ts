@@ -4,7 +4,11 @@ import {
   isAudition, isOpen, decodePool as decodeCore, type Listing as CoreListing, type ClauseKind,
 } from '@gonggokok/core';
 import type { PublicListing } from '../domain/listing.ts';
-import { rollRows } from '../domain/tracks.ts';
+import { nameDue, rollRows, withTrack, type DeadlineTrack } from '../domain/tracks.ts';
+
+/** 부문마다 마감이 다른 공고에만 붙는 칸(§70) */
+export type Tracked = { track?: string; tracks?: readonly DeadlineTrack[] };
+export { withTrack, nameDue };
 import type { PrepSource } from './prepSources.ts';
 
 export {
@@ -19,7 +23,7 @@ export type { IntakeAnswers } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';
 
 /** pool.json을 풀면서 부문마다 마감이 다른 공고는 지금 마감으로(§70) — 화면이 모두 이 함수로 푼다 */
-export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): CoreListing[] => rollRows(decodeCore(rows), rows as unknown as unknown[][], now.today, now.hm);
+export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(rows), rows as unknown as unknown[][], now.today, now.hm);
 
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);

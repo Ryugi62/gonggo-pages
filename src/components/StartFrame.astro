@@ -242,7 +242,7 @@ import Toast from './Toast.astro';
   .f-titlerow .f-tt { width: 100%; min-width: 0; }
   .f-titlerow h1 { margin: 0; }
   .f-hero { flex: none; }
-  .nogw { white-space: pre-line; max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+  .nogw { white-space: pre-line; max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); text-align: center; }   /* 꽉 찬 버튼에 붙은 글은 가운데(§71) */
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts.one { grid-template-columns: 1fr; }
@@ -265,14 +265,14 @@ import Toast from './Toast.astro';
 </style>
 
 <script>
-  import { showToast } from '../application/toast.ts';
+  import { copyFailLine, showToast } from '../application/toast.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
   import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
-  import { decodePool, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
+  import { decodePool, nameDue, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const slug = new URLSearchParams(location.search).get('g') ?? '';
@@ -497,7 +497,7 @@ import Toast from './Toast.astro';
       organizer = pool.find((l) => l.slug === slug)?.organizer ?? null;
       const infoL = pool.find((l) => l.slug === slug);
       if (infoL) for (const id of ['draft-info', 'body-info']) {   // 세 문 공통 결정 B — 제목 아래 대회 정보 한 줄(누르면 상세)
-        const a = $<HTMLAnchorElement>(id); a.href = `/g/${encodeURIComponent(slug)}/`; const pt = a.querySelector('.pi-t')!; const line = prepInfoLine({ deadline: infoL.deadline, tags: prepTagsOf(infoL) }, today); const tone = prepInfoTone(infoL.deadline, today); const dm = tone ? line.match(/^(D-\d+|D-day)/) : null;
+        const a = $<HTMLAnchorElement>(id); a.href = `/g/${encodeURIComponent(slug)}/`; const pt = a.querySelector('.pi-t')!; const line = prepInfoLine({ deadline: infoL.deadline, track: infoL.track, tags: prepTagsOf(infoL) }, today); const tone = prepInfoTone(infoL.deadline, today); const dm = tone ? line.match(/^(D-\d+|D-day)/) : null;
         if (dm && tone) { const d = document.createElement('b'); d.className = `pi-d ${tone}`; d.textContent = dm[1]; pt.replaceChildren(d, line.slice(dm[1].length)); } else pt.textContent = line;   // 15회차 r2: D-n 색 규칙을 정보 줄에도(0 이하 빨강·1~3 주황)
         a.hidden = false;
       }
@@ -506,7 +506,7 @@ import Toast from './Toast.astro';
         const allowed = isDraftAllowed(infoL);
         const result = DRAFT_ON && allowed ? await loadDraft(slug, true, net) : null;   // 저장된 초안만 — AI 금지 공고는 묻지 않는다
         $('skeleton').hidden = true;
-        render(res.frame);
+        render({ ...res.frame, checklist: res.frame.checklist.map((t) => nameDue(t, infoL.track)) });   // 부문마다 마감이 다르면 점검표와 복사한 틀에도 부문 이름(§71)
         const v = draftView({ ready: DRAFT_ON, name: infoL.name, allowed, result });
         if (v) paint(v, infoL);
         $('draft-make').onclick = () => void make(infoL);
@@ -519,8 +519,10 @@ import Toast from './Toast.astro';
     }
   }
 
-  async function copy(text: string, msg: string): Promise<boolean> {
-    try { await navigator.clipboard.writeText(text); showToast(msg); return true; } catch { /* 아래 대체 */ }
+  /** done = 복사 완료 앞마디, kind = 다음 행동 글. 알림은 누른 버튼(at)에 붙는다 — 상자 안 버튼은 폭이 좁아 앞마디만 */
+  async function copy(text: string, done: string, kind: 'draft' | 'frame' | 'ai', at: HTMLElement): Promise<boolean> {
+    const say = (ok: boolean) => showToast(ok ? copyToast(done, kind) : copyFailLine('화면 글을 길게 눌러 복사해 주세요.'), { at, wide: kind !== 'ai', short: ok ? copyToast(done, 'draft') : undefined });
+    try { await navigator.clipboard.writeText(text); say(true); return true; } catch { /* 아래 대체 */ }
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -530,12 +532,12 @@ import Toast from './Toast.astro';
     ta.select();
     const ok = document.execCommand('copy');
     ta.remove();
-    showToast(ok ? msg : '복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
+    say(ok);
     return ok;
   }
-  document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), copyToast(frameCopyDone, 'ai')));
-  $('draft-cta').addEventListener('click', () => void copy(draftText, copyToast(copyDone, 'draft')));
-  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), copyToast(frameCopyDone, 'frame')));
+  document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), frameCopyDone, 'ai', $('copy-ai')));
+  $('draft-cta').addEventListener('click', () => void copy(draftText, copyDone, 'draft', $('draft-cta')));
+  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), frameCopyDone, 'frame', $('copy-md')));
   $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? MORE_CLOSE_LABEL : MORE_OPEN_LABEL; });
   $('retry').addEventListener('click', load);
   load();

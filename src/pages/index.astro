@@ -53,7 +53,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   import { progressOf, savedProgressText, PROGRESS_PREFIX, latestDraft, LAST_DRAFT_KEY, HOME_SHELF_FETCH_MAX, continueItems, HOME_SHELF_COPY, type ShelfRow } from '../application/homeShelf.ts';
   import { prioritizeSaved, continueInputOf, continueHrefOf, shelfDetailUrl, savedOpenCount } from '../application/homeShelf.ts';
   import { recoverSaved, parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
-  import { kstNow } from '../application/startFlow.ts';
+  import { kstNow, withTrack, type Tracked } from '../application/startFlow.ts';
   import { openRowsNow, whenText } from '../application/findFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { dDayLabel } from '../domain/format.ts';
@@ -77,7 +77,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     if (!slugs.length) return clear();
     const fetched = await Promise.all(slugs.map(async (s) => { try { const r = await fetch(shelfDetailUrl(s)); const row = r.ok ? await r.json() as ShelfRow : null; return row?.slug===s ? row : null; } catch { return null; } }));
     const now = kstNow(), today = now.today;
-    const got = openRowsNow(fetched.filter((x): x is ShelfRow => !!x && typeof x.slug === 'string'), now);
+    const got = openRowsNow(fetched.filter((x): x is ShelfRow => !!x && typeof x.slug === 'string').map((x) => withTrack(x, (x as { raw?: Tracked }).raw?.tracks, today, now.hm)), now);
     const items = continueItems(input, got, today);
     if(current!==continueGeneration)return;
     if (!items.length) return clear();
@@ -90,7 +90,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       const rt = document.createElement('span'); rt.className = 'rt';
       const b = document.createElement('b'); b.textContent = it.row.name;
       const kind = it.kind === 'idea' ? HOME_SHELF_COPY.ideaSub : it.kind === 'draft' ? HOME_SHELF_COPY.draftSub : it.kind === 'frame' ? HOME_SHELF_COPY.frameSub : HOME_SHELF_COPY.savedSub;
-      const m = document.createElement('span'); m.textContent = [it.kind === 'saved' ? savedProgressText(read,it.row.slug,kind) : kind, whenText(it.row, today)].join(' · ');
+      const m = document.createElement('span'); m.textContent = [it.kind === 'saved' ? savedProgressText(read,it.row.slug,kind) : kind, whenText(it.row, today, now.hm)].join(' · ');
       rt.append(b, m); a.append(bd, rt); li.append(a); return li;
     }));
     const aliveSaved = got.filter((x) => input.savedSlugs.includes(x.slug)).length;

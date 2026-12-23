@@ -3,8 +3,8 @@
 // 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
 import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
-interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; tagLinks?: { name: string; href: string }[]; whoHref?: string }
-const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tracks, tagLinks = [], whoHref } = Astro.props;
+interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
+const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tracks, rest = [], tagLinks = [], whoHref } = Astro.props;
 const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: 자격 값이 태그 목록 그대로면 값 안에서 링크로(아래 칩 없음 → 「누구나」 한 번)
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
@@ -14,7 +14,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
       const links = r.label === DETAIL_ROW_LABELS.eligibility && tagLinks.length > 0 && r.value === tagJoined;
       const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref ? whoHref : null;   // 이 공고의 자격이 아래에 있으면 목록으로 내보내지 않는다(12/23 실조작 검수)
-      return <li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv" data-tracks={dd ? tracks : undefined}>{dd ? <>{tracks ? <><span data-when>{dd[1]!.replace(/ \d\d:\d\d$/, '')}</span>{' '}<span data-when-time>{dd[1]!.match(/ (\d\d:\d\d)$/)?.[1]}</span></> : dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span></> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
+      return <li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv" data-tracks={dd ? tracks : undefined}>{dd ? <>{tracks ? <><span data-when>{dd[1]!.replace(/ \d\d:\d\d$/, '')}</span>{' '}<span data-when-time>{dd[1]!.match(/ (\d\d:\d\d)$/)?.[1]}</span></> : dd[1]} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span>{rest.map((x) => <span class="trk" data-trk={x.i}>{x.text}</span>)}</> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>;
     })}
     {!closed && <li class="irow" data-open><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li>}
   </ul>
@@ -27,6 +27,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   .fit { margin-top: 16px; }
   .fit-badge { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; font-weight: 700; }
   .fit-badge.unk { padding: 0; border-radius: 0; background: none; color: var(--muted); font-size: 14px; font-weight: 500; }   /* 16회차 r1: 「원문에서 한 번 더 확인해 주세요」는 누르는 알약이 아니라 보조 글자 줄 */
+  .dn { white-space: nowrap; }   /* 「D-」와 「69」가 두 줄로 갈라지지 않게 */
   .dn.soon { color: var(--no); }   /* 마감 행 D-n — 목록 알약과 같은 경계(0 이하 빨강·3 이하 주황), 글자색만 */
   .dn.warn { color: var(--warn); }
   .fit-ask { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-text); font-weight: 600; text-decoration: none; }   /* 답이 없을 때 판정 자리 = 질문으로 가는 텍스트 버튼 */
@@ -42,6 +43,8 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   .il { flex: none; width: 56px; font-size: 15px; line-height: 24px; color: var(--muted); }
   .iv { flex: 1; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 28px; font-weight: 600; }
   [data-when-time] { white-space: nowrap; }
+  .trk { display: block; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--sub); }   /* 다음 부문 마감 — 누르지 않아도 첫 줄 바로 밑에(§71) */
+  .trk[hidden] { display: none; }
   .iv:has(> .iv-jump, > .iv-src) { padding: 0; }
   .iv-tag { color: inherit; text-decoration: none; }
   .iv-tag:active, .iv-jump:active, .iv-src:active { opacity: .6; }

@@ -222,6 +222,7 @@ import TeamShared from './TeamShared.astro';
 <script>
   import { seenRequests, markRequestsSeen, createTeamClient, type TeamClient } from '../application/teamClient.ts';
   import { requestStateOnCard, stateLabel } from '../domain/teamForm.ts';
+  import { copyFailLine } from '../application/toast.ts';
   import { teamCardText, pickListingSlug } from '../application/teamCard.ts';
   import { fullCatalog } from '../application/savedFlow.ts';
   import { mountTeamBoard, requestListingLink, needsNewRecruit, teamPathWithListing } from '../application/teamClient.ts';
@@ -384,9 +385,9 @@ import TeamShared from './TeamShared.astro';
     const me = await client.myProfile();
     if (!me.ok || !me.data) { toast(me.ok ? '먼저 프로필을 만들어 주세요' : me.message); return; }
     const slug = teamSlug ?? pickListingSlug(location.search, (() => { try { return localStorage.getItem('gk_team_g'); } catch { return null; } })(), (() => { try { return JSON.parse(localStorage.getItem('gk_usage') ?? '{}').framesOpened ?? []; } catch { return []; } })());
-    let listing: { name: string; url: string; deadline: string | null } | null = null;
+    let listing: { name: string; url: string; deadline: string | null; track?: string } | null = null;
     if (slug) {
-      try { const l = decodePool(await (await fetch('/start/pool.json')).json()).find((x) => x.slug === slug); if (l) listing = { name: l.name, url: l.url, deadline: l.deadline }; } catch { /* 공고를 못 불러와도 카드는 만든다 */ }
+      try { const l = decodePool(await (await fetch('/start/pool.json')).json()).find((x) => x.slug === slug); if (l) listing = { name: l.name, url: l.url, deadline: l.deadline, track: l.track }; } catch { /* 공고를 못 불러와도 카드는 만든다 */ }
     }
     cardText = teamCardText({ slug: listing ? slug : null, listing, recruit: { title: recruit?.title ?? '', ideaLine: recruit?.ideaLine || [...accepted.values()].find((x) => x.idea)?.idea || '' }, me: { nickname: me.data.nickname, fields: me.data.fields }, peers: [...accepted.values()].map(({ nickname, fields }) => ({ nickname, fields })), today: kstToday(), origin: location.origin });
     $('card-prev').textContent = cardText;
@@ -397,7 +398,7 @@ import TeamShared from './TeamShared.astro';
     try { await navigator.clipboard.writeText(cardText); toast('팀 카드를 복사했어요'); return; } catch { /* 아래 대체 */ }
     const ta = document.createElement('textarea'); ta.value = cardText; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.append(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove();
-    toast(ok ? '팀 카드를 복사했어요' : '복사하지 못했어요. 미리보기 글을 길게 눌러 복사해 주세요');
+    toast(ok ? '팀 카드를 복사했어요' : copyFailLine('미리보기 글을 길게 눌러 복사해 주세요'));
   }
   $('card-copy').addEventListener('click', copyCard);
   $('card-share').addEventListener('click', async () => {

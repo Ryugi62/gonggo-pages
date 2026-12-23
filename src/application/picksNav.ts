@@ -1,6 +1,7 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
 import { titleName, titleNameFull } from '@gonggokok/core';
 import { formatDate, dDayLabel, dDay } from '../domain/format.ts';
+import { dueText, trackPrefix, type DeadlineTrack } from '../domain/tracks.ts';
 
 /** ←/→/Home/End로 옮길 카드 번호. 끝에서 멈추고, 다른 키는 null(아무 일 없음). */
 export function stepPick(i: number, key: string, n: number): number | null {
@@ -56,15 +57,15 @@ export function conditionLine(c: { status: string; field: string; goals: readonl
 }
 
 /** 카드 아래 한 줄 — 마감일 · 주최. 마감이 없으면 주최만(배지 「상시」·맞는 이유가 이미 말한다 — 「상시」 세 번 0) */
-export function cardMeta(l: { deadline: string | null; organizer?: string | null }, today?: string): string {
-  return [l.deadline ? `${formatDate(l.deadline, today)} 마감` : null, l.organizer].filter(Boolean).join(' · ');
+export function cardMeta(l: { deadline: string | null; organizer?: string | null; tracks?: readonly DeadlineTrack[] }, today?: string): string {
+  return [l.deadline ? (l.tracks && today ? dueText(l, today) : `${formatDate(l.deadline, today)} 마감`) : null, l.organizer].filter(Boolean).join(' · ');
 }
 
 /** 준비 화면 머리의 「대회 정보 한 줄」(세 문 공통 결정 B) — D-day · 마감 · 자격 요약. 마감이 없으면 「상시 모집」. 누르면 상세 */
-export function prepInfoLine(l: { deadline: string | null; tags: readonly string[] }, today: string): string {
+export function prepInfoLine(l: { deadline: string | null; tags: readonly string[]; track?: string }, today: string): string {
   if (!l.deadline) return ['상시 모집', ...(l.tags.length ? [l.tags.join(' · ')] : [])].join(' · ');
   const n = dDayLabel(l.deadline, today);
-  return [n === '마감' ? null : n, `${formatDate(l.deadline, today)} 마감`, l.tags.length ? l.tags.join(' · ') : null].filter(Boolean).join(' · ');
+  return [n === '마감' ? null : n, `${trackPrefix(l)}${formatDate(l.deadline, today)} 마감`, l.tags.length ? l.tags.join(' · ') : null].filter(Boolean).join(' · ');
 }
 
 /** 정보 줄 D-n 색 — 찾기·맞는 대회 배지와 같은 규칙: 오늘 이하 빨강(soon) · 1~3일 주황(warn) · 그 밖은 색 없음 */

@@ -14,7 +14,8 @@ var set=function(e,a,v){if(v)e.setAttribute(a,v);else e.removeAttribute(a)},b=el
 if(c)c.textContent=ts[k][1];
 if(el.hasAttribute('data-row-deadline')){set(el,'data-row-deadline',ts[k][0]);set(el,'data-row-time',ts[k][1])}
 if(b){set(b,'data-deadline',ts[k][0]);set(b,'data-deadline-time',ts[k][1])}
-if(w)ts.forEach(function(x){if(x!==ts[k])w.textContent=w.textContent.replace(x[2],ts[k][2])})}catch(e){}});
+if(w)w.textContent=ts[k][2];
+el.querySelectorAll('[data-trk]').forEach(function(x){x.hidden=+x.getAttribute('data-trk')<=k})}catch(e){}});
 var closedNow=false;
 document.querySelectorAll('[data-deadline]').forEach(function(el){
 var n=diff(el.getAttribute('data-deadline'),el.getAttribute('data-deadline-time'));var lg=el.classList.contains('lg');

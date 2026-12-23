@@ -1,9 +1,16 @@
 // 자격 체커 화면 상태 — 계산·문안·단계 전이는 여기서 정한다(.astro 스크립트는 DOM 연결만, SPEC §18 AC-61·63).
 import type { Constraints } from './eligibility.ts';
 import { dDayLabel } from './format.ts';
+import { withTrack, type DeadlineTrack } from './tracks.ts';
 import { matchListing, type MatchVerdict, type Profile } from './match.ts';
 
-export type CheckerRow = { s: string; n: string; c: string; d: string | null; p: string | null; k: Constraints; t?: string };
+export type CheckerRow = { s: string; n: string; c: string; d: string | null; p: string | null; k: Constraints; t?: string; ts?: readonly DeadlineTrack[] };
+/** 부문마다 마감이 다른 줄은 지금 부문의 마감으로(§71) */
+export const rollChecker = (rows: CheckerRow[], today: string, hm: string): CheckerRow[] => rows.map((r) => {
+  if (!r.ts) return r;
+  const w = withTrack({ deadline: r.d, deadlineTime: r.t }, r.ts, today, hm);
+  return { ...r, d: w.deadline, t: w.deadlineTime ?? undefined };
+});
 
 /** SPEC §37 AC-159 — 오늘 이미 지난 행(날짜가 지났거나 오늘인데 시각이 지남): 건수·목록에서 같은 판정으로 뺀다 */
 export const isPastRow = (r: Pick<CheckerRow, 'd' | 't'>, today: string, hm: string): boolean => !!r.d && (r.d < today || (r.d === today && !!r.t && r.t <= hm));

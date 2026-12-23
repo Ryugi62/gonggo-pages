@@ -39,11 +39,19 @@
   .frame-bar .bar-acts { grid-template-columns: 1fr; width: 100%; }
   .frame-bar .bar-acts :is(.cta,.copy-md) { height: 52px; }
   main > #frame { padding-bottom: 32px; }
+  /* 보여 줄 대회가 없는 준비 화면(고른 대회 없음, 마감, 불러오기 실패) — 오른쪽 상자가 없으니 그림, 글, 버튼을 가운데 한 줄로 */
+  main.wrap:has(> #frame > .state:not([hidden])) { display: block; }
+  main.wrap:has(> #frame > .state:not([hidden])) > #frame { padding-bottom: 0; }
+  #frame > .state { padding-bottom: 0; }
+  #frame > .state > h2:last-child { margin-bottom: 0; }
+  body:has(main > #frame > .state:not([hidden])) .cta-bar { position: static; padding: 0; border: 0; background: none; }
+  main > #frame ~ .cta-bar > a.cta { width: 340px; max-width: 340px; height: 56px; margin: 40px auto 0; }
+  #frame > .state .btn { width: 340px; min-height: 56px; margin: 40px auto 0; }
   body:has(main > #frame) .foot { border-top: 1px solid var(--line); }
   .acts .cta-bar { position: static; padding: 0; border: 0; background: none; }
   .acts .cta-row .cta, .acts .save { height: 52px; }
   .acts .save { width: 52px; }
-  .acts .cta-below { margin: 8px 0 0; text-align: left; }
+  .acts .cta-below { margin: 8px 0 0; }
   .acts #acts-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
   .acts .rows { margin-top: 16px; border-top: 1px solid var(--line); }
   .acts .rows .row:last-child { min-height: 0; padding-bottom: 0; }

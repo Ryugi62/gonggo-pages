@@ -1,9 +1,10 @@
 // SPEC §52 빈칸 4 — 수락 뒤 「지금까지 정한 것 정리」. 문장은 core toTeamCard(연락처 없음), 여기는 어느 공고인지 고르기와 링크만.
 import { toTeamCard } from '@gonggokok/core';
+import { nameDue } from '../domain/tracks.ts';
 
 export interface TeamCardParams {
   slug: string | null;
-  listing: { name: string; url: string; deadline: string | null } | null;
+  listing: { name: string; url: string; deadline: string | null; track?: string } | null;
   recruit: { title: string; ideaLine: string };
   me: { nickname: string; fields: string[] };
   peers: { nickname: string; fields: string[] }[];
@@ -12,7 +13,7 @@ export interface TeamCardParams {
 }
 
 export function teamCardText(p: TeamCardParams): string {
-  const text = toTeamCard({
+  const card = toTeamCard({
     listingName: p.listing?.name ?? (p.recruit.title.trim() || '팀 모집'),
     listingUrl: p.listing?.url ?? p.origin,
     deadline: p.listing?.deadline ?? null,
@@ -21,6 +22,8 @@ export function teamCardText(p: TeamCardParams): string {
     ideaLine: p.recruit.ideaLine,
     roles: [p.me, ...p.peers],
   });
+  // 부문마다 마감이 다르면 어느 부문 마감인지(§71)
+  const text = nameDue(card, p.listing?.track);
   // 공고를 못 정했으면 「공고 원문」 줄은 뺀다 — 공고콕 홈을 원문처럼 가리키지 않게
   const lines = text.split('\n');
   if (!p.listing) return lines.filter((l) => !l.startsWith('공고 원문:')).join('\n');
