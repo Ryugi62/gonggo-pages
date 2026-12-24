@@ -4,7 +4,7 @@
 // 운영자 IP는 저장소에 두지 않는다 — privacy.local.json 의 "operatorIps"([{code,ip}])/"selfIps"(gitignore) 또는 환경 변수 GONGGO_SELF_IPS(쉼표, code=ip 또는 ip).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countBridgeIntents, bridgeFunnelLine, countPortfolioSteps } from '../src/application/visitCount.ts';
+import { countProVisits, countLandings, countSubSteps, countAppCardClicks, countAppCardBySurface, countBridgeIntents, bridgeFunnelLine, countPortfolioSteps, countCalAdds } from '../src/application/visitCount.ts';
 import { parseOperatorRegistry } from '../src/domain/traffic.ts';
 import { verdict } from '../src/application/verdict.ts';
 import { dayRows, mergeLedger, parseLedger, renderLedger, withPosts } from '../src/application/visitLedger.ts';
@@ -60,6 +60,8 @@ console.log(`분리 제외(무료 착지): 운영자 ${land.excluded.operator}�
 console.log(`/pro 사람 방문 ${pro.view} (H1 ${pro.byArm.H1} · H2 ${pro.byArm.H2}) · 가격 클릭 ${pro.price} · 결제 요청 ${pro.request} · 날짜별: ${fmt(pro.byDay)} · 입구별(from): ${fmt(pro.byFrom)}`);
 const sub = countSubSteps(intent, opts);
 console.log(`메일 구독(SPEC §25) 폼 펼침 ${sub.click} · 저장 완료 ${sub.request} (기준 ${since}~, 운영자 IP·gk_test 제외)`);
+const calAdds = countCalAdds(intent, opts);
+console.log(`공유로 들어온 사람 ${land.bySource.share ?? 0} · 캘린더에 담기 누른 사람 ${calAdds.people}, 담은 공고 ${calAdds.adds} (SPEC §72, 기준 ${since}~, 운영자 IP·gk_test 제외)`);
 const bridge = countBridgeIntents(intent, opts);
 console.log(`문 클릭(SPEC §33·§58 /intent/app-card) ${countAppCardClicks(intent, opts)} · 면별: ${fmt(countAppCardBySurface(intent, opts) as Record<string, number>)} · 기기: mobile ${bridge.byDevice.mobile} · pc ${bridge.byDevice.pc} · 행동: cta_click ${bridge.byAction.cta_click} · qr_open ${bridge.byAction.qr_open} · 제외: 운영자 ${bridge.excluded.operator} · 시험 ${bridge.excluded.test} (기준 ${since}~, 운영자 IP·헤드리스·gk_test 제외, ping+비콘은 한 사람·하루 1)`);
 console.log(`${bridgeFunnelLine(land.bySource, bridge.byChannel)} (SPEC §61: 착지=사이트 전체 사람 착지, 노출=마감 카드 card_view, 클릭=cta_click+qr_open, 사람·하루 1)`);

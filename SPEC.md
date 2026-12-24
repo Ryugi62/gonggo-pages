@@ -1022,4 +1022,5 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-72-3: 첫 화면과 찾기에서 아무것도 안 고른 첫 모습이나 분류 알약만 고른 때는 3일 안(오늘·내일·모레) 마감을 한 줄로 접고 D-3부터 보인다. 건수는 접힌 것까지 센 전체다. 줄을 누르면 그것만 마감 차례로 보이고 위 칸에 알약이 켜진다. 상세에 갔다 돌아와도 그대로다.
 - AC-72-4: `/c/contest/{student,photo,video,design,idea}/`. 공모전만, 오디션 뺌. 확실히 같은 대회는 한 줄(주최 주소가 있고 내용이 많은 줄)이며 이 합치기는 이 쪽들과 `contest-*` 캘린더에만 쓴다. 3일 안 마감은 목록 끝 묶음으로 가고, 나머지가 5건보다 적으면 접지 않는다. 0건이면 쪽은 남기고 공모전 전체로 가는 줄만 둔다. 화면을 만든 뒤 날이 지나면 묶음과 건수를 여는 날로 다시 나눈다.
 - AC-72-5: 캘린더로 받기 쪽(분류, 대상, 분야 묶음 모두)에 적는 건수는 목록이 아니라 파일에 든 공고 수다. 며칠 안의 마감만 들어가는지와 더 먼 마감은 나중에 저절로 들어온다는 말을 같이 적는다(`feedLead`).
-- 검사: `tests/share1223.test.ts`, `tests/dist/bundleDist.test.ts`, `scripts/share-e2e.mjs`.
+- AC-72-6: `npm run visits`가 공유로 들어온 사람과 캘린더에 담기를 누른 사람, 담은 공고 수를 한 줄로 낸다. 우리 주소와 시험 표식은 뺀다.
+- 검사: `tests/share1223.test.ts`, `tests/calAdds1224.test.ts`, `tests/dist/bundleDist.test.ts`, `scripts/share-e2e.mjs`.
