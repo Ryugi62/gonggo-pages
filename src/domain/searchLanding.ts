@@ -59,7 +59,9 @@ export function searchTitle(l: PublicListing): string {
   const v = verb(l.category);
   const topic = titleTopic(l);
   const parts = ['자격', topic ?? (l.prize ? '상금' : null), '마감'].filter(Boolean);
-  return `${l.name} ${v.noun} ${parts.join('·')} — ${v.ask}`;
+  // 이름이 신청·참가로 끝나면 낱말을 또 붙이지 않는다(「1차 신청 신청 자격」 겹침, 12/24)
+  const noun = /(신청|참가)\s*$/.test(l.name) ? '' : ` ${v.noun}`;
+  return `${l.name}${noun} ${parts.join('·')} — ${v.ask}`;
 }
 
 const MAX_DESC = 158;

@@ -27,6 +27,14 @@ describe('AC-44 검색 제목 — 고객이 묻는 말', () => {
     expect(searchTitle(mk({ name: 'X 해커톤', category: '해커톤', aiUse: 'FORBIDDEN' }))).toBe('X 해커톤 참가 자격·AI 사용·마감 — 나도 참가할 수 있나요?');
     expect(searchTitle(mk({ name: 'Y 서포터즈', category: '대외활동', clauses: [team] }))).toBe('Y 서포터즈 참가 자격·팀 구성·마감 — 나도 참가할 수 있나요?');
   });
+  it('이름이 신청이나 참가로 끝나면 낱말을 다시 붙이지 않는다(신청 신청 금지, 12/24)', () => {
+    expect(searchTitle(mk({ name: '2027년 1학기 국가장학금 1차 신청', category: '장학' })))
+      .toBe('2027년 1학기 국가장학금 1차 신청 자격·마감 — 나도 받을 수 있나요?');
+    expect(searchTitle(mk({ name: '서울디자인재단 「2026 서울디자인런 포럼」 참가 신청', category: '지원사업' })))
+      .toBe('서울디자인재단 「2026 서울디자인런 포럼」 참가 신청 자격·마감 — 나도 받을 수 있나요?');
+    expect(searchTitle(mk({ name: 'Z 캠프 참가', category: '대외활동' }))).toBe('Z 캠프 참가 자격·마감 — 나도 참가할 수 있나요?');
+    expect(searchTitle(mk({ name: 'W 행사 참가 신청', category: '공모전' }))).not.toMatch(/신청 참가|참가 참가|신청 신청/);
+  });
 });
 
 describe('AC-45 검색 설명', () => {

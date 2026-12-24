@@ -13,6 +13,12 @@ export function detailUrl(site: string, slug: string): string {
   return `${site.replace(/\/$/, '')}/g/${slug}/?from=cal`;
 }
 
+/** 일정 이름의 부문 — 공고 이름과 가운데 점으로 갈라 이어 읽히지 않게, 부문이 이름 끝말과 같으면 또 붙이지 않는다(12/24 「1차 신청 신청자 서」) */
+const trackTail = (name: string, track?: string | null): string => {
+  if (!track) return '';
+  return name.trim().split(/\s+/).at(-1) === track.trim() ? '' : ` · ${track}`;
+};
+
 export function deadlineEvent(l: PublicListing, site: string, opts: { brief?: boolean } = {}): DeadlineEvent | null {
   if (!l.deadline) return null;
   const url = detailUrl(site, l.slug);
@@ -29,7 +35,7 @@ export function deadlineEvent(l: PublicListing, site: string, opts: { brief?: bo
   return {
     uid: `${l.slug}@gonggo`,
     date: l.deadline,
-    summary: `[마감] ${l.name}${l.track ? ` ${l.track}` : ''}${l.deadlineTime ? ' ' + l.deadlineTime : ''}`,
+    summary: `[마감] ${l.name}${trackTail(l.name, l.track)}${l.deadlineTime ? ' ' + l.deadlineTime : ''}`,
     description,
     url,
   };
