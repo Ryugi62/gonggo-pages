@@ -259,6 +259,26 @@ export function countSubSteps(text: string, o: CountOptions): SubVisits {
   return { click: seen.click.size, request: seen.request.size };
 }
 
+// 캘린더에 담기(SPEC §72) — 고르는 창의 두 줄 가운데 하나를 누를 때마다 한 줄. 같은 사람이 같은 날 같은 공고를 여러 번 눌러도 1.
+const CAL_ADD = /^(\S+) (.+?) "GET (\/intent\/cal\/add\/([^\s"?]+)[^\s"]*) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;
+export function countCalAdds(text: string, o: CountOptions): { people: number; adds: number } {
+  const ops = operatorsOf(o), rows: { key: string; slug: string }[] = [], tested = new Set<string>();
+  for (const line of text.split('\n')) {
+    const m = CAL_ADD.exec(line.trim());
+    if (!m) continue;
+    const [, t, xff, path, slug, status, ref, ua] = m as unknown as string[];
+    const at = new Date(t!);
+    if (Number.isNaN(at.getTime())) continue;
+    const day = kstDay(at), ip = firstIp(xff!);
+    if (status !== '204' || day < o.since || matchOperatorCode(ip, ops) !== null || !isHumanUserAgent(ua!)) continue;
+    const key = `${ip}|${ua}|${day}`;
+    if (hasTestMark({ uri: path!, referer: ref! })) tested.add(key);
+    rows.push({ key, slug: slug! });
+  }
+  const real = rows.filter((r) => !tested.has(r.key));
+  return { people: new Set(real.map((r) => r.key)).size, adds: new Set(real.map((r) => `${r.key}|${r.slug}`)).size };
+}
+
 // SPEC §29 AC-104·§33 AC-128·§57 — 문 클릭(/intent/app-card). <a ping>의 POST와 data-intent 비콘의 GET이 같은 클릭에서 둘 다 올 수 있어
 // (IP, UA, KST 날짜) 하나로 합친다 = 한 사람·하루 1. 운영자 IP·헤드리스·자동화 UA(isHumanUserAgent)·우리 시험 표식(Referer에 gk_test=1)은 뺀다.
 const APP_CARD = /^(\S+) (.+?) "(?:POST|GET) (\/intent\/app-card(?:\?[^"]*)?) HTTP\/[\d.]+" (\d{3}) "([^"]*)" "([^"]*)"$/;

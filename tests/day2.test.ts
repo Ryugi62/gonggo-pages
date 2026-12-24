@@ -127,10 +127,10 @@ describe('AC-140 gk_test 사람·날 전부 제외', () => {
 });
 
 describe('AC-140 엣지 로그 전부', () => {
-  it('회전·gz 파일을 모두 고르고 gz는 zcat, 다른 이름은 거절', () => {
+  it('회전·gz 파일을 모두 고르고 gz는 gzip -dc(상자 밖 기록 폴더), 다른 이름은 거절', () => {
     expect(['gonggo-access.log', 'gonggo-access-2026-11-20.log', 'gonggo-access.log.1.gz', 'gonggo-access-2026-11-19.log.gz', 'x.log', '../etc/passwd'].filter(isEdgeLog)).toEqual(['gonggo-access.log', 'gonggo-access-2026-11-20.log', 'gonggo-access.log.1.gz', 'gonggo-access-2026-11-19.log.gz']);
-    expect(edgeReadCommand('gonggo-access.log')).toBe('cat /data/logs/gonggo-access.log');
-    expect(edgeReadCommand('gonggo-access-2026-11-19.log.gz')).toBe('zcat /data/logs/gonggo-access-2026-11-19.log.gz');
+    expect(edgeReadCommand('gonggo-access.log')).toBe("cat '/var/lib/docker/volumes/edge_caddy-data/_data/logs/gonggo-access.log'");
+    expect(edgeReadCommand('gonggo-access-2026-11-19.log.gz')).toBe("gzip -dc '/var/lib/docker/volumes/edge_caddy-data/_data/logs/gonggo-access-2026-11-19.log.gz'");
     expect(() => edgeReadCommand('a; rm -rf /')).toThrow();
   });
 });
