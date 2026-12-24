@@ -1,5 +1,6 @@
 // 날짜별 사람 방문 장부 — 순수. 접속 기록은 언젠가 지워지므로 하루 숫자를 따로 남긴다. 주소(IP)는 적지 않는다.
 import { countLandings, kstDay, type CountOptions } from './visitCount.ts';
+import type { EdgeSpan } from './edgeLogs.ts';
 
 export interface DayRow {
   day: string;
@@ -13,24 +14,28 @@ export interface DayRow {
 }
 
 const HEAD = '날짜,사람,페이지뷰,유입원별,글마다(utm_campaign),기록 범위,잰 때';
-const SLACK = 30 * 60; // 자정 앞뒤 30분 안에 줄이 있으면 그날 끝까지 기록이 있는 것으로 본다
+/** 우리 블로그에 올린 글의 utm_campaign과 올린 날(KST). 들어온 사람이 없어도 0으로 적는다. 새 글을 올리면 여기에 한 줄 더한다. */
+const POSTS: Record<string, string> = { blog_kpr24: '2026-12-23', blog_open27: '2026-12-23', blog_lotte27: '2026-12-23' };
+/** 그날까지 올라간 글을 0으로 깔고 센 숫자를 얹는다 */
+export const withPosts = (counted: Record<string, number>, day: string): Record<string, number> => ({
+  ...Object.fromEntries(Object.entries(POSTS).filter(([, from]) => from <= day).map(([k]) => [k, 0])),
+  ...counted,
+});
 
-export function dayRows(text: string, o: CountOptions, measuredAt: string): DayRow[] {
-  let first = Infinity;
-  let last = -Infinity;
-  const seen = new Set<string>();
-  for (const m of text.matchAll(/"ts":(\d+(?:\.\d+)?)/g)) {
-    const ts = Number(m[1]);
-    first = Math.min(first, ts);
-    last = Math.max(last, ts);
-    seen.add(kstDay(new Date(ts * 1000)));
-  }
+/** span = 거르기 전 기록 파일의 첫·끝 시각. 0시 전부터 다음 날 0시 뒤까지 이어질 때만 온종일이다. */
+export function dayRows(text: string, o: CountOptions, measuredAt: string, span: EdgeSpan): DayRow[] {
   const { days } = countLandings(text, o);
-  return [...seen].filter((d) => d >= o.since).sort().map((day) => {
+  const rows: DayRow[] = [];
+  const end = kstDay(new Date(span.last * 1000));
+  const begin = kstDay(new Date(span.first * 1000));
+  for (let day = begin > o.since ? begin : o.since; day <= end;) {
     const start = Date.parse(`${day}T00:00:00+09:00`) / 1000;
-    const full = first <= start + SLACK && last >= start + 86400 - SLACK;
-    return { day, ...(days[day] ?? { visitors: 0, pageviews: 0, bySource: {}, byCampaign: {} }), scope: full ? '온종일' : '일부', measuredAt };
-  });
+    const next = start + 86400;
+    const d = days[day] ?? { visitors: 0, pageviews: 0, bySource: {}, byCampaign: {} };
+    rows.push({ day, ...d, byCampaign: withPosts(d.byCampaign, day), scope: span.first <= start && span.last >= next ? '온종일' : '일부', measuredAt });
+    day = kstDay(new Date(next * 1000));
+  }
+  return rows;
 }
 
 /** 온종일 잰 줄은 일부만 남은 기록으로 덮지 않는다. 둘 다 일부면 사람이 많은 쪽을 남긴다. */

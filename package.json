@@ -17,7 +17,8 @@
     "visits": "node scripts/visits.ts",
     "visits:daily": "node scripts/visits.ts --since $(date -v-3d +%F) --ledger \"$HOME/jarvis/projects/공고콕-앱인토스-2026/웹방문-날짜별.csv\"",
     "indexnow": "node scripts/indexnow.ts",
-    "release:aws": "npm run export && npm test && npm run deploy:aws && npm run indexnow"
+    "release:aws": "npm run export && npm test && npm run deploy:aws && npm run indexnow",
+    "visits:who": "ssh ${DEPLOY_HOST:-daboyeong} \"sudo -n python3 - $(node -e \"const d=require('./privacy.local.json');console.log([...(d.operatorIps||[]).map(x=>x.ip),...(d.selfIps||[]).map(x=>x.ip||x)].join(' '))\")\" < scripts/edge-who.py"
   },
   "license": "UNLICENSED",
   "type": "module",
