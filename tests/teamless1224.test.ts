@@ -23,6 +23,18 @@ describe('AC-75-1 종류 가르기', () => {
     expect(kind('2027 BATCH 공개 오디션 예비 창업자 모집', '공모전')).toBeNull();
     expect(kind('2026 KMOONFND 오디션', '공모전', '개인 또는 팀 지원 가능')).toBeNull();
   });
+  it('오디션: 단체, 듀엣, 밴드도 받으면 두고, 그룹을 뽑거나 듀엣이 안 되면 뺀다', () => {
+    for (const t of ['단체 오디션: 보컬, 랩, 밴드, 댄스 크루 / 동아리 등의 대표자가 지원', '## 모집부문\n솔로, 듀엣, 그룹 (보컬, 싱어송라이터)', '오디션 통과뒤 공연은, 솔로는 대체로 수요일, 밴드는 목요일에 공연하게 됩니다.']) expect(kind('어떤 오디션', '공모전', t), t).toBeNull();
+    for (const t of ['걸그룹 (Girl Group)', '팀이나 듀엣 지원 불가 (개인별 참여)', '타악기: 팀파니, 하프']) expect(kind('어떤 오디션', '공모전', t), t).toBe('audition');
+  });
+  it('서류 지원금: 공모전이나 대외활동으로 들어온 것도 이름이 분명하면', () => {
+    for (const n of ['2026년 건설노동자 새가족(출산) 축하지원금', '결혼·출산가정 대출이자 지원', '청년층 학자금 대출자 상환부담 완화']) expect(kind(n, '대외활동'), n).toBe('paper');
+    for (const n of ['근로·자녀장려금 숏폼 영상 공모전', '학자금 대출 수기 공모전', '청년 창업부트캠프 2기 · 지원금 100만원']) expect(kind(n, '공모전'), n).toBeNull();
+  });
+  it('개인만: 해외 대회가 적는 꼴', () => {
+    for (const t of ['Participation: Individual (Solo)', 'The players must be solo', 'Team Size : Individual Participation', 'Team Size: individual (one Participant per Registration)', 'Team Size: Individual (1 vs 1)', 'Team Size: Solo', 'Team Size: 1\nSo, Gear Up', 'Team Size :1', 'Team Size: Single-person participation', 'This is a solo event, open to students', 'This is a solo-only hackathon.', 'It’s an individual competition featuring 45 questions', 'This will be an offline event (Solo Participation).', 'the flagship solo product-building challenge by EduLinkUp', 'Participation Format: Individual participation (solo entry).', 'All participants will compete individually on the Codeforces platform.']) expect(kind('Some Contest', '해커톤', t), t).toBe('solo');
+    for (const t of ['Team Size: Individual or teams of up to 2 members', 'Team Size: individual participation or teams of up to 2 members', 'Team size: 1 member. Inter-college teams are permitted', 'Team size: 1–4 members', 'Team size: 1 to 4 members. Solo participation allowed', 'Team Size:1 - 4 members', 'Participants will compete individually or in teams', 'Solo participation is allowed', 'Contestants can work solo or in teams', 'no solo entries', 'Individual participation', 'Solo participation — no teammate required']) expect(kind('Some Contest', '해커톤', t), t).toBeNull();
+  });
   it('개인만: 원문에 적혀 있을 때', () => {
     for (const t of ['개인 지원만 가능하며, 팀 단위 지원은 불가', '팀 단위 지원 불가', '개인 참가만 가능 (단체 신청 불가)', '공동 창작 작품은 받지 않습니다', '단독 집필: 공동창작 불가', 'Individual participation only.', 'Participation is individual; team entries are not permitted', 'Individual participation (no teams)', 'Participation: Individual only', 'Individual (Solo Participation only)']) expect(kind('어떤 공모전', '공모전', t), t).toBe('solo');
   });
