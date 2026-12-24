@@ -13,7 +13,8 @@ const KEYED = ['data/kit.json', 'data/prep.json', 'data/criteria-verified.json']
 
 /** 모음 사이트끼리 자격이 어긋날 때 주최 원문에 맞는 쪽을 남긴다 — 까닭과 함께 하나씩 적는다 */
 const RIGHT = ['uniqlo-global-management-program-2027-1da7edee', // 다른 쪽은 3·4학년만이라 적음. 주최 공고에는 학년 제한이 없다(12/23)
-  '2027-2-superb-ai-x-bdai-vision-ai-8ee123c3']; // 다른 쪽(씽굿 113007)은 원문이 지워진 글이다(12/24). 준비 자료는 이쪽으로 옮기고 출처를 링커리어로
+  '2027-2-superb-ai-x-bdai-vision-ai-8ee123c3', // 다른 쪽(씽굿 113007)은 원문이 지워진 글이다(12/24). 준비 자료는 이쪽으로 옮기고 출처를 링커리어로
+  'kpr-24-kpr-pr-e4e05e1e', '2027-44daca5c', '2027-7ab3dad6']; // 블로그 글이 가리키는 쪽(12/24)
 
 /** 주최 원문과 어긋나 옮기지 않는 줄 */
 const WRONG = ['대학생_ 3, 4학년 재학생 및 휴학생']; // 유니클로 — 위와 같은 까닭
