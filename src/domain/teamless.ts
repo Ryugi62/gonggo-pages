@@ -36,9 +36,12 @@ const TEAM_OK = new RegExp([
   'teams?\\s+of\\s+(?:up\\s+to\\s+)?\\d', '\\d\\s*(?:-|–|to)\\s*\\d+\\s*members', 'individual(?:ly)?\\s+or\\s+(?:in\\s+|as\\s+)?(?:a\\s+)?teams?', 'team participation (?:is |are )?allowed', 'team size:?\\s*(?:[2-9]|1\\s*(?:-|–|to))',
 ].join('|'), 'i');
 
+/** 팀으로 내는 장학(팀별 계획서 등) — 부서 이름(인재양성팀)은 낱말 앞이 한글이라 안 걸린다(12/25 재능봉사 캠프) */
+const TEAM_SCHOLAR = /(?<![가-힣])팀별|한\s*팀을\s*이루|(?<![가-힣])팀\s*단위로|(?<![가-힣])팀을\s*(?:구성|꾸려)/;
+
 /** text = 화면에 싣는 원문(공고 내용·자격·규정). official = 원문에 평가항목이 있음, notWriting = core notWritingSupport */
 export function teamlessKind(l: Pick<PublicListing, 'name' | 'category'>, a: { text: string; official: boolean; notWriting: boolean }): Teamless | null {
-  if (l.category === '장학') return 'scholarship';
+  if (l.category === '장학') return TEAM_SCHOLAR.test(a.text) ? null : 'scholarship';
   if (a.notWriting) return 'paper';
   if ((l.category === '지원사업' ? PAPER_NAME : PAPER_ANY).test(l.name) && !a.official && !JUDGED.test(a.text)) return 'paper';
   if (isAudition(l) && (l.category === '공모전' || l.category === '대외활동') && !/창업/.test(l.name) && !TEAM_OK.test(a.text) && !GROUP_AUDITION.test(a.text)) return 'audition';
