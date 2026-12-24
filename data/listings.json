@@ -119618,33 +119618,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-5426f072",
-   "name": "2027 협성장학생 선발",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-04",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112523",
-   "organizer": "(재)협성문화재단",
-   "prize": null,
-   "eligibilityQuote": "1) 부산·울산·경남지역 고교 출신 대학생 전형 (20~30명) : 부산·울산·경남지역에 소재한 고등학교 출신으로, 국내 4년제 이상 대학교의 신입생 또는 2027년 기준 2~3학년 재학생 2) 건설노동자 자녀 전형 (20명 내외) : 건설근로자 공제회 기준 총 적립일수 600일 이상, 2026년도 근로내역이 100일 이상 적립된 피공제자의 자녀로, 국내 4년제 이상 대학교의 신입생 또는 2027년 기준 2~3학년 재학생",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-dmea-2027-2f35758c",
    "name": "2027년 독일 디지털헬스케어 전시회(DMEA 2027) 수출컨소시엄 한국관 참가기업 모집 연장 공고",
    "category": "지원사업",
@@ -120001,24 +119974,27 @@
   },
   {
    "slug": "2027-8f5979c6",
-   "name": "협성문화재단 2027 협성장학생 선발",
+   "name": "2027 협성장학생 선발",
    "category": "장학",
    "kind": "장학",
    "deadline": "2027-01-04",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113165",
-   "organizer": null,
+   "organizer": "협성문화재단",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "1) 부산·울산·경남지역 고교 출신 대학생 전형 (20~30명) : 부산·울산·경남지역에 소재한 고등학교 출신으로, 국내 4년제 이상 대학교의 신입생 또는 2027년 기준 2~3학년 재학생 2) 건설노동자 자녀 전형 (20명 내외) : 건설근로자 공제회 기준 총 적립일수 600일 이상, 2026년도 근로내역이 100일 이상 적립된 피공제자의 자녀로, 국내 4년제 이상 대학교의 신입생 또는 2027년 기준 2~3학년 재학생",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -149911,7 +149887,7 @@
   },
   {
    "slug": "2027-602-dc2ade34",
-   "name": "2027 아트602 전시 지원 공모",
+   "name": "2027 아트602(ART602) 전시 지원 공모",
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-12-31",
@@ -149929,34 +149905,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-art602-c5193689",
-   "name": "2027 ART602 전시 지원 공모",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&str_no=202610130044",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "응모자격 고등학생, 대학생, 대학원생, 일반인 작품형식",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
