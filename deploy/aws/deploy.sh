@@ -68,3 +68,6 @@ else
   PASSED="ux-passed-$(TZ=Asia/Seoul date +%Y%m%d-%H%M)"
   git tag "$PASSED" && git push -q origin "refs/tags/$PASSED" && echo "화면 통과 표시 $PASSED"
 fi
+
+# 새로 생기거나 바뀐 주소만 검색엔진에 알린다(SPEC §76). 알림이 안 돼도 배포는 끝난 것이다
+node scripts/indexnow.ts || echo "⚠ 색인 알림 실패 — npm run indexnow 로 다시"
