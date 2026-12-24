@@ -1,6 +1,6 @@
 // SPEC §72 완성본 — 분야 묶음 다섯 쪽, 캘린더, 공유 단추
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, globSync } from 'node:fs';
 import { BUNDLES } from '../../src/domain/bundle.ts';
 const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
 describe('§72 분야 묶음', () => {
@@ -22,6 +22,19 @@ describe('§72 분야 묶음', () => {
       if (has) expect(page(`/c/contest/${b.slug}/cal/`)).toContain(`/intent/cal/sub/contest-${b.slug}`);
     }
     expect(readFileSync('dist/cal/student.ics', 'utf8').length).toBeGreaterThan(readFileSync('dist/cal/contest-student.ics', 'utf8').length);
+  });
+  it('캘린더로 받기 쪽마다 적힌 건수가 파일에 든 공고 수와 같다(AC-72-5)', () => {
+    const pages = globSync('dist/{c,t}/**/cal/index.html');
+    expect(pages.length).toBeGreaterThanOrEqual(15);
+    for (const p of pages) {
+      const h = readFileSync(p, 'utf8'), feed = h.match(/\/intent\/cal\/sub\/([\w-]+)/)![1];
+      const ics = readFileSync(`dist/cal/${feed}.ics`, 'utf8').replace(/\r\n /g, '');
+      const inFile = new Set([...ics.matchAll(/^URL:.*\/g\/([^/]+)\//gm)].map((m) => m[1])).size;
+      const said = h.match(/<p class="sub">(\d+)일 안에 마감하는 공고 ([\d,]+)건이 캘린더 일정으로 들어와요/);
+      expect(said, p).not.toBeNull();
+      expect(Number(said![2]!.replace(/,/g, '')), p).toBe(inFile);
+      expect(h, p).toContain(`${said![1]}일 안에 마감하는`); expect(h, p).not.toMatch(/접수 중인 [^<"]*건의 마감/);
+    }
   });
   it('사이트맵과 공모전 목록에서 이어진다', () => {
     const map = readFileSync('dist/sitemap.xml', 'utf8'), all = page('/c/contest/');

@@ -64,6 +64,7 @@ const bodies = shownBodies();
 export const bundles = BUNDLES.map((b) => ({ b, items: bundleItems(index.sorted, b, (l) => (bodies.get(l.url)?.lines.join('').length ?? 0) + [l.organizer, l.prize, l.eligibilityQuote, l.deadlineTime].filter(Boolean).length) }));
 export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, ''), extra: bundles.map(({ b, items }) => ({ slug: bundleFeed(b.slug), name: `공고콕 — ${b.name} 공모전 마감`, items })) });
 export const feedUrl = (slug: string) => `${FEED_ORIGIN.replace(/\/$/, '')}/cal/${slug}.ics`;
+export const feedOf = (slug: string) => calendarFeeds.find((f) => f.slug === slug)!;
 export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === slug);
 export const bodyUrls: ReadonlySet<string> = new Set([...bodies.values()].filter((b) => b.lines.length).map((b) => b.url));
 export function sitePaths(): string[] {

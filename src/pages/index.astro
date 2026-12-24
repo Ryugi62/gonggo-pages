@@ -56,7 +56,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   import { kstNow, withTrack, type Tracked } from '../application/startFlow.ts';
   import { openRowsNow, whenText } from '../application/findFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
-  import { dDayLabel } from '../domain/format.ts';
+  import { dDayLabel, keepDate } from '../domain/format.ts';
   const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
   teamActivity(document.querySelector<HTMLElement>('.home-quick')!, BASE, '/team/#reqs');
   draftLibrary(document.querySelector<HTMLElement>('.home-quick')!,draftKey(''),draftHref,async()=>{
@@ -90,7 +90,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       const rt = document.createElement('span'); rt.className = 'rt';
       const b = document.createElement('b'); b.textContent = it.row.name;
       const kind = it.kind === 'idea' ? HOME_SHELF_COPY.ideaSub : it.kind === 'draft' ? HOME_SHELF_COPY.draftSub : it.kind === 'frame' ? HOME_SHELF_COPY.frameSub : HOME_SHELF_COPY.savedSub;
-      const m = document.createElement('span'); m.textContent = [it.kind === 'saved' ? savedProgressText(read,it.row.slug,kind) : kind, whenText(it.row, today, now.hm)].join(' · ');
+      const m = document.createElement('span'); m.textContent = keepDate([it.kind === 'saved' ? savedProgressText(read,it.row.slug,kind) : kind, whenText(it.row, today, now.hm)].join(' · '));
       rt.append(b, m); a.append(bd, rt); li.append(a); return li;
     }));
     const aliveSaved = got.filter((x) => input.savedSlugs.includes(x.slug)).length;

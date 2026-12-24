@@ -71,7 +71,7 @@ import BackLine from './BackLine.astro';
   import { decodePool, kstToday, kstNow } from '../application/startFlow.ts';
   import { openRowsNow, whenText } from '../application/findFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
-  import { dDayLabel } from '../domain/format.ts';
+  import { dDayLabel, keepDate } from '../domain/format.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const tracker=progressList($<HTMLUListElement>('saved-list'),{
@@ -113,7 +113,7 @@ import BackLine from './BackLine.astro';
         bd.textContent = label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
         const rt = document.createElement('span'); rt.className = 'rt';
         const b = document.createElement('b'); b.textContent = l.name;
-        const m = document.createElement('span'); m.textContent = [l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · ');
+        const m = document.createElement('span'); m.textContent = keepDate([l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · '));
         rt.append(b, m); a.append(bd, rt); li.append(a); return li;
       }));
       tracker.attach(rows);

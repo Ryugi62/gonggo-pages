@@ -2,7 +2,7 @@
 import { trackPrefix } from '../../domain/tracks.ts';
 import Layout from '../../layouts/Layout.astro';
 import { aiOk, generatedAt, datedPaths, today } from '../../adapters/site/data.ts';
-import { formatDate, dDayLabel } from '../../domain/format.ts';
+import { formatDate, dDayLabel, keepDate } from '../../domain/format.ts';
 import { SITE_NAME, IS_AWS } from '../../infrastructure/config.ts';
 export function getStaticPaths() {
   return datedPaths.map((date) => ({ params: { date } }));
@@ -24,7 +24,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'ItemList', numberO
     {aiOk.map((x) => (
       <li style="margin:16px 0">
         <b><a href={`/g/${x.listing.slug}/`}>{x.listing.name}</a></b><br />
-        <span class="sub">{trackPrefix(x.listing)}{formatDate(x.listing.deadline!)} 마감 ({dDayLabel(x.listing.deadline, today)}) · {x.listing.category}</span><br />
+        <span class="sub">{trackPrefix(x.listing)}{keepDate(formatDate(x.listing.deadline!))} 마감 ({dDayLabel(x.listing.deadline, today)}) · {x.listing.category}</span><br />
         <q>{x.quote}</q><br />
         <a href={x.listing.url} rel="noopener nofollow" target="_blank">원문 공고 보기</a>
       </li>

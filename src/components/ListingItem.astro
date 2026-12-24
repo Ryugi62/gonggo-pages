@@ -1,6 +1,6 @@
 ---
 import type { PublicListing } from '../domain/listing.ts';
-import { dDayLabel, formatDate } from '../domain/format.ts';
+import { dDayLabel, formatDate, keepDate } from '../domain/format.ts';
 import { deadlineTimeOf } from '../domain/freshness.ts';
 import { generatedAt } from '../adapters/site/data.ts';
 interface Props { l: PublicListing }
@@ -10,6 +10,6 @@ const meta = [l.category, l.deadline ? `${formatDate(l.deadline, generatedAt)} �
 <li>
   <a class="item" href={`/g/${l.slug}/`}>
     {l.deadline ? <span class="dd" data-deadline={l.deadline} data-deadline-time={deadlineTimeOf(l.deadlineTime) ?? undefined}>{dDayLabel(l.deadline, generatedAt)}</span> : <span class="dd">상시</span>}
-    <span><span class="t">{l.name}</span><span class="m">{meta}</span></span>
+    <span><span class="t">{l.name}</span><span class="m">{keepDate(meta)}</span></span>
   </a>
 </li>

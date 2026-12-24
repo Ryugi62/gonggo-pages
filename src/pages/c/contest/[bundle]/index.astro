@@ -9,6 +9,7 @@ import { foldRows } from '../../../../application/soonFold.ts';
 import { BUNDLE_FOLD_MIN } from '../../../../application/bundleScreen.ts';
 import { dueText, trackData } from '../../../../domain/tracks.ts';
 import { badgeState, deadlineTimeOf } from '../../../../domain/freshness.ts';
+import { keepDate } from '../../../../domain/format.ts';
 import { displayTitle } from '../../../../domain/displayText.ts';
 import { cleanTitle } from '../../../../application/findFlow.ts';
 import type { PublicListing } from '../../../../domain/listing.ts';
@@ -28,7 +29,7 @@ const jsonLd = [
 ];
 const rowOf = (l: PublicListing) => {
   const s = l.deadline ? badgeState(l.deadline, today, false, l.deadlineTime, nowHM) : null;
-  return { l, label: s ? (s.label === 'D-day' ? '오늘 마감' : s.label) : '상시', tone: s ? ({ closed: 'closed', urgent: 'soon', warn: 'warn', normal: '' } as const)[s.tone] : '', due: dueText(l, today, nowHM), time: deadlineTimeOf(l.deadlineTime) ?? undefined };
+  return { l, label: s ? (s.label === 'D-day' ? '오늘 마감' : s.label) : '상시', tone: s ? ({ closed: 'closed', urgent: 'soon', warn: 'warn', normal: '' } as const)[s.tone] : '', due: keepDate(dueText(l, today, nowHM)), time: deadlineTimeOf(l.deadlineTime) ?? undefined };
 };
 const CAL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>';
 const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', rows: soon.map(rowOf) }];
@@ -44,7 +45,7 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
     <SoonRow id="b-soon-row" n={soon.length} href="#soon" hidden={!soon.length} />
     {lists.map(({ id, rows }) => {
       const ul = <ul class="b-rows" id={id}>{rows.map(({ l, label, tone, due, time }) => (
-        <li data-slug={l.slug} data-name={l.name} data-group={id} data-tracks={trackData(l, today, false)} data-row-deadline={l.deadline ?? '9999-12-31'} data-row-time={time}>
+        <li data-slug={l.slug} data-name={l.name} data-group={id} data-tracks={keepDate(trackData(l, today, false) ?? '') || undefined} data-row-deadline={l.deadline ?? '9999-12-31'} data-row-time={time}>
           <a class="row" href={`/g/${l.slug}/`}><span class={`bd ${tone}`.trim()} data-deadline={l.deadline ?? undefined} data-deadline-time={time}>{label}</span><span class="rt"><b>{displayTitle(cleanTitle(l.name))}</b><span>{l.tracks ? <><span data-when>{due.replace(/ 마감$/, '')}</span> 마감</> : due}</span>{l.organizer && <span class="org">{l.organizer}</span>}</span></a>
         </li>))}</ul>;
       return id === 'b-rest' ? ul : <section id="soon" hidden={!soon.length} aria-labelledby="soon-h"><h2 id="soon-h">3일 안에 마감해요</h2>{ul}</section>;

@@ -161,7 +161,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { compareLine } from '../application/homeShelf.ts';
   import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
-  import { dDayLabel } from '../domain/format.ts';
+  import { dDayLabel, keepDate } from '../domain/format.ts';
 
   import { foldRows, canFold, isSoon, soonLine } from '../application/soonFold.ts';
 
@@ -330,7 +330,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
     const rt = document.createElement('span'); rt.className = 'rt';
     const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
     const m = document.createElement('span');
-    m.textContent = [l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · ');
+    m.textContent = keepDate([l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · '));
     if (cond && 'constraints' in l && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; m.append(f); }   // 같은 줄 끝에 붙여 행 높이가 안 바뀐다
     if(l.aiUse==='FORBIDDEN' || l.aiUse==='ALLOWED'){
       const ai=document.createElement('span');

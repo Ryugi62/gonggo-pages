@@ -35,6 +35,11 @@ export function feedBytes(name: string, items: PublicListing[], site: string, st
   return utf8Bytes(serializeCalendar({ name, events: items.flatMap((l) => deadlineEvents(l, site, stamp, { brief: true })), stamp }));
 }
 
+/** 캘린더로 받기 쪽의 건수 글 — 목록이 아니라 파일에 든 공고 수를 적는다(SPEC §72 AC-72-5) */
+export const feedCountLine = (f: Pick<CalendarFeed, 'items' | 'windowDays'>): string => `${f.windowDays}일 안에 마감하는 공고 ${f.items.length.toLocaleString('ko-KR')}건`;
+export const feedLead = (f: Pick<CalendarFeed, 'items' | 'windowDays'>): string =>
+  `${feedCountLine(f)}이 캘린더 일정으로 들어와요. 더 먼 마감은 ${f.windowDays}일 안으로 오면 저절로 들어와요. 새로 정리한 공고도 같은 주소로 반영되고, 일정마다 자격 정리 링크가 붙어요.`;
+
 export interface FeedOptions {
   /** 상세 주소의 호스트. 주면 전체 피드를 실제로 재서 상한을 넘으면 창을 줄인다. */
   site?: string;

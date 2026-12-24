@@ -18,7 +18,7 @@ describe('부문별 마감 완성본', () => {
     const pool = JSON.parse(readFileSync('dist/start/pool.json', 'utf8')) as unknown[][];
     for (const l of rows) {
       const ts = tracks.get(l.url)!, now = currentTrack(ts, T, HM);
-      const html = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8');
+      const html = readFileSync(`dist/g/${l.slug}/index.html`, 'utf8').replace(/\u2060/g, '').replace(/\u00a0/g, ' ');   // 날짜 묶는 글자(AC-71-7)는 빼고 견준다
       expect(html, l.slug).toContain(`${now.label} ${formatDate(now.deadline, T)}`);
       const ics = readFileSync(`dist/cal/g/${l.slug}.ics`, 'utf8');
       expect(ics.match(/DTSTART;VALUE=DATE:(\d+)/g), l.slug).toEqual(tracksLeft(ts, T).map((t) => `DTSTART;VALUE=DATE:${t.deadline.replace(/-/g, '')}`));
