@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { countLandings } from '../src/application/visitCount.ts';
 import { edgeFilesSince, edgeReadAllCommand } from '../src/application/edgeLogs.ts';
 import { dayRows, mergeLedger, parseLedger, renderLedger } from '../src/application/visitLedger.ts';
@@ -62,5 +65,28 @@ describe('접속 기록 보관', () => {
     const n = ['gonggo-access.log', 'gonggo-access-keep.log', 'gonggo-access-keep-2026-12-20T01-00-00.000-size.log.gz', 'gonggo-access-keep-2026-12-22T16-00-00.000-size.log.gz', 'seatdiff-access.log'];
     expect(edgeFilesSince(n, '2026-12-23')).toEqual([n[0], n[1], n[3]]);
     expect(() => edgeReadAllCommand(['a;rm.log'])).toThrow();
+  });
+
+  it('서버 상자 안이 아니라 바깥에서 읽고, 한 파일이라도 못 읽으면 멈춘다(12/24 압축 풀기 613개가 상자에 쌓여 조용히 적게 셈)', () => {
+    const d = mkdtempSync(join(tmpdir(), 'edge-'));
+    try {
+      const line = edge('2026-12-23T10:00:00+09:00', '1.2.3.4', '/');
+      writeFileSync(join(d, 'gonggo-access-keep.log'), line + '\n');
+      execFileSync('bash', ['-c', `echo '${line}' | gzip > ${d}/gonggo-access-keep-2026-12-23T01-00-00.000-size.log.gz`]);
+      writeFileSync(join(d, 'gonggo-access-keep-2026-12-23T02-00-00.000-size.log.gz'), 'not gzip');
+      const good = ['gonggo-access-keep-2026-12-23T01-00-00.000-size.log.gz', 'gonggo-access-keep.log'];
+      const cmd = edgeReadAllCommand(good, d);
+      expect(cmd).not.toContain('docker exec');
+      expect(cmd).not.toContain('|| true');
+      const ok = spawnSync('bash', ['-c', cmd], { encoding: 'utf8' });
+      expect(ok.status).toBe(0);
+      expect(ok.stdout.trim().split('\n')).toHaveLength(2);
+      const none = spawnSync('bash', ['-c', edgeReadAllCommand(['gonggo-access-keep.log'], d).replace("'/'", "'/x'")], { encoding: 'utf8' });
+      expect(none.status).toBe(0);
+      const bad = spawnSync('bash', ['-c', edgeReadAllCommand([good[0], 'gonggo-access-keep-2026-12-23T02-00-00.000-size.log.gz', good[1]], d)], { encoding: 'utf8' });
+      expect(bad.status).not.toBe(0);
+      const gone = spawnSync('bash', ['-c', edgeReadAllCommand(['gonggo-access-keep-2026-12-01T00-00-00.000-size.log.gz'], d)], { encoding: 'utf8' });
+      expect(gone.status).not.toBe(0);
+    } finally { rmSync(d, { recursive: true, force: true }); }
   });
 });

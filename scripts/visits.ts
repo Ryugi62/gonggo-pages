@@ -8,7 +8,7 @@ import { countProVisits, countLandings, countSubSteps, countAppCardClicks, count
 import { parseOperatorRegistry } from '../src/domain/traffic.ts';
 import { verdict } from '../src/application/verdict.ts';
 import { dayRows, mergeLedger, parseLedger, renderLedger } from '../src/application/visitLedger.ts';
-import { edgeFilesSince, edgeReadAllCommand } from '../src/application/edgeLogs.ts';
+import { edgeFilesSince, edgeListCommand, edgeReadAllCommand } from '../src/application/edgeLogs.ts';
 import { CANONICAL_ORIGIN } from '../src/infrastructure/config.ts';
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -36,12 +36,12 @@ const read = (file: string | undefined, remote: string) =>
   file ? readFileSync(file, 'utf8') : execFileSync('ssh', [host, remote], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
 
 const intent = read(arg('--intent'), 'cat /home/ubuntu/gonggo/logs/intent.log 2>/dev/null || true');
-// 엣지 로그(회전·.gz 포함) — 서버에서 거른 줄만 한 번에 받는다. 읽기가 실패하면 0명으로 적지 않고 멈춘다. 아이피는 출력하지 않는다.
+// 엣지 로그(회전·.gz 포함) — 상자 밖(서버)에서 거른 줄만 한 번에 받는다. 한 파일이라도 못 읽으면 execFileSync가 던져 멈춘다(적은 숫자를 장부에 안 적음). 아이피는 출력하지 않는다.
 const readEdge = (): string => {
-  const names = execFileSync('ssh', [host, 'docker exec edge-caddy ls /data/logs'], { encoding: 'utf8' }).split('\n').map((x) => x.trim());
+  const names = execFileSync('ssh', [host, `sudo -n ${edgeListCommand()}`], { encoding: 'utf8' }).split('\n').map((x) => x.trim());
   const files = edgeFilesSince(names, since);
   if (!files.length) throw new Error('접속 기록 파일이 없어요');
-  return execFileSync('ssh', [host, 'docker exec -i edge-caddy sh -s'], { input: edgeReadAllCommand(files), encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+  return execFileSync('ssh', [host, 'sudo -n bash -s'], { input: edgeReadAllCommand(files), encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
 };
 const edge = arg('--edge') ? readFileSync(arg('--edge')!, 'utf8') : readEdge();
 const opts = { since, selfIps, operators, host: new URL(CANONICAL_ORIGIN).host, origin: CANONICAL_ORIGIN };
