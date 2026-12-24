@@ -118,6 +118,8 @@ describe('준비 자료도 옮긴다', () => {
     const v = { agree: true, items: [] };
     expect(foldMoved({ a: { criteriaQuote: '창의성', criteriaVerified: v, purposeQuote: '옛' }, b: { criteriaQuote: '다른 글', purposeQuote: '새' } } as any, moved)).toEqual({ b: { criteriaQuote: '창의성', criteriaVerified: v, purposeQuote: '새' } });
     expect(foldMoved({ a: { judging: 'x', deliverable: null } } as any, moved)).toEqual({ b: { judging: 'x', deliverable: null } });
+    const no = { agree: false, items: [] }; // 확인 안 됨 표시가 빠지면 확인 안 된 평가항목이 공식이 된다(12/24 에몬스)
+    expect(foldMoved({ a: { criteriaQuote: null, criteriaVerified: no }, b: { criteriaQuote: null } } as any, moved)).toEqual({ b: { criteriaQuote: null, criteriaVerified: no } });
   });
   it('자료를 다시 만들 때 옛 주소의 원문도 읽는다', () => {
     expect(withMoved([mk('b')], moved).map((l) => [l.slug, l.url])).toEqual([['b', 'https://x.test/b'], ['a', 'ua']]);
@@ -191,4 +193,14 @@ describe('실제 자료', () => {
       expect(slugs.has(a), a).toBe(false);
     }
   });
+});
+
+// 12/24 검수 — 영어 이름 쪽이 따로 남아 옛 주소 넷이 4년제 조건 없는 쪽으로 갔다
+it('롯데 디자인 챌린지는 한 쪽이고 옛 주소가 모두 그쪽으로 간다', () => {
+  const moved = JSON.parse(readFileSync('data/moved.json', 'utf8')) as Record<string, { to: string }>;
+  const { listings } = JSON.parse(readFileSync('data/listings.json', 'utf8')) as { listings: { slug: string; name: string; eligibilityQuote: string }[] };
+  const one = listings.filter((l) => /lotte design challenge|롯데 디자인 챌린지/i.test(l.name));
+  expect(one.map((l) => l.slug)).toEqual(['2027-7ab3dad6']);
+  expect(one[0]!.eligibilityQuote).toMatch(/4년제.*2년제/s);
+  for (const [old, m] of Object.entries(moved)) if (old.startsWith('lotte-design-challenge-2027')) expect(m.to, old).toBe('2027-7ab3dad6');
 });

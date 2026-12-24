@@ -106781,41 +106781,17 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-29ccfb8e",
-   "name": "[티앤씨재단] 2026년 공감인재 장학생 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.allforyoung.com/posts/90438",
-   "organizer": "티앤씨재단",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-2d990e39",
-   "name": "[티앤씨재단] 2027년 공감인재 장학생 모집",
+   "name": "[티앤씨재단] 2027년 공감인재 장학생(아미 10기) 모집",
    "category": "장학",
    "kind": "공모",
    "deadline": "2026-12-31",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://linkareer.com/activity/365129",
-   "organizer": "T&C재단",
+   "organizer": "티앤씨재단",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "대학생(2027년 기준 1~3학년에 재학 중이거나 휴학 중인 학생)",
    "tags": [
     "대학생"
    ],
@@ -113328,55 +113304,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-a8c13506",
-   "name": "티앤씨재단 2027년 공감인재 장학생 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/545196",
-   "organizer": "티앤씨재단",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ami-10-0bca0236",
-   "name": "티앤씨재단 대학생 장학생 '아미(Ami)' 10기 모집",
-   "category": "장학",
-   "kind": "장학",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "http://www.4th.kr/news/articleView.html?idxno=2122008",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-39ea3210",
    "name": "팬엔터테인먼트 오디션",
    "category": "공모전",
@@ -113588,8 +113515,8 @@
   {
    "slug": "2026-6ab16c2a",
    "name": "화물복지재단 2026년 교통사고 생계지원금",
-   "category": "장학",
-   "kind": "장학",
+   "category": "지원사업",
+   "kind": "지원사업",
    "deadline": "2026-12-31",
    "deadlineTime": null,
    "rolling": false,
@@ -123444,7 +123371,7 @@
   },
   {
    "slug": "2027-1-1-2151ea16",
-   "name": "2027년 1학기 국가근로장학금 1차 신청",
+   "name": "2027년 1학기 국가근로장학금(1차)",
    "category": "장학",
    "kind": "장학",
    "deadline": "2027-01-07",
@@ -124459,82 +124386,6 @@
    "prize": null,
    "eligibilityQuote": "1) 대한민국 국적 보유자 2) 국내 대학에서 한 학기 이상 수료한 자로서, 2027년 1학기에 재학 예정인 자 3) 학과장 또는 지도교수의 추천을 받은 자 4) 직전 학기 성적이 백분위 87점 이상 또는 평점평균 3.5/4.5(3.3/4.3) 이상인 자 5) 차세대 리더로서 우수성과 리더십이 입증되고 성장 가능성과 잠재성이 있는 인재",
    "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-19-90311b9f",
-   "name": "2027 에몬스 장학생 19기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-08",
-   "deadlineTime": "17:00",
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/545383",
-   "organizer": "에몬스가구",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-19-eccfbe6f",
-   "name": "2027 에몬스 장학생 19기 모집",
-   "category": "장학",
-   "kind": "공모",
-   "deadline": "2027-01-08",
-   "deadlineTime": "17:00",
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112969",
-   "organizer": "에몬스",
-   "prize": null,
-   "eligibilityQuote": "1) 대한민국 국적 보유자 2) 국내 대학에서 한 학기 이상 수료한 자로서, 2027년 1학기에 재학 예정인 자 3) 학과장 또는 지도교수의 추천을 받은 자 4) 직전 학기 성적이 백분위 87점 이상 또는 평점평균 3.5/4.5(3.3/4.3) 이상인 자 5) 차세대 리더로서 우수성과 리더십이 입증되고 성장 가능성과 잠재성이 있는 인재",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-19-221698d0",
-   "name": "2027 제 19기 에몬스 장학생 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-08",
-   "deadlineTime": "17:00",
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=112938",
-   "organizer": "에몬스",
-   "prize": null,
-   "eligibilityQuote": "대한민국 국적 보유자 국내 대학에서 한 학기 이상 수료한 자로서, 2027년 1학기에 국내에서 정상 재학 예정인 자 (현재 휴학생 중 2027년 1학기 복학 예정자 지원 가능) 학과장 또는 지도교수의 추천을 받은 자 직전 학기(가장 최근 이수 학기) 성적이 백분위 87점 이상 또는 평점 평균 3.5/4.5 (3.3/4.3)점 이상인 자 차세대 리더로서 우수성과 리더십이 입증되고 성장 가능성과 잠재성이 있는 인재",
-   "tags": [
-    "대학생"
-   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -134326,33 +134177,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-2-95aab281",
-   "name": "2027년 (재)혜안재단 제2기 미래장학생(Ⅱ)(대학생) 선발",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-20",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112966",
-   "organizer": "(재)혜안재단",
-   "prize": null,
-   "eligibilityQuote": "대학생, 기타",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-1-4acb01ed",
    "name": "2027년 1월 시인투데이 월간 작품상·신인상 공모",
    "category": "공모전",
@@ -141510,7 +141334,7 @@
   },
   {
    "slug": "2027-7ab3dad6",
-   "name": "롯데 디자인 챌린지 2027",
+   "name": "롯데 디자인 챌린지(LOTTE Design Challenge) 2027",
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-02-03",
@@ -141547,33 +141371,6 @@
    "organizer": "의료법인 효림의료재단",
    "prize": null,
    "eligibilityQuote": "● 모집 대상 및 인원 - 봉사활동과 AI 콘텐츠 제작에 관심 있는 대학생 - 기수당 8명, 선착순 마감",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "lotte-design-challenge-2027-7eabe441",
-   "name": "LOTTE Design Challenge 2027",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-03",
-   "deadlineTime": "18:00",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/369097",
-   "organizer": "롯데지주",
-   "prize": null,
-   "eligibilityQuote": "대한민국, 일본에 거주하는 대학생, 대학원생, 졸업 후 3년 이내에 해당하는 지원자 개인 또는 팀 참여 가능 (팀 구성 최대 2인)",
    "tags": [
     "대학생"
    ],
@@ -141837,12 +141634,12 @@
    "category": "장학",
    "kind": "공모",
    "deadline": "2027-02-05",
-   "deadlineTime": null,
+   "deadlineTime": "14:00",
    "rolling": false,
    "url": "https://linkareer.com/activity/371642",
    "organizer": "더 라이트 핸즈",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "대한민국 국적의 국내 대학 재학생(2학년 ~ 3학년) (2027년 3월 기준 잔여 학기 3학기 이상)",
    "tags": [
     "대학생"
    ],
@@ -141911,30 +141708,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-8-3cdc5b65",
-   "name": "2027년도 핸즈가 쏘아올린 꿈 대학장학사업 8기 선발 안내",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-02-05",
-   "deadlineTime": "14:00",
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/546252",
-   "organizer": "더 라이트 핸즈",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],

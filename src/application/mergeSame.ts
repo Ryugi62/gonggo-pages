@@ -187,7 +187,7 @@ export function foldMoved<T extends object>(data: Record<string, T>, moved: Move
     if (!w) { out[m.to] = x as T; continue; }
     const cells = { ...w };
     if (sure(x) && !sure(w)) Object.assign(cells, { criteriaQuote: x.criteriaQuote, criteriaVerified: x.criteriaVerified });
-    for (const [k, v] of Object.entries(x)) if (k !== 'criteriaVerified') cells[k] ??= v;
+    for (const [k, v] of Object.entries(x)) cells[k] ??= v; // 「확인 안 됨」 표시도 따라온다 — 빠지면 확인 안 된 평가항목이 공식이 된다(12/24 에몬스)
     out[m.to] = cells as T;
   }
   return out;

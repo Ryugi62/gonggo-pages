@@ -14,10 +14,12 @@ const KEYED = ['data/kit.json', 'data/prep.json', 'data/criteria-verified.json']
 /** 모음 사이트끼리 자격이 어긋날 때 주최 원문에 맞는 쪽을 남긴다 — 까닭과 함께 하나씩 적는다 */
 const RIGHT = ['uniqlo-global-management-program-2027-1da7edee', // 다른 쪽은 3·4학년만이라 적음. 주최 공고에는 학년 제한이 없다(12/23)
   '2027-2-superb-ai-x-bdai-vision-ai-8ee123c3', // 다른 쪽(씽굿 113007)은 원문이 지워진 글이다(12/24). 준비 자료는 이쪽으로 옮기고 출처를 링커리어로
-  'kpr-24-kpr-pr-e4e05e1e', '2027-44daca5c', '2027-7ab3dad6']; // 블로그 글이 가리키는 쪽(12/24)
+  'kpr-24-kpr-pr-e4e05e1e', '2027-44daca5c', '2027-7ab3dad6', // 블로그 글이 가리키는 쪽(12/24)
+  '2027-19-aec2acfc', '2027-2-ddf6ffe8', '2027-7bf9ce2a', '2027-2d990e39']; // 장학금 — 분류가 장학이고 자격을 주최 글과 맞춘 쪽(12/24)
 
 /** 주최 원문과 어긋나 옮기지 않는 줄 */
-const WRONG = ['대학생_ 3, 4학년 재학생 및 휴학생']; // 유니클로 — 위와 같은 까닭
+const WRONG = ['대학생_ 3, 4학년 재학생 및 휴학생', // 유니클로 — 위와 같은 까닭
+  '대한민국, 일본에 거주하는 대학생, 대학원생']; // 롯데 — 주최 질문답은 4년제만이다
 
 /** 같은 공고를 합치고 옛 주소와 준비 자료까지 저장한다. retire=false(매일 회차)면 새 사본만 버린다 */
 export function mergeAndRemember(listings: PublicListing[], published: ReadonlySet<string>, retire: boolean): PublicListing[] {
