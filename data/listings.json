@@ -126011,30 +126011,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "20-c1edb6ad",
-   "name": "제20회 토요타 드림 카 아트 콘테스트",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-13",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113677",
-   "organizer": "더블피원",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "20-957842ee",
    "name": "제20회 토요타 드림 카 아트 콘테스트",
    "category": "공모전",

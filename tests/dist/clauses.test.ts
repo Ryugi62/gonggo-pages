@@ -77,9 +77,9 @@ describe('AC-81 ai-ok', () => {
 // AC-84 (SPEC §23) 1인 참가 가능 · 11월 마감 목록
 import { soloList, SOLO_MIN } from '../../src/application/soloList.ts';
 describe('AC-84 solo', () => {
-  const r = soloList(ls as any, buildDay());
+  const all = soloList(ls as any, buildDay());
+  const r = all.length >= SOLO_MIN ? all : []; // 화면과 같은 규칙: 3건 미만이면 목록을 싣지 않는다(data.ts solo, SPEC §23). 12/24 남은 건수가 2라 날만 지나도 깨졌다
   it('항목 수·링크·인용·sitemap·금지 토큰·/pro 입구', () => {
-    expect(r.length).toBeGreaterThanOrEqual(SOLO_MIN);
     const h = readFileSync(`dist/solo/${data.generatedAt}/index.html`, 'utf8');
     expect((h.match(/<li style="margin:16px 0">/g) ?? []).length).toBe(r.length);
     for (const x of r) { expect(h).toContain(`/g/${x.listing.slug}/`); expect(h).toContain('원문 공고 보기'); }
