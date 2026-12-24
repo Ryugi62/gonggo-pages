@@ -2,6 +2,7 @@
 import { TO_TOP_SCRIPT } from '../application/doorScript.ts';
 import { SITE_NAME, REPO_URL, IS_AWS } from '../infrastructure/config.ts';
 import { generatedAt } from '../adapters/site/data.ts';
+import { OG_COMMON } from '../domain/ogCard.ts';
 import LegalFooter from '../components/LegalFooter.astro';
 import { DAY_SCRIPT } from '../infrastructure/dayScript.ts';
 import { cssVariables, WEB_DARK_VARS, HEADER_ICON } from '@gonggokok/core';
@@ -35,12 +36,14 @@ interface Props {
   toTop?: boolean;
   /** §64 PC(≥1100px)에서 본문 폭을 넓힌다 — 홈 탐색기 2단(목록 + 옆 칸). 다른 화면은 720 그대로 */
   wide?: boolean;
+  /** §73 대화방에 뜨는 그림. 없으면 공통 그림 */
+  ogImage?: string;
 }
-const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, pageCta = false, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false, wide = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, pageCta = false, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false, wide = false, ogImage = OG_COMMON } = Astro.props;
 // 세 문 통일 「빼거나 옮기는 것 1」 — 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(HEADER_ICON, 필터 화면 같은 bare·내 정보 자신 제외). 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐고 /check/ 주소는 그대로 열려 있다.
 const action = headerAction ?? (path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
 const canonical = new URL(path, origin ?? Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogUrl = new URL(ogImage, Astro.site).href;
 ---
 <!doctype html>
 <html lang="ko">
@@ -59,7 +62,9 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={ogImage} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#3182F6" />
   <meta name="naver-site-verification" content="b075ec90d3f456a4ecbac88671fff441169d5b8b" />
