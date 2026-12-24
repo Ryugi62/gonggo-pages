@@ -90,7 +90,7 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
   it('복사 알림 = core 완료 글자 + 다음 행동 한 마디', () => {
     expect(copyToast('초안을 복사했어요', 'draft')).toBe('초안을 복사했어요');   // 15회차: 고정 안내와 같은 말을 되풀이하지 않는다
     expect(copyToast('틀을 복사했어요.', 'frame')).toBe('틀을 복사했어요 · 이제 문서에 붙여 칸을 채워 보세요');
-    expect(src('src/components/StartFrame.astro')).toContain("copy(toMarkdown(frame), frameCopyDone, 'frame'");
+    expect(src('src/components/StartFrame.astro')).toContain("copy(toMarkdown(frame), frameCopyDone, review ? 'review' : 'frame'");
   });
   it('경고색은 금지 줄 하나만(「공식 아님」 배지는 회색)', () => {
     expect(src('src/components/StartFrame.astro')).toMatch(/\.src-badge\.default \{ background: var\(--card\)/);

@@ -13,12 +13,12 @@ const LONG = '2026 슈만 챌린지: 한-EU 파트너십 강화를 위한 정책
 const fail: DraftResult = { kind: 'fallback', reason: 'timeout' };
 
 describe('1 제목 이름 — titleName', () => {
-  it('C 제목은 titleName 이름 + 준비 틀이에요, 제목 아래 draftFailNote 한 줄, 「초안 대신」 0', () => {
-    const v = draftView({ ready: true, name: LONG, allowed: true, result: { kind: 'fallback', reason: 'no_criteria' } })!;
+  it('C 제목은 titleName 이름 + 준비 틀이에요, 제목 아래 요건 한 줄(12/25 초안 없다는 말 0), 「초안 대신」 0', () => {
+    const v = draftView({ ready: true, name: LONG, allowed: true, gate: 'no_criteria', result: null })!;
     expect(v.title).toBe(copy.draftFailTitle!.replace('{name}', titleName(LONG)));
     expect(v.title.length).toBeLessThan(40);
     expect(v.title).not.toContain('초안 대신');
-    expect(v.note).toBe(copy.draftFailNote);
+    expect(v.note).toBe('원문에서 읽은 요건을 확인해 주세요');
   });
 });
 

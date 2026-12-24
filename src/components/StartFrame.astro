@@ -270,8 +270,8 @@ import Toast from './Toast.astro';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, FRAME_BAR_NOTE, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
-  import { directFrameListing } from '../application/draftEditor.ts';
+  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
+  import { directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, nameDue, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
 
@@ -424,6 +424,8 @@ import Toast from './Toast.astro';
   type Row = { name: string; url: string } & Parameters<typeof isDraftAllowed>[0] & Parameters<typeof banQuoteOf>[0];
   const net: DraftFetch = (u, init) => fetch(u, init);
   let draftText = '';
+  /** 요건 검토가 열리는 공고인가 — paint가 정하고 복사 알림이 읽는다(누르는 글자는 #frame data-gate) */
+  let review = false;
 
   /** 네 상태 — A는 초안만, M·B·C는 준비 틀 전체. 제목·한 줄·아래 버튼만 달라진다 */
   function paint(v: DraftView, row: Row) {
@@ -452,7 +454,8 @@ import Toast from './Toast.astro';
     if (!showAiCopy(v)) document.getElementById('copy-ai')?.remove();   // AI 금지(B)엔 AI 점검 버튼이 없다
     const can = v.state === 'M';
     showMake(can);
-    $('nogw').textContent = can ? DRAFT_NOTE : FRAME_BAR_NOTE;
+    $('nogw').textContent = can ? DRAFT_NOTE : reviewNote(v.review);
+    review = v.review;
   }
 
   /** 초안을 만들 수 있으면 틀 복사는 보조 버튼, 없으면 틀 복사하기 하나 */
@@ -505,10 +508,12 @@ import Toast from './Toast.astro';
       const res = await openFrame(src, store, slug, today, 'open');   // 연 준비 틀 기록은 첫 화면 「이어서 하기」가 쓴다
       if (res.kind === 'opened' && infoL) {
         const allowed = isDraftAllowed(infoL);
-        const result = DRAFT_ON && allowed ? await loadDraft(slug, true, net) : null;   // 저장된 초안만 — AI 금지 공고는 묻지 않는다
+        const gate = draftGate(infoL, res.frame);   // 서버와 같은 판정을 화면 자료로 먼저 — 걸리면 묻지 않는다(서버가 429여도 만들기 단추 0, 12/25)
+        $('frame').dataset.gate = gate ?? '';   // 누르는 글자(아래 편집기 줄 스크립트)도 이 판정 하나를 본다
+        const result = DRAFT_ON && allowed && !gate ? await loadDraft(slug, true, net) : null;   // 저장된 초안만
         $('skeleton').hidden = true;
         render({ ...res.frame, checklist: res.frame.checklist.map((t) => nameDue(t, infoL.track)) });   // 부문마다 마감이 다르면 점검표와 복사한 틀에도 부문 이름(§71)
-        const v = draftView({ ready: DRAFT_ON, name: infoL.name, allowed, result });
+        const v = draftView({ ready: DRAFT_ON, name: infoL.name, allowed, gate, result });
         if (v) paint(v, infoL);
         $('draft-make').onclick = () => void make(infoL);
         if (v?.state === 'M' && takePressed(sessionStorage, slug)) void make(infoL);
@@ -521,7 +526,7 @@ import Toast from './Toast.astro';
   }
 
   /** done = 복사 완료 앞마디, kind = 다음 행동 글. 알림은 누른 버튼(at)에 붙는다 — 상자 안 버튼은 폭이 좁아 앞마디만 */
-  async function copy(text: string, done: string, kind: 'draft' | 'frame' | 'ai', at: HTMLElement): Promise<boolean> {
+  async function copy(text: string, done: string, kind: 'draft' | 'frame' | 'review' | 'ai', at: HTMLElement): Promise<boolean> {
     const say = (ok: boolean) => showToast(ok ? copyToast(done, kind) : copyFailLine('화면 글을 길게 눌러 복사해 주세요.'), { at, wide: kind !== 'ai', short: ok ? copyToast(done, 'draft') : copyFailShort() });
     const ok = await copyText(text);
     say(ok);
@@ -529,24 +534,25 @@ import Toast from './Toast.astro';
   }
   document.getElementById('copy-ai')?.addEventListener('click', () => frame && copy(toAiPrompt(frame), frameCopyDone, 'ai', $('copy-ai')));
   $('draft-cta').addEventListener('click', () => void copy(draftText, copyDone, 'draft', $('draft-cta')));
-  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), frameCopyDone, 'frame', $('copy-md')));
+  $('copy-md').addEventListener('click', () => frame && copy(toMarkdown(frame), frameCopyDone, review ? 'review' : 'frame', $('copy-md')));
   $('more-d').addEventListener('toggle', () => { $('more-sum').textContent = ($('more-d') as HTMLDetailsElement).open ? MORE_CLOSE_LABEL : MORE_OPEN_LABEL; });
   $('retry').addEventListener('click', load);
   load();
 </script>
 
 <script>
-  // §65 준비 틀 → 공고별 초안 편집기. AI 금지 공고에서는 보이지 않는다
+  // §65 준비 틀 → 공고별 초안 편집기. AI 금지 공고에서는 보이지 않고, 요건 검토가 열리는 공고는 그 이름으로(판정은 #frame data-gate 하나)
   import { draftHref } from '../application/listingActions.ts';
-  import { editorLinkLabel } from '../application/draftFlow.ts';
+  import { prepLinkLabel } from '../application/draftFlow.ts';
   import { draftKey, parseDraftDoc } from '../application/draftEditor.ts';
   const showEditorLinks = () => {
     const slug = new URLSearchParams(location.search).get('g') ?? '';
     if (!/^[A-Za-z0-9_-]{1,160}$/.test(slug)) return;
-    const forbidden = !!document.getElementById('title-forbid') && !document.getElementById('title-forbid')!.hidden;
+    const gate = document.getElementById('frame')!.dataset.gate ?? '';
+    const forbidden = gate === 'ai_forbidden';
     let saved = false; try { const d = parseDraftDoc(localStorage.getItem(draftKey(slug))); saved = !!d && d.sections.length > 0; } catch { saved = false; }
-    const label = `${editorLinkLabel(saved)} ›`;
+    const label = `${prepLinkLabel(gate === 'not_writing' || gate === 'no_criteria', saved)} ›`;
     document.querySelectorAll<HTMLAnchorElement>('a.to-editor').forEach((a) => { a.href = draftHref(slug); if (a.textContent !== label) a.textContent = label; const hide = forbidden; if (a.hidden !== hide) a.hidden = hide; });
   };
-  addEventListener('load', () => { showEditorLinks(); new MutationObserver(showEditorLinks).observe(document.getElementById('frame')!, { subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
+  addEventListener('load', () => { showEditorLinks(); new MutationObserver(showEditorLinks).observe(document.getElementById('frame')!, { subtree: true, attributes: true, attributeFilter: ['hidden', 'data-gate'] }); });
 </script>

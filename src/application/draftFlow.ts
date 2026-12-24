@@ -1,7 +1,7 @@
 // 준비 화면의 초안 — 저장된 초안은 바로 보이고(GET), 없으면 사람이 누를 때만 만든다(POST make). 네 상태(A 초안·M 만들 수 있음·B AI 금지·C 초안 없는 공고) 판정.
 // 모두 무료다(12/23). 화면 글자는 core에서만 꺼낸다. 이 파일은 DOM·저장소·fetch 구현을 모른다(대역을 받는다).
 import {
-  buildScreenCopy, ctaFor, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
+  buildScreenCopy, ctaFor, type DraftGate, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
   type Listing,
 } from '@gonggokok/core';
 
@@ -20,7 +20,7 @@ export const copyDone: string = PREP.copyDone ?? '';
 export const frameCopyDone: string = PREP.frameCopyDone ?? '';
 
 /** 복사 직후 알림에 다음 행동 한 마디를 붙인다 — 앞말은 core 복사 완료 글자 그대로 */
-export const COPY_NEXT = { draft: '', frame: '이제 문서에 붙여 칸을 채워 보세요', ai: '이제 AI에 붙여 넣어 점검받아 보세요' } as const;
+export const COPY_NEXT = { draft: '', frame: '이제 문서에 붙여 칸을 채워 보세요', review: '신청하기 전에 하나씩 확인해 보세요', ai: '이제 AI에 붙여 넣어 점검받아 보세요' } as const;
 export const copyToast = (done: string, kind: keyof typeof COPY_NEXT): string => (COPY_NEXT[kind] ? `${done.replace(/[.。]$/, '')} · ${COPY_NEXT[kind]}` : done.replace(/[.。]$/, ''));
 
 const SLUG = /^[A-Za-z0-9_-]{1,80}$/;
@@ -125,6 +125,8 @@ export interface DraftView {
   sections: DraftSection[];
   /** B만: 「이 대회는 AI 사용이 금지돼 있어요」 */
   forbiddenLine: string | null;
+  /** 요건 검토가 열리는 공고 — 누르는 글자·바 옆 한 줄·복사 알림이 이 값 하나를 본다 */
+  review: boolean;
 }
 
 /** 금지 공고의 제목 아래 한 줄과 색 — 다듬기만 되는 공고는 주황 */
@@ -133,15 +135,16 @@ export const banToneOf = (q: string | null | undefined): 'warn' | 'no' => (aiPol
 /** 만들기에 실패한 뒤의 버튼 글자 */
 export const DRAFT_AGAIN = '다시 만들기';
 
-/** 네 상태 판정. 꺼짐이면 null(준비 틀만). allowed=false면 서버를 부르지 않았으므로 result는 쓰지 않는다. */
-export function draftView(o: { ready: boolean; name: string; allowed: boolean; result: DraftResult | null }): DraftView | null {
+/** 네 상태 판정. 꺼짐이면 null(준비 틀만). gate = 화면이 가진 공고 자료의 core draftGate — 걸리면 서버를 부르지 않고 서버 답(result)도 보지 않는다(서버가 429여도 같은 화면, 12/25). */
+export function draftView(o: { ready: boolean; name: string; allowed: boolean; gate?: DraftGate | null; result: DraftResult | null }): DraftView | null {
   if (!o.ready) return null;
   const fill = (s: string | null | undefined): string => (s ?? '').replace('{name}', titleNameFull(o.name));
-  const base = { title: fill(PREP.draftFailTitle), note: null, sections: [], forbiddenLine: null };
-  if (!o.allowed) return { ...base, state: 'B', title: fill(PREP.title), forbiddenLine: PREP.draftForbidden ?? null };
+  const base = { title: fill(PREP.draftFailTitle), note: null, sections: [], forbiddenLine: null, review: false };
+  if (!o.allowed || o.gate === 'ai_forbidden') return { ...base, state: 'B', title: fill(PREP.title), forbiddenLine: PREP.draftForbidden ?? null };
+  if (o.gate) return { ...base, state: 'C', note: o.gate === 'not_writing' ? NO_WRITING_NOTE : NO_CRITERIA_NOTE, review: true };
   const r = o.result;
   if (r?.kind === 'ok' && r.sections?.length) return { ...base, state: 'A', title: fill(PREP.draftTitle), sections: r.sections };
-  if (r?.kind === 'fallback' && draftNever(r.reason)) return { ...base, state: 'C', note: DRAFT_COPY.draftFailNote };
+  if (r?.kind === 'fallback' && draftNever(r.reason)) return { ...base, state: 'C' };   // 서버가 아직 모르는 새 공고 — 한 줄 없음, 글쓰기 길 그대로
   return { ...base, state: 'M' };
 }
 
@@ -169,6 +172,9 @@ export const NEXT_PICKS_LABEL = '맞는 대회로 돌아가기';
 export const NEXT_FIRST_LABEL = '나한테 맞는 대회 보기';
 /** 편집 화면으로 가는 줄 — 이 기기에 쓰던 것이 있을 때만 「이어 쓰기」 */
 export const editorLinkLabel = (saved: boolean): string => (saved ? '내 초안 이어 쓰기' : '내 아이디어로 직접 쓰기');
+/** 요건 검토가 열리는 공고(draftGate가 not_writing·no_criteria) — 쓰던 초안이 있어도 열리는 화면 이름 그대로(12/25) */
+export const REVIEW_LINK_LABEL = '요건 검토';
+export const prepLinkLabel = (review: boolean, saved: boolean): string => (review ? REVIEW_LINK_LABEL : editorLinkLabel(saved));
 /** 편집 화면 끝 한 줄 */
 export const EDITOR_NOTE = '초안은 뼈대예요. 내 경험으로 바꿔서 내 주세요';
 
@@ -184,6 +190,12 @@ export function labelPlan(rows: readonly { label: string | null; text: string }[
 export const showAiCopy = (v: DraftView | null): boolean => !v || v.state !== 'B';
 /** 준비 틀 복사 바 옆 한 줄 */
 export const FRAME_BAR_NOTE = '이 틀을 보고 직접 써 주세요';
+/** 요건 검토 공고의 바 옆 한 줄 — 직접 써 달라는 말이 안 맞는다 */
+export const REVIEW_BAR_NOTE = '신청하기 전에 하나씩 확인해 주세요';
+export const reviewNote = (review: boolean): string => (review ? REVIEW_BAR_NOTE : FRAME_BAR_NOTE);
+/** 제목 아래 한 줄 — 없는 초안 이야기는 하지 않고 이 공고에서 할 일만 */
+export const NO_WRITING_NOTE = '자격과 제출 서류를 확인하는 공고예요';
+export const NO_CRITERIA_NOTE = '원문에서 읽은 요건을 확인해 주세요';
 /** 복사 바 옆 한 줄 — core prep.copyNote(켜짐이면 「본인 경험으로 바꿔 써야 제출할 수 있어요」) */
 export const copyNote = (draft: boolean): string => buildScreenCopy(draft).prep.copyNote ?? '';
 
