@@ -123589,34 +123589,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-2-superb-ai-x-bdai-vision-ai-728b2a64",
-   "name": "2027 제2회 Superb AI X BDAI Vision AI 해커톤",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113007",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "데이터·AI에 관심 있는 대학(원)생 및 취업 준비생 졸업생 및 BDAI 비회원 참여 가능 / 개인 또는 최대 4인 팀 현직자 등 일반인 참여 불가",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-sf-6373d4a7",
    "name": "2027 포스텍 SF 어워드",
    "category": "공모전",
@@ -129368,33 +129340,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "10-ebda61bc",
-   "name": "한국심장재단 대학생기자단 10기",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113784",
-   "organizer": "한국심장재단",
-   "prize": null,
-   "eligibilityQuote": "전국 4년제 이상 대학 재학생·휴학생 9명 (성별·지역 제한 없음) 개별 지원 후 3명씩 3팀으로 활동합니다.",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
