@@ -16,6 +16,8 @@ const rows = readSourceRows(source), listings = readListings(LISTINGS_PATH).list
 // 원천에 없는 공고(재단 자료에서 손으로 넣은 것)의 준비 자료는 앞 것을 남긴다 — 안 그러면 다음 내보내기가 지운다(12/24 생계지원금 제출 서류)
 const inSource = new Set(rows.map((r) => r.url)), old = existsSync('data/prep.json') ? JSON.parse(readFileSync('data/prep.json', 'utf8')) as typeof made : {};
 for (const l of listings) if (!made[l.slug] && !inSource.has(l.url) && old[l.slug]) made[l.slug] = old[l.slug]!;
+// 원천이 제출물을 못 읽은 공고도 원문에서 채워 둔 제출물을 남긴다 — 장학금은 이 칸으로 초안을 만들지 정한다(§77)
+for (const l of listings) { const kept = old[l.slug]?.deliverable; if (kept && !made[l.slug]?.deliverable) made[l.slug] = { judging: made[l.slug]?.judging ?? null, deliverable: kept }; }
 const prep = foldMoved(made, moved);
 const text = JSON.stringify(prep);
 const bad = findForbidden(text);

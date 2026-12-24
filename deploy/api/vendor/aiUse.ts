@@ -50,10 +50,11 @@ export const aiBadgeAll = (raw: string, detail = false): { label: string; color:
 
 // ── 원문 전문의 AI 금지 문장(12/07 판정 4회차: 원문 전면 금지인데 aiUse 「규정 없음」 26건) ──
 // 조항 판독은 메모 속 인용만 본다 → 원문 전문을 읽는 kit 단계가 이 함수로 금지 문장 하나를 싣는다. 부분 허용(비율·「~만으로」·완전 생성물만)은 금지로 보지 않는다.
-const AI_TOKEN = /(?<![A-Za-z])AI(?![a-z])|인공지능|ChatGPT|챗\s*GPT|\bLLMs?\b|생성형/i;
+const AI_TOKEN = /(?<![A-Za-z])AI(?![a-z])|인공\s*지능|ChatGPT|챗\s*GPT|\bLLMs?\b|생성형/i;
 const BAN_VERB = /prohibited|not\s+(?:allowed|permitted|accepted)|disqualif|불가(?!피)|금지|(?:제출|접수|출품|응모|사용|활용|올릴|낼)(?:할)?\s*수\s*없|(?:심사|수상)\s*(?:대상\s*)?(?:에서\s*)?제외|허용(?:되|하)지\s*않|(?:당선|수상|입상)[을이]?\s*취소/i;
+// 「그대로 사용」만 막기·「참고 용도로만」(그림을 못 쓰게 하는 말)·괄호 속 일부 부문 허용도 글 초안을 막는 말이 아니다(12/23)
 // 부분 허용(비율·「~만으로」·단독·완전 생성물만)·특정 용도만(실존 인물 얼굴·목소리 합성)·조건부(미신고·과다·검토 없이)·질문 글(후기 Q&A)은 전면 금지가 아니다
-const PARTIAL_MARK = /\d+\s*%|이내|만을|만으로|단순|단독|\bonly\b|\bfully\b|\bentirely\b|\bsolely\b|\babove\b|unverified|\bdumps?\b|\bunless\b|\bwithout\b|overuse|undeclared|declar|subject\s+to|우대|불이익|(?<!불)가능|\bmay\s+use\b|명시|얼굴|목소리|실존\s*인물|사실과\s*다르|하나요|인가요|\baccount\b/i;
+const PARTIAL_MARK = /\d+\s*%|이내|만을|만으로|단순|단독|\bonly\b|\bfully\b|\bentirely\b|\bsolely\b|\babove\b|unverified|\bdumps?\b|\bunless\b|\bwithout\b|overuse|undeclared|declar|subject\s+to|우대|불이익|(?<!불)가능|\bmay\s+use\b|명시|얼굴|목소리|실존\s*인물|사실과\s*다르|하나요|인가요|\baccount\b|그대로\s*(?:사용|제출|출품)|참고\s*용도로만|[은는]\s*허용\)/i;
 /** 금지 낱말과 AI 낱말 사이 최대 거리(글자) — 긴 문단 속 먼 낱말끼리 엮이지 않게 */
 const NEAR = 140;
 /** AI와 금지 낱말 사이에 이것이 있으면 금지는 다른 것 이야기다 — 「AI 활용 필수 … 로고 변형 불가」·「AI 문구 삽입, … 불가」·「※ 중복 제출 불가」·「Note: Plagiarism …」(12/23) */
@@ -74,9 +75,21 @@ const OTHER_TRACK_ONLY = /부문(?:에|에는|에서는?|으로)\s*(?:출품|제
 /** 다듬기는 되고 대신 쓰기는 안 되는 공고 — 허용과 금지가 두 문장으로 나뉘어 있다 */
 const POLISH_OK = /(?:맞춤법|다듬기|윤문)[^\n.]{0,40}AI[^\n.]{0,20}(?:허용|가능)[^\n]{0,120}?대필[^\n.]{0,20}(?:금지|불가|안\s*[되돼])/;
 
+/** 보조로만 쓸 수 있고 글은 직접 쓰라는 공고 — 「교정·자료 조사 등 보조적인 역할만 … 초안 작성 … 금합니다」(소원문학상 요강), 「다듬기 등 보조적 활용만 … 직접 작성 필수」(에몬스 장학생) */
+const ASSIST_ONLY = /[^\n.•)]{0,20}(?:(?<![A-Za-z])AI(?![a-z])|인공\s*지능)[^\n.]{0,60}(?:교정|맞춤법|다듬기|윤문)[^\n.]{0,40}보조[^\n.]{0,20}만[^\n]{0,60}(?:직접\s*작성(?:\s*필수)?|(?:초안\s*작성|문장\s*생성)[^\n]{0,110})/;
+/** 금지 낱말 없이 막는 말 — 「AI를 이용하지 않은 순수 창작물」 「AI를 활용하였을 경우 … 인정되지 않습니다」 「AI 창작 … 접수를 받지 않습니다」 「disqualified if found with AI」 「AI usage … strictly avoided」(12/23) */
+const PLAIN_BAN = new RegExp([
+  '(?:(?<![A-Za-z])AI(?![a-z])|인공\\s*지능)(?:\\([^)]*\\))?[을를]?\\s*(?:이용|사용|활용)하지\\s*않은\\s*(?:순수\\s*)?(?:창작|작품)',
+  '(?:(?<![A-Za-z])AI(?![a-z])|인공\\s*지능)(?:\\([^)]*\\))?[을를]?\\s*(?:이용|사용|활용)(?:하였|했)을\\s*경우[^\\n.]{0,60}(?:인정되지|받지)\\s*않',
+  '(?:(?<![A-Za-z])AI(?![a-z])|인공\\s*지능)(?:\\([^)]*\\))?[을를]?\\s*(?:통해|활용해|이용해)[^\\n.]{0,60}창작물(?:에\\s*해당하지|로\\s*(?:보지|인정하지))\\s*않',
+  '(?<![A-Za-z])AI\\s*(?:창작|생성|제작)[^\\n.]{0,40}접수를?\\s*받지\\s*않',
+  'disqualified\\s+if\\s+found\\s+with\\s+AI(?![a-z])',
+  '(?<![A-Za-z])AI\\s+(?:usage|use)\\b[^\\n.]{0,20}strictly\\s+avoided',
+].join('|'), 'i');
+
 /** 금지 근거가 「다듬기만 된다」는 말인가 — 초안은 똑같이 막고, 표시만 금지와 다르게 한다 */
 export const aiPolishOnly = (q: string | null | undefined): boolean =>
-  !!q && !/전면/.test(q) && /맞춤법|다듬기|윤문/.test(q) && /허용|보조/.test(q) && /대필|본문/.test(q);
+  !!q && !/전면/.test(q) && /맞춤법|다듬기|윤문|교정/.test(q) && /허용|보조/.test(q) && /대필|본문|직접\s*작성|초안\s*작성|문장\s*생성/.test(q);
 export const AI_POLISH_LABEL = 'AI는 다듬기만 돼요';
 /** 준비 화면 제목 아래 한 줄 */
 export const AI_POLISH_LINE = '이 대회는 AI로 문장 다듬기만 할 수 있어요';
@@ -85,7 +98,7 @@ export const aiBanLabel = (q: string | null | undefined): string => (aiPolishOnl
 
 /** 한 문장(또는 긴 문단의 창)이 전면 금지인가 — 「AI … 금지」 꼴: AI 낱말이 금지 낱말 앞 NEAR 안(뒤에 오는 AI는 20자 안만: 「분석 불가 … AI를 활용한 영상 제작」 오판 방지) */
 function isBan(s: string): boolean {
-  if (AI_IN_CHEATING.test(s) || NOT_USE_LIST.test(s)) return true;
+  if (AI_IN_CHEATING.test(s) || NOT_USE_LIST.test(s) || PLAIN_BAN.test(s)) return true;
   if (PARTIAL_MARK.test(s)) return false;
   // 심사에서 빠지는 별도 참여 행사는 출품작 금지 조항이 아니다.
   // 해당 표현만 지워 같은 문장에 따로 적힌 사용 금지는 계속 판독한다.
@@ -103,6 +116,8 @@ const clip = (s: string): string => (s.length > 200 ? `${s.slice(0, 199)}…` : 
 export function aiBanQuote(text: string): string | null {
   const polish = text.match(POLISH_OK);
   if (polish) return clip(polish[0]);
+  const assist = text.match(ASSIST_ONLY);
+  if (assist) return clip(assist[0].trim());
   if (SOME_ALLOWED.test(text)) return null;
   const tracked = AI_TRACK.test(text);
   const sentences = text.split(/\n+|\s[•●▶■◆]\s|(?<=[.。!?\]])\s+/);
@@ -110,6 +125,8 @@ export function aiBanQuote(text: string): string | null {
     const s = raw.replace(/\s+/g, ' ').trim();
     if (!s || (tracked && OTHER_TRACK_ONLY.test(s))) continue;
     if (s.length <= 300) { if (isBan(s)) return clip(s); continue; }
+    const plain = s.match(PLAIN_BAN);   // 긴 문단은 그 말 앞뒤만
+    if (plain) return clip(s.slice(Math.max(0, (plain.index ?? 0) - 40), (plain.index ?? 0) + plain[0].length + 40).trim());
     for (const v of s.matchAll(new RegExp(BAN_VERB.source, 'gi'))) {
       const at = v.index ?? 0;
       const w = s.slice(Math.max(0, at - 140), at + v[0].length + 60).trim();
@@ -122,7 +139,7 @@ export function aiBanQuote(text: string): string | null {
 /** 같은 대회 열쇠 — 여러 사이트에 올라온 같은 대회(원문마다 금지 문장 유무가 다름)를 엮어 금지를 형제 공고에도 적용한다.
  *  주최(괄호 앞)와 이름 핵심(상금 꼬리·「공모전/공모/대회」·기호·띄어쓰기 제거)이 모두 같아야 한다. 주최가 없거나 핵심이 6자 미만이면 null(엮지 않는다). 회차 숫자는 남긴다. */
 export function contestKey(name: string, organizer: string | null | undefined): string | null {
-  const org = (organizer ?? '').replace(/\(.*$/, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+  const org = orgCore(organizer);
   const core = name.replace(/[,·|].*?(?:총\s*)?상금.*$/, '').replace(/공모전|공모|경진대회|대회|contest|competition/gi, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
   return org.length >= 2 && core.length >= 6 ? `${org}|${core}` : null;
 }
@@ -150,12 +167,17 @@ export function sameContest(a: ContestLike, b: ContestLike): boolean {
   if (nestedName(a, b) || hostWords(a, b)) return true;
   if (!a.organizer === !b.organizer) return false;
   const x = squashName(a.name), y = squashName(b.name);
+  // 주최를 아는 쪽 이름에 그 주최가 들어 있으면 다른 쪽 이름에도 있어야 한다 — 「누아엔터테인먼트 오디션」과 「비웨이브 엔터테인먼트 오디션」(12/24)
+  // 이름 앞 [머리표]는 빼고 보고, 다른 쪽은 괄호 안까지 본다(「… (동영상·포스터, 국가유산청)」)
+  const host = squashName(a.organizer || b.organizer || ''), [known, other] = a.organizer ? [a, b] : [b, a];
+  if (host && squashName(known.name.replace(/^\s*\[[^\]]*\]/, '')).includes(host) && !squashName(other.name.replace(/[()]/g, ' ')).includes(host)) return false;
   const dx = x.replace(/\D/g, ''), dy = y.replace(/\D/g, '');
   return dx === dy && dx.length >= 3 && dice(x, y) >= 0.6;
 }
 
 const nameCore = (n: string): string => n.normalize('NFC').replace(/공모전|공모|경진대회|대회|contest|competition/gi, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
-const orgCore = (o: string | null | undefined): string => (o ?? '').replace(/\(.*$/, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+/** 주최 — 괄호 글과 안 닫힌 괄호 뒤는 뺀다. 괄호 뒤에 이어진 글자는 남긴다(「…Technology (IIT), Hyderabad」와 「…, Jodhpur」는 다른 학교. 12/24) */
+const orgCore = (o: string | null | undefined): string => (o ?? '').replace(/\([^)]*\)/g, ' ').replace(/\(.*$/, '').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 /** 같은 마감일 때만 부르는 보조 — 사이트마다 부제를 붙이거나(「(우리 삶 속의 …)」) 앞뒤에 문구를 더하거나 주최를 달리 적은 같은 대회(12/22 웹 검수 r1).
  *  숫자열(회차·연도)이 같고, 한쪽 핵심(괄호 부제를 뗀 것 포함)이 다른 쪽 핵심에 통째로 들어 있어야 한다 — 같은 주최는 6자, 다른 주최는 8자 이상.
  *  낱말 하나만 다른 별개 공고(B-Track/D-Track, 일본어/중국어 필사단)는 엮지 않는다. */
@@ -206,7 +228,8 @@ function hostWords(a: ContestLike, b: ContestLike): boolean {
   if (ha.length < 2 || ha !== hb || !digitsMatch(a.name, b.name)) return false;
   const wa = nameWords(a.name, ha), wb = nameWords(b.name, hb);
   // 앞머리 일치는 한글 낱말만(조사) — 영문은 통째로 같아야(Robo Race↔Robowars, Agentic↔Agent는 다른 대회)
-  const hit = (t: string, u: string) => t === u || (/^[가-힣]{2,}$/.test(t) && /^[가-힣]{2,}$/.test(u) && (u.startsWith(t) || t.startsWith(u)));
+  // 남는 글자가 조사만큼(3자까지)일 때만 — 「청소년」과 「청소년교육지원장학금」은 다른 낱말이다(12/24)
+  const hit = (t: string, u: string) => t === u || (/^[가-힣]{2,}$/.test(t) && /^[가-힣]{2,}$/.test(u) && Math.abs(t.length - u.length) <= 3 && (u.startsWith(t) || t.startsWith(u)));
   const covered = (xs: string[], ys: string[]) => xs.length >= 2 && xs.join('').length >= 6 && xs.every((t) => ys.some((u) => hit(t, u)));
   return covered(wa, wb) || covered(wb, wa);
 }

@@ -26,7 +26,7 @@ if (!wk) console.log('사파리 엔진 못 띄움');
 
 const TEAM = '이 공고 팀원 찾기', CAND = '이 공고 후보 보기', REVIEW = '요건 검토', READ = '심사에서 보는 4가지 먼저 보기', RESUME = '내 초안 이어 쓰기';
 // [이름, 주소, 나와야 하는 줄 | null(팀원 찾기가 있기만 하면 됨), PC 상자 높이(정한 모양, 횟수 안내 44를 뺀 값)]
-const CASES = [['개인만', '2027-44daca5c', [REVIEW, READ], 323], ['서류지원', '2026-6ab16c2a', [REVIEW], 222], ['장학', '2026-ai-be167260', [], 150], ['오디션', '2026-b94c5e89', [], 150],
+const CASES = [['개인만', '2027-44daca5c', [REVIEW, READ], 323], ['서류지원', '2026-6ab16c2a', [REVIEW], 222], ['장학-글없음', '2026-ai-be167260', [REVIEW], 222], ['장학-글있음', '2027-2-ddf6ffe8', [], 150], ['오디션', '2026-b94c5e89', [], 150],
   ['그대로-사진영상', 'g-634c294e', null], ['그대로-팀오디션', '2026-b588779a', null], ['그대로-창업오디션', '2027-batch-31037f5c', null], ['그대로-단체오디션', 'g-39ea3210', null], ['그대로-듀엣오디션', 'sine-wave-0ab8e538', null], ['그대로-밴드오디션', 'g-eab3935e', null]];
 let n = 0, bad = 0;
 const phone = (w, h) => ({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), pc = (w) => ({ viewport: { width: w, height: 800 } });

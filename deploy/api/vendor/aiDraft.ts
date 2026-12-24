@@ -19,6 +19,8 @@ export const DRAFT_MAX_EXAMPLES = 2;
 
 export interface DraftSection { heading: string; body: string; }
 export interface ParsedDraft { sections: DraftSection[]; ok: boolean; reasons: string[]; }
+/** 판정이 읽는 칸 — 제출물(deliverable)은 장학금만 본다 */
+export type GateListing = Pick<Listing, 'name' | 'category' | 'judging'> & Partial<Pick<Listing, 'deliverable'>>;
 export type DraftGate = 'ai_forbidden' | 'not_writing' | 'no_criteria';
 
 /** 초안 목차 = 원문에 나온 순서. 화면의 평가항목은 배점순이라 pos(원문 순서)로 되돌린다. pos가 없으면 받은 순서 그대로. */
@@ -36,16 +38,21 @@ const NONCOMP_RE = /선착순|심사\s*없|심사\s*해당\s*없|점수\s*(?:심
 /** 사람이 계획서를 평가한다는 말 — 있으면 쓸 글이 있는 공고 */
 const COMPETITIVE_RE = /심사위원|평가위원|면접|발표|대면|현장실사|배점\s*평가|사업계획서|계획서\s*평가|프레젠테이션|PT\b/;
 
-/** 장려금·대출·수수료 환급·바우처처럼 요건만 맞으면 받는 지원(신청서·계획서 작성이 본질이 아님). 공식 평가항목이 있거나 계획서를 심사하면 false. */
-export function notWritingSupport(l: Pick<Listing, 'name' | 'category' | 'judging'>, officialCriteria: boolean): boolean {
-  if (officialCriteria || l.category !== '지원사업') return false;
+/** 장학금 제출물 가운데 지원자가 쓰는 글(자기소개서·에세이·계획서·지원 동기, 질문에 글로 답하는 신청서). 자기소개 영상은 글이 아니다 */
+const ESSAY_RE = /자기\s*소개\s*서|자소서|에세이|계획서|지원\s*동기|글로\s*답/;
+
+/** 요건만 맞으면 받는 지원(신청서·계획서 작성이 본질이 아님) — 장려금·대출·환급·바우처, 그리고 제출물에 글이 없는 장학금(모르면 없는 것으로 본다). 공식 평가항목이 있거나 계획서를 심사하면 false. */
+export function notWritingSupport(l: GateListing, officialCriteria: boolean): boolean {
+  if (officialCriteria) return false;
+  if (l.category === '장학') return !ESSAY_RE.test(l.deliverable ?? '');
+  if (l.category !== '지원사업') return false;
   const judging = l.judging ?? '';
   if (COMPETITIVE_RE.test(judging)) return false;
   return BENEFIT_RE.test(l.name) || NONCOMP_RE.test(judging);
 }
 
 /** 초안을 만들어도 되나 — null이면 만든다. 서버·프롬프트·내보내기가 같은 판정을 쓴다. frame.source는 buildPrepFrame의 값('공식'이면 평가항목이 원문). */
-export function draftGate(l: Pick<Listing, 'aiUse' | 'name' | 'category' | 'judging'>, frame: { criteria: unknown[]; source?: string }): DraftGate | null {
+export function draftGate(l: GateListing & Pick<Listing, 'aiUse'>, frame: { criteria: unknown[]; source?: string }): DraftGate | null {
   if (!draftAllowed(l)) return 'ai_forbidden';
   if (!frame.criteria.length) return 'no_criteria';
   if (notWritingSupport(l, frame.source === '공식')) return 'not_writing';
