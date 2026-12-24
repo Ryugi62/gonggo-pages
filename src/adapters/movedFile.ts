@@ -15,6 +15,7 @@ const KEYED = ['data/kit.json', 'data/prep.json', 'data/criteria-verified.json']
 const RIGHT = ['uniqlo-global-management-program-2027-1da7edee', // 다른 쪽은 3·4학년만이라 적음. 주최 공고에는 학년 제한이 없다(12/23)
   '2027-2-superb-ai-x-bdai-vision-ai-8ee123c3', // 다른 쪽(씽굿 113007)은 원문이 지워진 글이다(12/24). 준비 자료는 이쪽으로 옮기고 출처를 링커리어로
   'kpr-24-kpr-pr-e4e05e1e', '2027-44daca5c', '2027-7ab3dad6', // 블로그 글이 가리키는 쪽(12/24)
+  'ai-6ceac3bb', // 무신사 스튜디오 — 씽굿 글만 주최 접수 쪽과 주제, 마감(1/17)이 같다. 링커리어와 위비티는 옛 주제와 1/15(12/24)
   '2027-19-aec2acfc', '2027-2-ddf6ffe8', '2027-7bf9ce2a', '2027-2d990e39', '2027-8f5979c6', '2027-602-dc2ade34']; // 장학금 — 분류가 장학이고 자격을 주최 글과 맞춘 쪽(12/24)
 
 /** 주최 원문과 어긋나 옮기지 않는 줄 */
