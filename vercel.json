@@ -4,6 +4,7 @@
   "buildCommand": "astro build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "git": { "deploymentEnabled": false },
   "redirects": [
     { "source": "/((?!google[0-9a-f]+\\.html$|naver[0-9a-f]+\\.html$).*)", "destination": "https://gonggo.oaksoo.com/$1", "statusCode": 301 }
   ]
