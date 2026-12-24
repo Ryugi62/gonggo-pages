@@ -19,6 +19,7 @@ test -f dist/index.html || { echo "dist 없음 — npm run build 먼저"; exit 1
 test -f dist/pro/index.html || { echo "AWS 빌드 아님 — DEPLOY_TARGET=aws npm run build 먼저"; exit 1; }
 
 ssh "$HOST" "mkdir -p $REMOTE/site $REMOTE/conf/nginx $REMOTE/logs"
+ssh "$HOST" bash -s -- backup "$REMOTE" "$(TZ=Asia/Seoul date +%Y%m%d-%H%M%S)" < deploy/aws/site-backup.sh   # 되돌릴 사본, 최근 3개만(SPEC §74) — 손으로 따로 뜨지 않는다
 rsync -az --delete dist/ "$HOST:$REMOTE/site/"
 MOVED="$(mktemp -d)" && node scripts/moved-maps.ts "$MOVED" && ssh "$HOST" "mkdir -p $REMOTE/conf/nginx/moved" && chmod 755 "$MOVED" && chmod 644 "$MOVED"/* && rsync -az "$MOVED/" "$HOST:$REMOTE/conf/nginx/moved/"   # 옛 주소 표(SPEC §69)
 rsync -az deploy/aws/nginx.conf "$HOST:$REMOTE/conf/nginx/default.conf"
