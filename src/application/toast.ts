@@ -16,6 +16,11 @@ export function copyFailLine(touch: string, mouse: boolean = matchMedia('(hover:
   return `복사하지 못했어요. ${mouse ? `글을 끌어서 고른 뒤 복사해 주세요${touch.endsWith('.') ? '.' : ''}` : touch}`;
 }
 
+/** 상자 버튼에 붙는 알림의 복사 실패 글 — 한 줄에 들어가게 줄인다(§78) */
+export function copyFailShort(mouse: boolean = matchMedia('(hover: hover) and (pointer: fine)').matches): string {
+  return `복사하지 못했어요. ${mouse ? '글을 끌어서' : '길게 눌러'} 복사해 주세요`;
+}
+
 /** at = 누른 버튼, wide = 버튼과 같은 폭으로, short = 버튼에 붙을 때 쓸 짧은 글 */
 export function showToast(msg: string, o: { at?: HTMLElement; wide?: boolean; short?: string; ms?: number; gap?: number } = {}): void {
   const t = document.getElementById('toast');

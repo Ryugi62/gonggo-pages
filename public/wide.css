@@ -103,3 +103,10 @@
 }
 
 @media (min-width: 900px) and (max-height: 320px) { body:has(main > #frame) .frame-bar:not([hidden]) { position: static; } }   /* 창이 상자보다 낮으면 붙이지 않는다 */
+
+/* 캘린더에 담기 — 키보드로 쓸 때의 테두리. 위의 마감 글에 안 닿게 위아래 6 안쪽, 양옆 8 바깥. 마우스로 닫은 뒤(.quiet)에는 없다(§78) */
+@media (min-width: 900px) {
+  .cal-add { position: relative; }
+  .cal-add:focus-visible { outline: none; }
+  .cal-add:focus-visible:not(.quiet)::after { content: ''; position: absolute; inset: 6px -8px; border-radius: 8px; outline: 2px solid var(--brand); }
+}

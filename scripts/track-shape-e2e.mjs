@@ -99,7 +99,7 @@ async function run([nm, opt, colorScheme, br]) {
     else ok('알림 바 위 8', near(bar.t - t.b, 8) && t.text.includes('이제 문서에'), [t, bar]);
     await shot('7알림');
     await p.evaluate(() => { window.__block = true; document.execCommand = () => false; }); await p.click('#copy-md'); await p.waitForTimeout(120); t = await box(p, '#toast');
-    ok('복사 실패 글', wide ? t.text.includes('끌어서') && near(t.h, 48) && bar.b - t.b >= 12 && near(t.w, btn.w) : t.text.includes('길게 눌러'), t); await shot('8복사실패');
+    ok('복사 실패 글', wide ? t.text.includes('끌어서') && near(t.h, 36) && bar.b - t.b >= 7 && near(t.w, btn.w) : t.text.includes('길게 눌러'), t); await shot('8복사실패');
     await p.evaluate(() => { window.__block = false; }); await p.click('#more-sum'); await p.locator('#copy-ai').scrollIntoViewIfNeeded(); await p.click('#copy-ai'); await p.waitForTimeout(120);
     t = await box(p, '#toast'); const ai = await box(p, '#copy-ai'), stuck = (a, b) => near(a.t - b.b, 8) || near(b.t - a.b, 8);
     if (wide) {
