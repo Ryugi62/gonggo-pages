@@ -51,7 +51,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   .cal-add:active { opacity: .6; }
   .il { flex: none; width: 56px; font-size: 15px; line-height: 24px; color: var(--muted); }
   .iv { flex: 1; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 28px; font-weight: 600; }
-  [data-when-time], [data-when-date] { white-space: nowrap; }   /* 사파리 26.4는 붙임 글자를 무시한다(§79) */
+  .iv [data-when-time], .iv [data-when-date] { white-space: nowrap; }   /* 사파리 26.4는 붙임 글자를 무시한다(§79) */
   .trk { display: block; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--sub); }   /* 다음 부문 마감 — 누르지 않아도 첫 줄 바로 밑에(§71) */
   .trk[hidden] { display: none; }
   .iv:has(> .iv-jump, > .iv-src) { padding: 0; }

@@ -197,7 +197,7 @@ import { SCREEN_COPY, EMPTY_STATE } from '@gonggokok/core';
         const li = document.createElement('li');
         const a = document.createElement('a'); a.className = 'row'; a.href = l.past ? `/start/review/?n=${encodeURIComponent(cleanTitle(l.name))}&from=pick` : `/start/review/?g=${encodeURIComponent(l.slug)}&from=pick`;   // 지난 대회는 열린 풀에 없어 이름 틀로(공고 정보는 지어내지 않는다)
         const rt = document.createElement('span'); rt.className = 'rt';
-        const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
+        const b = document.createElement('b'); setKept(b, cleanTitle(l.name));
         const m = document.createElement('span'); setKept(m, l.past && l.deadline ? pastLine(l.deadline, today) : cardMeta(l, today, kstNow().hm));
         rt.append(b, m); a.append(rt);
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

@@ -124,7 +124,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta googleNoindex={!googleIndexable} toTop={body.lead.length > 0} ogImage={og ? ogImagePath(og) : undefined}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
-  <h1>{shownName}</h1>
+  <h1><Keep text={shownName} /></h1>
   {subtitle && <p class="d-orig small">{subtitle}</p>}
 
   {organizer && <p class="d-org">{organizer}</p>}
@@ -168,14 +168,14 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   {bodyBlocks.map((b) => (
   <section aria-label={BODY_LABEL[b.kind]}>
     <h2>{BODY_LABEL[b.kind]}</h2>
-    {b.lines.map((ln) => <p class="sub">{ln}</p>)}
+    {b.lines.map((ln) => <p class="sub"><Keep text={ln} /></p>)}
   </section>
   ))}
 
   {pf && !closed && (
   <section aria-labelledby="pf-sum-h">
     <h2 id="pf-sum-h">원문에서 정리한 내용</h2>
-    <dl class="sum-facts"><dt>참가 대상</dt><dd>{pf.audience}</dd><dt>만들 결과물</dt><dd>{pf.work}</dd><dt>제출 전 확인</dt><dd>{pf.check}</dd></dl>
+    <dl class="sum-facts"><dt>참가 대상</dt><dd><Keep text={pf.audience} /></dd><dt>만들 결과물</dt><dd><Keep text={pf.work} /></dd><dt>제출 전 확인</dt><dd><Keep text={pf.check} /></dd></dl>
   </section>
   )}
   <section class="rows" style="margin-top:0" data-closed-show hidden={!closed} aria-label="끝난 원문">   {/* 5차 검수: 앱 문 줄과 같은 묶음처럼 붙임 */}

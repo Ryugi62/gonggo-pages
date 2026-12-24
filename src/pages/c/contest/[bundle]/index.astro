@@ -4,6 +4,7 @@ import Layout from '../../../../layouts/Layout.astro';
 import BundleChips from '../../../../components/BundleChips.astro';
 import SoonRow from '../../../../components/SoonRow.astro';
 import Keep from '../../../../components/Keep.astro';
+import When from '../../../../components/When.astro';
 import { bundles, hasFeed, today, nowHM } from '../../../../adapters/site/data.ts';
 import { bundlePath, bundleFeed, type Bundle } from '../../../../domain/bundle.ts';
 import { foldRows } from '../../../../application/soonFold.ts';
@@ -48,7 +49,7 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
     {lists.map(({ id, rows }) => {
       const ul = <ul class="b-rows" id={id}>{rows.map(({ l, label, tone, due, time }) => (
         <li data-slug={l.slug} data-name={l.name} data-group={id} data-tracks={keepDate(trackData(l, today, false) ?? '') || undefined} data-row-deadline={l.deadline ?? '9999-12-31'} data-row-time={time}>
-          <a class="row" href={`/g/${l.slug}/`}><span class={`bd ${tone}`.trim()} data-deadline={l.deadline ?? undefined} data-deadline-time={time}>{label}</span><span class="rt"><b>{displayTitle(cleanTitle(l.name))}</b><span>{l.tracks ? <><span data-when><Keep text={due.replace(/ 마감$/, '')} /></span> 마감</> : <Keep text={due} />}</span>{l.organizer && <span class="org">{l.organizer}</span>}</span></a>
+          <a class="row" href={`/g/${l.slug}/`}><span class={`bd ${tone}`.trim()} data-deadline={l.deadline ?? undefined} data-deadline-time={time}>{label}</span><span class="rt"><b>{displayTitle(cleanTitle(l.name))}</b><span>{l.tracks ? <><When text={due.replace(/ 마감$/, '')} /> 마감</> : <Keep text={due} />}</span>{l.organizer && <span class="org">{l.organizer}</span>}</span></a>
         </li>))}</ul>;
       return id === 'b-rest' ? ul : <section id="soon" hidden={!soon.length} aria-labelledby="soon-h"><h2 id="soon-h">3일 안에 마감해요</h2>{ul}</section>;
     })}

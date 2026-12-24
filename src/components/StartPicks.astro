@@ -165,7 +165,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       const bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = ddays[k] ?? '';
       const tone = badgeClassOfDday(ddays[k] ?? ''); if (tone) bd.classList.add(tone);
       const rt = document.createElement('span'); rt.className = 'rt';
-      const t = document.createElement('b'); t.textContent = n; rt.append(t);
+      const t = document.createElement('b'); setKept(t, n); rt.append(t);
       const act = document.createElement('span'); act.className = 'row-act'; act.textContent = rowAction;   // 오른쪽 회색 글자 — 카드 꺾쇠(=상세로)와 동작이 달라 글자로 가른다(미니앱 r1)
       b.append(bd, rt, act);
       b.addEventListener('click', () => { goTo(k); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });

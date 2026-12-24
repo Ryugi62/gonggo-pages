@@ -184,8 +184,23 @@ export const PAGE_MAX = 40 * 1024;
 /** 상세 40KB 한도 — 넘친 쪽만, 접어 둔 공고 내용의 뒤 묶음(이름표 없으면 줄)부터 덜어 낸다(빌드 뒤 실제 크기로 판단). 다 덜면 접는 칸째 뺀다 */
 export function trimPage(html: string, max = PAGE_MAX): string {
   const size = (s: string) => new TextEncoder().encode(s).length;
+  const NB = /<span class="nb">([^<]*)<\/span>/g;
   let out = html;
+  // 12/24 r1 — 글을 덜기 전에: 공고 내용의 한 줄 묶음(.nb, §79, 접은 칸 → 보이는 칸) → 비슷한 대회 끝 줄(셋 남김) → 쪽 전체의 묶음. 글이 사라지는 것보다 낫다
+  for (const part of [/<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/, /<h2 id="body-h"[\s\S]*?(?=<p class="small body-src")/]) {
+    if (size(out) <= max) break;
+    const m = part.exec(out);
+    if (m) out = out.slice(0, m.index) + m[0].replace(NB, '$1') + out.slice(m.index + m[0].length);
+  }
   while (size(out) > max) {
+    // 공고 내용을 덜기 전에 비슷한 대회 목록의 끝 줄부터(셋은 남긴다, 12/24 r1)
+    const rel = /<ul class="rel rows"[^>]*>([\s\S]*?)<\/ul>/.exec(out);
+    if (rel && (rel[1].match(/<li[ >]/g) ?? []).length > 3) {
+      const li = rel[0].lastIndexOf('<li');
+      out = out.slice(0, rel.index + li) + out.slice(rel.index + rel[0].length - '</ul>'.length);
+      continue;
+    }
+    if (out.includes('<span class="nb">')) { out = out.replace(NB, '$1'); continue; }   // 그다음 쪽 전체의 한 줄 묶음
     const m = /<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/.exec(out);
     if (!m) { // 접은 칸이 없는데도 넘치면 보이는 몫의 마지막 묶음(하나는 남긴다)
       const from = out.indexOf('<h2 id="body-h"'), to = out.indexOf('<p class="small body-src"', from);

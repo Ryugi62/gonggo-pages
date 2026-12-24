@@ -83,6 +83,23 @@ describe('깨진 인용 (12/22 r1·r3)', () => {
 });
 
 describe('trimPage (SPEC §66)', () => {
+  it('보이는 공고 내용을 덜기 전에 비슷한 대회 끝 줄부터(셋은 남김, 12/24 r1)', () => {
+    const li = (n: number) => `<li data-row-deadline="2027-01-0${n}"><a class="row">대회 ${n} 이름이 꽤 길어요</a></li>`;
+    const page = `<h2 id="body-h">어떤</h2><p class="sub">첫 줄</p><h3>일정</h3><p class="sub">1월 23일 성결대학교</p><p class="small body-src">일부</p><ul class="rel rows" data-rows="rel">${[1, 2, 3, 4, 5].map(li).join('')}</ul>`;
+    const out = trimPage(page, new TextEncoder().encode(page).length - 10);
+    expect(out).toContain('1월 23일 성결대학교');
+    expect(out).toContain('대회 4');
+    expect(out).not.toContain('대회 5');
+    const tight = trimPage(page, new TextEncoder().encode(page).length - 3 * li(5).length);
+    expect((tight.match(/<li /g) ?? []).length).toBe(3);
+  });
+  it('글을 덜기 전에 접은 칸의 한 줄 묶음부터 푼다(12/24 r1)', () => {
+    const fold = `<details class="fold body-more"><summary>더</summary><p class="sub">접수 <span class="nb">1월 10일까지</span> 받아요</p><button>접기</button></details>`;
+    const page = `<h2 id="body-h">어떤</h2><p class="sub">첫 줄</p>${fold}<p class="small body-src">일부</p>`;
+    const out = trimPage(page, new TextEncoder().encode(page).length - 10);
+    expect(out).toContain('접수 1월 10일까지 받아요');
+    expect(out).not.toContain('class="nb"');
+  });
   const page = `<main><details class="fold body-more" data-x><summary>더 보기</summary><p class="sub">하나</p><p class="sub">둘</p></details><p>끝</p></main>`;
   it('한도 안이면 그대로, 넘치면 접은 칸의 뒤 줄부터, 다 덜면 칸째', () => {
     expect(trimPage(page, 1000)).toBe(page);

@@ -89,7 +89,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       const bd = document.createElement('span'); bd.className = 'bd';
       const label = it.row.deadline ? dDayLabel(it.row.deadline, today) : '상시'; bd.textContent = label === 'D-day' ? '오늘 마감' : label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
       const rt = document.createElement('span'); rt.className = 'rt';
-      const b = document.createElement('b'); b.textContent = it.row.name;
+      const b = document.createElement('b'); setKept(b, it.row.name);
       const kind = it.kind === 'idea' ? HOME_SHELF_COPY.ideaSub : it.kind === 'draft' ? HOME_SHELF_COPY.draftSub : it.kind === 'frame' ? HOME_SHELF_COPY.frameSub : HOME_SHELF_COPY.savedSub;
       const m = document.createElement('span'); setKept(m, [it.kind === 'saved' ? savedProgressText(read,it.row.slug,kind) : kind, whenText(it.row, today, now.hm)].join(' · '));
       rt.append(b, m); a.append(bd, rt); li.append(a); return li;

@@ -113,7 +113,7 @@ import BackLine from './BackLine.astro';
         const label = l.deadline ? dDayLabel(l.deadline, today) : '상시';
         bd.textContent = label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
         const rt = document.createElement('span'); rt.className = 'rt';
-        const b = document.createElement('b'); b.textContent = l.name;
+        const b = document.createElement('b'); setKept(b, l.name);
         const m = document.createElement('span'); setKept(m, [l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · '));
         rt.append(b, m); a.append(bd, rt); li.append(a); return li;
       }));
