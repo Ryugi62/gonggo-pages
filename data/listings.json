@@ -117845,20 +117845,23 @@
    "category": "장학",
    "kind": "공모",
    "deadline": "2027-01-03",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.campuspick.com/activity/view?id=37391",
    "organizer": "사회복지법인 백암복지재단",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "서울에서 주거비로 어려움을 겪고 있는 재학 중인 대학(원)생. 보건복지부 사회보장정보시스템 입주대상자 자격요건(무주택, 소득, 자산, 자동차가액)을 충족해야 함",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -123378,28 +123381,25 @@
    "category": "장학",
    "kind": "장학",
    "deadline": "2027-01-07",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
-   "url": "https://www.kosaf.go.kr/ko/notice.do?ctgrId1=0000000002&ctgrId2=0000000012",
-   "organizer": null,
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&page=1&ctgrId1=0000000002&ctgrId2=0000000012&seqNo=21508",
+   "organizer": "한국장학재단",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "재학생, 신입생, 편입생, 재입학생, 복학생 등 모든 학적",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "재학생은 1차 신청이 원칙",
-     "source": "https://www.kosaf.go.kr/ko/notice.do?ctgrId1=0000000002&ctgrId2=0000000012"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -144706,21 +144706,18 @@
    "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_20_01",
-   "organizer": null,
+   "organizer": "한국장학재단",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
+   "eligibilityQuote": "2026학년도 산업체 채용형 현장실습에 참여한 실습생을 지도한 기업현장교사로, 담당 실습생의 실습 기업과 같은 기업 재직자",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -144734,9 +144731,9 @@
    "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_19_01",
-   "organizer": null,
+   "organizer": "한국장학재단",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "국내 직업계고 3학년 학생 중 산업체 채용형 현장실습에 참여하고 현장실습 표준협약서를 작성한 현장실습생",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144744,7 +144741,8 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
