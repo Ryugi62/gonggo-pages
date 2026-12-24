@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { sitePaths } from '../../src/adapters/site/data.ts';
 
 // SPEC §13 산출물 (AC-36·AC-37) — npm run build 뒤 실행
 const C = 'https://gonggo.oaksoo.com';
@@ -24,7 +25,7 @@ describe('AC-36 R1 canonical·og:url·sitemap·robots·ics = 정식 주소', () 
   }, 120_000);
   it('sitemap <loc> 전부', () => {
     const locs = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.length).toBeGreaterThan(400);
+    expect(locs.length).toBe(sitePaths().length);
     for (const u of locs) expect(u.startsWith(`${C}/`), u).toBe(true);
   });
   it('robots Sitemap:', () => {

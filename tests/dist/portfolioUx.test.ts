@@ -2,6 +2,8 @@ import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync } from 'node:fs';
+import { isOpen } from '../../src/domain/freshness.ts';
+import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 
 // SPEC §42 — 산출물 단정
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -74,6 +76,7 @@ describe('§44 산출물', () => {
     expect(read('dist/c/contest/filter/index.html')).not.toContain('class="foot"');
   });
   it('AC-200 포트폴리오 공고 상세 = 원문에서 정리한 내용', () => {
-    expect(read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html')).toContain('원문에서 정리한 내용');
+    const kpr = siteData().listings.find((x) => x.slug === 'kpr-24-kpr-pr-e4e05e1e')!; // 1월 5일 마감 — 끝난 공고에는 이 칸이 없다
+    expect(read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html').includes('원문에서 정리한 내용')).toBe(isOpen(kpr as never, buildDay(), buildTime()));
   });
 });

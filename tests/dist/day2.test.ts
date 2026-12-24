@@ -1,4 +1,5 @@
 import { siteData } from './_data.ts';
+import { firstRows, FIND_ROW, index } from './_rules.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen, shownElig, audienceOf } from './_screen.ts';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -19,7 +20,7 @@ describe('AC-131 기준일 = 빌드 날', () => {
     let n = 0;
     for (const l of open) { const h = read(`dist/g/${l.slug}/index.html`); expect((h.match(/<a\b[^>]*data-intent="\/intent\/app-card"/g) ?? []).length, l.slug).toBe(0); n++; }
     console.log(`열린 상세(${T}) ${n}건`);
-    expect(n).toBeGreaterThan(1500);
+    expect(n).toBeGreaterThan(0); // 공고가 뭉텅이로 사라졌는지는 merge.test.ts가 지난 회차 자료와 견줘 막는다
   }, 120_000);
   it('홈 「마감 임박」·목록 행은 전부 오늘 이후', () => {
     for (const f of ['dist/index.html', ...readdirSync('dist/c').map((c) => `dist/c/${c}/index.html`), 'dist/t/' + readdirSync('dist/t')[0] + '/index.html']) {
@@ -29,8 +30,8 @@ describe('AC-131 기준일 = 빌드 날', () => {
   it('찾기(옛 홈): 마감 임박 여유 행(7일×12, 앞 10만 남기는 cap), 총수 속성, 주별 칩은 접힘 안에 DOM 유지', () => {
     const h = read('dist/find/index.html');   // 세 문 통일 U2: 옛 홈 목록은 /find/로
     // U5: 찾기는 서버가 마감 임박 앞 30행을 먼저 그리고(group="find") 스크립트가 pool.json으로 이어받는다 — 옛 7일×12 여유 행·cap·총수 속성은 없다
-    const soonRows = h.match(/<li data-row-deadline="([\d-]+)" data-group="find"/g) ?? [];
-    expect(soonRows.length).toBe(30);
+    expect((h.match(FIND_ROW) ?? []).length).toBe(firstRows().length); // 상시 공고가 앞 30행에 들면 마감 날짜가 있는 행은 30보다 적다
+    expect(firstRows().length).toBeGreaterThan(0);
     expect(h).toContain('id="count"');
     expect(read('dist/week/index.html')).toMatch(/<details class="fold"[^>]*>\s*<summary>마감 주별로 보기/); // §37: 주별 칩은 /week/ 접힘으로
   });
@@ -76,7 +77,7 @@ describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
       const h = read(`dist/g/${l.slug}/index.html`);
       // 23회차 r1(a454907): 인용이 칩(자격 행 값)과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 그리지 않고 자격은 정보 행 칩 링크로 남는다 — 인용을 싣는 상세는 아래 순서가 그대로
       const shown = !!shownElig(l);
-      const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), ...(h.includes('/read/"') ? [h.indexOf('/read/"')] : []), h.indexOf('id="rel-h"')]; // 읽는 법이 없는 분류(장학)는 행도 없다
+      const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), ...(h.includes('/read/"') ? [h.indexOf('/read/"')] : []), ...(index.related(l, 5).length ? [h.indexOf('id="rel-h"')] : [])]; // 비슷한 대회가 없으면 그 칸을 그리지 않는다(12/31 날짜로 돌려 드러남). 읽는 법이 없는 분류(장학)는 행도 없다
       expect(i.every((v) => v > 0), l.slug).toBe(true);
       expect([...i].sort((a, b) => a - b), l.slug).toEqual(i);
       if (shown) expect(h, l.slug).toContain('id="elig-q"'); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김

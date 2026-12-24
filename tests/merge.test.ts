@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { mergeListings } from '../src/application/mergeListings.ts';
 import { isOpen, quoteDeadlineTime, reconcileDeadlineTime } from '../src/domain/freshness.ts';
 import { buildSiteIndex } from '../src/application/buildSiteIndex.ts';
+import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { PUBLIC_KEYS } from '../src/application/exportPublicListings.ts';
 
 // SPEC §31 — 데이터 신선도: 라이브 URL은 하나도 없애지 않고(9617fee), 지금 열린 공고를 더한다
@@ -94,9 +95,16 @@ describe('실데이터 — 라이브 스냅숏(9617fee) ⊆ 현재 data/listings
     const PRIVACY_REMOVED = ['g-7857fd5e', ...(JSON.parse(readFileSync('data/takedown.json', 'utf8')) as { slug?: string }[]).flatMap((t) => (t.slug ? [t.slug] : [])), ...Object.keys(JSON.parse(readFileSync('data/moved.json', 'utf8')))]; // §69 합친 쪽은 옛 주소가 남은 쪽으로 간다
     expect(live.filter((l) => !s.has(l.slug) && !PRIVACY_REMOVED.includes(l.slug)).map((l) => l.slug)).toEqual([]);
   });
-  it('정리 기준일이 11/02가 아니고 열린 공고가 1,500건 이상', () => {
+  it('지난 회차에 있던 공고가 이번 회차에 뭉텅이로 빠지지 않는다 — 쪽은 그대로, 아직 마감 전이면 마감도 그대로거나 까닭이 적혀 있다', () => {
     expect(cur.generatedAt > '2026-11-19').toBe(true);
-    expect(cur.listings.filter((l) => isOpen(l, cur.generatedAt)).length).toBeGreaterThanOrEqual(1500);
+    // 열린 공고 수는 철마다 달라 숫자를 못 박지 않고, 저장된 지난 자료와 한 건씩 견준다
+    const before = JSON.parse(execFileSync('git', ['show', 'HEAD:data/listings.json'], { maxBuffer: 1 << 28 }).toString()).listings as any[];
+    const now = new Map(cur.listings.map((l) => [l.slug, l])), moved = JSON.parse(readFileSync('data/moved.json', 'utf8'));
+    const down = new Set((JSON.parse(readFileSync('data/takedown.json', 'utf8')) as { slug?: string }[]).map((t) => t.slug)), fixes = readDeadlineFixes('data/deadline-fix.jsonl');
+    const gone = before.filter((l) => !now.has(l.slug) && !moved[l.slug] && !down.has(l.slug)).map((l) => l.slug);
+    const shut = before.filter((l) => { const n = now.get(l.slug); return n && isOpen(l, cur.generatedAt) && !isOpen(n, cur.generatedAt) && !fixes.has(n.url); }).map((l) => l.slug);
+    expect({ gone, shut }).toEqual({ gone: [], shut: [] });
+    expect(cur.listings.some((l) => isOpen(l, cur.generatedAt))).toBe(true);
   });
   it('원문 인용에 날짜+시각이 있으면 마감 시각이 같다', () => {
     const bad = cur.listings.filter((l) => l.deadline && quoteDeadlineTime(l.eligibilityQuote, l.deadline) && quoteDeadlineTime(l.eligibilityQuote, l.deadline) !== l.deadlineTime);

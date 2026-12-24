@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
+import { handDeadline } from './_handDeadline.ts';
 import { withTrack } from '../src/domain/tracks.ts';
 
 const all = readListings('data/listings.json').listings;
@@ -24,7 +25,7 @@ describe('더 이른 마감을 맨 위에', () => {
     ['dex-duel-2027-f7a70b56', '2027-01-05'],
     ['2027-global-scaling-challenge-13ba6ac7', '2027-02-10'],
     ['hacksmart-2-0-hackathon-96b73182', '2026-12-31'],
-  ])('%s 는 %s', (slug, d) => expect(of(slug).deadline).toBe(d));
+  ])('%s 는 %s', (slug, d) => expect(of(slug).deadline).toBe(handDeadline(of(slug).url, d)));
   it('Tech Eximius는 12/25 필수 과제가 먼저, 그 뒤 프로젝트 제출', () => {
     const l = of('tech-eximius-3-0-0047b3cd'), at = (t: string) => withTrack(l, tracks.get(l.url), t);
     expect(at('2026-12-23')).toMatchObject({ deadline: '2026-12-25', track: '필수 과제' });

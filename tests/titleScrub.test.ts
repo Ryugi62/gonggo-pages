@@ -1,3 +1,4 @@
+import { supplyCap } from './_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { scrubTitle } from '../src/domain/titleScrub.ts';
@@ -37,6 +38,8 @@ describe('mergeListings — 옛 목록에도 적용', () => {
 describe('운영 데이터 전수', () => {
   it('listings.json 제목 머리 메모 // 0', () => {
     const all = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { name: string }[];
-    expect(all.filter((l) => /^.{1,30}?\s?\/\/\s?/.test(l.name) || /^요청에\s*의한\s*비공개/.test(l.name))).toEqual([]);
+    // 화면과 같은 규칙으로 본다 — 「A//B」나 주소가 든 제목은 메모가 아니라 그런 공고가 새로 들어와도 걸리지 않아야 한다
+    expect(all.filter((l) => scrubTitle(l.name).name !== l.name || /^요청에\s*의한\s*비공개/.test(l.name))).toEqual([]);
+    supplyCap('제목 앞쪽에 //가 있어 사람이 볼 공고', all.filter((l) => /^.{1,30}?\s?\/\//.test(l.name)).length, 1); // 규칙이 모르는 새 메모(12/22 「gjw //」)는 회차에서 경고로 알린다
   });
 });

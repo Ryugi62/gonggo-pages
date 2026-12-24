@@ -2,7 +2,8 @@ import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { alarmDays, calendarChoice } from '../../src/domain/ics.ts';
-import { buildDay } from '../../src/infrastructure/config.ts';
+import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
+import { isOpen } from '../../src/domain/freshness.ts';
 import { tracksLeft, type DeadlineTrack } from '../../src/domain/tracks.ts';
 
 // SPEC §69 — 완성본에서 본다
@@ -28,6 +29,6 @@ describe('§69 완성본', () => {
           if (!ts) expect(c.fileNote.includes('7일 전과') ? 2 : c.fileNote.includes('하루 전') ? 1 : 0, `${l.slug} ${d}`).toBe(own); else expect(own > 0, l.slug).toBe(c.fileNote.includes('알려'));
         } }
     }
-    expect(seen).toBeGreaterThan(500);
+    expect(seen).toBe(L.filter((l) => l.deadline && isOpen(l as never, T, buildTime())).length); // 마감일이 있는 열린 공고 전부에 단추가 있다
   }, 60_000);
 });

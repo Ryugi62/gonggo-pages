@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { withTrack } from '../src/domain/tracks.ts';
 import { deadlineEvents } from '../src/domain/ics.ts';
+import { handDeadline } from './_handDeadline.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
@@ -14,7 +15,7 @@ describe('주최 글의 이른 마감', () => {
     expect(at).toMatchObject({ deadline: '2026-12-25', track: '신청' });
     expect(deadlineEvents(at, 'https://x.kr', '2026-12-23').map((e) => e.date)).toEqual(['2026-12-25', '2026-12-29']);
   });
-  it('Build Setu는 12/25 전까지라 12/24', () => expect(get('build-setu-2026').deadline).toBe('2026-12-24'));
+  it('Build Setu는 12/25 전까지라 12/24', () => { const l = get('build-setu-2026'); expect(l.deadline).toBe(handDeadline(l.url, '2026-12-24')); });
   it('Nexus Ecoverse는 12/23 12:30에 닫힘', () => {
     expect(isOpen(get('nexus-ecoverse'), '2026-12-23', '12:29')).toBe(true);
     expect(isOpen(get('nexus-ecoverse'), '2026-12-23', '12:30')).toBe(false);

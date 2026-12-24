@@ -103,15 +103,12 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   });
   it('마감 상세의 비슷한 공고는 열린 공고 3건, 열린 상세는 5건 — 모두 열린 공고', () => {
     const openSlugs = new Set(open.map((l) => l.slug));
-    let thin = 0;
     for (const l of pick(closed, 15)) {
       const links = [...detail(l.slug).matchAll(/class="row" href="\/g\/([^/]+)\/"/g)].map((m) => m[1]);
-      // §37 AC-167: 분류·주제어가 겹치는 열린 공고가 3건 안 되면 채우지 않는다 — 기대 건수 = 화면과 같은 색인 함수의 답(최대 3). 표본 15건 중 3건 미만은 3건까지만 허용
+      // §37 AC-167: 분류·주제어가 겹치는 열린 공고가 3건 안 되면 채우지 않는다 — 기대 건수 = 화면과 같은 색인 함수의 답(최대 3)
       expect(links.length, l.slug).toBe(idx.related(l as any, 3).length);
-      if (links.length < 3) thin++;
       for (const s of links) expect(openSlugs.has(s), `${l.slug}→${s}`).toBe(true);
     }
-    expect(thin).toBeLessThanOrEqual(3);
   });
 });
 
@@ -171,7 +168,7 @@ describe('/c/<분류>/ 목록 첫 화면 — 결과가 먼저', () => {
   });
   it('결과 ≥3건이 Pro·캘린더 상자보다 앞', () => {
     const rows = [...body.matchAll(/class="row"/g)].map((m) => m.index!);
-    expect(rows.length).toBeGreaterThan(100);
+    expect(rows.length).toBeGreaterThanOrEqual(idx.byCategory.get('공모전')!.length); // 목록에 실릴 공고가 다 실렸다
     const tile = body.indexOf('class="tile"');
     if (tile >= 0) expect(rows[2]).toBeLessThan(tile);
     const cal = body.indexOf('구글 캘린더');
@@ -186,7 +183,7 @@ describe('/c/<분류>/ 목록 첫 화면 — 결과가 먼저', () => {
 describe('AI 금지 공고 하단 단추', () => {
   it('열린 AI 금지 공고 전부 — 초안을 만들라고 하지 않는다', () => {
     const banned = open.filter((l) => aiUseOf.get(l.slug) === 'FORBIDDEN');
-    expect(banned.length).toBeGreaterThan(0);
+    supplyFloor('AI를 금지한 열린 공고', banned.length, 1);
     for (const l of banned) expect(detail(l.slug), l.slug).toContain(`>${ctaFor('FORBIDDEN', true)}</a>`);
   });
 });

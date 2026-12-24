@@ -6,6 +6,8 @@ import { buildPrepSources } from '../src/application/prepSources.ts';
 import { buildPool, encodePool, decodePool, toCoreListing, pickCard, START_STEPS, answersToConditions, canAdvance, frameSourceLabel, NO_GHOSTWRITING, recommend, buildPrepFrame, hasOfficialCriteria } from '../src/application/startFlow.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { buildDay } from '../src/infrastructure/config.ts';
+import { isOpen } from '../src/domain/freshness.ts';
+import { isAudition } from '../src/domain/topic.ts';
 import { criteriaConfidence } from '@gonggokok/core';
 import type { PublicListing } from '../src/domain/listing.ts';
 
@@ -114,7 +116,7 @@ describe.runIf(hasData)('SPEC v1.0 S2·S3 — 실데이터', () => {
     ['대학생', '무관', ['상금'], 3, '온라인만'], ['졸업·취준', '예체능', ['경력'], 15, '대면 가능'], ['대학생', '상경', ['창업 자금'], 8, '온라인만'],
   ] as const;
   it('pool이 열린 공고 대부분을 담고 전송 크기(gzip) 250KB 이하·원본 1MB 이하, 금지 토큰 0', () => {
-    expect(pool.length).toBeGreaterThan(1000);
+    expect(pool.length).toBe(file.listings.filter((l: any) => isOpen(l, today) && !isAudition(l)).length); // 열린 공고에서 오디션만 뺀 전부
     const s = JSON.stringify(encodePool(pool));
     // 실측 12/02: 613KB · gzip 161KB → 12/04 데이터(열린 공고 1,869): 691KB. 화면이 받는 건 gzip이라 전송 크기를 컷으로(§55, 데이터 증가 대비)
     supplyCap('추천 자료 전송 크기', gzipSync(s).byteLength, POOL_GZIP_MAX);   // 12/21 열린 공고 2,507건(합친 뒤)에 gzip 213KB

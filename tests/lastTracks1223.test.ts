@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { withTrack } from '../src/domain/tracks.ts';
 import { deadlineEvents } from '../src/domain/ics.ts';
+import { handDeadline } from './_handDeadline.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import { readDeadlineFixes, readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { dropFilledTime } from '../src/application/deadlineFix.ts';
@@ -20,7 +21,7 @@ describe('남은 마감', () => {
     expect(at('hacknsky-2027', '2026-12-23')).toMatchObject({ deadline: '2027-01-05', track: '주최 대학 학생' });
     expect(at('hacknsky-2027', '2027-01-06')).toMatchObject({ deadline: '2027-01-06', track: '다른 학교 학생' });
   });
-  it.each([['build-with-ai-pico', '2027-02-02', '05:00'], ['teens-in-ai-global', '2027-02-16', '03:45'], ['phystech-2027', '2027-06-27', '01:00']])('%s 현지 마감은 한국 시각으로', (s, d, t) => expect(get(s)).toMatchObject({ deadline: d, deadlineTime: t }));
+  it.each([['build-with-ai-pico', '2027-02-02', '05:00'], ['teens-in-ai-global', '2027-02-16', '03:45'], ['phystech-2027', '2027-06-27', '01:00']])('%s 현지 마감은 한국 시각으로', (s, d, t) => { const l = get(s), day = handDeadline(l.url, d); expect(l.deadline).toBe(day); if (day === d) expect(l.deadlineTime).toBe(t); });
   it('공단기 체험단은 23:59까지 열려 있고 다시 내보내도 시각이 남는다', () => {
     const l = get('2027-62790cf9');
     expect(isOpen(l, '2026-12-23', '23:58')).toBe(true);

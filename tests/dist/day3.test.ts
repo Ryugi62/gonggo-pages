@@ -24,7 +24,7 @@ describe('AC-141 밀림 0', () => {
 
 describe('AC-142·143 마감 시각·원문 길', () => {
   it('00:00 시각은 화면에 안 싣고 작은 글씨 안내만, 그 밖 시각은 그대로', () => {
-    const z = open.find((l: any) => l.deadlineTime === '00:00' && existsSync(`dist/g/${l.slug}/index.html`));
+    const at0 = (l: any) => l.deadlineTime === '00:00' && existsSync(`dist/g/${l.slug}/index.html`), z = open.find(at0) ?? data.listings.find(at0); // 열린 것이 없는 날은 마감된 쪽으로 본다(쪽은 지워지지 않는다)
     expect(z).toBeTruthy();
     const h = read(`dist/g/${z.slug}/index.html`);
     const heroRaw = h.match(/<ul class="info-rows"[\s\S]*?<\/ul>/)![0];   // 5회차: 마감 배지·날짜는 정보 행 3줄로

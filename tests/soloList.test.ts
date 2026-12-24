@@ -1,6 +1,5 @@
-import { supplyFloor } from './_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
-import { soloList, soloListFor, soloMonthLabel, SOLO_MIN } from '../src/application/soloList.ts';
+import { soloList, soloListFor, soloMonthLabel } from '../src/application/soloList.ts';
 // 규칙 사례는 11월 고정 달로 잰다(SOLO_MONTH는 달이 바뀌면 갱신 — 12/01 12월)
 const soloNov = (ls: PublicListing[], t: string) => soloListFor(ls, t, '2026-11');
 import { findForbidden } from '../src/domain/privacy.ts';
@@ -38,10 +37,9 @@ describe('AC-82 soloList', () => {
   it('같은 공고명·마감 중복은 1건', () => {
     expect(soloNov([L({ name: 'z' }), L({ name: 'z', slug: 'z2' })], T)).toHaveLength(1);
   });
-  it('금지 토큰 0 — 실제 공개 파일, 게시 하한', async () => {
+  it('금지 토큰 0 — 실제 공개 파일(3건 미만인 날은 목록을 싣지 않는다 — 완성본 시험이 본다)', async () => {
     const d = (await import('../data/listings.json')).default as any;
     const r = soloList(d.listings, d.generatedAt);
-    supplyFloor('혼자 낼 수 있는 이달 공고', r.length, SOLO_MIN);
     for (const x of r) expect(findForbidden(`${x.listing.name} ${x.quote}`)).toEqual([]);
   });
   it('화면 달 글자 = SOLO_MONTH(§23 갱신 한 곳)', () => {

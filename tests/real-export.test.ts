@@ -19,7 +19,7 @@ describe.runIf(existsSync(path))('AC-9 실제 내보내기 파일', () => {
   });
   it('Pro §2-1·2 공개 ≥1,500건, 조항 또는 자격 인용 1칸 이상 ≥50% (§60: 매일 수집 행은 목록 표만 담아 얇다 — 60%에서 낮춤)', () => {
     const ls = data().listings;
-    expect(ls.length).toBeGreaterThanOrEqual(1500);
+    expect(ls.length).toBeGreaterThanOrEqual(1500); // 쪽은 지워지지 않아 줄지 않는 수
     const filled = ls.filter((l: any) => l.clauses.length > 0 || l.eligibilityQuote).length;
     supplyFloor('조항 또는 자격 인용이 있는 공고 비율', filled / ls.length, 0.5);
   });

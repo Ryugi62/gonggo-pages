@@ -1,4 +1,5 @@
 import { siteData } from './_data.ts';
+import { firstRows, FIND_ROW } from './_rules.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
@@ -68,8 +69,7 @@ describe('§48 산출물', () => {
   it('AC-224 → §55 T1: 홈 고정 CTA = 추천(/start/), 마감 임박 전체 목록은 목록 아래 행', () => {
     expect(home).toMatch(/<a class="cta" href="\/start\/">나한테 맞는 대회 보기<\/a>/);   // 세 문 통일 U2: core home.cta
     const find = read('dist/find/index.html');
-    const soon = [...find.matchAll(/<li data-row-deadline="[^"]*" data-group="find"[\s\S]*?<\/li>/g)].map((m) => m[0]);
-    expect(soon.length).toBe(30);   // U5: 마감 임박순 앞 30행이 서버에 있다(공모전만이 아니라 전체 칩 기본)
+    expect((find.match(FIND_ROW) ?? []).length).toBe(firstRows().length);   // U5: 마감 임박순 앞 30행이 서버에 있다(공모전만이 아니라 전체 칩 기본)
   });
   it('AC-228 읽는 법 행 문구', () => {
     const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');

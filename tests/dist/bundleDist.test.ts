@@ -2,6 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, globSync } from 'node:fs';
 import { BUNDLES } from '../../src/domain/bundle.ts';
+import { bundles, hasFeed } from '../../src/adapters/site/data.ts';
+import { calPageFeeds } from './_rules.ts';
 const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
 describe('§72 분야 묶음', () => {
   it('다섯 쪽이 열리고 제목·설명·목록·상자의 수가 같다', () => {
@@ -13,19 +15,19 @@ describe('§72 분야 묶음', () => {
       return n;
     });
     for (const b of BUNDLES) { const side = page(`/c/contest/${b.slug}/`).match(/<section class="b-side"[\s\S]*?<\/section>/)![0]; for (const n of counts) expect(side).toContain(`>${n}</span>`); }
-    expect(counts[0]).toBeGreaterThan(20);
+    expect(counts).toEqual(bundles.map((x) => x.items.length)); // 그날 자료에서 고른 수와 같다
   });
   it('캘린더 담기가 있으면 주소와 화면이 함께 있고, 대학생 전체 캘린더와 주소가 다르다', () => {
     for (const b of BUNDLES) {
       const has = existsSync(`dist/cal/contest-${b.slug}.ics`);
-      expect(existsSync(`dist/c/contest/${b.slug}/cal/index.html`)).toBe(has); expect(page(`/c/contest/${b.slug}/`).includes('캘린더로 받기')).toBe(has);
+      expect(has).toBe(hasFeed(`contest-${b.slug}`)); expect(existsSync(`dist/c/contest/${b.slug}/cal/index.html`)).toBe(has); expect(page(`/c/contest/${b.slug}/`).includes('캘린더로 받기')).toBe(has);
       if (has) expect(page(`/c/contest/${b.slug}/cal/`)).toContain(`/intent/cal/sub/contest-${b.slug}`);
     }
-    expect(readFileSync('dist/cal/student.ics', 'utf8').length).toBeGreaterThan(readFileSync('dist/cal/contest-student.ics', 'utf8').length);
+    if (hasFeed('student') && hasFeed('contest-student')) expect(readFileSync('dist/cal/student.ics', 'utf8').length).not.toBe(readFileSync('dist/cal/contest-student.ics', 'utf8').length);
   });
   it('캘린더로 받기 쪽마다 적힌 건수가 파일에 든 공고 수와 같다(AC-72-5)', () => {
     const pages = globSync('dist/{c,t}/**/cal/index.html');
-    expect(pages.length).toBeGreaterThanOrEqual(15);
+    expect(pages.map((p) => readFileSync(p, 'utf8').match(/\/intent\/cal\/sub\/([\w-]+)/)![1]).sort()).toEqual(calPageFeeds());
     for (const p of pages) {
       const h = readFileSync(p, 'utf8'), feed = h.match(/\/intent\/cal\/sub\/([\w-]+)/)![1];
       const ics = readFileSync(`dist/cal/${feed}.ics`, 'utf8').replace(/\r\n /g, '');
@@ -42,6 +44,7 @@ describe('§72 분야 묶음', () => {
   });
   it('사이트맵과 공모전 목록에서 이어진다', () => {
     const map = readFileSync('dist/sitemap.xml', 'utf8'), all = page('/c/contest/');
-    for (const b of BUNDLES) { expect(map).toContain(`/c/contest/${b.slug}/</loc>`); expect(all).toContain(`href="/c/contest/${b.slug}/"`); }
+    for (const { b, items } of bundles) { expect(map.includes(`/c/contest/${b.slug}/</loc>`), b.slug).toBe(items.length > 0); // 빈 묶음은 사이트맵 밖(sitePaths)
+      expect(all).toContain(`href="/c/contest/${b.slug}/"`); }
   });
 });
