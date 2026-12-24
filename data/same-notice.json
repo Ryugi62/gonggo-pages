@@ -1939,6 +1939,119 @@
    ],
    "why": "해맑음 충청센터 대학생 멘토: 두 글 모두 충청센터, 12/31",
    "keep": "g-6abb8260"
+  },
+  {
+   "slugs": [
+    "inceptrix-3-0-268f0974",
+    "incpetrix-3-0-5a60fbe4",
+    "inceptrix-3-0-jain-university-devpost-c84747ca"
+   ],
+   "why": "Inceptrix 3.0: 언스톱 글 번호 1794479가 같고, 데브포스트는 같은 자인대 같은 날 마감",
+   "keep": "inceptrix-3-0-268f0974"
+  },
+  {
+   "slugs": [
+    "samadhan-1-0-132462bd",
+    "samadhan-1-0-30e08fd4"
+   ],
+   "why": "IIM 러크나우 Samadhan 1.0: 글이 같고 새 글이 12/26까지",
+   "keep": "samadhan-1-0-132462bd"
+  },
+  {
+   "slugs": [
+    "vishwanova-2-0-3fcaf4ba",
+    "national-level-project-hackathon-7e74a152"
+   ],
+   "why": "VishwaNova 2.0: MIT-WPU 같은 대회를 두 번 올림",
+   "keep": "vishwanova-2-0-3fcaf4ba"
+  },
+  {
+   "slugs": [
+    "design-heist-vice-city-3e447a11",
+    "design-heist-vice-city-ccd6a467"
+   ],
+   "why": "Design Heist: 언스톱 글 번호 1854309가 같음",
+   "keep": "design-heist-vice-city-3e447a11"
+  },
+  {
+   "slugs": [
+    "code-1-out-fbf58845",
+    "code-1-out-a5ec4ad4"
+   ],
+   "why": "Code-1-Out: 앞 글은 12/23에 접수가 닫히고 새 글이 1/22까지",
+   "keep": "code-1-out-fbf58845"
+  },
+  {
+   "slugs": [
+    "project-zero-2027-international-36-hour-online-h-27247495",
+    "project-zero-2027-international-36-hour-online-h-ba980602"
+   ],
+   "why": "Project Zero 2027: Code-A-Nova 같은 대회를 두 번 올림",
+   "keep": "project-zero-2027-international-36-hour-online-h-27247495"
+  },
+  {
+   "slugs": [
+    "2027-a04f11b6",
+    "2027-b357bfca"
+   ],
+   "why": "안전보건 상생협력: 앞 글은 기업마당에 수정 공고 등록으로 닫힘",
+   "keep": "2027-a04f11b6"
+  },
+  {
+   "slugs": [
+    "2027-3dba1a95",
+    "2027-c35c7f0e"
+   ],
+   "why": "스마트공장 구축지원: 앞 글은 기업마당에 수정 공고 등록으로 닫힘",
+   "keep": "2027-3dba1a95"
+  },
+  {
+   "slugs": [
+    "2026-kca-7d9badb3",
+    "2026-kca-01504f5f"
+   ],
+   "why": "KCA 기술마켓 하반기: 9/11 글을 12/11에 다시 올림",
+   "keep": "2026-kca-7d9badb3"
+  },
+  {
+   "slugs": [
+    "2026-3467e90d",
+    "2026-0c0e3627"
+   ],
+   "why": "충남형 계약학과: 모집 기간을 늘린 연장 공고",
+   "keep": "2026-3467e90d"
+  },
+  {
+   "slugs": [
+    "2026-fc36c542",
+    "g-bfed23a2"
+   ],
+   "why": "바이오헬스 수출부대비용: 앞 글은 수정 공고 등록으로 닫히고 지원 확대 글이 새로 남",
+   "keep": "2026-fc36c542"
+  },
+  {
+   "slugs": [
+    "2027-6ce449a3",
+    "2027-225c836b"
+   ],
+   "why": "제조 창업 활성화 주관기관: 기업마당과 K스타트업",
+   "keep": "2027-6ce449a3"
+  },
+  {
+   "slugs": [
+    "2027-f6cfc8f7",
+    "2027-43ef1d80"
+   ],
+   "why": "모두의 창업 멘토기관: 기업마당과 K스타트업",
+   "keep": "2027-f6cfc8f7"
+  },
+  {
+   "slugs": [
+    "ai-2026-ec4c33b8",
+    "g-7779b064"
+   ],
+   "why": "창원지능형의료기기지원센터 활성화: 창원산업진흥원 같은 사업",
+   "keep": "ai-2026-ec4c33b8"
   }
  ],
  "apart": [

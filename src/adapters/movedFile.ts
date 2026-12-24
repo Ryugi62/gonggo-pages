@@ -37,11 +37,15 @@ export function mergeAndRemember(listings: PublicListing[], published: ReadonlyS
   const flat = (s: string) => s.replace(/\s+/g, '');
   const says = (l: PublicListing, quote: string) => flat(bodies.get(l.url)?.lines.join('') ?? '').includes(flat(quote).replace(/…$/, ''));
   const keep = TRACKS.flatMap((t) => OPPORTUNITIES[t].map((o) => o.slug)).filter((s): s is string => !!s).concat(RIGHT);
-  const r = mergeSame(listings, { moved: readMoved(), weight, says, keep, published, retire, decided: readDecided() });
+  const past = readMoved();
+  const r = mergeSame(listings, { moved: past, weight, says, keep, published, retire, decided: readDecided() });
   if (!retire) return r.listings;
   const linesOf = (u: string) => bodies.get(u)?.lines ?? [];
-  const gone = new Map<string, string[]>();
-  for (const m of Object.values(r.moved)) gone.set(m.to, [...(gone.get(m.to) ?? []), m.url]);
+  const gone = new Map<string, string[]>(), fresh = new Map<string, string[]>(); // fresh = 이번에 사라진 쪽만. 앞서 합친 묶음까지 다시 견주면 뺀 줄이 되살아난다(12/24)
+  for (const [k, m] of Object.entries(r.moved)) {
+    gone.set(m.to, [...(gone.get(m.to) ?? []), m.url]);
+    if (!past[k]) fresh.set(m.to, [...(fresh.get(m.to) ?? []), m.url]);
+  }
   // 남는 쪽의 글을 못 옮겼으면 사라지는 쪽의 글을 통째로 쓴다(12/24 신촌 청년푸드스토어, 슈만 챌린지: 설명이 빈 쪽만 남음)
   const rows = readBodies(), whole = r.listings.flatMap((l) => {
     if (linesOf(l.url).length) return [];
@@ -51,7 +55,7 @@ export function mergeAndRemember(listings: PublicListing[], published: ReadonlyS
   if (whole.length) { for (const b of whole) rows.set(b.url, b); writeBodies(rows.values()); }
   const old = new Map(readBorrow().map((b) => [b.url, b])); // 앞서 합칠 때 가져온 줄은 그대로 둔다(그 글은 이제 자료에 없다)
   for (const l of r.listings) {
-    const from = gone.get(l.slug), add = from && linesOf(l.url).length ? borrowLines(linesOf(l.url), from.map((u) => linesOf(u).filter((x) => !WRONG.some((w) => x.startsWith(w)))), l.prize, l.eligibilityQuote ?? '') : [];
+    const from = fresh.get(l.slug), add = from && linesOf(l.url).length ? borrowLines(linesOf(l.url), from.map((u) => linesOf(u).filter((x) => !WRONG.some((w) => x.startsWith(w)))), l.prize, l.eligibilityQuote ?? '') : [];
     if (add.length) old.set(l.url, { url: l.url, lines: [...(old.get(l.url)?.lines ?? []), ...add], from: from! });
   }
   writeFileSync(BORROW_PATH, [...old.values()].map((b) => JSON.stringify(b) + '\n').join(''));
