@@ -5,14 +5,14 @@ import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
-const R = process.cwd();
+const R = process.cwd(), DIST = process.env.GK_DIST ?? join(R, 'dist');   // 볼 판 자리(GK_DIST=/tmp/gk-dist-review-paren)
 const { chromium, webkit } = createRequire(R + '/package.json')('playwright-core');
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
 let base = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2] : null, server;
 const ALLMODE = process.argv.includes('all');
 if (!base) {
   server = createServer((q, r) => {
-    let f = join(R, 'dist', decodeURIComponent(new URL(q.url, 'http://x').pathname));
+    let f = join(DIST, decodeURIComponent(new URL(q.url, 'http://x').pathname));
     if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
     if (!existsSync(f)) { r.statusCode = 404; return r.end(); }
     r.setHeader('content-type', T[extname(f)] ?? 'application/octet-stream'); r.end(readFileSync(f));
@@ -24,15 +24,15 @@ const e = dirs.filter((d) => d.startsWith('chromium_headless_shell-')).sort().at
 const cr = await chromium.launch({ executablePath: join(P, e, d, 'chrome-headless-shell') });
 const wkDir = dirs.filter((x) => x.startsWith('webkit-')).sort().at(-1);
 const wk = wkDir ? await webkit.launch({ executablePath: join(P, wkDir, 'pw_run.sh') }) : null;
-const { titleNameFull } = await import('@gonggokok/core');
+const { titleNameFull } = await import(process.env.GK_CORE ?? '@gonggokok/core');   // 고친 공용 코드가 아직 main에 없으면 GK_CORE=~/dev/gonggokok-paren/packages/core/src/index.ts
 const raw = JSON.parse(readFileSync('data/listings.json', 'utf8'));
 const L = Array.isArray(raw) ? raw : raw.listings;
-const pool = new Set(JSON.parse(readFileSync('dist/start/pool.json', 'utf8')).map((r) => r[0]));
+const pool = new Set(JSON.parse(readFileSync(join(DIST, 'start/pool.json'), 'utf8')).map((r) => r[0]));
 const bal = (s) => { let k = 0; for (const c of s) { if (c === '(' || c === '（') k++; else if (c === ')' || c === '）') { k--; if (k < 0) return false; } } return k === 0; };
 const nested = (s) => /[(（][^)）]*[(（]/.test(s) || !bal(s);
 const REF = ['2027-ba1e7b79', 'ai-3-kodica-fb6697ba', '4-ai-01-31-2314507f', '2026-ab01967d', '2026-22d0fcdd', '2026-k-da7684b3', '1-mom-dd4755c8', '2026-6ecf5d36'];
 const byslug = new Map(L.map((l) => [l.slug, l]));
-const live = (s) => existsSync(join(R, 'dist/g', s, 'index.html'));
+const live = (s) => existsSync(join(DIST, 'g', s, 'index.html'));
 const list = ALLMODE ? [...pool] : [...new Set([...REF, ...L.filter((l) => nested(l.name ?? '') && live(l.slug)).map((l) => l.slug)])];
 let n = 0, bad = 0;
 const ok = (w, c, more = '') => { n++; if (!c) { bad++; console.log('안 됨', w, more); } };
