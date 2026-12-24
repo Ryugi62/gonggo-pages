@@ -11,7 +11,10 @@ HOST="${DEPLOY_HOST:-daboyeong}"
 REMOTE=/home/ubuntu/gonggo
 ssh "$HOST" "mkdir -p $REMOTE/team-api $REMOTE/team-data && chmod 777 $REMOTE/team-data"
 # Gemini 키 — 로컬 환경 파일에서 호스트 team-secrets.env(600)로만 복사. 저장소·이미지·rsync 대상에 두지 않는다(키 값은 출력하지 않음).
-GEMINI_ENV="${GEMINI_ENV:-$HOME/.config/jarvis/env/gemini.env}"
+# 공고콕 전용 열쇠(구글 프로젝트 gonggokok, 무료 등급)가 먼저 — 같은 열쇠를 Crew 동료들도 써서 저녁이면 하루 몫이 바닥나 초안이 안 만들어졌다(12/24 20시)
+GK_ENV="$HOME/.config/jarvis/env/gemini-gonggokok.env"
+[ -s "$GK_ENV" ] || GK_ENV="$HOME/.config/jarvis/env/gemini.env"
+GEMINI_ENV="${GEMINI_ENV:-$GK_ENV}"
 [ -s "$GEMINI_ENV" ] || { echo "Gemini 키 파일 없음($GEMINI_ENV) — 배포 중단"; exit 1; }
 grep -E '^GEMINI_API_KEY=.+' "$GEMINI_ENV" | head -1 | ssh "$HOST" "umask 077 && cat > $REMOTE/team-secrets.env && chmod 600 $REMOTE/team-secrets.env"
 rsync -az --delete --exclude test deploy/api/ "$HOST:$REMOTE/team-api/"

@@ -17,4 +17,12 @@ describe('§77 장학 초안', () => {
     const wrong = open.filter((x) => ESSAY.test(x.d) && server[x.slug]!.l.aiUse !== 'FORBIDDEN').filter((x) => !x.h.includes('초안 만들기</') || x.h.includes('data-act="review"'));
     expect(wrong.map((x) => x.slug)).toEqual([]);
   });
+  it('글을 받으면 초안 목차가 양식의 글(쓸 글 칸이나 글 서류 이름)이고, 분류 기본의 학업 계획 구체성이나 성장 사례가 아니다', () => {
+    const essay = open.filter((x) => ESSAY.test(x.d) && server[x.slug]!.l.aiUse !== 'FORBIDDEN');
+    expect(essay.length).toBeGreaterThan(0);
+    const wrong = essay.filter((x) => server[x.slug]!.criteria.some((c) => /학업 계획 구체성|성장 사례|자격 적합성/.test(c.name)));
+    expect(wrong.map((x) => x.slug)).toEqual([]);
+    const asked = essay.find((x) => /쓸\s*글\s*:/.test(x.d));
+    if (asked) expect(server[asked.slug]!.criteria.map((c) => c.name)).toEqual(asked.d.match(/쓸\s*글\s*:\s*([^.()]+)/)![1]!.split(/\s*,\s*/));
+  });
 });
