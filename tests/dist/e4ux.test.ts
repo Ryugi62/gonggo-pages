@@ -13,7 +13,7 @@ import { findInternalJudgement } from '../../src/domain/privacy.ts';
 import { isAudition } from '../../src/domain/topic.ts';
 import { attachKit } from '../../src/application/frameBoard.ts';
 import { toCoreListing } from '../../src/application/startFlow.ts';
-import { index as idx, allListings } from '../../src/adapters/site/data.ts';
+import { index as idx, allListings, teamlessOf } from '../../src/adapters/site/data.ts';
 
 // SPEC §32 — 토스 UX 3회차 kill(평균 69.7 < 75) 발동: 상세 전면 교체(r1 대안) · 읽는 법 화면 · 목록 첫 화면 · 내부 메모 0
 const file = siteData() as { generatedAt: string; listings: any[] };
@@ -79,7 +79,7 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   });
   it('읽는 법 행: 읽는 법 화면이 있는 공고에만 1개, 오디션·장학엔 0(행도 화면도)', () => {
     for (const l of pick(withRead, 20)) {
-      expect((detail(l.slug).match(new RegExp(`href="/g/${l.slug}/read/"`, 'g')) ?? []).length, l.slug).toBe(1);
+      expect((detail(l.slug).match(new RegExp(`href="/g/${l.slug}/read/"`, 'g')) ?? []).length, l.slug).toBe(teamlessOf(byslug.get(l.slug)!) === 'paper' ? 0 : 1);   // §75
       expect(existsSync(`dist/g/${l.slug}/read/index.html`), l.slug).toBe(true);
     }
     const aud = all.filter((l) => isAudition(l));

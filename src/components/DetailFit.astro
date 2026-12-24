@@ -146,13 +146,12 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   if (btn && rowsBox && !rowsBox.querySelector('[data-act="review"]')) {
     try {
       const doc = parseDraftDoc(localStorage.getItem(draftKey(btn.dataset.slug ?? '')));
-      const row = rowsBox.querySelector('a.row');
-      if (row && doc && (doc.sections.length > 0 || doc.idea.trim())) {
+      if (doc && (doc.sections.length > 0 || doc.idea.trim())) {
         const r = resumeRow(btn.dataset.slug ?? '');
-        const a = row.cloneNode(true) as HTMLAnchorElement;
-        a.href = r.href; a.dataset.act = r.kind; delete a.dataset.boardRow;
-        a.querySelector('b')!.textContent = r.label; a.querySelector('.rt span')!.textContent = r.sub;
-        rowsBox.prepend(a);
+        const a = document.createElement('a'), rt = document.createElement('span'), b = document.createElement('b'), sub = document.createElement('span');
+        a.className = 'row'; a.href = r.href; a.dataset.act = r.kind; rt.className = 'rt'; b.textContent = r.label; sub.textContent = r.sub;
+        rt.append(b, sub); a.append(rt); rowsBox.prepend(a);
+        if (!btn.hidden) document.getElementById('acts-list')!.hidden = false;   // 줄이 하나도 없던 공고(§75). 만든 뒤 마감돼 걷은 화면은 그대로 둔다
       }
     } catch { /* 저장소를 못 읽으면 줄 없이 */ }
   }

@@ -6,6 +6,7 @@ import type { ActionRow } from '../application/listingActions.ts';
 import Toast from './Toast.astro';
 interface Props { slug: string; name: string; closed: boolean; cta: { href: string; label: string; note?: string; attrs?: Record<string, string> }; rows: ActionRow[]; readHref: string | null }
 const { slug, name, closed, cta, rows, readHref } = Astro.props;
+const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없으면 제목까지 숨긴다 — 쓰던 초안이 있으면 스크립트가 그 줄과 함께 펼친다
 ---
 <section class="acts" aria-label="할 일">
   <div class="cta-bar">
@@ -17,7 +18,7 @@ const { slug, name, closed, cta, rows, readHref } = Astro.props;
     {!closed && <p class="cta-below" id="cta-note" hidden={!cta.note}>{cta.note}</p>}
   </div>
   {!closed && (
-  <div data-open>
+  <div id="acts-list" data-open data-none={none ? '' : undefined} hidden={none}>
     <h2 id="acts-h">이 공고로 할 수 있어요</h2>
     <div class="rows" id="acts-rows">
       {rows.map((r) => <a class="row" data-act={r.kind} data-board-row={r.kind === 'board' ? '' : undefined} href={r.href}><span class="rt"><b>{r.label}</b><span>{r.sub}</span></span></a>)}
@@ -41,6 +42,7 @@ const { slug, name, closed, cta, rows, readHref } = Astro.props;
   @media (max-width: 359px) { .cta-row { gap: 6px; } .cta-row .save { width: 48px; } .cta-row .cta { padding: 0 8px; font-size: 16px; white-space: nowrap; } }
   @media (hover: hover) { .save:hover { background: var(--card); } .save[aria-pressed="true"]:hover { background: var(--brand-weak); filter: brightness(0.96); } }
   .acts { margin-top: 32px; }
+  @media (max-width: 899px) { .acts:has(> [data-none][hidden]) { margin-top: 0; } }   /* 줄이 없으면 자리도 안 남긴다(§75) */
   @media (max-width: 899px) { .acts .rows { margin-top: 0; } }   /* PC는 wide.css가 저장·공유 줄과 첫 줄 사이 8을 준다 */
   .acts .row::after { content: ''; flex: none; width: 20px; height: 20px; background: var(--muted); -webkit-mask: var(--chev) center/20px no-repeat; mask: var(--chev) center/20px no-repeat; --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); transition: transform .15s ease; }
   @media (hover: hover) { .acts .row:hover::after { transform: translateX(4px); } }

@@ -17,7 +17,7 @@ const triggers = (s: string) => [...s.matchAll(/TRIGGER:(\S+)/g)].length;
 
 describe('AC-72-1 캘린더에 담기', () => {
   it('할 일 묶음에는 캘린더 줄이 없고 마감 줄 밑에 단추가 있다', () => {
-    expect(actionRows({ slug: 'a', team: true, gate: null }).map((r) => r.kind)).toEqual(['board', 'team']);
+    expect(actionRows({ slug: 'a', team: true, gate: null, teamless: false }).map((r) => r.kind)).toEqual(['board', 'team']);
     const f = src('src/components/DetailFit.astro'); expect(f).toContain('id="cal-add"'); expect(src('src/components/DetailActs.astro')).not.toContain("'ics'");
   });
   it('여는 날마다 창의 글 = 받는 파일의 알림', () => {

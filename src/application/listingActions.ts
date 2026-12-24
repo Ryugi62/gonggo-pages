@@ -8,11 +8,11 @@ export const boardRow = (slug:string): ActionRow => ({
 export const draftHref = (slug: string): string => `/start/draft/?g=${encodeURIComponent(slug)}`;
 
 
-/** 상세 할 일 묶음의 행 — 팀원 → (팀 대회) 후보 → 요건 검토(core draftGate에 걸린 공고). 초안은 주 버튼이 맡아 행이 없다 */
+/** 상세 할 일 묶음의 행 — 팀원 → (팀 대회) 후보 → 요건 검토(core draftGate에 걸린 공고). 팀이 필요 없는 공고(teamless, §75)는 앞의 둘을 뺀다. 초안은 주 버튼이 맡아 행이 없다 */
 export interface ActionRow { kind: 'board' | 'team' | 'draft' | 'review'; label: string; sub: string; href: string }
-export function actionRows(a: { slug: string; team: boolean; gate: string | null }): ActionRow[] {
-  const out: ActionRow[] = [boardRow(a.slug)];
-  if (a.team) out.push({ kind: 'team', label: '이 공고 후보 보기', sub: '이 공고로 필요한 분야 후보를 봐요', href: teamHref(a.slug) });
+export function actionRows(a: { slug: string; team: boolean; gate: string | null; teamless: boolean }): ActionRow[] {
+  const out: ActionRow[] = a.teamless ? [] : [boardRow(a.slug)];
+  if (a.team && !a.teamless) out.push({ kind: 'team', label: '이 공고 후보 보기', sub: '이 공고로 필요한 분야 후보를 봐요', href: teamHref(a.slug) });
   if (a.gate) out.push({ kind: 'review', label: '요건 검토', sub: '원문 자격·제출물·규정을 하나씩 확인해요', href: draftHref(a.slug) });
   return out;
 }

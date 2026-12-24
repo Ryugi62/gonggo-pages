@@ -97,7 +97,7 @@ describe('5 추천 카드 — 빈 칸 0·묻지 않은 조건 0', () => {
 describe('6 상세 — 주 버튼 1 + 보조(저장·원문)', () => {
   const d = src('src/pages/g/[slug].astro');
   it('심사 4가지는 할 일 묶음의 마지막 줄', () => {
-    expect(d).toContain('readHref={readCard ?');
+    expect(d).toContain('readHref={readCard && teamless !== \'paper\' ?');
     expect(d).not.toMatch(/toss-door|TossMiniappLink/);
   });
   it('자격 인용은 한 번만(아래 인용이 있으면 위 판정 줄에는 싣지 않는다) · 이모지는 걷는다', () => {

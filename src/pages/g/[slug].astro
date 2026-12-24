@@ -2,7 +2,7 @@
 import { trackPrefix, trackData, trackRest } from '../../domain/tracks.ts';
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
-import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls } from '../../adapters/site/data.ts';
+import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls, teamlessOf } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { audienceOf } from '../../domain/bodyElig.ts';
 import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
@@ -117,6 +117,7 @@ const whoHeadAt = bodyWho;
 const whoHref = closed ? undefined : elig ? '#who' : whoHeadAt ? '#who-body' : undefined;   // 12/23 채점: 자격 답이 세 화면 아래인데 누를 수 없던 것
 const infoShown = rows.map((r) => (r.value === ELIG_FALLBACK && whoBelow ? { ...r, value: ELIG_BELOW } : r));   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
+const teamless = closed ? null : teamlessOf(l);   // §75 팀이 필요 없는 공고 — 팀원 줄을 빼고, 서류로만 받는 지원금은 심사 4가지도 뺀다(그 쪽 주소는 그대로)
 const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer : null;   // 제목에 이미 있으면 되풀이하지 않는다
 ---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta googleNoindex={!googleIndexable} toTop={body.lead.length > 0} ogImage={og ? ogImagePath(og) : undefined}>
@@ -202,7 +203,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   )}
 
 
-  <DetailActs slug={l.slug} name={shownName} closed={closed} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate })} readHref={readCard ? `/g/${l.slug}/read/` : null} />
+  <DetailActs slug={l.slug} name={shownName} closed={closed} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate, teamless: !!teamless })} readHref={readCard && teamless !== 'paper' ? `/g/${l.slug}/read/` : null} />
 
   {!closed && related.length > 0 && (
     <section aria-labelledby="rel-h">

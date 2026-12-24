@@ -13,6 +13,9 @@ const open = data.listings.filter((l: any) => isOpen(l, T, NOW));
 const css = (h: string) => (h.match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join('\n');
 const sample = open.filter((l: any) => l.deadline).slice(0, 200);
 
+import { allListings, teamlessOf } from '../../src/adapters/site/data.ts';
+const paper = new Set(allListings.filter((l) => teamlessOf(l) === 'paper').map((l) => l.slug));
+
 describe('AC-141 밀림 0', () => {
   it('body.tt-on .row 규칙·overflow-anchor:none이 CSS에 없다', () => {
     const h = read('dist/index.html');
@@ -68,7 +71,7 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
     for (const l of sample) {
       const h = read(`dist/g/${l.slug}/index.html`);
       const door = h.indexOf(`href="/g/${l.slug}/read/"`);
-      if (door < 0) { expect(['해커톤', '공모전', '지원사업', '대외활동'].includes(l.category) && !isAudition({ name: l.name }), l.slug).toBe(false); continue; }   // 읽는 법이 없는 분류
+      if (door < 0) { expect(['해커톤', '공모전', '지원사업', '대외활동'].includes(l.category) && !isAudition({ name: l.name }) && !paper.has(l.slug), l.slug).toBe(false); continue; }   // 읽는 법이 없는 분류, 서류로만 받는 지원금(§75)
       expect(door, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>'));
       const rel = h.indexOf('id="rel-h"');
       if (rel > 0) expect(door, l.slug).toBeLessThan(rel); // 12/23 정한 모양: 읽는 법은 할 일 묶음의 마지막 줄 — 비슷한 대회 앞

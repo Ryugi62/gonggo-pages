@@ -11,18 +11,19 @@ import BackLine from './BackLine.astro';
 import SoonRow from './SoonRow.astro';
 import { foldRows, SOON_CHIP } from '../application/soonFold.ts';
 import { aiPolishOnly } from '@gonggokok/core';
-import { kitOf } from '../adapters/site/data.ts';
+import { kitOf, teamlessOf } from '../adapters/site/data.ts';
 
 const FIND = SCREEN_COPY.find;
 const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).map((l) => l.slug).join(' ');   // 다듬기만 되는 공고 — 줄에서도 「금지」라 하지 않는다
 // §64 home = 첫 화면이 곧 이 탐색기(뒤로 줄 없음·제목은 core exploreTitle). /find/는 그대로 같은 화면(옛 링크·필터 되감기)
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
+const teamless = home ? listings.filter((l) => teamlessOf(l)).map((l) => l.slug).join(' ') : undefined;   // §75 미리보기의 팀원 찾기를 빼는 공고
 const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday).rest.slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows에서 3일 안 마감을 접은 것 — §72)
 ---
 {!home && <BackLine fallback="/" />}
 <h1 style="margin-top:0">{home ? HOME_SHELF_COPY.exploreTitle : FIND.title}</h1>
-<div class="find-search" id="find-search" data-polish={polish}>
+<div class="find-search" id="find-search" data-polish={polish} data-teamless={teamless}>
   <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={home ? HOME_SHELF_COPY.search : FIND.search} aria-label={home ? HOME_SHELF_COPY.search : FIND.search} />
   <a class="flt-btn find-flt" id="flt" href="/find/filter/" aria-label="필터"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>필터<span class="flt-badge" id="flt-badge" hidden>0</span></a>
 </div>
@@ -209,9 +210,10 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
     try { n = openRowsNow(savedRows(parseSaved(localStorage.getItem(SAVED_KEY)), [...pool, ...linked]), kstNow()).length; } catch { /* 저장소를 못 읽으면 숫자 없이 */ }
     savedChip.textContent = n ? `${savedLabel} ${n.toLocaleString('ko-KR')}` : savedLabel;
   }
+  const teamless = new Set(($('find-search').dataset.teamless ?? '').split(' '));
   const preview = listingPreview(document.getElementById('listing-preview'), {
     load:loadDetail,
-    board: slug => boardRow(slug).href, draft: draftHref, draftKey,
+    board: slug => teamless.has(slug) ? null : boardRow(slug).href, draft: draftHref, draftKey,
   });
   const marks=bookmarks($('list-wrap'),{
     // 웹 저장소는 오래된 순서다. 앱과 같이 최근 두 건부터 비교한다.

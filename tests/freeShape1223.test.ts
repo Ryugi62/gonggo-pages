@@ -26,8 +26,8 @@ describe('상세', () => {
     expect(fit.indexOf('fit-badge no')).toBeLessThan(fit.indexOf('class="info-rows"')); expect(fit.indexOf('id="fit-line"')).toBeGreaterThan(fit.indexOf('class="info-rows"'));
   });
   it('할 일 줄: 팀원 → 요건 검토(캘린더는 마감 줄 밑, §72). 초안 줄은 쓰던 것이 있을 때만', () => {
-    expect(actionRows({ slug: 'a', team: true, gate: null }).map((r) => r.kind)).toEqual(['board', 'team']);
-    expect(actionRows({ slug: 'a', team: false, gate: 'ai_forbidden' }).map((r) => r.kind)).toEqual(['board', 'review']);
+    expect(actionRows({ slug: 'a', team: true, gate: null, teamless: false }).map((r) => r.kind)).toEqual(['board', 'team']);
+    expect(actionRows({ slug: 'a', team: false, gate: 'ai_forbidden', teamless: false }).map((r) => r.kind)).toEqual(['board', 'review']);
     expect(resumeRow('a')).toMatchObject({ kind: 'draft', label: '내 초안 이어 쓰기' });
   });
 });

@@ -20,7 +20,11 @@ import { clauseCollections, COLLECTION_PATHS } from '../../domain/clausePreview.
 import type { PublicListing } from '../../domain/listing.ts';
 import { isOpen } from '../../domain/freshness.ts';
 import { dedupeSameTitle } from '../../domain/topic.ts';
-import { listRows, applyAiBan } from '@gonggokok/core';
+import { listRows, applyAiBan, buildPrepFrame, notWritingSupport } from '@gonggokok/core';
+import { attachKit } from '../../application/frameBoard.ts';
+import { toCoreListing } from '../../application/startFlow.ts';
+import { eligibilityText } from '../../domain/displayText.ts';
+import { teamlessKind, type Teamless } from '../../domain/teamless.ts';
 import kitFile from '../../../data/kit.json';
 import prepFile from '../../../data/prep.json';
 import { withoutCell } from '../../domain/eligConfirm.ts';
@@ -97,3 +101,15 @@ export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, u
 
 /** SPEC §66 — 원문에서 옮긴 공고 내용(data/body.jsonl) */
 export const bodyOf = (url: string): string[] => bodies.get(url)?.lines ?? [];
+
+/** SPEC §75 — 팀원 찾기가 맞지 않는 종류(null = 지금처럼 둔다). 상세의 할 일 줄과 첫 화면 미리보기가 같이 본다 */
+const teamless = new Map<string, Teamless | null>();
+export function teamlessOf(l: PublicListing): Teamless | null {
+  if (!teamless.has(l.slug)) {
+    const p = prepOf(l.slug), full = attachKit([toCoreListing(l, p as never)], { [l.slug]: kitOf(l.slug) })[0]!;
+    const official = buildPrepFrame(full, today).source === '공식';
+    const text = [l.name, ...bodyOf(l.url), eligibilityText(l), ...l.clauses.map((c) => c.quote), p?.judging, p?.deliverable].filter(Boolean).join('\n');
+    teamless.set(l.slug, teamlessKind(l, { text, official, notWriting: notWritingSupport(full, official) }));
+  }
+  return teamless.get(l.slug)!;
+}

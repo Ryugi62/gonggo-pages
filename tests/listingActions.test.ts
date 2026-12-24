@@ -57,10 +57,10 @@ describe('준비 틀 → 편집기 길(잠김에서 온 사람 막다른 길 0)'
 
 describe('행 목록(actionRows) — 판정은 기존 규칙 그대로', () => {
   it('팀원 모집은 늘, 후보 보기는 팀 대회만, 초안 금지면 요건 검토', () => {
-    const team = actionRows({ slug: 'ai-1', team: true, gate: null });
+    const team = actionRows({ slug: 'ai-1', team: true, gate: null, teamless: false });
     expect(team.map((x) => x.kind)).toEqual(['board', 'team']);
     expect(team[1]!.href).toBe('/team/?g=ai-1');
-    const ban = actionRows({ slug: 'ai-1', team: false, gate: 'ai_forbidden' });
+    const ban = actionRows({ slug: 'ai-1', team: false, gate: 'ai_forbidden', teamless: false });
     expect(ban.map((x) => [x.kind, x.label])).toEqual([['board', '이 공고 팀원 찾기'], ['review', '요건 검토']]);
   });
 });
