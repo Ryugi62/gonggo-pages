@@ -34,7 +34,7 @@ const jsonLd = [
     itemListElement: items.slice(0, 50).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${l.slug}/`, name: l.name })) },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 20}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 0}>
   {/* §47 AC-211 위치 줄 = 홈 › 이 목록(글자) · AC-221 목록 화면은 하단 /check/ CTA 없음(상단 링크가 맡는다) */}
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <span aria-current="page">{crumb ?? heading}</span></nav>
   <h1>{heading}</h1>

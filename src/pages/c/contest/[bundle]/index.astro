@@ -34,7 +34,7 @@ const rowOf = (l: PublicListing) => {
 const CAL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>';
 const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', rows: soon.map(rowOf) }];
 ---
-<Layout title={`접수 중인 ${heading} ${n}건, 자격과 마감 정리 | ${SITE_NAME}`} description={`지금 접수 중인 ${heading} ${n}건을 마감이 가까운 차례로 모았어요. 자격 조건과 마감일, 상금을 공고 원문에서 옮겨 정리했어요.`} path={path} jsonLd={jsonLd} googleNoindex={n === 0} toTop={n > 20}>
+<Layout title={`접수 중인 ${heading} ${n}건, 자격과 마감 정리 | ${SITE_NAME}`} description={`지금 접수 중인 ${heading} ${n}건을 마감이 가까운 차례로 모았어요. 자격 조건과 마감일, 상금을 공고 원문에서 옮겨 정리했어요.`} path={path} jsonLd={jsonLd} googleNoindex={n === 0} toTop={n > 0}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="/c/contest/">공모전</a> › <span aria-current="page">{b.name}</span></nav>
   <h1>{heading}</h1>
   <p class="b-lead" data-b-some hidden={n === 0}>지금 접수 중인 {heading} <span data-b-count>{n}</span>건이에요.</p>

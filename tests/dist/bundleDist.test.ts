@@ -36,6 +36,10 @@ describe('§72 분야 묶음', () => {
       expect(h, p).toContain(`${said![1]}일 안에 마감하는`); expect(h, p).not.toMatch(/접수 중인 [^<"]*건의 마감/);
     }
   });
+  it('묶음 쪽은 건수가 적어도 맨 위로가 있다 — 아이디어 18건이 폰에서 화면 4개를 넘었다(12/24 조작 검사)', () => {
+    for (const b of BUNDLES) { const h = page(`/c/contest/${b.slug}/`); if ((h.match(/<li data-slug=/g) ?? []).length) expect(h, b.slug).toContain('aria-label="맨 위로"'); }
+    for (const p of globSync('dist/w/*/index.html')) { const h = readFileSync(p, 'utf8'); if ((h.match(/<li[ >]/g) ?? []).length >= 15) expect(h, p).toContain('aria-label="맨 위로"'); }   // 같은 종류: 주간 목록 19건·16건
+  });
   it('사이트맵과 공모전 목록에서 이어진다', () => {
     const map = readFileSync('dist/sitemap.xml', 'utf8'), all = page('/c/contest/');
     for (const b of BUNDLES) { expect(map).toContain(`/c/contest/${b.slug}/</loc>`); expect(all).toContain(`href="/c/contest/${b.slug}/"`); }
