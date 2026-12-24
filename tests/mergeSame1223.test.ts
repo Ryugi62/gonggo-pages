@@ -29,6 +29,23 @@ describe('AC-69-1 같은 공고 판정', () => {
   });
 });
 
+describe('AC-69 추가(12/24 밤 4차) 정부 공고 두 사이트', () => {
+  const biz = (n: string, x = {}) => mk('biz', { name: n, organizer: null, url: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_1', ...x });
+  const ks = (n: string, x = {}) => mk('ks', { name: n, organizer: null, url: 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancSn=1', deadlineTime: '16:00', ...x });
+  it('기업마당과 K스타트업은 주최가 둘 다 비어도 긴 이름과 마감이 같으면 합친다', () => {
+    const r = run([biz('2027년 모두의 창업 프로젝트 멘토기관 모집 공고'), ks('2027년 「모두의 창업 프로젝트」 멘토기관 모집 공고')], { keep: ['biz'] });
+    expect(r.listings).toHaveLength(1);
+    expect(r.listings[0]).toMatchObject({ slug: 'biz', deadlineTime: '16:00' });
+  });
+  it('마감이나 지역이 다르거나, 이름이 짧거나, 같은 사이트끼리면 따로 둔다', () => {
+    const n = '2027년 모두의 창업 프로젝트 멘토기관 모집 공고';
+    expect(run([biz(n), ks(n, { deadline: '2027-01-21' })]).listings).toHaveLength(2);
+    expect(run([biz('[경남] ' + n), ks(n)]).listings).toHaveLength(2);
+    expect(run([biz('2027 마을기업 모집'), ks('2027 마을기업 모집')]).listings).toHaveLength(2);
+    expect(run([biz(n), { ...biz(n), slug: 'biz2' }]).listings).toHaveLength(2);
+  });
+});
+
 describe('AC-69-2 남는 쪽과 빈칸 채우기', () => {
   it('내용이 많은 쪽이 남고, 없던 칸은 사라지는 쪽에서 채운다', () => {
     const r = run([mk('a', { prize: '100만 원', deadlineTime: '18:00', eligibilityQuote: '누구나', tags: ['누구나'] }), mk('b', { deadlineTime: '00:00' })], { weight: (l: any) => (l.slug === 'b' ? 9 : 1) });

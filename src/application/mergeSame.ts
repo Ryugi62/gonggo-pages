@@ -44,6 +44,9 @@ const orgPlain = (o: string | null | undefined) => (o ?? '').normalize('NFKC').t
   .replace(/\([^)]*\)|주식회사|㈜|사단법인|재단법인|사회복지법인|협동조합|유한회사/g, '').replace(/[^0-9a-z가-힣]/g, '');
 /** 주최가 맞는가 — 한쪽이 비었거나 한쪽이 다른 쪽에 들어 있으면. 둘 다 비면 모른다(「2027 신춘문예」처럼 이름만 같은 다른 신문사 공고) */
 const orgFits = (a: PublicListing, b: PublicListing) => { const x = orgPlain(a.organizer), y = orgPlain(b.organizer); return !!(x || y) && (!x || !y || x.includes(y) || y.includes(x)); };
+/** 기업마당과 K스타트업은 같은 정부 공고를 저마다 올리고 둘 다 주최를 안 준다 — 이름이 길고 같으면 주최를 몰라도 같은 공고(12/24 모두의 창업 멘토기관) */
+const GOV = [/bizinfo\.go\.kr/, /k-startup\.go\.kr/];
+const govPair = (a: PublicListing, b: PublicListing) => !orgPlain(a.organizer) && !orgPlain(b.organizer) && looseName(a.name).length >= 12 && GOV.every((re) => re.test(a.url) !== re.test(b.url));
 /** 같은 글의 다른 주소 꼴 — 위비티는 s=1이 붙거나 빠져도 ix가 같으면 같은 글 */
 const pageKey = (url: string): string | null => { const m = /wevity\.com\/.*[?&]ix=(\d+)/.exec(url); return m ? `wevity:${m[1]}` : null; };
 
@@ -91,7 +94,7 @@ export function mergeSame(listings: PublicListing[], o: MergeSameOptions): { lis
   }
   for (const [k, g] of byKey) for (let i = 1; i < g.length; i++) for (let j = 0; j < i; j++) {
     const a = g[j]!, b = g[i]!;
-    if (k.startsWith('n:') || (may(a, b) && (k.startsWith('wevity:') || orgFits(a, b)))) join(a.slug, b.slug);
+    if (k.startsWith('n:') || (may(a, b) && (k.startsWith('wevity:') || orgFits(a, b) || govPair(a, b)))) join(a.slug, b.slug);
   }
   for (const d of o.decided?.same ?? []) { const here = d.slugs.filter((s) => all.has(s)); for (const s of here.slice(1)) join(here[0]!, s); }
   const groups = new Map<string, PublicListing[]>();
