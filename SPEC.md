@@ -996,6 +996,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - 검사: `tests/mergeSame1223.test.ts`, `tests/calendar.test.ts`, `tests/dist/movedDist.test.ts`.
 - AC-69 추가(12/24): 이름 토막만 닮은 다른 공고는 한 줄로 묶지 않는다. 낱말 앞머리는 남는 글자가 3자까지일 때만 같은 낱말이고(청소년 ↔ 청소년교육지원장학금은 다름), 주최를 아는 쪽 이름에 든 주최가 다른 쪽 이름에 없으면 다르며(기획사 오디션), 주최 괄호 뒤 글자도 견준다. 검사: core `sameContest1224.test.ts`.
 - AC-69 추가(12/24): 서류로 신청하는 지원(생계지원금, 장려금, 바우처)의 준비 틀은 자격·서류·접수이고 사업계획 항목이 없다. 검사: core `benefitFrame1224.test.ts`.
+- AC-69 추가(12/24 밤): 모음 사이트마다 이름이나 주최를 조금 달리 적은 같은 공고도 한 쪽이다. 저절로 묶는 것은 ① 이름·주최·마감 열쇠 ② 위비티의 같은 글 번호(ix) ③ 느슨한 이름(`looseName`: 지역 아닌 머리표, 그림 글자, (~12/31)·(내용수정)·(총상금 …) 꼬리, 「분야 : …」, 끝의 모집·공고·안내·개최를 뗀 것, 8자 이상) + 같은 마감 + 맞는 주최(한쪽만 비었거나 한쪽에 들어 있음, 둘 다 비면 안 묶음)다. 그 밖은 사람이 원문을 열어 `data/same-notice.json`에 적는다(same: 합칠 묶음과 keep, apart: 닮았지만 다른 짝 — ②③으로도 묶지 않는다). 매일 회차도 같은 규칙으로 새 사본을 버린다. 남는 쪽이 못 읽은 나이·지역·학생만 조건은 사라지는 쪽에서 채운다. 검사: `tests/sameNotice1224.test.ts`.
 
 ## §70 부문마다 마감이 다른 공고 (2026-12-23)
 용어: 부문 마감 `DeadlineTrack` · 자료 `data/deadline-tracks.jsonl`(주최 원문 문장과 함께) · 지금 부문 `currentTrack` · 붙이기 `withTrack` · 남은 부문 `tracksLeft`.

@@ -1,6 +1,6 @@
 // SPEC §69 — data/moved.json 읽고 쓰기 + 공고 주소로 묶인 자료 파일 옮기기.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { borrowLines, foldMoved, mergeSame, type Moved } from '../application/mergeSame.ts';
+import { borrowLines, foldMoved, mergeSame, type Decided, type Moved } from '../application/mergeSame.ts';
 import type { PublicListing } from '../domain/listing.ts';
 import { OPPORTUNITIES, TRACKS } from '../portfolio/content.ts';
 import { BORROW_PATH, readBorrow, shownBodies } from './bodyStore.ts';
@@ -22,6 +22,10 @@ const RIGHT = ['uniqlo-global-management-program-2027-1da7edee', // 다른 쪽�
 const WRONG = ['대학생_ 3, 4학년 재학생 및 휴학생', // 유니클로 — 위와 같은 까닭
   '대한민국, 일본에 거주하는 대학생, 대학원생']; // 롯데 — 주최 질문답은 4년제만이다
 
+/** 사람이 원문을 열어 정한 같은 공고 묶음과 다른 공고 짝(SPEC §69 12/24) */
+export const DECIDED_PATH = 'data/same-notice.json';
+export const readDecided = (): Decided => (existsSync(DECIDED_PATH) ? (JSON.parse(readFileSync(DECIDED_PATH, 'utf8')) as Decided) : { same: [], apart: [] });
+
 /** 같은 공고를 합치고 옛 주소와 준비 자료까지 저장한다. retire=false(매일 회차)면 새 사본만 버린다 */
 export function mergeAndRemember(listings: PublicListing[], published: ReadonlySet<string>, retire: boolean): PublicListing[] {
   const bodies = shownBodies();
@@ -29,7 +33,7 @@ export function mergeAndRemember(listings: PublicListing[], published: ReadonlyS
   const flat = (s: string) => s.replace(/\s+/g, '');
   const says = (l: PublicListing, quote: string) => flat(bodies.get(l.url)?.lines.join('') ?? '').includes(flat(quote).replace(/…$/, ''));
   const keep = TRACKS.flatMap((t) => OPPORTUNITIES[t].map((o) => o.slug)).filter((s): s is string => !!s).concat(RIGHT);
-  const r = mergeSame(listings, { moved: readMoved(), weight, says, keep, published, retire });
+  const r = mergeSame(listings, { moved: readMoved(), weight, says, keep, published, retire, decided: readDecided() });
   if (!retire) return r.listings;
   const linesOf = (u: string) => bodies.get(u)?.lines ?? [];
   const gone = new Map<string, string[]>();

@@ -19,6 +19,11 @@ function fill(w: PublicListing, x: PublicListing, says: (l: PublicListing, quote
   const out = { ...w, prize: w.prize ?? x.prize, deadlineTime: realTime(w.deadlineTime) ?? lentTime(x.deadlineTime) ?? w.deadlineTime };
   // 자격 문장이 남는 쪽의 글에 이미 있으면 문장은 두고 판정과 찾기 표시만 옮긴다
   if (!w.eligibilityQuote && x.eligibilityQuote) Object.assign(out, { constraints: x.constraints, tags: x.tags }, says(w, x.eligibilityQuote) ? {} : { eligibilityQuote: x.eligibilityQuote });
+  // 남는 쪽이 못 읽은 나이·지역·학생만 조건은 사라지는 쪽에서 채운다(같은 자격 문장인데 한 사이트만 「만 18세 이상」을 읽은 것. 12/24 에임무비)
+  else if (w.constraints && x.constraints) {
+    const c = w.constraints, d = x.constraints;
+    out.constraints = { ...c, minAge: c.minAge ?? d.minAge, maxAge: c.maxAge ?? d.maxAge, region: c.region ?? d.region, studentOnly: c.studentOnly || d.studentOnly };
+  }
   const ai = x.aiUse !== w.aiUse && (w.aiUse === 'UNSTATED' || x.aiUse === 'FORBIDDEN');
   if (ai) out.aiUse = x.aiUse;
   const own = w.clauses.filter((c) => !(ai && c.kind === 'AI_USE'));
@@ -27,8 +32,28 @@ function fill(w: PublicListing, x: PublicListing, says: (l: PublicListing, quote
   return out;
 }
 
+const REGION = /^\s*\[(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)/;
+/** 모음 사이트가 붙이는 것을 뗀 이름 — 머리표(지역 말고), 그림 글자, (~12/31)·(내용수정)·(총상금 …) 꼬리, 씽굿의 「분야 : …」, 끝의 모집·공고·안내·개최 */
+export function looseName(name: string): string {
+  let n = name.normalize('NFKC').toLowerCase().replace(/\p{Extended_Pictographic}/gu, '').replace(/\s*분야\s*:.*$/, '');
+  if (!REGION.test(n)) n = n.replace(/^\s*\[[^\]]*\]\s*/, '');
+  n = n.replace(/\((?:~|내용\s*수정|기간\s*연장|수정|마감\s*임박|대상|총\s*상금|상금)[^)]*\)/g, '');
+  return n.replace(/[^0-9a-z가-힣]/g, '').replace(/(?:모집|공고|안내|개최)+$/, '');
+}
+const orgPlain = (o: string | null | undefined) => (o ?? '').normalize('NFKC').toLowerCase()
+  .replace(/\([^)]*\)|주식회사|㈜|사단법인|재단법인|사회복지법인|협동조합|유한회사/g, '').replace(/[^0-9a-z가-힣]/g, '');
+/** 주최가 맞는가 — 한쪽이 비었거나 한쪽이 다른 쪽에 들어 있으면. 둘 다 비면 모른다(「2027 신춘문예」처럼 이름만 같은 다른 신문사 공고) */
+const orgFits = (a: PublicListing, b: PublicListing) => { const x = orgPlain(a.organizer), y = orgPlain(b.organizer); return !!(x || y) && (!x || !y || x.includes(y) || y.includes(x)); };
+/** 같은 글의 다른 주소 꼴 — 위비티는 s=1이 붙거나 빠져도 ix가 같으면 같은 글 */
+const pageKey = (url: string): string | null => { const m = /wevity\.com\/.*[?&]ix=(\d+)/.exec(url); return m ? `wevity:${m[1]}` : null; };
+
+/** 사람이 원문을 열어 정한 짝(data/same-notice.json) — same: 합칠 묶음(keep = 남길 쪽), apart: 이름이 닮아도 다른 공고 */
+export interface Decided { same: readonly { slugs: readonly string[]; keep?: string }[]; apart: readonly { slugs: readonly string[] }[] }
+
 export interface MergeSameOptions {
   moved: Moved;
+  /** 사람이 정한 짝 */
+  decided?: Decided;
   /** 큰 쪽이 남는다(옮겨 둔 공고 내용의 길이 등) */
   weight: (l: PublicListing) => number;
   /** 남는 쪽의 공고 내용에 이미 있는 자격 문장인가 — 있으면 옮기지 않는다(한 화면에 두 번 나오지 않게) */
@@ -46,14 +71,31 @@ export function mergeSame(listings: PublicListing[], o: MergeSameOptions): { lis
   const moved: Moved = Object.fromEntries(Object.entries(o.moved).filter(([, m]) => all.has(m.to)).map(([k, m]) => [k, { ...m }]));
   const targets = new Set(Object.values(moved).map((m) => m.to));
   const isOut = (s: string) => !o.published || o.published.has(s);
-  const rank = (l: PublicListing) => [o.keep?.includes(l.slug) ? 1 : 0, targets.has(l.slug) ? 1 : 0, l.slug in moved ? 0 : 1, isOut(l.slug) ? 1 : 0, o.weight(l)];
+  const chosen = new Set((o.decided?.same ?? []).flatMap((g) => (g.keep ? [g.keep] : [])));
+  const rank = (l: PublicListing) => [o.keep?.includes(l.slug) ? 1 : 0, chosen.has(l.slug) ? 1 : 0, targets.has(l.slug) ? 1 : 0, l.slug in moved ? 0 : 1, isOut(l.slug) ? 1 : 0, o.weight(l)];
   const first = (a: PublicListing, b: PublicListing) => {
     const x = rank(a), y = rank(b), i = x.findIndex((v, n) => v !== y[n]);
     return i < 0 ? a.slug.localeCompare(b.slug) : y[i]! - x[i]!;
   };
 
+  // 묶기(합집합 찾기): ① 이름·주최·마감 열쇠 ② 같은 글의 다른 주소 ③ 느슨한 이름 + 같은 마감 + 맞는 주최 ④ 사람이 정한 묶음. 사람이 다르다고 정한 짝은 ②③으로 묶지 않는다
+  const parent = new Map(listings.map((l) => [l.slug, l.slug]));
+  const find = (s: string): string => { let r = s; while (parent.get(r) !== r) r = parent.get(r)!; parent.set(s, r); return r; };
+  const join = (a: string, b: string) => { const x = find(a), y = find(b); if (x !== y) parent.set(y, x); };
+  const apart = new Set((o.decided?.apart ?? []).map((p) => [...p.slugs].sort().join(' ')));
+  const may = (a: PublicListing, b: PublicListing) => !apart.has([a.slug, b.slug].sort().join(' '));
+  const byKey = new Map<string, PublicListing[]>();
+  for (const l of listings) {
+    const n = noticeKey(l), loose = looseName(l.name);
+    for (const k of [n && `n:${n}`, pageKey(l.url), l.deadline && loose.length >= 8 && `l:${loose}|${l.deadline}`]) if (k) byKey.set(k, [...(byKey.get(k) ?? []), l]);
+  }
+  for (const [k, g] of byKey) for (let i = 1; i < g.length; i++) for (let j = 0; j < i; j++) {
+    const a = g[j]!, b = g[i]!;
+    if (k.startsWith('n:') || (may(a, b) && (k.startsWith('wevity:') || orgFits(a, b)))) join(a.slug, b.slug);
+  }
+  for (const d of o.decided?.same ?? []) { const here = d.slugs.filter((s) => all.has(s)); for (const s of here.slice(1)) join(here[0]!, s); }
   const groups = new Map<string, PublicListing[]>();
-  for (const l of listings) { const k = noticeKey(l); if (k) groups.set(k, [...(groups.get(k) ?? []), l]); }
+  for (const l of listings) { const k = find(l.slug); groups.set(k, [...(groups.get(k) ?? []), l]); }
   const next = new Map<string, PublicListing>(), gone = new Set(Object.keys(moved));
   for (const g of groups.values()) {
     if (g.length < 2) continue;
