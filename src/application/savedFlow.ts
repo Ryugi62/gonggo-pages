@@ -1,11 +1,34 @@
 import { linkedRows } from '@gonggokok/core/preview';
+import { withTrack, type DeadlineTrack } from '../domain/tracks.ts';
 export { linkedRows, type LinkedRow } from '@gonggokok/core/preview';
-export const recoverSaved = linkedRows(fullCatalog);
-export async function fullCatalog() {
-  const response=await fetch('/app-data/catalog.json',{signal:AbortSignal.timeout?.(5000)});
+const getJson = async (path: string) => {
+  const response=await fetch(path,{signal:AbortSignal.timeout?.(5000)});
   if (!response.ok) throw Error('공고 목록 오류');
   return response.json();
+};
+export const fullCatalog = () => getJson('/app-data/catalog.json');
+type TrackMap = ReadonlyMap<string, DeadlineTrack[]>;
+const decodeTracks = (raw: unknown): TrackMap => new Map(Object.entries(raw && typeof raw === 'object' ? raw as Record<string, unknown> : {}).flatMap(([slug, v]) =>
+  Array.isArray(v) && v.length ? [[slug, v.map(([deadline, time, label]: [string, string | null, string]) => ({ deadline, time, label }))] as const] : []));
+const kst = (now: Date) => { const t = new Date(now.getTime()+9*3600000).toISOString(); return { today: t.slice(0,10), hm: t.slice(11,16) }; };
+/** §70 #1186 — 추천 자료에 없는 부문 공고도 저장 목록이 지금 부문으로 보인다. 목록 자료의 마감을 먼저 지금 부문으로 굴려 첫 부문이 지나도 빠지지 않게 하고, 고른 줄에 부문을 다시 붙인다. 부문 자료를 못 읽으면 부문 없이 그대로 */
+export function trackedRecover(loadCatalog: () => Promise<unknown>, loadTracks: () => Promise<unknown>) {
+  let tracks: TrackMap = new Map(), at = new Date();   // at: 목록을 굴릴 때(자료는 1분 동안 다시 읽지 않는다)
+  const base = linkedRows(async () => {
+    const [rows, raw] = await Promise.all([loadCatalog(), loadTracks().catch(() => null)]);
+    tracks = decodeTracks(raw);
+    if (!Array.isArray(rows)) return rows;
+    const { today, hm } = kst(at);
+    return rows.map((r) => (r && typeof r === 'object' && tracks.has((r as { slug: string }).slug) ? withTrack(r as { deadline: string | null }, tracks.get((r as { slug: string }).slug), today, hm) : r));
+  });
+  return async (keys: readonly string[], pool: readonly { slug: string }[], now = new Date()) => {
+    at = now;
+    const rows = await base(keys, pool, now);
+    const { today, hm } = kst(now);
+    return rows.map((r) => withTrack(r, tracks.get(r.slug), today, hm));
+  };
 }
+export const recoverSaved = trackedRecover(fullCatalog, () => getJson('/app-data/tracks.json'));
 export { listingPreview, savedComparison, openTeamCounts } from '@gonggokok/core/preview';
 // U5·U6 저장한 대회 — 로그인 없이 이 기기 localStorage 한 키(gk_saved)에 slug 목록.
 import type { Listing } from '@gonggokok/core';

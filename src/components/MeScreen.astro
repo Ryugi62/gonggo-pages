@@ -67,7 +67,7 @@ import BackLine from './BackLine.astro';
 </style>
 
 <script>
-  import { linkedRows, fullCatalog, progressList, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
+  import { recoverSaved, progressList, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
   import { decodePool, kstToday, kstNow } from '../application/startFlow.ts';
   import { openRowsNow, whenText } from '../application/findFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
@@ -83,7 +83,7 @@ import BackLine from './BackLine.astro';
 
   const errLine=$('saved-err').querySelector('p')!;
   const defaultError=errLine.textContent;
-  const recover=linkedRows(fullCatalog);
+  const recover=recoverSaved;   // 찾기 화면과 같은 한 입구(부문 공고 #1186)
   async function load() {
     $('saved-err').hidden = true;
     errLine.textContent=defaultError;

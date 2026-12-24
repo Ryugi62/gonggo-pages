@@ -20,6 +20,7 @@ const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });
 writeFileSync('dist/app-data/catalog.json', JSON.stringify(rows));
+writeFileSync('dist/app-data/tracks.json', JSON.stringify(Object.fromEntries(listings.flatMap((l) => (l.tracks?.length ? [[l.slug, l.tracks.map((t) => [t.deadline, t.time ?? null, t.label])]] : []))))); // §70 #1186 저장 목록이 추천 자료 밖 부문 공고의 지금 부문을 안다
 writeFileSync('dist/app-data/moved.json', JSON.stringify(Object.fromEntries(Object.entries(readMoved()).map(([a, m]) => [a, m.to])))); // §69 저장한 공고를 남은 쪽으로 옮길 때 읽는다
 writeFileSync('dist/app-data/404.json', JSON.stringify({ error: 'not_found' })); // nginx error_page — 없는 공고 404에도 CORS(12/15 앱 검수)
 const bySlug = new Map(listings.map((l) => [l.slug, l]));
