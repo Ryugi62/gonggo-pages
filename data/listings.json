@@ -101502,31 +101502,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "ai-2027-3-727ebf33",
-   "name": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-30",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/371712",
-   "organizer": "Dobogo (Fana AI)",
-   "prize": null,
-   "eligibilityQuote": "만 19세 이상 개인, 팀, 제작사 거주 국가 제한 없음 (법령상 참가나 상금 수령이 금지된 지역 제외)",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "ai-codestorm-2026-1677824d",
    "name": "AI CodeStorm 2026",
    "category": "해커톤",
@@ -103585,34 +103560,6 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179866",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-e9e355a8",
-   "name": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178527",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
@@ -107014,32 +106961,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-79c3404f",
-   "name": "국제 관광 시간제한 영상 창작 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/366099",
-   "organizer": "교통부 관광서 화둥종곡 국가풍경구 관리처",
-   "prize": null,
-   "eligibilityQuote": "(1).연령 및 국적: 국내외 만 20세 이상의 청년 영상 크리에이터,1인 미디어 Vlogger, 시청각 분야 전문가 또는 영상 제작에 관심이 있는 동호인은 국적에 관계없이 팀을 구성하여 참가 신청할 수 있습니다. (2).팀 인원 제한: 팀당 참가 인원은 최대 4명까지로 제한하며, 참가자 명단은 주최 측의 심사 및 승인을 거친 후 참가 등록을 진행할 수 있습니다.",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": 20,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-7cd24c87",
    "name": "굿네이버스 마약, 도박근절 및 중독예방 실천활동 약속 모집",
    "category": "대외활동",
@@ -107338,7 +107259,7 @@
     "누구나"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 20,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -109009,36 +108930,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "25-3-a5220a0e",
-   "name": "창업천재단, 만 25세 이하 예비 창업자 공개 오디션…최대 3억 원 투자",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611270016",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "만 25세 이하의 유니콘 DNA를 가지고, 문샷 스타트업을 꿈꾸는 창업천재",
-   "tags": [
-    "청년",
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": 25,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "예비창업",
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "3-00d2d819",
    "name": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
    "category": "공모전",
@@ -109053,7 +108944,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 25,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -110409,30 +110300,6 @@
    "rolling": false,
    "url": "https://hub.crunchdao.com/competitions/datacrunch-2",
    "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "cube-2027-curieus-biosimulation-exercise-ai-a95ba899",
-   "name": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112696",
-   "organizer": "커넥츠",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -113339,30 +113206,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "zenprep-ai-2f4a5fcd",
-   "name": "ZENprep AI 글로벌 마케팅 첼린지",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-02",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.campuspick.com/contest/view?id=37282",
-   "organizer": "Zentryx",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "zenprep-global-ai-marketing-challenge-6ba674c0",
    "name": "ZENprep Global AI marketing Challenge",
    "category": "공모전",
@@ -113614,34 +113457,6 @@
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-01e8adf1",
-   "name": "2027 월드 아트페스타를 함께 운영 할 아트링커를 모집합니다!",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-03",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113654",
-   "organizer": "월드아트페스타",
-   "prize": null,
-   "eligibilityQuote": "대학생 대학원생 일반인",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -114001,31 +113816,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-4f16df0f",
-   "name": "프뢰벨 가족사랑 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-03",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/371943",
-   "organizer": "프뢰벨",
-   "prize": null,
-   "eligibilityQuote": "영유아 자녀를 둔 모든 가족",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122633,30 +122423,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-5f58ca0e",
-   "name": "2026년 누리과정 포털 (학교야, 반가워! 우리 아이 초등학교 첫걸음 수기 공모전)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-13",
-   "deadlineTime": "17:00",
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113021",
-   "organizer": "아이누리",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-d7762455",
    "name": "2027 창작뮤지컬 〈청산〉 배역·아역·앙상블 공개 오디션",
    "category": "공모전",
@@ -126038,14 +125804,14 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-cb86f773",
-   "name": "2027년 상반기 서울 신촌 청년푸드스토어 청년창업가 모집 공고",
+   "slug": "2027-21e2106b",
+   "name": "2027년 상반기 신촌 청년푸드스토어 청년창업가 모집 공고",
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-18",
    "deadlineTime": null,
    "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128537",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180026",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "공고일 기준 19세~39세 이하 청년 또는 청년창업기업",
@@ -126061,32 +125827,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-21e2106b",
-   "name": "2027년 상반기 신촌 청년푸드스토어 청년창업가 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-01-18",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180026",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],
@@ -128771,30 +128511,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "hoya-hacks-26c48c4d",
-   "name": "Hoya Hacks",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2027-01-22",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.hoyahacks.com/",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "qbc-the-ultimate-trivia-challenge-39963e26",
    "name": "QBC: The Ultimate Trivia Challenge",
    "category": "공모전",
@@ -129621,30 +129337,6 @@
      "source": "https://unstop.com/competitions/monumentum-case-challenge-2027-monumentum-by-c4e-1851107"
     }
    ],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "nro-2027-1372869f",
-   "name": "NRO 2027 여름 음악제 단원 영상 오디션",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-25",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/373305",
-   "organizer": "National Repertory Orchestra",
-   "prize": null,
-   "eligibilityQuote": "만 18~29세, 2027년 6월 19일까지 대학(college/university) 또는 음악원(conservatory) 과정을 1년 이상 이수한 연주자 미국 국적이 아니어도 지원 가능 (국제 학생 지원 가능, 비자 및 관련 비용은 본인 부담) NRO 동문도 나이 제한 내라면 재지원 가능 (참가 횟수 제한 없음)",
-   "tags": [],
-   "constraints": {
-    "minAge": 18,
-    "maxAge": 29,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -133675,30 +133367,6 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://innovateherhacks.org/",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "spartahack-40da381d",
-   "name": "SpartaHack",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2027-02-06",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.spartahack.com/",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
@@ -143973,39 +143641,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "retro-ugc-19479ae3",
-   "name": "[Retro] 서포티즈 모집| 숏폼 UGC 크리에이터 🎬",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.allforyoung.com/posts/89381",
-   "organizer": "Lone Palm Labs, Inc.",
-   "prize": null,
-   "eligibilityQuote": "📌 모집 개요모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "📌 모집 개요모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터…",
-     "source": "https://www.allforyoung.com/posts/89381"
-    }
-   ],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "thumb-56185b20",
    "name": "[THUMB] 남성 패션 브랜드 덤 앰버서더·서포터즈 모집 분야 : 대외활동/서포터즈",
    "category": "대외활동",
@@ -144124,33 +143759,6 @@
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-02f4e1bf",
-   "name": "✨푸른어머니학교 자원교사 모집✨",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.campuspick.com/activity/view?id=36322",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "● 참가 자격 - 대학생 , 주부, 직장인 모두모두 환영 💖 (전공 무관, 경력 무관)",
-   "tags": [
-    "대학생"
-   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145621,33 +145229,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-29a4259c",
-   "name": "2027학년도 학교폭력 피해학생 정서지원 대학생 멘토 모집(전남광주통합특별시)",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112820",
-   "organizer": "사)학교폭력피해자가족협의회",
-   "prize": null,
-   "eligibilityQuote": "대학생 2학년 이상 (2027년 기준)",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2-3d1d7c7b",
    "name": "2차 물리·화학 시험평가인증",
    "category": "지원사업",
@@ -146289,32 +145870,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "1365-c228e234",
-   "name": "국제청년센터 1365 파주 운정역 유기견 보호소 봉사",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.allforyoung.com/posts/88038",
-   "organizer": "국제청년센터",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-4b75095d",
    "name": "금왕산단 청년문화센터 건립사업",
    "category": "지원사업",
@@ -146662,30 +146217,6 @@
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213917"
     }
    ],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-15ad26a2",
-   "name": "더매진 비영리 장학플랫폼 창업 멤버 상시 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.all-con.co.kr/view/contest/545899",
-   "organizer": "의료법인 효림의료재단",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -147655,30 +147186,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-8b264ec8",
-   "name": "유기견 해외 입양을 위한 해외이동 봉사자 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.allforyoung.com/posts/88075",
-   "organizer": "국제청년센터",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],
@@ -148864,30 +148371,6 @@
    "rolling": true,
    "url": "https://www.changwon.go.kr/cwportal/ingu/14961/14970/14973.web?amode=view&idx=125",
    "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-44a9855c",
-   "name": "천안 유기견 보호소 봉사자 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.allforyoung.com/posts/88074",
-   "organizer": "국제청년센터",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -150160,33 +149643,6 @@
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
    "tags": [
     "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-5d78ce94",
-   "name": "학교로 직접 찾아가는 진로진학멘토링 오픈스카이 대학생 멘토 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.all-con.co.kr/view/contest/541198",
-   "organizer": "오픈스카이에듀",
-   "prize": null,
-   "eligibilityQuote": "4년제 대학교 재학생, 휴학생, 졸업예정자 및 졸업생 진로·진학(고입·대입) 분야에 관심이 있는 자 책임감 있고 성실하게 활동에 참여 가능한 자",
-   "tags": [
-    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -151527,30 +150983,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "znomusic-1db592e7",
-   "name": "ZNOMUSIC 레이블 싱어송라이터 모집",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030019",
-   "organizer": "ZNOMUSIC",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],
