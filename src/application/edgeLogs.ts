@@ -29,3 +29,22 @@ export const edgeReadAllCommand = (names: string[], dir = EDGE_LOG_DIR): string 
 };
 /** 기록 폴더의 파일 이름 목록을 받는 명령 */
 export const edgeListCommand = (dir = EDGE_LOG_DIR): string => `ls '${dir}'`;
+
+const closedAt = (n: string): string => /-(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/.exec(n)?.[1] ?? '';
+/** 첫·끝 시각을 볼 파일: 기간 안 파일에 기간 바로 앞에 닫힌 파일 하나를 더한다(자정 직전에 파일이 갈렸어도 자정부터 있었음을 알게). */
+export function edgeSpanFiles(names: string[], since: string): string[] {
+  const files = edgeFilesSince(names, since);
+  const before = names.filter((n) => isEdgeLog(n) && closedAt(n) && !files.includes(n)).sort((a, b) => closedAt(a).localeCompare(closedAt(b))).at(-1);
+  return before ? [before, ...files] : files;
+}
+/** 파일마다 첫 줄과 끝 줄의 시각만 낸다(거르기 전 기록이라 로봇만 온 밤에도 맞다). 한 파일이라도 못 읽으면 0이 아닌 값으로 끝난다. */
+export const edgeSpanCommand = (names: string[], dir = EDGE_LOG_DIR): string => {
+  const ts = 's/^[{][^{]*"ts":([0-9.]+).*/\\1/p';
+  return `set -o pipefail; ${names.map((n) => `${edgeReadCommand(n, dir)} | sed -nE '1${ts};$${ts}'`).join(' && ')}`;
+};
+export interface EdgeSpan { first: number; last: number }
+export function spanOf(out: string): EdgeSpan {
+  const ts = out.split('\n').filter((x) => x.trim()).map(Number);
+  if (!ts.length || ts.some((x) => !Number.isFinite(x))) throw new Error('접속 기록의 첫·끝 시각을 못 읽었어요');
+  return { first: Math.min(...ts), last: Math.max(...ts) };
+}
