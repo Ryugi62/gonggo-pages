@@ -125934,6 +125934,59 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-5d42b7a4",
+   "name": "[중원대학교 지역발전연구소] 2027 괴산축제 상징물 디자인 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://linkareer.com/activity/373563",
+   "organizer": "중원대학교 지역발전연구소",
+   "prize": null,
+   "eligibilityQuote": "중원대 학생 및 괴산 지역민 (개인/팀)",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "15-88790a97",
+   "name": "[타라티피에스] 툴디 서포터즈 15기 모집",
+   "category": "대외활동",
+   "kind": "공모",
+   "deadline": "2027-01-10",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113081",
+   "organizer": "타라티피에스",
+   "prize": null,
+   "eligibilityQuote": "일반인, 대학생",
+   "tags": [
+    "대학생",
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "15-27-1-10-2665d166",
    "name": "[타라티피에스] 툴디 서포터즈 15기 모집(~27/1/10)",
    "category": "대외활동",
@@ -126988,6 +127041,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "15-8c785fc9",
+   "name": "타라티피에스 툴디 서포터즈 15기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546487",
+   "organizer": "tooldi/타라티피에",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -133400,6 +133477,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "kt-g-9-0cbb4ced",
+   "name": "KT&G복지재단 아름드리 발룬메이트 9기 모집",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-18",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.all-con.co.kr/view/contest/546489",
+   "organizer": "KT&G복지재단",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-6e9615d1",
    "name": "[전남광주] 여수시 2027년 농업기술보급 시범사업 신청 공고",
    "category": "지원사업",
@@ -135144,6 +135245,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "odin-s-eye-the-astro-treasure-hunt-e622bd63",
+   "name": "Odin’s Eye: The Astro Treasure Hunt",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/odins-eye-the-astro-treasure-hunt-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1887090",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -144407,6 +144532,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1-gsc-c694c0ed",
+   "name": "(참가비 있음) 제1회 GSC 글로벌영어말하기대회 참가자 모집 (유치부, 초등, 중고등, 대학, 일반)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-22",
+   "deadlineTime": "20:00",
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113084",
+   "organizer": "GSC 글로벌영어말하기대회 운영위원회",
+   "prize": null,
+   "eligibilityQuote": "유치부 (7세 이하): 개인 1분 30초 / 듀오 2분 초등 저학년부 (초1~2): 개인 1분 30초 / 듀오 2분 초등 중학년부 (초3~4): 개인 2분 / 듀오 2분 30초 초등 고학년부 (초5~6): 개인 2분 / 듀오 2분 30초 중등부 (중1~3): 개인 2분 / 듀오 2분 30초 고등부 (고1~3): 개인 2분 30초 / 듀오 3분 대학, 일반부 (대학생 및 성인): 개인 2분 30초 / 듀오 3분 대회일 당일 학년(3월 진급 전) 기준입니다.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-3-ai-2ecf5e04",
    "name": "2026년 3차 AI 기반 분산에너지 특화지역 지원 사업 공고",
    "category": "지원사업",
@@ -147044,6 +147196,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-2-kco-92c0db8d",
+   "name": "(참가비 있음) 2027 제2회 KCO 신진 작곡 공모전 (코리안챔버오케스트라)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-03-02",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113078",
+   "organizer": "코리안챔버오케스트라",
+   "prize": null,
+   "eligibilityQuote": "중·고등부: 중학교·고등학교 재학생 또는 만 12세 이상 18세 미만 일반부: 만 18세 이상 34세 이하 국제부: 외국 국적자로서 위 연령 기준에 해당하는 자 (심사는 국내 부문과 동일한 연령 구분에 따름)",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-2-kco-c5f39b3e",
    "name": "2027 제2회 KCO 신진 작곡 공모전",
    "category": "공모전",
@@ -147313,6 +147492,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ai-02ed72fe",
+   "name": "우분투하우스 AI영상 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-03-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113846",
+   "organizer": "주식회사 우분투하우스",
+   "prize": null,
+   "eligibilityQuote": "만 19세 이상 성인 누구나 (일반인, 대학생 등) / 1인당 작품 수 자유, 수상은 1인 1상",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -153400,7 +153606,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128220",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "충남 소재 기업(고용보험 피보험자 수 5인 이상)",
    "tags": [
     "창업자"
    ],
@@ -153428,7 +153634,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127427",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "충청북도에 사업장을 둔「중소기업기본법」의 적용을 받는 중소기업",
    "tags": [
     "창업자"
    ],
@@ -154469,14 +154675,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127418",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "인증 취득 예정인 분산에너지 및 전력망 관련 중소ㆍ중견기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -154641,7 +154851,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127373",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "시설농업AI로봇(본사, 공장, 연구소 등) 관련 기업 및 연관기업",
    "tags": [
     "창업자"
    ],
@@ -154697,7 +154907,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128245",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "「관광진흥법」 제3조 및 제4조의 규정에 의한 여행업 등록을 필하고 내국인 10인 이상 또는 외국인 5인 이상 영광군에 유치한 여행사",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -155177,12 +155387,12 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128521",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "만 60세 이상 근로자 채용 예정인 4대보험 가입 사업장",
    "tags": [
     "창업자"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 60,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -155205,12 +155415,12 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128511",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "60세 이상인 자를 고용할 의사가 있는 4대보험 가입사업장 중 근로자 보호 규정을 준수하는 기업",
    "tags": [
     "창업자"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 60,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
