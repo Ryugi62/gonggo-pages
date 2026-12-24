@@ -1089,4 +1089,5 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-79-1: 이름이 신청이나 참가로 끝나는 공고의 브라우저 제목에 그 낱말을 또 붙이지 않는다(「1차 신청 신청 자격」 금지).
 - AC-79-2: 부문이 있는 캘린더 일정 이름은 공고 이름 · 부문 시각으로 가른다. 부문이 이름 끝말과 같으면 부문을 빼고 시각만 둔다. 긴 줄은 띄어쓰기에서 접어(공용 코드 foldLine) 접힌 채 읽어도 낱말이 안 끊긴다.
 - AC-79-3: 폭 320과 360, 크롬과 사파리 엔진에서 장학 목록과 열린 장학 쪽, 그 캘린더 창 안의 시각(18:00)이 두 줄로 갈라지지 않는다.
-- 검사: `tests/searchLanding.test.ts`, `tests/textFix1224.test.ts`, 공용 `test/calendarFold1224.test.ts`, `scripts/time-wrap-e2e.mjs`.
+- AC-79-4: 사파리 26.4는 한글 줄에서 붙임 글자를 무시한다. 상세의 마감 칸, 정보 줄, 공고 내용, 목록 줄, 캘린더 창에서(서버는 `Keep.astro`, 화면이 그리는 줄은 `setKept`) 날짜와 요일, 시각, 비율, 쉼표 든 수(domain/format.ts `keepParts`)를 줄바꿈 금지로 감싸 26.4, 26.6, 27.2와 크롬의 폭 320에서 안 갈라진다. 날이 지나 다음 부문으로 바뀌어도 같다. 글자와 칸 높이는 그대로다.
+- 검사: `tests/keepParts1224.test.ts`, `scripts/keep-parts-e2e.mjs`, `tests/searchLanding.test.ts`, `tests/textFix1224.test.ts`, 공용 `test/calendarFold1224.test.ts`, `scripts/time-wrap-e2e.mjs`.

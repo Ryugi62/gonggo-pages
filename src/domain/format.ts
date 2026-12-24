@@ -22,6 +22,21 @@ export function formatDate(date: string, today?: string): string {
 /** 화면에 그릴 때만 — 「1월 24일(일)」이 두 줄로 갈라지지 않게 묶는다(SPEC §71 AC-71-7). 복사하는 글과 검색에 내는 글에는 쓰지 않는다 */
 export const keepDate = (text: string): string => text.replace(/(\d월) (\d+일)(\()?/g, (_, m, d, p) => `${m}\u00a0${d}${p ? '\u2060(' : ''}`);
 
+/** 한 줄에 두는 덩어리 — 묶어 둔 날짜(시각까지), 「3일(일)」, 시각과 비율, 쉼표 든 수. 뒤에 붙은 한글(까지·원)도 함께.
+ *  사파리 26.4는 한글 줄에서 위의 붙임 글자를 무시하므로 화면에서는 Keep.astro가 줄바꿈 금지로 감싼다(SPEC §79). 새 엔진의 줄 모양은 그대로다 */
+const LUMP = /(?<![\d:.,/])(?:(?:\d{1,2}월\u00a0)?\d{1,2}일\u2060?\([일월화수목금토]\)(?:\u00a0\d{1,2}:\d{2})?|\d{1,2}:\d{2}|[₹$€£¥₩]?\d{1,3}(?:,\d{2,3})+)(?![\d:])[가-힣]{0,4}/g;
+export function keepParts(text: string): { text: string; keep: boolean }[] {
+  const out: { text: string; keep: boolean }[] = [];
+  let at = 0;
+  for (const m of text.matchAll(LUMP)) {
+    if (m.index > at) out.push({ text: text.slice(at, m.index), keep: false });
+    out.push({ text: m[0], keep: true });
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ text: text.slice(at), keep: false });
+  return out;
+}
+
 export function weekLabel(monday: string): string {
   const s = at(monday);
   const e = new Date(s.getTime() + 6 * 86_400_000);

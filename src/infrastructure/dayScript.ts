@@ -14,7 +14,8 @@ var set=function(e,a,v){if(v)e.setAttribute(a,v);else e.removeAttribute(a)},b=el
 if(c)c.textContent=ts[k][1];
 if(el.hasAttribute('data-row-deadline')){set(el,'data-row-deadline',ts[k][0]);set(el,'data-row-time',ts[k][1])}
 if(b){set(b,'data-deadline',ts[k][0]);set(b,'data-deadline-time',ts[k][1])}
-if(w)w.textContent=ts[k][2];
+if(w){var d=el.querySelector('[data-when-date]'),n=el.querySelector('[data-when-name]'),i=ts[k][2].search(/\\d+월[ \\u00a0]\\d+일/);
+if(d&&n&&i>=0){n.textContent=ts[k][2].slice(0,i);d.textContent=ts[k][2].slice(i)}else if(w.textContent!==ts[k][2])w.textContent=ts[k][2]}
 el.querySelectorAll('[data-trk]').forEach(function(x){x.hidden=+x.getAttribute('data-trk')<=k})}catch(e){}});
 var closedNow=false;
 document.querySelectorAll('[data-deadline]').forEach(function(el){

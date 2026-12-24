@@ -123,7 +123,7 @@ import { SCREEN_COPY, EMPTY_STATE } from '@gonggokok/core';
   import { CUSTOM_AWARD, resolveAward, reviewDraft, awardCandidates, decodePast, pastLine,reviewBackOf, reviewFrameOf, cleanNamed, namedReviewFrame, pickQueryOf, pickSearchWith } from '../application/awardFlow.ts';
   import { cleanTitle } from '../application/findFlow.ts';
   import { copyFailLine } from '../application/toast.ts';
-  import { keepDate } from '../domain/format.ts';
+  import { setKept } from '../application/keepText.ts';
   import { cardMeta } from '../application/picksNav.ts';
   import { parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
 
@@ -198,7 +198,7 @@ import { SCREEN_COPY, EMPTY_STATE } from '@gonggokok/core';
         const a = document.createElement('a'); a.className = 'row'; a.href = l.past ? `/start/review/?n=${encodeURIComponent(cleanTitle(l.name))}&from=pick` : `/start/review/?g=${encodeURIComponent(l.slug)}&from=pick`;   // 지난 대회는 열린 풀에 없어 이름 틀로(공고 정보는 지어내지 않는다)
         const rt = document.createElement('span'); rt.className = 'rt';
         const b = document.createElement('b'); b.textContent = cleanTitle(l.name);
-        const m = document.createElement('span'); m.textContent = keepDate(l.past && l.deadline ? pastLine(l.deadline, today) : cardMeta(l, today, kstNow().hm));
+        const m = document.createElement('span'); setKept(m, l.past && l.deadline ? pastLine(l.deadline, today) : cardMeta(l, today, kstNow().hm));
         rt.append(b, m); a.append(rt);
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('class', 'go'); svg.setAttribute('width', '24'); svg.setAttribute('height', '24'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');

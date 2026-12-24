@@ -122,7 +122,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, kstNow, type ListingSource, type Conditions } from '../application/startFlow.ts';
-  import { keepDate } from '../domain/format.ts';
+  import { setKept } from '../application/keepText.ts';
   import { cardMeta, conditionLine } from '../application/picksNav.ts';
   import { canDraft, ctaLabelFor, loadDraft, markPressed, titleNameFull, DRAFT_NOTE, type DraftResult } from '../application/draftFlow.ts';
   import { hasAnswers } from '../application/returning.ts';
@@ -222,7 +222,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
         li.id = `pick-${ol.children.length + 1}`;
         // 맞는 이유 한 줄 — core pickWhy 한 곳(목표 순서·앞 카드와 다른 말·판정 방식 괄호 제거). 다 쓰였어도 한 줄은 둔다
         const why1 = pickWhy(c.reasons, cond.goals, usedWhy) ?? pickWhy(c.reasons, cond.goals, new Set());
-        q('.meta').textContent = keepDate(cardMeta(r.listing, kstToday(), kstNow().hm));   // 마감 · 주최 한 줄(분야·상금은 이유 줄이 말한다)
+        setKept(q('.meta'), cardMeta(r.listing, kstToday(), kstNow().hm));   // 마감 · 주최 한 줄(분야·상금은 이유 줄이 말한다)
         const name = q<HTMLAnchorElement>('.name');
         name.textContent = titleNameFull(c.title);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull)
         name.href = `/g/${c.slug}/`;

@@ -264,7 +264,8 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   .chip.on { background: var(--btn); color: var(--on-brand); }
   /* SPEC §33 AC-127 — PC 폭에서만 보이는 안내(PC는 앱을 열 수 없다) */
   .pc-note { display: none; }
-  .row .rt [data-when] { display: inline; margin: 0; }
+  .nb { white-space: nowrap; }   /* 날짜·시각·큰 수 한 줄(Keep.astro, §79) */
+  .row .rt [data-when], .row .rt .nb { display: inline; margin: 0; font-size: inherit; color: inherit; }
   .row .rt span.pc-note { display: none; }
   @media (min-width: 960px) { .row .rt span.pc-note { display: inline; } p.pc-note { display: block; margin: 0 0 4px; } .cta-bar p.pc-note { max-width: 680px; margin: 0 auto 8px; text-align: center; } }
   .tile:active, .row:active, .item:active, .btn:active, .cta:active, .to-top:active, .chip:active { transform: scale(0.98); }

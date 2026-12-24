@@ -162,7 +162,7 @@ describe('마감 시각 — 원문 인용과 대조', () => {
       const t = l.deadline ? quoteDeadlineTime(l.eligibilityQuote, l.deadline) : null;
       if (!t) continue;
       n++;
-      const h = body(html(s));
+      const h = body(html(s)).replace(/<span class="nb">([^<]*)<\/span>/g, '$1');   // 한 줄로 묶은 칸(§79)은 벗기고 글자만
       expect(h, s).toMatch(new RegExp(`class="iv">[^<]*${t}`));   // 5회차: 마감 정보 행 값
       expect(l.deadlineTime, s).toBe(t);
     }

@@ -26,7 +26,7 @@ describe('어떤 공고인가요? 칸', () => {
   it('접는 칸은 끝의 접기 단추 하나를 가지고, 모든 쪽이 원문 안내로 끝난다', () => expect(bad((h) => { const p = panel(h); return (p.includes('<details') && p.split('>접기<').length !== 2) || !p.includes('일부만 옮겼어요'); })).toEqual([]));
   it('「:」로 끝나는 줄에서 글이 끊기지 않는다', () => expect(bad((h) => /[:：]<\/p>\s*(?:<details|<h3|<button|<p class="small)/.test(panel(h)))).toEqual([]));
   it('입금 계좌·예금주·깨진 기호가 없다', () => expect(bad((h) => /예금주|은행[^\d<]{0,6}\d[\d-]{8,}|&amp;[a-z]+\d*;/.test(panel(h)))).toEqual([]));
-  it('참가비 밑에 심사평 값이 오지 않는다(ISAC)', () => { if (openAt('3-isac-0b150de6')) expect(panel(readFileSync('dist/g/3-isac-0b150de6/index.html', 'utf8')).replace(/<[^>]+>/g, '|')).toMatch(/참가비\|+연주 1건당 일반 접수 5,000엔[\s\S]*심사평\|+연주 1건당 3,000엔 추가/); });
+  it('참가비 밑에 심사평 값이 오지 않는다(ISAC)', () => { if (openAt('3-isac-0b150de6')) expect(panel(readFileSync('dist/g/3-isac-0b150de6/index.html', 'utf8')).replace(/<span class="nb">([^<]*)<\/span>/g, '$1').replace(/<[^>]+>/g, '|')).toMatch(/참가비\|+연주 1건당 일반 접수 5,000엔[\s\S]*심사평\|+연주 1건당 3,000엔 추가/); });
   it('깨진 심사 기준 인용이 없다', () => expect(readFileSync('dist/g/no-mercy-markets-mock-stock-competition-bbfb0f9e/index.html', 'utf8')).not.toContain('극대화에 없음)'));
   // 12/22 세 번째 채점 r1~r3
   it('표 머리글이 이름표의 답으로 나오지 않는다', () => expect(bad((h) => /<\/h3>\s*<p[^>]*>\s*(?:구\s*분|인원|상금|비고|부문|수상 팀)\s*<\/p>/.test(panel(h)))).toEqual([]));

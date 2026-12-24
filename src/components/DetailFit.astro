@@ -4,8 +4,12 @@
 import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
 import { keepDate } from '../domain/format.ts';
+import Keep from './Keep.astro';
 interface Props { line: string; rows: { label: string; value: string }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; cal?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
 const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tracks, cal, rest = [], tagLinks = [], whoHref } = Astro.props;
+const dateAt = (s: string) => s.search(/\d+월[ \u00a0]\d+일/);
+const whenName = (s: string) => s.slice(0, dateAt(s));   // 「1단계 신청 2027년 」
+const whenDate = (s: string) => keepDate(s.slice(dateAt(s)).replace(/ \d\d:\d\d$/, ''));   // 「2월 22일(월)」 — 날이 지나면 dayScript가 같은 자리에서 가른다
 const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: 자격 값이 태그 목록 그대로면 값 안에서 링크로(아래 칩 없음 → 「누구나」 한 번)
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
@@ -15,7 +19,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
       const links = r.label === DETAIL_ROW_LABELS.eligibility && tagLinks.length > 0 && r.value === tagJoined;
       const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref ? whoHref : null;   // 이 공고의 자격이 아래에 있으면 목록으로 내보내지 않는다(12/23 실조작 검수)
-      return <><li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv" data-tracks={dd && tracks ? keepDate(tracks) : undefined}>{dd ? <>{tracks ? <><span data-when>{keepDate(dd[1]!.replace(/ \d\d:\d\d$/, ''))}</span>{' '}<span data-when-time>{dd[1]!.match(/ (\d\d:\d\d)$/)?.[1]}</span></> : keepDate(dd[1]!)} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span>{rest.map((x) => <span class="trk" data-trk={x.i}>{keepDate(x.text)}</span>)}</> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : r.value}</span></li>{r.label === DETAIL_ROW_LABELS.deadline && cal && !closed && <li class="irow i-cal" data-open><span class="il"></span><button type="button" class="cal-add" id="cal-add" data-cal={cal} aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>캘린더에 담기</button></li>}</>;
+      return <><li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv" data-tracks={dd && tracks ? keepDate(tracks) : undefined}>{dd ? <>{tracks ? <><span data-when><span data-when-name>{whenName(dd[1]!)}</span><span data-when-date>{whenDate(dd[1]!)}</span></span>{' '}<span data-when-time>{dd[1]!.match(/ (\d\d:\d\d)$/)?.[1]}</span></> : <Keep text={keepDate(dd[1]!)} />} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span>{rest.map((x) => <span class="trk" data-trk={x.i}><Keep text={keepDate(x.text)} /></span>)}</> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : <Keep text={r.value} />}</span></li>{r.label === DETAIL_ROW_LABELS.deadline && cal && !closed && <li class="irow i-cal" data-open><span class="il"></span><button type="button" class="cal-add" id="cal-add" data-cal={cal} aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>캘린더에 담기</button></li>}</>;
     })}
     {!closed && <li class="irow" data-open><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li>}
   </ul>
@@ -47,7 +51,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   .cal-add:active { opacity: .6; }
   .il { flex: none; width: 56px; font-size: 15px; line-height: 24px; color: var(--muted); }
   .iv { flex: 1; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 28px; font-weight: 600; }
-  [data-when-time] { white-space: nowrap; }
+  [data-when-time], [data-when-date] { white-space: nowrap; }   /* 사파리 26.4는 붙임 글자를 무시한다(§79) */
   .trk { display: block; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--sub); }   /* 다음 부문 마감 — 누르지 않아도 첫 줄 바로 밑에(§71) */
   .trk[hidden] { display: none; }
   .iv:has(> .iv-jump, > .iv-src) { padding: 0; }
