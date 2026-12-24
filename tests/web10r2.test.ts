@@ -91,6 +91,15 @@ describe('8 상세 부제·원문 확인 한 번', () => {
     expect(subtitleOf('A 공모전', 'A 공모전')).toBeNull();
     expect(subtitleOf('A 공모전', '완전히 다른 긴 원제목 안내')).toBe('완전히 다른 긴 원제목 안내');
     expect(src('src/pages/g/[slug].astro')).toContain('subtitleOf(');
+    // 12/25 겹친 괄호 검수 r1: 제목에서 뗀 괄호 속 말이 사업 이름이면 원래 이름 줄로 남긴다. 마감·주최뿐이면 그대로 생략
+    expect(subtitleOf('태교1일 프로그램 운영', '태교1일 프로그램 운영(맘(Mom) 편한 태교 패키지 지원)')).toBe('태교1일 프로그램 운영(맘(Mom) 편한 태교 패키지 지원)');
+    expect(subtitleOf('2027년 수출지원기반활용사업 참여기업 모집 공고', '2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 소관 산업(패키지)바우처)')).not.toBeNull();
+    expect(subtitleOf("서포터즈 '블랭크' 모집", "[비건·할랄뷰티페어] 서포터즈 '블랭크' 모집(~12/21(월)까지)")).toBeNull();
+    expect(subtitleOf('AI 창업 인사이트 특강 참가자 모집', '[한양대학교] AI 창업 인사이트 특강 참가자 모집(12/2(수) 18:00)')).toBeNull();
+    expect(subtitleOf('캠퍼스 마케터 1기 모집', '[스팟워크] 캠퍼스 마케터 1기 모집 (주식회사 밸류아이콘 (스팟워크))', '주식회사 밸류아이콘 (스팟워크)')).toBeNull();
+    expect(subtitleOf("'26년 3차 사회연대경제 SE브릿지 공모전", "'26년 3차 사회연대경제 SE브릿지 공모전(한국토지주택공사(LH))")).toBeNull();
+    expect(subtitleOf('Antler Korea 레지던시', 'Antler Korea 레지던시 (팀당 $260K 투자, 롤링)')).toBeNull();   // 한 겹 괄호는 앞서 정한 대로
+    expect(subtitleOf('ISG 서포터즈 16기 모집', 'ISG 서포터즈 16기 모집 ((주)인터내셔널스포츠그룹(ISG), (사)한국코칭능력개발원(KCDC))')).toBeNull();
   });
   it('자격을 모르는 칸은 감춘다(위 배지가 한 번 말한다)', () => {
     expect(ELIG_FALLBACK).toBe('원문에서 확인해 주세요');

@@ -6,10 +6,8 @@ import { isAudition } from './topic.ts';
 /** scholarship 장학 · paper 서류로만 받는 지원금 · audition 오디션 · solo 개인만 되는 공고 */
 export type Teamless = 'scholarship' | 'paper' | 'audition' | 'solo';
 
-/** 요건만 맞으면 받는 지원의 이름 — core notWritingSupport가 이름으로 못 잡는 것 */
-const PAPER_NAME = /유기농업자재|안정자금|육성자금|안정\s*지원|아침밥|저축계좌|결혼공제|모자보건|난임|산모|생식세포|한부모|치료비|택배비|이자\s*지원|아이\s*돌봄|아이보듬|건강검진|자격증\s*취득|일상돌봄|농기계|저온저장고|인건비|청소\s*비용|착한가격업소|안심식당|(?:시설|기기|감량기)\s*설치\s*지원|설치지원|교체\s*지원|학자금/;
-/** 지원사업이 아닌 분류로 들어와도 서류로 받는 돈이 분명한 이름 */
-const PAPER_ANY = /축하\s*지원금|대출\s*이자\s*지원|학자금\s*대출자/;
+/** 요건만 맞으면 받는 지원의 이름 — core notWritingSupport가 이름으로 못 잡는 것(임신·출산·돌봄 복지와 분류가 잘못 든 축하금·대출 이자는 12/25부터 core가 잡는다) */
+const PAPER_NAME = /유기농업자재|안정자금|육성자금|안정\s*지원|아침밥|저축계좌|결혼공제|생식세포|치료비|택배비|이자\s*지원|건강검진|자격증\s*취득|농기계|저온저장고|인건비|청소\s*비용|착한가격업소|안심식당|(?:시설|기기|감량기)\s*설치\s*지원|설치지원|교체\s*지원|학자금/;
 /** 사람이 계획서나 발표를 본다는 말 — 있으면 서류로만 받는 지원이 아니다 */
 const JUDGED = /심사위원|평가위원|면접|발표\s*평가|대면\s*평가|배점|사업계획서|PT\b/;
 
@@ -43,7 +41,7 @@ const TEAM_SCHOLAR = /(?<![가-힣])팀별|한\s*팀을\s*이루|(?<![가-힣])�
 export function teamlessKind(l: Pick<PublicListing, 'name' | 'category'>, a: { text: string; official: boolean; notWriting: boolean }): Teamless | null {
   if (l.category === '장학') return TEAM_SCHOLAR.test(a.text) ? null : 'scholarship';
   if (a.notWriting) return 'paper';
-  if ((l.category === '지원사업' ? PAPER_NAME : PAPER_ANY).test(l.name) && !a.official && !JUDGED.test(a.text)) return 'paper';
+  if (l.category === '지원사업' && PAPER_NAME.test(l.name) && !a.official && !JUDGED.test(a.text)) return 'paper';
   if (isAudition(l) && (l.category === '공모전' || l.category === '대외활동') && !/창업/.test(l.name) && !TEAM_OK.test(a.text) && !GROUP_AUDITION.test(a.text)) return 'audition';
   return SOLO.test(a.text) && !TEAM_OK.test(a.text) ? 'solo' : null;
 }

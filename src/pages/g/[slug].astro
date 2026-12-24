@@ -111,7 +111,7 @@ const fit0 = fitView(coreL, null);
 const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
 const rows = infoRows({ deadlineText: l.deadline ? deadlineText : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize });
-const subtitle = subtitleOf(shownName, displayTitle(l.name));   // 제목과 겹치면 부제 생략(10회차 r1)
+const subtitle = subtitleOf(shownName, displayTitle(l.name), l.organizer);   // 제목과 겹치면 부제 생략(10회차 r1), 뗀 괄호 속 사업 이름은 남김(12/25)
 const whoBelow = !closed && (!!elig || !!bodyWho);   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
 const whoHeadAt = bodyWho;
 const whoHref = closed ? undefined : elig ? '#who' : whoHeadAt ? '#who-body' : undefined;   // 12/23 채점: 자격 답이 세 화면 아래인데 누를 수 없던 것

@@ -33,6 +33,12 @@ export function draftCriteria(frame: { criteria: Criterion[] }): Criterion[] {
 // ── 지원 유형: 신청서·계획서를 쓰는 게 본질이 아닌 공고 ────────────────
 /** 돈·혜택을 받는 이름(장려금·대출·수수료 환급·바우처·이용권…) */
 const BENEFIT_RE = /장려금|지원금|바우처|환급|수수료|대출|융자|보증|이용권|쿠폰|수당|급여|인센티브|이차보전|직불|직접지불|보험료|감면|캐시백|할인/;
+/** 임신·출산·육아·돌봄 복지 이름(태교·난임·산모·한부모·아이돌봄…) — 요건만 맞으면 받는다(12/25 태교 지원사업) */
+const CARE_RE = /임신|임산부|출산|산모|산후|태교|난임|신생아|모자\s*보건|한부모|아동\s*양육|육아\s*휴직|아이\s*돌봄|아이보듬|일상\s*돌봄|가족\s*돌봄|직장맘/;
+/** 복지 낱말이 있어도 계획서를 내는 모집(창업보육센터·보육생·스타트업·아이디어) */
+const PLAN_RE = /창업|스타트업|아이디어|보육\s*센터|보육생|공모/;
+/** 지원사업이 아닌 분류로 들어와도 서류로 받는 돈이 분명한 이름 */
+const BENEFIT_ANY_RE = /축하\s*지원금|대출\s*이자\s*지원|학자금\s*대출자/;
 /** 경쟁 심사가 아닌 심사 문장(선착순·요건 확인·심사 없음…) */
 const NONCOMP_RE = /선착순|심사\s*없|심사\s*해당\s*없|점수\s*(?:심사\s*)?없|경쟁\s*심사\s*아|자격\s*충족\s*시|요건\s*심사|서류\s*검토|신청서\s*검토|등록형|추첨/;
 /** 사람이 계획서를 평가한다는 말 — 있으면 쓸 글이 있는 공고 */
@@ -41,14 +47,15 @@ const COMPETITIVE_RE = /심사위원|평가위원|면접|발표|대면|현장실
 /** 장학금 제출물 가운데 지원자가 쓰는 글(자기소개서·에세이·계획서·지원 동기, 질문에 글로 답하는 신청서). 자기소개 영상은 글이 아니다 */
 const ESSAY_RE = /자기\s*소개\s*서|자소서|에세이|계획서|지원\s*동기|글로\s*답|쓸\s*글\s*:/;
 
-/** 요건만 맞으면 받는 지원(신청서·계획서 작성이 본질이 아님) — 장려금·대출·환급·바우처, 그리고 제출물에 글이 없는 장학금(모르면 없는 것으로 본다). 공식 평가항목이 있거나 계획서를 심사하면 false. */
+/** 요건만 맞으면 받는 지원(신청서·계획서 작성이 본질이 아님) — 장려금·대출·환급·바우처, 임신·출산·육아·돌봄 복지, 그리고 제출물에 글이 없는 장학금(모르면 없는 것으로 본다). 공식 평가항목이 있거나 계획서를 심사하면 false. */
 export function notWritingSupport(l: GateListing, officialCriteria: boolean): boolean {
   if (officialCriteria) return false;
   if (l.category === '장학') return !ESSAY_RE.test(l.deliverable ?? '');
+  if (BENEFIT_ANY_RE.test(l.name) && !COMPETITIVE_RE.test(l.judging ?? '')) return true;
   if (l.category !== '지원사업') return false;
   const judging = l.judging ?? '';
   if (COMPETITIVE_RE.test(judging)) return false;
-  return BENEFIT_RE.test(l.name) || NONCOMP_RE.test(judging);
+  return BENEFIT_RE.test(l.name) || (CARE_RE.test(l.name) && !PLAN_RE.test(l.name)) || NONCOMP_RE.test(judging);
 }
 
 /** 초안을 만들어도 되나 — null이면 만든다. 서버·프롬프트·내보내기가 같은 판정을 쓴다. frame.source는 buildPrepFrame의 값('공식'이면 평가항목이 원문). */

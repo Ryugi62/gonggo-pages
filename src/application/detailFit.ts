@@ -16,10 +16,37 @@ export const ELIG_BELOW = '아래에서 자격 확인';
 export const eligJumps = (value: string): boolean => value === ELIG_BELOW || /대학생 등/.test(value);
 
 const squash = (s: string): string => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
-/** 상세 부제 — 제목(titleNameFull)과 겹치면 생략(웹 10회차 r1: 부제가 제목을 그대로 반복). 겹침 = 한쪽이 다른 쪽을 품음 */
-export function subtitleOf(shown: string, original: string): string | null {
+/** 이름의 맨 바깥 괄호 묶음 속 말(안 닫힌 꼬리 묶음은 끝까지) */
+function outerParens(name: string): string[] {
+  const out: string[] = []; let depth = 0; let start = -1;
+  for (let i = 0; i < name.length; i++) {
+    const c = name[i];
+    if (c === '(' || c === '（') { if (depth++ === 0) start = i + 1; }
+    else if ((c === ')' || c === '）') && depth > 0 && --depth === 0) out.push(name.slice(start, i));
+  }
+  if (depth > 0) out.push(name.slice(start) + '(');   // 안 닫힌 꼬리 = 겹친 괄호처럼 다룬다
+  return out;
+}
+/** 마감 줄에 이미 있는 말(~12/21(월)까지, 12/2(수) 18:00) */
+const DUE_ONLY = /^\s*~?\s*\d{1,2}\s*[/.]\s*\d{1,2}|까지\s*\)?\s*$/;
+/** 회사·기관 이름 꼴 — 주최 줄 몫 */
+const ORG_ONLY = /주식회사|\(주\)|㈜|\(사\)|\(재\)|\(유\)|^[가-힣·\s]+\([A-Z]{2,6}\)\(?$/;   // 마지막 꼴 = 기관 이름(약칭), 한국토지주택공사(LH)
+/** 제목에서 통째로 뗀 겹친 괄호 묶음 가운데 화면 어디에도 없는 말(마감·주최는 따로 보인다) */
+function lostWords(shown: string, original: string, organizer?: string | null): string[] {
+  const a = squash(shown); const org = squash(organizer ?? '');
+  return outerParens(original).filter((w) => {
+    const q = squash(w);
+    if (!/[(（]/.test(w) || q.length < 2 || a.includes(q)) return false;   // 괄호가 겹친 묶음만(12/25 고침이 통째로 뗀 것). 한 겹 괄호를 떼는 건 앞서 정한 대로
+    if (DUE_ONLY.test(w) || ORG_ONLY.test(w)) return false;
+    return !(org && (org.includes(q) || q.includes(org)));
+  });
+}
+/** 상세 부제 — 제목(titleNameFull)과 겹치면 생략(웹 10회차 r1: 부제가 제목을 그대로 반복). 겹침 = 한쪽이 다른 쪽을 품음.
+ *  다만 제목에서 뗀 괄호 속 말이 사업 이름처럼 화면에 다시 안 나오는 말이면 원래 이름을 남긴다(12/25 겹친 괄호 검수 r1, 태교 패키지) */
+export function subtitleOf(shown: string, original: string, organizer?: string | null): string | null {
   const a = squash(shown); const b = squash(original);
-  if (!b || a === b || b.includes(a) || a.includes(b)) return null;
+  if (!b || a === b || a.includes(b)) return null;
+  if (b.includes(a)) return lostWords(shown, original, organizer).length ? original : null;
   return original;
 }
 

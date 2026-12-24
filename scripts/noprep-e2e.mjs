@@ -25,7 +25,7 @@ const { draftGate } = await import('@gonggokok/core');
 const input = JSON.parse(readFileSync('dist/app-data/draft-input.json', 'utf8'));
 const pool = new Set(JSON.parse(readFileSync('dist/start/pool.json', 'utf8')).map((r) => r[0]));
 const gated = Object.entries(input).filter(([s, x]) => draftGate(x.l, x) === 'not_writing' && pool.has(s)).map(([s]) => s);
-const REF = ['2027-1-1-9ab1cd72', '2026-6ab16c2a', '2027-ba1e7b79'];
+const REF = ['2027-1-1-9ab1cd72', '2026-6ab16c2a', '2027-ba1e7b79', '1-mom-dd4755c8'];   // 1-mom = 12/25 태교 지원사업(임신·출산·돌봄 복지)
 const ALL = [...new Set([...REF, ...gated])];
 let n = 0, bad = 0;
 const ok = (w, c, more = '') => { n++; if (!c) { bad++; console.log('안 됨', w, more); } };

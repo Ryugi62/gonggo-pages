@@ -3,9 +3,11 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { teamlessKind } from '../src/domain/teamless.ts';
 import { actionRows } from '../src/application/listingActions.ts';
+import { notWritingSupport } from '@gonggokok/core';
 
+// 화면과 같이 notWriting은 core 판정에서 받는다(12/25부터 임신·출산·돌봄 복지와 분류가 잘못 든 축하금은 core가 잡는다)
 const kind = (name: string, category: string, text = '', o: { official?: boolean; notWriting?: boolean } = {}) =>
-  teamlessKind({ name, category } as never, { text: `${name}\n${text}`, official: false, notWriting: false, ...o });
+  teamlessKind({ name, category } as never, { text: `${name}\n${text}`, official: false, notWriting: notWritingSupport({ name, category, judging: text } as never, !!o.official), ...o });
 
 describe('AC-75-1 종류 가르기', () => {
   it('장학은 늘', () => expect(kind('국가장학금 1차', '장학')).toBe('scholarship'));

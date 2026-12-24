@@ -124,3 +124,13 @@ describe('추출 잡음 제거', () => {
     expect(cleanName('아이쿠스 2026 겨울 이집트 드리머즈 3기 모집N새글')).toBe('아이쿠스 2026 겨울 이집트 드리머즈 3기 모집');
   });
 });
+
+// 12/25 겹친 괄호 검수 r1: 모음 사이트가 앞 괄호를 떨군 법인 표시(사)·(재)는 짝을 맞춰 싣는다
+describe('extractOrganizer 법인 표시 짝', () => {
+  it('사)내포문화숲길 → (사)내포문화숲길', () => {
+    expect(extractOrganizer('주최:사)내포문화숲길 · 원문:x', '')).toBe('(사)내포문화숲길');
+    expect(extractOrganizer('주최:(사)한국수소연합 · x', '')).toBe('(사)한국수소연합');
+    expect(extractOrganizer('주최:재)서울문화재단 · x', '')).toBe('(재)서울문화재단');
+  });
+});
+
