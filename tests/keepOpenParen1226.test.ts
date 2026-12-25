@@ -94,3 +94,30 @@ describe('긴 ㆍ 목록 괄호를 닫는 괄호 뒤 한글은 닫는 괄호와 
     expect(keepParts('메뉴판(국제운송ㆍ디자인ㆍ인증ㆍ전시회ㆍ특허ㆍ지재권 등)에 맞게').map((p) => p.text).join('')).toBe('메뉴판(국제운송ㆍ디자인ㆍ인증ㆍ전시회ㆍ특허ㆍ지재권 등)에 맞게');
   });
 });
+describe('40KB 덜기는 비슷한 공고 끝 줄(셋 남김)을 괄호 묶음보다 먼저 던다(12/26 디자이너 순서)', () => {
+  const li = (n: number) => `<li data-row-deadline="2027-01-0${n}"><a class="row">비슷한 공고 ${n} 이름이 꽤 길어요 이름이 꽤 길어요</a></li>`;
+  const head = '<main><h1>국제수산박람회<wbr><nobr>(보</nobr>스턴)</h1><h2 id="body-h">공고 내용</h2><p class="sub">장소<wbr><nobr>(서</nobr>울) <span class="nb">1월 2일(월)</span></p><p class="small body-src">원문</p>';
+  it('넷 이상이면 끝 줄을 먼저 덜고 괄호·날짜 묶음은 남긴다', () => {
+    const page = `${head}<ul class="rel rows" data-rows="rel">${[1, 2, 3, 4, 5].map(li).join('')}</ul></main>`;
+    const out = trimPage(page, new TextEncoder().encode(page).length - 10);
+    expect(out).toContain('<nobr>(보</nobr>');
+    expect(out).toContain('<nobr>(서</nobr>');
+    expect(out).toContain('<span class="nb">1월 2일(월)</span>');
+    expect(out).toContain('비슷한 공고 4');
+    expect(out).not.toContain('비슷한 공고 5');
+  });
+  it('셋까지만 덜고, 그래도 넘치면 괄호 묶음을 벗긴다(글은 남김)', () => {
+    const page = `${head}<ul class="rel rows" data-rows="rel">${[1, 2, 3, 4, 5].map(li).join('')}</ul></main>`;
+    const out = trimPage(page, new TextEncoder().encode(page).length - 2 * new TextEncoder().encode(li(5)).length - 5);
+    expect((out.match(/<li /g) ?? []).length).toBe(3);
+    expect(out).toContain('장소');
+    expect(out).toContain('<span class="nb">1월 2일(월)</span>');
+    expect(out.match(/<nobr>/g)?.length ?? 0).toBeLessThan(2);
+  });
+  it('셋 이하면 줄은 그대로 두고 괄호부터', () => {
+    const page = `${head}<ul class="rel rows" data-rows="rel">${[1, 2, 3].map(li).join('')}</ul></main>`;
+    const out = trimPage(page, new TextEncoder().encode(page).length - 5);
+    expect((out.match(/<li /g) ?? []).length).toBe(3);
+    expect(out).toContain('<span class="nb">1월 2일(월)</span>');
+  });
+});

@@ -186,12 +186,17 @@ export function trimPage(html: string, max = PAGE_MAX): string {
   const size = (s: string) => new TextEncoder().encode(s).length;
   const NB = /<span class="nb">([^<]*)<\/span>|(?:<wbr>)?<nobr>([^<]*)<\/nobr>/g;   // 여는 괄호 묶음(<nobr>, 12/26)도 같이 던다
   let out = html;
-  // 12/26 — 맨 먼저 여는 괄호 묶음(<nobr>)을 쪽 끝에서부터 하나씩 벗긴다. 날짜·수 묶음과 글은 지금까지와 똑같이 남는다
+  // 12/26 디자이너 순서 — 맨 먼저 비슷한 공고 끝 줄(셋은 남긴다). 넷째 줄부터는 덤이고, 괄호가 홀로 남으면 읽는 글이 깨져 보인다
+  for (let rel; size(out) > max && (rel = /<ul class="rel rows"[^>]*>([\s\S]*?)<\/ul>/.exec(out)) && (rel[1].match(/<li[ >]/g) ?? []).length > 3;) {
+    const li = rel[0].lastIndexOf('<li');
+    out = out.slice(0, rel.index + li) + out.slice(rel.index + rel[0].length - '</ul>'.length);
+  }
+  // 12/26 — 그다음 여는 괄호 묶음(<nobr>)을 쪽 끝에서부터 하나씩 벗긴다. 날짜·수 묶음과 글은 지금까지와 똑같이 남는다
   for (const g of [...out.matchAll(/(?:<wbr>)?<nobr>([^<]*)<\/nobr>/g)].reverse()) {
     if (size(out) <= max) break;
     out = out.slice(0, g.index) + g[1] + out.slice(g.index! + g[0].length);
   }
-  // 12/24 r1 — 글을 덜기 전에: 공고 내용의 한 줄 묶음(.nb, §79, 접은 칸 → 보이는 칸) → 비슷한 대회 끝 줄(셋 남김) → 쪽 전체의 묶음. 글이 사라지는 것보다 낫다
+  // 12/24 r1 — 글을 덜기 전에: 공고 내용의 한 줄 묶음(.nb, §79, 접은 칸 → 보이는 칸) → 쪽 전체의 묶음. 글이 사라지는 것보다 낫다
   for (const part of [/<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/, /<h2 id="body-h"[\s\S]*?(?=<p class="small body-src")/]) {
     if (size(out) <= max) break;
     const m = part.exec(out);
@@ -209,13 +214,6 @@ export function trimPage(html: string, max = PAGE_MAX): string {
     out = out.slice(0, m.index) + seg + out.slice(m.index + m[0].length);
   }
   while (size(out) > max) {
-    // 공고 내용을 덜기 전에 비슷한 대회 목록의 끝 줄부터(셋은 남긴다, 12/24 r1)
-    const rel = /<ul class="rel rows"[^>]*>([\s\S]*?)<\/ul>/.exec(out);
-    if (rel && (rel[1].match(/<li[ >]/g) ?? []).length > 3) {
-      const li = rel[0].lastIndexOf('<li');
-      out = out.slice(0, rel.index + li) + out.slice(rel.index + rel[0].length - '</ul>'.length);
-      continue;
-    }
     if (out.includes('<nobr>')) { out = out.replace(/(?:<wbr>)?<nobr>([^<]*)<\/nobr>/g, '$1'); continue; }   // 그다음 쪽 전체의 여는 괄호 묶음, 그래도 넘치면 날짜·수 묶음
     if (out.includes('<span class="nb">')) { out = out.replace(NB, '$1$2'); continue; }   // 그다음 쪽 전체의 한 줄 묶음
     const m = /<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/.exec(out);
