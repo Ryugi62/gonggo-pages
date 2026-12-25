@@ -1,4 +1,5 @@
 ---
+import { ROOM } from '../domain/format.ts';
 import Keep from './Keep.astro';
 import Layout from '../layouts/Layout.astro';
 import Chevron from './Chevron.astro';
@@ -38,7 +39,7 @@ const jsonLd = [
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 0}>
   {/* §47 AC-211 위치 줄 = 홈 › 이 목록(글자) · AC-221 목록 화면은 하단 /check/ CTA 없음(상단 링크가 맡는다) */}
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <span aria-current="page">{crumb ?? heading}</span></nav>
-  <h1><Keep text={heading} /></h1>
+  <h1><Keep text={heading} room={ROOM.title} /></h1>
   {!filterHref && <p class="sub lead">{lead}</p>}   {/* 12/15 3차 검수: 이 목록이 무엇인지 제목 바로 아래(전엔 목록 끝) */}
   {filterHref && <div class="head-lead"><p class="sub lead" data-head-lead>{lead}</p><div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div></div>}
   {bundles && <BundleChips />}   {/* §72 분야 묶음 다섯 쪽으로 가는 길 — 대상 알약은 그 밑 */}

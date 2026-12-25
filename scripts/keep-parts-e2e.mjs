@@ -42,7 +42,8 @@ const look = () => {
   }
   // 12/26 — 여는 괄호가 줄 끝에 홀로 남은 곳(사파리 26.4는 keep-all 글에서 「(」 바로 뒤에서 줄을 바꾼다). 다음 글자가 다른 줄이면 센다
   const ts = [], w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let t; (t = w2.nextNode());) if (t.parentElement?.getClientRects().length && !/SCRIPT|STYLE/.test(t.parentElement.tagName)) ts.push(t);
+  const hidden = (e) => { const r = e.getBoundingClientRect(); return r.width <= 1 && r.height <= 1; };   // 12/26 — 화면 읽기 전용 제목(첫 화면 h1, 1px로 잘라 둠)은 눈에 안 보이니 세지 않는다
+  for (let t; (t = w2.nextNode());) if (t.parentElement?.getClientRects().length && !/SCRIPT|STYLE/.test(t.parentElement.tagName) && !hidden(t.parentElement)) ts.push(t);
   const top = (t, i) => { const g = document.createRange(); g.setStart(t, i); g.setEnd(t, i + 1); const r = [...g.getClientRects()].filter((x) => x.width > 0); return r.length ? r[0].top : null; };
   ts.forEach((t, k) => { for (const m of t.data.matchAll(/[(\[【「『〈《]/g)) {
     let n = t, j = m.index + 1; while (n && (j >= n.data.length || !n.data[j].trim())) { if (j < n.data.length) { j++; continue; } n = ts[ts.indexOf(n) + 1]; j = 0; if (n && n.parentElement.closest('li,p,h1,h2,h3,b,a,dd,blockquote') !== t.parentElement.closest('li,p,h1,h2,h3,b,a,dd,blockquote')) n = null; }
@@ -57,14 +58,14 @@ const look = () => {
     const a = top(n, j), c = top(t, m.index);
     if (a != null && c != null && c - a > 5) out.push(`닫는 ${n.data.slice(Math.max(0, j - 7), j + 1)}⏎${t.data.slice(m.index, m.index + 3)} <${t.parentElement.closest('section,aside,ul,details,main,dialog')?.className || t.parentElement.tagName}>`);
   } });
-  // 12/26 — 한글 낱말 가운데서 갈린 곳(앞뒤 글자가 모두 한글인데 다른 줄). 괄호를 묶어 줄바꿈 자리가 사라지면 사파리가 낱말을 자른다
+  // 12/26 — 한글 낱말 가운데서 갈린 곳(앞뒤 글자가 모두 한글인데 다른 줄). 괄호를 묶어 줄바꿈 자리가 사라지면 사파리가 낱말을 자른다. <wbr>(긴 이름 이음매) 자리에서 바뀐 것은 일부러 준 자리라 세지 않는다
   const H = /[가-힣]/, blk = (e) => { while (e && getComputedStyle(e).display === 'inline') e = e.parentElement; return e; };   // 글로 이어진 칸(nobr·b 안)끼리만 견준다
   ts.forEach((t, k) => {
     const g = document.createRange(); g.selectNodeContents(t);
     const tops = new Set([...g.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
     if (tops.size > 1) for (let i = 0; i + 1 < t.data.length; i++) if (H.test(t.data[i]) && H.test(t.data[i + 1])) { const a = top(t, i), c = top(t, i + 1); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(Math.max(0, i - 6), i + 1)}⏎${t.data.slice(i + 1, i + 5)}`); }
     const n = ts[k + 1];
-    if (n && t.data.length && n.data.length && H.test(t.data.at(-1)) && H.test(n.data[0]) && blk(n.parentElement) === blk(t.parentElement)) { const a = top(t, t.data.length - 1), c = top(n, 0); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(-6)}⏎${n.data.slice(0, 4)} (칸 경계)`); }
+    if (n && t.nextSibling?.nodeName !== 'WBR' && t.data.length && n.data.length && H.test(t.data.at(-1)) && H.test(n.data[0]) && blk(n.parentElement) === blk(t.parentElement)) { const a = top(t, t.data.length - 1), c = top(n, 0); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(-6)}⏎${n.data.slice(0, 4)} (칸 경계)`); }
   });
   if (document.documentElement.scrollWidth > innerWidth) out.push('밀림');
   return out;

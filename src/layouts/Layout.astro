@@ -267,6 +267,7 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   .nb { white-space: nowrap; display: inline-block; }   /* 날짜·시각·큰 수 한 줄(Keep.astro, §79). 사파리 26.4는 줄바꿈 금지 글을 1~4px 덜 재어 줄 끝에서 삐져나오므로 한 덩어리 칸으로(높이는 그대로, 12/24 r1) */
   .row .rt [data-when], .row .rt [data-when] > span, .row .rt .nb { display: inline; margin: 0; font-size: inherit; color: inherit; }
   .row .rt span.nb { display: inline-block; }
+  @media (min-width: 600px) { wbr.w { display: none; } }   /* 긴 이름 이음매(12/26, keepParts soft) — 폭 320에서 한 줄보다 긴 이름이 낱말 가운데서 잘리지 않게. 넓은 화면에서는 꺼서 줄 모양이 그대로다 */
   nobr { white-space: nowrap; }   /* 여는 괄호+다음 글자(12/26, keepParts OPEN_PAREN). 칸(inline-block)으로 두면 크롬이 양옆에서 줄을 바꾸고, span이면 쪽이 무거워져 40KB 덜기에 걸린다 */
   .row .rt span.pc-note { display: none; }
   @media (min-width: 960px) { .row .rt span.pc-note { display: inline; } p.pc-note { display: block; margin: 0 0 4px; } .cta-bar p.pc-note { max-width: 680px; margin: 0 auto 8px; text-align: center; } }

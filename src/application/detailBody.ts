@@ -191,6 +191,11 @@ export function trimPage(html: string, max = PAGE_MAX): string {
     const li = rel[0].lastIndexOf('<li');
     out = out.slice(0, rel.index + li) + out.slice(rel.index + rel[0].length - '</ul>'.length);
   }
+  // 12/26 — 그다음 긴 이름의 좁은 화면 줄바꿈 자리(<wbr class="w">, keepParts soft)를 쪽 끝에서부터 하나씩 벗긴다. 글자는 그대로
+  for (const g of [...out.matchAll(/<wbr class="w">/g)].reverse()) {
+    if (size(out) <= max) break;
+    out = out.slice(0, g.index) + out.slice(g.index! + g[0].length);
+  }
   // 12/26 — 그다음 여는 괄호 묶음(<nobr>)을 쪽 끝에서부터 하나씩 벗긴다. 날짜·수 묶음과 글은 지금까지와 똑같이 남는다
   for (const g of [...out.matchAll(/(?:<wbr>)?<nobr>([^<]*)<\/nobr>/g)].reverse()) {
     if (size(out) <= max) break;
@@ -214,6 +219,7 @@ export function trimPage(html: string, max = PAGE_MAX): string {
     out = out.slice(0, m.index) + seg + out.slice(m.index + m[0].length);
   }
   while (size(out) > max) {
+    if (out.includes('<wbr class="w">')) { out = out.replaceAll('<wbr class="w">', ''); continue; }
     if (out.includes('<nobr>')) { out = out.replace(/(?:<wbr>)?<nobr>([^<]*)<\/nobr>/g, '$1'); continue; }   // 그다음 쪽 전체의 여는 괄호 묶음, 그래도 넘치면 날짜·수 묶음
     if (out.includes('<span class="nb">')) { out = out.replace(NB, '$1$2'); continue; }   // 그다음 쪽 전체의 한 줄 묶음
     const m = /<details class="fold body-more"[^>]*>[\s\S]*?<\/details>/.exec(out);

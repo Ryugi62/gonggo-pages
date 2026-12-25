@@ -1,6 +1,6 @@
 ---
-// 시각·날짜·큰 수가 두 줄로 갈라지지 않게 감싼다(SPEC §79). 무엇이 덩어리인지는 domain/format.ts keepParts 한 곳
+// 시각·날짜·큰 수가 두 줄로 갈라지지 않게 감싼다(SPEC §79). 긴 이름 이음매는 좁은 화면 전용 <wbr class="w">(12/26). 무엇이 덩어리인지는 domain/format.ts keepParts 한 곳
 import { keepParts } from '../domain/format.ts';
-const { text } = Astro.props as { text: string };
+const { text, room } = Astro.props as { text: string; room?: number };   // room: 그 자리 폭 320 한 줄 글자 수(ROOM), 긴 이름 이음매를 줄지 정한다
 ---
-{keepParts(text).map((p) => (p.inline ? <>{p.brk && <wbr />}<nobr>{p.text}</nobr></> : p.brk ? <wbr /> : p.keep ? <span class="nb">{p.text}</span> : p.text))}
+{keepParts(text, room).map((p) => (p.inline ? <>{p.brk && <wbr />}<nobr>{p.text}</nobr></> : p.brk ? (p.soft ? <wbr class="w" /> : <wbr />) : p.keep ? <span class="nb">{p.text}</span> : p.text))}

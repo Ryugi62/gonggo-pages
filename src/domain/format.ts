@@ -63,17 +63,59 @@ function dotBreaks(text: string): { brks: Set<number>; closes: Set<number> } {
   }
   return { brks, closes };
 }
+/** 12/26 — 띄어쓰기 없이 한 줄(폭 320, 큰 제목 13자 남짓)보다 긴 덩어리(인천광역시서해구시설관리공단)는 두 엔진 모두 낱말 가운데를 자른다(공⏎단).
+ *  그 자리 한 줄(room)보다 긴 덩어리만 이름의 이음매를 좁은 화면 전용 줄바꿈 자리(soft, <wbr class="w">, 600px부터 꺼짐)로 준다 — 넓은 화면 줄 모양은 그대로.
+ *  ① ㆍ·-·_·& 뒤 ② 두 자 넘는 숫자·영어와 한글 사이 ③ 그래도 10자 넘게 남은 한글 토막만 사전 이음매(광역시·시립 뒤, 센터·협회·공단 앞 등) */
+const LONG_UNIT = /[^\s·•,./()\[\]【】「」『』〈〉《》:;!?'"“”‘’~]{13,}/g;
+const HEADS = ['특별자치도', '특별자치시', '광역시', '특별시', '시립', '구립', '도립', '사단법인', '재단법인', '사회복지법인', '대한민국', '한국', '국제', '국가'];
+const AT_START = new Set(['대한민국', '한국', '국제', '국가']);   // 「한국제약」의 국제처럼 낱말 속에 든 것은 이음매가 아니다 — 토막 첫머리에서만
+const TAILS = ['협동조합', '공제조합', '연합회', '협의회', '조직위원회', '위원회', '협회', '진흥회', '진흥원', '진흥센터', '진흥재단', '연구원', '연구소', '기술원', '평가원', '사업단', '지원단',
+  '센터', '재단', '공단', '공사', '복지관', '쉼터', '도서관', '교육청', '공모전', '콘테스트', '전시회', '박람회', '영화제', '무용제', '페스티벌', '올림피아드', '기자단',
+  '시설', '사업', '지원', '산업', '청소년', '사회복지', '평생교육', '기업', '대학교', '고등학교', '플랫폼', '네트워크', '클러스터', '실증'];
+/** 폭 320에서 한 줄에 드는 한글 수(12/26 사파리 26.4·크롬에서 잼): 큰 제목 13.3, 목록 줄 제목·상세 칸 값 14.1, 공고 글·인용 18.6 */
+export const ROOM = { title: 13.3, row: 14.1, text: 18.6 } as const;
+const wide = (s: string) => [...s].reduce((n, c) => n + (/[가-힣ㄱ-ㅎㆍ\u3040-\u30ff\u4e00-\u9fff]/.test(c) ? 1 : /[A-Z0-9&]/.test(c) ? 0.72 : /[a-z_]/.test(c) ? 0.55 : 0.5), 0);   // 한글 한 자를 1로 잰 실제 폭(Apple SD Gothic Neo, 두 엔진 같음)
+function longBreaks(text: string, room: number, hard: Set<number>): Set<number> {
+  const out = new Set<number>();
+  // 이미 줄을 바꿀 수 있는 자리에서 먼저 가른다 — 괄호 속 ㆍ 뒤(hard), 한글 뒤 & 뒤(센터&반포는 두 엔진 다 & 뒤에서 바꾼다. R&D는 안 바꾼다)
+  const natural = new Set([...hard, ...[...text.matchAll(/(?<=[가-힣]&)(?=[가-힣A-Za-z0-9])/g)].map((m) => m.index!)]);
+  const units = [...text.matchAll(LONG_UNIT)].flatMap((m) => {
+    const at = [m.index!, ...[...natural].filter((i) => i > m.index! && i < m.index! + m[0].length).sort((x, y) => x - y), m.index! + m[0].length];
+    return at.slice(0, -1).map((a, k) => ({ u: text.slice(a, at[k + 1]), at0: a }));
+  });
+  for (const { u, at0 } of units) {
+    const cut = new Set<number>();
+    if ((u.match(/[가-힣]/g) ?? []).length < 6 || wide(u) <= room) continue;   // 한 줄에 다 드는 덩어리는 그대로 — 통째로 다음 줄로 가는 편이 낫다   // 영어 덩어리(concept-to-venture)는 하이픈에서 이미 줄을 바꾼다 — 한글 이름만
+    for (let i = 1; i < u.length; i++) {
+      if (/[ㆍ\-_&]/.test(u[i - 1]!) && !/[ㆍ\-_&]/.test(u[i]!)) cut.add(i);
+      const a = u.slice(0, i).match(/[0-9A-Za-z]+$/)?.[0], b = u.slice(i).match(/^[0-9A-Za-z]+/)?.[0];
+      if ((a && a.length >= 2 && /[가-힣]/.test(u[i]!)) || (b && b.length >= 2 && /[가-힣]/.test(u[i - 1]!))) cut.add(i);
+    }
+    const edges = [0, ...[...cut].sort((x, y) => x - y), u.length];
+    for (let k = 0; k + 1 < edges.length; k++) {
+      const from = edges[k]!, piece = u.slice(from, edges[k + 1]);
+      if (piece.length < 10) continue;
+      for (let i = 0; i < piece.length; i++) {
+        for (const h of HEADS) if (piece.startsWith(h, i) && (i === 0 || !AT_START.has(h)) && i + h.length <= piece.length - 2 && /[가-힣]/.test(piece[i + h.length]!) && !(h.endsWith('시') && piece[i + h.length] === '립')) cut.add(from + i + h.length);
+        if (i >= 2) for (const t of TAILS) if (piece.startsWith(t, i) && /[가-힣]/.test(piece[i - 1]!)) cut.add(from + i);
+      }
+    }
+    for (const i of cut) if (i > 0 && i < u.length) out.add(at0 + i);
+  }
+  return out;
+}
 /** 괄호 앞 글자가 한글·한자·가나면 크롬은 괄호 앞에서 줄을 바꾼다 — 그때만 사파리에도 그 자리를 준다(<wbr>). 숫자·영어 뒤(C0(70점, 1939(일구삼구))는 크롬도 안 바꾸므로 주지 않는다 */
 const CJK_BEFORE = /[가-힣ㄱ-ㅎㅏ-ㅣ\u3040-\u30ff\u4e00-\u9fff]$/;
 /** brk=true면 줄을 바꿔도 되는 자리(<wbr>, 글자 없음). inline 덩어리에 brk가 같이 있으면 그 앞에 <wbr> */
-export function keepParts(text: string): { text: string; keep: boolean; inline?: true; brk?: true }[] {
-  const out: { text: string; keep: boolean; inline?: true; brk?: true }[] = [];
-  const { brks, closes } = dotBreaks(text);
+export function keepParts(text: string, room: number = ROOM.text): { text: string; keep: boolean; inline?: true; brk?: true; soft?: true }[] {
+  const out: { text: string; keep: boolean; inline?: true; brk?: true; soft?: true }[] = [];
+  const { brks, closes } = dotBreaks(text), softs = longBreaks(text, room, brks);
   const put = (t: string) => { if (t) out.push({ text: t, keep: false }); };
   const plain = (s: string, from: number) => {   // 덩어리 밖 글을 ㆍ 뒤 자리에서 가르고, 닫는 괄호+한글 한 글자는 묶는다
     let last = 0;
     for (let i = 0; i < s.length; i++) {
       if (i > 0 && brks.has(from + i)) { put(s.slice(last, i)); out.push({ text: '', keep: false, brk: true }); last = i; }
+      else if (i > 0 && softs.has(from + i)) { put(s.slice(last, i)); out.push({ text: '', keep: false, brk: true, soft: true }); last = i; }
       if (closes.has(from + i) && i + 1 < s.length) { put(s.slice(last, i)); out.push({ text: s.slice(i, i + 2), keep: true, inline: true }); last = i + 2; i++; }
     }
     put(s.slice(last));

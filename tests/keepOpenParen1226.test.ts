@@ -67,7 +67,7 @@ describe('괄호 뒤 영어 낱말은 가르지 않는다', () => {
   });
 });
 describe('띄어쓰기 없는 긴 괄호 속 ㆍ 목록은 ㆍ 뒤에서 줄을 바꿀 수 있다', () => {
-  const show = (s: string) => keepParts(s).map((p) => (p.brk && !p.inline ? '|' : p.text)).join('');
+  const show = (s: string) => keepParts(s).map((p) => (p.brk && !p.inline && !p.soft ? '|' : p.text)).join('');   // 좁은 화면 전용 긴 이름 이음매(soft)는 keepLongWord1226에서 본다
   it('괄호부터 띄어쓰기까지 긴 덩어리만 가르고 짧은 것은 그대로', () => {
     expect(show('육성자금(제조업ㆍ지식산업ㆍ정보통신산업) 지원계획')).toBe('육성자금(제조업ㆍ|지식산업ㆍ|정보통신산업) 지원계획');
     expect(show('기업(가ㆍ나) 모집')).toBe('기업(가ㆍ나) 모집');

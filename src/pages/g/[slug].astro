@@ -7,7 +7,7 @@ import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { audienceOf } from '../../domain/bodyElig.ts';
 import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
-import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
+import { dDay, dDayLabel, formatDate, ROOM } from '../../domain/format.ts';
 import { isOpen, isClosed, noDateText, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
 import { tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
@@ -140,7 +140,7 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta googleNoindex={!googleIndexable} toTop={body.lead.length > 0} ogImage={og ? ogImagePath(og) : undefined}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
-  <h1><Keep text={shownName} /></h1>
+  <h1><Keep text={shownName} room={ROOM.title} /></h1>
   {subtitle && <p class="d-orig small"><Keep text={subtitle} /></p>}
 
   {organizer && <p class="d-org"><Keep text={organizer} /></p>}

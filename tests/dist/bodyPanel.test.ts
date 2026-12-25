@@ -21,7 +21,7 @@ describe('어떤 공고인가요? 칸', () => {
   });
   it('앱 초안 홍보보다 먼저 나온다', () => expect(bad((h) => { const d = h.indexOf('class="bridge-card"'); return d > 0 && d < h.indexOf('id="body-h"'); })).toEqual([]));
   it('영어 원문뿐이면 한국어 안내 한 줄이 있고, 한글이 있으면 없다', () => {
-    expect(bad((h) => { const p = panel(h).replace(/<\/?nobr>|<wbr>/g, ''); const body = [...p.matchAll(/<(?:p class="sub(?: lb)?"|h3)[^>]*>([^<]*)</g)].map((m) => m[1]).join(''); return /[가-힣]/.test(body) === p.includes('body-en'); })).toEqual([]);
+    expect(bad((h) => { const p = panel(h).replace(/<\/?nobr>|<wbr(?: class="w")?>/g, ''); const body = [...p.matchAll(/<(?:p class="sub(?: lb)?"|h3)[^>]*>([^<]*)</g)].map((m) => m[1]).join(''); return /[가-힣]/.test(body) === p.includes('body-en'); })).toEqual([]);
   });
   it('접는 칸은 끝의 접기 단추 하나를 가지고, 모든 쪽이 원문 안내로 끝난다', () => expect(bad((h) => { const p = panel(h); return (p.includes('<details') && p.split('>접기<').length !== 2) || !p.includes('일부만 옮겼어요'); })).toEqual([]));
   it('「:」로 끝나는 줄에서 글이 끊기지 않는다', () => expect(bad((h) => /[:：]<\/p>\s*(?:<details|<h3|<button|<p class="small)/.test(panel(h)))).toEqual([]));

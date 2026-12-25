@@ -11,4 +11,9 @@ describe('dropUnusedCss (SPEC §66 AC-66-2)', () => {
     expect(css(dropUnusedCss(page('body:not(:has(.tile)) .sub{a:b}body:has(.tile) .sub{c:d}'), ''))).toBe('body:not(:has(.tile)) .sub{a:b}');
     expect(css(dropUnusedCss(page('@media (min-width:9px){.tile{a:b}.sub{c:d}}@keyframes k{from{a:b}to{c:d}}'), ''))).toBe('@media (min-width:9px){.sub{c:d}}@keyframes k{from{a:b}to{c:d}}');
   });
+  it('목록 :has는 갈래 하나만 있어도 지킨다(12/26 원문 줄 .iv:has(>.iv-jump,>.iv-src))', () => {
+    const body = '<span class="iv"><a class="iv-src">원문</a></span>';
+    expect(css(dropUnusedCss(page('.iv:has(>.iv-jump,>.iv-src){padding:0}', body), ''))).toBe('.iv:has(>.iv-jump,>.iv-src){padding:0}');
+    expect(css(dropUnusedCss(page('.iv:has(>.tile,>.ghost){padding:0}', body), ''))).toBe('');
+  });
 });
