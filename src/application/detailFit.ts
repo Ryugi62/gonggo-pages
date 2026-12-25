@@ -59,6 +59,9 @@ const ELIG_LABEL_SP = new RegExp(String.raw`^${ELIG_LABEL_LIST}\s+`);
 const LAW_CHAIN = String.raw`(?:\s*(?:및\s*「[^」]{1,40}」|시행령|같은\s*법|규정|및|제\s*\d+\s*(?:조|항|호)(?:\s*의\s*\d+)?))`;
 const LAW_LINK = String.raw`\s*(?:(?:의\s*)?규정에\s*(?:따른|따라|의한|의거하여|의거한|의거)|에\s*(?:따른|따라|의한|의거하여|의거한|의거|해당하는|규정한|규정된)|에서\s*(?:정한|정하는)|상의?|의)\s*`;
 const LAW_BLOCK = new RegExp(String.raw`\s*(?:「([^」]{1,40})」${LAW_CHAIN}*|(?<=^|\s)([가-힣]{2,20}법(?:률)?)(?=\s*제\s*\d)${LAW_CHAIN}+)${LAW_LINK}`, 'g');
+/** 낫표도 조항도 없이 법 이름에 바로 에 따른·에 의한(관광진흥법에 따른 관광사업체, 12/25 실제 주소 검수). 방법·기법처럼 법으로 끝나는 보통 낱말은 안 뗀다 */
+const NOT_LAW = /(?:방법|기법|요법|비법|작법|화법|수법|문법|해법|용법|편법|위법|적법|합법|불법|관련법|사용법|계산법|산정법|평가법|처리법)$/;
+const LAW_BARE = /(?<=^|\s)([가-힣]{1,20}법(?:률)?)\s*(?:의\s*규정에\s*|에\s*)(?:따른|따라|의한|의거하여|의거한|의거)\s*/g;
 const LAW_SUBJECT: readonly (readonly [RegExp, string])[] = [
   [/^소상공인기본법$|^소상공인\s*보호\s*및\s*지원에\s*관한\s*법률$/, '소상공인'],
   [/^중소기업기본법$/, '중소기업'],
@@ -89,6 +92,11 @@ export function eligTrim(q: string, law = true): string {
   s = s.replace(LAW_BLOCK, (_m, a: string | undefined, b: string | undefined, at: number, all: string) => {
     if (/(?:고|며|거나|하여|해서)\s*$/.test(all.slice(0, at))) joined = true;   // 3-2 있고·하며 뒤 법 이름 — 떼면 문장이 깨진다, 원문 줄 안 씀
     laws.push((a ?? b ?? '').replace(/\s+/g, ' ')); return ' ';
+  });
+  s = s.replace(LAW_BARE, (m, b: string, at: number, all: string) => {
+    if (NOT_LAW.test(b)) return m;
+    if (/(?:고|며|거나|하여|해서)\s*$/.test(all.slice(0, at))) joined = true;
+    laws.push(b); return ' ';
   });
   if (joined) return '';
   s = s.replace(/\s*\((?:「([^」]{1,40})」|([가-힣]{2,20}법(?:률)?))\s*(?:제\s*\d+\s*조[^()]{0,20})?\)\s*$/, (_m, a?: string, b?: string) => { laws.push(a ?? b ?? ''); return ''; });   // 끝 괄호 법 이름 (관광진흥법 제4조)
