@@ -22,6 +22,15 @@ const MIN_ONLY = /(?:만\s*)?1\d\s*세\s*이상(?!\s*(?:만\s*)?\d)(?:\s*성인)
 const STRONG = /(?:임신|육아|양육)\s*(?:또는|및|·|중|경험)|장애인복지법|등록\s*장애인|개인전\s*(?:또는|및|·)\s*단체전|활동\s*중인\s*(?:작가|예술인)/;
 const HARD = /\d\s*세|\d0\s*대|남성|여성|거주|소재|도민|시민|재학|휴학|졸업|대학|청소년(?!과|\s*(?:활동|지도))|초등|중학|고등|청년|교사|선생님|노동자|종사자|국적/;
 
+/** 기업마당 사업개요는 「목적 / ☞ 지원대상 / ☞ 지원내용」 틀이라 둘째 줄이 지원대상이다(이름표가 없어 자격 묶음으로 못 잡던 것, 12/25 검수: 부산 10차 자금지원이 창업자로만 나옴).
+ *  둘째 줄이 돈·지원 내용이면 대상 줄이 아니다 */
+export function bizinfoWho(url: string, lines: readonly string[]): string[] {
+  if (!/^https:\/\/www\.bizinfo\.go\.kr\//.test(url) || lines.length < 3 || lines.some((l) => l.startsWith('## '))) return [];
+  const who = lines[1]!.trim();
+  if (who.length < 4 || who.length > 200 || /\d\s*(?:[만천백억]\s*)*원|지원\s*$|^(?:지원|사업)\s*내용|^(?:본|이)\s*(?:공고|사업)[은는이]/.test(who)) return []; // 「본 공고는 …을 위한 것으로」는 공고 설명
+  return [who];
+}
+
 /** 공고 내용의 자격 묶음. 없으면 빈 목록 */
 export function whoLines(lines: readonly string[]): string[] {
   const i = lines.findIndex((l) => HEAD.test(l) && !NOT_WHO.test(l));
