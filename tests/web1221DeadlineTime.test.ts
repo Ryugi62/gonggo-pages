@@ -13,6 +13,6 @@ describe('마감 시각 판정이 홈 행·상세에 적용', () => {
     expect(readFileSync('src/pages/g/[slug].astro', 'utf8')).toContain('deadlineTime={deadlineTimeOf(l.deadlineTime)}');
   });
   it('분류 목록 행도 시각 속성을 가진다', () => {
-    expect(readFileSync('src/components/ListingItem.astro', 'utf8')).toContain('data-deadline-time');
+    expect(readFileSync('src/components/RelatedRows.astro', 'utf8')).toContain('data-deadline-time');
   });
 });

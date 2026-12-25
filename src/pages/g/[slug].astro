@@ -141,9 +141,9 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
   <h1><Keep text={shownName} /></h1>
-  {subtitle && <p class="d-orig small">{subtitle}</p>}
+  {subtitle && <p class="d-orig small"><Keep text={subtitle} /></p>}
 
-  {organizer && <p class="d-org">{organizer}</p>}
+  {organizer && <p class="d-org"><Keep text={organizer} /></p>}
   {l.aiUse === 'FORBIDDEN' && <p class={`ai-badge ${banToneOf(kit?.aiBanQuote)}`}>{aiBanLabel(kit?.aiBanQuote)}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
   <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} tracks={trackData(l, today, true)} cal={l.deadline ? JSON.stringify({ days: calendarDays(l, today), tracks: l.tracks }) : undefined} rest={trackRest(l, today, nowHM)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
@@ -151,8 +151,8 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>
     {bodyEn && <p class="sub body-en"><Keep text={englishIntro({ organizer: l.organizer, category: l.category, abroad: l.constraints.abroad, lines: bodyOf(l.url), whoBelow })} /></p>}
-    {body.lead.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}><Keep text={ln} /></p>)}
-    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}><Keep text={ln} /></p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
+    {body.lead.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}><Keep text={bodyText(ln)} /></h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}><Keep text={ln} /></p>)}
+    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}><Keep text={bodyText(ln)} /></h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}><Keep text={ln} /></p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
     <p class="small body-src">일부만 옮겼어요. 나머지는 위의 「공고 원문 보기」에서 확인해 주세요.</p>
   </section>
   )}

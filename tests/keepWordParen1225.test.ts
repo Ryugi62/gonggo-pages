@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { keepParts } from '../src/domain/format.ts';
 
-const kept = (s: string) => keepParts(s).filter((p) => p.keep).map((p) => p.text);
+const kept = (s: string) => keepParts(s).filter((p) => p.keep && !p.inline).map((p) => p.text);
 describe('괄호가 낱말 속에 든 꼴은 한 덩어리', () => {
   it('대학(원)생·기업(인)·청년참여자(팀)·(예비)마을기업', () => {
     expect(kept('제6회 전국 장애-비장애 대학(원)생 창업경진대회')).toEqual(['대학(원)생']);

@@ -4,7 +4,7 @@ import { keepDate, keepParts, whenParts } from '../src/domain/format.ts';
 import { DAY_SCRIPT } from '../src/infrastructure/dayScript.ts';
 import { trackRest } from '../src/domain/tracks.ts';
 
-const kept = (s: string) => keepParts(s).filter((p) => p.keep).map((p) => p.text.replace(/\u2060/g, '').replace(/\u00a0/g, ' '));
+const kept = (s: string) => keepParts(s).filter((p) => p.keep && !p.inline).map((p) => p.text.replace(/\u2060/g, '').replace(/\u00a0/g, ' '));
 describe('한 줄에 두는 덩어리', () => {
   it('다음 부문 줄은 날짜와 시각을 한 덩어리로', () => {
     const l = { deadline: '2027-02-22', tracks: [{ label: '1단계 신청', deadline: '2027-02-22', time: '18:00' }, { label: '2단계 학교', deadline: '2027-02-24', time: '18:00' }] };

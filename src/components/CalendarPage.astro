@@ -1,4 +1,5 @@
 ---
+import Keep from './Keep.astro';
 // SPEC §44 AC-195 — 공고 목록의 마감을 캘린더로 받는 화면. 분류 목록과 공모전 분야 묶음(§72)이 같이 쓴다
 import Layout from '../layouts/Layout.astro';
 import CalendarSubscribe from './CalendarSubscribe.astro';
@@ -15,8 +16,8 @@ const CAL_SVG = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stro
   bottomCta={{ href: googleSubscribeUrl(feedUrl(feed)), label: '구글 캘린더에 추가하기', external: true, attrs: { 'data-intent': `/intent/cal/sub/${feed}` } }}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a>{crumbs.map((c) => <>{' › '}<a href={c.href}>{c.name}</a></>)}</nav>
   <span class="pf-glyph" aria-hidden="true" set:html={CAL_SVG}></span>
-  <h1>{name} 마감을 캘린더로 받기</h1>
+  <h1><Keep text={`${name} 마감을 캘린더로 받기`} /></h1>
   <p class="sub">{feedLead(f)}</p>
   <CalendarSubscribe feed={feed} page />
-  <div class="rows"><a class="row" href={list}><span class="rt"><b>{name} 목록으로 돌아가기</b><span>마감순으로 {n.toLocaleString('ko-KR')}건 보기</span></span><Chevron /></a></div>
+  <div class="rows"><a class="row" href={list}><span class="rt"><b><Keep text={`${name} 목록으로 돌아가기`} /></b><span>마감순으로 {n.toLocaleString('ko-KR')}건 보기</span></span><Chevron /></a></div>
 </Layout>

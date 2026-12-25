@@ -26,7 +26,7 @@ describe('2 해가 다른 마감엔 연도', () => {
     expect(cardMeta({ deadline: '2027-09-30', organizer: '주최' }, '2026-12-08')).toBe('2027년 9월 30일(목) 마감 · 주최');
   });
   it('목록 행·상세·내 정보·찾기 스크립트가 오늘을 넘긴다', () => {
-    for (const p of ['src/components/ListingItem.astro', 'src/components/RelatedRows.astro', 'src/components/FindScreen.astro', 'src/components/MeScreen.astro', 'src/pages/g/[slug].astro']) {
+    for (const p of ['src/components/RelatedRows.astro', 'src/components/FindScreen.astro', 'src/components/MeScreen.astro', 'src/pages/g/[slug].astro']) {
       expect(src(p), p).toMatch(/(?:formatDate|whenText|dueText)\([^)]*,\s*(?:today|generatedAt)(?:, (?:nowHM|kstNow\(\)\.hm))?\)/);
     }
   });

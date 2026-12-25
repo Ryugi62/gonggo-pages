@@ -3,4 +3,4 @@
 import { keepParts } from '../domain/format.ts';
 const { text } = Astro.props as { text: string };
 ---
-{keepParts(text).map((p) => (p.keep ? <span class="nb">{p.text}</span> : p.text))}
+{keepParts(text).map((p) => (p.inline ? <>{p.brk && <wbr />}<nobr>{p.text}</nobr></> : p.brk ? <wbr /> : p.keep ? <span class="nb">{p.text}</span> : p.text))}

@@ -21,9 +21,10 @@ if (!base) {
 const slugs = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`));
 const KNOWN = ['g-08d518bb', '1-9d9ea7f9', '1-1c6e6c3b', 'detecting-hidden-underground-utilities-for-safer-216f9cf7', 'nh-n-15-044b8baf'];
 const paths = (all ? slugs : slugs.filter((s) => KNOWN.includes(s) || /data-trk=|"category":"장학"/.test(readFileSync(`dist/g/${s}/index.html`, 'utf8')))).map((s) => `/g/${s}/`);
-if (all) paths.push(...['/', '/week/', ...readdirSync('dist/c').map((c) => `/c/${c}/`), ...readdirSync('dist/c/contest').filter((c) => !c.includes('.')).map((c) => `/c/contest/${c}/`)].filter((u) => existsSync(`dist${u}index.html`)));
+if (all) paths.push(...['/', '/week/', ...readdirSync('dist/c').flatMap((c) => [`/c/${c}/`, `/c/${c}/cal/`]), ...readdirSync('dist/c/contest').filter((c) => !c.includes('.')).map((c) => `/c/contest/${c}/cal/`), ...readdirSync('dist/c/contest').filter((c) => !c.includes('.')).map((c) => `/c/contest/${c}/`)].filter((u) => existsSync(`dist${u}index.html`)));
+if (process.env.PATHS) paths.splice(0, paths.length, ...process.env.PATHS.split(','));   // 몇 쪽만 볼 때(쉼표로)
 const LIVE = ['/find/', '/find/?q=' + encodeURIComponent('올림피아드'), '/me/', '/check/', '/start/review/'];   // 화면에서 줄을 그리는 곳
-paths.push(...LIVE);
+if (!process.env.PATHS) paths.push(...LIVE);
 const engine = pw[process.env.ENGINE ?? 'webkit'];
 let b = await engine.launch(), ver = b.version(), next = 0, limit = 0; const res = {}, fail = [];
 const look = () => {
@@ -39,6 +40,25 @@ const look = () => {
       if (y.length && Math.max(...y) - Math.min(...y) > 5) out.push(`${k} ${m[0]} <${t.parentElement.closest('section,aside,ul,details')?.className || t.parentElement.tagName}>`);
     }
   }
+  // 12/26 — 여는 괄호가 줄 끝에 홀로 남은 곳(사파리 26.4는 keep-all 글에서 「(」 바로 뒤에서 줄을 바꾼다). 다음 글자가 다른 줄이면 센다
+  const ts = [], w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let t; (t = w2.nextNode());) if (t.parentElement?.getClientRects().length && !/SCRIPT|STYLE/.test(t.parentElement.tagName)) ts.push(t);
+  const top = (t, i) => { const g = document.createRange(); g.setStart(t, i); g.setEnd(t, i + 1); const r = [...g.getClientRects()].filter((x) => x.width > 0); return r.length ? r[0].top : null; };
+  ts.forEach((t, k) => { for (const m of t.data.matchAll(/[(\[【「『〈《]/g)) {
+    let n = t, j = m.index + 1; while (n && (j >= n.data.length || !n.data[j].trim())) { if (j < n.data.length) { j++; continue; } n = ts[ts.indexOf(n) + 1]; j = 0; if (n && n.parentElement.closest('li,p,h1,h2,h3,b,a,dd,blockquote') !== t.parentElement.closest('li,p,h1,h2,h3,b,a,dd,blockquote')) n = null; }
+    if (!n) continue;
+    const a = top(t, m.index), c = top(n, j);
+    if (a != null && c != null && c - a > 5) out.push(`괄호 ${t.data.slice(Math.max(0, m.index - 8), m.index + 1)}⏎${n.data.slice(j, j + 6)} <${t.parentElement.closest('section,aside,ul,details,main,dialog')?.className || t.parentElement.tagName}>`);
+  } });
+  // 12/26 — 한글 낱말 가운데서 갈린 곳(앞뒤 글자가 모두 한글인데 다른 줄). 괄호를 묶어 줄바꿈 자리가 사라지면 사파리가 낱말을 자른다
+  const H = /[가-힣]/, blk = (e) => { while (e && getComputedStyle(e).display === 'inline') e = e.parentElement; return e; };   // 글로 이어진 칸(nobr·b 안)끼리만 견준다
+  ts.forEach((t, k) => {
+    const g = document.createRange(); g.selectNodeContents(t);
+    const tops = new Set([...g.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+    if (tops.size > 1) for (let i = 0; i + 1 < t.data.length; i++) if (H.test(t.data[i]) && H.test(t.data[i + 1])) { const a = top(t, i), c = top(t, i + 1); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(Math.max(0, i - 6), i + 1)}⏎${t.data.slice(i + 1, i + 5)}`); }
+    const n = ts[k + 1];
+    if (n && t.data.length && n.data.length && H.test(t.data.at(-1)) && H.test(n.data[0]) && blk(n.parentElement) === blk(t.parentElement)) { const a = top(t, t.data.length - 1), c = top(n, 0); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(-6)}⏎${n.data.slice(0, 4)} (칸 경계)`); }
+  });
   if (document.documentElement.scrollWidth > innerWidth) out.push('밀림');
   return out;
 };
@@ -58,6 +78,6 @@ async function worker() {
 const end = paths.length, cut = 250;   // 옛 엔진은 쪽을 많이 열면 꺼진다 — 250쪽마다 새로 켠다
 for (let stop = 0; stop < end;) { stop = Math.min(end, stop + cut); limit = stop; await Promise.all(Array.from({ length: 3 }, worker)); await b.close(); if (stop < end) b = await engine.launch(); }
 const hit = Object.values(res).filter((o) => o.length), by = (k) => Object.values(res).filter((o) => o.some((x) => x.startsWith(k))).length;
-const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
+const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
 console.log(sum); if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify({ sum, base, res, fail }, null, 1));
 server?.close(); process.exit(hit.length || fail.length ? 1 : 0);
