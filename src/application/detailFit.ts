@@ -50,16 +50,62 @@ export function subtitleOf(shown: string, original: string, organizer?: string |
   return original;
 }
 
-/** 정보 행 3줄 — 마감(날짜 · D-day) · 자격(분류 칩 → 한국어 한 줄 → 안내) · 상금. 영어 원문 인용은 자격 값에 싣지 않는다 */
-export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligLine?: string | null; prize?: string | null; gain?: readonly [string, string] | null }): { label: string; value: string }[] {
-  const eligLine = o.eligLine && /[가-힣]/.test(o.eligLine) && o.eligLine.length <= 48 ? o.eligLine : null;
+/** 원문 대상 줄 다듬기 — 뜻이 그대로인 것만 뗀다(12/25 정한 모양 자격 줄). 글머리·칸 이름·뒤꼬리·법 이름, 온통청년 칸 이름. 문장 가운데는 자르지 않는다 */
+export function eligTrim(q: string, law = true): string {
+  let s = q.replace(/\s+/g, ' ').trim();
+  if (/^연령\s/.test(s) && / · /.test(s)) {   // 온통청년 꼴 「연령 19~39세 · 학력 제한없음 · 취업 미취업자」
+    s = s.split(' · ').filter((x) => !/^(?:연령|학력|취업)\s+제한\s*없음$/.test(x.trim())).map((x) => x.trim().replace(/^(?:연령|취업)\s+/, '')).join(' · ');
+  }
+  for (let i = 0; i < 4; i++) {
+    const before = s;
+    s = s.replace(/^[\s■●○□▶▷◆◇•·*\-–]+/, '').replace(/^ㅇ\s+/, '');
+    s = s.replace(/^(?:[가-하]\.|\d{1,2}[.)]|\(\d{1,2}\))\s*/, '');
+    s = s.replace(/^(?:신청|지원|모집|참가|참여|응모|공모)\s*(?:대상|자격)(?:\s*[:：\-]\s*|\s+)/, '').replace(/^(?:대상|자격)\s*[:：\-]\s*/, '');
+    if (s === before) break;
+  }
+  s = s.replace(/\s*(?:제외\s*대상|신청\s*시\s*요청하는\s*정보|※|접수\s*기간).*$/, '');
+  if (!law) return s.replace(/\s{2,}/g, ' ').trim();
+  s = s.replace(/\s*「[^」]{1,40}」\s*(?:시행령\s*)?(?:제\s*\d+\s*조(?:\s*의\s*\d+)?\s*(?:제\s*\d+\s*항)?\s*(?:제\s*\d+\s*호)?\s*)?에\s*(?:따른|따라|의한|의거한|의거)\s*/g, ' ');
+  s = s.replace(/\s*「[^」]{1,40}」\s*의\s*/g, ' ');
+  s = s.replace(/(?:^|\s)[가-힣]{2,20}법\s*(?:시행령\s*)?제\s*\d+\s*조(?:\s*제\s*\d+\s*항)?(?:\s*제\s*\d+\s*호)?에\s*(?:따른|의한)\s*/g, ' ');   // 낫표 없는 법 이름(중소기업기본법 제2조에 따른)
+  return s.replace(/\s{2,}/g, ' ').trim();
+}
+const ELIG_ANY = /^(?:제한\s*없음|누구나|전체|무관)\.?$/;
+const ELIG_NOTE = /아래|다음|참고|상이|문의|공고문|요건/;
+const ELIG_END = /(?:기업|소상공인|사업자|창업자|법인|기관|단체|생|청년|주민|시민|누구나|국민|개인|팀|자|인|업체|조합|농가|청소년|아동)(?:\s*\([^()]{1,12}\))?(?:\s*등)?$/;
+export const ELIG_LINE_MAX = 32;
+/** 다듬은 원문 줄을 자격 값으로 쓸 수 있나 — 한국어, 32자 안, 안내문 아님, 대상 낱말로 끝남 */
+export function eligLineOk(s: string): boolean {
+  const ko = (s.match(/[가-힣]/g) ?? []).length; const en = (s.match(/[A-Za-z]/g) ?? []).length;
+  return ko > 0 && en < ko && s.length <= ELIG_LINE_MAX && !ELIG_NOTE.test(s) && ELIG_END.test(s);
+}
+/** 자격 줄에서만 부르는 꼬리표 이름 — 창업자 꼬리표는 원문에 예비창업이 있으면 (예비)창업자, 없으면 사업자. 꼬리표 자료·입구 이름은 그대로 */
+export function eligTagNames(tags: readonly string[], business: readonly string[] | null | undefined): string[] {
+  const pre = (business ?? []).includes('예비창업');
+  return tags.map((t) => (t === '창업자' ? (pre ? '(예비)창업자' : '사업자') : t));
+}
+export type InfoRow = { label: string; value: string; quote?: true };
+/** 정보 행 — 마감(날짜 · D-day) · 자격(누구나 → 원문 짧은 줄 → 꼬리표 → 안내, 12/25 정한 모양) · 혜택 · 상금.
+ *  eligSource = 원문 대상 줄(다듬기 전), tags = 자격 줄 이름으로 바꾼 꼬리표. 원문 줄이 값이면 quote 표시(바로가기 없음) */
+export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligSource?: string | null; keepTags?: boolean; unsure?: boolean; prize?: string | null; gain?: readonly [string, string] | null }): InfoRow[] {
+  const line = o.eligSource ? eligTrim(o.eligSource) : '';
   const tags = o.tags.filter((t) => t !== '신입생');   // 부르는 곳은 audienceOf(「대학생 등」)를 거친다 · §63 신입생은 입구 분류(파생) — 자격 줄엔 쓰지 않는다
+  const elig: InfoRow = !o.keepTags && !o.unsure && ELIG_ANY.test(line)   // 확인 못 한 공고(unsure)는 「누구나」라 하지 않는다(eligConfirm) — 원문 줄 그대로는 보인다
+    ? { label: DETAIL_ROW_LABELS.eligibility, value: '누구나' }
+    : !o.keepTags && line && eligLineOk(line) && !(o.unsure && ELIG_ANY.test(line)) ? { label: DETAIL_ROW_LABELS.eligibility, value: line, quote: true }
+    : { label: DETAIL_ROW_LABELS.eligibility, value: tags.length ? tags.join(' · ') : ELIG_FALLBACK };
   return [
     { label: DETAIL_ROW_LABELS.deadline, value: o.deadlineText ? (o.ddayLabel ? `${o.deadlineText} · ${o.ddayLabel}` : o.deadlineText) : '상시 모집' },
-    { label: DETAIL_ROW_LABELS.eligibility, value: tags.length ? tags.join(' · ') : eligLine ?? ELIG_FALLBACK },
+    elig,
     ...(o.gain ? [{ label: o.gain[0], value: o.gain[1] }] : []),   // 제목에서 뗀 돈 — 자격 바로 다음(12/25 정한 모양, parenSlots)
     ...(o.prize?.trim() ? [{ label: DETAIL_ROW_LABELS.prize, value: o.prize.trim() }] : []),   // 값 없는 상금 칸은 행을 숨긴다(웹 21회차 r1) — 자격 칸은 판정 문구라 그대로
   ];
+}
+/** 원문 줄을 자격 값으로 보였으면 아래 「누가 낼 수 있나요?」의 같은 첫 줄은 뺀다(같은 글 두 번 안 보임) */
+export function dropShownLine(lines: readonly string[], shown: string | null): string[] {
+  if (!shown || !lines.length) return [...lines];
+  const a = squash(eligTrim(lines[0]!, false)); const b = squash(shown);   // 법 이름을 뗀 줄은 같은 줄이 아니다 — 아래에 원문 그대로 둔다(대전)
+  return a && a === b ? lines.slice(1) : [...lines];
 }
 export type { Listing, Conditions };
 

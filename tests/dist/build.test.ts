@@ -1,6 +1,6 @@
 import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
-import { onScreen, shownElig, audienceOf } from './_screen.ts';
+import { onScreen, shownElig, audienceOf, chipNames, rowQuote, reEsc } from './_screen.ts';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { findForbidden } from '../../src/domain/privacy.ts';
@@ -182,9 +182,9 @@ describe('AC-47 검색 착지 — 고객 말 제목·FAQ(SPEC §15)', () => {
       const lds = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       const faqs = lds.filter((j) => j['@type'] === 'FAQPage');
       // §35·§48 AC-222: 화면에 없는 질문은 구조화 데이터에도 없다. 23회차 r1(a454907): 자격 인용이 칩과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 안 그리니 그 질문도 없다(pageFaq 한 곳) — 그 경우 자격은 정보 행 「자격」 칩 링크로 남는다
-      const eligShown = !!shownElig(l);
+      const eligShown = !!shownElig(l) && !(rowQuote(page) && !page.includes('<h2>누가 낼 수 있나요?</h2>'));   // 12/25 자격 줄: 원문 줄을 위에 보였고 아래 같은 줄뿐이면 절이 없다
       const want0 = pageFaq(l, eligShown);
-      if (!eligShown && audienceOf(l).length) { for (const t of audienceOf(l)) expect(page, `${l.slug} 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>|${t}<)`)); /* 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27) */ }
+      if (!eligShown && audienceOf(l).length && !rowQuote(page)) { for (const t of chipNames(l)) expect(page, `${l.slug} 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${reEsc(t)}|.*>${reEsc(t)}</a>|${reEsc(t)}<)`)); /* 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27) */ }
       expect(faqs.length, l.slug).toBe(want0.length ? 1 : 0);
       if (!want0.length) continue;
       const body = unesc(page.slice(page.indexOf('<body')).replace(/<[^>]+>/g, ''));
@@ -214,7 +214,7 @@ describe('AC-55·56·57 AI 검색 인용 장치(SPEC §17)', () => {
       if (!raw) { expect(clausesFound(l) && l.aiUse !== 'UNSTATED', l.slug).toBe(false); continue; } // §48 AC-222 AI 줄이 없고 다른 FAQ도 없으면 FAQPage 없음
       const names = JSON.parse(raw!).mainEntity.map((q: any) => q.name);
       if (clausesFound(l) && l.aiUse !== 'UNSTATED') expect(names, l.slug).toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?'); else expect(names, l.slug).not.toContain('AI(챗GPT)로 쓴 내용을 내도 되나요?');
-      if (l.eligibilityQuote && shownElig(l)) expect(names).toContain('누가 낼 수 있나요?'); else expect(names).not.toContain('누가 낼 수 있나요?'); // 23회차 r1: 숨긴 자격 인용의 질문은 구조화 데이터에도 없다(pageFaq)
+      if (l.eligibilityQuote && shownElig(l) && !(rowQuote(page) && !page.includes('<h2>누가 낼 수 있나요?</h2>'))) expect(names).toContain('누가 낼 수 있나요?'); else expect(names).not.toContain('누가 낼 수 있나요?'); // 23회차 r1: 숨긴 자격 인용의 질문은 구조화 데이터에도 없다(pageFaq)
       if (l.clauses.some((c: any) => c.kind === 'DUPLICATE_AWARD')) expect(names).toContain('다른 대회에서 상 받은 작품도 낼 수 있나요?');
     }
   }, 120_000);

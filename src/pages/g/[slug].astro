@@ -43,8 +43,23 @@ const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
 const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
 const bodyWho = closed ? undefined : whoLineOf([...body.lead, ...body.rest]);
 const audience = audienceOf(l); // 원문으로 확인된 대상만 들어 있다(§67 body-elig)
-const elig = body.who?.join('\n') ?? eligQuoteShown({ ...l, tags: audience }); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
-const tagLinks = l.constraints.abroad ? [] : audience.map((t) => ({ name: t, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
+const eligAll = body.who?.join('\n') ?? eligQuoteShown({ ...l, tags: audience }); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
+const audienceShown = eligTagNames(audience, l.constraints.business);   // 자격 줄에서만 부르는 이름 — 창업자 꼬리표는 (예비)창업자 또는 사업자(12/25 정한 모양). 꼬리표 자료·입구는 그대로
+const tagLinks = l.constraints.abroad ? [] : audience.map((t, i) => ({ name: audienceShown[i]!, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
+// 자격 줄 — 원문 대상 줄이 짧고 대상 낱말로 끝나면 꼬리표 대신 그 줄(12/25 정한 모양). 그 줄을 보였으면 아래 「누가 낼 수 있나요?」의 같은 첫 줄은 뺀다
+const bodyAll = [...body.lead, ...body.rest];
+/** 자격 칸이 비었으면 공고 내용의 자격 묶음에서 — 이름표 줄(「참가대상 : …」)이거나, 자격 제목 아래 줄이 하나뿐일 때만(문학고을: ## 참가 자격 → 대학생, 대학원생, 일반인) */
+const whoFromBody = (() => {
+  if (!bodyWho) return null;
+  if (!isBodyHead(bodyWho)) return bodyWho;
+  const at = bodyAll.indexOf(bodyWho); const sec: string[] = [];
+  for (let j = at + 1; j < bodyAll.length && !isBodyHead(bodyAll[j]!); j++) sec.push(bodyAll[j]!);
+  return sec.length === 1 ? sec[0]! : null;
+})();
+const eligSource = (() => { const q = fitView(toCoreListing(l), null).quote ?? whoFromBody; return q && !/기타$/.test(q) ? snipTidy(plainQuote(q)) : null; })();
+const eligRow = infoRows({ deadlineText: null, ddayLabel: null, tags: audienceShown, eligSource, keepTags: !!l.constraints.abroad, unsure: !!l.constraints.unsure })[1]!;
+const whoLines = eligAll ? dropShownLine(body.who ?? quoteLines(tidyQuote(plainQuote(eligAll))), eligRow.quote ? eligRow.value : null) : [];
+const elig = whoLines.length ? whoLines.join('\n') : null;
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
@@ -100,20 +115,19 @@ import { actionRows } from '../../application/listingActions.ts';
 import { attachKit } from '../../application/frameBoard.ts';
 import BackLine from '../../components/BackLine.astro';
 import { toCoreListing } from '../../application/startFlow.ts';
-import { fitView, infoRows, ELIG_FALLBACK, ELIG_BELOW } from '../../application/detailFit.ts';
+import { fitView, infoRows, eligTagNames, dropShownLine, ELIG_FALLBACK, ELIG_BELOW } from '../../application/detailFit.ts';
 import { parenSlots } from '../../application/parenSlots.ts';
 import { plainQuote } from '../../application/listClean.ts';
 import { isTeamContest } from '../../application/findFlow.ts';
-import { tidyQuote as snipTidy, eligibilitySnippet } from '../../application/quickStart.ts';
+import { tidyQuote as snipTidy } from '../../application/quickStart.ts';
 
 // U5 상세 — 판정 한 줄(조건 없이 서버가 그린 처음 값; 조건이 있으면 스크립트가 core 판정으로 바꾼다) + 원문 한 줄 근거 + 저장 토글 + 팀 대회만 「팀원 찾기」
 const coreL = toCoreListing(l);
 const fit0 = fitView(coreL, null);
 // 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
-const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
 const slots = parenSlots(l.name, l.organizer, l.prize);   // 제목에서 뗀 괄호 속 말 — 회색 줄·주최 줄·혜택 줄(12/25 정한 모양)
-const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize, gain: slots.gain });
+const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audienceShown, eligSource, keepTags: !!l.constraints.abroad, unsure: !!l.constraints.unsure, prize: l.prize, gain: slots.gain });
 const subtitle = slots.gray;   // 뗀 말만(사업 이름·지역). 괄호가 제목 가운데였던 쪽은 원래 이름 통째(parenSlots)
 const whoBelow = !closed && (!!elig || !!bodyWho);   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
 const whoHeadAt = bodyWho;
@@ -162,7 +176,7 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   {elig && !closed && (
   <section id="who">
     <h2>누가 낼 수 있나요?</h2>
-    <blockquote id="elig-q" class="clamp">{(body.who ?? quoteLines(tidyQuote(plainQuote(elig)))).map((ln) => <span class="ql"><Keep text={ln} /></span>)}</blockquote>
+    <blockquote id="elig-q" class="clamp">{whoLines.map((ln) => <span class="ql"><Keep text={ln} /></span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
   </section>
   )}
@@ -186,7 +200,7 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   {elig && closed && (   /* 6차 검수 r1: 마감 상세는 행동 줄 뒤에 인용 */
   <section>
     <h2>누가 낼 수 있나요?</h2>
-    <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql"><Keep text={ln} /></span>)}</blockquote>
+    <blockquote id="elig-q" class="clamp">{whoLines.map((ln) => <span class="ql"><Keep text={ln} /></span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
   </section>
   )}

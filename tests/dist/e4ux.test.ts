@@ -1,6 +1,6 @@
 import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
-import { onScreen, shownElig, audienceOf } from './_screen.ts';
+import { onScreen, shownElig, audienceOf, chipNames, rowQuote, reEsc } from './_screen.ts';
 import { describe, it, expect } from 'vitest';
 import { ctaFor, titleNameFull, draftGate, buildPrepFrame } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
@@ -91,12 +91,13 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       const h = detail(l.slug);
       expect(h.replace(/<span class="nb">([^<]*)<\/span>/g, '$1'), l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}</h1>`);   // 12/24 r1: 제목 속 큰 수는 한 줄 묶음(§79), 글자는 그대로   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
       expect(h, l.slug).toContain('application/ld+json');
-      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!shownElig(l)).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
+      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
       else expect(h, l.slug).not.toContain('FAQPage');
       // §42 AC-184·23회차 r1(a454907): 칩과 같은 말뿐인 인용(예: 「대학생」)은 숨기고 자격은 정보 행 칩 링크로 남는다. 칩에 없는 말(예: 「대한민국 국민」)이 있으면 원문 인용(blockquote)이 그대로 있다 — 자격 원문 소멸 0
       if (l.eligibilityQuote) {
-        if (shownElig(l)) expect(h, l.slug).toContain('<blockquote');
-        else for (const t of audienceOf(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${t}|.*>${t}</a>|${t}<)`)); // 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27)
+        if (shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))) expect(h, l.slug).toContain('<blockquote');
+        else if (rowQuote(h)) expect(rowQuote(h)!.length, l.slug).toBeLessThanOrEqual(32);   // 12/25 자격 줄: 원문 줄이 위에 — 자격 원문 소멸 0
+        else for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${reEsc(t)}|.*>${reEsc(t)}</a>|${reEsc(t)}<)`)); // 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27)
       }
     }
     expect(readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).length).toBe(all.length);

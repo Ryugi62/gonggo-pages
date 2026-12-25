@@ -1,7 +1,7 @@
 import { siteData } from './_data.ts';
 import { firstRows, FIND_ROW, index } from './_rules.ts';
 import { describe, it, expect } from 'vitest';
-import { onScreen, shownElig, audienceOf } from './_screen.ts';
+import { onScreen, shownElig, audienceOf, chipNames, rowQuote } from './_screen.ts';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
@@ -76,7 +76,7 @@ describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
     for (const l of open.filter((x: any) => x.deadline && x.eligibilityQuote).slice(0, 150)) {
       const h = read(`dist/g/${l.slug}/index.html`);
       // 23회차 r1(a454907): 인용이 칩(자격 행 값)과 같은 말뿐이면 「누가 낼 수 있나요?」 절을 그리지 않고 자격은 정보 행 칩 링크로 남는다 — 인용을 싣는 상세는 아래 순서가 그대로
-      const shown = !!shownElig(l);
+      const shown = !!shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'));   // 12/25 자격 줄: 위에 원문 줄을 보였고 아래 같은 줄뿐이면 절이 없다
       const i = [h.indexOf('<h1>'), ...(shown ? [h.indexOf('<h2>누가 낼 수 있나요?</h2>')] : []), ...(h.includes('/read/"') ? [h.indexOf('/read/"')] : []), ...(index.related(l, 5).length ? [h.indexOf('id="rel-h"')] : [])]; // 비슷한 대회가 없으면 그 칸을 그리지 않는다(12/31 날짜로 돌려 드러남). 읽는 법이 없는 분류(장학)는 행도 없다
       expect(i.every((v) => v > 0), l.slug).toBe(true);
       expect([...i].sort((a, b) => a - b), l.slug).toEqual(i);
@@ -84,7 +84,7 @@ describe('AC-134 상세 순서·AC-137 read 접힘·AC-135 중복', () => {
       else {
         expect(h, l.slug).not.toContain('id="elig-q"');
         expect(h, l.slug).not.toContain('<h2>누가 낼 수 있나요?</h2>');
-        for (const t of audienceOf(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
+        if (!rowQuote(h)) for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`);
       }
     }
   });

@@ -102,7 +102,7 @@ describe('6 상세 — 주 버튼 1 + 보조(저장·원문)', () => {
   });
   it('자격 인용은 한 번만(아래 인용이 있으면 위 판정 줄에는 싣지 않는다) · 이모지는 걷는다', () => {
     expect(d).not.toContain('fitQuote');   // 5회차: 판정 아래 인용 대신 정보 행(자격은 분류·한국어 한 줄)
-    expect(d).toContain('eligShort');
+    expect(d).toContain('dropShownLine(');   // 12/25 자격 줄: 위에 원문 줄을 보였으면 아래 같은 첫 줄을 뺀다
     expect(d).toContain('plainQuote(');
   });
 });
