@@ -5,7 +5,7 @@ import { SCREEN_COPY, eligibilityEvidence, cleanQuote, type Listing, type Condit
 export const DETAIL_COPY = SCREEN_COPY.detail;
 
 /** 상세 정보 행 이름 3개 — 판정 배지 아래 ListRow 한 꼴(웹 검수5 r1). core에 키가 없어 문 쪽 한 곳 */
-export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', prize: '상금' } as const;
+export const DETAIL_ROW_LABELS = { deadline: '마감', eligibility: '자격', recruit: '모집', prize: '상금' } as const;
 /** 답 없이 연 상세의 판정 자리 — 무엇을 하면 알려 주는지 말하고 질문 1로 잇는다(웹 19회차 r1). 돌아오면 기록상 이 상세 */
 export const ASK_ANSWERS_LINE = '질문 3개에 답하면 나한테 맞는지 알려 드려요';
 export const ASK_ANSWERS_HREF = '/start/?q=1';
@@ -123,7 +123,7 @@ const PRE_FOUNDER = /예비\s*창업|\(예비\)\s*창업|창업\s*예정/;
 export type InfoRow = { label: string; value: string; quote?: true };
 /** 정보 행 — 마감(날짜 · D-day) · 자격(누구나 → 원문 짧은 줄 → 꼬리표 → 안내, 12/25 정한 모양) · 혜택 · 상금.
  *  eligSource = 원문 대상 줄(다듬기 전), tags = 자격 줄 이름으로 바꾼 꼬리표. 원문 줄이 값이면 quote 표시(바로가기 없음) */
-export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligSource?: string | null; keepTags?: boolean; unsure?: boolean; prize?: string | null; gain?: readonly [string, string] | null }): InfoRow[] {
+export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligSource?: string | null; keepTags?: boolean; unsure?: boolean; prize?: string | null; gain?: readonly [string, string] | null; count?: string | null }): InfoRow[] {
   const line = o.eligSource ? eligTrim(o.eligSource) : '';
   const tags = o.tags.filter((t) => t !== '신입생');   // 부르는 곳은 audienceOf(「대학생 등」)를 거친다 · §63 신입생은 입구 분류(파생) — 자격 줄엔 쓰지 않는다
   const elig: InfoRow = !o.keepTags && !o.unsure && ELIG_ANY.test(line)   // 확인 못 한 공고(unsure)는 「누구나」라 하지 않는다(eligConfirm) — 원문 줄 그대로는 보인다
@@ -133,6 +133,7 @@ export function infoRows(o: { deadlineText: string | null; ddayLabel: string | n
   return [
     { label: DETAIL_ROW_LABELS.deadline, value: o.deadlineText ? (o.ddayLabel ? `${o.deadlineText} · ${o.ddayLabel}` : o.deadlineText) : '상시 모집' },
     elig,
+    ...(o.count ? [{ label: DETAIL_ROW_LABELS.recruit, value: o.count }] : []),   // 제목에서 뗀 사람 수 — 자격 바로 다음, 혜택·상금보다 위(12/25 정한 모양 7-1번, parenSlots)
     ...(o.gain ? [{ label: o.gain[0], value: o.gain[1] }] : []),   // 제목에서 뗀 돈 — 자격 바로 다음(12/25 정한 모양, parenSlots)
     ...(o.prize?.trim() ? [{ label: DETAIL_ROW_LABELS.prize, value: o.prize.trim() }] : []),   // 값 없는 상금 칸은 행을 숨긴다(웹 21회차 r1) — 자격 칸은 판정 문구라 그대로
   ];

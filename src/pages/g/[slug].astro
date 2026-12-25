@@ -127,7 +127,7 @@ const fit0 = fitView(coreL, null);
 // 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
 const slots = parenSlots(l.name, l.organizer, l.prize);   // 제목에서 뗀 괄호 속 말 — 회색 줄·주최 줄·혜택 줄(12/25 정한 모양)
-const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audienceShown, eligSource, keepTags: !!l.constraints.abroad, unsure: !!l.constraints.unsure, prize: l.prize, gain: slots.gain });
+const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audienceShown, eligSource, keepTags: !!l.constraints.abroad, unsure: !!l.constraints.unsure, prize: l.prize, gain: slots.gain, count: slots.count });
 const subtitle = slots.gray;   // 뗀 말만(사업 이름·지역). 괄호가 제목 가운데였던 쪽은 원래 이름 통째(parenSlots)
 const whoBelow = !closed && (!!elig || !!bodyWho);   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
 const whoHeadAt = bodyWho;

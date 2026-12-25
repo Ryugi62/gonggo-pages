@@ -12,6 +12,8 @@ export interface ParenSlots {
   org: string | null;
   /** 정보 줄 하나 [이름, 값] — 이름은 혜택 또는 상금 */
   gain: [string, string] | null;
+  /** 정보 줄 모집 값 — 뗀 말이 사람이나 팀 수뿐일 때(30명, 선착순 100명). 없으면 null */
+  count: string | null;
   /** 괄호가 제목 가운데였던 쪽 — 회색 줄은 원래 이름 통째(gray에 담김) */
   mid: boolean;
 }
@@ -27,6 +29,8 @@ const GOOD = /상금|활동비|최대|투자|그랜트|\d등|월\s?\d|건별|팀
 const BAD = /참가비|자부담|시즌/;
 const MEMO = /\d+개(?:\s|$)|경쟁/;
 const HIDDEN_TAG = /중앙부처|수정|공고\s*상태/;
+/** 사람이나 팀 수만인 말(7-1번) — 앞에 회차·선착순·총·최대·약, 끝에 내외·이내·모집 */
+const COUNT = /^(?:\d+차\s*)?(?:(?:선착순|총|최대|약)\s*)*([\d,]+|[○OoXx〇]+)\s*(?:명|팀)(?:\s*(?:내외|이내|모집))*$/;
 const cash = (p: string): boolean => MONEY.test(p) && GOOD.test(p) && !BAD.test(p);
 
 /** 맨 바깥 괄호 묶음 속 말 — 안 닫힌 꼬리는 끝까지 한 묶음, 안에 연 괄호가 있으면 닫아 준다 */
@@ -65,10 +69,12 @@ export function parenSlots(name: string, organizer: string | null, prize: string
   const old = subtitleOf(title, displayTitle(name), organizer);
   const a = sq(title);
   // 괄호가 제목 가운데였던 쪽 — 자리를 잃으면 뜻이 안 통해 원래 이름을 통째로 둔다
-  if (!sq(name).includes(a) || (old && !sq(stripLead(name)).startsWith(a))) return { gray: old, org: organizer, gain: null, mid: true };
+  if (!sq(name).includes(a) || (old && !sq(stripLead(name)).startsWith(a))) return { gray: old, org: organizer, gain: null, count: null, mid: true };
 
   let org = organizer;
-  const gain: string[] = []; const gray: string[] = []; const lead: string[] = [];
+  const gain: string[] = []; const gray: string[] = []; const lead: string[] = []; const count: string[] = [];
+  /** 사람 수면 모집 줄로(0명·숫자 없는 명은 안 보임) — 맞으면 true */
+  const takeCount = (p: string): boolean => { const m = COUNT.exec(p); if (!m) return false; if (/[1-9]/.test(m[1])) count.push(p); return true; };
   const ps = outer(stripLeads(name)).flatMap(parts);
   if (!org) { const o = ps.filter((p) => ORG.test(p) && !DUE.test(p)); if (o.length) org = o.join(', '); }
   const known = (p: string): boolean => { const q = sq(p); return q.length < 2 || a.includes(q) || (!!org && (sq(org).includes(q) || q.includes(sq(org)))); };
@@ -77,6 +83,7 @@ export function parenSlots(name: string, organizer: string | null, prize: string
     if (cash(p)) { gain.push(p); continue; }
     if (DUE.test(p) || PLACE.test(p) || MEMO.test(p) || known(p)) continue;
     if (hangul && !/[가-힣]/.test(p) && p.length > 40) continue;
+    if (takeCount(p)) continue;
     const t = p.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '').trim();
     if (t) gray.push(t);
   }
@@ -87,6 +94,7 @@ export function parenSlots(name: string, organizer: string | null, prize: string
     for (const t of q) {
       if (cash(t)) { gain.push(t); continue; }
       if (!t.replace(HIDDEN_TAG, '').trim() || DUE.test(t) || known(t)) continue;
+      if (takeCount(t)) continue;
       lead.push(t);
     }
   }
@@ -102,6 +110,7 @@ export function parenSlots(name: string, organizer: string | null, prize: string
     gray: words.join(' · ') || null,
     org,
     gain: gain.length && !(prize?.trim() && prizeLike) ? (prizeLike ? ['상금', gain.map(prizeValue).join(', ')] : ['혜택', gain.join(', ')]) : null,
+    count: count.length ? [...new Set(count)].join(', ') : null,
     mid: false,
   };
 }

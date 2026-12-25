@@ -115,3 +115,44 @@ describe('검수 r1 감점 고침', () => {
     expect(of('d-1-11-c3f4bfcc').gray).toBeNull();
   });
 });
+
+// 12/25 20시 더한 7-1번 — 사람이나 팀 수만인 말은 회색 줄이 아니라 정보 줄 모집(자격 바로 다음, 혜택·상금보다 위)
+describe('사람 수 줄 — 정한 글 7-1번', () => {
+  const COUNT: [string, string | null, string][] = [
+    ['zeropick-1-30-ce057b91', null, '30명'],
+    ['1-100-23b2eacc', '온라인', '선착순 100명'],
+    ['1-2-3-0cbdfe8b', '서울 관악구', '3명'],
+  ];
+  it.each(COUNT)('%s', (slug, gray, count) => {
+    const s = of(slug);
+    expect(s.gray).toBe(gray);
+    expect(s.count).toBe(count);
+  });
+  it('꼴: 앞에 선착순·총·최대·약, 끝에 내외·이내·모집, 팀도', () => {
+    for (const [p, c] of [['총 10팀', '총 10팀'], ['00명 내외', null], ['약 20명 이내', '약 20명 이내'], ['최대 5팀 모집', '최대 5팀 모집'], ['1,000명', '1,000명']] as const) {
+      expect(parenSlots(`시험 체험단 (${p})`, '주최', null).count).toBe(c);
+    }
+  });
+  it('수가 둘 이상이면 한 줄에 쉼표로', () => {
+    const s = parenSlots('시험 체험단 (1차 30명, 2차 20명)', '주최', null);
+    expect(s.count).toBe('1차 30명, 2차 20명');
+    expect(s.gray).toBe(null);
+  });
+  it('0명, 숫자 없는 명은 안 보인다(회색 줄에도)', () => {
+    for (const p of ['0명', '○명', 'O명']) {
+      const s = parenSlots(`시험 체험단 (${p})`, '주최', null);
+      expect(s.count).toBe(null);
+      expect(s.gray).toBe(null);
+    }
+  });
+  it('돈 말이 섞이면 혜택(팀당 최대 10만원)', () => {
+    const s = parenSlots('시험 공모전 (팀당 최대 10만원)', '주최', null);
+    expect(s.count).toBe(null);
+    expect(s.gain).toEqual(['혜택', '팀당 최대 10만원']);
+  });
+  it('전체 쪽에서 회색 줄에 사람 수가 남은 곳 0', () => {
+    const left = L.map((l) => [l.slug, parenSlots(l.name, l.organizer, l.prize)] as const)
+      .filter(([, s]) => !s.mid && s.gray && /(?:^|[,·]\s*)(?:선착순|총|최대|약)?\s*\d[\d,]*\s*(?:명|팀)(?:\s*(?:내외|이내|모집))?(?=\s*(?:[,·]|$))/.test(s.gray));
+    expect(left.map(([s]) => s)).toEqual([]);
+  });
+});
