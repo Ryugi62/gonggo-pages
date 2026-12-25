@@ -2,8 +2,9 @@
 import type { PublicListing } from '../domain/listing.ts';
 import { isOpen, quoteDeadlineTime } from '../domain/freshness.ts';
 
-/** deadline null = 원문이 상시 모집(모음 사이트가 올린 날부터 석 달 뒤 날짜를 자동으로 붙인 것, 12/23) */
-export interface DeadlineFix { url: string; reported: string; deadline: string | null; quote: string; checkedAt: string; time?: string }
+/** closed = 원문이 일찍 닫혔고 끝난 날은 안 적혀 있다(§82, reported null = 상시로 실려 있던 것)
+ *  deadline null = 원문이 상시 모집(모음 사이트가 올린 날부터 석 달 뒤 날짜를 자동으로 붙인 것, 12/23) */
+export interface DeadlineFix { url: string; reported: string | null; deadline: string | null; quote: string; checkedAt: string; time?: string; closed?: true }
 
 /** reported = 고칠 때 원 사이트가 적어 둔 값. 그 값이 아니면(사이트가 고쳤거나 다음 회차에 주소를 다시 씀) 건드리지 않는다 */
 export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<string, DeadlineFix>): PublicListing[] {
@@ -11,8 +12,9 @@ export function applyDeadlineFix(listings: PublicListing[], fixes: ReadonlyMap<s
   return listings.map((l) => {
     const f = fixes.get(l.url);
     if (!f || l.deadline !== f.reported) return l;
+    if (f.closed) return { ...l, deadline: null, deadlineTime: null, rolling: false };
     if (f.deadline === null) return { ...l, deadline: null, deadlineTime: null, rolling: true };
-    return { ...l, deadline: f.deadline, deadlineTime: f.time ?? quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? (f.deadline === f.reported ? l.deadlineTime : null) }; // 날이 바뀌면 옛 날의 시각은 버린다
+    return { ...l, rolling: false, deadline: f.deadline, deadlineTime: f.time ?? quoteDeadlineTime(f.quote.replace(/[[\]]/g, ' '), f.deadline) ?? (f.deadline === f.reported ? l.deadlineTime : null) }; // 날이 바뀌면 옛 날의 시각은 버린다
   });
 }
 
@@ -41,3 +43,7 @@ export function deadlineTargets(fresh: PublicListing[], published: PublicListing
 /** 자격 칸에 다른 공고의 제목이 들어온 것(「… 모집 공고 2026.08.10」) — 비워서 다음 회차가 원문으로 다시 채우게 한다(12/22 채점: 5쪽) */
 export const isForeignTitle = (q: string | null): boolean => !!q && /(?:공고|계획|모집|안내)\s*20\d{2}\.\d{2}\.\d{2}\s*$/.test(q) && q.length < 120;
 export const dropForeignTitle = (listings: PublicListing[]): PublicListing[] => listings.map((l) => (isForeignTitle(l.eligibilityQuote) ? { ...l, eligibilityQuote: null } : l));
+
+/** 기업마당의 열린 목록에 없는 우리 열린 공고 — 일찍 닫혔을 수 있어 원문을 열어 볼 것(§82) */
+export const notInList = (listings: PublicListing[], listed: ReadonlySet<string>, today: string): PublicListing[] =>
+  listings.filter((l) => { const id = /^https?:\/\/www\.bizinfo\.go\.kr\/.*[?&]pblancId=(PBLN_\d+)/.exec(l.url)?.[1]; return !!id && !listed.has(id) && isOpen(l, today); });

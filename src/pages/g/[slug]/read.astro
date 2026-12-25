@@ -12,7 +12,7 @@ import { allListings as listings, index, generatedAt, today, nowHM } from '../..
 import { readCardOf } from '../../../adapters/site/readCards.ts';
 import { readCardTitle } from '../../../domain/readCard.ts';
 import { formatDate } from '../../../domain/format.ts';
-import { isOpen, deadlineDisplay } from '../../../domain/freshness.ts';
+import { isClosed, noDateText, deadlineDisplay } from '../../../domain/freshness.ts';
 import { displayTitle } from '../../../domain/displayText.ts';
 import { axisFacts } from '../../../domain/readFacts.ts';
 import { isAudition } from '../../../domain/topic.ts';
@@ -28,11 +28,11 @@ interface Props { l: PublicListing }
 const { l } = Astro.props;
 const card = readCardOf(l.category)!;
 const title = readCardTitle(card.kind);
-const closed = !!l.deadline && !isOpen(l, today, nowHM);
+const closed = isClosed(l, today, nowHM);
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const related = closed ? index.related(l, 3, anchor) : [];
 const dispTime = deadlineDisplay(l);
-const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
+const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : noDateText(l);
 const facts = axisFacts(l, today);
 const site = Astro.site!.href.replace(/\/$/, '');
 const calEvent = closed ? null : deadlineEvent(l, site);

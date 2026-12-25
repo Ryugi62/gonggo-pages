@@ -1,4 +1,4 @@
-import { isOpen } from './freshness.ts';
+import { isClosed } from './freshness.ts';
 import type { PublicListing } from './listing.ts';
 
 /** 사이트가 정해 둔 선택지 낱말만 있는 자격 칸(「대학생, 일반인」「제한없음」「Eligibility: Undergraduate, …」) — 수백 공고가 같은 글자라 고유 본문이 아니다. */
@@ -11,13 +11,13 @@ const isCellOnly = (quote: string): boolean => quote.trim().replace(CELL_WORDS, 
  * 마감되었거나 고유 본문이 비어 있는 빈약 상세는 HTML은 유지하되 googlebot에만 noindex, follow를 부여한다(네이버 유지).
  */
 export function isGoogleIndexableListing(
-  l: Pick<PublicListing, 'slug' | 'url' | 'deadline' | 'deadlineTime' | 'eligibilityQuote' | 'clauses' | 'prize'>,
+  l: Pick<PublicListing, 'slug' | 'url' | 'deadline' | 'deadlineTime' | 'eligibilityQuote' | 'clauses' | 'prize'> & { rolling?: boolean },
   today: string,
   nowHM?: string,
   prepSlugs?: ReadonlySet<string>,
   bodyUrls?: ReadonlySet<string>,
 ): boolean {
-  if (l.deadline && !isOpen(l, today, nowHM)) return false;
+  if (isClosed(l, today, nowHM)) return false;
   const hasElig = Boolean(l.eligibilityQuote && !isCellOnly(l.eligibilityQuote));
   const hasClauses = Array.isArray(l.clauses) && l.clauses.length > 0;
   const hasPrize = Boolean(l.prize && l.prize.trim().length > 0);

@@ -16,6 +16,12 @@ export const isOpen = (l: Pick<PublicListing, 'deadline' | 'rolling'> & { deadli
   return !(nowHM && tm && tm <= nowHM);
 };
 
+/** 끝난 공고 = 마감이 지났거나, 상시도 아닌데 마감 날짜가 없는 것(§82 — 원문이 일찍 닫혔는데 끝난 날은 안 적은 공고. 날짜를 지어내지 않는다) */
+export const isClosed = (l: { deadline: string | null; rolling?: boolean; deadlineTime?: string | null }, today: string, nowHM?: string): boolean =>
+  (!!l.deadline || l.rolling === false) && !isOpen({ ...l, rolling: l.rolling ?? false }, today, nowHM);
+/** 날짜가 없을 때 마감 자리에 적는 말 한 곳 */
+export const noDateText = (l: { rolling?: boolean }): string => (l.rolling === false ? '접수가 끝났어요' : '상시 모집');
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /**

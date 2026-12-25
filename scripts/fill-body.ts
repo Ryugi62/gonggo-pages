@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { bodyHost, bodyLines, englishLimit, englishWho, narrowLine, whoSaid } from '../src/domain/bodyExtract.ts';
 import { fillFetchUrl, fillSiteOf } from '../src/domain/fillExtract.ts';
-import { isOpen } from '../src/domain/freshness.ts';
+import { isClosed } from '../src/domain/freshness.ts';
 import { readBodies, writeBodies } from '../src/adapters/bodyStore.ts';
 import { keptBodies } from './fill-body-lib.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
@@ -22,7 +22,7 @@ const again = new Date(Date.parse(`${today}T00:00:00Z`) - RETRY_DAYS * 86_400_00
 const file = (dir: string, url: string) => join('.cache', dir, `${createHash('sha1').update(url).digest('hex')}.html`);
 
 const all = readListings(LISTINGS_PATH).listings;
-const open = all.filter((l) => (!l.deadline || isOpen(l, today)) && bodyHost(l.url));
+const open = all.filter((l) => !isClosed(l, today) && bodyHost(l.url));
 const have = new Map([...readBodies()].filter(([url]) => !process.env.REDO || !bodyHost(url))); // REDO=1 옮기는 규칙이 바뀌면 받아 둔 원문으로 전부 다시(자동으로 못 읽는 사이트의 글은 남긴다)
 const rows = new Map(keptBodies(all, have, today, again).map((r) => [r.url, r]));
 const stat = { kept: rows.size, cache: 0, fetched: 0, none: 0, fail: 0, left: 0 };

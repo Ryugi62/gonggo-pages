@@ -67,7 +67,7 @@ export function searchTitle(l: PublicListing): string {
 const MAX_DESC = 158;
 export function searchDescription(l: PublicListing): string {
   const head = `${l.name}, ${verb(l.category).ask}`;
-  const deadline = `${trackPrefix(l)}마감 ${l.deadline ? `${l.deadline}${l.deadlineTime ? ' ' + l.deadlineTime : ''}` : '상시'}`;
+  const deadline = !l.deadline && l.rolling === false ? '접수 끝남' : `${trackPrefix(l)}마감 ${l.deadline ? `${l.deadline}${l.deadlineTime ? ' ' + l.deadlineTime : ''}` : '상시'}`;
   const topic = titleTopic(l);
   const tail = [deadline, topic ? `${topic} 조항 원문 인용` : null, l.organizer ? `주최 ${l.organizer}` : null].filter(Boolean).join(' · ');
   if (!l.eligibilityQuote) return `${head} 자격은 원문 공고에서 확인 · ${tail}`.slice(0, MAX_DESC);

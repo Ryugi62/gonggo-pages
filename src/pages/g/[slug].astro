@@ -8,7 +8,7 @@ import { audienceOf } from '../../domain/bodyElig.ts';
 import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
-import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
+import { isOpen, isClosed, noDateText, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
 import { displayTitle, tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import { calendarDays } from '../../domain/ics.ts';
@@ -29,7 +29,7 @@ export function getStaticPaths() {
 interface Props { l: PublicListing }
 const { l } = Astro.props;
 const abroad = abroadNotes(l); // 「교환학생·해외취업에 좋아요」 근거(판단은 core)
-const closed = !!l.deadline && !isOpen(l, today, nowHM); // 마감된 공고 — 첫 화면이 「마감됐어요 + 지금 열린 비슷한 공고」(SPEC §31, 마감 상세 63%가 막다른 길이던 문제)
+const closed = isClosed(l, today, nowHM); // 마감된 공고 — 첫 화면이 「마감됐어요 + 지금 열린 비슷한 공고」(SPEC §31, 마감 상세 63%가 막다른 길이던 문제)
 const googleIndexable = isGoogleIndexableListing(l, today, nowHM, prepSlugs, bodyUrls); // SPEC §53·§59 마감·빈약 상세는 googlebot noindex(네이버 유지)
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const relPool = closed ? index.related(l, 8, anchor) : [];
@@ -37,7 +37,7 @@ const relLater = relPool.filter((x) => x.rolling || (x.deadline ?? '') > today);
 const related = closed ? [...relLater, ...relPool.filter((x) => !relLater.includes(x))].slice(0, 3) : index.related(l, 5); // 오늘 마감은 뒤로 보내되 3건은 채운다(e4ux) // 12/15 검수: 마감 상세의 대안은 오늘 마감 제외 // 색인은 열린 공고만이라 마감 공고에도 열린 것만 나온다
 const readCard = isAudition(l) ? null : readCardOf(l.category); // 오디션·캐스팅류는 읽는 법 행 없음(SPEC §32) // SPEC §30 — 4칸은 /g/<slug>/read/ 별도 화면, 상세엔 한 줄 진입(장학은 4칸 데이터가 없어 진입 행 없음)
 const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-142, 안내 문구는 §37에서 뺌)
-const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : '상시 모집';
+const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : noDateText(l);
 const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
 const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
 const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
@@ -111,7 +111,7 @@ const fit0 = fitView(coreL, null);
 // 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
 const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
-const rows = infoRows({ deadlineText: l.deadline ? deadlineText : null, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize });
+const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize });
 const subtitle = subtitleOf(shownName, displayTitle(l.name), l.organizer);   // 제목과 겹치면 부제 생략(10회차 r1), 뗀 괄호 속 사업 이름은 남김(12/25)
 const whoBelow = !closed && (!!elig || !!bodyWho);   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
 const whoHeadAt = bodyWho;

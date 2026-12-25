@@ -4,11 +4,12 @@ import type { PublicListing } from './listing.ts';
 import type { Axis } from './readCard.ts';
 import { audienceOf } from './bodyElig.ts';
 import { formatDate } from './format.ts';
+import { isClosed } from './freshness.ts';
 import { isClean } from './privacy.ts';
 
 /** 공개 필드에서 못 뽑은 칸은 빈 문자열 — 화면이 그 줄을 통째로 감춘다(「원문에서 확인해 주세요」 같은 빈칸 문구 0, SPEC §32) */
 export function axisFacts(l: PublicListing, today: string): Record<Axis, string> {
-  const closed = !!l.deadline && l.deadline < today;
+  const closed = isClosed(l, today);
   const when = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${l.deadlineTime ? ` ${l.deadlineTime}` : ''}` : null;
   return {
     needs: l.organizer ? `이 공고는 ${l.organizer}에서 열어요.` : '',
