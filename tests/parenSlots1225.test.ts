@@ -61,8 +61,14 @@ describe('괄호 속 말 — 규칙', () => {
     expect(parenSlots('A 캠프 (참가비 5만원)', null, null).gain).toBeNull();
   });
   it('괄호가 제목 가운데면 지금처럼 원래 이름을 통째로 둔다', () => {
-    const s = parenSlots('[부산] 2027년 (예비)마을기업 모집 공고', null, null);
+    const s = parenSlots('2027년 미국 바이오 전시회 (BIO USA 2027)한국관 참가기업 모집 공고', null, null);
     expect(s.mid).toBe(true);
+    expect(s.gray).toBe('2027년 미국 바이오 전시회 (BIO USA 2027)한국관 참가기업 모집 공고');
+  });
+  it('제목에 남은 꾸밈말 괄호는 가운데로 안 보고 꼬리표만 회색 줄에(12/25: 2027년 (예비)마을기업)', () => {
+    const s = parenSlots('[부산] 2027년 (예비)마을기업 모집 공고', null, null);
+    expect(s.mid).toBe(false);
+    expect(s.gray).toBe('부산');
   });
   it('주최 칸이 있으면 바꾸지 않는다(화면에만 쓴다)', () => {
     expect(of('12-21-f71609b6').org).toBe('큐노');
