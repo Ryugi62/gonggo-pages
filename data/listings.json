@@ -107972,6 +107972,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-94c6a191",
+   "name": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-32f8ce84",
    "name": "수원시청소년청년재단 홍보 기자단 1기 추가모집 분야 : 기타",
    "category": "대외활동",
@@ -111841,34 +111869,6 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-94c6a191",
-   "name": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-31",
-   "deadlineTime": "18:00",
-   "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
     "open": false
    },
    "clauses": [],
