@@ -9,7 +9,7 @@ describe('자격 줄 값 (상태표 11꼴)', () => {
     const r = row(eligTagNames(['창업자'], ['사업자']), '부산시 소재 소기업ㆍ소상공인');
     expect(r.value).toBe('부산시 소재 소기업ㆍ소상공인'); expect(r.quote).toBe(true);
   });
-  it('2 대전: 법 이름을 떼고 27자', () => {
+  it('2 대전: 법 이름을 떼고 26자', () => {
     const r = row(['사업자'], '대전광역시에 본사 또는 사업장을 소재한「중소기업기본법」의 중소기업');
     expect(r.value).toBe('대전광역시에 본사 또는 사업장을 소재한 중소기업'); expect(r.quote).toBe(true);
   });
@@ -75,5 +75,14 @@ describe('다듬기 더', () => {
   it('참여대상 칸 이름, 낫표 없는 법 이름', () => {
     expect(eligTrim('참여대상: 19세~39세 세종시 거주 청년')).toBe('19세~39세 세종시 거주 청년');
     expect(eligTrim('중소기업기본법 제2조에 따른 대한민국 중소기업')).toBe('대한민국 중소기업');
+  });
+});
+
+describe('두 줄 값일 때 이름 자리 (정한 모양 4번)', () => {
+  it('이름은 값 첫 줄 높이 — 가운데·마지막 줄 맞춤이 아니다', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync(new URL('../src/components/DetailFit.astro', import.meta.url), 'utf8');
+    expect(css).toMatch(/\.irow \{[^}]*align-items: flex-start/);
+    expect(css).toMatch(/\.il \{[^}]*padding-top: 8px[^}]*line-height: 28px/);
   });
 });
