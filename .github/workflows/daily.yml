@@ -42,6 +42,11 @@ jobs:
         run: |
           npx playwright-core install --with-deps chromium
           echo "CHROME_PATH=$(node -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: 기업마당 길(서울 서버를 거쳐, 안 되면 바로)
+        env:
+          DEPLOY_KEY: ${{ secrets.GONGGO_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.GONGGO_KNOWN_HOSTS }}
+        run: bash collector/bizinfo-road.sh
       - name: 수집
         run: python3 collector/collect.py --out .cache/opps.jsonl
       - name: 자격 칸 채우기(원문, 사이트마다 1초 1건)

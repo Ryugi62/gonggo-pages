@@ -12,6 +12,7 @@ import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { fillFetchUrl, textOf } from '../src/domain/fillExtract.ts';
 import { devpostEnd, postedDate, termTime, unstopRegnEnd, wevityTerm, yearSlip } from '../src/domain/deadlineYear.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
+import { siteGap } from './site-gap.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const FIX = 'data/deadline-fix.jsonl', SEEN = 'data/deadline-check.json', CACHE = '.cache/deadline';
@@ -84,7 +85,7 @@ await Promise.all([...bySite].map(async ([host, list]) => {
         if (res.ok) { html = await res.text(); writeFileSync(file, html); }
         else if (res.status === 404 || res.status === 410) { gone.push(l.url); s.fail++; await new Promise((r) => setTimeout(r, 1100)); continue; } // 원문이 지워진 공고 — 사이트가 막힌 것이 아니다
       } catch { /* 못 받은 곳은 다음 회차에 다시 */ }
-      await new Promise((r) => setTimeout(r, Math.max(0, 1100 - (Date.now() - at))));
+      await new Promise((r) => setTimeout(r, Math.max(0, siteGap(l.url) - (Date.now() - at))));
     }
     if (html === null) { s.fail++; streak++; continue; }
     streak = 0; s.read++; seen[l.url] = today;

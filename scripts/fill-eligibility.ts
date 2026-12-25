@@ -11,6 +11,7 @@ import { sanitizeQuote } from '../src/domain/extract.ts';
 import { fillTargets } from '../src/application/fillTargets.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
+import { siteGap } from './site-gap.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const FILL = 'data/fill.jsonl';
@@ -55,7 +56,7 @@ async function one(site: FillSite, url: string): Promise<'filled' | 'noQuote' | 
       if (!res.ok) return 'fail';
       html = await res.text();
       writeFileSync(cacheFile, html);
-    } catch { return 'fail'; } finally { await sleep(Math.max(0, 1100 - (Date.now() - at))); }
+    } catch { return 'fail'; } finally { await sleep(Math.max(0, siteGap(url) - (Date.now() - at))); }
   }
   const raw = extractFillQuote(site, html);
   const quote = raw ? sanitizeQuote(raw) : null;

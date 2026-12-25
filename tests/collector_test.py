@@ -158,6 +158,26 @@ class RunTest(unittest.TestCase):
         self.assertEqual(report["bizinfo"]["n"], 0)
         self.assertTrue(report["bizinfo"]["error"])
 
+    def test_bizinfo_retry_and_keep(self):
+        """SPEC §81 — 한 번 끊겨도 다시 묻고, 뒤쪽이 끝내 안 열리면 앞쪽은 남긴다. 첫 쪽부터 안 열리면 오류"""
+        tries, waits = [], []
+
+        def flaky(url, *a, **k):
+            pg = int(re.search(r"cpage=(\d+)", url).group(1))
+            tries.append(pg)
+            if pg == 2 or tries.count(1) == 1:
+                raise TimeoutError("timed out")
+            return fx("bizinfo.html")
+        got = collect.ch_bizinfo(flaky, TODAY, wait=waits.append)
+        self.assertEqual(tries, [1, 1, 2, 2, 2])
+        self.assertEqual(waits, [10, 10, 30])
+        self.assertEqual(len(got), len(collect.parse_bizinfo(fx("bizinfo.html"))))
+
+        def dead(url, *a, **k):
+            raise TimeoutError("timed out")
+        with self.assertRaises(OSError):
+            collect.ch_bizinfo(dead, TODAY, wait=lambda s: None)
+
     def test_cli_writes_jsonl_and_report(self):
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "opps.jsonl")

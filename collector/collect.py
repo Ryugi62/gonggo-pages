@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 UA = "Mozilla/5.0"
 MIN_GAP = 1.5  # 초 — 같은 사이트 연속 요청 간 최소 간격
+SLOW_GAP = {"www.bizinfo.go.kr": 4}  # 빨리 물으면 연결을 끊는 사이트(SPEC §81)
 KST = dt.timezone(dt.timedelta(hours=9))
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ROLLING = re.compile(r"상시|소진|수시")
@@ -244,8 +245,25 @@ def ch_linkareer(fetch, today):
     return _paged(lambda pg: fetch(f"https://linkareer.com/list/contest?page={pg}"), parse_linkareer, MAX_PAGES["linkareer"])
 
 
-def ch_bizinfo(fetch, today):
-    return _paged(lambda pg: fetch(f"https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?rows=15&cpage={pg}&schEndAt=N"), parse_bizinfo, MAX_PAGES["bizinfo"])
+def ch_bizinfo(fetch, today, wait=time.sleep):
+    """한 쪽이 안 열리면 쉬었다 두 번 더 묻고, 그래도 안 열리면 받은 데까지 쓴다(SPEC §81 — 한 쪽 때문에 0건이 되지 않게). 첫 쪽부터 안 열리면 오류."""
+    lost = []
+
+    def page(pg):
+        for rest in (10, 30, None):
+            try:
+                return fetch(f"https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?rows=15&cpage={pg}&schEndAt=N")
+            except OSError:
+                if rest is None:
+                    if pg == 1:
+                        raise
+                    lost.append(pg)
+                    return ""
+                wait(rest)
+    got = _paged(page, parse_bizinfo, MAX_PAGES["bizinfo"])
+    if lost:
+        print(f"기업마당 {lost[0]}쪽부터 못 받음 — 앞쪽 {len(got)}건만", file=sys.stderr)
+    return got
 
 
 def ch_kstartup(fetch, today):
@@ -333,7 +351,7 @@ def make_fetch():
 
     def fetch(url, headers=None, post=None):
         host = urlparse(url).netloc
-        gap = MIN_GAP - (time.time() - last.get(host, 0))
+        gap = SLOW_GAP.get(host, MIN_GAP) - (time.time() - last.get(host, 0))
         if gap > 0:
             time.sleep(gap)
         req = urllib.request.Request(url, data=post.encode() if post is not None else None, headers={"User-Agent": UA, **(headers or {})})

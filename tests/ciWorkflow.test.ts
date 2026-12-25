@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { siteGap } from '../scripts/site-gap.ts';
 
 // SPEC §60 AC-60-5 — 매일 공급 워크플로의 계약(화면 잠금·배포 범위·자료 커밋)과 CI용 core 사본
 const wf = existsSync('.github/workflows/daily.yml') ? readFileSync('.github/workflows/daily.yml', 'utf8') : '';
@@ -36,6 +37,21 @@ describe('AC-60-5 daily.yml', () => {
     expect(wf).toContain('secrets.GONGGO_DEPLOY_KEY');
     expect(wf).toContain('secrets.GONGGO_KNOWN_HOSTS');
     expect(wf).not.toMatch(/deploy\.sh|deploy:aws|\bssh\s+ubuntu/);
+  });
+  it('기업마당 길(§81) — 수집 앞에서 열고, 서버 명령 없이 기업마당 한 곳으로만, 안 열리면 바로 열어 회차는 계속', () => {
+    expect(wf.indexOf('bash collector/bizinfo-road.sh')).toBeGreaterThan(0);
+    expect(wf.indexOf('bash collector/bizinfo-road.sh')).toBeLessThan(wf.indexOf('collector/collect.py'));
+    const road = readFileSync('collector/bizinfo-road.sh', 'utf8');
+    expect(road).toMatch(/ssh -f -N /);
+    expect([...road.matchAll(/ -[LRD] "?([^" ]+)/g)].map((m) => m[1])).toEqual(['127.0.0.1:443:$SITE:443']);
+    expect(road).toContain('StrictHostKeyChecking=yes');
+    expect(road).not.toMatch(/curl[^\n]* (-k|--insecure)/);
+    expect(road.trimEnd().endsWith('exit 0')).toBe(true);
+  });
+  it('기업마당에는 4초에 한 건(1초 1건이면 70건쯤에서 끊긴다)', () => {
+    expect(siteGap('https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_1')).toBe(4000);
+    expect(siteGap('https://www.wevity.com/?ix=1')).toBe(1100);
+    for (const f of ['fill-eligibility', 'fill-body', 'check-deadlines']) expect(readFileSync(`scripts/${f}.ts`, 'utf8'), f).toMatch(/siteGap\((l\.)?url\) - \(Date\.now/);
   });
   it('자료 커밋은 [skip ci], 화면 파일은 건드리지 않는다', () => {
     expect(wf).toContain('[skip ci]');

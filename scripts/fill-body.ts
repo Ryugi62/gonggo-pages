@@ -10,6 +10,7 @@ import { readBodies, writeBodies } from '../src/adapters/bodyStore.ts';
 import { keptBodies } from './fill-body-lib.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
+import { siteGap } from './site-gap.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const today = process.env.TODAY ?? todayKst();
@@ -53,7 +54,7 @@ await Promise.all([...todo].map(async ([, ls]) => {
       put(l, lines, raw); if (lines) stat.fetched++;
       streak = 0;
     } catch { stat.fail++; streak++; }
-    await new Promise((r) => setTimeout(r, Math.max(0, 1100 - (Date.now() - at))));
+    await new Promise((r) => setTimeout(r, Math.max(0, siteGap(l.url) - (Date.now() - at))));
   }
 }));
 writeBodies(rows.values());
