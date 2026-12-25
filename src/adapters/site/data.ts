@@ -30,7 +30,7 @@ import prepFile from '../../../data/prep.json';
 import { withoutCell } from '../../domain/eligConfirm.ts';
 import { shownBodies } from '../bodyStore.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
-import { withoutAnyoneForYouth } from '../../application/listClean.ts';
+import { withoutAnyoneForYouth, withoutDdayTag } from '../../application/listClean.ts';
 import { withFreshmanTag } from '../../domain/eligibility.ts';
 
 /** 정리 기준일(글자·/digest/ /ai-ok/ /solo/ 경로) — 열림·D-n 판정은 today(빌드 날, SPEC §34 AC-131) */
@@ -42,7 +42,7 @@ export const today: string = buildDay();
 export const nowHM: string = buildTime();
 const tracks = readDeadlineTracks();
 /** 지금까지 공개한 모든 공고 — /g/<slug>/ 상세 URL은 마감 뒤에도 소멸 0(SPEC §31) */
-export const allListings = applyAiBan(file.listings as unknown as PublicListing[], kitFile as never).map(withoutCell).map(withoutAnyoneForYouth).map(withFreshmanTag).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)); // §70 부문마다 마감이 다르면 안 지난 가장 이른 마감 · // 12/08 검수 막힘: 원문 AI 금지 38건이 「규정 없음」 → core applyAiBan 한 곳   // 웹 검수3 r1: 초·중·고 누구나 공고에 「누구나」 칩 0(core youthOnly)
+export const allListings = applyAiBan((file.listings as unknown as PublicListing[]).map(withoutDdayTag), kitFile as never).map(withoutCell).map(withoutAnyoneForYouth).map(withFreshmanTag).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)); // §70 부문마다 마감이 다르면 안 지난 가장 이른 마감 · // 12/08 검수 막힘: 원문 AI 금지 38건이 「규정 없음」 → core applyAiBan 한 곳   // 웹 검수3 r1: 초·중·고 누구나 공고에 「누구나」 칩 0(core youthOnly)
 /** 열린 공고(상시 또는 마감일 ≥ 정리 기준일) — 목록·색인·피드·비슷한 공고는 열린 것만 */
 /** 공개 목록 = 열린 공고에서 제목·마감이 같은 것을 한 줄로 합친 것 — 홈 총수·분류·목록·자격 찾기·색인이 모두 이것 하나를 쓴다(SPEC §37 AC-159). 상세 주소(allListings)는 전부 남는다 */
 export const listings = listRows(dedupeSameTitle(allListings.filter((l) => isOpen(l, today, nowHM))), today); // 웹 검수3 r1: core listRows 한 곳(비공고·시험·먼 글 제외 + 같은 대회 하나)
