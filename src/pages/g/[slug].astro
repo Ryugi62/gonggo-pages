@@ -161,7 +161,7 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   {closed && (
     <section aria-labelledby="rel-h">
       <h2 id="rel-h">지금 낼 수 있는 {l.category}</h2>
-      {related.length > 0 ? <RelatedRows items={related} group="rel" /> : <p class="sub">지금 접수 중인 비슷한 대회가 없어요.</p>}
+      {related.length > 0 ? <><RelatedRows items={related} group="rel" /><p class="sub" data-empty="rel" hidden>지금 접수 중인 비슷한 대회가 없어요.</p></> : <p class="sub">지금 접수 중인 비슷한 대회가 없어요.</p>}
     </section>
   )}
 
@@ -225,7 +225,7 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   {!closed && related.length > 0 && (
     <section aria-labelledby="rel-h">
       <h2 id="rel-h">비슷한 대회</h2>
-      <RelatedRows items={related} group="rel" />
+      <RelatedRows items={related} group="rel" /><p class="sub" data-empty="rel" hidden>지금 접수 중인 비슷한 대회가 없어요.</p>
     </section>
   )}
 
