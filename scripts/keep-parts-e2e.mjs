@@ -50,6 +50,13 @@ const look = () => {
     const a = top(t, m.index), c = top(n, j);
     if (a != null && c != null && c - a > 5) out.push(`괄호 ${t.data.slice(Math.max(0, m.index - 8), m.index + 1)}⏎${n.data.slice(j, j + 6)} <${t.parentElement.closest('section,aside,ul,details,main,dialog')?.className || t.parentElement.tagName}>`);
   } });
+  // 12/26 — 괄호 안쪽 띄어쓰기( 낱말 … 낱말 )에서 닫는 괄호가 줄 첫머리에 홀로 남은 곳. 앞 글자(띄어쓰기 건너)와 다른 줄이면 센다
+  ts.forEach((t, k) => { for (const m of t.data.matchAll(/[)\]】」』〉》]/g)) {
+    let n = t, j = m.index - 1; while (n && (j < 0 || !n.data[j].trim())) { if (j >= 0) { j--; continue; } n = ts[ts.indexOf(n) - 1]; j = n ? n.data.length - 1 : -1; if (n && n.parentElement.closest('li,p,h1,h2,h3,b,a,dd,blockquote') !== t.parentElement.closest('li,p,h1,h2,h3,b,a,dd,blockquote')) n = null; }
+    if (!n) continue;
+    const a = top(n, j), c = top(t, m.index);
+    if (a != null && c != null && c - a > 5) out.push(`닫는 ${n.data.slice(Math.max(0, j - 7), j + 1)}⏎${t.data.slice(m.index, m.index + 3)} <${t.parentElement.closest('section,aside,ul,details,main,dialog')?.className || t.parentElement.tagName}>`);
+  } });
   // 12/26 — 한글 낱말 가운데서 갈린 곳(앞뒤 글자가 모두 한글인데 다른 줄). 괄호를 묶어 줄바꿈 자리가 사라지면 사파리가 낱말을 자른다
   const H = /[가-힣]/, blk = (e) => { while (e && getComputedStyle(e).display === 'inline') e = e.parentElement; return e; };   // 글로 이어진 칸(nobr·b 안)끼리만 견준다
   ts.forEach((t, k) => {
@@ -78,6 +85,6 @@ async function worker() {
 const end = paths.length, cut = 250;   // 옛 엔진은 쪽을 많이 열면 꺼진다 — 250쪽마다 새로 켠다
 for (let stop = 0; stop < end;) { stop = Math.min(end, stop + cut); limit = stop; await Promise.all(Array.from({ length: 3 }, worker)); await b.close(); if (stop < end) b = await engine.launch(); }
 const hit = Object.values(res).filter((o) => o.length), by = (k) => Object.values(res).filter((o) => o.some((x) => x.startsWith(k))).length;
-const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
+const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 닫는 ${by('닫는')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
 console.log(sum); if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify({ sum, base, res, fail }, null, 1));
 server?.close(); process.exit(hit.length || fail.length ? 1 : 0);

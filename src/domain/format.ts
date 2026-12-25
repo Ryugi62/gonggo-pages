@@ -33,9 +33,14 @@ const WORD_PAREN = '(?<![가-힣(])(?:[가-힣]{1,6}\\([가-힣]{1,2}\\)[가-힣
  *  이 덩어리는 칸(inline-block)이 아니라 글 그대로(inline) 감싸야 크롬의 줄 모양이 안 바뀐다 — 칸 양옆은 크롬에서 줄바꿈 자리가 된다 */
 const OPEN = '(?:[(\\[【「『〈《][ \\u00a0]*)+';   // 「((태」·「(〈개」처럼 겹친 여는 괄호도 함께
 /** 괄호 뒤가 날짜·수 덩어리면 괄호까지 그 덩어리로(「14시간(144,480원)」), 아니면 다음 한 글자만 글로 묶는다 */
-const OPEN_PAREN = `${OPEN}(?:${LUMP_SOURCE}|${WORD_PAREN.replace('(?<![가-힣(])', '')}|[A-Za-z0-9]{2,12}(?![A-Za-z0-9])|[^\\s(\\[【「『〈《)\\]】」』〉》])`;
-const LUMP = new RegExp(`${LUMP_SOURCE}|${WORD_PAREN}|${OPEN_PAREN}`, 'g');
-const OPEN_ONLY = new RegExp(`^${OPEN}(?:[A-Za-z0-9]{2,12}|[^\\s])$`);   // 영어 낱말은 통째로(「(NGO」 — 낱말을 태그로 가르지 않게)
+/** 12/26 디자이너 — 원문 괄호 안쪽 띄어쓰기( 낱말 … 낱말 )에서 닫는 괄호 앞 띄어쓰기도 줄바꿈 자리가 아니다. 끝 낱말·띄어쓰기·닫는 괄호를 한 덩어리로.
+ *  낱말은 띄어쓰기나 여는 괄호 바로 뒤에서 시작할 때만(16자까지) — 긴 영어 낱말을 태그로 가르지 않게. 덩어리(날짜·수·( 원 ))가 닫는 괄호 바로 앞이면 그 덩어리에 붙인다 */
+const CLOSE_TAIL = '(?:[ \\u00a0]+[)\\]】」』〉》]+)?';
+const CLOSE_PAREN = '(?<![^\\s(\\[【「『〈《])[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}[ \\u00a0]+[)\\]】」』〉》]+';
+const WORD_CLOSE = '[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}[ \\u00a0]+[)\\]】」』〉》]+';   // 「( 모집대상 )」처럼 한 낱말 괄호는 통째로
+const OPEN_PAREN = `${OPEN}(?:${WORD_CLOSE}|${LUMP_SOURCE}|${WORD_PAREN.replace('(?<![가-힣(])', '')}|[A-Za-z0-9]{2,12}(?![A-Za-z0-9])|[^\\s(\\[【「『〈《)\\]】」』〉》])${CLOSE_TAIL}`;
+const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${OPEN_PAREN}|${CLOSE_PAREN}`, 'g');
+const OPEN_ONLY = new RegExp(`^(?:${OPEN}(?:${WORD_CLOSE}|[A-Za-z0-9]{2,12}${CLOSE_TAIL}|[^\\s]${CLOSE_TAIL})|${CLOSE_PAREN})$`);   // 영어 낱말은 통째로(「(NGO」 — 낱말을 태그로 가르지 않게). 닫는 괄호 덩어리도 글(inline)로
 /** 목록 줄의 부문 마감 글을 이름과 날짜로 가른다(「제출 2027년 」 + 「2월 24일(수) 18:00」). 날이 지나면 dayScript가 같은 자리에서 다시 가르므로
  *  날짜 쪽을 줄바꿈 금지 칸 하나로 두면 스크립트를 늘리지 않고도 묶음이 남는다(12/24 r1 작은 것 1). 날짜가 없으면 null */
 export function whenParts(text: string): [string, string] | null {
