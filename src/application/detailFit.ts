@@ -50,6 +50,21 @@ export function subtitleOf(shown: string, original: string, organizer?: string |
   return original;
 }
 
+const ELIG_LABEL_W = String.raw`(?:(?:신청|지원|모집|참가|참여|응모|공모)\s*)?(?:대상|자격|규모|분야)`;
+const ELIG_LABEL_LIST = String.raw`(?:신청|지원|모집|참가|참여|응모|공모)\s*(?:대상|자격)(?:\s*(?:및|·|ㆍ|\/|,)\s*${ELIG_LABEL_W})*`;
+const ELIG_LABEL_BOX = new RegExp(String.raw`^[\[【<〈《]\s*${ELIG_LABEL_W}(?:\s*(?:및|·|ㆍ|\/|,)\s*${ELIG_LABEL_W})*\s*[\]】>〉》]\s*`);   // [참가대상]
+const ELIG_LABEL_SEP = new RegExp(String.raw`^${ELIG_LABEL_LIST}\s*[:：|\-–]\s*`);   // 참가 자격 및 모집대상 - / 모집 대상 |
+const ELIG_LABEL_SP = new RegExp(String.raw`^${ELIG_LABEL_LIST}\s+`);
+/** 법 이름 + 조항 사슬 + 잇는 말(12/25 정한 모양 3번). 낫표가 없으면 한 낱말 법 이름 뒤에 조항이 있어야 뗀다 */
+const LAW_CHAIN = String.raw`(?:\s*(?:및\s*「[^」]{1,40}」|시행령|같은\s*법|규정|및|제\s*\d+\s*(?:조|항|호)(?:\s*의\s*\d+)?))`;
+const LAW_LINK = String.raw`\s*(?:(?:의\s*)?규정에\s*(?:따른|따라|의한|의거하여|의거한|의거)|에\s*(?:따른|따라|의한|의거하여|의거한|의거|해당하는|규정한|규정된)|에서\s*(?:정한|정하는)|상의?|의)\s*`;
+const LAW_BLOCK = new RegExp(String.raw`\s*(?:「([^」]{1,40})」${LAW_CHAIN}*|(?<=^|\s)([가-힣]{2,20}법(?:률)?)(?=\s*제\s*\d)${LAW_CHAIN}+)${LAW_LINK}`, 'g');
+const LAW_SUBJECT: readonly (readonly [RegExp, string])[] = [
+  [/^소상공인기본법$|^소상공인\s*보호\s*및\s*지원에\s*관한\s*법률$/, '소상공인'],
+  [/^중소기업기본법$/, '중소기업'],
+  [/^벤처기업육성에\s*관한\s*특별법$/, '벤처기업'],
+  [/^사회적기업\s*육성법$/, '사회적기업'],
+];
 /** 원문 대상 줄 다듬기 — 뜻이 그대로인 것만 뗀다(12/25 정한 모양 자격 줄). 글머리·칸 이름·뒤꼬리·법 이름, 온통청년 칸 이름. 문장 가운데는 자르지 않는다 */
 export function eligTrim(q: string, law = true): string {
   let s = q.replace(/\s+/g, ' ').trim();
@@ -58,16 +73,23 @@ export function eligTrim(q: string, law = true): string {
   }
   for (let i = 0; i < 4; i++) {
     const before = s;
-    s = s.replace(/^[\s■●○□▶▷◆◇•·*\-–]+/, '').replace(/^ㅇ\s+/, '');
+    s = s.replace(ELIG_LABEL_BOX, '');
+    s = s.replace(/^[^\p{L}\p{N}(「"“'‘]+/u, '').replace(/^ㅇ\s+/, '');   // 글머리 — 맨 앞이 글자·숫자·여는 괄호가 아니면 뗀다(■ ❍ ⁃ ☞ | 등, 12/25 검수)
     s = s.replace(/^(?:[가-하]\.|\d{1,2}[.)]|\(\d{1,2}\))\s*/, '');
-    s = s.replace(/^(?:신청|지원|모집|참가|참여|응모|공모)\s*(?:대상|자격)(?:\s*[:：\-]\s*|\s+)/, '').replace(/^(?:대상|자격)\s*[:：\-]\s*/, '');
+    s = s.replace(ELIG_LABEL_BOX, '').replace(ELIG_LABEL_SEP, '').replace(ELIG_LABEL_SP, '').replace(/^(?:대상|자격)\s*[:：|\-–]\s*/, '');
     if (s === before) break;
   }
   s = s.replace(/\s*(?:제외\s*대상|신청\s*시\s*요청하는\s*정보|※|접수\s*기간).*$/, '');
   if (!law) return s.replace(/\s{2,}/g, ' ').trim();
-  s = s.replace(/\s*「[^」]{1,40}」\s*(?:시행령\s*)?(?:제\s*\d+\s*조(?:\s*의\s*\d+)?\s*(?:제\s*\d+\s*항)?\s*(?:제\s*\d+\s*호)?\s*)?에\s*(?:따른|따라|의한|의거한|의거)\s*/g, ' ');
-  s = s.replace(/\s*「[^」]{1,40}」\s*의\s*/g, ' ');
-  s = s.replace(/(?:^|\s)[가-힣]{2,20}법\s*(?:시행령\s*)?제\s*\d+\s*조(?:\s*제\s*\d+\s*항)?(?:\s*제\s*\d+\s*호)?에\s*(?:따른|의한)\s*/g, ' ');   // 낫표 없는 법 이름(중소기업기본법 제2조에 따른)
+  const laws: string[] = [];
+  s = s.replace(LAW_BLOCK, (_m, a?: string, b?: string) => { laws.push((a ?? b ?? '').replace(/\s+/g, ' ')); return ' '; });
+  s = s.replace(/\s*\((?:「([^」]{1,40})」|([가-힣]{2,20}법(?:률)?))\s*(?:제\s*\d+\s*조[^()]{0,20})?\)\s*$/, (_m, a?: string, b?: string) => { laws.push(a ?? b ?? ''); return ''; });   // 끝 괄호 법 이름 (관광진흥법 제4조)
+  s = s.replace(/(\S)[*＊✱]+(?=\s|$)/g, '$1').replace(/\s+[*＊✱]+\s+/g, ' · ');   // 3-1 별표 — 붙으면 각주라 떼고, 띄어 쓰면 조건이라 가운뎃점
+  s = s.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\s{2,}/g, ' ').trim();
+  if (laws.length && /^(?:자|사업자|업체|기업)$/.test(s)) {   // 남은 말이 누구인지 안 보이는 한 낱말 — 법이 정한 대상 이름(원문 법 이름에서), 넷 밖이면 원문 줄 안 씀
+    const named = laws.map((x) => LAW_SUBJECT.find(([re]) => re.test(x))?.[1]).find(Boolean);
+    return named ?? '';
+  }
   return s.replace(/\s{2,}/g, ' ').trim();
 }
 const ELIG_ANY = /^(?:제한\s*없음|누구나|전체|무관)\.?$/;
@@ -80,10 +102,11 @@ export function eligLineOk(s: string): boolean {
   return ko > 0 && en < ko && s.length <= ELIG_LINE_MAX && !ELIG_NOTE.test(s) && ELIG_END.test(s);
 }
 /** 자격 줄에서만 부르는 꼬리표 이름 — 창업자 꼬리표는 원문에 예비창업이 있으면 (예비)창업자, 없으면 사업자. 꼬리표 자료·입구 이름은 그대로 */
-export function eligTagNames(tags: readonly string[], business: readonly string[] | null | undefined): string[] {
-  const pre = (business ?? []).includes('예비창업');
+export function eligTagNames(tags: readonly string[], business: readonly string[] | null | undefined, text?: string | null): string[] {
+  const pre = (business ?? []).includes('예비창업') || PRE_FOUNDER.test(text ?? '');   // 꼬리표 자료만이 아니라 원문 대상 줄로도(12/25 검수 막힘 2)
   return tags.map((t) => (t === '창업자' ? (pre ? '(예비)창업자' : '사업자') : t));
 }
+const PRE_FOUNDER = /예비\s*창업|\(예비\)\s*창업|창업\s*예정/;
 export type InfoRow = { label: string; value: string; quote?: true };
 /** 정보 행 — 마감(날짜 · D-day) · 자격(누구나 → 원문 짧은 줄 → 꼬리표 → 안내, 12/25 정한 모양) · 혜택 · 상금.
  *  eligSource = 원문 대상 줄(다듬기 전), tags = 자격 줄 이름으로 바꾼 꼬리표. 원문 줄이 값이면 quote 표시(바로가기 없음) */

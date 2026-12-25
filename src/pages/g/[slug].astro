@@ -44,7 +44,7 @@ const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url
 const bodyWho = closed ? undefined : whoLineOf([...body.lead, ...body.rest]);
 const audience = audienceOf(l); // 원문으로 확인된 대상만 들어 있다(§67 body-elig)
 const eligAll = body.who?.join('\n') ?? eligQuoteShown({ ...l, tags: audience }); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
-const audienceShown = eligTagNames(audience, l.constraints.business);   // 자격 줄에서만 부르는 이름 — 창업자 꼬리표는 (예비)창업자 또는 사업자(12/25 정한 모양). 꼬리표 자료·입구는 그대로
+const audienceShown = eligTagNames(audience, l.constraints.business, [eligRaw, eligAll, bodyWho].filter(Boolean).join('\n'));   // 자격 줄에서만 부르는 이름 — 창업자 꼬리표는 (예비)창업자 또는 사업자(12/25 정한 모양). 꼬리표 자료·입구는 그대로
 const tagLinks = l.constraints.abroad ? [] : audience.map((t, i) => ({ name: audienceShown[i]!, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 // 자격 줄 — 원문 대상 줄이 짧고 대상 낱말로 끝나면 꼬리표 대신 그 줄(12/25 정한 모양). 그 줄을 보였으면 아래 「누가 낼 수 있나요?」의 같은 첫 줄은 뺀다
 const bodyAll = [...body.lead, ...body.rest];
