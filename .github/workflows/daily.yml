@@ -55,7 +55,7 @@ jobs:
         run: BUDGET_S=300 OPPS_PATH=.cache/opps.jsonl node scripts/check-deadlines.ts
       - name: 일찍 닫힌 기업마당 공고 찾기(열린 목록에 없는 것만 원문 확인)
         continue-on-error: true
-        run: BUDGET_S=600 node scripts/check-closed.ts
+        run: BUDGET_S=900 node scripts/check-closed.ts
       # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
       - name: 병합(옛 URL 보존)
         run: node scripts/keep-new-slugs.ts && KEEP_PREV=1 OPPS_PATH=.cache/opps.jsonl node scripts/export.ts
