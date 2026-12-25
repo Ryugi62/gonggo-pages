@@ -111847,6 +111847,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-94c6a191",
+   "name": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "9-a7817987",
    "name": "[법무법인 해율] 해율 대학생 인턴십 9기 모집",
    "category": "대외활동",
@@ -147925,34 +147953,6 @@
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213855"
     }
    ],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-94c6a191",
-   "name": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
