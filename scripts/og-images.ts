@@ -11,18 +11,33 @@ import { OG_COMMON, ogBundleCard, ogCardOf, ogImagePath, type OgCard } from '../
 import { OG, drawable, layoutOg, type OgRole } from '../src/application/ogLayout.ts';
 import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
 
-const font = (weight: string) => { const b = readFileSync(`assets/fonts/Pretendard-${weight}.otf`); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+const parse = (path: string) => { const b = readFileSync(path); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+const font = (weight: string) => parse(`assets/fonts/Pretendard-${weight}.otf`);
 const semi = font('SemiBold'), regular = font('Regular'), bold = font('Bold'), extra = font('ExtraBold');
-const STYLE: Record<OgRole, { font: opentype.Font; color: string; spacing: number }> = {
-  label: { font: semi, color: '#1b64da', spacing: 0 },
-  name: { font: extra, color: '#191f28', spacing: -1.5 / 88 },
-  host: { font: regular, color: '#4e5968', spacing: 0 },
-  due: { font: bold, color: '#191f28', spacing: 0 },
-  brand: { font: extra, color: '#191f28', spacing: 0 },
+// Pretendard에 없는 한자·가나만 Noto Sans KR(OFL)에서 뗀 글꼴로 — 大모집, 新골든이 공통 그림으로 빠지지 않게(검수 r1 3)
+const hanRegular = parse('assets/fonts/NotoSansKR-Han-Regular.ttf'), hanExtra = parse('assets/fonts/NotoSansKR-Han-ExtraBold.ttf');
+const STYLE: Record<OgRole, { font: opentype.Font; han: opentype.Font; color: string; spacing: number }> = {
+  label: { font: semi, han: hanExtra, color: '#1b64da', spacing: 0 },
+  name: { font: extra, han: hanExtra, color: '#191f28', spacing: -1.5 / 88 },
+  host: { font: regular, han: hanRegular, color: '#4e5968', spacing: 0 },
+  due: { font: bold, han: hanExtra, color: '#191f28', spacing: 0 },
+  brand: { font: extra, han: hanExtra, color: '#191f28', spacing: 0 },
 };
-const has = (c: string) => extra.charToGlyphIndex(c) > 0 && regular.charToGlyphIndex(c) > 0 && bold.charToGlyphIndex(c) > 0;
+const inMain = (c: string) => extra.charToGlyphIndex(c) > 0 && regular.charToGlyphIndex(c) > 0 && bold.charToGlyphIndex(c) > 0;
+const has = (c: string) => inMain(c) || (hanExtra.charToGlyphIndex(c) > 0 && hanRegular.charToGlyphIndex(c) > 0);
 const opts = (role: OgRole) => ({ letterSpacing: STYLE[role].spacing });
-const measure = (t: string, size: number, role: OgRole) => STYLE[role].font.getAdvanceWidth(t, size, opts(role) as never);
+/** 글을 글꼴이 같은 토막으로 — 본 글꼴에 있으면 본 글꼴 */
+function runs(t: string, role: OgRole): { text: string; font: opentype.Font }[] {
+  const out: { text: string; font: opentype.Font }[] = [];
+  for (const c of t) {
+    const f = STYLE[role].font.charToGlyphIndex(c) > 0 || /\s/.test(c) ? STYLE[role].font : STYLE[role].han;
+    const last = out[out.length - 1];
+    if (last && last.font === f) last.text += c; else out.push({ text: c, font: f });
+  }
+  return out;
+}
+const runWidth = (r: { text: string; font: opentype.Font }, size: number, role: OgRole) => r.font.getAdvanceWidth(r.text, size, opts(role) as never);
+const measure = (t: string, size: number, role: OgRole) => runs(t, role).reduce((n, r) => n + runWidth(r, size, role), 0);
 
 function svgOf(card: OgCard): string | null {
   const name = drawable(card.name, has), track = card.track && drawable(card.track, has);
@@ -31,7 +46,8 @@ function svgOf(card: OgCard): string | null {
   const paths = items.map((t) => {
     const { font: f, color } = STYLE[t.role], k = t.size / f.unitsPerEm;
     const baseline = t.y + (t.line - (f.ascender - f.descender) * k) / 2 + f.ascender * k;
-    return `<path fill="${color}" d="${f.getPath(t.text, t.x, baseline, t.size, opts(t.role) as never).toPathData(1)}"/>`;
+    let x = t.x;
+    return runs(t.text, t.role).map((r) => { const d = r.font.getPath(r.text, x, baseline, t.size, opts(t.role) as never).toPathData(1); x += runWidth(r, t.size, t.role); return `<path fill="${color}" d="${d}"/>`; }).join('');
   });
   const brand = items.find((t) => t.role === 'brand')!;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG.width}" height="${OG.height}"><rect width="100%" height="100%" fill="#fff"/><rect y="${OG.height - OG.band}" width="100%" height="${OG.band}" fill="#3182f6"/><circle cx="${brand.x - OG.dotGap - OG.dot / 2}" cy="${brand.y + brand.line / 2}" r="${OG.dot / 2}" fill="#3182f6"/>${paths.join('')}</svg>`;

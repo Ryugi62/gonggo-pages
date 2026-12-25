@@ -1089,4 +1089,9 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-79-1: 이름이 신청이나 참가로 끝나는 공고의 브라우저 제목에 그 낱말을 또 붙이지 않는다(「1차 신청 신청 자격」 금지).
 - AC-79-2: 부문이 있는 캘린더 일정 이름은 공고 이름 · 부문 시각으로 가른다. 부문이 이름 끝말과 같으면 부문을 빼고 시각만 둔다. 긴 줄은 띄어쓰기에서 접어(공용 코드 foldLine) 접힌 채 읽어도 낱말이 안 끊긴다.
 - AC-79-3: 폭 320과 360, 크롬과 사파리 엔진에서 장학 목록과 열린 장학 쪽, 그 캘린더 창 안의 시각(18:00)이 두 줄로 갈라지지 않는다.
-- 검사: `tests/searchLanding.test.ts`, `tests/textFix1224.test.ts`, 공용 `test/calendarFold1224.test.ts`, `scripts/time-wrap-e2e.mjs`.
+- AC-79-4: 사파리 26.4는 한글 줄에서 붙임 글자를 무시한다. 상세의 마감 칸, 정보 줄, 공고 내용, 목록 줄, 캘린더 창에서(서버는 `Keep.astro`, 화면이 그리는 줄은 `setKept`) 날짜와 요일, 시각, 비율, 쉼표 든 수(domain/format.ts `keepParts`)를 줄바꿈 금지로 감싸 26.4, 26.6, 27.2와 크롬의 폭 320에서 안 갈라진다. 날이 지나 다음 부문으로 바뀌어도 같다. 글자와 칸 높이는 그대로다.
+- AC-79-5(12/24 r1 남은 것): 목록 줄 부문 마감은 `When.astro`가 이름과 날짜 칸으로 가르고, 날짜 칸은 쉼표마다 줄바꿈 금지 묶음(쉼표는 앞 묶음 안, 묶음 앞에 폭 없는 끊는 자리)으로 둔다. 날이 지나 dayScript가 바꿀 때도 같은 자리에서 다시 묶는다. 26.4 폭 320~390에서 단계가 바뀐 직후 목록 줄 갈라짐 0, 줄 끝 삐져나옴 0.
+- AC-79-6: 본문 날짜 세 꼴(요일 없는 1월 10일, 2027. 2. 28., 띄어 쓴 1월 30일 (토))도 한 덩어리다. 화면이 그리는 공고 이름(찾기, 첫 화면, 저장, 확인, 고르기)도 `setKept`로 묶는다.
+- AC-79-7: 40KB 한도를 넘는 상세는 글을 덜기 전에 공고 내용의 묶음 → 비슷한 대회 끝 줄(셋 남김) → 쪽 전체 묶음 순서로 푼다(`trimPage`).
+- AC-79-8: 모음 사이트가 한글을 영어 자판 그대로 실은 주최(낱말 둘 이상이 모두 한글 글자로 맞을 때만)는 한글로 되돌린다(`undoTypedKorean`, BUSAN CONTENTS).
+- 검사: `tests/keepParts1224.test.ts`, `scripts/keep-parts-e2e.mjs`, `tests/searchLanding.test.ts`, `tests/textFix1224.test.ts`, 공용 `test/calendarFold1224.test.ts`, `scripts/time-wrap-e2e.mjs`.

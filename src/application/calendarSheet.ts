@@ -1,7 +1,7 @@
 // SPEC §72 — 상세의 「캘린더에 담기」를 누르면 뜨는 고르는 창. 폰은 아래에서 올라오는 창, PC(900 이상)는 단추 바로 밑 상자, 밑에 자리가 모자라면 단추 옆(§78). 글과 주소는 여는 순간 calendarChoice 하나에서 받는다.
 // 모양 글은 처음 열 때 한 번만 넣는다 — 상세 쪽 크기(40KB)를 늘리지 않으려고.
 import { calAddIntent, type CalendarChoice } from '../domain/ics.ts';
-import { keepDate } from '../domain/format.ts';
+import { setKept } from './keepText.ts';
 import { showToast } from './toast.ts';
 
 const CSS = `.cal-pick{box-sizing:border-box;border:0;color:var(--text);background:var(--bg);overscroll-behavior:contain}
@@ -58,7 +58,7 @@ function build(): HTMLDialogElement {
 export function openCalendarSheet(btn: HTMLElement, slug: string, c: CalendarChoice): void {
   const d = (sheet ??= build());
   const g = d.querySelector<HTMLAnchorElement>('[data-cal=google]')!, f = d.querySelector<HTMLAnchorElement>('[data-cal=file]')!;
-  d.querySelector('p')!.textContent = keepDate(c.when);
+  setKept(d.querySelector('p')!, c.when);
   g.href = c.google; g.querySelector('span')!.textContent = c.googleNote;
   f.href = c.file; f.download = `${slug}.ics`; f.querySelector('span')!.textContent = c.fileNote;
   for (const a of [g, f]) a.dataset.intent = calAddIntent(slug);   // 세는 것은 창을 연 수가 아니라 줄을 누른 수

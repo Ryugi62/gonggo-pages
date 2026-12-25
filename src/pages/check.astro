@@ -98,7 +98,8 @@ import { listings } from '../adapters/site/data.ts';
 </style>
 <script>
   import { type Profile } from '../domain/match.ts';
-  import { dDayLabel, formatDate, keepDate } from '../domain/format.ts';
+  import { dDayLabel, formatDate } from '../domain/format.ts';
+  import { setKept } from '../application/keepText.ts';
   import { dueText } from '../domain/tracks.ts';
   import { ERROR_COPY, rollChecker, isPastRow, checkerCounts, emptyCopy, groupRows, nextLabel, nextStep, prevStep, progressLabel, visibleRows, type CheckerRow, type CheckerStep, type Groups } from '../domain/checker.ts';
 
@@ -143,9 +144,9 @@ import { listings } from '../adapters/site/data.ts';
       const box = document.createElement('span');
       box.className = 'rt';
       const t = document.createElement('b');
-      t.textContent = r.n;
+      setKept(t, r.n);
       const m = document.createElement('span');
-      m.textContent = keepDate([r.c, r.ts ? dueText({ deadline: r.d, tracks: r.ts }, today, hm) : r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · '));
+      setKept(m, [r.c, r.ts ? dueText({ deadline: r.d, tracks: r.ts }, today, hm) : r.d ? `${formatDate(r.d, today)} 마감` : '상시 모집', r.p].filter(Boolean).join(' · '));
       box.append(t, m);
       a.append(d, box);
       li.append(a);

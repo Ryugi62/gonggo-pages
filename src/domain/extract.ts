@@ -1,5 +1,6 @@
 import { isClean } from './privacy.ts';
 import { scrubQuote } from './quoteScrub.ts';
+import { undoTypedKorean } from './typedKorean.ts';
 
 // 원천 행의 자유 메모(note·why)에서 「공고 원문에서 따온 공개 사실」만 좁은 패턴으로 뽑는다(허용 목록 방식).
 // 메모 본문을 통째로 옮기지 않는다 — 패턴에 안 맞으면 버린다.
@@ -52,7 +53,7 @@ export function extractOrganizer(note: string, why: string): string | null {
   for (const c of cands) {
     const o = squash(c).replace(/[,，]+$/, '').replace(/^([사재주유])\)/, '($1)');   // 모음 사이트가 앞 괄호를 떨군 법인 표시(사)내포 → (사)내포, 12/25)
     if (o.length < 2 || /^(?:-|n\/a|none|null|미노출|미표기|미상|없음|미기재|비공개)$/i.test(o) || /^\d+$/.test(o) || !isClean(o)) continue;
-    return o;
+    return undoTypedKorean(o);
   }
   return null;
 }

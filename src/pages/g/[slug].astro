@@ -12,6 +12,7 @@ import { isOpen, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain
 import { displayTitle, tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import { calendarDays } from '../../domain/ics.ts';
+import Keep from '../../components/Keep.astro';
 import Chevron from '../../components/Chevron.astro';
 import { readCardOf } from '../../adapters/site/readCards.ts';
 import { ogCardOf, ogImagePath } from '../../domain/ogCard.ts';
@@ -123,7 +124,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta googleNoindex={!googleIndexable} toTop={body.lead.length > 0} ogImage={og ? ogImagePath(og) : undefined}>
   <BackLine fallback={openCat} />
   <img class="d-hero" src={closed ? 'https://static.toss.im/3d-emojis/u1F50D.png' : detailGraphicOf(l.category)} alt="" width="40" height="40" />   {/* 9차 검수: 마감 상세는 찾기 돋보기(트로피는 마감과 어긋남) */}
-  <h1>{shownName}</h1>
+  <h1><Keep text={shownName} /></h1>
   {subtitle && <p class="d-orig small">{subtitle}</p>}
 
   {organizer && <p class="d-org">{organizer}</p>}
@@ -133,9 +134,9 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>
-    {bodyEn && <p class="sub body-en">{englishIntro({ organizer: l.organizer, category: l.category, abroad: l.constraints.abroad, lines: bodyOf(l.url), whoBelow })}</p>}
-    {body.lead.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}
-    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}>{ln}</p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
+    {bodyEn && <p class="sub body-en"><Keep text={englishIntro({ organizer: l.organizer, category: l.category, abroad: l.constraints.abroad, lines: bodyOf(l.url), whoBelow })} /></p>}
+    {body.lead.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}><Keep text={ln} /></p>)}
+    {body.rest.length > 0 && <details class="fold body-more" id="body-more"><summary>공고 내용 더 보기<Chevron /></summary>{body.rest.map((ln) => isBodyHead(ln) ? <h3 id={ln === whoHeadAt ? 'who-body' : undefined}>{bodyText(ln)}</h3> : <p id={ln === whoHeadAt ? 'who-body' : undefined} class={isBodyLabel(ln) ? 'sub lb' : 'sub'}><Keep text={ln} /></p>)}<button type="button" class="more-q" id="body-close">접기</button><script is:inline set:html={BODY_FOLD_JS} /></details>}
     <p class="small body-src">일부만 옮겼어요. 나머지는 위의 「공고 원문 보기」에서 확인해 주세요.</p>
   </section>
   )}
@@ -152,14 +153,14 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   <section aria-labelledby="ab-h">
     <h2 id="ab-h">해외 기회로 이어져요</h2>
     <ul class="chips">{abroad.map((a) => <li><span class="chip gray">{a.tag}</span></li>)}</ul>
-    {abroad.map((a) => <p class="sub">「{a.word}」가 원문에 있어요 — “{a.quote}”</p>)}
+    {abroad.map((a) => <p class="sub">「{a.word}」가 원문에 있어요 — “<Keep text={a.quote} />”</p>)}
   </section>
   )}
 
   {elig && !closed && (
   <section id="who">
     <h2>누가 낼 수 있나요?</h2>
-    <blockquote id="elig-q" class="clamp">{(body.who ?? quoteLines(tidyQuote(plainQuote(elig)))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
+    <blockquote id="elig-q" class="clamp">{(body.who ?? quoteLines(tidyQuote(plainQuote(elig)))).map((ln) => <span class="ql"><Keep text={ln} /></span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
   </section>
   )}
@@ -167,14 +168,14 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   {bodyBlocks.map((b) => (
   <section aria-label={BODY_LABEL[b.kind]}>
     <h2>{BODY_LABEL[b.kind]}</h2>
-    {b.lines.map((ln) => <p class="sub">{ln}</p>)}
+    {b.lines.map((ln) => <p class="sub"><Keep text={ln} /></p>)}
   </section>
   ))}
 
   {pf && !closed && (
   <section aria-labelledby="pf-sum-h">
     <h2 id="pf-sum-h">원문에서 정리한 내용</h2>
-    <dl class="sum-facts"><dt>참가 대상</dt><dd>{pf.audience}</dd><dt>만들 결과물</dt><dd>{pf.work}</dd><dt>제출 전 확인</dt><dd>{pf.check}</dd></dl>
+    <dl class="sum-facts"><dt>참가 대상</dt><dd><Keep text={pf.audience} /></dd><dt>만들 결과물</dt><dd><Keep text={pf.work} /></dd><dt>제출 전 확인</dt><dd><Keep text={pf.check} /></dd></dl>
   </section>
   )}
   <section class="rows" style="margin-top:0" data-closed-show hidden={!closed} aria-label="끝난 원문">   {/* 5차 검수: 앱 문 줄과 같은 묶음처럼 붙임 */}
@@ -183,7 +184,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
   {elig && closed && (   /* 6차 검수 r1: 마감 상세는 행동 줄 뒤에 인용 */
   <section>
     <h2>누가 낼 수 있나요?</h2>
-    <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql">{ln}</span>)}</blockquote>
+    <blockquote id="elig-q" class="clamp">{quoteLines(tidyQuote(plainQuote(elig))).map((ln) => <span class="ql"><Keep text={ln} /></span>)}</blockquote>
     <button type="button" class="more-q" id="q-more" hidden>더 보기</button>
   </section>
   )}
@@ -195,7 +196,7 @@ const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer 
       {(l.aiUse !== 'UNSTATED' || clauses.length > 0) && (
         <ul class="clauses" style="margin-top:8px">
           {l.aiUse !== 'UNSTATED' && <li><span class="ck">AI 사용</span><span class="cq">{CLAUSE_QUESTION.AI_USE}</span><span class="sub">{aiUseSentence(l.aiUse)}</span></li>}
-          {clauses.map((c) => <li><span class="ck">{CLAUSE_LABEL[c.kind]}</span>{c.kind !== 'ELIGIBILITY' && c.kind !== 'AI_USE' && <span class="cq">{CLAUSE_QUESTION[c.kind]}</span>}<q>{c.quote}</q></li>)}
+          {clauses.map((c) => <li><span class="ck">{CLAUSE_LABEL[c.kind]}</span>{c.kind !== 'ELIGIBILITY' && c.kind !== 'AI_USE' && <span class="cq">{CLAUSE_QUESTION[c.kind]}</span>}<q><Keep text={c.quote} /></q></li>)}
         </ul>
       )}
       <p class="sub" style="margin-top:16px">{generatedAt} 기준으로 공개된 공고 원문을 보고 마감·상금·자격 문장을 옮겨 정리했어요. <a href="/about/">정리 기준 자세히</a></p>

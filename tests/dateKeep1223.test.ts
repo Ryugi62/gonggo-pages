@@ -11,7 +11,7 @@ it('1월 24일(일)은 칸과 괄호에서 안 갈라지고, 연도와 부문 �
   expect(keepDate('상시 모집')).toBe('상시 모집');
 });
 it('마감 날짜를 그리는 화면은 모두 같은 묶기를 쓴다', () => {
-  for (const p of ['components/RelatedRows', 'components/ListingItem', 'components/ClauseCollection', 'components/DetailFit', 'components/MeScreen', 'components/FindScreen', 'components/StartPicks', 'components/StartReview', 'pages/check', 'pages/index', 'pages/digest/[date]', 'pages/solo/[date]', 'pages/ai-ok/[date]', 'pages/c/contest/[bundle]/index']) expect(src(`src/${p}.astro`), p).toContain('keepDate(');
+  for (const p of ['components/RelatedRows', 'components/ListingItem', 'components/ClauseCollection', 'components/DetailFit', 'components/MeScreen', 'components/FindScreen', 'components/StartPicks', 'components/StartReview', 'pages/check', 'pages/index', 'pages/digest/[date]', 'pages/solo/[date]', 'pages/ai-ok/[date]', 'pages/c/contest/[bundle]/index']) expect(src(`src/${p}.astro`), p).toMatch(/keepDate\(|setKept\(/);
 });
 it('마감 시각이 지난 부문은 카드와 후기 고르기에서도 건너뛴다', () => {
   const l = { deadline: '2027-01-04', organizer: 'YG', tracks: [{ label: '대구·부산', deadline: '2027-01-04', time: '12:00' }, { label: '서울', deadline: '2027-01-18', time: '12:00' }] };

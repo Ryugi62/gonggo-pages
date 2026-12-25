@@ -1,0 +1,8 @@
+---
+// 목록 줄의 부문 마감(data-when). 이름과 날짜를 따로 두고 날짜는 쉼표마다 한 줄 묶음으로(쉼표는 앞 묶음 안에 — 밖에 두면 줄 끝에서 삐져나온다) — 날이 지나 dayScript가 바꿀 때도 같은 자리에서 다시 묶는다(§79, 12/24 r1 작은 것 1)
+import { whenParts } from '../domain/format.ts';
+import Keep from './Keep.astro';
+const { text } = Astro.props as { text: string };
+const p = whenParts(text);
+---
+{p ? <span data-when><span data-when-name>{p[0]}</span><span data-when-date>{p[1].split(', ').map((c, i, a) => <>{i > 0 && ' '}<span class="nb">{c}{i < a.length - 1 && ','}</span></>)}</span></span> : <span data-when><Keep text={text} /></span>}

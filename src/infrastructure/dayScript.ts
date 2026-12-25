@@ -2,6 +2,7 @@
 import { DDAY_URGENT_MAX, DDAY_WARN_MAX } from '@gonggokok/core';
 // SPEC §34 AC-132·§35 AC-142·143 — 빌드 뒤 날이 지나도 화면이 맞게: 배지·지난 행 걷기·건수·빈 상태·마감 CTA·끝난 원문 길.
 // 오늘 마감이라도 적힌 시각(data-deadline-time·data-row-time)이 지금(KST)보다 이르면 지난 것으로 본다.
+// 목록 줄 날짜 칸(When.astro)은 쉼표마다 .nb로 다시 묶는다(사파리 26.4 줄바꿈, §79 12/24 r1).
 // 쓰는 DOM은 좁게: querySelectorAll · getAttribute · setAttribute · removeAttribute · hasAttribute · classList · textContent · hidden.
 export const DAY_SCRIPT = `(function(){
 var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());
@@ -14,7 +15,8 @@ var set=function(e,a,v){if(v)e.setAttribute(a,v);else e.removeAttribute(a)},b=el
 if(c)c.textContent=ts[k][1];
 if(el.hasAttribute('data-row-deadline')){set(el,'data-row-deadline',ts[k][0]);set(el,'data-row-time',ts[k][1])}
 if(b){set(b,'data-deadline',ts[k][0]);set(b,'data-deadline-time',ts[k][1])}
-if(w)w.textContent=ts[k][2];
+if(w){var d=el.querySelector('[data-when-date]'),n=el.querySelector('[data-when-name]'),i=ts[k][2].search(/\\d+월[ \\u00a0]\\d+일/);
+if(d&&n&&i>=0){n.textContent=ts[k][2].slice(0,i);var s=ts[k][2].slice(i);if(d.firstElementChild){d.textContent='';s.split(', ').forEach(function(x,j,a){var e=document.createElement('span');e.className='nb';e.textContent=x+(j<a.length-1?',':'');d.append(j?' ':'',e)})}else d.textContent=s}else if(w.textContent!==ts[k][2])w.textContent=ts[k][2]}
 el.querySelectorAll('[data-trk]').forEach(function(x){x.hidden=+x.getAttribute('data-trk')<=k})}catch(e){}});
 var closedNow=false;
 document.querySelectorAll('[data-deadline]').forEach(function(el){

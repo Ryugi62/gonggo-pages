@@ -60,10 +60,10 @@ describe('공유 그림의 자리(§73)', () => {
     expect(long).toHaveLength(3);
     expect(long[2]!.text).toMatch(/…$/);
   });
-  it('모든 글이 여백 안에 있고, 긴 부문 이름은 줄여도 날짜는 다 보인다', () => {
+  it('모든 글이 여백 안에 있고, 통째로 안 들어가는 부문 이름은 빼고 날짜는 다 보인다(12/25 정한 모양 4-1)', () => {
     const items = layoutOg(at({ name: '아주 긴 이름 '.repeat(20), organizer: '긴 주최 '.repeat(30), track: '부문 2 댓글 이벤트와 아주 긴 부문 이름', deadline: '2027-01-03', deadlineTime: '23:59' })!, (t, s) => width(t, s) * 0.8);
     const due = items.find((t) => t.role === 'due')!;
-    expect(due.text).toMatch(/… 1월 3일\(일\) 23:59 마감$/);
+    expect(due.text).toBe('1월 3일(일) 23:59 마감');
     for (const t of items) expect(t.x + width(t.text, t.size) * 0.8, t.role).toBeLessThanOrEqual(1128.5);
     const brand = items.find((t) => t.role === 'brand')!;
     expect(due.x + width(due.text, due.size) * 0.8).toBeLessThan(brand.x - 42);
