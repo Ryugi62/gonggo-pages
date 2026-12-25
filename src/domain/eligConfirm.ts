@@ -113,13 +113,17 @@ export const withoutCell = <T extends Src>(l: T): T => (l.constraints.unsure && 
 export const sureTags = <T extends string>(l: { tags: readonly T[]; constraints: { unsure?: boolean } }): T[] => l.tags.filter((t) => !l.constraints.unsure || !/^(?:누구나|대학생|신입생)$/.test(t));
 /** 확인은 못 했지만 거르기에는 남길 대상 — 원문(없으면 분류칸)이 그 사람을 받는다고 말하고, 가리는 말과 어긋나지 않을 때. 화면에는 적지 않는다(audienceOf) */
 /** 학교 안에서만 안 가리는 칸(「전공 제한 없음」)은 누구나가 아니다(12/25 슈만 챌린지: 학부생 및 석사과정생) */
-const ONE_CELL = /(?:전공|학년|학과|학점)[^.\n]{0,10}?제한\s*없음/g;
+const ONE_CELL = /(?:전공|학년|학과|학점|학력|취업)[^.\n]{0,10}?제한\s*없음/g;
+/** 청년정책 자료의 칸 가운데 하나만 안 가리는 것(「연령 제한없음」)도 누구나가 아니다. 사는 곳·등록 조건은 그 칸에 없다(12/25 임산부 지원 등 11쪽) */
+const LONE_CELL = /^(?:연령|나이)\s*제한\s*없음$/;
+/** 「누구나」 앞뒤에서 사람을 가리는 말 — 이수자, 태어난 해, 사는 곳, 학습자, 아마추어 */
+const BOUND = /일반인[^.\n]{0,6}(?:불가|제외)|(?:이수|수료)한|\d{4}\s*년\s*생|(?:2030|\d0\s*대)\s*누구나|(?:스타트업|기업|학습자|중장년)\s*누구나|(?<!(?:한민국|국내|한국)\s*)(?:에|내)\s*거주하|(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충[청북남]|전[라북남]|경[상북남]|제주)\S{0,6}\s*(?:소재\s*)?대학생|아마추어\s*한정/;
 function hintsOf(l: Src, e: string, narrow: string | null, korean: boolean): EligibilityTag[] {
   const out: EligibilityTag[] = [];
   const no = /(?:대학생|대학교)[^.\n]{0,12}(?:없음|불가|제외)/;
   const upper = /\bages?\s*\d+\s*(?:to|-|–)\s*1\d\b|\bclass(?:es)?\s+(?:\d|[IVX]+\b)|high[- ]school(?:ers| students)? only/i;
   if (korean ? new RegExp(COLLEGE.source).test(e) && !no.test(e) : !upper.test(e) && /\b(?:college|universit(?:y|ies)|under-?graduates?|post-?graduates?|UG|PG)\b/i.test(e)) out.push('대학생');
-  if (korean && !narrow && (OPEN_WORD.test(e) || /제한\s*없음|일반인/.test(e.replace(ONE_CELL, ' '))) && !GROUP_ANYONE.test(e) && !NAME_NARROW.test(l.name) && !/거주자?만|직장인\s*만|재학|\d\s*(?:세)?\s*[~∼–-]\s*\d{1,2}\s*세|이하|미만/.test(e)) out.push('누구나');
+  if (korean && !narrow && (OPEN_WORD.test(e) || /제한\s*없음|일반인/.test(e.replace(ONE_CELL, ' '))) && !LONE_CELL.test(e.trim()) && !BOUND.test(e) && !GROUP_ANYONE.test(e) && !NAME_NARROW.test(l.name) && !/거주자?만|직장인\s*만|재학|\d\s*(?:세)?\s*[~∼–-]\s*\d{1,2}\s*세|이하|미만/.test(e)) out.push('누구나');
   return out;
 }
 /** 화면의 자격 인용 — 280자까지 줄 단위로 */

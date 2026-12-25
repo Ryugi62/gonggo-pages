@@ -30824,7 +30824,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": 13,
+    "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -35409,8 +35409,7 @@
    "eligibilityQuote": "[지원 대상] 서울·경기권에 거주하는 20대 청년 직장인, 대학생, 휴학생, 쉬었음 청년 등 현재 상황과 관계없이 누구나 지원할 수 있습니다.",
    "tags": [
     "대학생",
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -97290,9 +97289,7 @@
    "organizer": "비너티",
    "prize": null,
    "eligibilityQuote": "다이어트, 이너뷰티, 운동에 관심있는 2030 누구나! 콘텐츠 기획 및 제작 경험이 있거나 해보고 싶은 사람 누구나! 비너티 제품에 관심있는 누구나!",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -105214,9 +105211,7 @@
    "organizer": "중앙대학교",
    "prize": null,
    "eligibilityQuote": "● 참가 자격 - 중앙대학교 K-MOOC 강좌를 이수한 누구나 ● 공모 분야",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -107929,9 +107924,7 @@
    "organizer": "서울경제진흥원",
    "prize": null,
    "eligibilityQuote": "투자유치에 관심있는 스타트업 누구나 (업력/분야제한 無)",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -108150,9 +108143,7 @@
    "organizer": "싱어송라이터 오은영",
    "prize": null,
    "eligibilityQuote": "오은영 음악을 사랑하는 누구나 단 순수 아마추어 한정",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -108637,9 +108628,7 @@
    "organizer": "(주)속뜻사전교육출판사",
    "prize": null,
    "eligibilityQuote": "속뜻사전 꽃잎달기 활용 학습자 누구나",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -120930,8 +120919,7 @@
    "prize": null,
    "eligibilityQuote": "데이터·AI에 관심 있는 대학(원)생 및 취업 준비생 졸업생 및 BDAI 비회원 참여 가능 / 개인 또는 최대 4인 팀 현직자 등 일반인 참여 불가",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -123856,9 +123844,7 @@
    "organizer": "플레디스엔터테인먼트 / 데프실용음악학원",
    "prize": null,
    "eligibilityQuote": "2009년생 및 이후 출생한 남녀 누구나 데프에 다니지 않아도 신청 가능 친구와 함께 신청 가능",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -132660,8 +132646,7 @@
    "prize": null,
    "eligibilityQuote": "신청대상 충청남도에 거주하며 로컬창업에 관심 있는 청년·중장년 누구나 제외대상 다른 시/도 거주민 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 신청 폼으로 제출해주세요 제출하신 서류는 사업운영기관에서 관리되오니 서류 반환 등 문의는 해당 기관으로 하시기 바랍니다. 선정절차 및 평가방법 신",
    "tags": [
-    "청년",
-    "누구나"
+    "청년"
    ],
    "constraints": {
     "minAge": null,
@@ -139422,10 +139407,8 @@
    "url": "https://linkareer.com/activity/370825",
    "organizer": "사단법인 디오오케스트라",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "유치부, 초등부(각 학년별), 중등부, 고등부, 대학부(대학교에 재학 혹은 휴학 중인 경우)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -143151,9 +143134,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -144499,9 +144480,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "연령 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -147028,9 +147007,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -147801,8 +147778,7 @@
    "prize": null,
    "eligibilityQuote": "○ 지원자격 - 서울시 대학생들 - 빅데이터에 관심이 있는 분들 빅데이터에 관심 있는 모든 학생을 환영합니다!",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -147863,9 +147839,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -148500,9 +148474,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -148739,9 +148711,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -148964,9 +148934,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -149144,9 +149112,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -149591,9 +149557,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -150361,9 +150325,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -150493,9 +150455,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -150775,9 +150735,7 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "학력 제한없음 · 취업 제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,

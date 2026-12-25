@@ -39,7 +39,12 @@ const PRE_FOUNDER_RE = /예비\s*창업/;
 const BUSINESS_RE = /사업자|소상공인|중소기업|창업\s*기업|창업\s*\d+\s*년|스타트업|기업|startups?\b/i;
 const BUSINESS_NEG_RE = /기업\s*(?:불가|제외|참여\s*불가)|Companies[^·]*excluded/i;
 
-function parseAge(q: string): { minAge: number | null; maxAge: number | null } {
+/** 「만 14세 미만은 법정대리인 동의」는 나이 제한이 아니라 동의 안내다(12/25 미미홈: 누구나인데 13세 이하만으로 읽힘) */
+const CONSENT = /(?:만\s*)?\d{1,2}\s*세\s*(?:미만|이하)(?:(?!\d\s*세)[^.\n]){0,30}?(?:법정\s*대리인|보호자|부모)/g;
+/** 「만 14세 미만은 참여 불가」는 아래 끝이다 */
+const TOO_YOUNG = /(?:만\s*)?(\d{1,2})\s*세\s*미만(?:\s*(?:인\s*)?(?:자|아동|어린이|참가자))?\s*(?:은|는)?\s*(?:참여|참가|지원|신청|응모|접수)?\s*(?:불가|할\s*수\s*없|제외)/g;
+function parseAge(text: string): { minAge: number | null; maxAge: number | null } {
+  const q = text.replace(CONSENT, ' ').replace(TOO_YOUNG, '$1세 이상');
   let m = q.match(/(?:만\s*)?(\d{1,2})\s*세?\s*(?:이상\s*)?[~∼\-–]\s*(?:만\s*)?(\d{1,2})\s*세/) ?? q.match(/만\s*(\d{1,2})\s*[~∼\-–]\s*(\d{1,2})(?!\d)/);
   if (m) return { minAge: Number(m[1]), maxAge: Number(m[2]) };
   let minAge: number | null = null;
