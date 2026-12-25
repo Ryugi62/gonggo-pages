@@ -65,10 +65,14 @@ const LAW_SUBJECT: readonly (readonly [RegExp, string])[] = [
   [/^벤처기업육성에\s*관한\s*특별법$/, '벤처기업'],
   [/^사회적기업\s*육성법$/, '사회적기업'],
 ];
+const FIELD_NAME = String.raw`(?:연령|나이|성별|학력|지역|거주지|국적|신분|직업|경력)`;
+const FIELD_HEAD = new RegExp(String.raw`^${FIELD_NAME}\s*[:：]\s*`);
+const FIELD_MID = new RegExp(String.raw`\s*(?:[·ㆍ,]\s*)?(?<=\s|[·ㆍ,])${FIELD_NAME}\s*[:：]\s*`, 'g');
+const COLON_LEFT = /(?<!\d)[:：]|[:：](?!\d)/;   // 숫자 사이 10:00은 콜론으로 안 본다
 /** 원문 대상 줄 다듬기 — 뜻이 그대로인 것만 뗀다(12/25 정한 모양 자격 줄). 글머리·칸 이름·뒤꼬리·법 이름, 온통청년 칸 이름. 문장 가운데는 자르지 않는다 */
 export function eligTrim(q: string, law = true): string {
   let s = q.replace(/\s+/g, ' ').trim();
-  if (/^연령\s/.test(s) && / · /.test(s)) {   // 온통청년 꼴 「연령 19~39세 · 학력 제한없음 · 취업 미취업자」
+  if (/^연령\s/.test(s) && / · /.test(s) && !/[:：]/.test(s)) {   // 온통청년 꼴 「연령 19~39세 · 학력 제한없음 · 취업 미취업자」
     s = s.split(' · ').filter((x) => !/^(?:연령|학력|취업)\s+제한\s*없음$/.test(x.trim())).map((x) => x.trim().replace(/^(?:연령|취업)\s+/, '')).join(' · ');
   }
   for (let i = 0; i < 4; i++) {
@@ -81,11 +85,20 @@ export function eligTrim(q: string, law = true): string {
   }
   s = s.replace(/\s*(?:제외\s*대상|신청\s*시\s*요청하는\s*정보|※|접수\s*기간).*$/, '');
   if (!law) return s.replace(/\s{2,}/g, ' ').trim();
-  const laws: string[] = [];
-  s = s.replace(LAW_BLOCK, (_m, a?: string, b?: string) => { laws.push((a ?? b ?? '').replace(/\s+/g, ' ')); return ' '; });
+  const laws: string[] = []; let joined = false;
+  s = s.replace(LAW_BLOCK, (_m, a: string | undefined, b: string | undefined, at: number, all: string) => {
+    if (/(?:고|며|거나|하여|해서)\s*$/.test(all.slice(0, at))) joined = true;   // 3-2 있고·하며 뒤 법 이름 — 떼면 문장이 깨진다, 원문 줄 안 씀
+    laws.push((a ?? b ?? '').replace(/\s+/g, ' ')); return ' ';
+  });
+  if (joined) return '';
   s = s.replace(/\s*\((?:「([^」]{1,40})」|([가-힣]{2,20}법(?:률)?))\s*(?:제\s*\d+\s*조[^()]{0,20})?\)\s*$/, (_m, a?: string, b?: string) => { laws.push(a ?? b ?? ''); return ''; });   // 끝 괄호 법 이름 (관광진흥법 제4조)
   s = s.replace(/(\S)[*＊✱]+(?=\s|$)/g, '$1').replace(/\s+[*＊✱]+\s+/g, ' · ');   // 3-1 별표 — 붙으면 각주라 떼고, 띄어 쓰면 조건이라 가운뎃점
   s = s.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\s{2,}/g, ' ').trim();
+  if (COLON_LEFT.test(s)) {   // 3-3 콜론이 남으면 — 앞이 모두 칸 이름일 때만 떼고 가운뎃점, 아니면 원문 줄 안 씀
+    if (!FIELD_HEAD.test(s)) return '';
+    s = s.replace(FIELD_HEAD, '').replace(FIELD_MID, ' · ');
+    if (COLON_LEFT.test(s)) return '';
+  }
   if (laws.length && /^(?:자|사업자|업체|기업)$/.test(s)) {   // 남은 말이 누구인지 안 보이는 한 낱말 — 법이 정한 대상 이름(원문 법 이름에서), 넷 밖이면 원문 줄 안 씀
     const named = laws.map((x) => LAW_SUBJECT.find(([re]) => re.test(x))?.[1]).find(Boolean);
     return named ?? '';
