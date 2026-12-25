@@ -81,3 +81,31 @@ describe('보다가 찾은 자료 문제', () => {
     expect(left.map((l) => l.slug)).toEqual([]);
   });
 });
+
+// 12/25 검수 r1 감점 셋: 회색 줄에 같은 말 두 번, 상금 낱말 두 번, D-로 쓴 마감
+describe('검수 r1 감점 고침', () => {
+  const REGION = /^(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)$/;
+  const sq = (s: string) => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
+  it('회색 줄에 같은 말이 두 번 안 나온다(지역 꼬리표는 뺌)', () => {
+    const bad: string[] = [];
+    for (const l of L) {
+      const g = parenSlots(l.name, l.organizer, l.prize);
+      if (!g.gray || g.mid) continue;
+      const w = g.gray.split(/ · |, /).map(sq).filter(Boolean);
+      if (w.some((x, i) => w.some((y, j) => i !== j && !REGION.test(x) && y.includes(x)))) bad.push(`${l.slug} ${g.gray}`);
+    }
+    expect(bad).toEqual([]);
+  });
+  it('꼬리표 속 괄호를 뒤쪽 괄호로 안 읽는다', () => {
+    expect(of('sesac-9-ai-4-58a8593b').gray).toBe('새싹(SeSAC) 강서 9기 · 서울경제진흥원 / 듀코젠');
+    expect(of('etri-embedded-sw-12-11-afffc257').gray).toBe('무료교육 · 수료증 발급 · 한국전자통신연구원');
+    expect(of('sm-ai-sm-x-bc5c64e0').gray).toBe('SM유니버스x코스모');
+  });
+  it('상금 줄 값에 상금 낱말을 또 안 쓴다', () => {
+    expect(of('47-69-5-27916f45').gain).toEqual(['상금', '5천만 원']);
+    expect(of('30-2027-pnr-tour-1ca01d26').gain).toEqual(['상금', '30만 원']);
+  });
+  it('D-1 꼴 마감은 안 보인다', () => {
+    expect(of('d-1-11-c3f4bfcc').gray).toBeNull();
+  });
+});
