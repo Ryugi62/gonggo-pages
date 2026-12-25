@@ -51,12 +51,13 @@ export function subtitleOf(shown: string, original: string, organizer?: string |
 }
 
 /** 정보 행 3줄 — 마감(날짜 · D-day) · 자격(분류 칩 → 한국어 한 줄 → 안내) · 상금. 영어 원문 인용은 자격 값에 싣지 않는다 */
-export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligLine?: string | null; prize?: string | null }): { label: string; value: string }[] {
+export function infoRows(o: { deadlineText: string | null; ddayLabel: string | null; tags: readonly string[]; eligLine?: string | null; prize?: string | null; gain?: readonly [string, string] | null }): { label: string; value: string }[] {
   const eligLine = o.eligLine && /[가-힣]/.test(o.eligLine) && o.eligLine.length <= 48 ? o.eligLine : null;
   const tags = o.tags.filter((t) => t !== '신입생');   // 부르는 곳은 audienceOf(「대학생 등」)를 거친다 · §63 신입생은 입구 분류(파생) — 자격 줄엔 쓰지 않는다
   return [
     { label: DETAIL_ROW_LABELS.deadline, value: o.deadlineText ? (o.ddayLabel ? `${o.deadlineText} · ${o.ddayLabel}` : o.deadlineText) : '상시 모집' },
     { label: DETAIL_ROW_LABELS.eligibility, value: tags.length ? tags.join(' · ') : eligLine ?? ELIG_FALLBACK },
+    ...(o.gain ? [{ label: o.gain[0], value: o.gain[1] }] : []),   // 제목에서 뗀 돈 — 자격 바로 다음(12/25 정한 모양, parenSlots)
     ...(o.prize?.trim() ? [{ label: DETAIL_ROW_LABELS.prize, value: o.prize.trim() }] : []),   // 값 없는 상금 칸은 행을 숨긴다(웹 21회차 r1) — 자격 칸은 판정 문구라 그대로
   ];
 }

@@ -51,7 +51,7 @@ export function titleDeadline(name: string, deadline: string): string {
   return deadline;
 }
 
-const MEMO = /미열람|미확정|확인\s*필요|열람\s*필요|판독/;
+const MEMO = /미열람|미확정|확인\s*필요|열람\s*필요|판독|목록\s*미노출/;   // 목록 미노출 = 온통청년 목록에 주최가 안 나온다는 우리 메모(12/25)
 const CORP = /(?:^|[\s(])(?:사|재|주|유|합|社)\)$/;
 /** SPEC §47 AC-233 — 주최 값에 섞인 내부 메모·깨진 괄호를 걷는다. 걷고 남는 게 메모면 null */
 export function cleanOrganizer(o: string | null | undefined): string | null {

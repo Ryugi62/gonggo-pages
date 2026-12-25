@@ -9,7 +9,7 @@ import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyTe
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDay, dDayLabel, formatDate } from '../../domain/format.ts';
 import { isOpen, isClosed, noDateText, deadlineDisplay, deadlineTimeOf, badgeTone } from '../../domain/freshness.ts';
-import { displayTitle, tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
+import { tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import { calendarDays } from '../../domain/ics.ts';
 import Keep from '../../components/Keep.astro';
@@ -100,7 +100,8 @@ import { actionRows } from '../../application/listingActions.ts';
 import { attachKit } from '../../application/frameBoard.ts';
 import BackLine from '../../components/BackLine.astro';
 import { toCoreListing } from '../../application/startFlow.ts';
-import { fitView, infoRows, subtitleOf, ELIG_FALLBACK, ELIG_BELOW } from '../../application/detailFit.ts';
+import { fitView, infoRows, ELIG_FALLBACK, ELIG_BELOW } from '../../application/detailFit.ts';
+import { parenSlots } from '../../application/parenSlots.ts';
 import { plainQuote } from '../../application/listClean.ts';
 import { isTeamContest } from '../../application/findFlow.ts';
 import { tidyQuote as snipTidy, eligibilitySnippet } from '../../application/quickStart.ts';
@@ -111,15 +112,16 @@ const fit0 = fitView(coreL, null);
 // 자격 인용은 한 번만 — 아래 「누가 낼 수 있나요?」 인용이 있으면 위 판정 줄에는 싣지 않는다(12/07 재검수: 같은 글 두 번). 긁어 온 이모지는 걷는다
 const eligShort = !elig && fit0.quote && snipTidy(plainQuote(fit0.quote)).length >= 10 && !/기타$/.test(fit0.quote) ? eligibilitySnippet(snipTidy(plainQuote(fit0.quote))) : null;   // 아래 「누가 낼 수 있나요?」 인용이 있으면 행에는 되풀이하지 않는다
 // 정보 행 3줄 — 마감(날짜·D-day) · 자격(분류 → 한국어 한 줄) · 상금. 영어 원문 인용은 행에 싣지 않는다(5회차 r1)
-const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize });
-const subtitle = subtitleOf(shownName, displayTitle(l.name), l.organizer);   // 제목과 겹치면 부제 생략(10회차 r1), 뗀 괄호 속 사업 이름은 남김(12/25)
+const slots = parenSlots(l.name, l.organizer, l.prize);   // 제목에서 뗀 괄호 속 말 — 회색 줄·주최 줄·혜택 줄(12/25 정한 모양)
+const rows = infoRows({ deadlineText, ddayLabel: l.deadline && !closed ? dDayLabel(l.deadline, today) : null, tags: audience, eligLine: eligShort, prize: l.prize, gain: slots.gain });
+const subtitle = slots.gray;   // 뗀 말만(사업 이름·지역). 괄호가 제목 가운데였던 쪽은 원래 이름 통째(parenSlots)
 const whoBelow = !closed && (!!elig || !!bodyWho);   // 12/22 채점 r2: 본문에 자격이 있는데 「원문에서 확인」이라 하던 258쪽
 const whoHeadAt = bodyWho;
 const whoHref = closed ? undefined : elig ? '#who' : whoHeadAt ? '#who-body' : undefined;   // 12/23 채점: 자격 답이 세 화면 아래인데 누를 수 없던 것
 const infoShown = rows.map((r) => (r.value === ELIG_FALLBACK && whoBelow ? { ...r, value: ELIG_BELOW } : r));   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
 const teamless = closed ? null : teamlessOf(l);   // §75 팀이 필요 없는 공고 — 팀원 줄을 빼고, 서류로만 받는 지원금은 심사 4가지도 뺀다(그 쪽 주소는 그대로)
-const organizer = l.organizer && !shownName.includes(l.organizer) ? l.organizer : null;   // 제목에 이미 있으면 되풀이하지 않는다
+const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null;   // 제목에 이미 있으면 되풀이하지 않는다
 ---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta googleNoindex={!googleIndexable} toTop={body.lead.length > 0} ogImage={og ? ogImagePath(og) : undefined}>
   <BackLine fallback={openCat} />

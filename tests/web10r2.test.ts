@@ -90,7 +90,7 @@ describe('8 상세 부제·원문 확인 한 번', () => {
     expect(subtitleOf('디지털집현전 황금열쇠를 찾아라', '[NIA] 디지털집현전 황금열쇠를 찾아라 이벤트')).toBeNull();
     expect(subtitleOf('A 공모전', 'A 공모전')).toBeNull();
     expect(subtitleOf('A 공모전', '완전히 다른 긴 원제목 안내')).toBe('완전히 다른 긴 원제목 안내');
-    expect(src('src/pages/g/[slug].astro')).toContain('subtitleOf(');
+    expect(src('src/pages/g/[slug].astro')).toContain('parenSlots(');   // 12/25 정한 모양: 회색 줄은 parenSlots가 정한다(가운데 괄호 쪽은 subtitleOf 그대로)
     // 12/25 겹친 괄호 검수 r1: 제목에서 뗀 괄호 속 말이 사업 이름이면 원래 이름 줄로 남긴다. 마감·주최뿐이면 그대로 생략
     expect(subtitleOf('태교1일 프로그램 운영', '태교1일 프로그램 운영(맘(Mom) 편한 태교 패키지 지원)')).toBe('태교1일 프로그램 운영(맘(Mom) 편한 태교 패키지 지원)');
     expect(subtitleOf('2027년 수출지원기반활용사업 참여기업 모집 공고', '2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 소관 산업(패키지)바우처)')).not.toBeNull();

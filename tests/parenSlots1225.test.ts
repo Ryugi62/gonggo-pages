@@ -1,0 +1,83 @@
+// 12/25 정한 모양 — 제목에서 뗀 괄호 속 말을 어디에 보일지(projects/공고콕-앱인토스-2026/정한모양-괄호속말-2026-12-25.md)
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { parenSlots } from '../src/application/parenSlots.ts';
+import { cleanOrganizer } from '../src/domain/listingQuality.ts';
+import { titleNameFull } from '@gonggokok/core';
+
+const raw = JSON.parse(readFileSync('data/listings.json', 'utf8'));
+const L: { slug: string; name: string; organizer: string | null; prize: string | null }[] = Array.isArray(raw) ? raw : raw.listings;
+const bySlug = (s: string) => { const l = L.find((x) => x.slug === s); if (!l) throw new Error(s); return l; };
+const of = (s: string) => { const l = bySlug(s); return parenSlots(l.name, l.organizer, l.prize); };
+
+// 쪽 /g/ | 회색 줄 | 주최 줄 | 혜택 줄 — 정한 글 「쪽마다 나와야 하는 모양」 표 그대로
+const TABLE: [string, string | null, string | null, [string, string] | null][] = [
+  ['kcc-art-11-11-93b5ed88', null, '서초구립방배유스센터', null],
+  ['2026-ai-ai-ahap-72fe6ad7', '대구 · 아태 AI 특화지구(AHAP) 조성 사업', null, null],
+  ['2027-2027-kimes-59f8b4ba', '부산 · 국제의료기기ㆍ병원설비전시회 (2027 KIMES)', null, null],
+  ['ai-12-2-18-00-24306ccb', '한양대학교', null, null],
+  ['26-3-se-lh-136b8724', null, '한국토지주택공사(LH)', null],
+  ['1-352c7688', null, '데이즈온(주)', null],
+  ['1-761739d6', null, '주식회사 밸류아이콘 (스팟워크)', null],
+  ['k-2027-15-12-13-56ef80a2', 'K-일러스트레이션페어 서울 2027', '(주)한국국제전시', null],
+  ['2026-4-0b7ad668', '대전 · 이노폴리스캠퍼스 사업(원스톱 지원 센터 운영사업)', null, null],
+  ['dx-3-sba-343f9f7c', null, '서울경제진흥원(SBA), 마이온컴퍼니', null],
+  ['sns-1-d44d5214', null, '주식회사 밸류아이콘 (스팟워크)', null],
+  ['1-20-b2091666', null, '주식회사 비누커머스 (에브리유니즈)', ['혜택', '활동비 월 20만 원']],
+  ['12-21-f71609b6', '비건·할랄뷰티페어', '큐노', null],
+  ['isg-16-isg-kcdc-7b2009c9', null, '(주)인터내셔널스포츠그룹(ISG), (사)한국코칭능력개발원(KCDC)', null],
+  ['2026-k-da7684b3', '전북해외통상거점센터(베트남)', null, null],
+  ['2027-ba1e7b79', '산업통상부 소관 산업(패키지)바우처', null, null],
+  ['4-ai-01-31-2314507f', null, '세이가쿠샤코리아 주식회사', null],
+  ['2026-ai-mixed-reality-ai-e588c88b', '경기 · 산업혁신기반구축사업 혼합현실(Mixed Reality) 기반 피지컬AI 자율실험 기반구축', null, null],
+  ['2026-ab01967d', '울산 · 지역ㆍ산업맞춤형 일자리지원 사업(자율계정)', null, null],
+  ['1-mom-dd4755c8', '맘(Mom) 편한 태교 패키지 지원', null, null],
+  ['ai-1-10-00f9a71f', null, '노플랜(NOPLAN)', ['혜택', '팀당 최대 10만원']],
+];
+
+describe('괄호 속 말 — 정한 글 표 22쪽', () => {
+  for (const [slug, gray, org, gain] of TABLE) {
+    it(slug, () => {
+      const s = of(slug);
+      expect(s.gray).toBe(gray);
+      expect(s.org).toBe(org);
+      expect(s.gain).toEqual(gain);
+    });
+  }
+});
+
+describe('괄호 속 말 — 규칙', () => {
+  it('마감, 접수 사이트, 우리 메모는 안 보인다', () => {
+    expect(parenSlots('A 해커톤 (Devpost)', null, null).gray).toBeNull();
+    expect(parenSlots('A 해커톤 (상시)', null, null).gray).toBeNull();
+    expect(parenSlots('A 해커톤 (51개, 경쟁 0)', null, null).gray).toBeNull();
+  });
+  it('자료에 상금이 있으면 뗀 상금은 안 보이고 혜택은 보인다', () => {
+    expect(parenSlots('A 공모전 (총상금 500만원)', null, '500만원').gain).toBeNull();
+    expect(parenSlots('A 서포터즈 (활동비 월 20만 원)', null, '500만원').gain).toEqual(['혜택', '활동비 월 20만 원']);
+    expect(parenSlots('A 공모전 (총상금 500만원)', null, null).gain).toEqual(['상금', '총상금 500만원']);
+  });
+  it('참가비와 작품 이름 속 돈은 혜택이 아니다', () => {
+    expect(parenSlots('A 캠프 (참가비 5만원)', null, null).gain).toBeNull();
+  });
+  it('괄호가 제목 가운데면 지금처럼 원래 이름을 통째로 둔다', () => {
+    const s = parenSlots('[부산] 2027년 (예비)마을기업 모집 공고', null, null);
+    expect(s.mid).toBe(true);
+  });
+  it('주최 칸이 있으면 바꾸지 않는다(화면에만 쓴다)', () => {
+    expect(of('12-21-f71609b6').org).toBe('큐노');
+  });
+});
+
+describe('보다가 찾은 자료 문제', () => {
+  it('목록 미노출은 주최가 아니다', () => {
+    expect(cleanOrganizer('목록 미노출')).toBeNull();
+    for (const s of ['g-e766b4b8', 'g-2c70879f', 'ai-dad84e20', 'ott-fe1b1195']) expect(bySlug(s).organizer).toBeNull();
+  });
+  it('제목 끝에 분야가 남지 않는다', () => {
+    expect(titleNameFull('[고용노동부] 2026년 당진시 청년도전지원사업 분야 : 기타')).toBe('2026년 당진시 청년도전지원사업');
+    expect(titleNameFull('[CCOMA] 여성 패션 브랜드 꼼마 앰버서더·서포터즈 모집 분야 : 대외활동/서포터즈')).toBe('여성 패션 브랜드 꼼마 앰버서더·서포터즈 모집');
+    const left = L.filter((l) => /\s분야$/.test(titleNameFull(l.name)));
+    expect(left.map((l) => l.slug)).toEqual([]);
+  });
+});
