@@ -33,6 +33,8 @@ export function draftCriteria(frame: { criteria: Criterion[] }): Criterion[] {
 // ── 지원 유형: 신청서·계획서를 쓰는 게 본질이 아닌 공고 ────────────────
 /** 돈·혜택을 받는 이름(장려금·대출·수수료 환급·바우처·이용권…) */
 const BENEFIT_RE = /장려금|지원금|바우처|환급|수수료|대출|융자|보증|이용권|쿠폰|수당|급여|인센티브|이차보전|직불|직접지불|보험료|감면|캐시백|할인/;
+/** 빌려 주는 자금과 쓴 돈을 돌려주는 지원 — 이름에 「대출」이 없어도 요건만 본다. 「보조금」「창업자금」은 계획서를 겨루는 일이 많아 넣지 않는다(12/25) */
+const FUND_RE = /(?:육성|운전|안정|정책|특별|개선|고도화|경영|경쟁력\s*강화\s*사업|생산\s*지원)\s*자금|보전금|물류비|임차[료비]|인건비/;
 /** 임신·출산·육아·돌봄 복지 이름(태교·난임·산모·한부모·아이돌봄…) — 요건만 맞으면 받는다(12/25 태교 지원사업) */
 const CARE_RE = /임신|임산부|출산|산모|산후|태교|난임|신생아|모자\s*보건|한부모|아동\s*양육|육아\s*휴직|아이\s*돌봄|아이보듬|일상\s*돌봄|가족\s*돌봄|직장맘/;
 /** 복지 낱말이 있어도 계획서를 내는 모집(창업보육센터·보육생·스타트업·아이디어) */
@@ -55,7 +57,7 @@ export function notWritingSupport(l: GateListing, officialCriteria: boolean): bo
   if (l.category !== '지원사업') return false;
   const judging = l.judging ?? '';
   if (COMPETITIVE_RE.test(judging)) return false;
-  return BENEFIT_RE.test(l.name) || (CARE_RE.test(l.name) && !PLAN_RE.test(l.name)) || NONCOMP_RE.test(judging);
+  return BENEFIT_RE.test(l.name) || FUND_RE.test(l.name) || (CARE_RE.test(l.name) && !PLAN_RE.test(l.name)) || NONCOMP_RE.test(judging);
 }
 
 /** 초안을 만들어도 되나 — null이면 만든다. 서버·프롬프트·내보내기가 같은 판정을 쓴다. frame.source는 buildPrepFrame의 값('공식'이면 평가항목이 원문). */

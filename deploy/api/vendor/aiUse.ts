@@ -156,6 +156,9 @@ const dice = (a: string, b: string): number => {
   for (const g of x) { const n = pool.get(g) ?? 0; if (n > 0) { hit++; pool.set(g, n - 1); } }
   return (2 * hit) / (x.length + y.length);
 };
+/** 이름 앞 「[울산]」 — 다른 쪽 이름이나 주최 어디에도 그 지역이 없으면 지역마다 따로 뽑는 다른 공고다(12/25 청년일자리도약장려금: 울산과 충북이 서울 종로 공고에 묶여 찾기에서 사라짐) */
+const REGION_TAG = /^\s*\[(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)\]/;
+const otherRegion = (a: ContestLike, b: ContestLike): boolean => { const r = a.name.normalize('NFC').match(REGION_TAG)?.[1]; return !!r && !`${b.name} ${b.organizer ?? ''}`.normalize('NFC').includes(r); };
 /** 같은 대회인가(여러 사이트에 올라온 같은 공고) — ① 둘 다 contestKey가 있으면 그것으로 ② 아니면 같은 마감 + 주최가 정확히 한쪽만 비고(둘 다 비면 신춘문예처럼 이름만 닮은 별개 공고) + 괄호를 뗀 이름의 숫자열(회차·연도) 같고 3자리 이상 + 2글자 겹침(Dice) ≥0.6. 미니앱 단위121 판정을 세 문 한 벌로 올림. */
 export function sameContest(a: ContestLike, b: ContestLike): boolean {
   const ka = contestKey(a.name, a.organizer), kb = contestKey(b.name, b.organizer);
@@ -163,7 +166,7 @@ export function sameContest(a: ContestLike, b: ContestLike): boolean {
   const body = (n: string) => contestKey(n.replace(/^\s*\[[^\]]*\]\s*/, ''), 'xx')!;
   const sameDay = !!a.deadline && a.deadline === b.deadline;
   if (ka && kb) return ka === kb || (sameDay && (body(a.name) === body(b.name) || nestedName(a, b) || hostWords(a, b)));
-  if (!sameDay) return false;
+  if (!sameDay || otherRegion(a, b) || otherRegion(b, a)) return false;
   if (nestedName(a, b) || hostWords(a, b)) return true;
   if (!a.organizer === !b.organizer) return false;
   const x = squashName(a.name), y = squashName(b.name);
