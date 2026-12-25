@@ -21901,7 +21901,7 @@
    "url": "https://www.campuspick.com/activity/view?id=35673",
    "organizer": "문화체육관광부",
    "prize": null,
-   "eligibilityQuote": "원문에 없음(확인 범위: CampusPick 본문)",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -139421,7 +139421,7 @@
    "url": "https://www.campuspick.com/activity/view?id=36136",
    "organizer": "국민권익위원회",
    "prize": null,
-   "eligibilityQuote": "원문에 없음(확인 범위: CampusPick 본문)",
+   "eligibilityQuote": null,
    "tags": [
     "청년"
    ],
@@ -142735,7 +142735,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127391",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "도내 중소ㆍ벤처기업",
    "tags": [
     "창업자"
    ],
