@@ -163,20 +163,44 @@ class RunTest(unittest.TestCase):
         self.assertEqual(report["bizinfo"]["n"], 0)
         self.assertTrue(report["bizinfo"]["error"])
 
-    def test_bizinfo_retry_and_keep(self):
-        """SPEC §81 — 한 번 끊겨도 다시 묻고, 뒤쪽이 끝내 안 열리면 앞쪽은 남긴다. 첫 쪽부터 안 열리면 오류"""
-        tries, waits = [], []
+    @staticmethod
+    def biz_page(pg, last, due="예산 소진시까지"):
+        """한 쪽 두 건짜리 가짜 목록. 마지막 쪽 뒤는 빈 목록"""
+        if pg > last:
+            return "<tbody></tbody>"
+        return "".join(f'<tr><td><a href="x?pblancId=PBLN_{pg:03d}{i}" title="공고 {pg}-{i} 페이지 이동">공고</a></td><td>{due}</td></tr>' for i in (1, 2))
 
-        def flaky(url, *a, **k):
-            pg = int(re.search(r"cpage=(\d+)", url).group(1))
-            tries.append(pg)
-            if pg == 2 or tries.count(1) == 1:
-                raise TimeoutError("timed out")
-            return fx("bizinfo.html")
-        got = collect.ch_bizinfo(flaky, TODAY, wait=waits.append)
-        self.assertEqual(tries, [1, 1, 2, 2, 2])
+    def test_bizinfo_reads_to_the_end(self):
+        """SPEC §81 AC-81-6 — 열린 목록을 빈 쪽이 나올 때까지 읽는다(12/25: 앞 10쪽만 읽어 648건이 빠져 있었다)"""
+        got = collect.ch_bizinfo(lambda url, *a, **k: self.biz_page(int(re.search(r"cpage=(\d+)", url).group(1)), 71), TODAY, wait=lambda s: None)
+        self.assertEqual(len(got), 142)
+        self.assertEqual((collect.LISTED["bizinfo"]["whole"], len(collect.LISTED["bizinfo"]["ids"])), (True, 142))
+
+    def test_bizinfo_listed_keeps_unknown_due(self):
+        """마감을 몰라 안 싣는 글도 열린 목록 번호에는 든다 — 빠지면 일찍 닫힌 공고 찾기가 헛물음을 한다"""
+        collect.ch_bizinfo(lambda url, *a, **k: self.biz_page(int(re.search(r"cpage=(\d+)", url).group(1)), 2, "추후 공지"), TODAY, wait=lambda s: None)
+        self.assertEqual(collect.LISTED["bizinfo"], {"whole": True, "ids": ["PBLN_0011", "PBLN_0012", "PBLN_0021", "PBLN_0022"]})
+
+    def test_bizinfo_retry_and_keep(self):
+        """SPEC §81 AC-81-2 — 한 번 끊겨도 다시 묻고, 끝내 안 열린 쪽은 건너뛰어 뒤쪽을 이어 읽는다. 잇따라 두 쪽이 안 열리면 멈춘다. 첫 쪽부터 안 열리면 오류"""
+        def site(bad, last=6):
+            tries, waits = [], []
+
+            def fetch(url, *a, **k):
+                pg = int(re.search(r"cpage=(\d+)", url).group(1))
+                tries.append(pg)
+                if pg in bad or tries.count(1) == 1:
+                    raise TimeoutError("timed out")
+                return self.biz_page(pg, last)
+            return collect.ch_bizinfo(fetch, TODAY, wait=waits.append), tries, waits
+        got, tries, waits = site({3})
+        self.assertEqual(tries, [1, 1, 2, 3, 3, 3, 4, 5, 6, 7])
         self.assertEqual(waits, [10, 10, 30])
-        self.assertEqual(len(got), len(collect.parse_bizinfo(fx("bizinfo.html"))))
+        self.assertEqual(len(got), 10)
+        self.assertFalse(collect.LISTED["bizinfo"]["whole"])
+        got, tries, _ = site({3, 4})
+        self.assertEqual((len(got), tries[-1]), (4, 4))
+        self.assertFalse(collect.LISTED["bizinfo"]["whole"])
 
         def dead(url, *a, **k):
             raise TimeoutError("timed out")

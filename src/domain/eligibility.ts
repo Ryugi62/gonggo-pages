@@ -43,8 +43,10 @@ const BUSINESS_NEG_RE = /기업\s*(?:불가|제외|참여\s*불가)|Companies[^�
 const CONSENT = /(?:만\s*)?\d{1,2}\s*세\s*(?:미만|이하)(?:(?!\d\s*세)[^.\n]){0,30}?(?:법정\s*대리인|보호자|부모)/g;
 /** 「만 14세 미만은 참여 불가」는 아래 끝이다 */
 const TOO_YOUNG = /(?:만\s*)?(\d{1,2})\s*세\s*미만(?:\s*(?:인\s*)?(?:자|아동|어린이|참가자))?\s*(?:은|는)?\s*(?:참여|참가|지원|신청|응모|접수)?\s*(?:불가|할\s*수\s*없|제외)/g;
+/** 회사가 뽑을 사람의 나이(「만 60세 이상 근로자를 고용할 사업장」)는 신청하는 쪽의 조건이 아니다(SPEC §83) */
+const HIRE_AGE = /(?:만\s*)?\d{1,2}\s*세?\s*(?:이상\s*)?(?:[~∼\-–]\s*(?:만\s*)?\d{1,2}\s*세|세\s*(?:이상|이하|미만))(?=[^\n]{0,80}?(?:(?:채용|고용)(?!\s*(?:보험|된|되))|근로계약을\s*체결)[^\n]{0,40}?(?:사업장|사업체|기업))/g;
 function parseAge(text: string): { minAge: number | null; maxAge: number | null } {
-  const q = text.replace(CONSENT, ' ').replace(TOO_YOUNG, '$1세 이상');
+  const q = text.replace(HIRE_AGE, ' ').replace(CONSENT, ' ').replace(TOO_YOUNG, '$1세 이상');
   let m = q.match(/(?:만\s*)?(\d{1,2})\s*세?\s*(?:이상\s*)?[~∼\-–]\s*(?:만\s*)?(\d{1,2})\s*세/) ?? q.match(/만\s*(\d{1,2})\s*[~∼\-–]\s*(\d{1,2})(?!\d)/);
   if (m) return { minAge: Number(m[1]), maxAge: Number(m[2]) };
   let minAge: number | null = null;

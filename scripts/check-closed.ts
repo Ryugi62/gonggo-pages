@@ -1,5 +1,6 @@
 // SPEC §82 — 기업마당이 일찍 닫은 공고를 찾아 data/deadline-fix.jsonl에 적는다(수집 도구, 빌드·런타임 아님).
 // 열린 공고 목록을 끝까지 읽어(한 쪽 15건, 4초에 한 건) 거기 없는 우리 열린 공고만 상세를 열고, 「조기마감 사유」 칸이 있을 때만 닫는다. 목록에 없다는 것만으로는 닫지 않는다.
+// 수집기가 오늘 끝까지 읽어 둔 목록(.cache/bizinfo-open.json)이 있으면 그것을 쓰고 목록은 다시 묻지 않는다.
 // SAVED=폴더 면 받아 둔 상세(<slug>.html)를 모두 읽는다(사이트에 묻지 않음).
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,6 +8,7 @@ import { notInList } from '../src/application/deadlineFix.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { closedEarly, noticeIds } from '../src/domain/closedEarly.ts';
+import { savedOpenIds } from './open-list.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 import { siteGap } from './site-gap.ts';
 
@@ -28,9 +30,10 @@ async function read(url: string): Promise<string | null> {
 }
 
 const { listings } = readListings(LISTINGS_PATH);
-const listed = new Set<string>();
-let whole = !!saved;
-for (let pg = 1; !saved && pg <= 150 && Date.now() < until; pg++) {
+const OPEN = '.cache/bizinfo-open.json', had = existsSync(OPEN) ? savedOpenIds(readFileSync(OPEN, 'utf8'), today) : null;
+const listed = had ?? new Set<string>();
+let whole = !!saved || !!had;
+for (let pg = 1; !saved && !had && pg <= 150 && Date.now() < until; pg++) {
   const html = await read(LIST + pg);
   if (html === null) break;
   const ids = noticeIds(html);

@@ -5,6 +5,7 @@ import { ctaFor } from '@gonggokok/core';
 import { DRAFT_ON } from '../../src/application/draftFlow.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
+import { shownBodies } from '../../src/adapters/bodyStore.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { isOpen, quoteDeadlineTime } from '../../src/domain/freshness.ts';
 
@@ -12,6 +13,7 @@ import { isOpen, quoteDeadlineTime } from '../../src/domain/freshness.ts';
 const file = siteData() as { generatedAt: string; listings: any[] };
 const T = buildDay(); // SPEC §34: 열림 판정 기준일 = 빌드 날
 const by = new Map(file.listings.map((l) => [l.slug, l]));
+const bodies = shownBodies();
 const html = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');
 // U5: 첫 화면 판정 아래 「원문 한 줄 근거」(fit-quote, ≤46자 발췌)는 본문 반복 검사에서 뺀다 — 아래 「누가 낼 수 있나요?」 인용 전문은 FAQ·SEO 때문에 그대로 둔다(발췌 ≤46자 + 전문)
 const body = (h: string) => h.slice(h.indexOf('<body')).replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<p class="fit-quote"[^>]*>[\s\S]*?<\/p>/g, '');
@@ -106,7 +108,8 @@ describe('막힘 ② 상세 정리 — 중복 제거·회색 상자·행', () =>
       const l = by.get(s);
       if (l.eligibilityQuote && l.eligibilityQuote.length >= 20) {
         const q = l.eligibilityQuote.replace(/…$/, '').slice(0, 80); // 40자면 앞이 같은 다른 문장(「open to enrolled undergraduate … of Economics」)까지 센다
-        expect(b.split(q).length - 1, s).toBeLessThanOrEqual(1); // 본문에 자격 원문은 한 번
+        const inSentence = (bodies.get(l.url)?.lines ?? []).filter((x) => x.includes(q) && x.replace(q, '').trim().length >= 10).length; // 「… 재직자 대상으로 무료교육 참여자를 모집합니다」처럼 소개 문장 속에 든 것은 되풀이가 아니다(12/25)
+        expect(b.split(q).length - 1, s).toBeLessThanOrEqual(1 + inSentence); // 본문에 자격 원문은 한 번
       }
     }
   });

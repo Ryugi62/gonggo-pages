@@ -27,7 +27,8 @@ ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ROLLING = re.compile(r"상시|소진|수시")
 CK_BASE = "https://www.contestkorea.com/sub/"
 TC_BASE = "https://www.thinkcontest.com/thinkgood/user/"
-MAX_PAGES = {"wevity": 12, "linkareer": 12, "bizinfo": 10, "k-startup": 12, "all-con": 15, "thinkcontest": 40, "contestkorea": 15, "unstop": 7}
+MAX_PAGES = {"wevity": 12, "linkareer": 12, "bizinfo": 150, "k-startup": 12, "all-con": 15, "thinkcontest": 40, "contestkorea": 15, "unstop": 7}
+LISTED = {}  # 채널 → {"whole": 끝까지 읽었나, "ids": 열린 목록의 글 번호 전부}. 마감을 몰라 안 싣는 글도 든다(SPEC §82가 다시 안 묻게)
 
 
 def cand(channel, name, url, due=None, kind="공모", host=None, eligibility=None):
@@ -246,9 +247,7 @@ def ch_linkareer(fetch, today):
 
 
 def ch_bizinfo(fetch, today, wait=time.sleep):
-    """한 쪽이 안 열리면 쉬었다 두 번 더 묻고, 그래도 안 열리면 받은 데까지 쓴다(SPEC §81 — 한 쪽 때문에 0건이 되지 않게). 첫 쪽부터 안 열리면 오류."""
-    lost = []
-
+    """열린 목록을 빈 쪽이 나올 때까지 읽는다(SPEC §81). 한 쪽이 안 열리면 쉬었다 두 번 더 묻고, 그래도 안 열리면 건너뛴다. 잇따라 두 쪽이 안 열리면 받은 데까지 쓴다. 첫 쪽부터 안 열리면 오류."""
     def page(pg):
         for rest in (10, 30, None):
             try:
@@ -257,13 +256,25 @@ def ch_bizinfo(fetch, today, wait=time.sleep):
                 if rest is None:
                     if pg == 1:
                         raise
-                    lost.append(pg)
-                    return ""
+                    return None
                 wait(rest)
-    got = _paged(page, parse_bizinfo, MAX_PAGES["bizinfo"])
-    if lost:
-        print(f"기업마당 {lost[0]}쪽부터 못 받음 — 앞쪽 {len(got)}건만", file=sys.stderr)
-    return got
+    got, lost, ended = {}, [], False
+    for pg in range(1, MAX_PAGES["bizinfo"] + 1):
+        raw = page(pg)
+        if raw is None:
+            lost.append(pg)
+            if pg - 1 in lost:
+                break
+            continue
+        new = {c["url"]: c for c in parse_bizinfo(raw) if c["url"] not in got}
+        if not new:
+            ended = True
+            break
+        got.update(new)
+    LISTED["bizinfo"] = {"whole": ended and not lost, "ids": [u.rsplit("=", 1)[1] for u in got]}
+    if lost or not ended:
+        print(f"::warning::기업마당 목록을 끝까지 못 읽음(못 받은 쪽 {lost}) — 받은 {len(got)}건만", file=sys.stderr)
+    return list(got.values())
 
 
 def ch_kstartup(fetch, today):
@@ -341,6 +352,9 @@ def write_outputs(rows, report, out_path):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "collect-report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
+    if "bizinfo" in LISTED:  # 뒤 단계 check-closed.ts가 같은 목록을 또 묻지 않게(SPEC §82)
+        with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "bizinfo-open.json"), "w", encoding="utf-8") as f:
+            json.dump({"date": dt.datetime.now(KST).date().isoformat(), **LISTED["bizinfo"]}, f)
 
 
 # ---------------------------------------------------------------- I/O(얇게)

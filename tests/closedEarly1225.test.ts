@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { applyDeadlineFix, notInList, type DeadlineFix } from '../src/application/deadlineFix.ts';
 import { mergeListings } from '../src/application/mergeListings.ts';
 import { closedEarly, noticeIds } from '../src/domain/closedEarly.ts';
+import { savedOpenIds } from '../scripts/open-list.ts';
 import { isClosed, isOpen } from '../src/domain/freshness.ts';
 import { searchDescription } from '../src/domain/searchLanding.ts';
 import { isGoogleIndexableListing } from '../src/domain/googleIndex.ts';
@@ -44,6 +45,12 @@ describe('§82 원문이 일찍 닫힌 공고', () => {
     const fixes = new Map([[U, fix(null)]]), prev = applyDeadlineFix([mk({})], fixes);
     const again = (fresh: PublicListing[]) => mergeListings(applyDeadlineFix(prev, fixes), applyDeadlineFix(fresh, fixes), [], { keepPrev: true })[0]!;
     for (const x of [again([]), again([mk({})]), again([mk({ deadline: '2027-03-01', rolling: false })])]) expect(isOpen(x, today)).toBe(false);
+  });
+  it('AC-82-4 수집기가 오늘 끝까지 읽은 목록만 이어 쓴다', () => {
+    const f = (o: object) => savedOpenIds(JSON.stringify({ date: today, whole: true, ids: ['PBLN_1'], ...o }), today);
+    expect([...f({})!]).toEqual(['PBLN_1']);
+    for (const o of [{ whole: false }, { date: '2026-12-24' }, { ids: [] }]) expect(f(o)).toBeNull();
+    expect(savedOpenIds('{', today)).toBeNull();
   });
   it('실린 자료: 닫혔다고 확인한 공고는 하나도 열려 있지 않다', () => {
     const shut = [...readDeadlineFixes('data/deadline-fix.jsonl').values()].filter((f) => f.closed);
