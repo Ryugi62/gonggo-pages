@@ -47,15 +47,18 @@ const regionOf = (n: string) => n.normalize('NFC').match(/^\s*\[(서울|부산|�
 const otherRegion = (a: string, b: string) => { const x = regionOf(a), y = regionOf(b); return !!x && !!y && x !== y; };
 const DAY = 86_400_000, NEAR_DAYS = 3;
 const gapDays = (a: string, b: string) => Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / DAY;
-function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>): PublicListing[] {
+/** verified = 원문 주소 → 원문에서 확인한 마감. 그 날 그대로인 쪽은 안 옮기고, 묶음의 다른 쪽이 그날로 온다(12/25 NRO 오디션: 확인한 1/26이 사본의 1/25로 덮임) */
+function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>, verified: ReadonlyMap<string, string | null> = new Map()): PublicListing[] {
+  const sure = (l: PublicListing) => !!l.deadline && verified.get(l.url) === l.deadline;
   const groups = new Map<string, PublicListing[]>();
   for (const l of out) { const k = bodyKey(l.name); if ((k.match(/[가-힣]/g) ?? []).length >= 6 && l.deadline) groups.set(k, [...(groups.get(k) ?? []), l]); }
   const fix = new Map<string, Pick<PublicListing, 'deadline' | 'deadlineTime'>>();
   for (const g of groups.values()) {
     if (g.length < 2) continue;
     for (const l of g) {
-      const pick = g.filter((o) => o !== l && !otherRegion(o.name, l.name) && (stale.has(o.slug) || stale.has(l.slug)) && o.deadline! < l.deadline! && gapDays(o.deadline!, l.deadline!) <= NEAR_DAYS)
-        .sort((x, y) => x.deadline!.localeCompare(y.deadline!))[0];
+      if (sure(l)) continue;
+      const pick = g.filter((o) => o !== l && !otherRegion(o.name, l.name) && (stale.has(o.slug) || stale.has(l.slug) || sure(o)) && (sure(o) ? o.deadline !== l.deadline : o.deadline! < l.deadline!) && gapDays(o.deadline!, l.deadline!) <= NEAR_DAYS)
+        .sort((x, y) => Number(sure(y)) - Number(sure(x)) || x.deadline!.localeCompare(y.deadline!))[0];
       if (pick) fix.set(l.slug, { deadline: pick.deadline, deadlineTime: pick.deadlineTime });
     }
   }
@@ -64,7 +67,7 @@ function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>): Pub
 
 /** takedown = SPEC §56 게시 종료 목록(data/takedown.json) — 옛·새 목록 어디에 있어도 뺀다. */
 /** opts.keepPrev = 같은 slug·주소의 옛 공고는 옛 값 그대로(매일 수집의 얇은 행이 다듬은 값을 덮지 않게, SPEC §60 AC-60-2) */
-export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = [], opts: { keepPrev?: boolean } = {}): PublicListing[] {
+export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = [], opts: { keepPrev?: boolean; verified?: ReadonlyMap<string, string | null> } = {}): PublicListing[] {
   if (takedown.length) { prev = prev.filter((l) => !isTakenDown(l, takedown)); fresh = fresh.filter((l) => !isTakenDown(l, takedown)); }
   const freshBySlug = new Map(fresh.map((l) => [l.slug, l]));
   const freshByUrl = new Map(fresh.map((l) => [urlKey(l.url), l]));
@@ -79,7 +82,7 @@ export function mergeListings(prev: PublicListing[], fresh: PublicListing[], tak
   }
   for (const f of fresh) if (!used.has(f.slug)) out.push(f);
   const seen = new Set<string>();
-  const uniq = alignStaleCopies(out, stale).filter((l) => (seen.has(l.slug) ? false : (seen.add(l.slug), true)));
+  const uniq = alignStaleCopies(out, stale, opts.verified).filter((l) => (seen.has(l.slug) ? false : (seen.add(l.slug), true)));
   const titled = uniq.flatMap((l) => { const t = scrubTitle(l.name); // 옛 목록: 중복 표시 공고는 URL·앱 번들 slug 보존(9617fee)을 위해 메모만 걷고 남긴다. 요청에 의한 비공개만 뺀다.
     return t.reason === 'hidden' ? [] : [t.name === l.name ? l : { ...l, name: t.name }]; });
   const merged = titled.map(scrubListing).map(reconcileDeadlineTime).sort(order);

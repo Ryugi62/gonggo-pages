@@ -16,7 +16,7 @@ import { findForbidden } from '../src/domain/privacy.ts';
 import { extendKitFromOriginals, readOriginal } from './criteria-originals.ts';
 import { koreanCriteria, structuredRules } from './criteria-section.ts';
 import { pageText } from './export-kit-lib.ts';
-import { verifyAll, mergeVerifiedIntoKit, extractViaChain, EXTRACT_PROMPTS, type Candidate, type VerifiedFile } from './criteria-verify-lib.ts';
+import { verifyAll, markPending, mergeVerifiedIntoKit, extractViaChain, EXTRACT_PROMPTS, type Candidate, type VerifiedFile } from './criteria-verify-lib.ts';
 
 const OUT = 'data/criteria-verified.json';
 const MAX_CHARS = 150_000;
@@ -63,6 +63,13 @@ for (const base of pool0) {
 // 대조 대기 후보 = 규칙이 항목을 읽은 공고 전부 — 결과 파일에 없으면 kit에 「공식 아님」으로(확인 없이 공식이 되는 길 0)
 const pending = cands.map((c) => c.slug);
 
+// 자료를 뽑은 뒤 — 새로 들어온 평가 문장을 확인 전까지 공식으로 내지 않는다(호출 없음, 이미 확인한 것은 그대로)
+if (process.argv.includes('--pending')) {
+  const next = markPending(kitFile, pending, urlOf);
+  writeFileSync('data/kit.json', JSON.stringify(next) + '\n');
+  console.log(`평가항목 확인을 기다리는 공고 ${pending.filter((s) => !kitFile[s]?.criteriaVerified).length}건은 공식 아님으로 둠`);
+  process.exit(0);
+}
 if (process.argv.includes('--apply-only')) {
   const done = readJson<VerifiedFile>(OUT, {});
   const merged = mergeVerifiedIntoKit(kitFile, done, urlOf, pending);

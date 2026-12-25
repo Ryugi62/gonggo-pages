@@ -10,6 +10,8 @@ const CLASS_WORD = /대상\s*제한\s*없음|제한\s*없음\s*\(누구나\)|제
 /** 모음 사이트의 분류칸 — 원문의 문장이 아니다(「대상 제한 없음」「대학생, 일반인」「Eligibility: Undergraduate, Law」) */
 export const isClassCell = (q: string): boolean => /^Eligibility:/i.test(q) || !q.replace(CLASS_WORD, '').replace(/[^\p{L}\p{N}]/gu, '');
 
+/** 자격 줄이 사람(또는 낼 수 있는 곳)을 말하는가 — 「3개 분야 중 택1, 포스팅, 카드뉴스」처럼 활동 고르기뿐인 자격 칸은 분류칸을 대신하지 않는다(12/25 툴디 서포터즈) */
+const PERSON = /대학|학생|재학|휴학|졸업|누구|\d\s*(?:세|살)|\d0\s*대|2030|MZ|기업|업자|업체|업소|업종|기관|법인|주민|시민|국민|도민|군민|구민|거주|소재|작가|배우|가수|교사|선생|의사|간호사|환자|가족|회원|이용자|운영자|크리에이터|인플루언서|장애|청년|청소년|아동|어린이|유아|유치부|초등|중등|고등|성인|연령|나이|성별|학력|전공|국적|경력|자격증|무관|제한|없음|개인|단체|사람|(?:하신|하는|있는|있으신|없는|한|된|싶은|많은|가능한)\s*(?:분|자)|[A-Za-z]{4,}\s+[A-Za-z]{2,}/;
 /** 사람을 가리는 말 — 지우는 말 속에 섞여 있으면 지우지 않는다 */
 const NARROW = /교사|교원|선생|재학|재직|거주|소재|\d\s*세|학년|시민|도민|군민|구민|주민|회원|고객|작가|문인|등단|미등단|신인|보유|소지|경험|경력|전공자|종사|임직원|가족|부모|환자|장애|여성|남성|청년|노인|어르신|시니어|외국인|유학생|농업|어업|상인|기업|사업자|단체\s*소속|이용자|구독자|팔로|졸업/;
 const strip = (re: RegExp) => (s: string) => s.replace(re, (m) => (NARROW.test(m) ? m : ' '));
@@ -101,7 +103,7 @@ export function confirmElig(l: Src, said: readonly string[], narrow: string | nu
   const hint = stripped && !land ? hintsOf(l, said.join('\n') || quote || '', narrow, korean || !text) : [];
   const has = (t: EligibilityTag, sure: boolean) => (sure || hint.includes(t) ? [t] : []);
   const tags = [...has('대학생', college), ...keep, ...has('누구나', anyone)] as EligibilityTag[];
-  const q = said.length && (cell || (stripped && !own)) ? joinQuote(said) : quote;
+  const q = said.length && (cell ? PERSON.test(said.join('\n')) : stripped && !own) ? joinQuote(said) : quote;
   const c: Constraints = { ...base, open: anyone, studentOnly: college && !anyone && !new RegExp(ALSO.source).test(text) };
   return { eligibilityQuote: q, tags, constraints: { ...c, ...(stripped || land ? { unsure: true } : {}), ...(land ? { abroad: landPhrase(land, [...lines, found!.said]) } : {}) } };
 }
@@ -110,12 +112,14 @@ export const withoutCell = <T extends Src>(l: T): T => (l.constraints.unsure && 
 /** 앱 상세에 내보낼 대상 — 앱은 인용이 없으면 태그를 자격으로 적으므로, 확인 못 한 「누구나」「대학생」은 싣지 않는다 */
 export const sureTags = <T extends string>(l: { tags: readonly T[]; constraints: { unsure?: boolean } }): T[] => l.tags.filter((t) => !l.constraints.unsure || !/^(?:누구나|대학생|신입생)$/.test(t));
 /** 확인은 못 했지만 거르기에는 남길 대상 — 원문(없으면 분류칸)이 그 사람을 받는다고 말하고, 가리는 말과 어긋나지 않을 때. 화면에는 적지 않는다(audienceOf) */
+/** 학교 안에서만 안 가리는 칸(「전공 제한 없음」)은 누구나가 아니다(12/25 슈만 챌린지: 학부생 및 석사과정생) */
+const ONE_CELL = /(?:전공|학년|학과|학점)[^.\n]{0,10}?제한\s*없음/g;
 function hintsOf(l: Src, e: string, narrow: string | null, korean: boolean): EligibilityTag[] {
   const out: EligibilityTag[] = [];
   const no = /(?:대학생|대학교)[^.\n]{0,12}(?:없음|불가|제외)/;
   const upper = /\bages?\s*\d+\s*(?:to|-|–)\s*1\d\b|\bclass(?:es)?\s+(?:\d|[IVX]+\b)|high[- ]school(?:ers| students)? only/i;
   if (korean ? new RegExp(COLLEGE.source).test(e) && !no.test(e) : !upper.test(e) && /\b(?:college|universit(?:y|ies)|under-?graduates?|post-?graduates?|UG|PG)\b/i.test(e)) out.push('대학생');
-  if (korean && !narrow && (OPEN_WORD.test(e) || /제한\s*없음|일반인/.test(e)) && !GROUP_ANYONE.test(e) && !NAME_NARROW.test(l.name) && !/거주자?만|직장인\s*만|재학|\d\s*(?:세)?\s*[~∼–-]\s*\d{1,2}\s*세|이하|미만/.test(e)) out.push('누구나');
+  if (korean && !narrow && (OPEN_WORD.test(e) || /제한\s*없음|일반인/.test(e.replace(ONE_CELL, ' '))) && !GROUP_ANYONE.test(e) && !NAME_NARROW.test(l.name) && !/거주자?만|직장인\s*만|재학|\d\s*(?:세)?\s*[~∼–-]\s*\d{1,2}\s*세|이하|미만/.test(e)) out.push('누구나');
   return out;
 }
 /** 화면의 자격 인용 — 280자까지 줄 단위로 */

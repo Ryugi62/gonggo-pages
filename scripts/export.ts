@@ -22,6 +22,7 @@ const today = process.env.TODAY ?? todayKst();
 const rows = readSourceRows(source);
 const fill = readFill('data/fill.jsonl');
 const { listings: fresh, stats } = exportPublicListings(rows, today, fill);
+// SPEC §80 — 이미 실린 쪽은 어느 길로 뽑든 옛 값 그대로(원문에서 확인한 고침만 들어온다). 12/25: 맥에서 뽑으면 1,215쪽이 장부의 날것으로 덮였다.
 // SPEC §31 병합 — 이미 공개한 /g/ URL(옛 목록)은 하나도 없애지 않고(9617fee), 지금 열린 공고를 더한다. MERGE=0이면 옛 방식(덮어쓰기).
 const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listings;
 // SPEC §47 AC-220 — 분류·제목 마감 정합은 데이터 파일에 쓰기 전 한 곳에서(화면·피드·시험이 같은 값을 본다)
@@ -30,7 +31,7 @@ const prev = process.env.MERGE === '0' ? [] : readListings(LISTINGS_PATH).listin
 const fixes = readDeadlineFixes('data/deadline-fix.jsonl');
 const TAKEDOWN = 'data/takedown.json';
 const takedown = existsSync(TAKEDOWN) ? JSON.parse(readFileSync(TAKEDOWN, 'utf8')) : [];
-const all = dropFilledTime(mergeListings(applyDeadlineFix(applyFill(dropForeignTitle(prev), fill), fixes), applyDeadlineFix(applyFill(dropForeignTitle(fresh), fill), fixes), takedown, { keepPrev: process.env.KEEP_PREV === '1' }).map(refineListing), fixes);
+const all = dropFilledTime(mergeListings(applyDeadlineFix(applyFill(dropForeignTitle(prev), fill), fixes), applyDeadlineFix(applyFill(dropForeignTitle(fresh), fill), fixes), takedown, { keepPrev: true, verified: new Map([...fixes].map(([u, f]) => [u, f.deadline])) }).map(refineListing), fixes);
 // SPEC §69 — 같은 공고는 한 쪽. 매일 회차(KEEP_PREV)는 새 사본만 버리고, 이미 나간 쪽을 합치는 것은 맥에서만
 const listings = mergeAndRemember(all, new Set(prev.map((l) => l.slug)), process.env.KEEP_PREV !== '1');
 // SPEC §38 — 전 정리 기준일의 날짜 주소(/digest/ 등)를 잃지 않게 기억한다(MERGE=0이어도)

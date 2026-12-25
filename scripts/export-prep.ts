@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { readSourceRows } from '../src/adapters/jsonlSourceReader.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
-import { buildPrepSources } from '../src/application/prepSources.ts';
+import { buildPrepSources, keepPrep } from '../src/application/prepSources.ts';
 import { findForbidden } from '../src/domain/privacy.ts';
 import { readMoved } from '../src/adapters/movedFile.ts';
 import { foldMoved, withMoved } from '../src/application/mergeSame.ts';
@@ -13,12 +13,10 @@ import { LISTINGS_PATH } from '../src/infrastructure/config.ts';
 const source = process.env.OPPS_PATH ?? join(homedir(), 'jarvis/_system/data/opportunities.jsonl');
 const moved = readMoved();
 const rows = readSourceRows(source), listings = readListings(LISTINGS_PATH).listings, made = buildPrepSources(rows, withMoved(listings, moved));
-// 원천에 없는 공고(재단 자료에서 손으로 넣은 것)의 준비 자료는 앞 것을 남긴다 — 안 그러면 다음 내보내기가 지운다(12/24 생계지원금 제출 서류)
-const inSource = new Set(rows.map((r) => r.url)), old = existsSync('data/prep.json') ? JSON.parse(readFileSync('data/prep.json', 'utf8')) as typeof made : {};
-for (const l of listings) if (!made[l.slug] && !inSource.has(l.url) && old[l.slug]) made[l.slug] = old[l.slug]!;
-// 원천이 제출물을 못 읽은 공고도 원문에서 채워 둔 제출물을 남긴다 — 장학금은 이 칸으로 초안을 만들지 정한다(§77)
-for (const l of listings) { const kept = old[l.slug]?.deliverable; if (kept && !made[l.slug]?.deliverable) made[l.slug] = { judging: made[l.slug]?.judging ?? null, deliverable: kept }; }
-const prep = foldMoved(made, moved);
+// SPEC §80 — 손으로 채우거나 고친 칸(재단 자료, 장학 제출물)을 장부가 덮지 않는다. 장부 값으로 다시 읽을 공고는 REDO=주소,주소
+const old = existsSync('data/prep.json') ? JSON.parse(readFileSync('data/prep.json', 'utf8')) as typeof made : {}, here = new Set(listings.map((l) => l.slug));
+const redo = new Set((process.env.REDO ?? '').split(',').filter(Boolean));
+const prep = keepPrep(Object.fromEntries(Object.entries(old).filter(([s]) => here.has(s))), foldMoved(made, moved), redo);
 const text = JSON.stringify(prep);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }

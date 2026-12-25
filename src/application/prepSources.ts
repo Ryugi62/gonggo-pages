@@ -36,3 +36,10 @@ export function buildPrepSources(rows: SourceRow[], listings: PublicListing[]): 
   }
   return out;
 }
+
+/** SPEC §80 — 이미 채워진 칸은 두고 빈 칸과 새 공고만 장부에서 채운다. redo = 장부 값으로 다시 읽을 공고(원문이 바뀐 것을 사람이 이름으로 적는다) */
+export function keepPrep(old: Record<string, PrepSource>, made: Record<string, PrepSource>, redo: ReadonlySet<string> = new Set()): Record<string, PrepSource> {
+  const out = { ...made };
+  for (const [slug, o] of Object.entries(old)) if (!redo.has(slug)) out[slug] = { judging: o.judging ?? made[slug]?.judging ?? null, deliverable: o.deliverable ?? made[slug]?.deliverable ?? null };
+  return out;
+}

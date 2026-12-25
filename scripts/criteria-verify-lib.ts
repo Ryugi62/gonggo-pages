@@ -112,6 +112,13 @@ export async function verifyAll(cands: Candidate[], prev: VerifiedFile, extract:
 }
 
 /** kit.json({slug: 칸})에 교차 확인 값을 합친다 — 칸이 없는 공고는 인용 없는 칸을 만들고, 이번 결과에 없는 옛 값은 걷는다 */
+/** SPEC §80 — 확인을 기다리는 공고에만 「공식 아님」을 더한다. 이미 확인 값이 있는 공고는 그대로(사람이 확인한 것을 지우지 않게) */
+export function markPending(kit: Record<string, KitQuotes>, slugs: readonly string[], urlOf: Record<string, string>): Record<string, KitQuotes> {
+  const out = { ...kit };
+  for (const s of slugs) if (!out[s]?.criteriaVerified) out[s] = { ...(out[s] ?? { criteriaQuote: null, purposeQuote: null, judgesQuote: null, source: urlOf[s] ?? '' }), criteriaVerified: NO };
+  return out;
+}
+
 export function mergeVerifiedIntoKit(kit: Record<string, KitQuotes>, verified: VerifiedFile, urlOf: Record<string, string>, pending: string[] = []): Record<string, KitQuotes> {
   const out: Record<string, KitQuotes> = {};
   for (const [slug, k] of Object.entries(kit)) {

@@ -21,7 +21,7 @@ function clip(s: string, max: number): string {
 }
 
 /** 안쪽 「가 닫히지 않은 채 끝난 인용 = 원문이 가운데서 잘린 글. 길이로 줄인 것(…)은 제외. 「자세한 지원대상 공고문 참조」뿐인 글도 답이 아니다 */
-export const noAnswerQuote = (q: string): boolean => /^※?\s*(?:자세한|상세|세부|사업별|지원\s*대상)[^※]{0,40}공고문\s*참조$/.test(q) || !/…$/.test(q) && q.lastIndexOf('「') > q.lastIndexOf('」');
+export const noAnswerQuote = (q: string): boolean => /^원문에\s*없음(?:\s*[(（].*)?$|^[^\p{L}\p{N}]*(?:신청|지원|모집|참가)\s*(?:대상|자격)$|\.(?:pdf|hwpx?|docx?|zip)\s*(?:바로보기|다운로드)?$/iu.test(q) || /^※?\s*(?:자세한|상세|세부|사업별|지원\s*대상)[^※]{0,40}공고문\s*참조$/.test(q) || !/…$/.test(q) && q.lastIndexOf('「') > q.lastIndexOf('」');
 /** ☞ 하나로 두 칸이 붙은 글 — 앞이 인사말(「…바랍니다.」)이면 「소개 ☞ 자격」이라 뒤, 아니면 「자격 ☞ 지원 내용」이라 앞만 자격이다 */
 export const eligSide = (q: string): string => {
   const i = q.indexOf('☞');

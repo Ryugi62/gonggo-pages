@@ -23215,9 +23215,7 @@
    "organizer": "서울금연지원센터",
    "prize": "총상금 200만원",
    "eligibilityQuote": "공모대상 만 19세 이상 성인 - 개인 또는 팀 단위 참여 - 전공 및 직업 제한 없음",
-   "tags": [
-    "누구나"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": 19,
     "maxAge": null,
@@ -41445,7 +41443,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127931",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "4. 경기도 해외규격인증 가점 대상.pdf 바로보기",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -41587,7 +41585,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127953",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "2.-해외-규격-인증-지원대상.pdf 바로보기",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -101111,8 +101109,7 @@
    "prize": null,
    "eligibilityQuote": "학부생 및 석사과정생 3인 1팀으로 참가 전공 제한 없음",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -104319,7 +104316,7 @@
    "url": "https://cpuai.org/",
    "organizer": "CPU AI 설교연구소 x 미주복음방송(KGBC)",
    "prize": null,
-   "eligibilityQuote": "원문에 없음",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -111989,7 +111986,7 @@
    "url": "https://dorahacks.io/hackathon/algobharat-regional-hack",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "원문에 없음",
+   "eligibilityQuote": null,
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -121416,7 +121413,7 @@
    "url": "https://www.all-con.co.kr/view/contest/546487",
    "organizer": "tooldi/타라티피에",
    "prize": null,
-   "eligibilityQuote": "3개의 분야 중 택1 하여 지원! (*동시 활동 불가) 포스팅 (네이버 블로그) 카드뉴스 (인스타그램) 쇼츠 영상 (인스타그램 or 유튜브 or 틱톡)",
+   "eligibilityQuote": "대학생, 대학원생, 일반인",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -141377,7 +141374,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177493",
    "organizer": "충북과학기술혁신원",
    "prize": null,
-   "eligibilityQuote": "❍ 신청대상",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -142738,7 +142735,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127391",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "[붙임]해외규격인증대상.pdf 바로보기",
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],

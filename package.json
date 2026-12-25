@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "공고콕 — 공고 자격·마감·상금 정리 정적 사이트",
   "scripts": {
-    "export": "node scripts/export.ts && node scripts/export-prep.ts",
+    "export": "node scripts/export.ts && node scripts/body-elig.ts && node scripts/export-prep.ts && node scripts/verify-criteria.ts --pending && node scripts/export-draft-input.ts",
     "build": "rm -rf dist && astro build && node scripts/og-images.ts && node scripts/page-dates.ts && node scripts/postbuild.ts && node scripts/app-data.ts && (DRAFT_OUT=dist/app-data node scripts/export-draft-input.ts || (echo '::warning::팀·초안 목록을 새로 못 만들어 앞 목록을 실어요' && cp deploy/api/data/draft-input.json deploy/api/data/team-catalog.json dist/app-data/))",
     "dev": "astro dev --host 127.0.0.1",
     "preview": "astro preview --host 127.0.0.1",
