@@ -146276,6 +146276,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-cips-d597e25e",
+   "name": "2027년 중국 광저우 국제 반려동물 및 수족관용품 전시회 (CIPS) 수출컨소시엄 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128481",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "한국 반려동물 산업 종사기업 및 제조, 수출기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-75a36570",
    "name": "2027년 중소기업 정책자금 융자계획 공고",
    "category": "지원사업",
