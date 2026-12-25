@@ -1109,4 +1109,6 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-81-1: 회차는 수집 앞에서 `collector/bizinfo-road.sh`로 기업마당 연결만 서울 서버를 거치게 한다. 서버에서 명령을 돌리지 않고, 서버 쪽 열쇠도 `permitopen="www.bizinfo.go.kr:443"` 한 곳만 지나가게 한다. 세 번 해도 안 열리면 원래대로 바로 열고 경고를 남긴다.
 - AC-81-2: 목록 한 쪽이 안 열리면 10초, 30초 쉬고 다시 묻는다. 뒤쪽이 끝내 안 열리면 앞쪽 공고는 남긴다. 첫 쪽부터 안 열리면 전처럼 오류로 센다.
 - AC-81-3: 기업마당에는 목록이든 상세든 4초에 한 건만 묻는다(`scripts/site-gap.ts`). 다른 사이트는 그대로다.
+- AC-81-4: 신청 기간이 「모집 완료시까지」인 기업마당 공고는 상시로 싣는다. 「추후 공지」「차수별 상이」「세부사업별 상이」는 마감을 몰라 전처럼 안 싣는다.
+- AC-81-5: 같은 날 회차를 다시 돌려도 앞 회차가 찾은 오늘 새 공고(`status.json.newSlugs`)를 이어받는다(`scripts/keep-new-slugs.ts`).
 **되돌리는 법**: daily.yml에서 「기업마당 길」 단계 삭제 · 서버 authorized_keys의 gonggo-ci 줄에서 port-forwarding, permitopen, permitlisten 삭제.

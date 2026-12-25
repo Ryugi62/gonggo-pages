@@ -48,6 +48,9 @@ describe('AC-60-5 daily.yml', () => {
     expect(road).not.toMatch(/curl[^\n]* (-k|--insecure)/);
     expect(road.trimEnd().endsWith('exit 0')).toBe(true);
   });
+  it('같은 날 다시 돌아도 앞 회차의 새 공고를 이어 센다(12/25: 79개가 0개로)', () => {
+    expect(wf).toContain('node scripts/keep-new-slugs.ts && KEEP_PREV=1');
+  });
   it('기업마당에는 4초에 한 건(1초 1건이면 70건쯤에서 끊긴다)', () => {
     expect(siteGap('https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_1')).toBe(4000);
     expect(siteGap('https://www.wevity.com/?ix=1')).toBe(1100);

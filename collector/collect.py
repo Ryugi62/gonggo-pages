@@ -95,7 +95,7 @@ def parse_bizinfo(page: str):
         if not m:
             continue
         rg = re.search(r"(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})", tr)
-        due = rg.group(2) if rg else ("상시" if ROLLING.search(_txt(tr)) else None)
+        due = rg.group(2) if rg else ("상시" if ROLLING.search(_txt(tr)) or "모집 완료시까지" in _txt(tr) else None)  # 「추후 공지」「차수별 상이」는 언제 내는지 몰라 뺀다
         out.setdefault(m.group(1), cand("bizinfo", _txt(m.group(2)), f"https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId={m.group(1)}", due=due, kind="지원사업"))
     return list(out.values())
 

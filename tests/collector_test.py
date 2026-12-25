@@ -59,6 +59,11 @@ class ParseTest(unittest.TestCase):
         self.assertGreaterEqual(len(c), 5)
         self.assertTrue(all("pblancId=PBLN_" in x["url"] for x in c))
 
+    def test_bizinfo_until_filled(self):
+        """SPEC §81 AC-81-4 — 날짜 대신 「모집 완료시까지」면 상시, 「추후 공지」면 마감 모름"""
+        tr = '<tr><td><a href="/x?pblancId=PBLN_1" title="가 모집 공고 페이지 이동">가</a></td><td>%s</td></tr>'
+        self.assertEqual([collect.parse_bizinfo(tr % t)[0]["due"] for t in ("모집 완료시까지", "예산 소진시까지", "추후 공지", "차수별 상이")], ["상시", "상시", None, None])
+
     def test_kstartup(self):
         c = collect.parse_kstartup(fx("kstartup.html"))
         self.assertGreaterEqual(len(c), 5)
