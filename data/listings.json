@@ -98735,6 +98735,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "82-on-stage-the-road-to-82-startup-week-2027-f0ac882f",
+   "name": "[글로벌진출] 82 On Stage: The Road to 82 Startup Week 2027 참가기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179995",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-bdd5b429",
    "name": "[대구] 2027년 마을기업 모집 공고",
    "category": "지원사업",
@@ -99085,6 +99113,34 @@
     "studentOnly": false,
     "region": null,
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-1-kicxup-1e702180",
+   "name": "2027년 1월 KICXUP 서울 입주기업 모집공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179977",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -100657,6 +100713,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ces-2027-aa49551b",
+   "name": "CES 2027 실전 웨비나 | 부스 미팅을 다음 미팅으로",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179994",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "clone-hackathon-6b8cf2d0",
    "name": "Clone Hackathon",
    "category": "해커톤",
@@ -101320,6 +101400,34 @@
     "studentOnly": false,
     "region": null,
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "kea-2026-iot-91a27f81",
+   "name": "[KEA] 2026년도 IoT가전 개발지원 및 데이터 분석 수요기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179984",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -104707,6 +104815,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "ai-1-sparkclaw-2-b48d3d5d",
+   "name": "[스파크랩] 에이전틱 AI 시대, 1인·소규모 팀 창업가를 위한 프로그램 SparkClaw 2기 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180016",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-ai-1-12-31-5106296d",
    "name": "[아이펠] 2027 취업 준비! 🤩 AI 스펙 1분 테스트 및 커피 이벤트☕(~12/31)",
    "category": "대외활동",
@@ -104781,6 +104913,34 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-92c2bd56",
+   "name": "[와이앤아처] 대기업·공공기관 신규 판로 개척 기업 상시 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179258",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -105245,6 +105405,34 @@
     "studentOnly": false,
     "region": "전북",
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-ai-ac0c7bbd",
+   "name": "[정부지원] 2026년 중소기업 AI 역량 강화 및 실무 자동화 교육생 모집 (인재키움 프리미엄)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178023",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -105857,6 +106045,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-7bc4a79c",
+   "name": "「한동대학교 제네시스랩」 스타트업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177837",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-ac1c8465",
    "name": "『글로벌 교류·투자유치 지원사업』2026년 자율형 프로그램 참가 기업 모집 정정 공고",
    "category": "지원사업",
@@ -106036,6 +106252,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-mjc-4f1f5cd2",
+   "name": "2026 명지전문대학 MJC 창업보육(Ⅰ)센터 신규 입주기업 상시모집 안내",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178835",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-1db3b220",
    "name": "2026 뮤직팜 오디션",
    "category": "공모전",
@@ -106081,6 +106325,34 @@
     "region": null,
     "business": null,
     "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-dbbc07ba",
+   "name": "2026 벤처확인 인증준비기업 맞춤형 무료 진단 지원사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179925",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -106203,6 +106475,34 @@
     "studentOnly": false,
     "region": null,
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-12-940d6ec2",
+   "name": "2026 스타트업 언론홍보·미디어 콘텐츠 확산 지원사업 12월 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180010",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -106545,6 +106845,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "팁스(R&D) : 팁스 운영사로부터 투자 및 추천을 받은 (예비)창업기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-744427d2",
+   "name": "2026 하반기 스타트업·소상공인 언론홍보 무료 기사 배포 지원사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178990",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
    "tags": [
     "창업자"
    ],
@@ -106917,6 +107245,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-12-e49b8553",
+   "name": "2026년 12월 초기 창업기업 대상 벤처기업 인증 행정자문&전략 수립 기업모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179933",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-3-1c6dee45",
    "name": "2026년 3차 물리ㆍ화학적 시험평가인증 지원사업 공고(메카노바이오활성소재 혁신의료기기 실증 기반구축)",
    "category": "지원사업",
@@ -107254,6 +107610,62 @@
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213757"
     }
    ],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-tech-trade-on-30e69a95",
+   "name": "2026년 기술이전 지원사업 (서울 Tech trade-on 프로그램) 참여기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176739",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-tech-trade-on-e07177fc",
+   "name": "2026년 기술컨설팅 지원사업(서울 스타트업 Tech trade-on 프로그램) 참여기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176741",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -107760,6 +108172,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-c5bcb675",
+   "name": "2026년 스타트업-중견/대기업 비즈니스 매칭 및 홍보 지원 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177432",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-50-ba09da30",
    "name": "2026년 시니어 인턴십(기업 지원사업) — 서울시50플러스재단",
    "category": "지원사업",
@@ -108060,6 +108500,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-19-12-5a992ccf",
+   "name": "2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179996",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -108837,6 +109301,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "26-12-2-9cfd1604",
+   "name": "26년 12월 스타트업 언론 홍보 지원사업 참가사 모집 공고(2차)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180020",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-fc60e7c4",
    "name": "가명정보 전문가 활용 지원 모집 공고",
    "category": "지원사업",
@@ -109105,6 +109597,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "11-4a461c11",
+   "name": "글로벌 행사 운영 지원을 위한「아네스노트」컨퍼런스·강의 통역 이용권 지원(11월)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179618",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-f0564407",
    "name": "금융권 취업자를 위한 삼성 스페셜금융아카데미",
    "category": "공모전",
@@ -109149,6 +109665,34 @@
     "studentOnly": false,
     "region": null,
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-76ea09fd",
+   "name": "기술기반 성장유망기업 발굴 및 정부지원사업 연계 참여기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179937",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -111341,6 +111885,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-629b6b02",
+   "name": "한동 알럼나이 파운더스 - 한동대 출신 창업가를 찾습니다!",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178850",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "kps-interesting-kps-a1202d2a",
    "name": "한전KPS Interesting KPS - 윤리·인권 아이디어 공모전",
    "category": "공모전",
@@ -113498,6 +114066,35 @@
     "studentOnly": false,
     "region": null,
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "sk-546b75aa",
+   "name": "SK하이닉스청년창업파크 입주기업 모집(상시모집)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175366",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "청년",
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -118363,6 +118960,54 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-10-21e4aff5",
+   "name": "2026 디캠프 배치 10기 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179979",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-ai-local-30f100b7",
+   "name": "2026 우송대학교 AI 활용 LOCAL 창업교육",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179951",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-fd87947e",
    "name": "2026 충남창업캠프",
    "category": "공모전",
@@ -121978,6 +122623,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "sk-6c4190cc",
+   "name": "SK이노컨소시엄 중소기업 탄소감축 상생협력(탄생) 지원과제 참여 중소기업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180021",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "udgam-2027-national-prototype-showcase-innovatio-b2ecba9a",
    "name": "UDGAM 2027 – National Prototype Showcase & Innovation Challenge",
    "category": "공모전",
@@ -125551,6 +126224,62 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "26-jump-up-15b46570",
+   "name": "’26년 하반기 소규모 중소기업 혁신 도약(Jump-Up) 지원 사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-12",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179901",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "26-ea32c3cb",
+   "name": "'26년 하반기 중소기업 장기 정보화 전략 수립 컨설팅 지원 사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-12",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179890",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -132360,6 +133089,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "5-9f88973f",
+   "name": "[우리금융그룹 지정기탁사업] 청년사업가 도약기반 지원사업 '우리새희망가게' 5차 참여자 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-01-22",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180019",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "1-ai-98a9a9c4",
    "name": "[키움증권] 제 1회 AI 트레이딩 에이전트 해커톤 참가자 모집",
    "category": "해커톤",
@@ -137737,6 +138492,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-station-c-tips-d6a296ed",
+   "name": "[리벤처스] 「2026 Station C - TIPS 발굴지원 사업」 상담 기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-02-02",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180013",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-6-01446347",
    "name": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
    "category": "지원사업",
@@ -138438,6 +139221,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-ai-3e3f9154",
+   "name": "[2026 창업지원사업 통합공고 요약본, 챗봇 제공] 지원사업 준비를 AI와 함께 하는 방법",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-02-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175817",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -142748,6 +143555,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "9-c18143a1",
+   "name": "앤틀러코리아 인셉션 프로그램 9기 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-03-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179902",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2-isac-8da115b9",
    "name": "제2회 ISAC 국제 작사 콘테스트",
    "category": "공모전",
@@ -144301,6 +145132,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "lh-2-1-115-995cc947",
+   "name": "[LH한국토지주택공사] 판교제2테크노밸리 기업지원허브 업무지원시설(지상 1층 115호실) 임대공급 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-04-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179577",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-0369ddc0",
    "name": "2027 아산 이봉주 희망나눔 마라톤",
    "category": "공모전",
@@ -144528,6 +145387,30 @@
     "region": null,
     "business": null,
     "open": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "27-ir-f86084fb",
+   "name": "27년 창업지원사업대비 IR피칭 역량강화 무료특강(비대면 줌)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-05-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
