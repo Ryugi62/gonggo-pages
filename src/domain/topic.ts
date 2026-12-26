@@ -44,13 +44,16 @@ export function isSameContest(a: Pick<PublicListing, 'name' | 'deadline'>, b: Pi
   return Math.min(x.size, y.size) >= 3 && both / Math.min(x.size, y.size) >= 0.75;
 }
 
-/** SPEC §36 AC-157 — 목록에서만: 제목(공백·기호 무시)과 마감이 같은 공고는 한 줄(첫 것). 상세 주소는 그대로 */
-export function dedupeSameTitle<T extends { name: string; deadline: string | null }>(items: T[]): T[] {
-  const seen = new Set<string>();
+/** 기업마당 글 번호 — 같은 사업을 수행기관마다 따로 올린 글(이름이 같아도 신청처가 다름). 진짜 겹친 글(수정·재공고)은 merge-same과 일찍 닫힘이 맡는다 */
+const bizinfoId = (url: string | null | undefined): string => url?.match(/bizinfo\.go\.kr\/.*[?&]pblancId=([A-Z0-9_]+)/)?.[1] ?? '';
+
+/** SPEC §36 AC-157 — 목록에서만: 제목(공백·기호 무시)과 마감이 같은 공고는 한 줄(첫 것). 상세 주소는 그대로. 기업마당 글 번호가 다르면 다른 공고(12/26) */
+export function dedupeSameTitle<T extends { name: string; deadline: string | null; url?: string | null }>(items: T[]): T[] {
+  const seen = new Map<string, Set<string>>();   // 제목|마감 → 남긴 줄의 기업마당 글 번호(기업마당 밖은 '')
   return items.filter((l) => {
-    const k = `${l.name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${l.deadline ?? ''}`;
-    if (seen.has(k)) return false;
-    seen.add(k);
+    const k = `${l.name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${l.deadline ?? ''}`, id = bizinfoId(l.url), ids = seen.get(k);
+    if (ids && (!id || ids.has('') || ids.has(id))) return false;   // 다른 사이트에 올라온 같은 글은 한 줄, 기업마당끼리는 글 번호가 다를 때만 둘 다
+    if (ids) ids.add(id); else seen.set(k, new Set([id]));
     return true;
   });
 }

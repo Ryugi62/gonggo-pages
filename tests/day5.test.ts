@@ -38,7 +38,8 @@ describe('AC-159 공개 목록은 중복 한 줄', () => {
   it('listings에 제목·마감이 같은 쌍이 없다', async () => {
     process.env.GK_TODAY = '2026-11-24';
     const m = await import('../src/adapters/site/data.ts');
-    const keys = m.listings.map((l) => `${l.name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${l.deadline ?? ''}`);
+    // 기업마당끼리 글 번호가 다르면 다른 공고(수행기관마다 따로 받음, 12/26) — 그 번호까지 붙여 센다
+    const keys = m.listings.map((l) => `${l.name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${l.deadline ?? ''}|${l.url.match(/bizinfo\.go\.kr\/.*[?&]pblancId=([A-Z0-9_]+)/)?.[1] ?? ''}`);
     expect(new Set(keys).size).toBe(keys.length);
     expect(m.allListings.length).toBeGreaterThan(m.listings.length); // 상세 주소는 전부 남는다
   }, 60_000);   // core listRows 수입 시간(공고 수² — 약 6초)

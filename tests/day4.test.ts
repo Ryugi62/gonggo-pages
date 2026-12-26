@@ -42,6 +42,12 @@ describe('AC-157 목록 중복', () => {
     const r = dedupeSameTitle([mk('a', '제6회 인천공항 여행 공모전'), mk('b', '제6회  인천공항 여행 공모전!'), mk('c', '제6회 인천공항 여행 공모전', '2026-12-01')]);
     expect(r.map((l: any) => l.slug)).toEqual(['a', 'c']);
   });
+  it('기업마당 글 번호가 다르면 이름이 같아도 둘 다(12/26 청년일자리도약장려금: 스탭스와 국제커리어가 따로 받는 전국 글이 한 줄로 접혀 국제커리어 글이 목록에서 사라짐)', () => {
+    const b = (slug: string, name: string, id: string) => ({ slug, name, deadline: null, url: `https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_${id}` } as any);
+    const r = dedupeSameTitle([b('s', '2026년 청년일자리 도약장려금 참여기업 모집 공고', '119137'), b('k', '2026년 청년일자리도약장려금 참여기업 모집 공고', '119490'), b('k2', '2026년 청년일자리도약장려금 참여기업 모집 공고', '119490')]);
+    expect(r.map((l: any) => l.slug)).toEqual(['s', 'k']);
+    expect(dedupeSameTitle([b('x', '같은 이름 공고', '1'), { ...mk('w', '같은 이름 공고'), deadline: null, url: 'https://www.wevity.com/?c=find&gbn=viewok&ix=1' }]).map((l: any) => l.slug)).toEqual(['x']);
+  });
 });
 
 describe('AC-158 건수 글', () => {

@@ -97,9 +97,12 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
   it('목록(분류·대상·주)에 제목·마감이 같은 행이 없다, 상세 주소는 그대로', () => {
     for (const f of ['dist/c/contest/index.html', 'dist/c/support/index.html', 'dist/t/student/index.html']) {
       const bySlug = new Map(data.listings.map((l: any) => [l.slug, l]));
-      const keys = [...read(f).matchAll(/<li data-row-deadline="([^"]+)"[^>]*>\s*<a class="row" href="\/g\/([^"/]+)\/"/g)].map((m) => `${(bySlug.get(m[2]) as any).name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${m[1]}`); // 표시 제목이 아니라 원래 이름 기준
+      const keys = [...read(f).matchAll(/<li data-row-deadline="([^"]+)"[^>]*>\s*<a class="row" href="\/g\/([^"/]+)\/"/g)].map((m) => { const l = bySlug.get(m[2]) as any; return `${l.name.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()}|${m[1]}|${l.url.match(/bizinfo\.go\.kr\/.*[?&]pblancId=([A-Z0-9_]+)/)?.[1] ?? ''}`; }); // 표시 제목이 아니라 원래 이름 기준, 기업마당은 글 번호까지(수행기관마다 따로 받는 글, 12/26)
       expect(new Set(keys).size, f).toBe(keys.length);
     }
+    // 12/26: 스탭스 글(띄어쓰기 다름)에 접혀 사라지던 국제커리어 전국 글이 지원사업 목록에 따로 있다
+    const sup = read('dist/c/support/index.html');
+    if (data.listings.some((l: any) => l.slug === '2026-972772cd' && open.includes(l))) expect(sup).toContain('href="/g/2026-972772cd/"');
     const dup = open.filter((l: any) => data.listings.some((x: any) => x !== l && x.deadline === l.deadline && x.name === l.name));
     for (const l of dup.slice(0, 20)) expect(existsSync(`dist/g/${l.slug}/index.html`), l.slug).toBe(true);
   });
