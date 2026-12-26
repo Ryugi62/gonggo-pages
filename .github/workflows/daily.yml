@@ -53,7 +53,7 @@ jobs:
         run: BUDGET_S=600 OPPS_PATH=.cache/opps.jsonl node scripts/fill-eligibility.ts
       - name: 마감 연도 대조(마감이 먼 공고의 원문)
         run: BUDGET_S=300 OPPS_PATH=.cache/opps.jsonl node scripts/check-deadlines.ts
-      - name: 일찍 닫힌 기업마당 공고 찾기(열린 목록에 없는 것만 원문 확인)
+      - name: 일찍 닫힌 공고 찾기(기업마당은 열린 목록에 없는 것만, 온통청년·슈퍼팀·요즘것들 상시 공고는 원문 상태로)
         continue-on-error: true
         run: BUDGET_S=900 node scripts/check-closed.ts
       # 준비 틀 재료 단계는 원천 brief가 있는 맥에서만 — CI에서 돌리면 그 자료가 비워진다
