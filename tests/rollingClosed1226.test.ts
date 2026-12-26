@@ -101,6 +101,7 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
     'https://earn.superteam.fun/grants/korea-grants', ST, // Applications Paused
     'https://pms.ripc.org/www/main.do', // 첫 화면뿐, 이름으로 찾음: 경남 IP창업존 34기 7/8 끝 (AC-85-8)
     'https://www.prosports.or.kr/news/m01/main', // 공지 목록뿐, 구단별 채용 45건 모두 마감 (AC-85-8)
+    'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126286', // 창원 지식재산진흥 추가모집: 창원산업진흥원 원문 종료(12/25 닫은 117942의 뒤 글)
   ];
   it('끝난 공고는 열린 공고로 안 나온다', () => {
     for (const u of CLOSED) expect([u, isOpen(by(u), today)]).toEqual([u, false]);
