@@ -23,7 +23,7 @@ export type { IntakeAnswers } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';
 
 /** pool.json을 풀면서 부문마다 마감이 다른 공고는 지금 마감으로(§70) — 화면이 모두 이 함수로 푼다 */
-export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(rows).map((l, i) => ((rows[i] as unknown as unknown[])[POOL_LEND_AT] === 1 ? { ...l, lending: true } : l)), rows as unknown as unknown[][], now.today, now.hm);
+export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(rows), rows as unknown as unknown[][], now.today, now.hm);
 
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);
@@ -43,12 +43,6 @@ export function toCoreListing(l: PublicListing, p?: PrepSource, lending?: boolea
     clauses: (l.clauses ?? []).filter((c) => KEEP_CLAUSES.includes(c.kind) && !(c.kind === 'ELIGIBILITY' && (l.eligibilityQuote || l.constraints.abroad))).map((c) => ({ kind: c.kind, quote: cut(c.quote, 80)! })),
     aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null, ...(lending ? { lending: true } : {}),
   };
-}
-
-/** pool.json의 빌려 주는 공고 칸(대상 15·거르기 16·부문 17 다음) — 1이면 core Listing.lending */
-export const POOL_LEND_AT = 18;
-export function attachLending(rows: readonly unknown[][], lend: ReadonlySet<string>): unknown[][] {
-  return rows.map((r) => { if (!lend.has(String(r[0]))) return r; const out = [...r]; while (out.length < POOL_LEND_AT) out.push(null); out[POOL_LEND_AT] = 1; return out; });
 }
 
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */
