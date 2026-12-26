@@ -47,7 +47,7 @@ describe('§64 웹 첫 화면 탐색', () => {
       await pg.goto(base+'/');
       const rows=pg.locator('#list-wrap a.row');
       await rows.nth(2).waitFor();
-      expect(await pg.locator('.home-quick a').count()).toBe(3);
+      expect(await pg.locator('.home-quick a').count()).toBe(4);   // 넷째 곧 열릴 공고(정한모양-곧열릴공고 12/27)
       for (const el of [pg.locator('#q'),pg.locator('#flt'),...await pg.locator('.home-quick a').all(),rows.nth(2)]) {
         const box=await el.boundingBox();
         expect(box).not.toBeNull();

@@ -3,6 +3,8 @@
 // 아무 설정 없이 열린 공고 전체를 훑고 → 검색·분류·마감·정렬로 좁히고 → 더 보고 → 비교 줄(대상·혜택·주최·기한) → 상세·원문·저장 → 뒤로 와도 위치·조건 유지.
 // 본체는 기존 찾기 화면(FindScreen) 그대로. 그 위에 돌아온 사람 구역(연 준비 틀·저장 목록, 기본 숨김). 맞춤 질문·AI 초안·팀원 찾기는 공고를 고른 뒤 상세·내 정보에서 고르는 부가 기능.
 import '@gonggokok/core/preview.css';
+import '../styles/home.css';
+import HomeQuick from '../components/HomeQuick.astro';
 import Layout from '../layouts/Layout.astro';
 import FindScreen from '../components/FindScreen.astro';
 import Chevron from '../components/Chevron.astro';
@@ -24,12 +26,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <ul class="rel rows" id="cont-list"></ul>
     <a class="tm-textbtn" id="cont-more" href="/me/" hidden></a>
   </section>
-  <nav class="home-quick" aria-labelledby="quick-h">
-    <h2 id="quick-h" class="pc-only">{HOME_SHELF_COPY.quickTitle}</h2>
-    <a class="chip gray" href="/me/" data-saved-chip>{HOME_SHELF_COPY.savedLink}</a>
-    <a class="chip gray" href="/week/" role="button" data-due-open aria-expanded="false" aria-controls="due-box" aria-label={HOME_SHELF_COPY.calendarLink}>{HOME_SHELF_COPY.calendarLink.split(' · ')[0]}</a>
-    <a class="chip gray" href="/team/?board=1" aria-label={HOME_SHELF_COPY.teamLink}>{HOME_SHELF_COPY.teamLink.split(' · ')[0]}</a>
-  </nav>
+  <HomeQuick home />
   </div>
   <div class="home-main">
   <FindScreen home />
@@ -107,52 +104,3 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   // 뒤로 가기로 돌아온 첫 화면(bfcache)도 방금 저장·준비한 대회를 반영한다
   addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) void paintContinue(); });
 </script>
-
-<style is:global>
-  .home-grid { display: flex; flex-direction: column; }
-  .home-side { margin-top: 0; }
-  #cont-more[hidden] { display: none; }
-  @media (max-width: 374px) { .home-quick .chip { padding-inline: 8px; } }
-  .home-quick { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }   /* 모바일: 목록 위 한 줄 칩(가로 스크롤) — PC와 같은 기능 */
-  .home-quick::-webkit-scrollbar { display: none; }
-  .home-quick .chip { flex: none; white-space: nowrap; text-decoration: none; }
-  .home-quick .pc-only { display: none; }
-  .home-main { min-width: 0; }
-  @media (min-width: 800px) {
-    body:has(.home-grid) .wrap { max-width: none; padding-inline: clamp(16px, 2vw, 48px); }
-    .home-grid { --peek-top: 80px; display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 16px clamp(16px, 1.8vw, 38px); align-items: start; }
-    .home-side { grid-column: 1 / -1; min-width: 0; }
-    .home-grid + .door { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  }
-  @media (min-width: 1100px) {
-    .home-grid { grid-template-columns: minmax(180px, 16fr) minmax(0, 46fr) minmax(0, 38fr); }
-    .home-side { position: sticky; grid-column: auto; top: 80px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; max-height: calc(100vh - 104px); overflow: auto; }
-    .home-quick { flex-direction: column; overflow: visible; }
-    .home-quick .pc-only { display: block; margin: 0 0 4px; font-size: 16px; }
-    .home-quick .chip { justify-content: flex-start; }
-  }
-  .home-side a:focus-visible, .home-side button:focus-visible { outline-offset: -2px; }
-  @media (max-width: 799px) {   /* 12/21 디자이너 확정안: 앱 문은 바로가기 칩 옆 칩, 저장해도 목록이 안 밀린다 */
-    .home-main h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
-    .home-main #ai-note { display: none; }
-    body:has(.home-grid) main.wrap { padding-top: 8px; }
-    .home-side { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-    .home-side::-webkit-scrollbar { display: none; }
-    .home-side #home-continue { display: none; }
-    .home-quick { flex: none; overflow: visible; margin: 0; }
-    .home-side > [data-draft-library]:not([hidden]), .home-side > a[data-team-activity]:not([hidden]), .home-side > .compare-open:not([hidden]) { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--brand-weak); color: var(--brand-text); }
-    .home-side > [data-draft-library]::after { content: none; }
-    .home-main .find-search { margin-top: 12px; }
-    .home-main .find-search input, .home-main .find-search .flt-btn { height: 48px; min-height: 48px; }
-    .home-main .find-chips { margin-top: 12px; }
-    .home-main .find-chips .chip { min-height: 40px; padding-block: 0; }
-    .home-main .find-meta { margin-top: 4px; min-height: 36px; }
-    .home-main .find-meta .sort { min-height: 36px; }
-    .home-main #list-wrap > .rel { margin-top: 0; }
-  }
-  .home-sec { margin: 0 0 20px; }
-  .home-sec h2 { margin: 0; font-size: 18px; }
-  #cont-list:empty { display: none; }
-  #cont-list .row .rt b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* 긴 대회명 두 줄까지 */
-  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand-text); font-size: 15px; font-weight: 600; text-decoration: none; }
-</style>

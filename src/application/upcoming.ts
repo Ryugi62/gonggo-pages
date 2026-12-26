@@ -48,3 +48,72 @@ export function upcomingByMonth(rows: readonly Upcoming[], open: readonly Open[]
   }
   return [...m.values()].sort((a, b) => (a.month < b.month ? -1 : 1));
 }
+
+// ── 곧 열릴 쪽 화면(정한모양-곧열릴공고-2026-12-27) ──
+/** 실제 공고 잇기(정한모양 §4): 이름 견줌만으로 켜지 않는다.
+ *  live = 2027년 공고 ∧ 수행기관이 같음 ∧ 기관·운영사·멘토·추천 모집이 아님 → 줄이 「공고 떴어요」로 바뀌고 그 공고로 간다.
+ *  rel  = 같은 사업이지만 기관이 내는 공고(주관기관·멘토기관·운영사·추천 모집) → 펼친 안 관련 공고 칸으로만. 애매하면 잇지 않는다 */
+export type Link = { kind: 'live' | 'rel'; slug: string; name: string; deadline: string | null; rolling: boolean };
+const AGENT = /주관기관|운영기관|멘토기관|수행기관|위탁기관|협력기관|운영사|멘토\s*모집|추천/;
+export const orgKey = (org: string): string => org.replace(/\([^)]*\)/g, '').replace(/[^가-힣A-Za-z0-9]/g, '');
+export function linkOf(u: Upcoming, open: readonly Open[], today = '0000-00-00'): Link | null {
+  const t = nameKey(u.title), b = nameKey(u.biz);
+  const keys = [...(t.length >= MIN ? [t] : []), ...(b.length >= MIN_BIZ ? [b] : [])];
+  if (!keys.length) return null;
+  const places = placesOf(u), ok = orgKey(u.org);
+  let rel: Link | null = null;
+  for (const o of open) {
+    if (!o.rolling && o.deadline != null && o.deadline < today) continue;
+    if (OLD.test(o.name)) continue;
+    if (places && !places.some((p) => `${o.name} ${o.organizer ?? ''}`.includes(p))) continue;
+    const k = nameKey(o.name), l = { slug: o.slug, name: o.name, deadline: o.deadline ?? null, rolling: !!o.rolling };
+    // 기관이 내는 2027년 공고는 사업명 8자 열쇠로도 관련 공고로 잇는다(「모두의 창업프로젝트 멘토기관 모집」)
+    if (AGENT.test(o.name)) { if (!AGENT.test(u.title) && /2027/.test(o.name) && (keys.some((x) => k.includes(x)) || (b.length >= MIN && k.includes(b)))) rel ??= { kind: 'rel', ...l }; continue; }
+    if (!keys.some((x) => k.includes(x))) continue;
+    const sameOrg = ok.length >= 2 && orgKey(`${o.organizer ?? ''} ${o.name}`).includes(ok);
+    if (/2027/.test(o.name) && sameOrg && !AGENT.test(u.title)) return { kind: 'live', ...l };
+  }
+  return rel;
+}
+
+/** 둘째 줄 갈래 줄임과 예산 글 */
+export const TYPE_SHORT: Record<string, string> = { '멘토링 컨설팅 교육': '멘토링·교육', '시설 공간 보육': '시설·보육', '행사 네트워크': '행사', '기술개발 (R&D)': '기술개발(R&D)' };
+export const typeShort = (t: string): string => TYPE_SHORT[t] ?? t;
+export const budgetText = (b: string): string => (/\d/.test(b) ? `${b.trim()}억 원` : '');
+/** 꼬리표 달: 원문에 두 달이면 「2~3월」(’27.2월 또는 3월, ’27.3~4월, ’27.1~ 2월), (미정)(예정)은 뺀다. 그 밖엔 month의 달 */
+export function monthTag(u: Pick<Upcoming, 'month' | 'when'>): string {
+  const m = Number(u.month.slice(5));
+  const w = u.when.replace(/\s+/g, '');
+  const r = w.match(/^’27\.(\d{1,2})(?:월?~|월또는)(\d{1,2})월/);
+  if (r && Number(r[1]) === m && Number(r[2]) > m) return `${m}~${Number(r[2])}월`;
+  return `${m}월`;
+}
+/** 펼친 곳의 예정 달: 원문을 「2027년 2월 또는 3월」처럼 */
+export const whenLong = (w: string): string => w.replace(/’27\./g, '2027년 ').replace(/’(\d\d)\./g, '20$1년 ').replace(/\s+/g, ' ').trim();
+
+/** 쪽 자료 한 줄(soon.json). l = 실제 공고 잇기, over = 예정 달이 지났는데 못 찾음 */
+export type SoonRow = { id: string; m: string; tag: string; when: string; reg: string; type: string; biz: string; summary: string; support: string[]; target: string; budget: string; gov: string; org: string; l?: Link; over?: boolean };
+const prevMonth = (ym: string): string => { const [y, m] = ym.split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
+/** 보일 줄과 순서: 예정 달 다음 달 말까지 보이고(지남), 한 달 안은 공고 떴어요 → 전국 → 예산 큰 순. 기관이 낸 공고만 뜬 줄은 그대로 예정 */
+export function soonRows(rows: readonly Upcoming[], open: readonly Open[], today: string): SoonRow[] {
+  const cur = today.slice(0, 7), from = prevMonth(cur);
+  const num = (b: string) => Number(b.replace(/[^\d.]/g, '')) || 0;
+  return rows.filter((u) => u.month >= from).map((u): SoonRow => {
+    const l = linkOf(u, open, today) ?? undefined;
+    return { id: u.id, m: u.month, tag: monthTag(u), when: whenLong(u.when), reg: u.reg, type: typeShort(u.type), biz: u.biz || u.title, summary: u.summary, support: u.support, target: u.target, budget: budgetText(u.budget), gov: u.gov, org: u.org, ...(l ? { l } : {}), ...(u.month < cur && l?.kind !== 'live' ? { over: true } : {}) };
+  }).sort((a, b) => (a.m !== b.m ? (a.m < b.m ? -1 : 1)
+    : (+(b.l?.kind === 'live') - +(a.l?.kind === 'live')) || (+(b.reg === '전국') - +(a.reg === '전국')) || (num(b.budget) - num(a.budget)) || (a.id < b.id ? -1 : 1)));
+}
+/** 지원사업 탭 곧 열림 줄의 N: 오늘 달 이후이고 아직 공고 안 뜬 줄 */
+export const waitingCount = (rows: readonly SoonRow[], today: string): number => rows.filter((r) => r.m >= today.slice(0, 7) && r.l?.kind !== 'live').length;
+/** 찾은 말 견주기(띄어쓰기·대소문자 무시): 사업명·요약·지원 내용·맡은 곳 */
+export const squash = (s: string): string => s.toLowerCase().replace(/\s+/g, '');
+export const soonHit = (r: Pick<SoonRow, 'biz' | 'summary' | 'support' | 'org' | 'gov'>, q: string): boolean => { const k = squash(q); return !!k && squash([r.biz, r.summary, ...r.support, r.org, r.gov].join(' ')).includes(k); };
+/** 거르기: 지역(고르면 전국도 같이, '전국만'은 전국만), 갈래, 찾은 말 */
+export function soonFilter(rows: readonly SoonRow[], f: { reg?: string; type?: string; q?: string }): SoonRow[] {
+  return rows.filter((r) => (!f.reg || (f.reg === '전국만' ? r.reg === '전국' : r.reg === f.reg || r.reg === '전국')) && (!f.type || r.type === f.type) && (!f.q || soonHit(r, f.q)));
+}
+export const SOON_REGIONS = ['전국만', '서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종', '전북', '전남광주', '경북', '대구', '경남', '부산', '울산', '제주'];
+export const SOON_TYPES = ['사업화', '멘토링·교육', '시설·보육', '행사', '글로벌', '기술개발(R&D)', '인력'];
+/** 달 칩: 1월…6월은 따로, 7월 이후는 하나로 */
+export const monthChip = (m: string): string => (Number(m.slice(5)) >= 7 && m.startsWith('2027') ? '2027-07+' : m);

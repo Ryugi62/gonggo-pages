@@ -5,6 +5,7 @@ import { SCREEN_COPY, DRAFT_COPY } from '@gonggokok/core';
 import { returningShortcut, RETURN_CTA, RETURN_FIX_LINK, meCtaFor } from '../src/application/returning.ts';
 import { appliedChip } from '../src/application/findFlow.ts';
 import { ctaLabelFor } from '../src/application/draftFlow.ts';
+import { homeSrc } from './_homeSrc.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const ANS = JSON.stringify({ situation: 'student', interest: 'it', goal: 'prize' });
@@ -23,7 +24,7 @@ describe('1 돌아온 사용자 지름길(미니앱 85d7eba와 같은 꼴)', () 
     expect(returningShortcut(JSON.stringify({ situation: 'student' }))).toBeNull();
   });
   it('이어서 하기는 실제 저장 목록과 마지막 준비 틀을 읽고 뒤로 갈 때 갱신한다',()=>{
-    const s=src('src/pages/index.astro');
+    const s=homeSrc();
     expect(s).toContain("continueInputOf(read(SAVED_KEY), read('gk_usage'))");
     expect(s).toContain('continueItems(input,');
     expect(s).toContain("addEventListener('pageshow'");
@@ -67,14 +68,14 @@ describe('3 무료를 다른 대회에 쓴 뒤 주 버튼', () => {
 
 describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => {
   it('안내 그림 대신 탐색 화면에 검색 입력 하나를 둔다',()=>{
-    expect(src('src/pages/index.astro')).not.toContain('home-art');
+    expect(homeSrc()).not.toContain('home-art');
     const find=src('src/components/FindScreen.astro');
     expect(find.match(/type="search"/g)).toHaveLength(1);
     expect(find).toContain('enterkeyhint="search"');
     expect(find).toContain('autocomplete="off"');
   });
   it('844px 높이의 첫 화면을 밀어내던 고정 높이와 하단 바로가기를 없앤다',()=>{
-    const i=src('src/pages/index.astro');
+    const i=homeSrc();
     expect(i).not.toMatch(/100dvh|home-hero|bottomCta=|bottomLink=/);
     expect(i).toContain('.home-grid { display: flex; flex-direction: column; }');
     expect(i).toContain('.home-side { margin-top: 0; }');
@@ -119,7 +120,7 @@ describe('6 여러 유형을 다루는 탐색·상세는 공고, 준비 흐름�
     const files = ['StartFrame', 'StartReview', 'DetailFit', 'FindScreen', 'MeScreen', 'StartPicks'].map((n) => `src/components/${n}.astro`);
     for (const p of files) {
       const body = src(p).split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*|<!--)/.test(l)).map((l) => l.replace(/\/\*.*?\*\//g, '').replace(/\s\/\/ .*$/, '').replace(/\{\/\*.*?\*\/\}/g, '')).join('\n');
-      const approved=p.endsWith('/FindScreen.astro')?['저장한 공고만','공고를 불러오고 있어요','검색 조건에 맞는 공고예요','지난 확인 뒤 새로 보이는 공고','지금 목록엔 AI 규정이 적힌 공고가 없어요']:p.endsWith('/DetailFit.astro')?['이 공고 후보 보기','이 공고로 할 수 있어요']:[];
+      const approved=p.endsWith('/FindScreen.astro')?['저장한 공고만','공고를 불러오고 있어요','검색 조건에 맞는 공고예요','지난 확인 뒤 새로 보이는 공고','지금 목록엔 AI 규정이 적힌 공고가 없어요','곧 열릴 공고에도']:p.endsWith('/DetailFit.astro')?['이 공고 후보 보기','이 공고로 할 수 있어요']:[];
       const bad = approved.reduce((s,word)=>s.replaceAll(word,''),body).match(/[^\n]{0,20}공고(?!콕| 원문|원문)[^\n]{0,10}/g)?.filter((x) => !/원문 공고|공고콕|이 공고 (이름|준비 틀이 바로|가 바로)|이 공고가 바로/.test(x)) ?? [];   // 잠긴 화면 도착 글자는 core 앱 열기 버튼(「이 공고 준비 틀 열기」, 시험 고정)과 한 쌍 — core 쪽 글자 변경 때 같이 바꾼다
       expect(bad, p).toEqual([]);
     }

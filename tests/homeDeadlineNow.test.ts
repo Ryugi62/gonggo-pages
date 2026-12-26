@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { openRowsNow, whenText } from '../src/application/findFlow.ts';
 import { kstNow } from '../src/application/startFlow.ts';
+import { homeSrc } from './_homeSrc.ts';
 
 const T = '2026-12-21';
 const row = (slug: string, deadline: string | null, deadlineTime: string | null = null) => ({ slug, deadline, deadlineTime, rolling: !deadline });
@@ -27,12 +28,12 @@ describe('지금 열린 줄만', () => {
   });
   it('홈·필터·저장 목록이 모두 같은 판정을 거친다', () => {
     for (const f of ['FindScreen', 'FindFilter', 'MeScreen']) expect(readFileSync(`src/components/${f}.astro`, 'utf8'), f).toContain('openRowsNow(');
-    expect(readFileSync('src/pages/index.astro', 'utf8')).toContain('openRowsNow(');
+    expect(homeSrc()).toContain('openRowsNow(');
   });
 });
 
 describe('홈 첫 화면 확정안(디자이너 12/21)', () => {
-  const home = readFileSync('src/pages/index.astro', 'utf8');
+  const home = homeSrc();
   it('폰: 검색칸 48 · 분류 칩 40 · 저장해도 목록 위 줄이 안 생긴다', () => {
     const m = home.split('@media (max-width: 799px)').slice(1).join('');
     expect(m).toMatch(/\.find-search \.flt-btn \{ height: 48px/);

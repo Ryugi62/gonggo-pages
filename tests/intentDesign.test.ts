@@ -4,13 +4,14 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { cssVariables } from '@gonggokok/core';
 import { badgeClassOfDday } from '../src/domain/freshness.ts';
+import { homeSrc } from './_homeSrc.ts';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
 
 describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () => {
-  const home = read('src/pages/index.astro');
+  const home = homeSrc();
   const find = read('src/components/FindScreen.astro');
   it('홈에서 조건 입력 없이 바로 탐색하고 추천 질문은 선택해서 연다',()=>{
     expect(home.match(/<FindScreen home \/>/g)).toHaveLength(1);
@@ -101,7 +102,7 @@ describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
   });
   it('홈 입구와 빠른 길은 core 공통 문안 · 추천 카드 「잠긴」 말 0', () => {
     expect(read('src/components/FindScreen.astro')).toContain('HOME_SHELF_COPY.exploreTitle');
-    expect(read('src/pages/index.astro')).toContain('HOME_SHELF_COPY.savedLink');
+    expect(homeSrc()).toContain('HOME_SHELF_COPY.savedLink');
     expect(read('src/components/StartPicks.astro')).not.toContain("'잠긴 틀 보기'");
   });
 });

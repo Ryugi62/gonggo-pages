@@ -13,6 +13,7 @@ import { foldRows, SOON_CHIP, aiNoteLine } from '../application/soonFold.ts';
 import { aiPolishOnly } from '@gonggokok/core';
 import { kitOf, teamlessOf } from '../adapters/site/data.ts';
 import { poolOrder } from '../application/startFlow.ts';
+import { soonWaiting } from '../adapters/site/soon.ts';
 
 const FIND = SCREEN_COPY.find;
 const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).map((l) => l.slug).join(' ');   // 다듬기만 되는 공고 — 줄에서도 「금지」라 하지 않는다
@@ -62,6 +63,9 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
 
 <p class="sub" id="ai-note">{aiNoteLine(firstAi)}</p>
 <SoonRow id="soon-row" n={firstFold.soon.length} hidden={!firstFold.soon.length} />   {/* 검수 12/26: 자리를 서버가 처음부터 둔다 — 스크립트가 늦게 펴면 목록이 88px 내려갔다 */}
+{/* 곧 열릴 공고로 가는 줄 둘(정한모양-곧열릴공고 §1): 지원사업 칩일 때 곧 열림 줄, 찾은 말이 곧 열릴 사업에도 걸리면 그 수 */}
+<a class="b-soon up-line" id="up-sup" href="/soon/" hidden><span class="bd up-tag">곧 열림</span><b>2027년에 열릴 창업 지원사업 {soonWaiting.toLocaleString('ko-KR')}건</b><i aria-hidden="true"></i></a>
+<a class="b-soon up-line" id="up-find" href="/soon/" hidden><span class="bd up-tag">곧 열림</span><b></b><i aria-hidden="true"></i></a>
 {/* 받는 동안 모습(12/27 정한모양-받는동안): 목록·결과 없음·오류·더 보기를 한 칸으로 묶고 첫 화면 아래 끝까지 자리를 둔다 — 결과가 0~몇 줄이어도 아래 분류 구역이 튀어 오르지 않는다 */}
 <div id="list-box" data-build={buildToday}>
 <div id="list-wrap"><RelatedRows items={first} group="find" compare liClass={home ? 'save-row pre-peek' : 'save-row'} aiMark={polish} /></div>
@@ -155,6 +159,9 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   #find-loading { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: 14px; }
   #find-loading[hidden] { display: none; }
   #list-wrap > .rel { margin-top: 8px; }
+  .bd.up-tag { background: var(--brand-weak); color: var(--brand-text); }
+  .b-soon:not([hidden]) + .up-line, .up-line:not([hidden]) + .up-line { margin-top: 4px; }
+  #empty .up-line { margin-top: 16px; }
   #list-wrap .row .rt span.fit { display: inline; margin: 0; color: var(--brand-text); font-weight: 600; }
   #sentinel { height: 1px; }
   /* 제목은 2줄까지(말줄임) · 오른쪽 D 배지 칸은 고정 폭이라 제목 시작 위치가 줄마다 같다 */
@@ -197,6 +204,21 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   import { setKept } from '../application/keepText.ts';
 
   import { foldRows, canFold, isSoon, soonLine, aiNoteLine } from '../application/soonFold.ts';
+  import { soonFilter, type SoonRow } from '../application/upcoming.ts';
+  // 곧 열릴 공고 자료 — 찾은 말이 있을 때만 받는다(정한모양-곧열릴공고 §7)
+  let soonData: SoonRow[] | null = null;
+  let soonAsk: Promise<void> | null = null;
+  const needSoon = (): Promise<void> => soonAsk ??= fetch('/soon/soon.json', { signal: AbortSignal.timeout?.(8000) }).then((r) => (r.ok ? r.json() : null)).then((j) => { soonData = Array.isArray(j?.rows) ? j.rows : []; }).catch(() => { soonData = []; });
+  function paintUp(empty: boolean) {
+    $('up-sup').hidden = st.chip !== 'support' || soonOnly;
+    const line = $<HTMLAnchorElement>('up-find'), q = st.text.trim();
+    const n = q && soonData ? soonFilter(soonData, { q }).length : 0;
+    line.hidden = !n;
+    if (!n) return;
+    line.href = `/soon/?q=${encodeURIComponent(q)}`;
+    line.querySelector('b')!.textContent = `곧 열릴 공고에도 ${n.toLocaleString('ko-KR')}건 있어요`;
+    if (empty) $('empty-hint').after(line); else $('list-wrap').before(line);
+  }
 
   const KEY = 'gk_find';
   const SOON_KEY = 'gk_find_soon';
@@ -405,6 +427,8 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     $('empty').hidden = result.length > 0;
     const eh = searchEmptyLine(st.text); $('empty-hint').textContent = eh ?? ''; $('empty-hint').hidden = !eh;   // 검색어가 있는 0건엔 해결 한 줄
     $('empty-bar').hidden = result.length > 0;
+    paintUp(!result.length);
+    if (st.text.trim() && !soonData) void needSoon().then(() => { if (pool) paintUp(!result.length); });
     const ul = document.createElement('ul'); ul.className = 'rel rows'; ul.dataset.rows = 'find';
     preview?.reset();
     ul.append(...result.slice(0, st.shown).map(rowOf));
@@ -447,6 +471,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     $('list-wrap').setAttribute('aria-busy', 'true');
     wait(true);
     try {
+      if (st.text.trim()) void needSoon();   // 찾은 말로 돌아왔으면 곧 열릴 자료도 같이 받아 목록과 한 번에 그린다
       const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
       const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets, facetsOf(raw));
@@ -456,6 +481,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     }
     finally { $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();
+    if (soonAsk) await soonAsk;
     shelf.load(pool, today, true); syncSearches();
     wait(false);   // 새 줄을 그리는 것과 같은 차례에 보인다
     if (touched) st.shown = FIND_PAGE;

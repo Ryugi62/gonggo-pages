@@ -3,13 +3,14 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { AI_BAN_BADGE } from '../src/application/draftFlow.ts';
 import { infoRows } from '../src/application/detailFit.ts';
+import { homeSrc } from './_homeSrc.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const used = { draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'b' };
 
 describe('1 음수 margin 0', () => {
   it('첫 화면에서 음수 여백·하단 고정 바 없이 스크롤한다', () => {
-    const h = src('src/pages/index.astro');
+    const h = homeSrc();
     expect(h).not.toMatch(/rootMargin/);
     expect(h).not.toMatch(/(?:margin|padding|gap)[a-z-]*\s*:\s*[^;}]*-\d/i);
     expect(h).not.toMatch(/bottomCta|position: fixed/);

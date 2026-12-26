@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { SCREEN_COPY, picksCta, EMPTY_STATE, HEADER_ICON, ERROR_LINE } from '@gonggokok/core';
 import { sitePaths } from '../src/adapters/site/data.ts';
+import { homeSrc } from './_homeSrc.ts';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 
@@ -14,7 +15,7 @@ describe('U1 웹이 core 새 글자 키를 본다(file: 의존)', () => {
 });
 
 describe('§64 탐색 첫 화면 · 머리줄 내 정보', () => {
-  const home = read('src/pages/index.astro');
+  const home = homeSrc();
   it('제목과 검색 글자는 core에서 받고 머리줄은 내 정보로 연결한다',()=>{
     const find=read('src/components/FindScreen.astro');
     expect(find).toContain('HOME_SHELF_COPY.exploreTitle');
@@ -27,8 +28,8 @@ describe('§64 탐색 첫 화면 · 머리줄 내 정보', () => {
     expect(home).not.toMatch(/bottomCta=|bottomLink=/);
     expect(home.match(/<FindScreen home/g)).toHaveLength(1);
     const nav=home.split('<nav class="home-quick"')[1].split('</nav>')[0];
-    expect(nav.match(/href="[^"]+"/g)).toEqual(['href="/me/"','href="/week/"','href="/team/?board=1"']);
-    expect(nav).toContain('aria-controls="due-box"');
+    expect(nav.match(/href="[^"]+"/g)).toEqual(['href="/me/"','href="/week/"','href="/team/?board=1"','href="/soon/"']);   // 넷째 곧 열릴 공고(정한모양-곧열릴공고 12/27)
+    expect(nav).toMatch(/aria-controls=\{home \? 'due-box'|aria-controls="due-box"/);
   });
   it('탐색 목록 아래 분류·태그·주별·포트폴리오 링크를 보존한다',()=>{
     const find=read('src/components/FindScreen.astro');
@@ -80,7 +81,7 @@ describe('walk 12/07 — 앞에 슬래시가 겹친 주소(//start/)로 들어�
     expect(read('src/components/StartConditions.astro')).toMatch(/location\.pathname\.replace\(\/\^\\\/\{2,\}\/, '\/'\)/);
   });
   it('고정 주 버튼 없이 PC 빠른 길과 목록이 서로 다른 열을 사용한다',()=>{
-    const h=read('src/pages/index.astro');
+    const h=homeSrc();
     expect(h).not.toMatch(/bottomCta|position: fixed|<details/);
     expect(h).toContain('grid-template-columns: minmax(180px, 16fr) minmax(0, 46fr) minmax(0, 38fr)');
     expect(h).toContain('.home-side { position: sticky');

@@ -84,6 +84,7 @@ export function sitePaths(): string[] {
     ...TRACKS.map(portfolioPath),
     '/about/',
     '/week/',
+    '/soon/', // 곧 열릴 지원사업(2027 창업지원사업 통합공고 달별)
     `/digest/${generatedAt}/`,
     `/ai-ok/${generatedAt}/`,
     `/solo/${generatedAt}/`,

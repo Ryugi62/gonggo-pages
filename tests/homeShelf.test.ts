@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { HOME_SHELF_COPY } from '@gonggokok/core';
 import { doorScript } from '../src/application/doorScript.ts';
 import { continueInputOf, continueHrefOf, shelfDetailUrl, savedOpenCount, HOME_SHELF_FETCH_MAX, attachTargets, targetsOf } from '../src/application/homeShelf.ts';
+import { homeSrc } from './_homeSrc.ts';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 
@@ -56,7 +57,7 @@ describe('필터의 「N건 보기」와 목록 건수가 같은 자료를 센�
 });
 
 describe('첫 화면 구조 — 홈이 곧 탐색기', () => {
-  const home = read('src/pages/index.astro');
+  const home = homeSrc();
   const find = read('src/components/FindScreen.astro');
   it('홈은 기존 찾기 화면(FindScreen)을 그대로 쓴다 — 검색칸·칩·필터·정렬·더 보기·위치 복원', () => {
     expect(home).toMatch(/<FindScreen home \/>/);
@@ -87,7 +88,7 @@ describe('첫 화면 구조 — 홈이 곧 탐색기', () => {
 });
 
 describe('12/16 3판 실측 — PC 옆 공간·모바일 같은 기능·깨진 그림', () => {
-  const home = read('src/pages/index.astro');
+  const home = homeSrc();
   const layout = read('src/layouts/Layout.astro');
   it('PC(≥1100px)는 3단: 탐색 목록이 주, 옆 칸은 이어서 하기 + 빠른 길(저장·마감 달력·팀원) — 같은 aside가 모바일에선 목록 위', () => {
     expect(home).toContain('<Layout');
