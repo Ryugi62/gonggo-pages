@@ -99,6 +99,8 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
     'https://allforyoung.com/posts/91239', 'https://allforyoung.com/posts/91101', // 404
     'https://www.superookie.com/activities/6ac4ade1b5af7a5a4a0aeea4', 'https://www.superookie.com/activities/6a2fbab93e60060836542552', // 지난 공고
     'https://earn.superteam.fun/grants/korea-grants', ST, // Applications Paused
+    'https://pms.ripc.org/www/main.do', // 첫 화면뿐, 이름으로 찾음: 경남 IP창업존 34기 7/8 끝 (AC-85-8)
+    'https://www.prosports.or.kr/news/m01/main', // 공지 목록뿐, 구단별 채용 45건 모두 마감 (AC-85-8)
   ];
   it('끝난 공고는 열린 공고로 안 나온다', () => {
     for (const u of CLOSED) expect([u, isOpen(by(u), today)]).toEqual([u, false]);
