@@ -22,7 +22,8 @@ const MIN = 8, MIN_BIZ = 12;
 /** 예고 줄과 같은 실제 공고의 slug, 없으면 null. 지금 열린(마감 ≥ today 또는 상시) 2027년 판 공고만 본다.
  *  모집공고명 열쇠(8자 이상)나 사업명 열쇠(12자 이상, 짧은 사업명은 흔한 말이라)가 공고 이름 열쇠에 들어 있고, 모집 대상(주관기관/기업)이 같아야 같다 */
 export function matchOpen(u: Upcoming, open: readonly Open[], today = '0000-00-00'): string | null {
-  const keys = [[u.title, MIN], [u.biz, MIN_BIZ]].map(([s, n]) => [nameKey(s as string), n] as const).filter(([k, n]) => k.length >= n).map(([k]) => k);
+  const t = nameKey(u.title), b = nameKey(u.biz);
+  const keys = [...(t.length >= MIN ? [t] : []), ...(b.length >= MIN_BIZ ? [b] : [])];
   if (!keys.length) return null;
   const role = ROLE.test(u.title), places = placesOf(u);
   for (const o of open) {
