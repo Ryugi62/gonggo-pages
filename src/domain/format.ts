@@ -35,11 +35,20 @@ const OPEN = '(?:[(\\[【「『〈《][ \\u00a0]*)+';   // 「((태」·「(〈�
 /** 괄호 뒤가 날짜·수 덩어리면 괄호까지 그 덩어리로(「14시간(144,480원)」), 아니면 다음 한 글자만 글로 묶는다 */
 /** 12/26 디자이너 — 원문 괄호 안쪽 띄어쓰기( 낱말 … 낱말 )에서 닫는 괄호 앞 띄어쓰기도 줄바꿈 자리가 아니다. 끝 낱말·띄어쓰기·닫는 괄호를 한 덩어리로.
  *  낱말은 띄어쓰기나 여는 괄호 바로 뒤에서 시작할 때만(16자까지) — 긴 영어 낱말을 태그로 가르지 않게. 덩어리(날짜·수·( 원 ))가 닫는 괄호 바로 앞이면 그 덩어리에 붙인다 */
-const CLOSE_TAIL = '(?:[ \\u00a0]+[)\\]】」』〉》]+)?';
+const CLOSERS = "[)\\]】」』〉》]+['’”]?";
+/** 12/26 전체 재기 10쪽 — 띄어쓰기 없이 붙은 닫는 괄호도 사파리 26.4는 덩어리 뒤(21일⏎)), 기호 뒤(100%⏎), 어때?⏎]), 겹친 괄호 사이(턴형)⏎」)에서 가른다.
+ *  덩어리 뒤 닫는 괄호는 덩어리에 붙인다. 기호 뒤나 겹친 닫는 괄호(RISKY_END)는 띄어쓰기·여는 괄호부터 그 낱말 통째로 글(inline)로 묶는다 —
+ *  묶음이 낱말 가운데서 시작하면 크롬이 그 앞에서 줄을 바꾼다(주세요⏎.), 담다⏎!」). 한글·영어·한자 뒤 홑 닫는 괄호(지원), 溫談))는 사파리도 안 가르니 그대로 */
+const CLOSE_TAIL = `(?:[ \\u00a0]*${CLOSERS})?`;
+const RISKY_END = `(?:[)\\]】」』〉》]{2,}|(?<=[^가-힣A-Za-z\\u3040-\\u30ff\\u4e00-\\u9fff])[)\\]】」』〉》]+)['’”]?`;
+const CLOSE_TIGHT = `(?<![^\\s])[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}${RISKY_END}`;
 const CLOSE_PAREN = '(?<![^\\s(\\[【「『〈《])[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}[ \\u00a0]+[)\\]】」』〉》]+';
 const WORD_CLOSE = '[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}[ \\u00a0]+[)\\]】」』〉》]+';   // 「( 모집대상 )」처럼 한 낱말 괄호는 통째로
+const OPEN_GROUP = `${OPEN}[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}${RISKY_END}`;   // 「(인턴형)」」·「(‘25.12.30.)」 — 괄호 통째로
 const OPEN_PAREN = `${OPEN}(?:${WORD_CLOSE}|${LUMP_SOURCE}|${WORD_PAREN.replace('(?<![가-힣(])', '')}|[A-Za-z0-9]{2,12}(?![A-Za-z0-9])|[^\\s(\\[【「『〈《)\\]】」』〉》])${CLOSE_TAIL}`;
-const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${OPEN_PAREN}|${CLOSE_PAREN}`, 'g');
+const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${OPEN_GROUP}|${OPEN_PAREN}|${CLOSE_PAREN}|${CLOSE_TIGHT}`, 'g');
+const TIGHT_ONLY = new RegExp(`^(?:${OPEN_GROUP}|${CLOSE_TIGHT})$`);   // 붙은 닫는 괄호 묶음도 글(inline)로 — 날짜·시각·수 덩어리(LUMP_ONLY)는 전처럼 칸
+const LUMP_ONLY = new RegExp(`^(?:(?:${LUMP_SOURCE})|(?:${WORD_PAREN}))${CLOSE_TAIL}$`);
 const OPEN_ONLY = new RegExp(`^(?:${OPEN}(?:${WORD_CLOSE}|[A-Za-z0-9]{2,12}${CLOSE_TAIL}|[^\\s]${CLOSE_TAIL})|${CLOSE_PAREN})$`);   // 영어 낱말은 통째로(「(NGO」 — 낱말을 태그로 가르지 않게). 닫는 괄호 덩어리도 글(inline)로
 /** 목록 줄의 부문 마감 글을 이름과 날짜로 가른다(「제출 2027년 」 + 「2월 24일(수) 18:00」). 날이 지나면 dayScript가 같은 자리에서 다시 가르므로
  *  날짜 쪽을 줄바꿈 금지 칸 하나로 두면 스크립트를 늘리지 않고도 묶음이 남는다(12/24 r1 작은 것 1). 날짜가 없으면 null */
@@ -123,7 +132,7 @@ export function keepParts(text: string, room: number = ROOM.text): { text: strin
   let at = 0;
   for (const m of text.matchAll(LUMP)) {
     if (m.index > at) plain(text.slice(at, m.index), at);
-    out.push(OPEN_ONLY.test(m[0]) ? { text: m[0], keep: true, inline: true, ...(CJK_BEFORE.test(text.slice(0, m.index)) ? { brk: true as const } : {}) } : { text: m[0], keep: true });
+    out.push(OPEN_ONLY.test(m[0]) || (TIGHT_ONLY.test(m[0]) && !LUMP_ONLY.test(m[0])) ? { text: m[0], keep: true, inline: true, ...(CJK_BEFORE.test(text.slice(0, m.index)) ? { brk: true as const } : {}) } : { text: m[0], keep: true });
     at = m.index + m[0].length;
   }
   if (at < text.length) plain(text.slice(at), at);

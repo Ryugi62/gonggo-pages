@@ -6,7 +6,7 @@ const open = (s: string) => keepParts(s).filter((p) => p.inline).map((p) => p.te
 describe('여는 괄호는 다음 글자와 한 줄', () => {
   it('제목 속 괄호, 겹친 괄호, 영어, 대괄호', () => {
     expect(open('2027 국제수산박람회(보스턴ㆍ바르셀로나) 참가기업 모집')).toEqual(['(보']);
-    expect(open('참여기업 모집 공고(전북해외통상거점센터(베트남))')).toEqual(['(전', '(베']);
+    expect(open('참여기업 모집 공고(전북해외통상거점센터(베트남))')).toEqual(['(전', '(베트남))']);   // 12/26 겹친 닫는 괄호는 괄호 통째로
     expect(open('모집 수정 공고(FOODEX JAPAN)')).toEqual(['(FOODEX']);
     expect(open('[공고] 「백년나이트 : WICKED」')).toEqual(['[공', '「백']);
   });
@@ -54,14 +54,14 @@ describe('덜 때 괄호 묶음을 날짜 묶음보다 먼저 던다', () => {
 describe('괄호 뒤 덩어리는 괄호까지 한 덩어리', () => {
   const kept = (s: string) => keepParts(s).filter((p) => p.keep).map((p) => [p.text, !!p.inline]);
   it('수·날짜·낱말 속 괄호가 이어지면 그 덩어리(칸)로', () => {
-    expect(kept('주 최대 14시간(144,480원), 월')).toEqual([['(144,480원', false]]);
-    expect(kept('공고(대학(원)생)')).toEqual([['(대학(원)생', false]]);
+    expect(kept('주 최대 14시간(144,480원), 월')).toEqual([['(144,480원)', false]]);
+    expect(kept('공고(대학(원)생)')).toEqual([['(대학(원)생)', false]]);
     expect(kept('2027년 2월 1일(월) (온라인)')).toEqual([['2월 1일(월)', false], ['(온', true]]);
   });
 });
 describe('괄호 뒤 영어 낱말은 가르지 않는다', () => {
   it('(NGO 통째로, 12자 넘는 낱말은 첫 글자만', () => {
-    expect(open('비영리단체(NGO) 모집')).toEqual(['(NGO']);
+    expect(open('비영리단체(NGO) 모집')).toEqual(['(NGO)']);   // 12/26 덩어리에 붙은 닫는 괄호도 함께
     expect(open('(Photography Competition)')).toEqual(['(Photography']);
     expect(open('(Internationalization)')).toEqual(['(I']);
   });
