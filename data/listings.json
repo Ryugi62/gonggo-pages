@@ -119784,6 +119784,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "impactonomics-61131025",
+   "name": "Impactonomics",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/impactonomics-iim-sambalpur-1888122",
+   "organizer": "Indian Institute of Management (IIM), Sambalpur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "justcodeit-hackathon-9dfa7d9d",
    "name": "JustCodeIt Hackathon",
    "category": "해커톤",
