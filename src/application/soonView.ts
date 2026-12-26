@@ -1,9 +1,11 @@
 // 곧 열릴 쪽 줄·펼침·미리보기 HTML(정한모양-곧열릴공고-2026-12-27 §3·§4). 서버와 스크립트가 같은 함수로 그려 열릴 때 줄이 바뀌지 않는다. 순수
 import type { SoonRow } from './upcoming.ts';
-import { dDayLabel } from '../domain/format.ts';
+import { dDayLabel, keepParts, withStop, ROOM } from '../domain/format.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
 
 const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+/** 12/27 — 줄 글에 괄호 묶음(SPEC §79). 사파리 26.4는 「육성(⏎프리팁스)」처럼 여는 괄호 바로 뒤에서 줄을 바꾼다. 덩어리는 keepParts 한 곳, 모양은 Keep.astro flat과 같게(nobr — .row .rt span 규칙에 안 걸림) */
+export const kept = (s: string, room: number = ROOM.text): string => withStop(keepParts(s, room)).map((p) => (p.keep ? `${p.brk ? '<wbr>' : ''}<nobr>${esc(p.text)}</nobr>` : p.brk ? (p.soft ? '<wbr class="w">' : '<wbr>') : esc(p.text))).join('');
 const mon = (m: string): number => Number(m.slice(5));
 const dday = (deadline: string | null, today: string): { label: string; tone: string } => {
   if (!deadline) return { label: '상시', tone: '' };
@@ -18,7 +20,7 @@ export const line3 = (r: SoonRow): string => (r.over ? '아직 실제 공고를 
 export const monthHead = (m: string): string => `${m.slice(0, 4)}년 ${mon(m)}월`;
 
 export function rowHtml(r: SoonRow, today: string): string {
-  const rt = (live: boolean) => `<span class="rt">${live ? '<span class="up-live">공고 떴어요</span>' : ''}<b>${esc(r.biz)}</b><span>${esc(line2(r))}</span><span class="cmp">${esc(line3(r))}</span></span>`;
+  const rt = (live: boolean) => `<span class="rt">${live ? '<span class="up-live">공고 떴어요</span>' : ''}<b>${kept(r.biz, ROOM.row)}</b><span>${kept(line2(r))}</span><span class="cmp">${kept(line3(r))}</span></span>`;
   if (isLive(r)) {
     const d = dday(r.l!.deadline, today);
     return `<li data-up="${r.id}"><a class="row up" href="/g/${esc(r.l!.slug)}/"><span class="bd${d.tone ? ` ${d.tone}` : ''}">${d.label}</span>${rt(true)}</a></li>`;
@@ -38,7 +40,7 @@ export const moreHtml = (r: SoonRow, today: string, src: string): string =>
   `<div class="up-more" id="up-x-${r.id}">${body(r, today)}<p class="up-src">${SRC_NOTE}<br><a href="${esc(src)}" target="_blank" rel="noopener">통합공고 원문 보기 ↗</a></p></div>`;
 /** PC: 오른쪽 미리보기 칸 */
 export const previewHtml = (r: SoonRow, today: string, src: string): string =>
-  `<div class="up-pv"><small>곧 열림 · ${esc(tagText(r))}</small><h2>${esc(r.biz)}</h2><hr><div class="up-more">${body(r, today)}</div>`
+  `<div class="up-pv"><small>곧 열림 · ${esc(tagText(r))}</small><h2>${kept(r.biz, ROOM.title)}</h2><hr><div class="up-more">${body(r, today)}</div>`
   + `<a class="src-btn" href="${esc(src)}" target="_blank" rel="noopener">통합공고 원문 보기 ↗</a><p class="up-src up-c">신청 단추는 실제 공고가 뜨면 생겨요. 예정 달은 바뀔 수 있어요.</p></div>`;
 
 /** 달 묶음 목록 HTML. 7월 이후 첫 달 머리에 m-later */
