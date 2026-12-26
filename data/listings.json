@@ -114535,6 +114535,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "prompt-to-profit-turn-waste-into-worth-with-ai-fc784700",
+   "name": "PROMPT TO PROFIT – Turn Waste into Worth with AI",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/prompt-to-profit-turn-waste-into-worth-with-ai-pragati-engineering-college-pec-surampalem-1890631",
+   "organizer": "Pragati Engineering College (PEC), Surampalem",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "thousand-faces-ignisense-2027-b110c964",
    "name": "Thousand Faces - Ignisense 2027",
    "category": "공모전",
@@ -120967,6 +120992,31 @@
    "rolling": false,
    "url": "https://unstop.com/hackathons/hack-a-thon-70-iim-sambalpur-1888216",
    "organizer": "Indian Institute of Management (IIM), Sambalpur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "insight-ignite-2-0-47225d76",
+   "name": "Insight Ignite 2.0",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/insight-ignite-20-lal-bahadur-shastri-institute-of-management-lbsim-delhi-1889827",
+   "organizer": "Lal Bahadur Shastri Institute of Management (LBSIM), Delhi",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
