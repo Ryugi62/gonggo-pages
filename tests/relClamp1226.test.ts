@@ -19,4 +19,10 @@ describe('비슷한 공고 이름 줄 수', () => {
     expect(src('../src/components/DetailFit.astro')).toMatch(/clampRelNames\(document\)/);
     for (const p of ['../src/pages/g/[slug].astro', '../src/components/RelatedRows.astro', '../src/layouts/Layout.astro']) expect(src(p)).not.toContain('data-rows=rel]');
   });
+  it('12/27 읽는 법 쪽은 상세 스크립트가 없어 목록이 있을 때만 같은 CSS를 쪽에 직접 단다', () => {
+    const r = src('../src/pages/g/[slug]/read.astro');
+    expect(r).toMatch(/import \{ REL_CLAMP_CSS \} from '\.\.\/\.\.\/\.\.\/application\/relClamp\.ts'/);
+    expect(r).toMatch(/closed && related\.length > 0 && <style is:inline set:html=\{REL_CLAMP_CSS\} \/>/);
+    expect(r).not.toContain('-webkit-line-clamp');
+  });
 });

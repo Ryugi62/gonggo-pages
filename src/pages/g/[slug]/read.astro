@@ -20,6 +20,7 @@ import { isAudition } from '../../../domain/topic.ts';
 import { categorySlug } from '../../../domain/category.ts';
 import { deadlineEvent, googleAddUrl, alarmDays, alarmNote, calAddIntent } from '../../../domain/ics.ts';
 import { IS_AWS } from '../../../infrastructure/config.ts';
+import { REL_CLAMP_CSS } from '../../../application/relClamp.ts';
 import type { PublicListing } from '../../../domain/listing.ts';
 
 export function getStaticPaths() {
@@ -50,6 +51,8 @@ const cta = closed
 
   <ReadCard card={card} facts={facts} />
 
+  {/* 12/27 상세 스크립트가 없는 쪽이라 비슷한 공고 이름 두 줄(359 이하 세 줄) 모양을 직접 단다. 넘치면 빌드 시험(40KB)이 걸린다 */}
+  {closed && related.length > 0 && <style is:inline set:html={REL_CLAMP_CSS} />}
   {closed && (
     <section class="rd-closed" style="margin-top:32px" aria-labelledby="rd-cl-h">
       <h2 id="rd-cl-h">지금 낼 수 있는 비슷한 공고</h2>
