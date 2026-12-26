@@ -112156,6 +112156,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "craft-n-code-gujarat-ab3b1616",
+   "name": "Craft N Code Gujarat",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/craft-n-code-gujarat-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iii-1889920",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "This State Round is exclusively for students studying in colleges across Gujarat. Please register only if your institution is located in Gujarat.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "craft-n-code-haryana-32af01e6",
    "name": "Craft N Code Haryana",
    "category": "해커톤",
@@ -132803,6 +132828,33 @@
     "open": false,
     "unsure": true,
     "abroad": "인도에 있는 사람만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "valuedge-modeling-valuation-challenge-7e198fa4",
+   "name": "ValuEdge – Modeling & Valuation Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/valuedge-modeling-valuation-challenge-arthaniti-the-financial-call-business-strategy-and-analytics-club-mnn-1891131",
+   "organizer": "Business Strategy and Analytics Club , MNNIT Allahabad",
+   "prize": null,
+   "eligibilityQuote": "Open to UG and PG students, this event challenges you to turn raw financial data into a convincing investment recommendation.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
