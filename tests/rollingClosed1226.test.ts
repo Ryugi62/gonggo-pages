@@ -104,6 +104,8 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
     'https://www.prosports.or.kr/news/m01/main', // 공지 목록뿐, 구단별 채용 45건 모두 마감 (AC-85-8)
     'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126286', // 창원 지식재산진흥 추가모집: 창원산업진흥원 원문 종료(12/25 닫은 117942의 뒤 글)
     'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128187', // 경남 2차 ICT 정보보호 추가모집: 경남테크노파크 원문이 만료된 게시글(12/25 닫은 123682의 뒤 글)
+    'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127870', // 안산 기술코칭 추가모집: 경기테크노파크 접수 기간 11/24 12:00 끝(기업마당은 예산 소진시까지)
+    'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127988', // 강원 ICT 정보보호 재공고: 강원테크노파크가 완료로 표시
   ];
   it('끝난 공고는 열린 공고로 안 나온다', () => {
     for (const u of CLOSED) expect([u, isOpen(by(u), today)]).toEqual([u, false]);
@@ -115,12 +117,9 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
     expect(yc.length).toBeGreaterThanOrEqual(19);
     for (const l of yc) expect([l.name, isOpen(by(l.url), today)]).toEqual([l.name, false]);
   });
-  it('강원 ICT 정보보호 재공고는 열려 있고, 접수가 끝난 분야와 받는 분야를 주최 원문대로 싣는다', () => {
-    const u = 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127988';
-    expect(isOpen(by(u), today)).toBe(true);
-    const t = shownBodies().get(u)!.lines.join('\n');
-    expect(t).toMatch(/접수 마감: ① 정보보호 컨설팅 및 IT 보안 패키지 도입/);
-    expect(t).toMatch(/모집 중: ② 클라우드 보안서비스\(SECaaS\) 패키지/);
+  it('강원 ICT 정보보호 재공고는 닫혔으니 모집 중이라는 말을 덧붙이지 않는다', () => {
+    const t = (shownBodies().get('https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127988')?.lines ?? []).join('\n');
+    expect(t).not.toMatch(/모집 중/);
   });
   it('모음 사이트에 날짜가 있어도 주최 쪽이 상시라고 한 두 쪽은 상시 그대로다', () => {
     // 아름다운가게 주최 신청 쪽은 기간 제한 없음(12/24), 생성형 AI 교육 신청 폼은 12/26에도 열려 있음
