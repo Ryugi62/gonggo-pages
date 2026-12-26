@@ -124202,6 +124202,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "vimarsh-2027-af8ef2ed",
+   "name": "Vimarsh-2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/vimarsh-2027-delhi-school-of-economics-dse-new-delhi-1891410",
+   "organizer": "Delhi School of Economics (DSE), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Management, Arts, Commerce, Sciences & Others, Engineering Students, Undergraduate, Postgraduate",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "yesm-memesis-meme-making-09fc2c31",
    "name": "YESM - Memesis (Meme Making)",
    "category": "공모전",
