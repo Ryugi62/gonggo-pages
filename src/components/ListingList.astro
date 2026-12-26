@@ -6,3 +6,10 @@ interface Props { items: PublicListing[]; group?: string; cap?: number; hideCate
 const { items, group = 'list', cap, hideCategory = false } = Astro.props;
 ---
 <RelatedRows items={items} group={group} cap={cap} hideCategory={hideCategory} />
+<style is:global>
+  /* §89 분류 목록 둘째 줄: 누가가 길면 그 자리에서만 말줄임, 마감은 늘 한 줄 끝에(320에서도 한 줄). 목록 쪽에만 싣는다(상세 40KB 한도) */
+  .row .rt span.ln { display: flex; min-width: 0; }
+  .row .rt span.ln > span { display: block; margin: 0; }
+  .row .rt span.ln > .who { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .rt span.ln > .rest { flex: 0 0 auto; white-space: pre; }
+</style>
