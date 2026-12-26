@@ -56,3 +56,8 @@ describe('묶음은 띄어쓰기나 괄호에서 시작한다 — 크롬이 낱�
     expect(inl('동아리 온담(溫談) 모집')).toEqual(['(溫']);
   });
 });
+describe('영어 낱말 뒤 붙은 닫는 괄호는 그대로', () => {
+  it('(IIIT), 는 전처럼 (IIIT 만', () => {
+    expect(keepParts('Information Technology (IIIT), Bhagalpur').filter((p) => p.inline).map((p) => p.text)).toEqual(['(IIIT']);
+  });
+});

@@ -61,7 +61,7 @@ describe('괄호 뒤 덩어리는 괄호까지 한 덩어리', () => {
 });
 describe('괄호 뒤 영어 낱말은 가르지 않는다', () => {
   it('(NGO 통째로, 12자 넘는 낱말은 첫 글자만', () => {
-    expect(open('비영리단체(NGO) 모집')).toEqual(['(NGO)']);   // 12/26 덩어리에 붙은 닫는 괄호도 함께
+    expect(open('비영리단체(NGO) 모집')).toEqual(['(NGO']);
     expect(open('(Photography Competition)')).toEqual(['(Photography']);
     expect(open('(Internationalization)')).toEqual(['(I']);
   });
