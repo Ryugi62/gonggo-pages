@@ -50,8 +50,8 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
     </div>
     <p data-month-note role="status"></p>
   </section>
-<p id="find-loading" class="sub" role="status" hidden>공고를 불러오고 있어요</p>
 <div class="find-meta" id="find-meta">
+  <p id="find-loading" class="sub" role="status" hidden>공고를 불러오고 있어요</p>
   <p class="sub find-count"><span id="count">{listings.length}</span>건</p>
   <button type="button" class="watch-toggle" data-watch-toggle hidden></button>
   <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}><span id="sort-label">{sortChipLabel('soon')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
@@ -124,6 +124,11 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   #facet-clear { margin-top: 8px; }
   #find-meta[hidden], #list-wrap[hidden], #facet-clear[hidden], .find-chips .chip[hidden] { display: none; }
   .find-count { margin: 0; font-size: 14px; }
+  /* §87 목록 자료를 받는 동안 줄은 안 보이되 자리는 남긴다 — 접으면 아래 분류 구역이 올라왔다 내려간다. 불러오는 글은 건수 자리에 겹친다 */
+  .find-meta { position: relative; }
+  #list-wrap.wait, #soon-row.wait, .find-meta.wait > :not(#find-loading) { visibility: hidden; }
+  #find-loading { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: 14px; }
+  #find-loading[hidden] { display: none; }
   #list-wrap > .rel { margin-top: 8px; }
   #list-wrap .row .rt span.fit { display: inline; margin: 0; color: var(--brand-text); font-weight: 600; }
   #sentinel { height: 1px; }
@@ -403,18 +408,20 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   let touched = false;
   async function load() {
     $('err').hidden = true;
-    $('find-loading').hidden = false;
+    const wait = (on: boolean) => { $('find-loading').hidden = !on; for (const id of ['list-wrap', 'find-meta', 'soon-row']) $(id).classList.toggle('wait', on); };
+    $('list-wrap').hidden = $('find-meta').hidden = false;
+    $('soon-row').hidden = soonOnly || !canFold(st);   // 곧 뜰 접힌 줄 자리도 남긴다
     $('list-wrap').setAttribute('aria-busy', 'true');
-    $('list-wrap').hidden = $('find-meta').hidden = $('soon-row').hidden = true;
+    wait(true);
     try {
       const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
       const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets, facetsOf(raw));
-    } catch { $('err').hidden = false; return; }
-    finally { $('find-loading').hidden = true; $('list-wrap').removeAttribute('aria-busy'); }
+    } catch { wait(false); $('list-wrap').hidden = $('find-meta').hidden = $('soon-row').hidden = true; $('err').hidden = false; return; }
+    finally { $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();
     shelf.load(pool, today, true); syncSearches();
-    $('list-wrap').hidden = $('find-meta').hidden = false;
+    wait(false);   // 새 줄을 그리는 것과 같은 차례에 보인다
     if (touched) st.shown = FIND_PAGE;
     const y = touched ? null : initialY;
     paint();
