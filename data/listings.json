@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26",
+ "generatedAt": "2026-12-27",
  "listings": [
   {
    "slug": "2026-b311bd85",
@@ -95941,9 +95941,7 @@
    "organizer": "Baton systems",
    "prize": null,
    "eligibilityQuote": "Open to final-year students from BCA, B.E., B.Tech, MCA, and M.Tech programmes. Students from any academic background or engineering branch are eligible to participate. Students from colleges across Kerala and Tamil Nadu are the primary target participants.",
-   "tags": [
-    "대학생"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -95976,6 +95974,31 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "beat-the-clock-ai-basics-challenge-7640ee59",
+   "name": "Beat the Clock: AI Basics Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-26",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/beat-the-clock-ai-basics-challenge-mangalmay-institute-of-management-and-technology-1892700",
+   "organizer": "Mangalmay Institute of Management and Technology",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -96103,8 +96126,7 @@
     "region": null,
     "business": null,
     "open": false,
-    "unsure": true,
-    "abroad": "인도에 있는 사람만"
+    "unsure": true
    },
    "clauses": [
     {
@@ -98282,6 +98304,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "my-2027-make-it-happen-night-36bb7807",
+   "name": "My 2027: Make It Happen Night",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/my-2027-make-it-happen-night-madhav-institute-of-technology-and-science-1892667",
+   "organizer": "Madhav Institute of Technology and Science",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "neuroai-hackathon-devpost-d4d95698",
    "name": "NeuroAI Hackathon (Devpost)",
    "category": "공모전",
@@ -98477,6 +98524,32 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "the-simulation-challenge-11db32e9",
+   "name": "The Simulation Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-27",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-simulation-challenge-iim-kashipur-1868324",
+   "organizer": "Indian Institute of Management (IIM), Kashipur",
+   "prize": null,
+   "eligibilityQuote": "The competition is open to all full-time students of any undergraduate, degree, or post-graduation courses, PAN India Individual participation Entry to this competition is free Round 1: The Simulation Round",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true,
+    "abroad": "인도에 있는 학교 학생만"
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -100687,6 +100760,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "hack-the-new-year-2027-050a2a9c",
+   "name": "Hack The New Year 2027",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2026-12-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/hack-the-new-year-2027-lgtm-1887611",
+   "organizer": "LGTM",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "hansinnoverse-2-0-31893950",
    "name": "HansInnoverse 2.0",
    "category": "공모전",
@@ -100725,6 +100823,31 @@
    "organizer": "LG헬로모바일",
    "prize": null,
    "eligibilityQuote": "현재 헬로모바일을 이용 중인 고객 또는 번호 이동 예정인 분 통신비 절약 경험과 사용 후기를 주변 지인과 공유하고 싶은 분 가족, 친구 등 주변에 헬로모바일 경험 공유가 가능한 분 개인 블로그, 인스타그램, 유튜브 등 SNS 채널에 콘텐츠 업로드가 가능한 분 온라인 커뮤니티 활동에 관심이 있거나 활발하게 활동 중인 분 카카오톡, 네이버 밴드 등 메신저를 활용한 공유 활동이 가능한 분 헬로모바일 친구추천 혜택을 적극 활용하고 싶은 분",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "lights-camera-action-quiz-8-popcorn-products-plu-368942ef",
+   "name": "Lights, Camera, Action : Quiz 8: Popcorn, Products & Plushies",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/lights-camera-action-quiz-8-popcorn-products-plushies-iim-rohtak-1892688",
+   "organizer": "Indian Institute of Management (IIM), Rohtak",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -101894,6 +102017,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "business-mandate-fa5ab149",
+   "name": "Business Mandate",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/business-mandate-manipal-entrepreneurship-summit-2027-manipal-institute-of-technologymanipal-1891232",
+   "organizer": "Manipal Institute of Technology,Manipal",
+   "prize": null,
+   "eligibilityQuote": "Open to students from all colleges and universities. Team Size: 3–4 members. Inter-college teams are not allowed. Students from different branches and specialisations can form a team. Individual participation is not allowed. Each participant can be part of only one team.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -112796,6 +112946,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "lights-camera-action-quiz-10-songs-hashtags-desi-164a3e33",
+   "name": "Lights, Camera, Action : Quiz 10: Songs, Hashtags & Desi Dubbing",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/lights-camera-action-quiz-10-songs-hashtags-desi-dubbing-iim-rohtak-1892748",
+   "organizer": "Indian Institute of Management (IIM), Rohtak",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "manoeuvre-techkriti-iit-kanpur-9ad187eb",
    "name": "Manoeuvre | TECHKRITI | IIT KANPUR",
    "category": "해커톤",
@@ -113203,6 +113378,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ranneeti-6add3b27",
+   "name": "Ranneeti",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/ranneeti--1893761",
+   "organizer": "Indian Institute of Management (IIM), Raipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -114114,6 +114313,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "chaos-captain-campus-ambassador-program-2027-be9c832f",
+   "name": "Chaos Captain - Campus Ambassador Program 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/chaos-captain-campus-ambassador-program-2027-iim-bangalore-1893683",
+   "organizer": "IIM Bangalore",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "consult-school-5-0-44ba8c0d",
    "name": "Consult School 5.0",
    "category": "공모전",
@@ -114266,6 +114490,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "fore-got-lit-genesis-2027-8a4f5001",
+   "name": "FORE Got LIT | Genesis 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/fore-got-lit-genesis-2027-fore-school-of-management-new-delhi-1893403",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to all college students (UG and PG). Team size: Minimum 2 and maximum 4 members. Solo participation is not allowed. Inter-college teams are allowed. Inter-specialization teams are allowed.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "friday-night-blockbuster-online-mela-quiz-f767427c",
    "name": "Friday Night Blockbuster - Online MELA Quiz",
    "category": "공모전",
@@ -114360,6 +114611,31 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "indian-equities-prediction-challenge-8bdc2c61",
+   "name": "Indian Equities Prediction Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/indian-equities-prediction-challenge-indiastox-1892649",
+   "organizer": "Indiastox",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -114612,6 +114888,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "sampatti-2027-4687be9a",
+   "name": "Sampatti 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/sampatti-2027-fore-school-of-management-new-delhi-1891690",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to students from all B-Schools.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "thousand-faces-ignisense-2027-b110c964",
    "name": "Thousand Faces - Ignisense 2027",
    "category": "공모전",
@@ -114626,6 +114927,31 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "yuva-parliament-f6829513",
+   "name": "YUVA Parliament",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-01",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/yuva-parliament-fore-pitchers-club-fore-school-of-management-fsm-new-delhi-1892652",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -115236,6 +115562,30 @@
    "organizer": "Avantika University",
    "prize": null,
    "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "unboxing-chaos-f576da77",
+   "name": "Unboxing Chaos",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-02",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/unboxing-chaos-fore-school-of-management-new-delhi-1893545",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -115938,6 +116288,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "brain-rush-ca288d06",
+   "name": "BRAIN RUSH",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/brain-rush-ergons-community-1892699",
+   "organizer": "Ergons community",
+   "prize": null,
+   "eligibilityQuote": "The competition is open to students from all colleges, universities, and academic backgrounds. Anyone with curiosity and a willingness to learn is welcome to participate.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "catalyst-2027-the-algo-trading-challenge-9d90ac1f",
    "name": "Catalyst 2027 (The Algo Trading Challenge)",
    "category": "공모전",
@@ -116026,6 +116403,31 @@
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/consigliere-130-narsee-monjee-institute-of-management-studies-nmims-mumbai-1875513",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "consultium-39093917",
+   "name": "Consultium",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/consultium-bash-90-business-associates-special-hours-iit-bhu-1893783",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
@@ -116523,6 +116925,31 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "prodhive-product-management-case-competition-bf7761b9",
+   "name": "Prodhive: Product Management Case Competition",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-03",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/prodhive-product-management-case-competition-bash-90-business-associates-special-hours-iit-bhu-1891550",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -117410,6 +117837,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "chanakya-s-boardroom-the-king-s-dilemma-7834428f",
+   "name": "Chanakya's Boardroom: The King's Dilemma",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-04",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/chanakyas-boardroom-the-kings-dilemma-fore-school-of-management-new-delhi-1891447",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to PGDM/MBA students from participating colleges. Team size: 3 to 4 members. Inter-college teams: Allowed. Inter-specialisation teams: Allowed. Team slots: Maximum 16",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "code-relay-9d7dd784",
    "name": "Code Relay",
    "category": "해커톤",
@@ -118233,6 +118687,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "brand-turnaround-1c39130f",
+   "name": "Brand Turnaround",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/brand-turnaround-case-construe-2027-st-xaviers-college-autonomous-kolkata-1888984",
+   "organizer": "St Xavier’s College (Autonomous), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Teams may consist of one or two participants. The event is open to all college students. Plagiarism or breach of deadlines will lead to disqualification.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "business-quiz-medha-manthan-6bde24f1",
    "name": "Business Quiz - Medha Manthan",
    "category": "공모전",
@@ -118320,6 +118801,33 @@
    "prize": null,
    "eligibilityQuote": "Open to students and working professionals worldwide. Teams must consist of 2–4 members. Individual participation is subject to the team-size requirement. Maximum overall capacity is 150 individual participants. Registration is completely free.",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "consulting-conclave-c03625fd",
+   "name": "Consulting Conclave",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/consulting-conclave-case-construe-2027-st-xaviers-college-autonomous-kolkata-1889017",
+   "organizer": "St Xavier’s College (Autonomous), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Teams may consist of one or two participants. The event is open to all college students. Plagiarism or breach of deadlines will lead to disqualification.",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -118795,6 +119303,33 @@
     "open": false,
     "unsure": true,
     "abroad": "인도에 있는 사람만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "policy-paradigm-68e8307b",
+   "name": "Policy Paradigm",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/policy-paradigm-case-construe-2027-st-xaviers-college-autonomous-kolkata-1889020",
+   "organizer": "St Xavier’s College (Autonomous), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Teams may consist of one or two participants. The event is open to all college students. Plagiarism or breach of deadlines will lead to disqualification.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -119759,6 +120294,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "flat-hack-605-e24a286f",
+   "name": "Flat Hack 605",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/flat-hack-605-ceptra-labs-1892403",
+   "organizer": "Ceptra Labs",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Experienced Professionals",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "gauntlet-11-0-tattva-talks-6b5f2d67",
    "name": "Gauntlet 11.0: Tattva Talks",
    "category": "공모전",
@@ -120341,6 +120901,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "the-impossible-prophecy-2d15f56b",
+   "name": "The Impossible Prophecy",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-impossible-prophecy-synalytiq27-symbiosis-college-of-arts-commerce-scac-pune-1892444",
+   "organizer": "Symbiosis College of Arts & Commerce (SCAC), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "the-last-economy-b5bcc4fc",
    "name": "The Last Economy",
    "category": "공모전",
@@ -120377,6 +120962,33 @@
    "organizer": "Indian Institute of Management (IIM), Sambalpur",
    "prize": null,
    "eligibilityQuote": "Open only to students of any college or university.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "the-talent-paradox-12235cf8",
+   "name": "The Talent Paradox",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-talent-paradox-iim-sambalpur-1888211",
+   "organizer": "Indian Institute of Management (IIM), Sambalpur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Open to undergraduate and postgraduate students from recognized institutions. Participation: Team participation only (individual entries are not allowed). Team Size: 2–4 members per team (1 nominated team leader). Inter-Specialization Teams: Allowed.",
    "tags": [
     "대학생"
    ],
@@ -120443,6 +121055,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "traitors-treasure-hunt-1ce171ee",
+   "name": "TRAITORS : Treasure Hunt",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/traitors-treasure-hunt-synalytiq27-symbiosis-college-of-arts-commerce-scac-pune-1892456",
+   "organizer": "Symbiosis College of Arts & Commerce (SCAC), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "udayam-rising-beyond-limits-9e10c62e",
    "name": "Udayam- Rising Beyond Limits",
    "category": "공모전",
@@ -120454,6 +121091,31 @@
    "organizer": "ICFAI Business School (IBS), Hyderabad",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "urja-the-power-equation-dc7673ba",
+   "name": "URJA – The Power Equation",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/urja-the-power-equation-synalytiq27-symbiosis-college-of-arts-commerce-scac-pune-1892410",
+   "organizer": "Symbiosis College of Arts & Commerce (SCAC), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -121059,6 +121721,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "coffee-contract-networking-event-85c8fa25",
+   "name": "Coffee Contract - Networking Event",
+   "category": "대외활동",
+   "kind": "공모",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/coffee-contract-networking-event-symbiosis-college-of-arts-commerce-scac-pune-1892402",
+   "organizer": "Symbiosis College of Arts & Commerce (SCAC), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "hack-a-thon-7-0-8f59fc0c",
    "name": "HACK-A-THON 7.0",
    "category": "해커톤",
@@ -121354,6 +122041,33 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: Open to all students",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "zenithon-2-0-zenith-of-hacks-burst-of-ideas-4a10f1df",
+   "name": "Zenithon 2.0 – Zenith of Hacks Burst of Ideas",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-07",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/zenithon-20-zenith-of-hacks-burst-of-ideas-panimalar-engineering-college-pec-chennai-1891302",
+   "organizer": "Panimalar Engineering College (PEC), Chennai",
+   "prize": null,
+   "eligibilityQuote": "2nd and 3rd year B.E./B.Tech students. Inter-college teams: not allowed (Only for Panimalar Engineering College Students) Inter-department / inter-specialization teams: allowed (Students from different departments can collaborate) A participant can be in only one team.",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -122397,6 +123111,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "mockstock-stock-market-simulation-2027-0788300a",
+   "name": "MOCKSTOCK: STOCK MARKET SIMULATION 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/mockstock-2027-commxcelsior-2027-kamala-nehru-college-knc-du-delhi-1892239",
+   "organizer": "Kamala Nehru College (KNC), University of Delhi, Delhi",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Open to all college students.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "pm-ai-bdai-10-d8cd51b7",
    "name": "PM, 마케팅, 영업, 인사, 교육, 데이터 등 '실무경험'이 필요한 사람 주목! AI·빅데이터 학회 BDAI 10기 운영진 모집",
    "category": "대외활동",
@@ -122446,6 +123187,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "the-impact-investor-70ee7129",
+   "name": "The Impact Investor",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-impact-investor-saarang-2027-sibm-pune-1893767",
+   "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122592,6 +123357,30 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "firstcheq-s-build-with-ai-challenge-entrepreneur-8a5c0b22",
+   "name": "FirstCheq's Build with AI challenge || Entrepreneurship Cel,",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/firstcheqs-build-with-ai-challenge-entrepreneurship-cel-e-cell-iit-bombay-1892683",
+   "organizer": "E-Cell, IIT Bombay",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -125136,6 +125925,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "walchand-imagine-cup-2027-5199a954",
+   "name": "Walchand Imagine Cup 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-12",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/walchand-imagine-cup-2027-wic-walchand-imagine-cup-wce-mlscmicrosoft-learn-students-club-1872848",
+   "organizer": "WCE MLSC(Microsoft Learn Students' Club)",
+   "prize": null,
+   "eligibilityQuote": "The event is open to students from all colleges across India, with teams of 1–4 members.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true,
+    "abroad": "인도에 있는 학교 학생만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-154d7ce5",
    "name": "'학교야, 반가워!' 우리 아이 초등학교 첫걸음 수기 공모전",
    "category": "공모전",
@@ -125763,6 +126578,31 @@
    "organizer": "National Institute of Technology (NIT), Rourkela",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "interview-fear-quiz-test-your-interview-readines-e8a94ba4",
+   "name": "Interview Fear Quiz – Test Your Interview Readiness with Kenowl",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/interview-fear-quiz-test-your-interview-readiness-with-kenowl-kenowl-1888605",
+   "organizer": "Kenowl",
+   "prize": null,
+   "eligibilityQuote": "Open to students and recent graduates aged 18 or older. Free to enter. One entry and one track per person.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -127771,6 +128611,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "questcon-ctf-27-f3c69aa2",
+   "name": "QUESTCON CTF 27",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/questcon-ctf-27-owasp-student-chapter-pccoe-1879484",
+   "organizer": "OWASP Student Chapter PCCoE",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "skill-hackathon-2027-a0bde1bd",
    "name": "Skill Hackathon 2027",
    "category": "해커톤",
@@ -127896,6 +128760,58 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "byteblitz-instronova-2k27-a4ccb942",
+   "name": "BYTEBLITZ – INSTRONOVA 2K27",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/byteblitz-instronova-2k27-instronova-2k27-jadavpur-university-kolkata-1881640",
+   "organizer": "Jadavpur University (JU), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Team size: 1–3 members Division 1 (Open Category): all years Division 2 (Junior Category): 1st and 2nd year teams only ROUND 1 Platform: HackerRank Problems: 7 Ranking: problems solved; ties broken by lowest penalty time Incorrect submissions incur a time penalty",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "gridpulse-instronova-2k27-0285f8d3",
+   "name": "GRIDPULSE – INSTRONOVA 2K27",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/gridpulse-instronova-2k27-instronova-2k27-jadavpur-university-kolkata-1881634",
+   "organizer": "Jadavpur University (JU), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Team Size: 2–4 members Open to: Undergraduate students across all colleges and departments (mixed-branch teams are encouraged)",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "hackbeyondborders-hackathon-7fb98e12",
    "name": "HackBeyondBorders Hackathon",
    "category": "해커톤",
@@ -127932,6 +128848,56 @@
    "organizer": "JustCode",
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "hdl-hurdle-instronova-2k27-d813b50a",
+   "name": "HDL'HURDLE – INSTRONOVA 2K27",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/hdlhurdle-instronova-2k27-instronova-2k27-jadavpur-university-kolkata-1881632",
+   "organizer": "Jadavpur University (JU), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "node-runner-instronova-2k27-f2c55a87",
+   "name": "NODE RUNNER – INSTRONOVA 2K27",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/node-runner-instronova-2k27-instronova-2k27-jadavpur-university-kolkata-1881547",
+   "organizer": "Jadavpur University (JU), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -128020,6 +128986,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "startupshala-ideation-challenge-1a173b39",
+   "name": "Startupshala Ideation Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/startupshala-ideation-challenge-startupshala-1892674",
+   "organizer": "StartUpShala",
+   "prize": null,
+   "eligibilityQuote": "Who can apply — Undergraduate and postgraduate students, recent graduates, and early-stage founders. Sector — Open to all sectors. Choose a problem you understand and explain which customer or community experiences it.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -128537,6 +129530,31 @@
     "open": false,
     "unsure": true,
     "abroad": "인도에 있는 학교 학생만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "kenowl-sales-challenge-2027-can-you-sell-what-yo-05edf7fd",
+   "name": "Kenowl Sales Challenge 2027 – Can You Sell What You Just Learned?",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/kenowl-sales-challenge-2027-can-you-sell-what-you-just-learned-kenowl-1836331",
+   "organizer": "Kenowl",
+   "prize": null,
+   "eligibilityQuote": "Open to students and recent graduates aged 18 or older. Free to enter. One entry per person.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -130261,6 +131279,30 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "campus-ambassador-program-1a9546ca",
+   "name": "Campus Ambassador Program",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/campus-ambassador-program-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1892751",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "This scholarship is awarded to students who show strong ambassador potential — individuals who can inspire peers, promote participation in tech-driven events, and represent their campus within a national innovation ecosystem.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -133047,6 +134089,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "the-moriarty-files-39bbad80",
+   "name": "The Moriarty Files",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-25",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-moriarty-files-spacecon-2027-netaji-subhas-university-of-technology-nsut-delhi-1892656",
+   "organizer": "Netaji Subhas University of Technology (NSUT), Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to any currently enrolled college student, from any college or branch. Each student can be part of only one team. Keep your valid college ID handy. A team must have a minimum of 3 and a maximum of 5 members. Solo entries are not allowed.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "xyron-flagfall-2027-f1eec1b6",
    "name": "XYRON FLAGFALL 2027",
    "category": "해커톤",
@@ -133202,6 +134271,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "capture-the-flag-11918b06",
+   "name": "Capture The Flag",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-26",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/capture-the-flag-spacecon-2027-netaji-subhas-university-of-technology-nsut-delhi-1892665",
+   "organizer": "Netaji Subhas University of Technology (NSUT), Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to all currently enrolled college and university students. Teams of 2–3 members. Solo participation isn't allowed. Inter-college teams are welcome. A participant can be part of only one team. Registration is free!",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "case-endgame-abf1b285",
    "name": "Case Endgame",
    "category": "공모전",
@@ -133214,6 +134310,33 @@
    "prize": null,
    "eligibilityQuote": "Open to students from any recognized institution Team size: [1 to 4] members per team",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "electra-protocol-ebf4f7c4",
+   "name": "Electra Protocol",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-26",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/electra-protocol-spacecon-2027-netaji-subhas-university-of-technology-nsut-delhi-1892662",
+   "organizer": "Netaji Subhas University of Technology (NSUT), Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to all currently enrolled college and university students. Participants must carry a valid college ID, which may be requested for verification. A team can consist of 1 to 4 members. Solo participation is also permitted. Inter-college teams are welcome.",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -134184,6 +135307,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "codequest-c149abd6",
+   "name": "CodeQuest",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/codequest-anil-neerukonda-institute-of-technology-and-sciences-1892385",
+   "organizer": "Anil Neerukonda Institute of Technology and Sciences",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Engineering Students",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ellehacks-b5bb99a6",
    "name": "ElleHacks",
    "category": "해커톤",
@@ -134203,6 +135351,31 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "hackwarts-the-24-hour-hackatho-93e2b1c0",
+   "name": "HACKWARTS: THE 24-HOUR HACKATHO",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/hackwarts-the-24-hour-hackathon-inderprastha-engineering-college-ghaziabad-1882531",
+   "organizer": "Inderprastha Engineering College, Ghaziabad",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Open to everyone interested in technology, innovation, and problem-solving.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -136208,6 +137381,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "spot-the-ai-mistake-2027-87507fc8",
+   "name": "Spot the AI Mistake 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/spot-the-ai-mistake-2027-iapqb-1893186",
+   "organizer": "IAPQB",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Anyone aged 18 or over, from any country, degree or profession.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "wcf-751df6a2",
    "name": "WCF 부산관광 콘텐츠 공모전",
    "category": "공모전",
@@ -136980,6 +138178,33 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Arts, Commerce, Sciences & Others",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "edc-s-moonshot-7-0-dfec21c9",
+   "name": "eDC's Moonshot 7.0",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/edcs-moonshot-70-iit-delhi-1875613",
+   "organizer": "Indian Institute of Technology (IIT), Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to pre-seed and seed-stage startups that are actively looking to raise investment. Teams should be funding-ready and serious about scaling. [Age limit, registration or incorporation requirement, non-student founders: add if applicable] Team size: no restriction.",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -149054,7 +150279,7 @@
    "kind": "지원사업",
    "deadline": null,
    "deadlineTime": null,
-   "rolling": true,
+   "rolling": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126877",
    "organizer": null,
    "prize": null,
