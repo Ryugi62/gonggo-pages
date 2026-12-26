@@ -25,6 +25,7 @@ SLOW_GAP = {"www.bizinfo.go.kr": 4}  # 빨리 물으면 연결을 끊는 사이�
 KST = dt.timezone(dt.timedelta(hours=9))
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ROLLING = re.compile(r"상시|소진|수시")
+UNTIL_FULL = re.compile(r"선착순|선순 ?마감|모집 ?(?:완료|마감) ?시|모집규모 ?충족 ?시")  # 기업마당 신청 기간 칸에 날짜 대신 적히는 말(SPEC §84)
 CK_BASE = "https://www.contestkorea.com/sub/"
 TC_BASE = "https://www.thinkcontest.com/thinkgood/user/"
 MAX_PAGES = {"wevity": 12, "linkareer": 12, "bizinfo": 150, "k-startup": 12, "all-con": 15, "thinkcontest": 40, "contestkorea": 15, "unstop": 7}
@@ -96,7 +97,7 @@ def parse_bizinfo(page: str):
         if not m:
             continue
         rg = re.search(r"(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})", tr)
-        due = rg.group(2) if rg else ("상시" if ROLLING.search(_txt(tr)) or "모집 완료시까지" in _txt(tr) else None)  # 「추후 공지」「차수별 상이」는 언제 내는지 몰라 뺀다
+        due = rg.group(2) if rg else ("상시" if ROLLING.search(_txt(tr)) or UNTIL_FULL.search(_txt(re.sub(r"<a .*?</a>", " ", tr, flags=re.S))) else None)  # 「추후 공지」「차수별 상이」는 언제 내는지 몰라 뺀다
         out.setdefault(m.group(1), cand("bizinfo", _txt(m.group(2)), f"https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId={m.group(1)}", due=due, kind="지원사업"))
     return list(out.values())
 

@@ -22296,7 +22296,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "세종",
+    "region": null,
     "business": [
      "사업자"
     ],
@@ -151621,7 +151621,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": [
      "사업자"
     ],
@@ -152622,7 +152622,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "경남",
+    "region": null,
     "business": [
      "사업자"
     ],
@@ -170037,6 +170037,62 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-ai-441c72af",
+   "name": "[서울ㆍ인천ㆍ경기ㆍ강원] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123108",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "AI 활용 및 도입 수요가 있는 상시 근로자 20인 이상, AI기반 스타트업 등의 경우 20인 미만인 중소기업(서울, 인천, 경기, 강원 소재)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-0e7fe42e",
+   "name": "[광주] 2026년 공동안전관리자 지원사업 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119274",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "광주 지역 5인~49인 중소기업(업종제한 없음)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "광주",
+    "business": [
+     "사업자"
+    ],
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"

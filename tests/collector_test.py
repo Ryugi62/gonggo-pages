@@ -64,6 +64,16 @@ class ParseTest(unittest.TestCase):
         tr = '<tr><td><a href="/x?pblancId=PBLN_1" title="가 모집 공고 페이지 이동">가</a></td><td>%s</td></tr>'
         self.assertEqual([collect.parse_bizinfo(tr % t)[0]["due"] for t in ("모집 완료시까지", "예산 소진시까지", "추후 공지", "차수별 상이")], ["상시", "상시", None, None])
 
+    def test_bizinfo_until_full(self):
+        """SPEC §84 — 날짜 대신 적힌 「선착순 접수」「모집 완료시」 같은 말도 상시. 신청 기간 칸만 보고 공고 이름의 선착순은 안 본다(12/26: 56개가 빠져 있었다)"""
+        tr = '<tr><td><a href="/x?pblancId=PBLN_1" title="%s 공고 페이지 이동">가</a></td><td>%s</td></tr>'
+        due = lambda name, t: collect.parse_bizinfo(tr % (name, t))[0]["due"]
+        for t in ("선착순 접수", "모집 완료시", "모집 완료 시", "모집 마감시", "모집 마감시까지", "모집규모 충족시", "선순 마감"):
+            self.assertEqual(due("가 모집", t), "상시", t)
+        for t in ("추후 공지", "세부사업별 상이", "지원별 상이", "분기별 상이", "매월 10일 18:00까지"):
+            self.assertIsNone(due("선착순 100명 모집", t), t)
+        self.assertEqual(due("선착순 모집", "2026-12-01 ~ 2027-01-04"), "2027-01-04")
+
     def test_kstartup(self):
         c = collect.parse_kstartup(fx("kstartup.html"))
         self.assertGreaterEqual(len(c), 5)

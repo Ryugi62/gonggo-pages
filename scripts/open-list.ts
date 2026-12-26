@@ -6,3 +6,9 @@ export function savedOpenIds(raw: string, today: string): Set<string> | null {
     return o.date === today && o.whole === true && o.ids?.length ? new Set(o.ids) : null;
   } catch { return null; }
 }
+
+/** SPEC §84 — 끝났다고 원문에서 확인한 공고(closed)는 이미 실린 쪽만 끝난 쪽으로 남기고, 처음 들어오는 것은 쪽을 만들지 않는다 */
+export const dropShutNew = <T extends { url: string }>(fresh: T[], prev: { url: string }[], fixes: ReadonlyMap<string, { closed?: boolean }>): T[] => {
+  const had = new Set(prev.map((l) => l.url));
+  return fresh.filter((l) => had.has(l.url) || !fixes.get(l.url)?.closed);
+};
