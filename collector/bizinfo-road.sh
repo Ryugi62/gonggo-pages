@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # 기업마당 길(SPEC §81) — 깃허브 서버(해외 주소)에서는 기업마당이 자주 연결을 안 받는다. 이 회차 동안만 기업마당 연결을 우리 서울 서버를 거쳐 보낸다.
 # 서버에서 명령을 돌리지 않고(-N) 정해 둔 곳의 443으로만 지나간다(서버 authorized_keys의 permitopen). 인증서 확인은 그대로 기업마당 것.
-# 온통청년에 걸린 기관 가운데 해외 접속을 막는 곳(SPEC §85, EXTRA)도 같은 연결로 지나간다. 자기 이름마다 127.0.0.2부터 따로 쓰고, 안 열리는 곳만 hosts 줄을 지운다.
+# 온통청년에 걸린 기관 가운데 해외 접속을 막는 곳(SPEC §85, EXTRA)과 공공데이터포털 조회 서비스(apis.data.go.kr, SPEC §90 K-Startup)도 같은 연결로 지나간다. 자기 이름마다 127.0.0.2부터 따로 쓰고, 안 열리는 곳만 hosts 줄을 지운다.
 # 길이 안 열리면 hosts 줄을 지우고 원래대로 바로 연다 — 회차는 멈추지 않는다.
 set -uo pipefail
 SERVER=ubuntu@43.202.151.104
 SITE=www.bizinfo.go.kr
 LINE="127.0.0.1 $SITE"
-EXTRA=(www.chungbuk.go.kr www.gov.kr youthforest.iksan.go.kr www.mohw.go.kr)
+EXTRA=(www.chungbuk.go.kr www.gov.kr youthforest.iksan.go.kr www.mohw.go.kr apis.data.go.kr)
 FWD=(); for i in "${!EXTRA[@]}"; do FWD+=(-L "127.0.0.$((i + 2)):443:${EXTRA[$i]}:443"); done
 LIST="https://$SITE/sii/siia/selectSIIA200View.do?rows=15&cpage=1&schEndAt=N"
 K="$(mktemp -d)"

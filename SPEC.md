@@ -1187,3 +1187,4 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - 왜: 누리집 진행 공고 목록은 79건만 보였는데 창업진흥원 K-Startup 조회 서비스(공공데이터포털 15125364, 사업공고 조회)는 모집 중 112건을 준다. 누리집 79건은 이름과 마감까지 다 같게 들어 있다.
 - AC-90-1: 열쇠(DATA_GO_KR_KEY)가 있으면 조회 서비스에서 rcrt_prgs_yn=Y를 100건씩 matchCount까지 받는다. 주소는 누리집에서 받던 꼴(bizpbanc-ongoing.do?schM=view&pbancSn=번호) 그대로라 쪽 주소가 안 바뀐다.
 - AC-90-2: 열쇠가 없거나, 조회 서비스가 안 열리거나, 0건이면 누리집 목록으로 받는다. 어느 길로 받았는지 collect-report.json과 status.json channels의 via("api"|"site")에 남는다. 열쇠는 기록에 찍지 않는다.
+- AC-90-3: 깃허브 서버(해외)에서는 apis.data.go.kr이 안 열린다(12/27 회차 URLError). 「기업마당 길」(§81)의 EXTRA에 apis.data.go.kr을 두어 서울 서버를 거치고, 서버 gonggo-ci 줄 permitopen에도 그 주소만 더했다. 되돌리는 법: EXTRA와 permitopen에서 apis.data.go.kr 삭제(서버 사본 authorized_keys.bak-20261227).
