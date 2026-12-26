@@ -17,7 +17,7 @@ import re
 import sys
 import time
 import urllib.request
-from urllib.parse import urlparse
+from urllib.parse import quote, unquote, urlparse
 
 UA = "Mozilla/5.0"
 MIN_GAP = 1.5  # 초 — 같은 사이트 연속 요청 간 최소 간격
@@ -29,6 +29,8 @@ UNTIL_FULL = re.compile(r"선착순|선순 ?마감|모집 ?(?:완료|마감) ?�
 CK_BASE = "https://www.contestkorea.com/sub/"
 TC_BASE = "https://www.thinkcontest.com/thinkgood/user/"
 MAX_PAGES = {"wevity": 12, "linkareer": 12, "bizinfo": 150, "k-startup": 12, "all-con": 15, "thinkcontest": 40, "contestkorea": 15, "unstop": 7}
+KSTARTUP_API = "https://apis.data.go.kr/B552735/kisedKstartupService01/getAnnouncementInformation01"  # 창업진흥원 K-Startup 조회 서비스(공공데이터포털 15125364)
+VIA = {}  # 채널 → 받은 길("api"|"site"). 보고와 status.json에 남는다
 LISTED = {}  # 채널 → {"whole": 끝까지 읽었나, "ids": 열린 목록의 글 번호 전부}. 마감을 몰라 안 싣는 글도 든다(SPEC §82가 다시 안 묻게)
 
 
@@ -138,6 +140,20 @@ def parse_kstartup(page: str):
         name = _txt(re.sub(r"<span[^>]*>.*?</span>", "", t.group(1), flags=re.S))
         out.setdefault(m.group(1), cand("k-startup", name, f"https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn={m.group(1)}",
                                         due=d.group(1) if d else None, kind="지원사업"))
+    return list(out.values())
+
+
+def parse_kstartup_api(payload):
+    """공공데이터포털 K-Startup 사업공고 조회 — 모집 중(rcrt_prgs_yn=Y)만. 주소는 누리집 목록에서 받던 꼴 그대로(쪽 주소가 안 바뀌게)."""
+    out = {}
+    for x in (payload or {}).get("data") or []:
+        sn = str(x.get("pbanc_sn") or "")
+        if not sn.isdigit() or x.get("rcrt_prgs_yn") != "Y":
+            continue
+        end = re.sub(r"\D", "", str(x.get("pbanc_rcpt_end_dt") or ""))
+        due = f"{end[:4]}-{end[4:6]}-{end[6:8]}" if len(end) == 8 else None
+        out.setdefault(sn, cand("k-startup", _txt(x.get("biz_pbanc_nm")), f"https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn={sn}",
+                                due=due, kind="지원사업"))
     return list(out.values())
 
 
@@ -303,7 +319,25 @@ def ch_bizinfo(fetch, today, wait=time.sleep):
     return list(got.values())
 
 
-def ch_kstartup(fetch, today):
+def ch_kstartup(fetch, today, key=None):
+    """공공데이터포털 조회 서비스로 모집 중 공고를 끝까지 받는다(12/27 누리집 79건 → 112건, 누리집 것은 다 든다). 열쇠가 없거나 안 열리면 누리집 목록으로."""
+    key = key if key is not None else os.environ.get("DATA_GO_KR_KEY")
+    if key:
+        try:
+            got, per = {}, 100
+            for pg in range(1, 51):
+                q = f"?serviceKey={quote(unquote(key), safe='')}&page={pg}&perPage={per}&returnType=json&{quote('cond[rcrt_prgs_yn::EQ]')}=Y"
+                d = json.loads(fetch(KSTARTUP_API + q))
+                got.update({c["url"]: c for c in parse_kstartup_api(d)})
+                if pg * per >= int(d.get("matchCount") or 0) or not d.get("data"):
+                    break
+            if got:
+                VIA["k-startup"] = "api"
+                return list(got.values())
+            print("::warning::K-Startup 조회 서비스가 0건 — 누리집 목록으로", file=sys.stderr)
+        except (OSError, ValueError) as e:
+            print(f"::warning::K-Startup 조회 서비스 실패({type(e).__name__}) — 누리집 목록으로", file=sys.stderr)
+    VIA["k-startup"] = "site"
     return _paged(lambda pg: fetch(f"https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?page={pg}"), parse_kstartup, MAX_PAGES["k-startup"])
 
 
@@ -367,7 +401,7 @@ def run(fetch, today: str, channels=None):
                 err = "0건 — 구조 바뀜 또는 빈 목록"
         except Exception as e:  # noqa: BLE001 — 채널 실패는 보고하고 다음 채널로
             err = f"{type(e).__name__}: {e}"
-        report[name] = {"n": n, "error": err}
+        report[name] = {"n": n, "error": err, **({"via": VIA[name]} if name in VIA else {})}
     return rows, report
 
 

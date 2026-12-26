@@ -48,6 +48,8 @@ jobs:
           KNOWN_HOSTS: ${{ secrets.GONGGO_KNOWN_HOSTS }}
         run: bash collector/bizinfo-road.sh
       - name: 수집
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}  # K-Startup 조회 서비스(공공데이터포털). 없으면 누리집 목록으로
         run: python3 collector/collect.py --out .cache/opps.jsonl
       - name: 자격 칸 채우기(원문, 사이트마다 1초 1건)
         run: BUDGET_S=600 OPPS_PATH=.cache/opps.jsonl node scripts/fill-eligibility.ts

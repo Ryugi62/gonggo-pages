@@ -1,0 +1,59 @@
+{
+ "currentCount": 5,
+ "matchCount": 5,
+ "page": 1,
+ "perPage": 100,
+ "totalCount": 30797,
+ "data": [
+  {
+   "pbanc_sn": 180030,
+   "biz_pbanc_nm": "2027년 「모두의 창업 프로젝트」 멘토기관 모집 수정공고",
+   "pbanc_rcpt_bgng_dt": "20261217",
+   "pbanc_rcpt_end_dt": "20270114",
+   "rcrt_prgs_yn": "Y",
+   "pbanc_ntrp_nm": "중소벤처기업부",
+   "detl_pg_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030",
+   "supt_biz_clsfc": "사업화"
+  },
+  {
+   "pbanc_sn": 180027,
+   "biz_pbanc_nm": "「제1회 한-요르단 기술융합포럼(UJTCF 2027)」한국 스타트업 참가 공모",
+   "pbanc_rcpt_bgng_dt": "20261224",
+   "pbanc_rcpt_end_dt": "20261230",
+   "rcrt_prgs_yn": "Y",
+   "pbanc_ntrp_nm": "한국생산성본부",
+   "detl_pg_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027",
+   "supt_biz_clsfc": "글로벌"
+  },
+  {
+   "pbanc_sn": 180026,
+   "biz_pbanc_nm": "2027년 상반기 신촌 청년푸드스토어 청년창업가 모집 공고",
+   "pbanc_rcpt_bgng_dt": "20261223",
+   "pbanc_rcpt_end_dt": "20270118",
+   "rcrt_prgs_yn": "Y",
+   "pbanc_ntrp_nm": "서울특별시 서대문구청장",
+   "detl_pg_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180026",
+   "supt_biz_clsfc": "창업교육"
+  },
+  {
+   "pbanc_sn": 1,
+   "biz_pbanc_nm": "끝난 공고",
+   "pbanc_rcpt_bgng_dt": "20261223",
+   "pbanc_rcpt_end_dt": "20270118",
+   "rcrt_prgs_yn": "N",
+   "pbanc_ntrp_nm": "서울특별시 서대문구청장",
+   "detl_pg_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180026",
+   "supt_biz_clsfc": "창업교육"
+  },
+  {
+   "pbanc_sn": 2,
+   "biz_pbanc_nm": "  마감  없는 공고 ",
+   "pbanc_rcpt_bgng_dt": "20261224",
+   "pbanc_rcpt_end_dt": null,
+   "rcrt_prgs_yn": "Y",
+   "pbanc_ntrp_nm": "한국생산성본부",
+   "detl_pg_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027",
+   "supt_biz_clsfc": "글로벌"
+  }
+ ]
+}

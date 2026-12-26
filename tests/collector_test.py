@@ -233,6 +233,49 @@ class RunTest(unittest.TestCase):
         with self.assertRaises(OSError):
             collect.ch_bizinfo(dead, TODAY, wait=lambda s: None)
 
+    def test_kstartup_api_parse(self):
+        """K-Startup은 공공데이터포털 조회 서비스로 받는다 — 모집 중(Y)만, 주소는 누리집에서 받던 것과 같은 꼴(쪽 주소가 안 바뀌게)"""
+        c = collect.parse_kstartup_api(json.loads(fx("kstartup-api.json")))
+        by = {x["url"].rsplit("=", 1)[1]: x for x in c}
+        self.assertEqual(sorted(by), ["180026", "180027", "180030", "2"])
+        self.assertEqual(by["180030"]["url"], "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030")
+        self.assertEqual((by["180027"]["due"], by["2"]["due"], by["2"]["name"]), ("2026-12-30", None, "마감 없는 공고"))
+        self.assertTrue(all(x["kind"] == "지원사업" and x["host"] is None for x in c))
+
+    @staticmethod
+    def ks_api(total, fail=False):
+        asked = []
+
+        def fetch(url, *a, **k):
+            asked.append(url)
+            if "apis.data.go.kr" in url:
+                if fail:
+                    raise TimeoutError("timed out")
+                pg, per = int(re.search(r"[?&]page=(\d+)", url).group(1)), int(re.search(r"perPage=(\d+)", url).group(1))
+                ids = range((pg - 1) * per + 1, min(pg * per, total) + 1)
+                return json.dumps({"matchCount": total, "data": [{"pbanc_sn": i, "biz_pbanc_nm": f"공고 {i}", "pbanc_rcpt_end_dt": "20270110", "rcrt_prgs_yn": "Y"} for i in ids]})
+            return fx("kstartup.html") if "page=1" in url else ""
+        return fetch, asked
+
+    def test_kstartup_api_reads_all_pages(self):
+        fetch, asked = self.ks_api(250)
+        got = collect.ch_kstartup(fetch, TODAY, key="a+b/c=")
+        self.assertEqual(len(got), 250)
+        self.assertEqual(collect.VIA["k-startup"], "api")
+        self.assertEqual(len(asked), 3)
+        self.assertTrue(all("serviceKey=a%2Bb%2Fc%3D" in u and "rcrt_prgs_yn" in u for u in asked))
+
+    def test_kstartup_falls_back_to_site(self):
+        """열쇠가 없거나 조회 서비스가 안 열리면 누리집 목록으로 받고, 어느 길로 받았는지 보고에 남긴다"""
+        for key, fail in ((None, False), ("k", True)):
+            fetch, asked = self.ks_api(5, fail)
+            got = collect.ch_kstartup(fetch, TODAY, key=key)
+            self.assertGreaterEqual(len(got), 5)
+            self.assertEqual(collect.VIA["k-startup"], "site")
+            self.assertTrue(any("k-startup.go.kr/web/contents/bizpbanc-ongoing.do?page=1" in u for u in asked))
+        rows, report = collect.run(self.ks_api(5)[0], TODAY, channels=["k-startup"])
+        self.assertEqual(report["k-startup"]["via"], collect.VIA["k-startup"])
+
     def test_cli_writes_jsonl_and_report(self):
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "opps.jsonl")
