@@ -26,7 +26,7 @@ export const keepDate = (text: string): string => text.replace(/(\d월) (\d+일)
  *  사파리 26.4는 한글 줄에서 위의 붙임 글자를 무시하므로 화면에서는 Keep.astro가 줄바꿈 금지로 감싼다(SPEC §79). 새 엔진의 줄 모양은 그대로다 */
 const WD = '\\([일월화수목금토]\\)';
 /** 12/24 r1 작은 것 3 — 본문 날짜 세 꼴도 한 덩어리: 요일 없는 「1월 10일」, 「2027. 2. 28.」, 띄어 쓴 「1월 30일 (토)」 */
-export const LUMP_SOURCE = `(?<![\\d:.,/])(?:(?:\\d{1,2}월[ \\u00a0]?\\d{1,2}일(?:[ \\u00a0]?\\u2060?${WD})?|\\d{1,2}일\\u2060?${WD}|\\d{4}\\.[ \\u00a0]?\\d{1,2}\\.[ \\u00a0]?\\d{1,2}\\.?(?:[ \\u00a0]?${WD})?)(?:\\u00a0\\d{1,2}:\\d{2})?|\\d{1,2}:\\d{1,2}(?::\\d{2})?|[₹$€£¥₩]?\\d{1,3}(?:,\\d{2,3})+)(?![\\d:])[가-힣]{0,4}`;
+export const LUMP_SOURCE = `(?<![\\d:.,/])(?:(?:\\d{1,2}월[ \\u00a0]?\\d{1,2}일(?:[ \\u00a0]?\\u2060?${WD})?|\\d{1,2}일\\u2060?${WD}|\\d{4}\\.[ \\u00a0]?\\d{1,2}\\.[ \\u00a0]?\\d{1,2}\\.?(?:[ \\u00a0]?${WD})?)(?:\\u00a0\\d{1,2}:\\d{2})?|\\d{1,2}:\\d{1,2}(?::\\d{2})?|[₹$€£¥₩]?\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d+)?)(?![\\d:])[가-힣]{0,4}`;
 /** 12/25 검수 작은 것 — 괄호가 낱말 속에 든 꼴(대학(원)생, 우수기업(인), (예비)마을기업). 앞뒤 낱말은 6자까지만 묶어 폭 320에서 넘치지 않게 한다 */
 const WORD_PAREN = '(?<![가-힣(])(?:[가-힣]{1,6}\\([가-힣]{1,2}\\)[가-힣]{0,6}|\\([가-힣]{1,3}\\)[가-힣]{1,6})(?![가-힣(])';
 /** 12/26 — 사파리 26.4는 한글 줄에서 여는 괄호 바로 뒤에서 줄을 바꾼다(국제수산박람회( ⏎ 보스턴…). 여는 괄호를 다음 한 글자와 묶는다.
@@ -117,7 +117,7 @@ function longBreaks(text: string, room: number, hard: Set<number>): Set<number> 
 /** 괄호 앞 글자가 한글·한자·가나면 크롬은 괄호 앞에서 줄을 바꾼다 — 그때만 사파리에도 그 자리를 준다(<wbr>). 숫자·영어 뒤(C0(70점, 1939(일구삼구))는 크롬도 안 바꾸므로 주지 않는다 */
 const CJK_BEFORE = /[가-힣ㄱ-ㅎㅏ-ㅣ\u3040-\u30ff\u4e00-\u9fff]$/;
 /** brk=true면 줄을 바꿔도 되는 자리(<wbr>, 글자 없음). inline 덩어리에 brk가 같이 있으면 그 앞에 <wbr> */
-export function keepParts(text: string, room: number = ROOM.text): { text: string; keep: boolean; inline?: true; brk?: true; soft?: true }[] {
+export function keepParts(text: string, room: number = ROOM.text, opt: { closeStop?: boolean } = {}): { text: string; keep: boolean; inline?: true; brk?: true; soft?: true }[] {
   const out: { text: string; keep: boolean; inline?: true; brk?: true; soft?: true }[] = [];
   const { brks, closes } = dotBreaks(text), softs = longBreaks(text, room, brks);
   const put = (t: string) => { if (t) out.push({ text: t, keep: false }); };
@@ -126,6 +126,7 @@ export function keepParts(text: string, room: number = ROOM.text): { text: strin
     for (let i = 0; i < s.length; i++) {
       if (i > 0 && brks.has(from + i)) { put(s.slice(last, i)); out.push({ text: '', keep: false, brk: true }); last = i; }
       else if (i > 0 && softs.has(from + i)) { put(s.slice(last, i)); out.push({ text: '', keep: false, brk: true, soft: true }); last = i; }
+      if (opt.closeStop && /[)\]]/.test(s[i]!) && /^[.,](?!\d)/.test(s.slice(i + 1, i + 3)) && i > 0) { put(s.slice(last, i)); out.push({ text: s.slice(i, i + 2), keep: true, inline: true }); last = i + 2; i++; continue; }   // 12/27 — 닫는 괄호+쉼표·마침표(「(기술분야), 」): 사파리 26.4가 그 사이에서 줄을 바꿔 쉼표만 첫머리로 떨어진다. 켜는 곳만(closeStop) — 곧 열릴 쪽. 상세 쪽은 40KB 덜기 때문에 견준 뒤 켠다(#0a42)
       if (closes.has(from + i) && i + 1 < s.length) { put(s.slice(last, i)); out.push({ text: s.slice(i, i + 2), keep: true, inline: true }); last = i + 2; i++; }
     }
     put(s.slice(last));

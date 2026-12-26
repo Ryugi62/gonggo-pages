@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { linkOf, monthTag, soonRows, soonFilter, waitingCount, budgetText, typeShort, type Upcoming } from '../src/application/upcoming.ts';
+import { keepParts } from '../src/domain/format.ts';
 import { rowHtml, listHtml, monthChips, subLine, gwa, tagText, moreHtml, line3 } from '../src/application/soonView.ts';
 
 const U = (o: Partial<Upcoming>): Upcoming => ({ id: 's27-x', month: '2027-01', when: '’27.1월', reg: '전국', type: '사업화', title: '', biz: '', summary: '', support: [], target: '', budget: '', gov: '', org: '', note: '', section: '', scope: '중앙', ...o });
@@ -87,7 +88,17 @@ describe('줄 HTML — 서버와 스크립트가 같은 함수', () => {
   });
   it('펼친 곳에 원문 링크와 바뀔 수 있다는 글', () => {
     const h = moreHtml(r, '2026-12-27', 'https://www.k-startup.go.kr/x');
-    expect(h).toContain('예정 달은 바뀔 수 있어요'); expect(h).toContain('href="https://www.k-startup.go.kr/x" target="_blank"'); expect(h).toContain('5억 원 (2027년 전체)');
+    expect(h).toContain('예정 달은 바뀔 수 있어요'); expect(h).toContain('href="https://www.k-startup.go.kr/x" target="_blank"'); expect(h.replace(/<\/?nobr>/g, '')).toContain('5억 원 (2027년 전체)');
+  });
+  it('펼친 본문 모든 칸이 줄 글과 같은 괄호·수 묶음을 거친다(12/27 검수 고침 2 — 사파리가 여는 괄호 뒤에서 줄을 바꿈)', () => {
+    const g = soonRows([U({ id: 's27-k', biz: '팁스', gov: '기후에너지환경부(탈탄소녹색산업혁신과)', org: '중소벤처기업부(신산업기술창업과)', target: '초기청년창업자(만19세~39세)', summary: '창업기업(3년 이내) 지원', support: ['사업화 자금(최대 1억 원)'], budget: '156320', when: '’27.1월' })], [], '2026-12-27')[0];
+    const h = moreHtml(g, '2026-12-27', 'https://www.k-startup.go.kr/x');
+    for (const t of ['<wbr><nobr>(탈</nobr>', '<wbr><nobr>(신</nobr>', '<wbr><nobr>(만</nobr>', '<wbr><nobr>(3</nobr>', '<wbr><nobr>(최</nobr>']) expect(h).toContain(t);
+    expect(h).not.toMatch(/[가-힣]\((?!<)/);   // 묶이지 않은 여는 괄호 0
+    expect(moreHtml(soonRows([U({ id: 's27-c', biz: '팁스', target: '예비창업자(기술분야), 청년' })], [], '2026-12-27')[0], '2026-12-27', 'x')).toContain('<nobr>),</nobr> 청년');   // 닫는 괄호+쉼표 한 덩어리(곧 열릴 쪽만 켬)
+    expect(keepParts('예비창업자(기술분야), 청년').some((p) => p.text === '),')).toBe(false);   // 상세 쪽 기본값은 그대로
+    const b = soonRows([U({ id: 's27-n', biz: '팁스', budget: '1,563.2' })], [], '2026-12-27')[0];
+    expect(rowHtml(b, '2026-12-27')).toContain('<nobr>1,563.2억</nobr>'); expect(moreHtml(b, '2026-12-27', 'x')).toContain('<nobr>1,563.2억</nobr>');   // 소수점까지 한 덩어리
   });
 });
 

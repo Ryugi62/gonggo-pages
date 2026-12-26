@@ -5,7 +5,7 @@ import { badgeClassOfDday } from '../domain/freshness.ts';
 
 const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 /** 12/27 — 줄 글에 괄호 묶음(SPEC §79). 사파리 26.4는 「육성(⏎프리팁스)」처럼 여는 괄호 바로 뒤에서 줄을 바꾼다. 덩어리는 keepParts 한 곳, 모양은 Keep.astro flat과 같게(nobr — .row .rt span 규칙에 안 걸림) */
-export const kept = (s: string, room: number = ROOM.text): string => withStop(keepParts(s, room)).map((p) => (p.keep ? `${p.brk ? '<wbr>' : ''}<nobr>${esc(p.text)}</nobr>` : p.brk ? (p.soft ? '<wbr class="w">' : '<wbr>') : esc(p.text))).join('');
+export const kept = (s: string, room: number = ROOM.text): string => withStop(keepParts(s, room, { closeStop: true })).map((p) => (p.keep ? `${p.brk ? '<wbr>' : ''}<nobr>${esc(p.text)}</nobr>` : p.brk ? (p.soft ? '<wbr class="w">' : '<wbr>') : esc(p.text))).join('');
 const mon = (m: string): number => Number(m.slice(5));
 const dday = (deadline: string | null, today: string): { label: string; tone: string } => {
   if (!deadline) return { label: '상시', tone: '' };
@@ -31,17 +31,17 @@ export function rowHtml(r: SoonRow, today: string): string {
 
 const SRC_NOTE = '예정 달은 바뀔 수 있어요. 신청은 실제 공고가 뜨면 열려요.';
 function body(r: SoonRow, today: string): string {
-  const rel = r.l?.kind === 'rel' ? (() => { const d = dday(r.l!.deadline, today); return `<a class="up-rel" href="/g/${esc(r.l!.slug)}/"><span><small>관련 공고가 떴어요 · 기관이 내는 공고</small>${esc(r.l!.name)}</span><span class="bd${d.tone ? ` ${d.tone}` : ''}">${d.label}</span></a>`; })() : '';
-  return `${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<dl class="up-dl">${r.support.length ? `<dt>지원 내용</dt><dd><ul>${r.support.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></dd>` : ''}`
-    + `${r.target ? `<dt>대상</dt><dd>${esc(r.target)}</dd>` : ''}${r.budget ? `<dt>예산</dt><dd>${esc(r.budget)} (2027년 전체)</dd>` : ''}`
-    + `<dt>맡은 곳</dt><dd>${esc(r.gov)}${r.org ? `<br>${esc(r.org)}` : ''}</dd><dt>예정 달</dt><dd>${esc(r.when)}</dd></dl>${rel}`;
+  const rel = r.l?.kind === 'rel' ? (() => { const d = dday(r.l!.deadline, today); return `<a class="up-rel" href="/g/${esc(r.l!.slug)}/"><span><small>관련 공고가 떴어요 · 기관이 내는 공고</small>${kept(r.l!.name)}</span><span class="bd${d.tone ? ` ${d.tone}` : ''}">${d.label}</span></a>`; })() : '';
+  return `${r.summary ? `<p>${kept(r.summary)}</p>` : ''}<dl class="up-dl">${r.support.length ? `<dt>지원 내용</dt><dd><ul>${r.support.map((s) => `<li>${kept(s)}</li>`).join('')}</ul></dd>` : ''}`
+    + `${r.target ? `<dt>대상</dt><dd>${kept(r.target)}</dd>` : ''}${r.budget ? `<dt>예산</dt><dd>${kept(`${r.budget} (2027년 전체)`)}</dd>` : ''}`
+    + `<dt>맡은 곳</dt><dd>${kept(r.gov)}${r.org ? `<br>${kept(r.org)}` : ''}</dd><dt>예정 달</dt><dd>${kept(r.when)}</dd></dl>${rel}`;
 }
 /** 폰: 줄 아래 펼침 */
 export const moreHtml = (r: SoonRow, today: string, src: string): string =>
   `<div class="up-more" id="up-x-${r.id}">${body(r, today)}<p class="up-src">${SRC_NOTE}<br><a href="${esc(src)}" target="_blank" rel="noopener">통합공고 원문 보기 ↗</a></p></div>`;
 /** PC: 오른쪽 미리보기 칸 */
 export const previewHtml = (r: SoonRow, today: string, src: string): string =>
-  `<div class="up-pv"><small>곧 열림 · ${esc(tagText(r))}</small><h2>${kept(r.biz, ROOM.title)}</h2><hr><div class="up-more">${body(r, today)}</div>`
+  `<div class="up-pv"><small>곧 열림 · ${kept(tagText(r))}</small><h2>${kept(r.biz, ROOM.title)}</h2><hr><div class="up-more">${body(r, today)}</div>`
   + `<a class="src-btn" href="${esc(src)}" target="_blank" rel="noopener">통합공고 원문 보기 ↗</a><p class="up-src up-c">신청 단추는 실제 공고가 뜨면 생겨요. 예정 달은 바뀔 수 있어요.</p></div>`;
 
 /** 달 묶음 목록 HTML. 7월 이후 첫 달 머리에 m-later */
