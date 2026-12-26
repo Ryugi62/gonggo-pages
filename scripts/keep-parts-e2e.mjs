@@ -1,6 +1,6 @@
 // SPEC §79 AC-79-4 — 폭 320에서 시각, 날짜와 요일, 쉼표 든 수가 두 줄로 갈라진 곳을 센다.
 // 사용: node scripts/keep-parts-e2e.mjs [주소] [--all] — 주소가 없으면 dist, --all은 dist의 모든 화면(없으면 부문 마감과 장학, 12/24에 걸린 쪽).
-// PW=<playwright-core 폴더>로 옛 사파리 엔진(26.4)과 짝이 맞는 도구를 고른다. 최신 엔진 하나로만 재면 0으로 보인다. ENGINE=chromium이면 크롬. OUT=<파일>에 결과.
+// PW=<playwright-core 폴더>로 옛 사파리 엔진(26.4)과 짝이 맞는 도구를 고른다. 최신 엔진 하나로만 재면 0으로 보인다. ENGINE=chromium이면 크롬. OUT=<파일>에 결과. WIDTH=<폭>(기본 320), THEME=dark면 검은 테마.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -28,10 +28,12 @@ if (all) {   // 12/26 — 상세만이 아니라 dist의 모든 화면(공고 �
 if (process.env.PATHS) paths.splice(0, paths.length, ...process.env.PATHS.split(','));   // 몇 쪽만 볼 때(쉼표로)
 const LIVE = ['/find/', '/find/?q=' + encodeURIComponent('올림피아드'), '/me/', '/check/', '/start/review/'];   // 화면에서 줄을 그리는 곳
 if (!process.env.PATHS) paths.push(...LIVE);
+const W = Number(process.env.WIDTH ?? 320);   // 12/27 — WIDTH=1280처럼 넓은 화면도(사파리 PC 1280에서 동의 글 날( 이 갈렸다). THEME=dark면 검은 테마
 const engine = pw[process.env.ENGINE ?? 'webkit'];
 let b = await engine.launch(), ver = b.version(), next = 0, limit = 0; const res = {}, fail = [];
 const look = () => {
   document.querySelectorAll('details').forEach((d) => { d.open = true; });
+  document.querySelectorAll('[id$="-form"][hidden]').forEach((f) => { f.hidden = false; });   // 12/27 — 줄을 눌러 펼치는 폼(메일 받기, 읽어 달라기)의 동의 글도 잰다. 접힌 채로는 안 보여 날( 걸림을 놓쳤다
   const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let line = '';
   const RE = [['시각', /\d{1,2}:\d{2}/g], ['날짜', /(?:\d{1,2}월\u00a0)?\d{1,2}일\u2060?\([일월화수목금토]\)/g], ['수', /\d{1,3}(?:,\d{3})+/g]];
@@ -76,7 +78,7 @@ const look = () => {
   return out;
 };
 async function worker() {
-  const ctx = await b.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, hasTouch: true });
+  const ctx = await b.newContext({ viewport: { width: W, height: 640 }, deviceScaleFactor: 2, hasTouch: W < 768, colorScheme: process.env.THEME ?? 'light' });
   await ctx.route('**/*', (r) => (r.request().url().startsWith(base) && !/\/intent\/|\/api\/|\.png/.test(r.request().url()) ? r.continue() : r.abort()));
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   while (next < limit) {
@@ -91,6 +93,6 @@ async function worker() {
 const end = paths.length, cut = 250;   // 옛 엔진은 쪽을 많이 열면 꺼진다 — 250쪽마다 새로 켠다
 for (let stop = 0; stop < end;) { stop = Math.min(end, stop + cut); limit = stop; await Promise.all(Array.from({ length: 3 }, worker)); await b.close(); if (stop < end) b = await engine.launch(); }
 const hit = Object.values(res).filter((o) => o.length), by = (k) => Object.values(res).filter((o) => o.some((x) => x.startsWith(k))).length;
-const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 닫는 ${by('닫는')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 마침 ${by('마침')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
+const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 폭 ${W} ${process.env.THEME ?? 'light'} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 닫는 ${by('닫는')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 마침 ${by('마침')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
 console.log(sum); if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify({ sum, base, res, fail }, null, 1));
 server?.close(); process.exit(hit.length || fail.length ? 1 : 0);
