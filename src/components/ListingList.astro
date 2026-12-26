@@ -7,9 +7,10 @@ const { items, group = 'list', cap, hideCategory = false } = Astro.props;
 ---
 <RelatedRows items={items} group={group} cap={cap} hideCategory={hideCategory} />
 <style is:global>
-  /* §89 분류 목록 둘째 줄: 누가가 길면 그 자리에서만 말줄임, 마감은 늘 한 줄 끝에(320에서도 한 줄). 목록 쪽에만 싣는다(상세 40KB 한도) */
-  .row .rt span.ln { display: flex; min-width: 0; }
-  .row .rt span.ln > span { display: block; margin: 0; }
-  .row .rt span.ln > .who { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row .rt span.ln > .rest { flex: 0 0 auto; white-space: pre; }
+  /* §89 분류 목록 둘째 줄(정한 글 7번): 누가 · 마감 · 올림 조각을 한 덩어리로, 다 안 들면 조각 사이에서만 줄을 바꾸고 줄 첫머리 점은 왼쪽 밖으로 내보내 가린다. 누가는 16자 자르기만(칸보다 넓을 때만 말줄임). 목록 쪽에만 싣는다(상세 40KB 한도) */
+  .row .rt span.ln { display: block; overflow: hidden; }
+  .row .rt .lnI { display: flex; flex-wrap: wrap; margin: 0 0 0 -.85em; }
+  .row .rt .lnI > span { display: block; margin: 0; white-space: nowrap; min-width: 0; max-width: calc(100% - .85em); }
+  .row .rt .lnI > span::before { content: '·'; display: inline-block; width: .85em; text-align: center; }
+  .row .rt .lnI > .who { overflow: hidden; text-overflow: ellipsis; }
 </style>
