@@ -99749,6 +99749,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "global-frugal-season-2-genesis-2027-0083e45a",
+   "name": "GLOBAL FRUGAL SEASON 2|GENESIS 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/global-frugal-season-2genesis-2027-fore-school-of-management-new-delhi-1876755",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "The competition is open to postgraduate students. Participation must be in teams of 2–3 members. Each team must nominate one member as the Team Captain. Each participant can be part of only one registered team. Teams from different colleges are eligible to participate.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "hacksprint-3-0-d62561e1",
    "name": "Hacksprint 3.0",
    "category": "해커톤",
@@ -120214,6 +120241,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "technovate-2-0-065e10bb",
+   "name": "TECHNOVATE 2.0",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/technovate-20-iim-sambalpur-1888288",
+   "organizer": "Indian Institute of Management (IIM), Sambalpur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "the-elemental-forge-60b2b88f",
    "name": "The Elemental Forge",
    "category": "공모전",
@@ -128313,6 +128364,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "bengaluru-hacks-2027-05f6c0fa",
+   "name": "Bengaluru Hacks 2027",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/bengaluru-hacks-2027-dotrepo-corp-1891199",
+   "organizer": "DotRepo Corp.",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "buildwithprompts-hackathon-116f7d26",
    "name": "BuildWithPrompts Hackathon",
    "category": "해커톤",
@@ -132425,6 +132501,85 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "bull-vs-bear-the-stock-market-simulation-6e1472e8",
+   "name": "Bull vs Bear – The Stock Market Simulation",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/bull-vs-bear-the-stock-market-simulation-arthaniti-the-financial-call-business-strategy-and-analytics-club--1891128",
+   "organizer": "Business Strategy and Analytics Club , MNNIT Allahabad",
+   "prize": null,
+   "eligibilityQuote": "Open to UG and PG students, this simulation challenges you to build a winning portfolio using smart strategy, timing, and risk control.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "case-capital-the-case-study-challenge-2506e427",
+   "name": "Case Capital – The Case Study Challenge",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/case-capital-the-case-study-challenge-arthaniti-the-financial-call-business-strategy-and-analytics-club-mnn-1891095",
+   "organizer": "Business Strategy and Analytics Club , MNNIT Allahabad",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "finquest-finance-quiz-76e8ad29",
+   "name": "FinQuest - Finance Quiz",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/finquest-finance-quiz-arthaniti-the-financial-call-business-strategy-and-analytics-club-mnnit-allahabad-1890641",
+   "organizer": "Business Strategy and Analytics Club , MNNIT Allahabad",
+   "prize": null,
+   "eligibilityQuote": "Open to UG and PG students, this is your chance to go head-to-head with the sharpest minds around campus.",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
