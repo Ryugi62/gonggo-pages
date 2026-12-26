@@ -11,7 +11,7 @@ import { closedEarly, noticeIds } from '../src/domain/closedEarly.ts';
 import { savedOpenIds } from './open-list.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 import { siteGap } from './site-gap.ts';
-import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, reopenTargets, rollingTargets, superteamPaused, superteamSlug, youthClosedQuote, youthId, youthStates } from './rolling-closed-lib.ts';
+import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, chungbukPast, eventPast, formLinks, formOpen, isBoard, pageText, reopenTargets, windowPast, youthPages, youthRows, rollingTargets, superteamPaused, superteamSlug, youthClosedQuote, youthId, youthStates } from './rolling-closed-lib.ts';
 
 const FIX = 'data/deadline-fix.jsonl', LIST = 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?rows=15&schEndAt=N&cpage=';
 const today = process.env.TODAY ?? todayKst(), saved = process.env.SAVED;
@@ -60,38 +60,74 @@ else {
   console.log(`기업마당 열린 목록 ${listed.size} · 목록에 없는 우리 열린 공고 ${targets.length} · 원문 읽음 ${seen} · 일찍 닫힘 ${closed}`);
 }
 
-// SPEC §85 — 기업마당 밖 상시 공고: 온통청년(찾기 목록 한 번), 슈퍼팀(지원 멈춤), 요즘것들(지운 글)을 원문으로 다시 본다. 기업마당과 시간을 따로 쓴다.
+// SPEC §85 — 기업마당 밖 상시 공고: 온통청년(찾기 목록 한 번, 글 속 행사 날, 주관 기관 쪽의 신청 기간), 슈퍼팀(지원 멈춤), 모음 사이트(지운 글, 지난 접수 칸)를 원문으로 다시 본다. 기업마당과 시간을 따로 쓴다.
 {
   const until2 = Date.now() + Number(process.env.BUDGET2_S ?? '300') * 1000, known = readDeadlineFixes(FIX);
   const line = (url: string, quote: string, closed: boolean) => appendFileSync(FIX, `${JSON.stringify({ url, reported: null, deadline: null, quote, checkedAt: today, ...(closed ? { closed: true } : {}) })}\n`);
   const targets = rollingTargets(listings, today);
-  let youth: Map<string, string> | null = null;
+  let youth: Map<string, string> | null = null, rows: ReturnType<typeof youthRows> = new Map();
   if (targets.some((l) => youthId(l.url))) {
     try {
       const r = await fetch('https://www.youthcenter.go.kr/pubot/search/portalPolicySearch', { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ query: '', pageNum: 1, listCount: 10000, searchFields: 'all', sortFields: '' }), signal: AbortSignal.timeout(60_000) });
-      youth = r.ok ? youthStates(await r.text()) : null;
+      const body = r.ok ? await r.text() : '';
+      youth = youthStates(body); rows = youthRows(body);
     } catch { youth = null; }
     if (!youth) console.log('::warning::온통청년 정책 목록을 못 읽음 — 온통청년 상시 공고는 다음 회차에 봐요');
   }
-  let seen = 0, closed = 0, reopened = 0;
-  for (const l of targets) {
-    if (Date.now() > until2) break;
-    let quote: string | null = null;
+  let seen = 0, closed = 0, reopened = 0, unread = 0;
+  const down = new Map<string, number>(); // 두 번 못 연 사이트는 이번 회차에 더 묻지 않는다
+  const UA = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/143.0 Safari/537.36' };
+  const turn = new Map<string, Promise<unknown>>(); // 같은 사이트는 한 줄로 서서 묻는다
+  const open = (url: string): Promise<{ status: number; html: string; url: string } | null> => {
+    const host = new URL(url).host, job = (turn.get(host) ?? Promise.resolve()).then(async () => {
+      if (Date.now() > until2 || (down.get(host) ?? 0) >= 2) return null;
+      try {
+        const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20_000) }), got = { status: r.status, html: await r.text(), url: r.url };
+        await rest(siteGap(url));
+        return got;
+      } catch { down.set(host, (down.get(host) ?? 0) + 1); return null; }
+    });
+    turn.set(host, job);
+    return job;
+  };
+  /** 끝났으면 근거 문장, 아니면 null, 못 읽었으면 undefined */
+  const look = async (l: (typeof targets)[number]): Promise<string | null | undefined> => {
     const yid = youthId(l.url), slug = superteamSlug(l.url);
-    if (yid) { if (!youth) continue; seen++; quote = youthClosedQuote(youth.get(yid)); }
-    else {
-      let status = 0, html = '';
-      try { const r = await fetch(l.url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(25_000) }); status = r.status; html = await r.text(); } catch { /* 다음 회차 */ }
-      await rest(siteGap(l.url));
-      if (!status) continue;
-      seen++;
-      quote = slug ? (status === 200 && superteamPaused(html, slug) === true ? PAUSED_QUOTE : null) : allforyoungGone(status, html);
+    if (yid) {
+      if (!youth) return undefined;
+      const row = rows.get(yid), own = youthClosedQuote(youth.get(yid)) ?? eventPast(row?.PLCY_EXPLN_CN ?? '', today);
+      if (own || !row) return own;
+      let miss = false;
+      for (const u of youthPages(row)) {
+        const p = await open(u);
+        if (!p || p.status !== 200) { miss = true; continue; }
+        const text = pageText(p.html), q = windowPast(text, today) ?? (/chungbuk\.go\.kr\/young\//.test(u) ? chungbukPast(text, today) : null);
+        if (q) return `주관 기관 쪽: ${q}`;
+      }
+      return miss ? undefined : null;
     }
-    if (!quote || known.get(l.url)?.closed) continue;
+    const p = await open(l.url);
+    if (!p) return undefined;
+    if (slug) return p.status === 200 && superteamPaused(p.html, slug) === true ? PAUSED_QUOTE : null;
+    const gone = allforyoungGone(p.status, p.html);
+    if (gone || p.status !== 200) return gone;
+    const f = known.get(l.url);
+    if (f && !f.closed && f.deadline === null && /주최|폼/.test(f.quote)) return null; // 사람이 주최 쪽이나 신청 폼을 보고 상시로 둔 것. 모음 사이트 글의 상시모집만 본 것은 접수 칸이 지나면 다시 본다
+    const q = windowPast(pageText(p.html), today);
+    if (!q) return null;
+    for (const u of formLinks(p.html)) { const g = await open(u); if (g?.status === 200 && formOpen(g.url, g.html)) { console.log(`접수 칸은 지났지만 신청 폼이 열려 있음 · ${l.name} · 「${q}」 · ${u}`); return null; } }
+    return `모음 사이트 접수 칸: ${q}`;
+  };
+  await Promise.all(targets.filter((l) => isBoard(l.url) || youthId(l.url) || superteamSlug(l.url)).map(async (l) => {
+    const quote = await look(l);
+    if (quote === undefined) { unread++; return; }
+    seen++;
+    if (!quote || known.get(l.url)?.closed) return;
     closed++;
     console.log(`상시였는데 끝남 · ${l.name} · 「${quote}」 · ${l.url}`);
     line(l.url, quote, true);
-  }
+  }));
+  if (down.size) console.log(`못 연 사이트: ${[...down].map(([h, n]) => `${h}(${n})`).join(', ')}`);
   for (const l of reopenTargets(listings, known)) {
     if (Date.now() > until2) break;
     try {
@@ -100,5 +136,5 @@ else {
     } catch { /* 다음 회차 */ }
     await rest(siteGap(l.url));
   }
-  console.log(`기업마당 밖 상시 공고 ${targets.length} · 원문 읽음 ${seen} · 끝나서 닫음 ${closed} · 다시 엶 ${reopened}`);
+  console.log(`기업마당 밖 상시 공고 ${targets.length} · 원문 읽음 ${seen} · 못 읽음 ${unread} · 끝나서 닫음 ${closed} · 다시 엶 ${reopened}`);
 }

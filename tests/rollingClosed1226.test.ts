@@ -4,7 +4,7 @@ import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { isOpen } from '../src/domain/freshness.ts';
 import type { PublicListing } from '../src/domain/listing.ts';
-import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, reopenTargets, rollingTargets, superteamPaused, youthClosedQuote, youthId, youthStates } from '../scripts/rolling-closed-lib.ts';
+import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, reopenTargets, rollingTargets, superteamPaused, youthClosedQuote, youthId, youthStates, eventPast, windowPast, chungbukPast, youthPages, pageText } from '../scripts/rolling-closed-lib.ts';
 
 // SPEC §85 — 기업마당 밖 상시 공고도 원문이 끝났으면 닫는다(12/26 203개를 열어 42개 닫음, 2개 날짜 바로잡음)
 const today = '2026-12-26';
@@ -40,8 +40,44 @@ describe('§85 상시 공고 원문 다시 보기', () => {
   });
   it('다시 볼 공고는 열린 상시 공고 가운데 읽을 수 있는 곳뿐이다', () => {
     const ls = [mk({ slug: 'a', url: YC }), mk({ slug: 'b', url: ST }), mk({ slug: 'c', url: 'https://www.allforyoung.com/posts/1' }),
-      mk({ slug: 'd', url: 'https://linkareer.com/activity/1' }), mk({ slug: 'e', url: YC.replace('113574', '9'), rolling: false, deadline: '2026-12-01' })];
+      mk({ slug: 'd', url: 'https://www.antler.co/location/korea' }), mk({ slug: 'e', url: YC.replace('113574', '9'), rolling: false, deadline: '2026-12-01' })];
     expect(rollingTargets(ls, today).map((l) => l.slug)).toEqual(['a', 'b', 'c']);
+  });
+  it('온통청년 글에 적힌 행사 날이 모두 지났으면 끝난 것이다', () => {
+    expect(eventPast('❍ 일     시 : 2026. 10. 02.(금) 13:00 ~ 17:00   ※ 개막식 14:00', today)).toContain('2026. 10. 02');
+    expect(eventPast('일 시 : 2027. 1. 5.(화) 13:00', today)).toBeNull();
+    expect(eventPast('❍ 일시 : 2026. 10. 2. ~ 2027. 1. 5.', today)).toBeNull(); // 아직 안 끝남
+    expect(eventPast('일시 : 2026. 10. 2. ~ 12. 31.', today)).toBeNull();
+    expect(eventPast('연중 계속', today)).toBeNull();
+  });
+  it('신청 기간의 끝날이 모두 지났을 때만 닫는다(상시·끝날 없음이 하나라도 있으면 둔다)', () => {
+    expect(windowPast('접수기간 2026-04-20 ~ 2026-04-30 주관기관명', today)).toContain('2026-04-30');
+    expect(windowPast('접수시작일 25.03.05 접수마감일 25.03.21 공고일', today)).toContain('25.03.21');
+    expect(windowPast('접수기간 : 2025.3.5.(수) ~ 3.21.(금) 14:00 까지', today)).toContain('3.21');
+    expect(windowPast('접수기간 2026-09-10 ~ 2026-12-31 D-5', today)).toBeNull();
+    expect(windowPast('접수기간 2026-09-10 ~ 2026-12-31', '2027-01-01')).toContain('2026-12-31');
+    expect(windowPast('접수기간 2026.10.29 ~ 모집 시 마감 활동기간 26.10 ~ 26.11', today)).toBeNull();
+    expect(windowPast('모집기간 : 2026. 4. 15.(수) ~ 마감 시까지', today)).toBeNull();
+    expect(windowPast('접수기간 2026-02-01 ~ 2026-03-01 신청기간 상시', today)).toBeNull();
+    expect(windowPast('접수기간 2026-02-01 ~ 2026-03-01 접수기간 2026-12-01 ~ 2027-01-20', today)).toBeNull();
+    expect(windowPast('접수기간 2026년 10월 07일 ~ 2027년 01월 07일', today)).toBeNull();
+    expect(windowPast('접수기간 2026.12.20 ~ 1.10', today)).toBeNull(); // 해를 넘기는 끝날
+  });
+  it('충북 청년포털 신청시기는 달까지만 적혀 있어도 끝난 때를 읽는다', () => {
+    const q = (s: string) => chungbukPast(`사업내용 신청시기 및 방법 시기 ${s} 방법 누리집 더 자세한`, today);
+    expect(q('2026. 2. 2. ~ 12. 11. ※ 예산 소진 시 조기 마감될 수 있음')).toContain('12. 11');
+    expect(q('2026. 5월 ~ 6월 ※ 세부일정')).toContain('6월');
+    expect(q(': 참여자 모집(2026년 2월 ~ 3월중) / 정책제안(연중)')).toContain('3월');
+    expect(q('신청자 모집 및 선정(3~5월), 사업 운영(6~11월)')).toContain('3~5월');
+    expect(q('청년 추진기획단 모집(2~3월), 행사 개최(9월)')).toContain('2~3월');
+    for (const s of ['연중', '상시', '2026. 4월 ~ 예산소진 시까지', '2026. 2. ~', '2026. 2. ~ 12. ※ 패키지', '모집 일정 추후 공지', '보호종료 예정 또는 보호종료 이후']) expect([s, q(s)]).toEqual([s, null]);
+  });
+  it('주관 기관 쪽은 첫 화면을 빼고 읽는다', () => {
+    const row = (a: string, b: string) => ({ DOCID: '1', APLY_URL_ADDR: '', REF_URL_ADDR1: a, REF_URL_ADDR2: b });
+    expect(youthPages(row('https://www.sjtp.or.kr/', 'https://sjtp.or.kr/bbs/board.php?bo_table=business01&wr_id=1951'))).toEqual(['https://sjtp.or.kr/bbs/board.php?bo_table=business01&wr_id=1951']);
+    expect(youthPages(row('www.moe.go.kr', 'https://www.chungbuk.go.kr/www/index.do'))).toEqual([]);
+    expect(youthPages(row('https://www.work24.go.kr/cm/main.do', ''))).toEqual([]);
+    expect(pageText('<style>x</style><p>접수기간&nbsp;<b>2026</b></p><!-- 옛 글 -->')).toBe('접수기간 2026');
   });
   it('지원 멈춤으로 닫은 슈퍼팀 공고만 다시 열 후보가 된다', () => {
     const closed = mk({ slug: 'p', url: ST, rolling: false });
@@ -67,8 +103,12 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
   it('끝난 공고는 열린 공고로 안 나온다', () => {
     for (const u of CLOSED) expect([u, isOpen(by(u), today)]).toEqual([u, false]);
     expect(isOpen(by('https://earn.superteam.fun/grants/startup-accelerator-grant'), today)).toBe(true); // 지원 받는 중
-    const yc = fixed.filter((l) => l.url.includes('youthcenter.go.kr') && l.rolling);
-    expect(yc.length).toBe(92); // 12/26 온통청년 원문 92개 모두 상시
+  });
+  it('온통청년은 상시라고 적혀 있어도 글과 주관 기관 쪽에서 끝난 것은 닫혀 있다(12/26 92개 가운데 19개)', () => {
+    const yc = file.filter((l) => l.url.includes('youthcenter.go.kr') && fixes.get(l.url)?.closed && fixes.get(l.url)!.checkedAt === today);
+    expect(yc.filter((l) => /박람회|결혼지원금|무용경연대회|도정참여단|젊은작가|청년 축제|재능나눔|정책제안 지원|지역과학문화|OTT/.test(l.name)).length).toBe(10);
+    expect(yc.length).toBeGreaterThanOrEqual(19);
+    for (const l of yc) expect([l.name, isOpen(by(l.url), today)]).toEqual([l.name, false]);
   });
   it('모음 사이트에 날짜가 있어도 주최 쪽이 상시라고 한 두 쪽은 상시 그대로다', () => {
     // 아름다운가게 주최 신청 쪽은 기간 제한 없음(12/24), 생성형 AI 교육 신청 폼은 12/26에도 열려 있음

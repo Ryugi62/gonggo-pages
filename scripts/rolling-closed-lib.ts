@@ -36,7 +36,77 @@ export function superteamPaused(html: string, slug: string): boolean | null {
 export const allforyoungGone = (status: number, html: string): string | null =>
   status === 404 && /<title>\s*404 - 요즘것들/.test(html) ? '요즘것들 원문 글이 지워짐(404)' : null;
 
-const READABLE = (u: string) => !!youthId(u) || !!superteamSlug(u) || /^https?:\/\/(?:www\.)?allforyoung\.com\/posts\/\d+/.test(u);
+/** 쪽 글만(스크립트·주석·표시 걷고 한 줄로) */
+export const pageText = (html: string): string => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;|&#160;/g, ' ').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+const DAY = String.raw`(?:(\d{4}|\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)\s*일?`;
+const iso = (y: string | number, m: string | number, d: string | number) => `${String(y).length === 2 ? `20${y}` : y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+/** 「시작 ~ 끝」의 끝날. 끝에 해가 없으면 시작의 해, 시작보다 이르면 다음 해 */
+const endOf = (s: RegExpExecArray, e: RegExpExecArray | null): string | null => {
+  if (!e || !s[1]) return e?.[1] ? iso(e[1], e[2]!, e[3]!) : null;
+  if (e[1]) return iso(e[1], e[2]!, e[3]!);
+  const start = iso(s[1], s[2]!, s[3]!), end = iso(s[1], e[2]!, e[3]!);
+  return end < start ? iso(Number(start.slice(0, 4)) + 1, e[2]!, e[3]!) : end;
+};
+/** 표시(label) 뒤마다 끝날을 읽는다. 하나라도 끝날이 없거나 안 지났으면 null, 모두 지났으면 첫 문장 */
+function allPast(text: string, label: RegExp, today: string, single: boolean): string | null {
+  let quote: string | null = null;
+  for (const m of text.matchAll(label)) {
+    const rest = text.slice(m.index + m[0].length, m.index + m[0].length + 80);
+    const s = new RegExp(`^\\s*[:：]?\\s*${DAY}`).exec(rest);
+    if (!s) { if (/^\s*[:：]?\s*(?:연중|상시|수시|\d)/.test(rest)) return null; continue; }
+    const after = rest.slice(s[0].length), tilde = /^[^~∼～가-힣]{0,14}(?:\([가-힣]\))?[^~∼～가-힣]{0,14}[~∼～]/.exec(after);
+    let end: string | null;
+    if (tilde) {
+      const tail = after.slice(tilde[0].length), e = new RegExp(`^\\s*${DAY}`).exec(tail);
+      end = e ? endOf(s, e) : single && /^\s*\d{1,2}:\d{2}/.test(tail) && s[1] ? iso(s[1], s[2]!, s[3]!) : null; // 「10. 02. 13:00 ~ 17:00」은 그날
+    } else end = single && s[1] ? iso(s[1], s[2]!, s[3]!) : null;
+    if (!end || end >= today) return null;
+    quote ??= text.slice(m.index, m.index + m[0].length + 60).trim();
+  }
+  return quote;
+}
+/** 접수·신청·모집 기간의 끝날이 모두 지났으면 근거 문장 */
+export const windowPast = (text: string, today: string): string | null => {
+  const last = /접수\s?마감일\s*[:：]?\s*((?:\d{4}|\d{2})[.\-/]\d{1,2}[.\-/]\d{1,2})/.exec(text);
+  const q = allPast(text, /(?:접수|신청|모집)\s?기간/g, today, false);
+  if (q || !last) return q;
+  if (/(?:접수|신청|모집)\s?기간/.test(text)) return null;
+  const [y, m, d] = last[1]!.split(/[.\-/]/) as [string, string, string];
+  return iso(y, m, d) < today ? last[0] : null;
+};
+/** 온통청년 글에 「일시 : 날짜」로 적힌 행사 날이 모두 지났으면 근거 문장 */
+export const eventPast = (text: string, today: string): string | null => allPast(text.replace(/\s+/g, ' '), /일\s*시(?=\s*[:：])/g, today, true);
+
+/** 충북 청년포털 쪽의 「신청시기 및 방법 시기 …」. 달까지만 적힌 것도 그 달 끝날로 읽는다 */
+export function chungbukPast(text: string, today: string): string | null {
+  const m = /신청시기 및 방법 시기\s*[:：]?\s*(.{2,90}?)\s*(?:※|방법|$)/.exec(text);
+  if (!m) return null;
+  const when = /모집[^(]{0,8}\(([^)]*)\)/.exec(m[1]!)?.[1] ?? m[1]!;
+  if (/연중|상시|수시|소진|추후/.test(when)) return null;
+  const r = /^(?:(\d{4})\s*[.년]\s*)?(\d{1,2})\s*[.월]?\s*(?:(\d{1,2})\s*[.일]?)?\s*[~∼～]\s*(?:(\d{4})\s*[.년]\s*)?(\d{1,2})\s*[.월]\s*(?:(\d{1,2})\s*[.일])?/.exec(when);
+  if (!r) return null;
+  const y = r[4] ?? r[1] ?? today.slice(0, 4), end = iso(y, r[5]!, r[6] ?? 31);
+  return end < today && Number(r[5]) >= Number(r[2]) ? `신청시기 ${m[1]!.trim()}` : null;
+}
+
+type YouthRow = { DOCID?: string; PLCY_EXPLN_CN?: string; APLY_URL_ADDR?: string; REF_URL_ADDR1?: string; REF_URL_ADDR2?: string };
+/** 온통청년 찾기 답 → 정책 번호 → 한 줄(글과 주관 기관 주소) */
+export function youthRows(payload: string): Map<string, YouthRow> {
+  try { return new Map(((JSON.parse(payload) as { searchResult?: { youthpolicy?: YouthRow[] } }).searchResult?.youthpolicy ?? []).filter((r) => r.DOCID).map((r) => [r.DOCID!, r])); } catch { return new Map(); }
+}
+/** 주관 기관 쪽 주소. 첫 화면에는 다른 사업의 기간이 섞여 있어 뺀다 */
+export const youthPages = (r: YouthRow): string[] => [...new Set([r.APLY_URL_ADDR, r.REF_URL_ADDR1, r.REF_URL_ADDR2].filter((u): u is string => !!u?.trim())
+  .map((u) => (/^https?:/.test(u.trim()) ? u.trim() : `https://${u.trim()}`)))].filter((u) => { try { const p = new URL(u); return p.search.length > 1 || !/^\/?$|(?:main|index)(?:\.\w+)?\/?$/.test(p.pathname); } catch { return false; } });
+
+/** 접수 칸을 글로 싣는 모음 사이트 */
+export const isBoard = (u: string): boolean => /^https?:\/\/(?:www\.)?(?:linkareer\.com|wevity\.com|all-con\.co\.kr|allforyoung\.com|thinkcontest\.com|contestkorea\.com)\//.test(u);
+/** 글에 걸린 구글 신청 폼(링커리어 자기 폼은 뺀 뒤 넘긴다) */
+export const formLinks = (html: string): string[] => [...new Set(html.match(/https?:\/\/(?:forms\.gle\/[\w-]+|docs\.google\.com\/forms\/d\/e\/[\w-]+)/g) ?? [])].map((u) => (u.includes('docs.') ? `${u}/viewform` : u));
+export const formOpen = (url: string, html: string): boolean => !/closedform/.test(url) && !/<title>\s*(?:\[링커리어\]|링커리어)/.test(html) && !/더 이상 응답을 받지 않|no longer accepting responses/.test(html);
+
+const READABLE = (u: string) => !!youthId(u) || !!superteamSlug(u) || isBoard(u);
 /** 다시 볼 공고: 열린 상시 공고 가운데 원문 상태를 기계로 읽을 수 있는 곳 */
 export const rollingTargets = (listings: PublicListing[], today: string): PublicListing[] =>
   listings.filter((l) => l.rolling && isOpen(l, today) && READABLE(l.url));
