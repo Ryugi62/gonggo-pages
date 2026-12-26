@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { linkOf, monthTag, soonRows, soonFilter, waitingCount, budgetText, typeShort, type Upcoming } from '../src/application/upcoming.ts';
-import { rowHtml, listHtml, monthChips, subLine, gwa, tagText, moreHtml } from '../src/application/soonView.ts';
+import { rowHtml, listHtml, monthChips, subLine, gwa, tagText, moreHtml, line3 } from '../src/application/soonView.ts';
 
 const U = (o: Partial<Upcoming>): Upcoming => ({ id: 's27-x', month: '2027-01', when: '’27.1월', reg: '전국', type: '사업화', title: '', biz: '', summary: '', support: [], target: '', budget: '', gov: '', org: '', note: '', section: '', scope: '중앙', ...o });
 const data = JSON.parse(readFileSync(new URL('../data/upcoming.json', import.meta.url), 'utf8')).items as Upcoming[];
@@ -78,6 +78,12 @@ describe('줄 HTML — 서버와 스크립트가 같은 함수', () => {
     const live = { ...r, l: { kind: 'live' as const, slug: 'abc', name: 'x', deadline: '2027-01-08', rolling: false } };
     const h = rowHtml(live, '2026-12-27');
     expect(h).toContain('href="/g/abc/"'); expect(h).toContain('공고 떴어요'); expect(h).toMatch(/D-12/);
+  });
+  it('맡은 곳이 빈 줄은 셋째 줄에 부처를 원문 그대로(정한 글 셋째 줄, 12/27)', () => {
+    const g = soonRows([U({ id: 's27-g', biz: '넥스트로컬', gov: '서울특별시(대외협력과)', org: '' })], [], '2026-12-27')[0];
+    expect(line3(g)).toBe('서울특별시(대외협력과)');
+    expect(rowHtml(g, '2026-12-27')).toMatch(/<span class="cmp">.*서울특별시.*<\/span><\/span>/);
+    expect(line3(r)).toBe('창업진흥원');
   });
   it('펼친 곳에 원문 링크와 바뀔 수 있다는 글', () => {
     const h = moreHtml(r, '2026-12-27', 'https://www.k-startup.go.kr/x');

@@ -16,7 +16,8 @@ export const isLive = (r: SoonRow): boolean => r.l?.kind === 'live';
 /** 오른쪽 꼬리표 글 */
 export const tagText = (r: SoonRow): string => (r.over ? `${mon(r.m)}월 예정 지남` : `${r.tag} 예정`);
 export const line2 = (r: SoonRow): string => [r.type, r.reg, r.budget].filter(Boolean).join(' · ');
-export const line3 = (r: SoonRow): string => (r.over ? '아직 실제 공고를 못 찾았어요' : r.org);
+/** 셋째 줄: 맡은 곳, 비면 부처 원문 그대로(정한 글 셋째 줄 12/27 — 61줄은 맡은 기관 없이 부처·지자체가 직접) */
+export const line3 = (r: SoonRow): string => (r.over ? '아직 실제 공고를 못 찾았어요' : r.org || r.gov);
 export const monthHead = (m: string): string => `${m.slice(0, 4)}년 ${mon(m)}월`;
 
 export function rowHtml(r: SoonRow, today: string): string {
