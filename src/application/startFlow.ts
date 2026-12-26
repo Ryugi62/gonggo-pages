@@ -46,10 +46,10 @@ export function toCoreListing(l: PublicListing, p?: PrepSource, lending?: boolea
 }
 
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */
-export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set()): CoreListing[] {
+export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set(), agency: ReadonlyMap<string, string> = new Map()): CoreListing[] {
   // 같은 출처 주소끼리 모아 둔다 — 전송(gzip)이 비슷한 글을 한 창에서 접는다(§55, 추천은 slug 동률 규칙이라 순서와 무관)
   const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
-  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => toCoreListing(l, prep[l.slug], lend.has(l.slug)))
+  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => { const c = toCoreListing(l, prep[l.slug], lend.has(l.slug)), ag = agency.get(l.slug); return ag ? { ...c, agency: ag } : c; })   // §89 19칸 = 기업마당 사업수행기관
     .sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
 }
 

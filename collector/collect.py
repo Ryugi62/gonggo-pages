@@ -102,6 +102,29 @@ def parse_bizinfo(page: str):
     return list(out.values())
 
 
+def bizinfo_who(page: str):
+    """기업마당 목록 표의 사업수행기관과 등록일 칸(SPEC §89) — {글 번호: {"agency", "posted"}}. 칸이 8개(번호·분야·이름·기간·소관·수행·등록일·조회)인 줄만 읽는다.
+    소관부처(고용노동부처럼 묶음 전체가 같은 것)는 읽지 않는다. 직접수행·기초자치단체 같은 말도 그대로 싣고 화면 규칙(core whoLine)이 거른다."""
+    out = {}
+    for tr in re.findall(r"<tr>(.*?)</tr>", page or "", re.S):
+        m = re.search(r"pblancId=(PBLN_\d+)", tr)
+        tds = [_txt(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if not m or len(tds) < 8:
+            continue
+        posted = tds[6] if ISO.match(tds[6]) else None
+        out.setdefault(m.group(1), {"agency": tds[5] or None, "posted": posted})
+    return out
+
+
+def merge_who(old: dict, new: dict, open_ids=None):
+    """지난 파일 위에 오늘 읽은 칸을 덮는다. 목록을 끝까지 읽었으면(open_ids) 목록에 없는 글은 뺀다 — 닫힌 글이 쌓이지 않게"""
+    out = {**(old or {}), **(new or {})}
+    if open_ids is not None:
+        keep = set(open_ids)
+        out = {k: v for k, v in out.items() if k in keep}
+    return dict(sorted(out.items()))
+
+
 def parse_kstartup(page: str):
     """K-Startup 진행 공고 — 마감일자는 슬라이드에선 링크 안, 본 목록에선 링크 뒤 칸이라 다음 공고 앞까지의 조각에서 읽는다."""
     out = {}
@@ -259,7 +282,7 @@ def ch_bizinfo(fetch, today, wait=time.sleep):
                         raise
                     return None
                 wait(rest)
-    got, lost, ended = {}, [], False
+    got, lost, ended, who = {}, [], False, {}
     for pg in range(1, MAX_PAGES["bizinfo"] + 1):
         raw = page(pg)
         if raw is None:
@@ -272,7 +295,9 @@ def ch_bizinfo(fetch, today, wait=time.sleep):
             ended = True
             break
         got.update(new)
-    LISTED["bizinfo"] = {"whole": ended and not lost, "ids": [u.rsplit("=", 1)[1] for u in got]}
+        for k, v in bizinfo_who(raw).items():
+            who.setdefault(k, v)
+    LISTED["bizinfo"] = {"whole": ended and not lost, "ids": [u.rsplit("=", 1)[1] for u in got], "who": who}
     if lost or not ended:
         print(f"::warning::기업마당 목록을 끝까지 못 읽음(못 받은 쪽 {lost}) — 받은 {len(got)}건만", file=sys.stderr)
     return list(got.values())
@@ -346,6 +371,23 @@ def run(fetch, today: str, channels=None):
     return rows, report
 
 
+WHO_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "bizinfo-who.json")
+
+
+def write_who(path, listed):
+    """기업마당 수행기관·등록일 칸을 data/bizinfo-who.json에 합쳐 쓴다(SPEC §89). 목록을 못 읽은 날은 손대지 않는다"""
+    if not listed or not listed.get("who"):
+        return
+    old = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+    merged = merge_who(old, listed["who"], listed["ids"] if listed.get("whole") else None)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+
+
 def write_outputs(rows, report, out_path):
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
@@ -355,7 +397,7 @@ def write_outputs(rows, report, out_path):
         json.dump(report, f, ensure_ascii=False, indent=1)
     if "bizinfo" in LISTED:  # 뒤 단계 check-closed.ts가 같은 목록을 또 묻지 않게(SPEC §82)
         with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "bizinfo-open.json"), "w", encoding="utf-8") as f:
-            json.dump({"date": dt.datetime.now(KST).date().isoformat(), **LISTED["bizinfo"]}, f)
+            json.dump({"date": dt.datetime.now(KST).date().isoformat(), **{k: v for k, v in LISTED["bizinfo"].items() if k != "who"}}, f)
 
 
 # ---------------------------------------------------------------- I/O(얇게)
@@ -389,6 +431,7 @@ def main(argv=None):
     chans = [c for c in a.channels.split(",") if c] or None
     rows, report = run(make_fetch(), today, chans)
     write_outputs(rows, report, a.out)
+    write_who(os.environ.get("BIZINFO_WHO_PATH") or WHO_PATH, LISTED.get("bizinfo"))
     for k, v in report.items():
         print(f"{k:13s} {v['n']:4d} {v['error'] or ''}")
     print(f"합계 {len(rows)}건 → {a.out}")

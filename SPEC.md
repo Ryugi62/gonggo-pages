@@ -1174,3 +1174,11 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-88-2: 원문 낱말은 웹 빌드가 읽어 core Listing.lending으로 넘긴다(adapters/lendingStore 한 곳). 상세 주 버튼, 할 일 줄, 준비 화면(pool.json 18칸, 상세 JSON raw.lending), 초안 서버 입력(draft-input l.lending)이 같은 값을 본다.
 - AC-88-3: 12/26 자료에서 바뀐 공고는 정한 글 1번 표의 10쪽뿐이고(함양 초기 창업자금 보조금은 그대로), 다른 공고의 판정은 0개 바뀐다.
 - 검사: `tests/lending1226.test.ts`, core `aiDraft.test.ts`.
+
+## §89 목록에서 이름이 같은 공고 구별하기 (2026-12-26)
+**까닭**: 기업마당 글은 주최 칸이 비고 제목 앞 [서울] 머리표는 떼고 보여서, 2026년 청년일자리도약장려금 참여기업 모집 공고 4줄이 지원사업 목록과 찾기에서 똑같이 보였다. 신청받는 곳이 다른 공고다. 정한 글은 projects/공고콕-앱인토스-2026/정한모양-같은이름줄-2026-12-26.md.
+- AC-89-1: 분류 목록 둘째 줄은 누가 · 마감 · 상금이다. 누가는 core whoLine 하나가 정한다: 주최, 없으면 기업마당 사업수행기관(직접수행·기초자치단체 같은 말과 회사 꼴 말 뗌), 그리고 제목 머리표가 장소면 앞에(서울 · 아이피시, 기관 이름에 그 지역이 들었으면 기관만), 아무것도 없으면 지역 칩. 장소가 아닌 머리표는 쓰지 않는다. 16자를 넘으면 16자에서 자르고 …. 없으면 마감만.
+- AC-89-2: 같은 목록에서 띄어쓰기 뺀 이름과 둘째 줄까지 같은 줄이 둘 이상이면 그 줄 끝에 기업마당 등록일(12월 3일 올림). 등록일이 없으면 붙이지 않는다.
+- AC-89-3: 찾기 셋째 줄 주최 자리, 독립 앱 목록이 같은 누가를 쓴다. 수행기관은 추천 자료(pool.json) 19칸으로 간다(core Listing.agency). 상세 쪽 HTML과 상세 JSON은 바뀌지 않는다.
+- AC-89-4: 수집기(collect.py bizinfo_who)가 기업마당 목록 표의 사업수행기관과 등록일 칸을 읽어 data/bizinfo-who.json에 합친다. 목록을 끝까지 읽은 날만 닫힌 글을 뺀다. 소관부처는 읽지 않는다.
+- 검사: `tests/sameNameRows1226.test.ts`, `tests/collector_test.py` test_bizinfo_who·test_merge_who, core `whoLine.test.ts`·`poolCodec.test.ts`.

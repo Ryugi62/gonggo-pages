@@ -103,7 +103,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/listings.json data/digest-dates.json data/fill.jsonl data/fill-miss.json data/deadline-fix.jsonl data/deadline-check.json data/body.jsonl
+          git add data/listings.json data/digest-dates.json data/fill.jsonl data/fill-miss.json data/deadline-fix.jsonl data/deadline-check.json data/body.jsonl data/bizinfo-who.json
           if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
           git commit -m "자료: 매일 공급 회차 $(TZ=Asia/Seoul date +%F) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"

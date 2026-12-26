@@ -8,15 +8,19 @@ import { audienceOf } from '../domain/bodyElig.ts';
 import type { PublicListing } from '../domain/listing.ts';
 import { badgeState, deadlineTimeOf } from '../domain/freshness.ts';
 import { displayTitle } from '../domain/displayText.ts';
-import { today, nowHM } from '../adapters/site/data.ts';
+import { today, nowHM, whoRows } from '../adapters/site/data.ts';
+import { whoOfRow, postedTags } from '../application/listWho.ts';
 import { extraTagNames } from '../application/abroadFilter.ts';
 import { cleanTitle } from '../application/findFlow.ts';
 import { compareLine } from '@gonggokok/core';
 interface Props { items: PublicListing[]; group?: string; cap?: number; hideCategory?: boolean; compare?: boolean }
 const { items, group = 'rel', cap, hideCategory = false, compare = false } = Astro.props;   // §64 compare = 둘째 줄 비교(주최 · 대상) — 탐색 목록
 // §49 AC-230 분류 목록은 분류 이름을 되풀이하지 않고 주최를 앞에
-const lead = (l: PublicListing) => (hideCategory ? l.organizer : l.category);
+// §89 누가 = 주최 → 기업마당 사업수행기관 → 장소 머리표 → 지역(16자에서 자름). 같은 이름 줄이 둘째 줄까지 같으면 끝에 기업마당 등록일
+const who = (l: PublicListing) => whoOfRow(l, whoRows.get(l.slug)?.agency);
+const lead = (l: PublicListing) => (hideCategory ? who(l) : l.category);
 const due = (l: PublicListing) => keepDate(dueText(l, today, nowHM));
+const posted = hideCategory ? postedTags(items, (l) => [lead(l), due(l), l.prize].filter(Boolean).join(' · '), (s) => whoRows.get(s)?.posted) : new Map<string, string>();
 ---
 <ul class="rel rows" data-rows={group}>
   {items.map((l) => {
@@ -25,7 +29,9 @@ const due = (l: PublicListing) => keepDate(dueText(l, today, nowHM));
     <li data-tracks={keepDate(trackData(l, today, false) ?? '') || undefined} data-row-deadline={l.deadline ?? '9999-12-31'} data-group={group} data-cap={cap ? String(cap) : undefined} data-row-time={deadlineTimeOf(l.deadlineTime) ?? undefined} data-tags={[...l.tags, ...extraTagNames(l), l.category].join(',')}>
       <a class="row" href={`/g/${l.slug}/`}>
         {b ? <span class={`bd ${b.tone === 'closed' ? 'closed' : b.tone === 'urgent' ? 'soon' : b.tone === 'warn' ? 'warn' : ''}`} data-deadline={l.deadline} data-deadline-time={deadlineTimeOf(l.deadlineTime) ?? undefined}>{b.label}</span> : <span class="bd">상시</span>}
-        <span class="rt"><b><Keep text={displayTitle(cleanTitle(l.name))} room={ROOM.row} /></b><span>{lead(l) && <><Keep text={lead(l)} />{' · '}</>}{l.tracks ? <><When text={due(l).replace(/ 마감$/, '')} /> 마감</> : <Keep text={due(l)} />}{l.prize && <> · <Keep text={l.prize} /></>}</span>{compare && compareLine({ organizer: l.organizer, target: audienceOf(l) }) && <span class="cmp">{compareLine({ organizer: l.organizer, target: audienceOf(l) })}</span>}</span>
+        <span class="rt"><b><Keep text={displayTitle(cleanTitle(l.name))} room={ROOM.row} /></b>{hideCategory && lead(l) && !l.prize
+          ? <span class="ln"><span class="who"><Keep text={lead(l)!} /></span><span class="rest">{' · '}{l.tracks ? <><When text={due(l).replace(/ 마감$/, '')} /> 마감</> : <Keep text={due(l)} />}{posted.has(l.slug) && <> · <Keep text={posted.get(l.slug)!} /></>}</span></span>
+          : <span>{lead(l) && <><Keep text={lead(l)!} />{' · '}</>}{l.tracks ? <><When text={due(l).replace(/ 마감$/, '')} /> 마감</> : <Keep text={due(l)} />}{l.prize && <> · <Keep text={l.prize} /></>}{posted.has(l.slug) && <> · <Keep text={posted.get(l.slug)!} /></>}</span>}{compare && compareLine({ organizer: who(l), target: audienceOf(l) }) && <span class="cmp">{compareLine({ organizer: who(l), target: audienceOf(l) })}</span>}</span>
       </a>
     </li>
   );})}

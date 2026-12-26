@@ -30,6 +30,7 @@ import prepFile from '../../../data/prep.json';
 import { withoutCell } from '../../domain/eligConfirm.ts';
 import { shownBodies } from '../bodyStore.ts';
 import { readLending } from '../lendingStore.ts';
+import { readWho } from '../whoStore.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { withoutAnyoneForYouth, withoutDdayTag } from '../../application/listClean.ts';
 import { withFreshmanTag } from '../../domain/eligibility.ts';
@@ -104,6 +105,8 @@ export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, u
 export const bodyOf = (url: string): string[] => bodies.get(url)?.lines ?? [];
 /** 원문에 빌려 주는 말이 있는 공고(12/26) — 상세 주 버튼·할 일 줄·추천 자료가 같은 집합으로 core Listing.lending을 채운다 */
 export const lendSet: ReadonlySet<string> = readLending(allListings, bodies);
+/** 기업마당 사업수행기관·등록일(SPEC §89) — 목록 둘째 줄 누가와 같은 이름 줄 등록일, 추천 자료 19칸이 같은 표를 쓴다 */
+export const whoRows = readWho(allListings);
 
 /** SPEC §75 — 팀원 찾기가 맞지 않는 종류(null = 지금처럼 둔다). 상세의 할 일 줄과 첫 화면 미리보기가 같이 본다 */
 const teamless = new Map<string, Teamless | null>();

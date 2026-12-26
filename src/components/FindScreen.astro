@@ -169,6 +169,7 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { compareLine } from '../application/homeShelf.ts';
   import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
+  import { whoOfRow } from '../application/listWho.ts';   // §89 셋째 줄 주최 자리 = 누가(분류 목록과 같은 함수)
   import { dDayLabel } from '../domain/format.ts';
   import { setKept } from '../application/keepText.ts';
 
@@ -349,7 +350,7 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
       ai.textContent=only?` · ${AI_POLISH_LABEL}`:l.aiUse==='FORBIDDEN'?' · AI 사용 금지':' · AI 사용 가능';m.append(ai);
     }
     rt.append(b, m);
-    const cl = compareLine({ organizer: l.organizer, target: targets.get(l.slug) ?? ('target' in l && l.target ? l.target.split(' · ') : []) });   // §64 둘째 줄 비교: 주최 · 대상
+    const cl = compareLine({ organizer: whoOfRow(l), target: targets.get(l.slug) ?? ('target' in l && l.target ? l.target.split(' · ') : []) });   // §64 둘째 줄 비교: 주최 · 대상
     if (cl) { const c = document.createElement('span'); c.className = 'cmp'; c.textContent = cl; rt.append(c); }
     a.append(bd, rt); li.append(a); marks.add(li,l.slug,l.name); preview?.add(li,l); teams?.add(li,l.slug); return li;
   }

@@ -59,6 +59,22 @@ class ParseTest(unittest.TestCase):
         self.assertGreaterEqual(len(c), 5)
         self.assertTrue(all("pblancId=PBLN_" in x["url"] for x in c))
 
+    def test_bizinfo_who(self):
+        """SPEC §89 — 목록 표의 사업수행기관과 등록일 칸, 소관부처는 안 읽는다"""
+        w = collect.bizinfo_who(fx("bizinfo.html"))
+        self.assertEqual(len(w), 15)
+        self.assertEqual(w["PBLN_000000000128381"], {"agency": "기초자치단체", "posted": "2026-12-14"})
+        self.assertIn({"agency": "한국보건산업진흥원", "posted": "2026-12-14"}, w.values())
+        self.assertFalse(any(v["agency"] in ("보건복지부", "강원특별자치도") for v in w.values()))
+        self.assertEqual(collect.bizinfo_who('<tr><td><a href="/x?pblancId=PBLN_1">가</a></td><td>2026-01-01</td></tr>'), {})
+
+    def test_merge_who(self):
+        old = {"PBLN_1": {"agency": "가", "posted": None}, "PBLN_2": {"agency": "나", "posted": None}}
+        new = {"PBLN_2": {"agency": "다", "posted": "2026-12-01"}}
+        self.assertEqual(collect.merge_who(old, new)["PBLN_2"]["agency"], "다")
+        self.assertEqual(set(collect.merge_who(old, new)), {"PBLN_1", "PBLN_2"})
+        self.assertEqual(set(collect.merge_who(old, new, ["PBLN_2"])), {"PBLN_2"}, "끝까지 읽은 날은 목록에 없는 글을 뺀다")
+
     def test_bizinfo_until_filled(self):
         """SPEC §81 AC-81-4 — 날짜 대신 「모집 완료시까지」면 상시, 「추후 공지」면 마감 모름"""
         tr = '<tr><td><a href="/x?pblancId=PBLN_1" title="가 모집 공고 페이지 이동">가</a></td><td>%s</td></tr>'
@@ -189,7 +205,7 @@ class RunTest(unittest.TestCase):
     def test_bizinfo_listed_keeps_unknown_due(self):
         """마감을 몰라 안 싣는 글도 열린 목록 번호에는 든다 — 빠지면 일찍 닫힌 공고 찾기가 헛물음을 한다"""
         collect.ch_bizinfo(lambda url, *a, **k: self.biz_page(int(re.search(r"cpage=(\d+)", url).group(1)), 2, "추후 공지"), TODAY, wait=lambda s: None)
-        self.assertEqual(collect.LISTED["bizinfo"], {"whole": True, "ids": ["PBLN_0011", "PBLN_0012", "PBLN_0021", "PBLN_0022"]})
+        self.assertEqual({k: v for k, v in collect.LISTED["bizinfo"].items() if k != "who"}, {"whole": True, "ids": ["PBLN_0011", "PBLN_0012", "PBLN_0021", "PBLN_0022"]})
 
     def test_bizinfo_retry_and_keep(self):
         """SPEC §81 AC-81-2 — 한 번 끊겨도 다시 묻고, 끝내 안 열린 쪽은 건너뛰어 뒤쪽을 이어 읽는다. 잇따라 두 쪽이 안 열리면 멈춘다. 첫 쪽부터 안 열리면 오류"""
