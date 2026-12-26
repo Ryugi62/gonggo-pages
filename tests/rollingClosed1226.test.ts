@@ -1,3 +1,4 @@
+import { shownBodies } from '../src/adapters/bodyStore.ts';
 import { describe, expect, it } from 'vitest';
 import { applyDeadlineFix } from '../src/application/deadlineFix.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
@@ -102,6 +103,7 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
     'https://pms.ripc.org/www/main.do', // 첫 화면뿐, 이름으로 찾음: 경남 IP창업존 34기 7/8 끝 (AC-85-8)
     'https://www.prosports.or.kr/news/m01/main', // 공지 목록뿐, 구단별 채용 45건 모두 마감 (AC-85-8)
     'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126286', // 창원 지식재산진흥 추가모집: 창원산업진흥원 원문 종료(12/25 닫은 117942의 뒤 글)
+    'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128187', // 경남 2차 ICT 정보보호 추가모집: 경남테크노파크 원문이 만료된 게시글(12/25 닫은 123682의 뒤 글)
   ];
   it('끝난 공고는 열린 공고로 안 나온다', () => {
     for (const u of CLOSED) expect([u, isOpen(by(u), today)]).toEqual([u, false]);
@@ -112,6 +114,13 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
     expect(yc.filter((l) => /박람회|결혼지원금|무용경연대회|도정참여단|젊은작가|청년 축제|재능나눔|정책제안 지원|지역과학문화|OTT/.test(l.name)).length).toBe(10);
     expect(yc.length).toBeGreaterThanOrEqual(19);
     for (const l of yc) expect([l.name, isOpen(by(l.url), today)]).toEqual([l.name, false]);
+  });
+  it('강원 ICT 정보보호 재공고는 열려 있고, 접수가 끝난 분야와 받는 분야를 주최 원문대로 싣는다', () => {
+    const u = 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127988';
+    expect(isOpen(by(u), today)).toBe(true);
+    const t = shownBodies().get(u)!.lines.join('\n');
+    expect(t).toMatch(/접수 마감: ① 정보보호 컨설팅 및 IT 보안 패키지 도입/);
+    expect(t).toMatch(/모집 중: ② 클라우드 보안서비스\(SECaaS\) 패키지/);
   });
   it('모음 사이트에 날짜가 있어도 주최 쪽이 상시라고 한 두 쪽은 상시 그대로다', () => {
     // 아름다운가게 주최 신청 쪽은 기간 제한 없음(12/24), 생성형 AI 교육 신청 폼은 12/26에도 열려 있음

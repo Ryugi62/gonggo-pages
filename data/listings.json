@@ -147892,7 +147892,7 @@
    "kind": "지원사업",
    "deadline": null,
    "deadlineTime": null,
-   "rolling": true,
+   "rolling": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128187",
    "organizer": null,
    "prize": null,
