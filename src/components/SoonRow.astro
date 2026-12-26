@@ -1,11 +1,11 @@
 ---
 // SPEC §72 — 3일 안에 마감하는 것을 접은 회색 줄. 첫 화면과 찾기는 단추(오른쪽 화살표), 묶음 쪽은 같은 쪽 아래로 가는 링크(아래 화살표)
 import { soonLine } from '../application/soonFold.ts';
-interface Props { id: string; n?: number; href?: string; hidden?: boolean }
-const { id, n = 0, href, hidden = false } = Astro.props;
+interface Props { id: string; n?: number; href?: string; hidden?: boolean; wait?: boolean }
+const { id, n = 0, href, hidden = false, wait = false } = Astro.props;   // wait: 자리는 두되 아직 안 보임(§87, 자료를 받으면 스크립트가 뗀다)
 const Tag = href ? 'a' : 'button';
 ---
-<Tag class={href ? 'b-soon down' : 'b-soon'} id={id} href={href} type={href ? undefined : 'button'} hidden={hidden}><span class="bd soon">곧 마감</span><b>{soonLine(n)}</b><i aria-hidden="true"></i></Tag>
+<Tag class={(href ? 'b-soon down' : 'b-soon') + (wait ? ' wait' : '')} id={id} href={href} type={href ? undefined : 'button'} hidden={hidden}><span class="bd soon">곧 마감</span><b>{soonLine(n)}</b><i aria-hidden="true"></i></Tag>
 
 <style is:global>
   .b-soon { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 8px 0 4px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }

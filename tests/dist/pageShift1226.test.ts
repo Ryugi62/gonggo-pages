@@ -76,4 +76,13 @@ describe('§87 열린 뒤 화면이 밀리지 않는다', () => {
       expect(await pg.locator('#err').isVisible()).toBe(false);
     } finally { await ctx.close(); }
   });
+  // 검수 작은 것 1(12/26 20:03): 3일 안 마감 줄 자리가 스크립트로 늦게 생겨 목록이 88px 내려갔다 — 서버가 그린 쪽에 처음부터 자리를 둔다
+  for (const path of ['/', '/find/']) it(`${path} 스크립트가 돌기 전에도 3일 안 마감 줄 자리가 있다`, async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false });
+    try {
+      const pg = await ctx.newPage(); await pg.goto(base + path);
+      expect(await pg.locator('#soon-row').evaluate((e) => (e as HTMLElement).offsetHeight)).toBeGreaterThan(40);
+      expect(await pg.locator('#ai-note').evaluate((e) => (e as HTMLElement).offsetHeight)).toBeGreaterThan(10);   // 목록 위 AI 안내 줄도(24px 밀림)
+    } finally { await ctx.close(); }
+  });
 });

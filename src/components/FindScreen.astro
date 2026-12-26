@@ -9,7 +9,7 @@ import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE, findRows, sortChipLabel } from '
 import { index, listings, categories, tags, today as buildToday } from '../adapters/site/data.ts';
 import BackLine from './BackLine.astro';
 import SoonRow from './SoonRow.astro';
-import { foldRows, SOON_CHIP } from '../application/soonFold.ts';
+import { foldRows, SOON_CHIP, aiNoteLine } from '../application/soonFold.ts';
 import { aiPolishOnly } from '@gonggokok/core';
 import { kitOf, teamlessOf } from '../adapters/site/data.ts';
 
@@ -19,7 +19,9 @@ const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).m
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const teamless = home ? listings.filter((l) => teamlessOf(l)).map((l) => l.slug).join(' ') : undefined;   // §75 미리보기의 팀원 찾기를 빼는 공고
-const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday).rest.slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows에서 3일 안 마감을 접은 것 — §72)
+const firstFold = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday);
+const first = firstFold.rest.slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows에서 3일 안 마감을 접은 것 — §72)
+const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse === 'ALLOWED' || l.aiUse === 'FORBIDDEN').length;    // AI 안내 줄도 스크립트와 같은 글로 자리를 먼저 둔다(§87)
 ---
 {!home && <BackLine fallback="/" />}
 <h1 style="margin-top:0">{home ? HOME_SHELF_COPY.exploreTitle : FIND.title}</h1>
@@ -57,8 +59,8 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}><span id="sort-label">{sortChipLabel('soon')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
 </div>
 
-<p class="sub" id="ai-note" hidden></p>
-<SoonRow id="soon-row" hidden />
+<p class="sub wait" id="ai-note">{aiNoteLine(firstAi)}</p>
+<SoonRow id="soon-row" n={firstFold.soon.length} hidden={!firstFold.soon.length} wait />   {/* 검수 12/26: 자리를 서버가 처음부터 둔다 — 스크립트가 늦게 펴면 목록이 88px 내려갔다 */}
 <div id="list-wrap"><RelatedRows items={first} group="find" compare /></div>
 <div id="sentinel" aria-hidden="true"></div>
 
@@ -126,7 +128,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   .find-count { margin: 0; font-size: 14px; }
   /* §87 목록 자료를 받는 동안 줄은 안 보이되 자리는 남긴다 — 접으면 아래 분류 구역이 올라왔다 내려간다. 불러오는 글은 건수 자리에 겹친다 */
   .find-meta { position: relative; }
-  #list-wrap.wait, #soon-row.wait, .find-meta.wait > :not(#find-loading) { visibility: hidden; }
+  #list-wrap.wait, #soon-row.wait, #ai-note.wait, .find-meta.wait > :not(#find-loading) { visibility: hidden; }
   #find-loading { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: 14px; }
   #find-loading[hidden] { display: none; }
   #list-wrap > .rel { margin-top: 8px; }
@@ -170,7 +172,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   import { dDayLabel } from '../domain/format.ts';
   import { setKept } from '../application/keepText.ts';
 
-  import { foldRows, canFold, isSoon, soonLine } from '../application/soonFold.ts';
+  import { foldRows, canFold, isSoon, soonLine, aiNoteLine } from '../application/soonFold.ts';
 
   const KEY = 'gk_find';
   const SOON_KEY = 'gk_find_soon';
@@ -364,7 +366,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
     $('soon-chip').hidden = !soonOnly;
     const aiCount=all.filter(l=>l.aiUse==='ALLOWED'||l.aiUse==='FORBIDDEN').length;
     $('ai-note').hidden=!result.length;
-    $('ai-note').textContent=aiCount?'AI 사용 규정이 원문에 있으면 색으로 표시해요 · '+aiCount+'건':'지금 목록엔 AI 규정이 적힌 공고가 없어요';
+    $('ai-note').textContent=aiNoteLine(aiCount);
     $('count').textContent = String(all.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
     $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
@@ -408,7 +410,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
   let touched = false;
   async function load() {
     $('err').hidden = true;
-    const wait = (on: boolean) => { $('find-loading').hidden = !on; for (const id of ['list-wrap', 'find-meta', 'soon-row']) $(id).classList.toggle('wait', on); };
+    const wait = (on: boolean) => { $('find-loading').hidden = !on; for (const id of ['list-wrap', 'find-meta', 'soon-row', 'ai-note']) $(id).classList.toggle('wait', on); };
     $('list-wrap').hidden = $('find-meta').hidden = false;
     $('soon-row').hidden = soonOnly || !canFold(st);   // 곧 뜰 접힌 줄 자리도 남긴다
     $('list-wrap').setAttribute('aria-busy', 'true');
@@ -417,7 +419,7 @@ const first = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'so
       const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
       const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets, facetsOf(raw));
-    } catch { wait(false); $('list-wrap').hidden = $('find-meta').hidden = $('soon-row').hidden = true; $('err').hidden = false; return; }
+    } catch { wait(false); $('list-wrap').hidden = $('find-meta').hidden = $('soon-row').hidden = $('ai-note').hidden = true; $('err').hidden = false; return; }
     finally { $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();
     shelf.load(pool, today, true); syncSearches();

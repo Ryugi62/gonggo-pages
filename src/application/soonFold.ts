@@ -13,3 +13,6 @@ export function foldRows<T extends Row>(rows: readonly T[], today: string, min =
 }
 /** 아무것도 안 고른 첫 모습과 분류 알약을 고른 때만 접는다 */
 export const canFold = (q: FindQuery): boolean => !q.text.trim() && q.sort === 'soon' && (q.due ?? 'all') === 'all' && !q.topic && !q.audience;
+
+/** 목록 위 AI 규정 안내 한 줄 — 서버가 자리를 먼저 두고 스크립트가 같은 글로 바꾼다(§87) */
+export const aiNoteLine = (n: number): string => n ? `AI 사용 규정이 원문에 있으면 색으로 표시해요 · ${n}건` : '지금 목록엔 AI 규정이 적힌 공고가 없어요';
