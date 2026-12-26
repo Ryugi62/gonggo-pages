@@ -88,9 +88,12 @@ import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
   .d-sec h3 { margin: 0; font-size: 17px; }
   .d-sec textarea { min-height: 160px; }
   .rv-list { list-style: none; padding: 0; margin: 12px 0 0; }
-  .rv-list li { padding: 12px 0; border-top: 1px solid var(--line); }
-  .rv-list label { display: flex; gap: 12px; align-items: flex-start; }
-  .rv-list input { margin-top: 4px; width: 20px; height: 20px; flex: none; }
+  /* 체크 칸은 준비 화면 .checks·팀원 찾기와 같은 규칙(정한모양-요건체크칸-2026-12-26): 24 칸, 줄 여백까지 label이라 줄 어디를 눌러도 켜짐 */
+  .rv-list li { padding: 0; border-top: 1px solid var(--line); }
+  .rv-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; min-height: 48px; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .rv-list input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+  .rv-list input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .rv-list input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .rv-list b { display: block; font-size: 15px; }
   .rv-list q { display: block; margin-top: 4px; font-size: 14px; color: var(--sub); quotes: none; }
   #no-ghost { margin-top: 24px; color: var(--muted); }
