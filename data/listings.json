@@ -144134,6 +144134,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-a103368d",
+   "name": "[강원] 2026년 강원특별자치도-현대백화점 공동 특판행사 참가기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119106",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "도내 소재 식품 직접 생산ㆍ제조ㆍ가공(즉석식품제조가공업 포함) 중소기업/소상공인",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "강원",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-264c04a8",
    "name": "[강원] 2026년 관광사업체 경영안정자금 지원계획 추가 공고",
    "category": "지원사업",
@@ -145812,6 +145840,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-0fc97fe4",
+   "name": "[경기] 2026년 일ㆍ생활 균형 제도 도입 지원 컨설팅 참여기업 모집 수정 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126150",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "경기도에 소재지를 둔 상시근로자 10인 이상 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "경기",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-r-d-3abe73fb",
    "name": "[경기] 2026년 중소기업 R&D 기획ㆍ컨설팅 사업 모집 공고",
    "category": "지원사업",
@@ -145851,6 +145907,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "경기도-IBK기업은행 중소기업 동행지원 :「중소기업기본법」 제2조 규정에 따른 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "경기",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-4420d307",
+   "name": "[경기] 2026년 친환경차 전환 진단 컨설팅 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125303",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "경기도 내 위치한 정비업체",
    "tags": [
     "창업자"
    ],
@@ -147500,6 +147584,35 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-5-de112583",
+   "name": "[경남] 2026년 5차 사회연대경제 청년 일경험사업 참여 기업 추가 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127092",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "마을기업, 협동조합 및 고용 10인미만의 사회연대 경제 관련 비영리 법인ㆍ단체",
+   "tags": [
+    "청년",
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "경남",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-0eb4e701",
    "name": "[경남] 2026년 기업 채용연계 청년일자리 지원사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -148910,6 +149023,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-c6821407",
+   "name": "[경북] 2026년 미국 수출기업 컨설팅 지원 참가기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120306",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "미국 수출에 관심이 있는 도내 제조 또는 수출 기업(종합품목, 중소ㆍ중견기업)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "경북",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-b71330da",
    "name": "[경북] 2026년 벤처기업 육성자금 운용계획 공고",
    "category": "지원사업",
@@ -150130,6 +150271,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-3-08a7bdcb",
+   "name": "[경북] 포항시 2026년 3차 경북형(포항) 스마트공장(기초단계) 구축지원사업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126911",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "경상북도 포항시에 소재한 중소ㆍ중견기업 중 기초단계 스마트공장 구축이 필요한 제조기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "경북",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-d84fd29a",
    "name": "[경북] 포항시 2026년 우리동네 맑은공기 패키지 지원사업 공고",
    "category": "지원사업",
@@ -150284,6 +150453,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "가족친화경영(가족친화인증 준비)에 관심이 있는 관내 기업ㆍ기관",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "광주",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-0e7fe42e",
+   "name": "[광주] 2026년 공동안전관리자 지원사업 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119274",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "광주 지역 5인~49인 중소기업(업종제한 없음)",
    "tags": [
     "창업자"
    ],
@@ -150580,6 +150777,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "통계청의 한국표준산업분류표 상 도매 및 소매업종을 영위하고, 광주광역시 관내에 사업자 등록을 한 후 6개월 이상 영업 중인 중소유통업체",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "광주",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-c4c9bd61",
+   "name": "[광주] 2026년 직장문화 개선 컨설팅 참여 기업ㆍ기관 신청 안내 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119193",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "관내 컨설팅을 희망하는 중소사업장(5인 이상~300인 이하)",
    "tags": [
     "창업자"
    ],
@@ -151518,6 +151743,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-0a2a66db",
+   "name": "[대구] 북구 먹거리골목 외식업소 디지털 주문시스템 설치 지원사업 참여업소 모집 재공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123513",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "관내 테이블 4개 이상 일반ㆍ휴게음식점, 제과점",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "대구",
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-0e3ba875",
    "name": "[대구] 수성구 2026년 소상공인시장진흥공단 정책자금 이차보전 지원 사업 공고",
    "category": "지원사업",
@@ -152302,6 +152551,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-eda02dc5",
+   "name": "[부산] 2026년 지역 기업 온라인 입점지원 참가기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121635",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "부산 지역 소재 중소상공인기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "부산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-job-e77a3791",
    "name": "[부산] 2026년 청년 글로벌잡(JOB) 챌린지 프로젝트 사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -152315,6 +152592,34 @@
    "eligibilityQuote": "부산지역 소재 중소ㆍ중견기업으로 아래 요건 중 하나를 충족하는 기업",
    "tags": [
     "청년",
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "부산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2-ai-8e29aa96",
+   "name": "[부산] 2차 글로벌시장 대응 AI기반 공조부품 성능평가 인프라 고도화사업 지원사업 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126209",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "부산 제조기업 중「중소기업기본법」에 따른 중소기업 및「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」에 따른 중견기업",
+   "tags": [
     "창업자"
    ],
    "constraints": {
@@ -152370,6 +152675,62 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "부산 뿌리기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "부산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-f4f056f9",
+   "name": "[부산] 기계-부품산업 수출활성화 지원사업 高유가 대응 수출기업 물류비 지원사업 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122249",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "사업자등록증상 부산광역시를 소재지로 하는 제조기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "부산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-e64820ef",
+   "name": "[부산] 기계-부품산업 수출활성화 지원사업 해외전시회 개별참가 지원사업 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122247",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "사업자등록증상 부산광역시를 소재지로 하는 제조기업",
    "tags": [
     "창업자"
    ],
@@ -152623,6 +152984,34 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2-7ac4c7c8",
+   "name": "[서울] 2026년 2차 서울제로마켓 활성화 사업 참여자 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123336",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "서울 소재 기업, 소상공인, 단체 등",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "서울",
     "business": [
      "사업자"
     ],
@@ -153429,6 +153818,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-ai-441c72af",
+   "name": "[서울ㆍ인천ㆍ경기ㆍ강원] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123108",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "AI 활용 및 도입 수요가 있는 상시 근로자 20인 이상, AI기반 스타트업 등의 경우 20인 미만인 중소기업(서울, 인천, 경기, 강원 소재)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-b7a4ff55",
    "name": "[세종] 2026년 기술닥터제 지원사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -153517,6 +153934,34 @@
    "deadlineTime": null,
    "rolling": true,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126983",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "세종특별자치시에 본사 또는 공장이 소재한 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "세종",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "mas-5755f9ec",
+   "name": "[세종] 조달청 다수공급자계약(MAS) 활용 컨설팅 지원사업 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122942",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "세종특별자치시에 본사 또는 공장이 소재한 중소기업",
@@ -153629,6 +154074,35 @@
    "prize": null,
    "eligibilityQuote": "울산 소재 사업장을 둔 소상공인",
    "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "울산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-5-d16cb6f0",
+   "name": "[울산] 2026년 5차 사회연대경제 청년 일경험 시범사업 참여기업 추가 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125225",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "마을기업, 협동조합, 고용 10인 미만 사회연대경제 관련 비영리법인 및 단체",
+   "tags": [
+    "청년",
     "창업자"
    ],
    "constraints": {
@@ -153825,6 +154299,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "울산광역시 내 사업장을 두고 사업을 영위하고 있는「소상공인기본법」, 제2조 및「소상공인기본법 시행령」제3조에 따른 소상공인 사업자",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "울산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-a41d2853",
+   "name": "[울산] 2026년 소상공인 재기지원자금 긴급 융자 지원계획 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120829",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "아래 ①, ②를 모두 충족하는 소상공인",
    "tags": [
     "창업자"
    ],
@@ -154175,6 +154677,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-d0305ebb",
+   "name": "[울산] 울주군 2026년 사회적경제 온라인 판로지원사업 참여기업 모집 안내 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119038",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "울주군 소재의 사회적기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "울산",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-8-a41d18e4",
    "name": "[인천] 2026년 8차 중소기업육성자금 지원 공고",
    "category": "지원사업",
@@ -154424,6 +154954,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "본사 또는 공장이 인천 소재 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "인천",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-4d4dc30b",
+   "name": "[인천] 2026년 중소기업 연구조직 설립 지원사업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119011",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "공고일 기준 연구개발 조직 미설립한 인천 중소기업",
    "tags": [
     "창업자"
    ],
@@ -155305,6 +155863,119 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-2-5bc76bce",
+   "name": "[전남광주] 2026년 2차 우수 소상공인 기획전 참여 업체 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125699",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "관내 소상공인(전남광주통합특별시 5개자치구, 구 광주광역시)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2-358c8325",
+   "name": "[전남광주] 2026년 2차 프로젝트형 수산 수출기업 육성사업 참여기업 모집 연장 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127733",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "해외진출 경험은 적으나 해외시장 진출에 의지가 있고 수출실적 도출이 가능한 도내 수산물 수출 초보기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-4-db9ecdd5",
+   "name": "[전남광주] 2026년 4차 사회연대경제 청년 일경험사업 시범사업 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126473",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "마을기업, 협동조합 및 고용 10인미만의 사회연대 경제 관련 비영리 법인ㆍ단체",
+   "tags": [
+    "청년",
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-11adce25",
+   "name": "[전남광주] 2026년 뷰티 라이브커머스 활성화지원 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124086",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "광주ㆍ전남통합특별시 소재 중소기업 「화장품법」제2조의 2(영업의 종류)에 따른 화장품업 또는 통신 기계기구ㆍ응용소프트웨어 등 기술적 요소가 가미된 뷰티테크 기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-4ade880f",
    "name": "[전남광주] 2026년 사회연대경제 서비스체험 페어 참여기업 모집 공고",
    "category": "지원사업",
@@ -155591,6 +156262,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-50946f8c",
+   "name": "[전남광주] 2026년 하반기 중점산업 창업 중소기업 육성 및 주력산업 위기극복 및 수출ㆍ기술 경쟁력 강화 금융지원 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126048",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "전남광주통합특별시 관내 구(5개 자치구)에 소재한 중소기업으로 다음의 각 금융지원 중 어느 하나에 해당하면서 신용보증기금 및 기술보증기금의 보증을 담보로 하는 업체",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-f6cc21e7",
    "name": "[전남광주] 2026년 해외지사화 지원사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -155641,6 +156340,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2-78e55a43",
+   "name": "[전남광주] 광양시 2026년 2차 식품안심업소(음식점 위생등급) 지정 컨설팅 참여업소 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124693",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "일반ㆍ휴게음식점, 제과점, 집단급식소(위탁급식영업) 중 식품안심업소 지정 희망업소",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -155939,6 +156662,34 @@
     "studentOnly": false,
     "region": "전북",
     "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-28156d43",
+   "name": "[전북] 2026년 산업체 애로기술 해결을 위한 기술자문 참여기업 모집 공고(지역지능화혁신인재양성사업)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121239",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "신청일 기준 전북지역에 소재한(본사, 기업부설연구소) 기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "전북",
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [],
@@ -156543,6 +157294,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-90624346",
+   "name": "[전북] 진안군 2026년 하반기 착한가격업소 신규 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125803",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "외식업소 및 개인서비스업소",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "전북",
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -157475,6 +158250,62 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-pl-5e33e8be",
+   "name": "[충남] 2026년 대전상공회의소-충청남도 제조물 책임(PL)보험료 지원사업 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121889",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "대전상공회의소 관할 충남 8개 시군 소재 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "충남",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-a7ad1878",
+   "name": "[충남] 2026년 보증기업 위기극복 패키지 지원사업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119095",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "충남신용보증재단의 보증서를 이용중인 외식업종 영위 사업자 중 매출이 감소한 사업자(기준 대비 매출액이 감소한 경우)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "충남",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-730c68f9",
    "name": "[충남] 2026년 비즈콜센터 컨설팅 지원사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -158064,6 +158895,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-ai-1397c860",
+   "name": "[충남ㆍ충북ㆍ대전ㆍ세종] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125707",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "(충청권) 충남, 충북, 대전, 세종 + 상시근로자 20인 이상인 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-2-dde395f0",
    "name": "[충북] 2026년 2차 기숙사임차비지원사업 참여기업 추가모집 공고",
    "category": "지원사업",
@@ -158370,6 +159229,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-1964b2bd",
+   "name": "[충북] 2026년 소부장 지원 전문가 스테이션 운영사업 기술애로 지원 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119181",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "충북 내 소재한 소부장 분야 기업 본사, 지사, 공장, 연구소 등",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "충북",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-9f8652b7",
    "name": "[충북] 2026년 소상공인 육성자금 지원계획 공고",
    "category": "지원사업",
@@ -158494,6 +159381,35 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "고용보험 피보험자 10인 이상 기업, 공공기관, 지방공기업, 비영리단체, 비영리법인 등",
+   "tags": [
+    "청년",
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "충북",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-b4be9009",
+   "name": "[충북] 2026년 청년일자리도약장려금 사업 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121195",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "5인 이상 우선지원대상기업, 충북소재 중견기업",
    "tags": [
     "청년",
     "창업자"
@@ -158831,6 +159747,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "공고일 현재 충주시에 소재하는「중소기업기본법」시행령 제3조제1항에 따른 중ㆍ소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "충북",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-79b01569",
+   "name": "[충북] 충주시 2026년 기숙사임차비지원사업 참여기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124346",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "임차 기숙사를 운영하여 근로자에게 제공하는 충주시 소재 중소기업",
    "tags": [
     "창업자"
    ],
@@ -159754,6 +160698,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "산업재해보상보험에 가입하고 상시 근로자수가 50명 미만인 사업장 또는 「중소기업기본법 시행령」 제8조제1항 별표 3에 따른 주된 업종별 평균매출액등이 ‘소기업 규모 기준’ 이하인 사업장의 사업주",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2-eu-cbam-c968c4d4",
+   "name": "2026년 2차 EU CBAM 대응 기업지원 컨설팅 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121611",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "중소기업, 중견기업",
    "tags": [
     "창업자"
    ],
@@ -161188,6 +162160,62 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-33255415",
+   "name": "2026년 선도기업 전략직종 직무개발 참여 기업 추가 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123363",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "기업 맞춤형 장애인 직무개발을 희망하거나 직무개발을 통해 장애인 고용률 상승을 희망하는 기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-b18590a8",
+   "name": "2026년 세종테크밸리 첨단기업 유치 임차료 지원사업 희망기업(임차기업) 모집 수정 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122893",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "시외에서 세종테크밸리로 이전(본사) 또는 신설(공장, 연구소)을 희망하는 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-9677428c",
    "name": "2026년 세종특별자치시 단체관광객 유치 여행사 인센티브 지원사업 계획 공고",
    "category": "지원사업",
@@ -161364,6 +162392,62 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "SW관련 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-esg-13724487",
+   "name": "2026년 수출 중소ㆍ중견기업 ESG 공급망 컨설팅 지원사업 참여기업 모집 추가 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121791",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "원청사로부터 ESG경영을 요구받는 중소ㆍ중견기업, ESG 규제 대응이 필요한 해외 수출 중소ㆍ중견기업, ESG 경영에 관심있는 국내 모든 대ㆍ중ㆍ소 기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-7cd265d4",
+   "name": "2026년 수출기업 맞춤형 조사 지원사업 추가 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122801",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "농식품(신선농산물 및 가공농산물) 수출기업 및 농가",
    "tags": [
     "창업자"
    ],
@@ -161887,6 +162971,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-01bdc1ad",
+   "name": "2026년 인증획득제품 해외 실증 지원사업(추경 포함) 추가 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124792",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "해외인증 보유기업 중 해외 현지 실증을 추진하고자 하는「중소기업기본법」제2조 및 시행령 제3조에 따른 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-bus-4e5d768e",
    "name": "2026년 인천창조경제혁신센터 창업-BuS 프로그램 참여기업 모집 공고",
    "category": "지원사업",
@@ -162184,6 +163296,35 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-bus-35d6d8ac",
+   "name": "2026년 전남 창업BuS 프로그램 창업기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120946",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "에너지ㆍAIㆍ바이오ㆍ의료 등 스타트업(예비창업자(팀) 또는 7년 이내 창업기업)",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "예비창업",
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-a009c2ae",
    "name": "2026년 전북특별자치도 관광객 유치 여행사 보상금 지급 공고",
    "category": "지원사업",
@@ -162433,6 +163574,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-39c499aa",
+   "name": "2026년 중소기업 연구인력 현장맞춤형 양성지원 사업 시행계획 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119201",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "중소기업 기본법 제 2조에 따른 중소기업으로, 기업부설연구소 또는 연구개발전담부서를 보유한 중소기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-bb7fcb3e",
    "name": "2026년 중소기업 정책자금 융자계획 변경 공고",
    "category": "지원사업",
@@ -162612,6 +163781,34 @@
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "중소기업법 제2조 및 동법 시행령 3조에 따른 중소기업에 해당하는 사업자",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-60bd40b5",
+   "name": "2026년 중소ㆍ중견 에너지효율 혁신 선도 프로젝트 선도기업 모집 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118530",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "‘25년도 기준 에너지사용량이 300toe 이상이면서 선도기업 사업 참여 이력이 없는 중소ㆍ중견기업",
    "tags": [
     "창업자"
    ],
@@ -163118,6 +164315,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-4d9276b2",
+   "name": "2026년 해양수산 연구장비 렌탈지원사업 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122473",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "해양수산 분야 산ㆍ학ㆍ연 연구자 및 연구기관",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -170037,62 +171258,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-ai-441c72af",
-   "name": "[서울ㆍ인천ㆍ경기ㆍ강원] 2026년 중소기업 AI훈련확산센터 참여기업 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123108",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "AI 활용 및 도입 수요가 있는 상시 근로자 20인 이상, AI기반 스타트업 등의 경우 20인 미만인 중소기업(서울, 인천, 경기, 강원 소재)",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-0e7fe42e",
-   "name": "[광주] 2026년 공동안전관리자 지원사업 참여기업 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119274",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "광주 지역 5인~49인 중소기업(업종제한 없음)",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "광주",
-    "business": [
-     "사업자"
-    ],
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
