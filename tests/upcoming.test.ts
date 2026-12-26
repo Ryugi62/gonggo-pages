@@ -44,3 +44,16 @@ describe('곧 열릴 공고 — 2027 창업지원사업 통합공고 예고', ()
     expect(d.source.url).toContain('pbancSn=180009');
   });
 });
+
+describe('곧 열릴 공고 자료 — 원문 표의 빈 칸 표시(12/27)', () => {
+  // 통합공고 표는 따로 맡은 기관이 없는 칸에 줄표(-)나 보이지 않는 글자(U+00AD)만 적었다. 자료에서는 빈 칸이다
+  const items = (JSON.parse(readFileSync(new URL('../data/upcoming.json', import.meta.url), 'utf8')) as { items: Upcoming[] }).items;
+  const blankish = (s: string) => s !== '' && /^[\s\u00ad\u200b\-–—]*$/.test(s);
+  it('글 칸에 줄표나 빈 글자만 든 칸이 없다', () => {
+    const bad = items.flatMap((u) => (['org', 'gov', 'budget', 'target', 'summary', 'biz', 'title', 'note'] as const).filter((k) => blankish(u[k])).map((k) => `${u.id}.${k}`));
+    expect(bad).toEqual([]);
+  });
+  it('지원 내용 목록에 줄표만 든 줄이 없다', () => {
+    expect(items.filter((u) => u.support.some((s) => blankish(s) || s === '')).map((u) => u.id)).toEqual([]);
+  });
+});
