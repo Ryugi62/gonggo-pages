@@ -1,6 +1,7 @@
 ---
 // SPEC §29·§30·§32 — 「읽는 법」 4칸. 칸마다 구분선 목록 행 1개(제목 17 · 본문 15 · 보조 13, 3단). 읽는 법 화면(/g/<slug>/read/) 전용.
 import type { ReadCard } from '../domain/readCard.ts';
+import Keep from './Keep.astro';
 import { AXES } from '../domain/readCard.ts';
 import type { Axis } from '../domain/readCard.ts';
 interface Props { card: ReadCard; facts?: Record<Axis, string> }
@@ -10,7 +11,7 @@ const { card, facts } = Astro.props;
   {AXES.map((a) => (
     <div class="rc-row">
       <h3>{a.label}</h3>
-      {facts && facts[a.key] && <p class="rc-fact">{facts[a.key]}</p>}
+      {facts && facts[a.key] && <p class="rc-fact"><Keep text={facts[a.key]} flat /></p>}
       <p class="rc-line">{card.axes[a.key].line}</p>
       <p class="rc-small">{card.axes[a.key].check.join(' · ')}</p>
     </div>

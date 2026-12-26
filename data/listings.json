@@ -12196,7 +12196,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": [
      "사업자"
     ],
@@ -31745,7 +31745,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": [
      "사업자"
     ],
@@ -43927,7 +43927,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": [
      "예비창업",
      "사업자"
@@ -156198,7 +156198,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "광주",
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -165589,7 +165589,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],

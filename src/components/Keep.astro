@@ -1,6 +1,7 @@
 ---
 // 시각·날짜·큰 수가 두 줄로 갈라지지 않게 감싼다(SPEC §79). 긴 이름 이음매는 좁은 화면 전용 <wbr class="w">(12/26). 무엇이 덩어리인지는 domain/format.ts keepParts 한 곳
-import { keepParts } from '../domain/format.ts';
-const { text, room } = Astro.props as { text: string; room?: number };   // room: 그 자리 폭 320 한 줄 글자 수(ROOM), 긴 이름 이음매를 줄지 정한다
+import { keepParts, withStop } from '../domain/format.ts';
+const { text, room, flat } = Astro.props as { text: string; room?: number; flat?: boolean };   // room: 그 자리 폭 320 한 줄 글자 수(ROOM), 긴 이름 이음매를 줄지 정한다. flat: 칸(.nb) 대신 글 그대로(nobr) 묶고 문장 끝 마침표도 넣는다(읽는 법 쪽) — 칸 양옆은 크롬에서 줄바꿈 자리가 돼 줄 모양이 바뀐다
+const parts = keepParts(text, room);
 ---
-{keepParts(text, room).map((p) => (p.inline ? <>{p.brk && <wbr />}<nobr>{p.text}</nobr></> : p.brk ? (p.soft ? <wbr class="w" /> : <wbr />) : p.keep ? <span class="nb">{p.text}</span> : p.text))}
+{(flat ? withStop(parts).map((p) => (p.keep ? { ...p, inline: true as const } : p)) : parts).map((p) => (p.inline ? <>{p.brk && <wbr />}<nobr>{p.text}</nobr></> : p.brk ? (p.soft ? <wbr class="w" /> : <wbr />) : p.keep ? <span class="nb">{p.text}</span> : p.text))}

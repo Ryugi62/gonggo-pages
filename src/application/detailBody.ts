@@ -181,6 +181,16 @@ function fold(parts: Part[]): { lead: string[]; rest: string[] } {
 }
 
 export const PAGE_MAX = 40 * 1024;
+/**
+ * 12/26 — 넘친 쪽은 글이나 묶음을 덜기 전에, 모든 쪽에 똑같이 박힌 가장 긴 스크립트(날짜 다시 세기 3.6KB)를 파일로 뺀다.
+ * 같은 자리에서 그대로 부르므로(defer 없음) 도는 차례도, 화면도 같다. put은 글을 저장하고 주소를 준다.
+ */
+export function hoistScript(html: string, put: (js: string) => string, max = PAGE_MAX): string {
+  if (new TextEncoder().encode(html).length <= max) return html;
+  const long = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].sort((a, b) => b[1]!.length - a[1]!.length)[0];
+  if (!long || long[1]!.length < 1000) return html;
+  return `${html.slice(0, long.index)}<script src="${put(long[1]!)}"></script>${html.slice(long.index + long[0].length)}`;
+}
 /** 상세 40KB 한도 — 넘친 쪽만, 접어 둔 공고 내용의 뒤 묶음(이름표 없으면 줄)부터 덜어 낸다(빌드 뒤 실제 크기로 판단). 다 덜면 접는 칸째 뺀다 */
 export function trimPage(html: string, max = PAGE_MAX): string {
   const size = (s: string) => new TextEncoder().encode(s).length;

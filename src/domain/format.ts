@@ -47,10 +47,10 @@ const WORD_CLOSE = '[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}[ \\u00a0]
 const OPEN_GROUP = `${OPEN}[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}${RISKY_END}`;   // 「(인턴형)」」·「(‘25.12.30.)」 — 괄호 통째로
 const CLOSE_TAIL_SP = '(?:[ \\u00a0]+[)\\]】」』〉》]+)?';   // 영어 낱말·한 글자 뒤는 띄어 쓴 닫는 괄호만 — 붙은 「(IIIT),」의 )까지 묶으면 크롬 768에서 줄이 한 낱말 밀린다(12/26)
 const OPEN_PAREN = `${OPEN}(?:${WORD_CLOSE}${CLOSE_TAIL}|(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN.replace('(?<![가-힣(])', '')})${CLOSE_TAIL}|[A-Za-z0-9]{2,12}(?![A-Za-z0-9])${CLOSE_TAIL_SP}|[^\\s(\\[【「『〈《)\\]】」』〉》]${CLOSE_TAIL_SP})`;
-const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${OPEN_GROUP}|${OPEN_PAREN}|${CLOSE_PAREN}|${CLOSE_TIGHT}`, 'g');
-const TIGHT_ONLY = new RegExp(`^(?:${OPEN_GROUP}|${CLOSE_TIGHT})$`);   // 붙은 닫는 괄호 묶음도 글(inline)로 — 날짜·시각·수 덩어리(LUMP_ONLY)는 전처럼 칸
-const LUMP_ONLY = new RegExp(`^(?:(?:${LUMP_SOURCE})|(?:${WORD_PAREN}))${CLOSE_TAIL}$`);
-const OPEN_ONLY = new RegExp(`^(?:${OPEN}(?:${WORD_CLOSE}|[A-Za-z0-9]{2,12}${CLOSE_TAIL}|[^\\s]${CLOSE_TAIL})|${CLOSE_PAREN})$`);   // 영어 낱말은 통째로(「(NGO」 — 낱말을 태그로 가르지 않게). 닫는 괄호 덩어리도 글(inline)로
+const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${OPEN_GROUP}|${OPEN_PAREN}|${CLOSE_PAREN}|${CLOSE_TIGHT}`, 'gu');   // u: 이모지를 한 글자로(12/26 「(🎬」를 반으로 잘라 깨진 글자가 나오던 것)
+const TIGHT_ONLY = new RegExp(`^(?:${OPEN_GROUP}|${CLOSE_TIGHT})$`, 'u');   // 붙은 닫는 괄호 묶음도 글(inline)로 — 날짜·시각·수 덩어리(LUMP_ONLY)는 전처럼 칸
+const LUMP_ONLY = new RegExp(`^(?:(?:${LUMP_SOURCE})|(?:${WORD_PAREN}))${CLOSE_TAIL}$`, 'u');
+const OPEN_ONLY = new RegExp(`^(?:${OPEN}(?:${WORD_CLOSE}|[A-Za-z0-9]{2,12}${CLOSE_TAIL}|[^\\s]${CLOSE_TAIL})|${CLOSE_PAREN})$`, 'u');   // 영어 낱말은 통째로(「(NGO」 — 낱말을 태그로 가르지 않게). 닫는 괄호 덩어리도 글(inline)로
 /** 목록 줄의 부문 마감 글을 이름과 날짜로 가른다(「제출 2027년 」 + 「2월 24일(수) 18:00」). 날이 지나면 dayScript가 같은 자리에서 다시 가르므로
  *  날짜 쪽을 줄바꿈 금지 칸 하나로 두면 스크립트를 늘리지 않고도 묶음이 남는다(12/24 r1 작은 것 1). 날짜가 없으면 null */
 export function whenParts(text: string): [string, string] | null {
@@ -138,6 +138,13 @@ export function keepParts(text: string, room: number = ROOM.text): { text: strin
   }
   if (at < text.length) plain(text.slice(at), at);
   return out;
+}
+
+/** 12/26 — 덩어리 칸 바로 뒤 마침표·쉼표(「16일(금)이에요.」)를 그 덩어리에 넣는다. 칸 끝은 줄바꿈 자리라 마침표만 다음 줄로 떨어진다 */
+export function withStop(parts: ReturnType<typeof keepParts>): ReturnType<typeof keepParts> {
+  const out = parts.map((p) => ({ ...p }));
+  out.forEach((p, i) => { const n = out[i + 1]; if (p.keep && n && !n.keep && /^[.,](?!\d)/.test(n.text)) { p.text += n.text[0]; n.text = n.text.slice(1); } });
+  return out.filter((p) => p.text || p.brk);
 }
 
 export function weekLabel(monday: string): string {

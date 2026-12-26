@@ -17,7 +17,7 @@ export function supplyCap(name: string, value: number, max: number, o: Opts = {}
   else if (value >= max) warn({ name, value, max }, o);
 }
 /** 추천 자료(/start/pool.json) 크기 — 단위 시험과 산출물 시험이 같은 숫자를 쓴다(12/21 단위만 250KB로 바뀌고 산출물 시험은 200KB로 남아 있었다) */
-export const POOL_GZIP_MAX = 250_000, POOL_RAW_MAX = 1_000_000;
+export const POOL_GZIP_MAX = 250_000, POOL_RAW_MAX = 1_200_000;   // 12/26 — 기업마당 전체와 선착순 공고가 들어와 1,004,801(받는 크기는 gzip 기준 그대로)
 
 interface Opts { round?: boolean; file?: string }
 const isRound = (o: Opts): boolean => o.round ?? process.env.SUPPLY_ROUND === '1';

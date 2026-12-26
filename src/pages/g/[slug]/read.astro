@@ -3,6 +3,7 @@
 // 마감 공고면 맨 위에 「마감됐어요」 + 열린 비슷한 공고. 검색 착지는 상세(/g/<slug>/)가 맡으므로 이 화면은 noindex.
 import { trackPrefix } from '../../../domain/tracks.ts';
 import Layout from '../../../layouts/Layout.astro';
+import Keep from '../../../components/Keep.astro';
 import ReadCard from '../../../components/ReadCard.astro';
 import RelatedRows from '../../../components/RelatedRows.astro';
 import ReadRequestEntry from '../../../components/ReadRequestEntry.astro';
@@ -45,7 +46,7 @@ const cta = closed
   <nav class="crumb back" aria-label="위치"><a href={`/g/${l.slug}/`} data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px"><path d="M15 5l-7 7 7 7"/></svg>공고 상세로 돌아가기</a></nav>
   {closed && <span class="bd lg closed" style="margin-top:8px">마감됐어요</span>}
   <h1>{title}</h1>
-  <p class="sub rd-sub" style="margin-top:8px"><a href={`/g/${l.slug}/`}>{displayTitle(l.name)}</a><span class="ql">{deadlineText}{l.deadline ? ' 마감' : ''}</span>{l.prize && <span class="ql">{l.prize}</span>}</p>
+  <p class="sub rd-sub" style="margin-top:8px"><a href={`/g/${l.slug}/`}><Keep text={displayTitle(l.name)} flat /></a><span class="ql"><Keep text={`${deadlineText}${l.deadline ? ' 마감' : ''}`} flat /></span>{l.prize && <span class="ql"><Keep text={l.prize} flat /></span>}</p>
 
   <ReadCard card={card} facts={facts} />
 

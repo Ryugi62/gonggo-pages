@@ -33,6 +33,8 @@ export interface Constraints {
 }
 
 const OPEN_RE = /누구나|제한\s*없|전\s*국민|국민\s*누구|일반인|모든\s*(?:사람|국민)|All countries|anyone/i;
+/** 업종만 안 가린다는 말이지 아무나 낸다는 말이 아니다(12/26 「5인~49인 중소기업(업종제한 없음)」이 누구나로 읽힘) */
+const FIELD_FREE = /(?:업종|업력)(?:\s*(?:[·ㆍ,/]|및)\s*(?:업종|업력))*\s*제한\s*없\S*/g;
 const STUDENT_RE = /대학생|대학원생|대학\s*\(원\)\s*생|(?:대학|대학원)\S*\s*(?:재학생|휴학생|재·휴학생|재\/휴학생)|재·휴학생|Students only|(?:university|college) students/i;
 const STUDENT_OPEN_RE = /누구나|일반인|일반|제한\s*없|전\s*국민|성인|직장인|청소년/;
 const PRE_FOUNDER_RE = /예비\s*창업/;
@@ -58,25 +60,32 @@ function parseAge(text: string): { minAge: number | null; maxAge: number | null 
   return { minAge, maxAge };
 }
 
+const REGION_BEFORE = new RegExp(`(?:${REGION_ALIASES.map(([a]) => a).join('|')})\\s*(?:[·ㆍ・,/]|및|또는|과|와)?\\s*$`);
 function parseRegion(quote: string, name: string): Region | null {
   const prefix = name.match(/^\s*\[([^\]]{2,10})\]/);
   if (prefix) {
     const hit = REGION_ALIASES.find(([a]) => prefix[1].trim() === a);
     if (hit) return hit[1];
   }
+  // 12/26 — 여러 시도를 묶은 자격(「서울, 인천, 경기, 강원 소재」「대구·경북 거주」)은 지역 하나로 좁히지 않는다. 「소재 기업은 신청 제외」는 그 지역만 못 내는 것이라 조건이 아니다
+  const found = new Set<Region>();
   for (const [alias, region] of REGION_ALIASES) {
-    const re = new RegExp(`${alias}\\s*(?:내\\s*)?(?:거주|소재|주소|도민|시민|주민|지역\\s*(?:청년|기업|소상공인|주민))`);
-    if (re.test(quote)) return region;
+    const re = new RegExp(`${alias}\\s*(?:내\\s*|지역에\\s*)?(?:거주|소재|주소|도민|시민|주민|지역\\s*(?:청년|기업|소상공인|주민))(?!\\s*(?:기업|업체|자)?(?:은|는)?\\s*(?:신청\\s*)?제외)`, 'g');
+    for (const m of quote.matchAll(re)) {
+      if (REGION_BEFORE.test(quote.slice(0, m.index))) return null;
+      found.add(region);
+    }
   }
-  return null;
+  return found.size === 1 ? [...found][0]! : null;
 }
 
 /** 자격 인용(quote)과 공고명(name)에서 조건을 읽는다. 나이는 인용에서만 읽는다. */
 export function parseConstraints(quote: string, name: string): Constraints {
   const text = `${quote} ${name}`;
-  const open = OPEN_RE.test(quote);
+  const free = quote.replace(FIELD_FREE, ' ');
+  const open = OPEN_RE.test(free);
   const { minAge, maxAge } = parseAge(quote);
-  const studentOnly = STUDENT_RE.test(text) && !STUDENT_OPEN_RE.test(quote);
+  const studentOnly = STUDENT_RE.test(text) && !STUDENT_OPEN_RE.test(free);
   let business: BusinessStatus[] | null = null;
   if (!open && !BUSINESS_NEG_RE.test(text)) {
     if (PRE_FOUNDER_RE.test(text)) business = ['예비창업', '사업자'];

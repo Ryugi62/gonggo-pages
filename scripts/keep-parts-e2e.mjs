@@ -1,5 +1,5 @@
 // SPEC §79 AC-79-4 — 폭 320에서 시각, 날짜와 요일, 쉼표 든 수가 두 줄로 갈라진 곳을 센다.
-// 사용: node scripts/keep-parts-e2e.mjs [주소] [--all] — 주소가 없으면 dist, --all은 상세 전체(없으면 부문 마감과 장학, 12/24에 걸린 쪽).
+// 사용: node scripts/keep-parts-e2e.mjs [주소] [--all] — 주소가 없으면 dist, --all은 dist의 모든 화면(없으면 부문 마감과 장학, 12/24에 걸린 쪽).
 // PW=<playwright-core 폴더>로 옛 사파리 엔진(26.4)과 짝이 맞는 도구를 고른다. 최신 엔진 하나로만 재면 0으로 보인다. ENGINE=chromium이면 크롬. OUT=<파일>에 결과.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -21,7 +21,10 @@ if (!base) {
 const slugs = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`));
 const KNOWN = ['g-08d518bb', '1-9d9ea7f9', '1-1c6e6c3b', 'detecting-hidden-underground-utilities-for-safer-216f9cf7', 'nh-n-15-044b8baf'];
 const paths = (all ? slugs : slugs.filter((s) => KNOWN.includes(s) || /data-trk=|"category":"장학"/.test(readFileSync(`dist/g/${s}/index.html`, 'utf8')))).map((s) => `/g/${s}/`);
-if (all) paths.push(...['/', '/week/', ...readdirSync('dist/c').flatMap((c) => [`/c/${c}/`, `/c/${c}/cal/`]), ...readdirSync('dist/c/contest').filter((c) => !c.includes('.')).map((c) => `/c/contest/${c}/cal/`), ...readdirSync('dist/c/contest').filter((c) => !c.includes('.')).map((c) => `/c/contest/${c}/`)].filter((u) => existsSync(`dist${u}index.html`)));
+if (all) {   // 12/26 — 상세만이 아니라 dist의 모든 화면(공고 읽는 법 /g/*/read/, 목록, 캘린더, 안내, 약관)을 잰다. 읽는 법 쪽 600쪽이 빠져 있었다
+  const walk = (d) => readdirSync(`dist${d}`, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}${e.name}/`) : e.name === 'index.html' ? [d] : []));
+  const seen = new Set([...paths, '/find/', '/me/', '/check/', '/start/review/']); paths.push(...walk('/').filter((u) => !seen.has(u)));
+}
 if (process.env.PATHS) paths.splice(0, paths.length, ...process.env.PATHS.split(','));   // 몇 쪽만 볼 때(쉼표로)
 const LIVE = ['/find/', '/find/?q=' + encodeURIComponent('올림피아드'), '/me/', '/check/', '/start/review/'];   // 화면에서 줄을 그리는 곳
 if (!process.env.PATHS) paths.push(...LIVE);
@@ -67,6 +70,8 @@ const look = () => {
     const n = ts[k + 1];
     if (n && t.nextSibling?.nodeName !== 'WBR' && t.data.length && n.data.length && H.test(t.data.at(-1)) && H.test(n.data[0]) && blk(n.parentElement) === blk(t.parentElement)) { const a = top(t, t.data.length - 1), c = top(n, 0); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(-6)}⏎${n.data.slice(0, 4)} (칸 경계)`); }
   });
+  // 12/26 — 마침표·쉼표만 줄 첫머리로 떨어진 곳(덩어리 칸 바로 뒤)
+  document.querySelectorAll('.nb,nobr').forEach((e) => { const n = e.nextSibling; if (n?.nodeType !== 3 || !/^[.,]/.test(n.data) || !e.getClientRects().length) return; const a = [...e.getClientRects()].at(-1), c = top(n, 0); if (c != null && c - a.top > 12) out.push(`마침 ${e.textContent.slice(-8)}⏎${n.data[0]}`); });
   if (document.documentElement.scrollWidth > innerWidth) out.push('밀림');
   return out;
 };
@@ -86,6 +91,6 @@ async function worker() {
 const end = paths.length, cut = 250;   // 옛 엔진은 쪽을 많이 열면 꺼진다 — 250쪽마다 새로 켠다
 for (let stop = 0; stop < end;) { stop = Math.min(end, stop + cut); limit = stop; await Promise.all(Array.from({ length: 3 }, worker)); await b.close(); if (stop < end) b = await engine.launch(); }
 const hit = Object.values(res).filter((o) => o.length), by = (k) => Object.values(res).filter((o) => o.some((x) => x.startsWith(k))).length;
-const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 닫는 ${by('닫는')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
+const sum = `${process.env.ENGINE ?? 'webkit'} ${ver} · 쪽 ${Object.keys(res).length}/${paths.length} · 걸린 쪽 ${hit.length} (괄호 ${by('괄호')}, 닫는 ${by('닫는')}, 낱말 ${by('낱말')}, 시각 ${by('시각')}, 날짜 ${by('날짜')}, 수 ${by('수')}, 마침 ${by('마침')}, 밀림 ${by('밀림')}) · 못 잼 ${fail.length}`;
 console.log(sum); if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify({ sum, base, res, fail }, null, 1));
 server?.close(); process.exit(hit.length || fail.length ? 1 : 0);
