@@ -20,7 +20,7 @@ export const DRAFT_MAX_EXAMPLES = 2;
 export interface DraftSection { heading: string; body: string; }
 export interface ParsedDraft { sections: DraftSection[]; ok: boolean; reasons: string[]; }
 /** 판정이 읽는 칸 — 제출물(deliverable)은 장학금만 본다 */
-export type GateListing = Pick<Listing, 'name' | 'category' | 'judging'> & Partial<Pick<Listing, 'deliverable'>>;
+export type GateListing = Pick<Listing, 'name' | 'category' | 'judging'> & Partial<Pick<Listing, 'deliverable' | 'lending'>>;
 export type DraftGate = 'ai_forbidden' | 'not_writing' | 'no_criteria';
 
 /** 초안 목차 = 원문에 나온 순서. 화면의 평가항목은 배점순이라 pos(원문 순서)로 되돌린다. pos가 없으면 받은 순서 그대로. */
@@ -40,7 +40,13 @@ const CARE_RE = /임신|임산부|출산|산모|산후|태교|난임|신생아|�
 /** 복지 낱말이 있어도 계획서를 내는 모집(창업보육센터·보육생·스타트업·아이디어) */
 const PLAN_RE = /창업|스타트업|아이디어|보육\s*센터|보육생|공모/;
 /** 지원사업이 아닌 분류로 들어와도 서류로 받는 돈이 분명한 이름 */
-const BENEFIT_ANY_RE = /축하\s*지원금|대출\s*이자\s*지원|학자금\s*대출자/;
+const BENEFIT_ANY_RE = /축하\s*지원금|대출\s*이자\s*지원|학자금\s*대출자|학자금\s*이자/;
+/** 돈을 빌려 주는 공고의 이름 — 「자금지원」「금융지원」「협업 자금」처럼 FUND_RE에 없는 말. 원문에 빌려 주는 말(lending)이 있을 때만 쓴다(12/26 부산 10차) */
+const LOAN_NAME_RE = /자금|금융/;
+/** 원문(공고 내용·자격·심사)에서 빌려 주는 공고라는 말 — 보조금·무상·사업비 몇 %에는 없다(함양 초기 창업자금) */
+const LEND_TEXT_RE = /융자|대출|이차\s*보전|이자\s*차액|이자\s*지원|보증료|보증\s*수수료|보증\s*기금|(?:시설|운전|생산)\s*자금/;
+/** 원문 글에 빌려 주는 말이 있나 — 원문을 가진 쪽(웹 빌드)이 Listing.lending을 채울 때 쓴다 */
+export const lendingText = (text: string): boolean => LEND_TEXT_RE.test(text);
 /** 경쟁 심사가 아닌 심사 문장(선착순·요건 확인·심사 없음…) */
 const NONCOMP_RE = /선착순|심사\s*없|심사\s*해당\s*없|점수\s*(?:심사\s*)?없|경쟁\s*심사\s*아|자격\s*충족\s*시|요건\s*심사|서류\s*검토|신청서\s*검토|등록형|추첨/;
 /** 사람이 계획서를 평가한다는 말 — 있으면 쓸 글이 있는 공고 */
@@ -57,7 +63,7 @@ export function notWritingSupport(l: GateListing, officialCriteria: boolean): bo
   if (l.category !== '지원사업') return false;
   const judging = l.judging ?? '';
   if (COMPETITIVE_RE.test(judging)) return false;
-  return BENEFIT_RE.test(l.name) || FUND_RE.test(l.name) || (CARE_RE.test(l.name) && !PLAN_RE.test(l.name)) || NONCOMP_RE.test(judging);
+  return BENEFIT_RE.test(l.name) || FUND_RE.test(l.name) || (LOAN_NAME_RE.test(l.name) && l.lending === true) || (CARE_RE.test(l.name) && !PLAN_RE.test(l.name)) || NONCOMP_RE.test(judging);
 }
 
 /** 초안을 만들어도 되나 — null이면 만든다. 서버·프롬프트·내보내기가 같은 판정을 쓴다. frame.source는 buildPrepFrame의 값('공식'이면 평가항목이 원문). */

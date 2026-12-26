@@ -14,11 +14,11 @@ import type { PublicListing } from '../domain/listing.ts';
 
 /** 요청한 공고의 상세만 사용한다. 두 판정 중 하나라도 금지면 검토만 허용한다. */
 export function editorListing(input:unknown, slug:string) {
-  const data=input as {slug?:string;aiUse?:string;raw?:PublicListing & {kit?:unknown;judging?:unknown;deliverable?:unknown}}|null;
+  const data=input as {slug?:string;aiUse?:string;raw?:PublicListing & {kit?:unknown;judging?:unknown;deliverable?:unknown;lending?:unknown}}|null;
   const raw=data?.raw;
   if(!raw || data?.slug!==slug || raw.slug!==slug || typeof raw.name!=='string' ||
     !['공모전','해커톤','지원사업','대외활동','장학'].includes(raw.category) || typeof raw.url!=='string' || !/^https?:\/\//i.test(raw.url))return null;
-  const listing=toCoreListing(raw);
+  const listing=toCoreListing(raw,undefined,raw.lending===true);
   listing.deliverable=typeof raw.deliverable==='string'?raw.deliverable:null;
   listing.judging=typeof raw.judging==='string'?raw.judging:null;
   listing.kit=parseKit(raw.kit);

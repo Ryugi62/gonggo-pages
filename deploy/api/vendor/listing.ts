@@ -42,6 +42,8 @@ export interface Listing {
   judging: string | null;
   /** 제출물 문장 — 없으면 null */
   deliverable: string | null;
+  /** 원문(공고 내용·자격·심사)에 빌려 주는 말(융자·대출·이차보전·보증료…)이 있다 — 원문을 가진 쪽이 lendingText로 채운다(12/26). 없으면 모름 */
+  lending?: boolean;
   /** 채점표 인용(원문 평가 문장·주최 목적·심사위원) — 원문을 못 읽었으면 없음 */
   kit?: KitQuotes | null;
 }

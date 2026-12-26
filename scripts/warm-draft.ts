@@ -7,12 +7,14 @@ import { intakeCombos, warmTargets } from './warm-draft-lib.ts';
 import { buildPool } from '../src/application/startFlow.ts';
 import { attachKit } from '../src/application/frameBoard.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
+import { readLending } from '../src/adapters/lendingStore.ts';
 import { LISTINGS_PATH, buildDay, CANONICAL_ORIGIN } from '../src/infrastructure/config.ts';
 
 const N = Math.min(Number(process.argv[2] ?? 150), 150);
 const BASE = process.argv[3] ?? CANONICAL_ORIGIN;
 const today = buildDay();
-const pool = attachKit(buildPool(readListings(LISTINGS_PATH).listings, JSON.parse(readFileSync('data/prep.json', 'utf8')), today), JSON.parse(readFileSync('data/kit.json', 'utf8')));
+const all = readListings(LISTINGS_PATH).listings;
+const pool = attachKit(buildPool(all, JSON.parse(readFileSync('data/prep.json', 'utf8')), today, readLending(all)), JSON.parse(readFileSync('data/kit.json', 'utf8')));
 const input = JSON.parse(readFileSync('deploy/api/data/draft-input.json', 'utf8')) as Record<string, { l: Parameters<typeof draftGate>[0]; source?: string; criteria: unknown[] }>;
 
 // 대상 = 질문 답 전 조합 75(core INTAKE_QUESTIONS) × 추천 상위 3의 합집합 + 공식 평가항목 공고 (고르는 규칙은 warm-draft-lib.ts, 시험 tests/warmDraft.test.ts)

@@ -6,13 +6,15 @@ import { buildPrepFrame } from '@gonggokok/core';
 import { buildPool } from '../src/application/startFlow.ts';
 import { attachKit, kitFor } from '../src/application/frameBoard.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
+import { readLending } from '../src/adapters/lendingStore.ts';
 import { LISTINGS_PATH, buildDay } from '../src/infrastructure/config.ts';
 
 const today = buildDay();
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const kit = json('data/kit.json') as Record<string, { criteriaVerified?: { agree: boolean; items: unknown[] } }>;
 const input = json('deploy/api/data/draft-input.json') as Record<string, { source?: string; criteria: { name: string; weight: number | null; pos: number }[] }>;
-const pool = buildPool(readListings(LISTINGS_PATH).listings, json('data/prep.json'), today);
+const all = readListings(LISTINGS_PATH).listings;
+const pool = buildPool(all, json('data/prep.json'), today, readLending(all));   // 화면과 같은 빌려 주는 공고 칸(12/26)
 // 웹 화면은 빌드 때 kitFor로 줄여 공고별 상세 JSON(raw.kit)에 실은 인용을 받아 붙인다 — 그 길 그대로
 const screenPool = attachKit(pool, kitFor(kit as never, pool.map((l) => l.slug)));
 const screen = new Map(screenPool.map((l) => [l.slug, buildPrepFrame(l, today)]));

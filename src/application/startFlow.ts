@@ -23,7 +23,7 @@ export type { IntakeAnswers } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';
 
 /** pool.json을 풀면서 부문마다 마감이 다른 공고는 지금 마감으로(§70) — 화면이 모두 이 함수로 푼다 */
-export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(rows), rows as unknown as unknown[][], now.today, now.hm);
+export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(rows).map((l, i) => ((rows[i] as unknown as unknown[])[POOL_LEND_AT] === 1 ? { ...l, lending: true } : l)), rows as unknown as unknown[][], now.today, now.hm);
 
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);
@@ -35,20 +35,27 @@ const poolQuote = (l: PublicListing): string | null => {
   return cut(q, !/[가-힣]/.test(q) ? 50 : l.constraints.unsure ? 80 : 120);
 };
 
-export function toCoreListing(l: PublicListing, p?: PrepSource): CoreListing {
+/** lending = 원문에 빌려 주는 말이 있음(adapters/lendingStore, 12/26) — core notWritingSupport가 이름과 함께 본다 */
+export function toCoreListing(l: PublicListing, p?: PrepSource, lending?: boolean): CoreListing {
   return {
     slug: l.slug, name: l.name, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime, rolling: l.rolling, url: l.url,
     organizer: l.organizer, prize: l.prize, eligibilityQuote: poolQuote(l), constraints: l.constraints,
     clauses: (l.clauses ?? []).filter((c) => KEEP_CLAUSES.includes(c.kind) && !(c.kind === 'ELIGIBILITY' && (l.eligibilityQuote || l.constraints.abroad))).map((c) => ({ kind: c.kind, quote: cut(c.quote, 80)! })),
-    aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null,
+    aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null, ...(lending ? { lending: true } : {}),
   };
 }
 
-/** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게 */
-export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string): CoreListing[] {
+/** pool.json의 빌려 주는 공고 칸(대상 15·거르기 16·부문 17 다음) — 1이면 core Listing.lending */
+export const POOL_LEND_AT = 18;
+export function attachLending(rows: readonly unknown[][], lend: ReadonlySet<string>): unknown[][] {
+  return rows.map((r) => { if (!lend.has(String(r[0]))) return r; const out = [...r]; while (out.length < POOL_LEND_AT) out.push(null); out[POOL_LEND_AT] = 1; return out; });
+}
+
+/** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */
+export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set()): CoreListing[] {
   // 같은 출처 주소끼리 모아 둔다 — 전송(gzip)이 비슷한 글을 한 창에서 접는다(§55, 추천은 slug 동률 규칙이라 순서와 무관)
   const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
-  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => toCoreListing(l, prep[l.slug]))
+  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => toCoreListing(l, prep[l.slug], lend.has(l.slug)))
     .sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
 }
 

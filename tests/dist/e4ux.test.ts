@@ -13,7 +13,7 @@ import { findInternalJudgement } from '../../src/domain/privacy.ts';
 import { isAudition } from '../../src/domain/topic.ts';
 import { attachKit } from '../../src/application/frameBoard.ts';
 import { toCoreListing } from '../../src/application/startFlow.ts';
-import { index as idx, allListings, teamlessOf } from '../../src/adapters/site/data.ts';
+import { index as idx, allListings, teamlessOf, lendSet } from '../../src/adapters/site/data.ts';
 
 // SPEC §32 — 토스 UX 3회차 kill(평균 69.7 < 75) 발동: 상세 전면 교체(r1 대안) · 읽는 법 화면 · 목록 첫 화면 · 내부 메모 0
 const file = siteData() as { generatedAt: string; listings: any[] };
@@ -22,7 +22,7 @@ const today = buildDay(); // SPEC §34
 const byslug = new Map(allListings.map((l) => [l.slug, l]));
 // 화면([slug].astro)과 같은 관문 — 급여·물품 지원처럼 글을 쓰지 않는 공고는 「준비 시작하기」(12/23 11시 마감이 지나 표본이 옮겨 가며 드러남)
 const [prepJson, kitJson] = ['prep', 'kit'].map((n) => JSON.parse(readFileSync(`data/${n}.json`, 'utf8')));
-const canMakeOf = (s: string) => { const l = attachKit([toCoreListing(byslug.get(s)! as never, prepJson[s] as never)], kitJson)[0]!; return !draftGate(l, buildPrepFrame(l, today)); };
+const canMakeOf = (s: string) => { const l = attachKit([toCoreListing(byslug.get(s)! as never, prepJson[s] as never, lendSet.has(s))], kitJson)[0]!; return !draftGate(l, buildPrepFrame(l, today)); };
 const aiUseOf = new Map(allListings.map((l) => [l.slug, l.aiUse]));   // 화면과 같은 AI 금지 판정(kit 원문 포함)
 const all = file.listings;
 const read = (p: string) => readFileSync(p, 'utf8');

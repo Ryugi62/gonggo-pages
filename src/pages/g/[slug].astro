@@ -2,7 +2,7 @@
 import { trackPrefix, trackData, trackRest } from '../../domain/tracks.ts';
 import Layout from '../../layouts/Layout.astro';
 import RelatedRows from '../../components/RelatedRows.astro';
-import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls, teamlessOf } from '../../adapters/site/data.ts';
+import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls, teamlessOf, lendSet } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { audienceOf } from '../../domain/bodyElig.ts';
 import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
@@ -83,7 +83,7 @@ const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.
 const openCat = index.byCategory.get(l.category)?.length ? `/c/${catSlug}/` : '/';
 // 주 버튼 = core picksCta() 하나(준비 틀 화면으로). 원문은 글자 링크(detail.source)로 내렸다. 마감된 공고는 지금 낼 수 있는 공고로.
 const kit = kitOf(l.slug);
-const full = attachKit([toCoreListing(l, prepOf(l.slug) as never)], { [l.slug]: kit })[0]!;
+const full = attachKit([toCoreListing(l, prepOf(l.slug) as never, lendSet.has(l.slug))], { [l.slug]: kit })[0]!;
 const gate = closed ? null : draftGate(full, buildPrepFrame(full, today));   // 서버 초안 관문과 같은 판정 — 만들 수 없는 공고는 처음부터 「준비 시작하기」
 const canMake = DRAFT_ON && !gate;
 const cta = closed ? { href: openCat, label: `접수 중인 ${l.category} ${openInCategory.toLocaleString('ko-KR')}건 보기` } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON), note: canMake ? DRAFT_NOTE : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': '지금 낼 수 있는 대회 보기' } };

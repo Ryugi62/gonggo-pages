@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { withTrack } from '../src/domain/tracks.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
+import { readLending } from '../src/adapters/lendingStore.ts';
 import { LISTINGS_PATH, buildDay } from '../src/infrastructure/config.ts';
 const kit = JSON.parse(readFileSync('data/kit.json', 'utf8'));
 const prep = JSON.parse(readFileSync('data/prep.json', 'utf8'));
@@ -22,7 +23,7 @@ const BASE = 'deploy/api/data';
 const OUT = process.env.DRAFT_OUT ?? BASE; // 빌드는 dist/app-data로 — 팀·초안 서버가 사이트와 같은 날 자료를 읽는다(§66)
 
 // 잘린 평가 인용(kit.json은 ≤300자 …)은 이미 가진 원문(.cache/orig)으로 다시 읽는다 — 서버 입력에만 쓰고 kit.json은 그대로
-const ext = extendKitFromOriginals(attachKit(buildPool(allListings, prep as never, today), kit as never));
+const ext = extendKitFromOriginals(attachKit(buildPool(allListings, prep as never, today, readLending(allListings)), kit as never));   // lending = 빌려 주는 공고(12/26)
 const before = existsSync(`${BASE}/draft-input.json`) ? JSON.parse(readFileSync(`${BASE}/draft-input.json`, 'utf8')) as Record<string, { l?: { kit?: { criteriaQuote?: string | null } | null } }> : {};
 const pool = keepLongerQuotes(ext.listings, Object.fromEntries(Object.entries(before).map(([k, v]) => [k, v.l?.kit?.criteriaQuote])));
 const out: Record<string, unknown> = {};
@@ -35,7 +36,7 @@ for (const l of pool) {
     throw Error('원문과 교차 확인한 평가 기준이 없습니다. ' + l.slug);
   }
   out[l.slug] = {
-    l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, ...(l.deliverable ? {deliverable:l.deliverable} : {}), aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote, ...(l.kit.brief && l.kit.source === l.url ? { brief: l.kit.brief } : {}) } : null },
+    l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, ...(l.deliverable ? {deliverable:l.deliverable} : {}), ...(l.lending ? { lending: true } : {}), aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote, ...(l.kit.brief && l.kit.source === l.url ? { brief: l.kit.brief } : {}) } : null },
     source: f.source,
     // pos = 원문 순서(초안 목차) · evidence = 넣을 근거 후보 2개(프롬프트가 항목 옆에 싣는다)
     criteria: f.criteria.map((c) => ({ name: c.name, weight: c.weight, pos: c.pos ?? 0, evidence: c.evidence.slice(0, 2) })),
