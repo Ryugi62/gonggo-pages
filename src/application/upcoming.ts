@@ -86,6 +86,9 @@ export function monthTag(u: Pick<Upcoming, 'month' | 'when'>): string {
   const w = u.when.replace(/\s+/g, '');
   const r = w.match(/^’27\.(\d{1,2})(?:월?~|월또는)(\d{1,2})월/);
   if (r && Number(r[1]) === m && Number(r[2]) > m) return `${m}~${Number(r[2])}월`;
+  // 원문이 늦은 달을 먼저 적었으면(①’27.5월 ②’27.3월) 묶은 달이 꼬리표에서 사라지지 않게 「3·5월」. 12/27 검수
+  const ms = [...w.matchAll(/’27\.(\d{1,2})월/g)].map((x) => Number(x[1]));
+  if (ms.length > 1 && ms[0] > m && ms.includes(m)) return [...new Set(ms)].sort((a, b) => a - b).join('·') + '월';
   return `${m}월`;
 }
 /** 펼친 곳의 예정 달: 원문을 「2027년 2월 또는 3월」처럼 */

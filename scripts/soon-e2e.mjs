@@ -41,7 +41,7 @@ for (const w of [390, 1280]) {
   ok(`${w} 곧 열릴 쪽 줄 수(서버 ${serverRows} → 스크립트)`, n === 389, n);
   ok(`${w} 머리 한 줄`, (await p.textContent('#up-sub')) === '2027년에 열릴 창업 지원사업 389건', await p.textContent('#up-sub'));
   const chips = await p.$$eval('#up-months a', (x) => x.map((a) => a.textContent));
-  ok(`${w} 달 칩`, chips.join(',') === '1월82,2월104,3월119,4월39,5월18,6월10,7월 이후17', chips.join(','));
+  ok(`${w} 달 칩`, chips.join(',') === '1월82,2월104,3월120,4월39,5월17,6월10,7월 이후17', chips.join(','));
   if (cls(p) !== null) ok(`${w} 열 때 밀림 0.1 아래`, (await cls(p)) < 0.1, await cls(p));
   const tag = await p.textContent('#up-list li .bd'); ok(`${w} 첫 줄 꼬리표`, /월 예정$/.test(tag), tag);
   const first = await p.textContent('#up-list li b'); ok(`${w} 첫 줄 이름(전국·예산 큰 순)`, first === '초격차 스타트업 프로젝트', first);

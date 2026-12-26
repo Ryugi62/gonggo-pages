@@ -43,7 +43,7 @@ describe('실제 자료(12/27)', () => {
   const rows = soonRows(data, [], '2026-12-27');
   it('389줄, 달 칩 수가 디자이너 대조표와 같다', () => {
     expect(rows.length).toBe(389);
-    expect(monthChips(rows).map((c) => `${c.label}${c.n}`).join(',')).toBe('1월82,2월104,3월119,4월39,5월18,6월10,7월 이후17');
+    expect(monthChips(rows).map((c) => `${c.label}${c.n}`).join(',')).toBe('1월82,2월104,3월120,4월39,5월17,6월10,7월 이후17');
     expect(waitingCount(rows, '2026-12-27')).toBe(389);
   });
   it('경남은 전국과 같이 124, 모두의 창업 2, 웹툰 0, 지역·갈래 어느 짝도 0이 아니다', () => {
