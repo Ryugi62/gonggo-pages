@@ -63,16 +63,20 @@ describe('§87 열린 뒤 화면이 밀리지 않는다', () => {
     try {
       await pg.locator('#find-loading').waitFor();
       expect(await pg.locator('#list-wrap').evaluate((e) => (e as HTMLElement).offsetHeight)).toBeGreaterThan(844);
-      expect(await pg.locator('#list-wrap').isVisible()).toBe(false);   // 되살릴 조건과 다른 줄을 누르지 못하게
-      await pg.locator('#list-wrap a.row').first().waitFor();
+      // 12/27 받는 동안 모습: A(기본 조건)는 서버 줄을 그대로 보이고 누를 수 있다, B(줄이 달라질 수 있는 때)는 회색 틀이라 못 누른다
+      const sk = await pg.locator('#list-wrap').evaluate((e) => e.classList.contains('sk'));
+      expect(await pg.locator('#list-wrap').isVisible()).toBe(true);
+      expect(await pg.locator('#list-wrap').evaluate((e) => getComputedStyle(e).pointerEvents)).toBe(sk ? 'none' : 'auto');
+      await pg.locator('#list-wrap [data-mark]').first().waitFor();   // 서버 줄은 처음부터 있으니 스크립트 줄(찜 단추)을 기다린다
       expect(await pg.locator('#find-loading').isVisible()).toBe(false);
       await ctx.route('**/start/pool.json', (r) => r.fulfill({ status: 500 }));
       await pg.reload();
       await pg.locator('#err').waitFor();
       expect(await pg.locator('#list-wrap').evaluate((e) => (e as HTMLElement).offsetHeight)).toBe(0);
+      expect(await pg.locator('.find-more').evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(844 - 1);   // 오류여도 목록 칸 높이는 그대로 — 분류 구역이 첫 화면으로 올라오지 않는다
       await ctx.unroute('**/start/pool.json');
       await pg.locator('#retry').click();
-      await pg.locator('#list-wrap a.row').first().waitFor();
+      await pg.locator('#list-wrap [data-mark]').first().waitFor();
       expect(await pg.locator('#err').isVisible()).toBe(false);
     } finally { await ctx.close(); }
   });

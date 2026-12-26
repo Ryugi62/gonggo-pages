@@ -12,6 +12,7 @@ import SoonRow from './SoonRow.astro';
 import { foldRows, SOON_CHIP, aiNoteLine } from '../application/soonFold.ts';
 import { aiPolishOnly } from '@gonggokok/core';
 import { kitOf, teamlessOf } from '../adapters/site/data.ts';
+import { poolOrder } from '../application/startFlow.ts';
 
 const FIND = SCREEN_COPY.find;
 const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).map((l) => l.slug).join(' ');   // 다듬기만 되는 공고 — 줄에서도 「금지」라 하지 않는다
@@ -19,7 +20,7 @@ const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).m
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const teamless = home ? listings.filter((l) => teamlessOf(l)).map((l) => l.slug).join(' ') : undefined;   // §75 미리보기의 팀원 찾기를 빼는 공고
-const firstFold = foldRows(findRows(index.sorted, { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday);
+const firstFold = foldRows(findRows(poolOrder(listings, buildToday), { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday);   // 받는 동안 모습 A: 스크립트(pool.json)와 같은 공고·같은 순서여야 자료가 와도 줄이 안 섞인다
 const first = firstFold.rest.slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows에서 3일 안 마감을 접은 것 — §72)
 const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse === 'ALLOWED' || l.aiUse === 'FORBIDDEN').length;    // AI 안내 줄도 스크립트와 같은 글로 자리를 먼저 둔다(§87)
 ---
@@ -59,18 +60,19 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
   <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}><span id="sort-label">{sortChipLabel('soon')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
 </div>
 
-<p class="sub wait" id="ai-note">{aiNoteLine(firstAi)}</p>
-<SoonRow id="soon-row" n={firstFold.soon.length} hidden={!firstFold.soon.length} wait />   {/* 검수 12/26: 자리를 서버가 처음부터 둔다 — 스크립트가 늦게 펴면 목록이 88px 내려갔다 */}
-<div id="list-wrap"><RelatedRows items={first} group="find" compare /></div>
+<p class="sub" id="ai-note">{aiNoteLine(firstAi)}</p>
+<SoonRow id="soon-row" n={firstFold.soon.length} hidden={!firstFold.soon.length} />   {/* 검수 12/26: 자리를 서버가 처음부터 둔다 — 스크립트가 늦게 펴면 목록이 88px 내려갔다 */}
+{/* 받는 동안 모습(12/27 정한모양-받는동안): 목록·결과 없음·오류·더 보기를 한 칸으로 묶고 첫 화면 아래 끝까지 자리를 둔다 — 결과가 0~몇 줄이어도 아래 분류 구역이 튀어 오르지 않는다 */}
+<div id="list-box" data-build={buildToday}>
+<div id="list-wrap"><RelatedRows items={first} group="find" compare liClass={home ? 'save-row pre-peek' : 'save-row'} aiMark={polish} /></div>
 <div id="sentinel" aria-hidden="true"></div>
 
 <section class="state" id="empty" hidden>
-  <button id="reset-find" class="btn secondary" type="button">검색어와 필터 초기화</button>
   <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
   <p class="line">{SCREEN_COPY.picks.empty}</p>
   <p class="sub" id="empty-hint" hidden></p>
+  <button id="reset-find" class="btn secondary" type="button">검색어와 필터 초기화</button>
 </section>
-<div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 <section class="state" id="err" role="alert" hidden>
   <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
   <p class="line">{ERROR_LINE}</p>
@@ -78,6 +80,13 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
 </section>
 
 <button type="button" class="btn secondary block" id="more-btn" hidden>더 보기</button>
+</div>
+{/* 첫 그림 전에 한 번: 칸 최소 높이(건수 줄 아래부터 첫 화면 끝까지 — 안내 줄과 3일 안 마감 줄이 접혀도 아래 구역이 첫 화면에 안 들어온다)를 재고, 내 조건이 저장돼 있거나(맞아요 표시가 줄에 붙음) 줄이 달라질 수 있는 때(돌아오기·주소 조건·3일 안 마감만·늦은 순·마감 달력·빌드 날짜가 오늘 아님)면 서버 줄에 회색 틀(B)을 씌운다. 아니면 서버 줄 그대로(A) */}
+<script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta');if(!b||!m)return;
+var fit=function(){try{var h=Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY));b.style.minHeight=Math.max(parseFloat(b.style.minHeight)||0,h,0)+'px';}catch(e){}};fit();window.gkFitList=fit;
+var sk=false,nf=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;var f=JSON.parse(sessionStorage.getItem('gk_find')||'null')||{},p=new URLSearchParams(location.search),t=p.get('q')||f.text||'',o=p.get('s')||f.sort||'soon';if(p.get('q')||p.get('c')||p.get('s'))sk=true;nf=!!(String(t).trim()||o!=='soon'||(f.due&&f.due!=='all')||f.topic||f.audience||sessionStorage.getItem('gk_find_soon')==='1');if(nf||(f.chip&&f.chip!=='all')||f.y>0)sk=true;if(localStorage.getItem('gk_start'))sk=true;if(document.querySelector('[data-due-open]')){var d=JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)sk=true;}}catch(e){sk=true;}
+if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('sk');});if(nf){var r=document.getElementById('soon-row');if(r)r.hidden=true;}})();</script>
+<div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 
 {/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 구역(목록 아래). 접힘으로 두면 눌러 볼 수 없는 링크가 되어 평범한 구역으로 둔다. 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}
 <section class="find-more" aria-labelledby="cat-h">
@@ -128,7 +137,21 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
   .find-count { margin: 0; font-size: 14px; }
   /* §87 목록 자료를 받는 동안 줄은 안 보이되 자리는 남긴다 — 접으면 아래 분류 구역이 올라왔다 내려간다. 불러오는 글은 건수 자리에 겹친다 */
   .find-meta { position: relative; }
-  #list-wrap.wait, #soon-row.wait, #ai-note.wait, .find-meta.wait > :not(#find-loading) { visibility: hidden; }
+  .find-meta.wait > :not(#find-loading) { visibility: hidden; }
+  #soon-row.pre { pointer-events: none; cursor: default; }   /* A: 서버 줄 그대로 보이되 3일 안 마감 줄은 자료가 와야 누른다 */
+  @media (min-width: 800px) { #list-wrap li.pre-peek { padding-inline: 12px; } #list-wrap li.pre-peek .rt { margin-right: 64px; } }   /* 첫 화면 PC: 미리보기 단추가 붙을 자리를 서버 줄에도(core preview.css와 같은 값) */
+  /* B 회색 줄 틀(디자이너 틀.css 그대로): 서버 줄을 그대로 두고 글만 회색 막대로 덮는다 */
+  #list-wrap.sk, #soon-row.sk, #ai-note.sk { visibility: visible !important; pointer-events: none; }
+  #list-wrap.sk .row * { color: transparent !important; }
+  #list-wrap.sk .row svg { visibility: hidden; }
+  #list-wrap.sk .row .bd { background: var(--card) !important; border-radius: 8px; }
+  #list-wrap.sk .row .rt > b { background: linear-gradient(var(--card) 0 0) 0 3.2px / 100% 16px no-repeat, linear-gradient(var(--card) 0 0) 0 25.6px / 60% 16px no-repeat; }
+  #list-wrap.sk .row .rt > span { width: fit-content; max-width: 100%; background: linear-gradient(var(--card) 0 0) 0 3.9px / 100% 13px no-repeat; }
+  #soon-row.sk * { visibility: hidden; }
+  #ai-note.sk { color: transparent !important; width: min(60%, 320px); background: linear-gradient(var(--card) 0 0) 0 4px / 100% 16px no-repeat; }
+  #list-wrap.sk .row .bd, #list-wrap.sk .row .rt > *, #soon-row.sk, #ai-note.sk { animation: gk-sk 1.6s ease-in-out infinite; }
+  @keyframes gk-sk { 50% { opacity: .5; } }
+  @media (prefers-reduced-motion: reduce) { #list-wrap.sk .row .bd, #list-wrap.sk .row .rt > *, #soon-row.sk, #ai-note.sk { animation: none; } }
   #find-loading { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: 14px; }
   #find-loading[hidden] { display: none; }
   #list-wrap > .rel { margin-top: 8px; }
@@ -409,18 +432,28 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
   fromUrl();
   $<HTMLInputElement>('q').value = st.text;
   let touched = false;
+  let skeleton = $('list-wrap').classList.contains('sk');
   async function load() {
     $('err').hidden = true;
-    const wait = (on: boolean) => { $('find-loading').hidden = !on; for (const id of ['list-wrap', 'find-meta', 'soon-row', 'ai-note']) $(id).classList.toggle('wait', on); };
-    $('list-wrap').hidden = $('find-meta').hidden = false;
-    $('soon-row').hidden = soonOnly || !canFold(st);   // 곧 뜰 접힌 줄 자리도 남긴다
+    // A(서버 줄 그대로)인지 B(회색 틀)인지는 첫 그림 전 인라인 스크립트가 정해 #list-wrap.sk로 남긴다 — 여기서는 읽기만(한 곳)
+    const wait = (on: boolean) => {
+      $('find-loading').hidden = !on; $('find-meta').classList.toggle('wait', on);
+      for (const id of ['list-wrap', 'soon-row', 'ai-note']) $(id).classList.toggle('sk', on && skeleton);
+      $('soon-row').classList.toggle('pre', on);
+    };
+    $('list-wrap').hidden = $('ai-note').hidden = false;
+    if (skeleton) $('soon-row').hidden = soonOnly || !canFold(st);   // B: 곧 뜰 접힌 줄 자리도 남긴다(A는 서버가 그린 그대로)
+    (window as { gkFitList?: () => void }).gkFitList?.();   // 글꼴이 자리 잡아 위가 달라졌을 수 있어 한 번 더(줄이기만 안 한다)
     $('list-wrap').setAttribute('aria-busy', 'true');
     wait(true);
     try {
       const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
       const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets, facetsOf(raw));
-    } catch { wait(false); $('list-wrap').hidden = $('find-meta').hidden = $('soon-row').hidden = $('ai-note').hidden = true; $('err').hidden = false; return; }
+    } catch {   // 못 받음(8초): 틀을 걷고 오류 글. 건수 줄은 자리만 남기고(칸 최소 높이의 기준) 안내 줄·3일 안 마감 줄은 접는다 — 칸이 첫 화면 끝까지라 아래 분류 구역은 안 들어온다. 다시 불러오기는 회색 틀로
+      wait(false); skeleton = true; $('find-meta').classList.add('wait');
+      $('list-wrap').hidden = $('more-btn').hidden = $('soon-row').hidden = $('ai-note').hidden = true; $('err').hidden = false; return;
+    }
     finally { $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();
     shelf.load(pool, today, true); syncSearches();

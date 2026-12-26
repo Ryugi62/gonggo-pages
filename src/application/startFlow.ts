@@ -45,12 +45,17 @@ export function toCoreListing(l: PublicListing, p?: PrepSource, lending?: boolea
   };
 }
 
+/** pool.json에 실리는 공고와 그 순서 — 같은 출처 주소끼리 모아 둔다(전송 gzip이 비슷한 글을 한 창에서 접는다, §55).
+ *  찾기의 서버 첫 30줄도 이 순서로 findRows에 넣는다 — 같은 날 마감끼리는 넣은 순서를 따르므로, 다르면 자료가 온 뒤 줄이 섞인다(12/27 받는 동안 모습) */
+export function poolOrder<T extends PublicListing>(listings: readonly T[], today: string): T[] {
+  const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+  return listings.filter((l) => isOpen(l, today) && !isAudition(l))
+    .sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
+}
+
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */
 export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set(), agency: ReadonlyMap<string, string> = new Map()): CoreListing[] {
-  // 같은 출처 주소끼리 모아 둔다 — 전송(gzip)이 비슷한 글을 한 창에서 접는다(§55, 추천은 slug 동률 규칙이라 순서와 무관)
-  const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
-  return listings.filter((l) => isOpen(l, today) && !isAudition(l)).map((l) => { const c = toCoreListing(l, prep[l.slug], lend.has(l.slug)), ag = agency.get(l.slug); return ag ? { ...c, agency: ag } : c; })   // §89 19칸 = 기업마당 사업수행기관
-    .sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
+  return poolOrder(listings, today).map((l) => { const c = toCoreListing(l, prep[l.slug], lend.has(l.slug)), ag = agency.get(l.slug); return ag ? { ...c, agency: ag } : c; });   // §89 19칸 = 기업마당 사업수행기관
 }
 
 /** 오늘(KST) YYYY-MM-DD — 화면 스크립트가 날짜 계산을 직접 하지 않게(AC-64) */
