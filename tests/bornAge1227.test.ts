@@ -63,12 +63,27 @@ describe('태어난 해로만 적힌 나이', () => {
   });
   it('실린 자료: 태어난 해로만 적힌 열린 공고는 30살에게 안 맞음(나이 위 끝이 있는 것)', async () => {
     const { listings } = JSON.parse((await import('node:fs')).readFileSync('data/listings.json', 'utf8'));
-    const SL = ['2026-girl-group-project-8a7d3180', '2026-64de0ab6', '2026-ador-auditio-fd2b1b04', '2026-koz-c4c4eaa6', '2026-pledis-auditio-bd909bd6', '4-6c0bc0e1', '2027-starship-audition-in-korea-17a2817c', '2027-re-sso-3f993794', '2027-pledis-0396961b', '2027-it-it-deb67d5a', 'world-junior-art-competition-90b09471', 'world-children-art-design-contest-195e4eb9', '2027-wakeone-the-land-no-limit-34614aa4', '2027-12-31-189a790d'];
+    const SL = ['2026-girl-group-project-8a7d3180', '2026-64de0ab6', '2026-ador-auditio-fd2b1b04', '2026-koz-c4c4eaa6', '2026-pledis-auditio-bd909bd6', '4-6c0bc0e1', '2027-starship-audition-in-korea-17a2817c', '2027-re-sso-3f993794', '2027-pledis-0396961b', 'world-junior-art-competition-90b09471', 'world-children-art-design-contest-195e4eb9', '2027-wakeone-the-land-no-limit-34614aa4', '2027-12-31-189a790d'];
     for (const s of SL) {
       const l = listings.find((x: { slug: string }) => x.slug === s);
       expect(l.constraints.maxAge, s).not.toBeNull();
       expect(matchListing(l.constraints, p(30)), s).toBe('안 맞음');
     }
     for (const s of ['bandai-namco-x-mnet-8ba38879', '1-ai-siadaff-b1b74165', 'g-85919a10']) expect(matchListing(listings.find((x: { slug: string }) => x.slug === s).constraints, p(10)), s).toBe('안 맞음');
+  });
+  it('검수 막힘 1: 공고명의 부문(대학생)이 잘린 자격 글에 없으면 위 끝을 채우지 않고 확인 필요', () => {
+    const q = '청소년 IT학술대회 2027년 기준 초등학교 3학년 ~ 고등학교 3학년 재학생 (2009년생 ~ 2018년생). 대학에 진학한 경우 참가 불가.';
+    const c = parseConstraints(q, '2027 동계 청소년 IT학술대회 및 대학생 IT논문경진대회', 2027);
+    expect([c.minAge, c.maxAge, c.unsure]).toEqual([8, null, true]);
+    expect(matchListing(c, p(25))).toBe('확인 필요');
+    // 부문 이름이 글에 있으면 그대로 읽는다
+    expect(age('- Youth 부문: 2007년생~2013년생 - Junior 부문: 2014년생~2021년생', 2026)).toEqual([4, 19]);
+  });
+  it('실린 자료: IT 대회는 대학생 칸까지 8~30, 20·25살 안 맞음 아님, 31살 안 맞음', async () => {
+    const { listings } = JSON.parse((await import('node:fs')).readFileSync('data/listings.json', 'utf8'));
+    const c = listings.find((x: { slug: string }) => x.slug === '2027-it-it-deb67d5a').constraints;
+    expect([c.minAge, c.maxAge]).toEqual([8, 30]);
+    for (const a of [10, 20, 25, 30]) expect(matchListing(c, p(a)), String(a)).not.toBe('안 맞음');
+    expect(matchListing(c, p(31))).toBe('안 맞음');
   });
 });

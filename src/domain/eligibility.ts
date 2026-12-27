@@ -75,6 +75,7 @@ const BORN_RANGE = [
 ];
 const BORN_SIDE = /((?:19|20)\d{2}|['’‘]?\d{2})\s*년\s*(?:(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*)?(?:생\s*)?(?:\([^)]{0,12}\)\s*)?(?:및\s*)?(이후|이전)\s*(?:에\s*)?출생(?!아)/g;
 const BORN_ONE = /((?:19|20)\d{2})\s*년\s*생(\s*까지)?/g;
+const BORN_CUT = ['대학생', '대학원생', '일반인', '일반부', '성인', '청년'];
 const bornSkip = (after: string) => /^[^.\n]{0,30}(?:고용|채용)/.test(after);
 /** 태어난 해를 나이로 바꿀 기준 해 — 마감 해, 상시면 올해 */
 export const bornYear = (deadline: string | null | undefined): number => Number(deadline?.slice(0, 4)) || new Date().getFullYear();
@@ -159,9 +160,11 @@ export function parseConstraints(quote: string, name: string, year: number = new
   const open = OPEN_RE.test(free);
   let { minAge, maxAge } = parseAge(quote);
   const b = minAge === null || maxAge === null ? parseBorn(quote, year) : null;
+  // 12/27 검수 막힘 1 — 공고명에 있는 부문(대학생·일반 등)이 인용에 없으면 인용이 잘린 것(2027-it-it-deb67d5a 「대학에 진학한 경우 참」에서 끊겨 대학생 칸이 빠짐). 위 끝은 채우지 않고 확인 필요
+  const cut = b !== null && b !== 'unsure' && maxAge === null && Number.isFinite(b.lo) && BORN_CUT.some((w) => name.includes(w) && !quote.includes(w));
   if (b && b !== 'unsure') {
     if (minAge === null && Number.isFinite(b.hi)) minAge = Math.max(0, b.hi);
-    if (maxAge === null && Number.isFinite(b.lo)) maxAge = b.lo;
+    if (maxAge === null && Number.isFinite(b.lo) && !cut) maxAge = b.lo;
   }
   const studentOnly = STUDENT_RE.test(text) && !STUDENT_OPEN_RE.test(free);
   let business: BusinessStatus[] | null = null;
@@ -171,7 +174,7 @@ export function parseConstraints(quote: string, name: string, year: number = new
   }
   const { region, regions } = parseRegions(quote, name);
   // 태어난 해가 적혔는데 나이로 못 읽은 것(홀로 쓴 「2014년생까지」)은 맞음이라 하지 않는다(12/27 RE:SSO)
-  const born = (minAge === null && maxAge === null && b === 'unsure') || (b !== null && b !== 'unsure' && b.gap);
+  const born = (minAge === null && maxAge === null && b === 'unsure') || (b !== null && b !== 'unsure' && b.gap) || cut;
   return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open, ...(born ? { unsure: true } : {}) };
 }
 

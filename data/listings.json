@@ -34254,10 +34254,10 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112411",
    "organizer": "재단법인 하나문화재단",
    "prize": null,
-   "eligibilityQuote": "● 참가 자격 - 참가자의 학년과 관계없이 출생연도를 기준으로 구분합니다. - Youth 부문: 2007년생~2013년생",
+   "eligibilityQuote": "● 참가 자격 - 참가자의 학년과 관계없이 출생연도를 기준으로 구분합니다. - Youth 부문: 2007년생~2013년생 - Junior 부문: 2014년생~2021년생",
    "tags": [],
    "constraints": {
-    "minAge": 12,
+    "minAge": 4,
     "maxAge": 19,
     "studentOnly": false,
     "region": null,
@@ -128803,13 +128803,13 @@
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202611020040",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "청소년 IT학술대회 2027년 기준 초등학교 3학년 ~ 고등학교 3학년 재학생 또는 이에 상응하는 청소년 (2009년생 ~ 2018년생). 대학에 진학한 경우 참가 불가. 위의 지원자격에 해당하는 개인/팀 참여 가능 팀은 최대 3인까지, 성별·나이·학년·학교 등이 달라도 무관",
+   "eligibilityQuote": "청소년 IT학술대회 2027년 기준 초등학교 3학년 ~ 고등학교 3학년 재학생 또는 이에 상응하는 청소년 (2009년생 ~ 2018년생). 대학에 진학한 경우 참가 불가. 위의 지원자격에 해당하는 개인/팀 참여 가능 팀은 최대 3인까지, 성별·나이·학년·학교 등이 달라도 무관 대학생 IT논문경진대회 2026년 가을학기 (2학기) 기준 대학 재적(재학/휴학/학사유예)중인 학생이면서, 최종 결과 발표일 기준 만 30세 이하 (1996년 2월 15일 이후 출생자). 수료, 졸업생 및 대학원생 불가.",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": 8,
-    "maxAge": 18,
+    "maxAge": 30,
     "studentOnly": false,
     "region": null,
     "business": null,
