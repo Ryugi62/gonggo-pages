@@ -25,6 +25,16 @@ export function withoutFindQuery(search: string): string {
   const rest = p.toString();
   return rest ? `?${rest}` : '';
 }
+/** 필터 화면에서 보기를 눌러 돌아왔다는 표시(§93). 찾기 화면은 이때만 주소의 옛 조건 대신 저장한 조건을 쓴다. 30초 지난 표시는 버린다 */
+export const FIND_FROM_FILTER_KEY = 'gk_find_from_filter';
+type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+export function markFromFilter(s: Store, now = Date.now()): void { try { s.setItem(FIND_FROM_FILTER_KEY, String(now)); } catch { /* 못 적어도 찾기는 열린다 */ } }
+export function takeFromFilter(s: Store, now = Date.now()): boolean {
+  let v: string | null = null;
+  try { v = s.getItem(FIND_FROM_FILTER_KEY); s.removeItem(FIND_FROM_FILTER_KEY); } catch { return false; }
+  const t = Number(v);
+  return !!v && Number.isFinite(t) && now - t >= 0 && now - t < 30_000;
+}
 /** 검색어가 있는 0건 빈 상태의 해결 한 줄(원인+해결, 17회차 r1). 검색어가 없으면 null */
 export const searchEmptyLine = (q: string): string | null => (q.trim() ? '검색어를 바꾸거나 낱말 전체로 찾아 보세요' : null);
 /** 행 배지 「내 조건 맞아요」 — core 자격 판정이 「맞음」일 때만 */

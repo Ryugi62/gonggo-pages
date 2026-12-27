@@ -194,7 +194,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   import { boardRow, draftHref } from '../application/listingActions.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, listingPreview, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { AI_POLISH_LABEL, DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { AI_POLISH_LABEL, DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { compareLine } from '../application/homeShelf.ts';
@@ -376,7 +376,9 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   // 다만 사람이 조건을 바꾸면 들어올 때의 옛 조건은 주소에서 뺀다(§93) — 남겨 두면 새로고침·상세에서 돌아올 때 fromUrl이 바꾼 조건을 덮는다. 기록은 늘지 않는다.
   const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; };
   const dropOldQuery = () => { const rest = withoutFindQuery(location.search); if (rest !== location.search) history.replaceState(history.state, '', location.pathname + rest + location.hash); };
-  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); restore(); fromUrl(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
+  // 필터에서 보기를 눌러 돌아왔으면 저장한 조건이 먼저 — 주소의 옛 조건은 뺀다. 필터에서 뒤로만 누르면 표시가 없어 받은 주소 그대로
+  const urlOrFilter = () => { let f = false; try { f = takeFromFilter(sessionStorage); } catch { f = false; } if (f) dropOldQuery(); else fromUrl(); };
+  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); restore(); urlOrFilter(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
 
   const polish = new Set(($('find-search').dataset.polish ?? '').split(' '));
   function rowOf(l: Visible): HTMLLIElement {
@@ -455,7 +457,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
 
   // 네트워크 응답 뒤에 사용자가 먼저 쓴 검색어를 덮어쓰지 않는다.
   const initialY = restore();
-  fromUrl();
+  urlOrFilter();
   $<HTMLInputElement>('q').value = st.text;
   let touched = false;
   let skeleton = $('list-wrap').classList.contains('sk');

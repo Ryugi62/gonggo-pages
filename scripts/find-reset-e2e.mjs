@@ -36,6 +36,32 @@ for (const w of [390, 1280]) for (const path of ['/find/', '/']) {
     await p.locator('#list-wrap a.row').first().click(); await p.waitForURL(/\/g\//); await p.goBack(); await ready(p); x = await look(p); ok(`${tag} 상세 다녀옴`, x.chip === 'contest', x);
     await ctx.close();
   }
+  { // 필터 화면에서 바꾸고 보기를 누르면 바꾼 조건(주소의 옛 c는 빠짐). 뒤로만 누르면 받은 주소 그대로
+    const toFilter = async (p) => { await p.locator('#flt').click(); await p.waitForURL(/\/find\/filter\//); await p.waitForFunction(() => /건 보기$/.test(document.getElementById('apply')?.textContent ?? '')); };
+    const nOf = (p) => p.evaluate(() => document.getElementById('apply').textContent.replace(/[^\d]/g, ''));
+    const back = async (p) => { await p.waitForURL((u) => !u.pathname.includes('/filter/')); await ready(p); await p.waitForTimeout(200); };
+    let { ctx, p } = await open('?c=support');
+    await toFilter(p); await p.locator('[data-cat="contest"]').click(); const want = await nOf(p);
+    await p.locator('#apply').click(); await back(p);
+    let x = await look(p); ok(`${tag} 필터에서 공모전 보기`, x.search === '' && x.count.replace(/,/g, '') === want && Number(want) > 0, { ...x, want });
+    await p.reload(); await ready(p); x = await look(p); ok(`${tag} 필터 보기 뒤 새로고침`, x.search === '' && x.count.replace(/,/g, '') === want, x);
+    await ctx.close();
+    ({ ctx, p } = await open('?c=support'));
+    await toFilter(p); await p.locator('[data-reset]').click(); const all = await nOf(p);
+    await p.locator('#apply').click(); await back(p);
+    x = await look(p); ok(`${tag} 필터 초기화 뒤 보기`, x.search === '' && x.count.replace(/,/g, '') === all && x.count === def.count, { ...x, all });
+    await ctx.close();
+    // 뒤로 가기 캐시로 돌아오는 길(pageshow persisted) — 헤드리스는 캐시를 안 써서 이벤트로 흉내 낸다. 저장한 조건은 공모전, 주소는 옛 c
+    const bf = (mark) => p.evaluate((m) => { history.replaceState(history.state, '', location.pathname + '?c=support'); if (m) sessionStorage.setItem('gk_find_from_filter', String(Date.now())); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); }, mark);
+    ({ ctx, p } = await open('?c=support')); await toFilter(p); await p.locator('[data-cat="contest"]').click(); await p.locator('#apply').click(); await back(p);
+    await bf(true); await p.waitForTimeout(300); x = await look(p); ok(`${tag} 캐시 복귀 필터 보기`, x.search === '' && x.count.replace(/,/g, '') === want, x);
+    await bf(false); await p.waitForTimeout(300); x = await look(p); ok(`${tag} 캐시 복귀 표시 없음은 주소대로`, x.search === '?c=support' && x.chip === 'support', x);
+    await ctx.close();
+    ({ ctx, p } = await open('?c=support')); const before = await look(p);
+    await toFilter(p); await p.locator('[data-cat="contest"]').click(); await p.locator('#back').click(); await back(p);
+    x = await look(p); ok(`${tag} 필터에서 뒤로만`, x.search === '?c=support' && x.chip === 'support' && x.count === before.count, x);
+    await ctx.close();
+  }
   { const { ctx, p } = await open(`?q=${encodeURIComponent('창업')}`); await p.locator('#q').fill(''); let x = await look(p); ok(`${tag} 검색어를 손으로 지움`, x.q === '' && x.search === '' && x.count === def.count, x);
     await p.reload(); await ready(p); x = await look(p); ok(`${tag} 지운 뒤 새로고침`, isDef(x), x); await ctx.close(); }
   { // 자료가 오기 전에 바꿨을 때
