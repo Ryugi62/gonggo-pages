@@ -146481,32 +146481,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-db9188cc",
-   "name": "충남도립대 등록금 장학금 지급",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-02-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260504005400113110",
-   "organizer": "충청남도 교무학생처",
-   "prize": null,
-   "eligibilityQuote": "충남 거주 · 학력 대학 재학",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "충남",
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
-  },
-  {
    "slug": "1-1c6e6c3b",
    "name": "키위 제1회 웹소설 공모전 「당신의 이야기를 연재하세요」",
    "category": "공모전",
