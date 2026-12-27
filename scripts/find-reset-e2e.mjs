@@ -37,7 +37,8 @@ for (const w of [390, 1280]) for (const path of ['/find/', '/']) {
     await ctx.close();
   }
   { // 필터 화면에서 바꾸고 보기를 누르면 바꾼 조건(주소의 옛 c는 빠짐). 뒤로만 누르면 받은 주소 그대로
-    const toFilter = async (p) => { await p.locator('#flt').click(); await p.waitForURL(/\/find\/filter\//); await p.waitForFunction(() => /건 보기$/.test(document.getElementById('apply')?.textContent ?? '')); };
+    // 서버가 그린 수(쉼표 없는 2687건)는 자료를 받기 전 값이라 기다린다 — 실제 주소에서 가끔 그 값을 읽었다(12/27)
+    const toFilter = async (p) => { await p.locator('#flt').click(); await p.waitForURL(/\/find\/filter\//); await p.waitForFunction(() => /^[\d,]+건 보기$/.test((document.getElementById('apply')?.textContent ?? '').trim()) && !/^\d{4,}/.test((document.getElementById('apply')?.textContent ?? '').trim())); };
     const nOf = (p) => p.evaluate(() => document.getElementById('apply').textContent.replace(/[^\d]/g, ''));
     const back = async (p) => { await p.waitForURL((u) => !u.pathname.includes('/filter/')); await ready(p); await p.waitForTimeout(200); };
     let { ctx, p } = await open('?c=support');
