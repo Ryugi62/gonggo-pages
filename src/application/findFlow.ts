@@ -17,6 +17,14 @@ export const cleanTitle = (name: string): string => cleanName(name);   // core 8
 // 번들 스크립트는 domain·application만 import한다(AC-64) — 화면이 쓰는 core 글자·판정·타입은 여기서 한 번 더 내보낸다
 export const FIND_COPY = SCREEN_COPY.find;
 export type { Listing, Conditions };
+/** 주소에서 찾기 조건(q·c·s)만 뺀 나머지(§93). 뺄 것이 없으면 받은 글 그대로 */
+export function withoutFindQuery(search: string): string {
+  const p = new URLSearchParams(search), keys = ['q', 'c', 's'];
+  if (!keys.some((k) => p.has(k))) return search;
+  for (const k of keys) p.delete(k);
+  const rest = p.toString();
+  return rest ? `?${rest}` : '';
+}
 /** 검색어가 있는 0건 빈 상태의 해결 한 줄(원인+해결, 17회차 r1). 검색어가 없으면 null */
 export const searchEmptyLine = (q: string): string | null => (q.trim() ? '검색어를 바꾸거나 낱말 전체로 찾아 보세요' : null);
 /** 행 배지 「내 조건 맞아요」 — core 자격 판정이 「맞음」일 때만 */

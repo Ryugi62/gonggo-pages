@@ -194,7 +194,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   import { boardRow, draftHref } from '../application/listingActions.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, listingPreview, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { AI_POLISH_LABEL, DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { AI_POLISH_LABEL, DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { compareLine } from '../application/homeShelf.ts';
@@ -372,8 +372,10 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     return p.y;
   };
   // 주소 쿼리(?c=&s=&q=)가 있으면 그 값이 먼저(공유·딥링크 — 쓰는 쪽은 findQueryToSearch). 상태 유지의 본체는 sessionStorage:
-  // 칩을 누를 때마다 주소를 바꾸면 「뒤로」가 칩 하나씩 되돌리는 기록이 되고(보행 도구도 칩을 「이동」으로 센다), 그래서 주소는 읽기만 한다.
+  // 칩을 누를 때마다 주소를 바꾸면 「뒤로」가 칩 하나씩 되돌리는 기록이 되고(보행 도구도 칩을 「이동」으로 센다), 그래서 조건을 주소에 쓰지 않는다.
+  // 다만 사람이 조건을 바꾸면 들어올 때의 옛 조건은 주소에서 뺀다(§93) — 남겨 두면 새로고침·상세에서 돌아올 때 fromUrl이 바꾼 조건을 덮는다. 기록은 늘지 않는다.
   const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; };
+  const dropOldQuery = () => { const rest = withoutFindQuery(location.search); if (rest !== location.search) history.replaceState(history.state, '', location.pathname + rest + location.hash); };
   window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); restore(); fromUrl(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
 
   const polish = new Set(($('find-search').dataset.polish ?? '').split(' '));
@@ -447,7 +449,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     syncMore();
   }
 
-  const apply = () => { st.shown = FIND_PAGE; paint(); save(); };
+  const apply = () => { st.shown = FIND_PAGE; paint(); save(); dropOldQuery(); };
   let tick = 0;
   let watching = false;
 
@@ -509,7 +511,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
       };
       window.scrollTo(0, y); last = window.scrollY;
       requestAnimationFrame(settle);
-    } else { ready = true; if (touched) save(); }
+    } else { ready = true; if (touched) { save(); dropOldQuery(); } }
     if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && st.shown < FIND_AUTO) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }
   }
 
@@ -524,7 +526,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   $('more-btn').addEventListener('click', () => { more(); save(); });
   $('reset-find').addEventListener('click', () => {
     if (opener) { choice = calendarState(null,today); updateDates(); }
-    soonOnly = false; Object.assign(st, { text: '', chip: 'all', due: 'all', topic: '', audience: '' }); apply(); $('q').focus();
+    soonOnly = false; Object.assign(st, { text: '', chip: 'all', sort: 'soon', due: 'all', topic: '', audience: '' }); apply(); $('q').focus();
   });
   $('retry').addEventListener('click', () => void load());
   window.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(save); }, { passive: true });

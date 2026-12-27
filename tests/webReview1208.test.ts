@@ -65,12 +65,14 @@ describe('3 찾기 — 상태 유지·목록 정리', () => {
     expect(src('src/adapters/site/data.ts')).toContain('listRows(');
     expect(src('src/adapters/site/startPool.ts')).toContain('buildPool(listings,');   // data.ts의 listRows 결과를 그대로(공고 수²라 한 번만)
   });
-  it('찾기 화면은 주소 쿼리를 읽고(딥링크) 칩·순서·검색어를 sessionStorage에 둔다 — 칩마다 주소를 바꾸지 않는다', () => {
+  it('찾기 화면은 주소 쿼리를 읽고(딥링크) 칩·순서·검색어를 sessionStorage에 둔다 — 조건을 주소에 쓰지 않고, 바꾼 뒤 남은 옛 조건만 뺀다(§93)', () => {
     const f = src('src/components/FindScreen.astro');
     expect(f).toContain('findQueryFromSearch(');
     expect(f).toContain("sessionStorage.setItem(KEY");
     expect(f).toContain("'pageshow'");
-    expect(f).not.toContain('history.replaceState');
+    expect(f).not.toContain('history.pushState');
+    expect(f).not.toContain('findQueryToSearch(');
+    expect(f.match(/history\.replaceState/g)).toHaveLength(1);   // dropOldQuery 한 곳
   });
 });
 
