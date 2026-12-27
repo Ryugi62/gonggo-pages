@@ -41,6 +41,7 @@ await Promise.all([['폰', webkit, 390], ['PC', chromium, 1280]].map(async ([kin
     for (const r of rows) {
       const left = r.tracks.filter((t) => t.deadline >= today);
       for (const [day, t] of [[today, left[0]], [next(left[0].deadline), left[1]]]) {
+        if (!t) continue; // 남은 부문이 하나면 다음 부문이 없다
         await page.clock.setFixedTime(kst(day, '09:00'));
         await page.goto(`${base}/c/contest/`);
         const row = page.locator(`a[href^="/g/${r.slug}/"]`).first();
