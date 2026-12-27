@@ -1,0 +1,16 @@
+name: probe-host
+on: { push: { branches: [probe-host] } }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/checkout@v4
+        with: { repository: Ryugi62/gonggokok, ref: main, ssh-key: '${{ secrets.GONGGOKOK_CORE_KEY }}', path: gonggokok-src }
+      - run: mv gonggokok-src ../gonggokok
+      - run: npm ci --ignore-scripts
+      - run: DRY=1 BUDGET_S=400 node scripts/check-host.ts
