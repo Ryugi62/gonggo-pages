@@ -42,11 +42,13 @@ export function whoLines(lines: readonly string[]): string[] {
 export interface BodyElig { eligibilityQuote: string | null; tags: EligibilityTag[]; constraints?: Constraints }
 
 type Src = { name: string; tags: readonly string[]; eligibilityQuote?: string | null };
+/** §102 온통청년 자격 칸(「학력 …」이 든 꼴)은 값 여럿을 쉼표로만 잇는다 — 쉼표 뒤를 한 칸 띄운다. 천 단위 쉼표와 말줄임 앞은 둔다 */
+export const spacePolicyCommas = (q: string): string => (/(?:^|· )학력 \S/.test(q) ? q.replace(/,(?=[^\s\d…])|(?<=\D),(?=\d)/g, ', ') : q);
 /** 기계가 적은 자격 칸 — 「연령 0~99999」는 나이를 안 가린다는 저장값, 「Unstop 필터」는 우리 수집기 이름표다(12/23 채점: 41쪽) */
 export function tidyElig(q: string | null): string | null {
   if (!q) return q;
   const t = q.replace(/^Unstop\s*필터\s*/, 'Eligibility: ').replace(/(^|·\s*)연령\s*0\s*~\s*9{3,}\s*(?:세)?\s*(?:·\s*|$)/g, '$1').replace(/(^|·\s*)연령\s*(\d{1,2})\s*~\s*9{3,}/g, '$1연령 $2세 이상').replace(/(^|·\s*)연령\s*(\d{1,3})\s*~\s*(\d{1,3})(?!\d|\s*세)/g, '$1연령 $2~$3세').replace(/\s*·\s*$/, '').trim();
-  return t || null;
+  return spacePolicyCommas(t) || null;
 }
 /** 청년정책 칸(「연령 19~39세 · 학력 제한없음 · 도내 중독자 및 가족」)에서 제한 없는 칸을 빼고 남는 조건 */
 const policyLeft = (q: string): string => q.split(/\s*·\s*/).filter((x) => !/^(?:연령|학력|취업|전공|소득|혼인)\s*(?:제한\s*없음|무관)$/.test(x)).join(' · ');

@@ -22,11 +22,11 @@ export function tidyQuote(q: string): string {
 
 const MARK_BASE = '\\d{1,2}[).]\\s|[①-⑳]|[■□●○◆◇▶▪※•*]\\s?';
 
-/** SPEC §36 AC-151 — 자격 인용을 줄로(표시만): 번호·글머리 앞에서 나누고 `**`를 지운다. `- `는 목록처럼 2번 이상 나올 때만 마커로 본다 */
+/** SPEC §36 AC-151 — 자격 인용을 줄로(표시만): 번호·글머리 앞에서 나누고 `**`를 지운다. `- `는 목록처럼 2번 이상 나올 때만 마커로 본다. 「①, ②, ③ 모두」처럼 쉼표로 이은 번호는 나누지 않는다(§102) */
 export function quoteLines(q: string): string[] {
   const t = cleanDisplay(q).replace(/\*\*/g, '').replace(/\r/g, '');
   const dash = (t.match(/(^|\s)-\s/g) ?? []).length >= 2;
-  const re = new RegExp(`\\s+(?=(?:${MARK_BASE}${dash ? '|-\\s' : ''}))`);
+  const re = new RegExp(`(?<![①-⑳],)\\s+(?=(?:${MARK_BASE}${dash ? '|-\\s' : ''}))`);
   return t.split('\n').flatMap((ln) => ln.split(re)).map((x) => x.trim().replace(/^[■□●○◆◇▶▪•※*]\s*/, '').trim()).filter(Boolean); // §48 AC-227 장식 글머리는 뗀다(번호는 남김)
 }
 

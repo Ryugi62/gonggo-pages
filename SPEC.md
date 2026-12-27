@@ -1274,3 +1274,10 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-101-1: 공유 설명, 일정 파일 제목과 설명, 구글 캘린더 주소, 읽는 법의 마감 한 줄, 첫 요약, 구독 메일, 점검표, 저장 비교의 마감 뒤에 00:00이 없다. 00:00이 아닌 시각은 전과 같다.
 - AC-101-2: 시각을 글로 쓰는 자리는 공용 core의 `timeTail`(또는 `deadlineTimeOf`)만 쓴다. 자료 칸(deadlineTime)의 값은 바꾸지 않는다.
 - 검사: `tests/midnightTime1228.test.ts`, `tests/dist/midnightTime1228.test.ts`, core `test/midnightTime1228.test.ts`.
+
+## §102 온통청년 자격 칸의 쉼표 뒤 한 칸 (2026-12-28)
+**까닭**: 온통청년은 학력과 취업 값 여럿을 쉼표로만 이어 준다. 상세 누가 낼 수 있나요에 「대학 재학,대졸 예정,대학 졸업」처럼 붙어 나왔다(19공고, 접수가 닫힌 안내 포함).
+- AC-102-1: 「학력 …」 칸이 든 자격 인용과 조항은 쉼표 뒤를 한 칸 띄운다. 천 단위 쉼표와 말줄임(,…) 앞은 그대로다. 다른 곳에서 온 공고의 쉼표는 원문대로 둔다.
+- AC-102-2: 매일 회차의 자격 단계(`scripts/body-elig.ts`)가 고치므로 새로 들어온 정책도 같다. 자격 조건과 칩은 바뀌지 않는다.
+- AC-102-3: 쉼표로 이은 번호(①, ②, ③ 모두 충족)는 줄을 나누지 않는다. 항목 번호 앞은 전처럼 나눈다.
+- 검사: `tests/policyComma1228.test.ts`, `tests/dist/policyComma1228.test.ts`.

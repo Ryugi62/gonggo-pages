@@ -50402,7 +50402,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213785",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 미취업자,(예비)창업자,단기근로자",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 미취업자, (예비)창업자, 단기근로자",
    "tags": [
     "청년"
    ],
@@ -143838,7 +143838,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213798",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 대학 재학,석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자",
+   "eligibilityQuote": "학력 대학 재학, 석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자",
    "tags": [
     "대학생"
    ],
@@ -143854,7 +143854,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "학력 대학 재학,석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자…",
+     "quote": "학력 대학 재학, 석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213798"
     },
     {
@@ -169288,7 +169288,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213816",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학, 대졸 예정 · 취업 제한없음",
    "tags": [],
    "constraints": {
     "minAge": 19,
@@ -169301,7 +169301,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+     "quote": "연령 19~39세 · 학력 대학 재학, 대졸 예정 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213816"
     },
     {
@@ -169624,7 +169624,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113779",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 제한없음 · 취업 재직자,자영업자,미취업자,프리랜서,일용근로자,(예비)창업자,단기근로자,영농종사자,기타 · ㅇ (대체인력지원금) 출산전후휴가, 유산·사산휴가, 육아휴직 또는 육아기 근로시간 단축을 30일 이상 부여하고, 제도 사용 시작일 전 2개월이 되는 날 이후부터 신규로 대체인력을",
+   "eligibilityQuote": "학력 제한없음 · 취업 재직자, 자영업자, 미취업자, 프리랜서, 일용근로자, (예비)창업자, 단기근로자, 영농종사자, 기타 · ㅇ (대체인력지원금) 출산전후휴가, 유산·사산휴가, 육아휴직 또는 육아기 근로시간 단축을 30일 이상 부여하고, 제도 사용 시작일 전 2개월이 되는 날 이후부터 신규로 대체인력을",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -169654,7 +169654,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213917",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~29세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~29세 · 학력 대학 재학, 대졸 예정, 대학 졸업 · 취업 제한없음",
    "tags": [],
    "constraints": {
     "minAge": 19,
@@ -169667,7 +169667,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~29세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
+     "quote": "연령 19~29세 · 학력 대학 재학, 대졸 예정, 대학 졸업 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261007005400213917"
     },
     {
@@ -169930,7 +169930,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213813",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 미취업자",
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학, 대졸 예정, 대학 졸업 · 취업 미취업자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -169943,7 +169943,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업 · 취업 미취업자",
+     "quote": "연령 19~39세 · 학력 대학 재학, 대졸 예정, 대학 졸업 · 취업 미취업자",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213813"
     },
     {
@@ -170102,7 +170102,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213818",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사,기타 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학, 대졸 예정, 대학 졸업, 석·박사, 기타 · 취업 제한없음",
    "tags": [],
    "constraints": {
     "minAge": 19,
@@ -170115,7 +170115,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정,대학 졸업,석·박사,기타 · 취업 제한없음",
+     "quote": "연령 19~39세 · 학력 대학 재학, 대졸 예정, 대학 졸업, 석·박사, 기타 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213818"
     },
     {
@@ -170295,7 +170295,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113866",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 고졸 예정,고교 졸업,대학 재학,대졸 예정,고졸 미만,고교 재학 · 취업 제한없음 · 도내 청소년 및 대학생",
+   "eligibilityQuote": "학력 고졸 예정, 고교 졸업, 대학 재학, 대졸 예정, 고졸 미만, 고교 재학 · 취업 제한없음 · 도내 청소년 및 대학생",
    "tags": [
     "대학생"
    ],
@@ -170426,7 +170426,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213834",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①,②,③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①, ②, ③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -170439,7 +170439,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①,②,③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는…",
+     "quote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①, ②, ③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는…",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213834"
     },
     {
@@ -170576,7 +170576,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400213791",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자,일용근로자,단기근로자",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자, 일용근로자, 단기근로자",
    "tags": [],
    "constraints": {
     "minAge": 19,
@@ -170769,7 +170769,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113871",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음 · (사업 대상) 충북대, 한국교통대(부설 연구소)",
+   "eligibilityQuote": "학력 대학 재학, 대졸 예정, 대학 졸업, 석·박사 · 취업 제한없음 · (사업 대상) 충북대, 한국교통대(부설 연구소)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -171198,7 +171198,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213893",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~24세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~24세 · 학력 대학 재학, 대졸 예정 · 취업 제한없음",
    "tags": [],
    "constraints": {
     "minAge": 19,
@@ -171211,7 +171211,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~24세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+     "quote": "연령 19~24세 · 학력 대학 재학, 대졸 예정 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213893"
     },
     {
@@ -171579,7 +171579,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213820",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
+   "eligibilityQuote": "학력 대학 재학, 대졸 예정, 대학 졸업 · 취업 제한없음",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -171592,7 +171592,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "학력 대학 재학,대졸 예정,대학 졸업 · 취업 제한없음",
+     "quote": "학력 대학 재학, 대졸 예정, 대학 졸업 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213820"
     },
     {
@@ -171614,7 +171614,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113870",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 대학 재학,대졸 예정 · 취업 제한없음 · 도내 18개 대학, 협의체(대학, 참여기업, 연구기관, 시군 등 컨소시엄)",
+   "eligibilityQuote": "학력 대학 재학, 대졸 예정 · 취업 제한없음 · 도내 18개 대학, 협의체(대학, 참여기업, 연구기관, 시군 등 컨소시엄)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -171644,7 +171644,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213835",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 제한없음 · 취업 재직자,자영업자,프리랜서,일용근로자,단기근로자,영농종사자",
+   "eligibilityQuote": "학력 제한없음 · 취업 재직자, 자영업자, 프리랜서, 일용근로자, 단기근로자, 영농종사자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -172165,7 +172165,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213808",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+   "eligibilityQuote": "연령 19~39세 · 학력 대학 재학, 대졸 예정 · 취업 제한없음",
    "tags": [
     "청년"
    ],
@@ -172180,7 +172180,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 19~39세 · 학력 대학 재학,대졸 예정 · 취업 제한없음",
+     "quote": "연령 19~39세 · 학력 대학 재학, 대졸 예정 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213808"
     },
     {
@@ -172611,7 +172611,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113756",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음",
+   "eligibilityQuote": "학력 대학 재학, 대졸 예정, 대학 졸업, 석·박사 · 취업 제한없음",
    "tags": [
     "청년"
    ],
@@ -172626,7 +172626,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "학력 대학 재학,대졸 예정,대학 졸업,석·박사 · 취업 제한없음",
+     "quote": "학력 대학 재학, 대졸 예정, 대학 졸업, 석·박사 · 취업 제한없음",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113756"
     }
    ],
@@ -172958,7 +172958,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213878",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자,자영업자,영농종사자 · 도내 미혼청년인 중소(견)기업 근로자·농업인·소상공인",
+   "eligibilityQuote": "연령 19~39세 · 학력 제한없음 · 취업 재직자, 자영업자, 영농종사자 · 도내 미혼청년인 중소(견)기업 근로자·농업인·소상공인",
    "tags": [
     "청년"
    ],
@@ -173019,7 +173019,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213894",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 대학 재학,대졸 예정 · 취업 제한없음 · 도내 대학생",
+   "eligibilityQuote": "학력 대학 재학, 대졸 예정 · 취업 제한없음 · 도내 대학생",
    "tags": [
     "대학생"
    ],
