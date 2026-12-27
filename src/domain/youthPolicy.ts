@@ -35,13 +35,18 @@ const policyOnly = new Set([
   "20261006005400113907",
   "20261007005400213917",
   "20261007005400213926",
+  // 12/27 대학·기관만 신청: AI 거점대학, AI·스마트도시 혁신인재육성, OTT 특성화 대학원, 지역과학문화 역량강화
+  "20260923005400113568",
+  "20260923005400113557",
+  "20260923005400113586",
+  "20261004005400213846",
 ]);
 export const withoutApplication = (url: string) => {
   const id = /^https?:[/][/]www[.]youthcenter[.]go[.]kr[/].*[/]ythPlcyDetail[/]([0-9]+)(?:[/?#]|$)/.exec(url)?.[1];
   return !!id && policyOnly.has(id);
 };
 
-const institutionOnly = new Set(['113551','113550','213816','113897','213856','213855','213926','213853','213847','113870']);
+const institutionOnly = new Set(['113551','113550','213816','113897','213856','213855','213926','213853','213847','113870','113568','113557','113586','213846']);
 export function policyNotice(l: {url?: string; rolling?: boolean; deadline?: string | null}) {
   if (l.rolling !== false || l.deadline || !l.url || !withoutApplication(l.url)) return null;
   const id = l.url.split('ythPlcyDetail/')[1]!.split(/[/?#]/)[0]!;
