@@ -33,9 +33,9 @@ describe('상세', () => {
 });
 describe('다듬기만 되는 공고', () => {
   it('금지와 다른 글자와 색', () => {
-    expect(banLineOf(POLISH)).toBe('이 대회는 AI로 문장 다듬기만 할 수 있어요'); expect(banToneOf(POLISH)).toBe('warn');
-    expect(banLineOf('AI 사용 금지')).toBe('이 대회는 AI 사용이 금지돼 있어요'); expect(banToneOf('AI 사용 금지')).toBe('no');
-    expect(page).toContain('aiBanLabel('); expect(ctaLabelFor('FORBIDDEN', null)).toContain('준비 시작하기');
+    expect(banLineOf(POLISH, '공모전')).toBe('이 대회는 AI로 문장 다듬기만 할 수 있어요'); expect(banToneOf(POLISH)).toBe('warn');
+    expect(banLineOf('AI 사용 금지', '공모전')).toBe('이 대회는 AI 사용이 금지돼 있어요'); expect(banToneOf('AI 사용 금지')).toBe('no');
+    expect(page).toContain('aiBanLabel('); expect(ctaLabelFor('FORBIDDEN', null, '공모전')).toContain('준비 시작하기');
   });
 });
 it('PC 상자의 저장·공유 줄(높이 44)과 첫 할 일 줄은 8 떨어지고(§72), AI 표시는 글자만큼만 넓고, 다듬기는 주황', () => {

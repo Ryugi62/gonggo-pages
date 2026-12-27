@@ -1190,3 +1190,10 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-90-1: 열쇠(DATA_GO_KR_KEY)가 있으면 조회 서비스에서 rcrt_prgs_yn=Y를 100건씩 matchCount까지 받는다. 주소는 누리집에서 받던 꼴(bizpbanc-ongoing.do?schM=view&pbancSn=번호) 그대로라 쪽 주소가 안 바뀐다.
 - AC-90-2: 열쇠가 없거나, 조회 서비스가 안 열리거나, 0건이면 누리집 목록으로 받는다. 어느 길로 받았는지 collect-report.json과 status.json channels의 via("api"|"site")에 남는다. 열쇠는 기록에 찍지 않는다.
 - AC-90-3: 깃허브 서버(해외)에서는 apis.data.go.kr이 안 열린다(12/27 회차 URLError). 「기업마당 길」(§81)의 EXTRA에 apis.data.go.kr을 두어 서울 서버를 거치고, 서버 gonggo-ci 줄 permitopen에도 그 주소만 더했다. 되돌리는 법: EXTRA와 permitopen에서 apis.data.go.kr 삭제(서버 사본 authorized_keys.bak-20261227).
+
+## §91 대회가 아닌 종류의 상세에는 대회라고 쓰지 않는다 (2026-12-27)
+**까닭**: 지원사업 상세에 이 대회로 초안 만들기, 비슷한 대회가 나왔다.
+- AC-91-1: 공모전과 해커톤은 대회, 지원사업과 대외활동과 장학은 공고라고 쓴다. 정하는 곳은 core kindLine 하나다.
+- AC-91-2: 상세(주 버튼, 만든 초안 보기, 비슷한 공고 제목과 없어요 글, 심사 4가지 줄, 정보 줄 이름표, 마감 뒤 버튼), 읽는 법 쪽 버튼, 맞는 대회 카드의 주 버튼, 준비와 초안 화면의 AI 금지 줄이 같은 함수를 쓴다.
+- AC-91-3: 공고 이름과 원문, 조항 질문(다른 대회에서 상 받은 작품도 낼 수 있나요?)은 바꾸지 않는다. 여러 공고를 함께 부르는 말(맞는 대회)도 그대로다. 두 말의 글자 수와 바이트가 같아 쪽 크기는 바뀌지 않는다.
+- 검사: `tests/kindWord1227.test.ts`, `tests/dist/kindWordDist.test.ts`, core `kindLine.test.ts`.

@@ -134,7 +134,7 @@ describe('draftView — 네 상태, 잠김 없음', () => {
       const r = { kind: 'fallback' as const, reason };
       expect(draftView({ ...base, result: r })!.state, reason).toBe('C');
       expect(canDraft('UNKNOWN', r), reason).toBe(false);
-      expect(ctaLabelFor('UNKNOWN', r)).toBe('이 대회로 준비 시작하기');
+      expect(ctaLabelFor('UNKNOWN', r, '공모전')).toBe('이 대회로 준비 시작하기');
     }
   });
   it('하루 횟수는 문안과 서버가 같다', () => {

@@ -4,8 +4,9 @@
 import { DETAIL_COPY } from '../application/detailFit.ts';
 import type { ActionRow } from '../application/listingActions.ts';
 import Toast from './Toast.astro';
-interface Props { slug: string; name: string; closed: boolean; cta: { href: string; label: string; note?: string; attrs?: Record<string, string> }; rows: ActionRow[]; readHref: string | null }
-const { slug, name, closed, cta, rows, readHref } = Astro.props;
+import { kindLine, type Listing } from '@gonggokok/core';
+interface Props { category: Listing['category']; slug: string; name: string; closed: boolean; cta: { href: string; label: string; note?: string; attrs?: Record<string, string> }; rows: ActionRow[]; readHref: string | null }
+const { category, slug, name, closed, cta, rows, readHref } = Astro.props;
 const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없으면 제목까지 숨긴다 — 쓰던 초안이 있으면 스크립트가 그 줄과 함께 펼친다
 ---
 <section class="acts" aria-label="할 일">
@@ -22,7 +23,7 @@ const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없�
     <h2 id="acts-h">이 공고로 할 수 있어요</h2>
     <div class="rows" id="acts-rows">
       {rows.map((r) => <a class="row" data-act={r.kind} data-board-row={r.kind === 'board' ? '' : undefined} href={r.href}><span class="rt"><b>{r.label}</b><span>{r.sub}</span></span></a>)}
-      {readHref && <a class="row" href={readHref}><span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>대회가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요</span></span></a>}
+      {readHref && <a class="row" href={readHref}><span class="rt"><b>심사에서 보는 4가지 먼저 보기</b><span>{kindLine(category, '대회가 원하는 것·평가 기준·아이디어·완성도 순서로 정리했어요')}</span></span></a>}
     </div>
   </div>
   )}

@@ -2,7 +2,7 @@ import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { onScreen, shownElig, audienceOf, chipNames, rowQuote, reEsc } from './_screen.ts';
 import { describe, it, expect } from 'vitest';
-import { ctaFor, titleNameFull, draftGate, buildPrepFrame } from '@gonggokok/core';
+import { ctaFor, kindLine, titleNameFull, draftGate, buildPrepFrame } from '@gonggokok/core';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { clausesFound } from '../../src/domain/clause.ts';
@@ -73,8 +73,8 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       expect((detail(l.slug).match(/class="fit-badge no">마감됐어요/g) ?? []).length, l.slug).toBe(1);   // 5회차: 판정 자리의 배지 1개
     }
   });
-  it('하단 고정 버튼 1개: 열림 = ctaFor(이 대회로 …, 전수), 마감 = 지금 낼 수 있는 공고 보기', () => {
-    for (const l of open) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h, l.slug).toMatch(new RegExp(`class="cta"[^>]*>${ctaFor(canMakeOf(l.slug) ? aiUseOf.get(l.slug) : 'FORBIDDEN', true)}<`)); }   // AI 금지 공고는 초안 단추가 아니다(core ctaFor) — 표본에 금지 공고가 들면 어긋나던 것(12/21)
+  it('하단 고정 버튼 1개: 열림 = ctaFor(이 대회로 …, 대회가 아니면 이 공고로 …, 전수), 마감 = 지금 낼 수 있는 공고 보기', () => {
+    for (const l of open) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h, l.slug).toMatch(new RegExp(`class="cta"[^>]*>${kindLine(l.category as never, ctaFor(canMakeOf(l.slug) ? aiUseOf.get(l.slug) : 'FORBIDDEN', true))}<`)); }   // AI 금지 공고는 초안 단추가 아니다(core ctaFor) — 표본에 금지 공고가 들면 어긋나던 것(12/21)
     for (const l of pick(closed, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>접수 중인 (공모전|해커톤|지원사업|장학|대외활동) [\d,]+건 보기</); }
   });
   it('읽는 법 행: 읽는 법 화면이 있는 공고에만 1개, 오디션·장학엔 0(행도 화면도)', () => {
@@ -185,6 +185,6 @@ describe('AI 금지 공고 하단 단추', () => {
   it('열린 AI 금지 공고 전부 — 초안을 만들라고 하지 않는다', () => {
     const banned = open.filter((l) => aiUseOf.get(l.slug) === 'FORBIDDEN');
     supplyFloor('AI를 금지한 열린 공고', banned.length, 1);
-    for (const l of banned) expect(detail(l.slug), l.slug).toContain(`>${ctaFor('FORBIDDEN', true)}</a>`);
+    for (const l of banned) expect(detail(l.slug), l.slug).toContain(`>${kindLine(l.category as never, ctaFor('FORBIDDEN', true))}</a>`);
   });
 });

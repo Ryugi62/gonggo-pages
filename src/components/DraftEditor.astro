@@ -166,7 +166,7 @@ import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
 
   let current: ReturnType<typeof toCoreListing> | undefined;
   function reviewReason(reason: string | null) {
-    if (reason === 'ai_forbidden') return `${banLineOf(current?.kit?.aiBanQuote)}. 원문과 제출 요건을 확인해 주세요.`;
+    if (reason === 'ai_forbidden') return `${banLineOf(current?.kit?.aiBanQuote, current?.category ?? '공모전')}. 원문과 제출 요건을 확인해 주세요.`;
     if (reason === 'not_writing') return '지원 자격과 제출 서류를 확인하는 공고예요. 원문과 하나씩 대조해 보세요.';
     return '평가 항목을 확인할 수 없어 요건만 표시해요.';
   }

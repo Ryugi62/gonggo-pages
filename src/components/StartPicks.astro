@@ -122,6 +122,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   import { badgeClassOfDday } from '../domain/freshness.ts';
   import { quickFromSearch, recommendQuick, quickLine } from '../application/quickStart.ts';
   import { decodePool, recommendFor, answersToConditions, parseAnswers, intakeSummary, pickCard, pickWhy, kstToday, kstNow, type ListingSource, type Conditions } from '../application/startFlow.ts';
+  import type { Listing } from '../application/findFlow.ts';
   import { setKept } from '../application/keepText.ts';
   import { cardMeta, conditionLine } from '../application/picksNav.ts';
   import { canDraft, ctaLabelFor, loadDraft, markPressed, titleNameFull, DRAFT_NOTE, type DraftResult } from '../application/draftFlow.ts';
@@ -144,7 +145,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
   const showEmpty = () => { $('skeleton').hidden = true; $('cond-line').hidden = true; $('empty').hidden = false; $('empty-bar').hidden = false; };
 
   const hrefs: string[] = [];
-  const aiUses: string[] = [];   // 카드마다 그 공고의 AI 사용 구분 — 주 버튼 글자가 카드를 따라 바뀐다
+  const aiUses: string[] = [], kinds: Listing['category'][] = [];   // 카드마다 그 공고의 AI 사용 구분 — 주 버튼 글자가 카드를 따라 바뀐다
   const slugs: string[] = [];
   const names: string[] = [];
   const ddays: string[] = [];
@@ -178,7 +179,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
     paintMore(i);
     const cta = $<HTMLAnchorElement>('pick-cta');
     const aiUse = aiUses[i] ?? 'UNSTATED', got = drafts[i] ?? null;
-    cta.textContent = ctaLabelFor(aiUse, got);   // 초안을 만들 수 없는 대회는 「준비 시작하기」
+    cta.textContent = ctaLabelFor(aiUse, got, kinds[i] ?? '공모전');   // 초안을 만들 수 없는 대회는 「준비 시작하기」
     const nb = $('pick-note'); nb.hidden = !(canDraft(aiUse, got) && got?.kind !== 'ok'); nb.textContent = nb.hidden ? '' : DRAFT_NOTE;
     [...$('cards').children].forEach((c, k) => { (c as HTMLElement).hidden = k !== i; });   // 지금 고른 대회 카드 1장만
     $<HTMLAnchorElement>('pick-cta').href = hrefs[i] ?? '/start/';
@@ -209,7 +210,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
       $('skeleton').hidden = true;
       const ol = $('cards');
       ol.replaceChildren();
-      hrefs.length = 0; aiUses.length = 0; slugs.length = 0; names.length = 0; ddays.length = 0;
+      hrefs.length = 0; aiUses.length = 0; kinds.length = 0; slugs.length = 0; names.length = 0; ddays.length = 0;
       const tpl = $<HTMLTemplateElement>('card-tpl');
       const usedWhy = new Set<string>();
       for (const r of recs) {
@@ -230,7 +231,7 @@ const CTA = ctaFor('UNSTATED', DRAFT_ON);   // 처음 글자 — 카드마다 �
         q('.vd').textContent = c.verdict === '맞음' ? '자격 맞아요' : '자격 확인 필요';
         q('.vd').classList.add(c.verdict === '맞음' ? 'ok' : 'unk');
         const idx = ol.children.length + 1;
-        aiUses.push(r.listing.aiUse); slugs.push(c.slug); names.push(titleNameFull(c.title)); ddays.push(c.dday);
+        aiUses.push(r.listing.aiUse); kinds.push(r.listing.category); slugs.push(c.slug); names.push(titleNameFull(c.title)); ddays.push(c.dday);
         hrefs.push(`${c.frameHref}&p=${idx}${quick ? '&m=liberal' : ''}`);   // 틀에서 「추천으로」가 빠른 조건을 잃지 않게
         ol.append(li);
       }

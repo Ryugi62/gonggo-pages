@@ -1,7 +1,7 @@
 // 준비 화면의 초안 — 저장된 초안은 바로 보이고(GET), 없으면 사람이 누를 때만 만든다(POST make). 네 상태(A 초안·M 만들 수 있음·B AI 금지·C 초안 없는 공고) 판정.
 // 모두 무료다(12/23). 화면 글자는 core에서만 꺼낸다. 이 파일은 DOM·저장소·fetch 구현을 모른다(대역을 받는다).
 import {
-  buildScreenCopy, ctaFor, type DraftGate, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
+  buildScreenCopy, ctaFor, kindLine, type DraftGate, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
   type Listing,
 } from '@gonggokok/core';
 
@@ -130,7 +130,7 @@ export interface DraftView {
 }
 
 /** 금지 공고의 제목 아래 한 줄과 색 — 다듬기만 되는 공고는 주황 */
-export const banLineOf = (q: string | null | undefined): string => (aiPolishOnly(q) ? AI_POLISH_LINE : PREP.draftForbidden ?? '');
+export const banLineOf = (q: string | null | undefined, category: Listing['category']): string => kindLine(category, aiPolishOnly(q) ? AI_POLISH_LINE : PREP.draftForbidden ?? '');
 export const banToneOf = (q: string | null | undefined): 'warn' | 'no' => (aiPolishOnly(q) ? 'warn' : 'no');
 /** 만들기에 실패한 뒤의 버튼 글자 */
 export const DRAFT_AGAIN = '다시 만들기';
@@ -159,7 +159,7 @@ export const canDraft = (aiUse: string, r: DraftResult | null): boolean => DRAFT
 /** 이미 만든 초안이 있는 대회 — 눌러도 새로 만들지 않고 그것을 연다 */
 export const DRAFT_SEE = '이 대회 초안 보기';
 /** 공고 하나의 주 버튼 글자 — 초안을 만들 수 없는 대회는 「준비 시작하기」(눌렀는데 준비 틀이 열리는 길 0) */
-export const ctaLabelFor = (aiUse: string, r: DraftResult | null): string => canDraft(aiUse, r) && r?.kind === 'ok' ? DRAFT_SEE : ctaFor(canDraft(aiUse, r) ? aiUse : 'FORBIDDEN', DRAFT_ON);
+export const ctaLabelFor = (aiUse: string, r: DraftResult | null, category: Listing['category']): string => kindLine(category, canDraft(aiUse, r) && r?.kind === 'ok' ? DRAFT_SEE : ctaFor(canDraft(aiUse, r) ? aiUse : 'FORBIDDEN', DRAFT_ON));
 
 /** 원고 블록 머리 라벨 — core DRAFT_COPY.draftBlockLabel(「예시 문장」) */
 export const DRAFT_BLOCK_LABEL: string = DRAFT_COPY.draftBlockLabel ?? '';

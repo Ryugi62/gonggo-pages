@@ -12,10 +12,10 @@ const mk = (hidden: boolean[]) => {
 describe('비슷한 공고 줄이 다 숨으면 없어요 글', () => {
   it('다 숨으면 한 번만 단다', () => {
     const { doc, added } = mk([true, true, true]);
-    expect(fillRelEmpty(doc as any)).toBe(1); expect(fillRelEmpty(doc as any)).toBe(0);
+    expect(fillRelEmpty(doc as any, '공모전')).toBe(1); expect(fillRelEmpty(doc as any, '공모전')).toBe(0);
     expect(added[0].textContent).toBe(REL_EMPTY); expect(added[0].className).toBe('sub rel-empty');
   });
-  it('하나라도 남으면 안 단다', () => { const { doc, added } = mk([true, false, true]); fillRelEmpty(doc as any); expect(added.length).toBe(0); });
+  it('하나라도 남으면 안 단다', () => { const { doc, added } = mk([true, false, true]); fillRelEmpty(doc as any, '공모전'); expect(added.length).toBe(0); });
   it('쪽 HTML에는 글을 싣지 않고 상세 스크립트가 부른다(40KB)', () => {
     expect(readFileSync(new URL('../src/pages/g/[slug].astro', import.meta.url), 'utf8')).not.toContain('data-empty="rel"');
     expect(readFileSync(new URL('../src/components/DetailFit.astro', import.meta.url), 'utf8')).toMatch(/fillRelEmpty\(document/);

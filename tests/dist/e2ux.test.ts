@@ -1,7 +1,7 @@
 import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
-import { ctaFor } from '@gonggokok/core';
+import { ctaFor, kindLine } from '@gonggokok/core';
 import { DRAFT_ON } from '../../src/application/draftFlow.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
@@ -74,12 +74,13 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
       if (h.includes('id="clauses"')) expect(h.indexOf('id="clauses"'), s).toBeGreaterThan(rel);
     }
   });
+  const catOf = new Map((JSON.parse(readFileSync('dist/app-data/catalog.json', 'utf8')) as { slug: string; category: never }[]).map((x) => [x.slug, x.category]));   // §91
   it('열린 상세: 주 버튼은 ctaFor(화면과 같은 글자), 원문은 글자 링크, 비슷한 공고는 열린 것만', () => {
     for (const s of pick(open, 40)) {
       const h = html(s);
       const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 2000);
       // 화면과 같은 함수 ctaFor — AI 사용 규정(원문 AI 금지 반영 applyAiBan 뒤 값)에 따라 「초안 만들기」/「준비 시작하기」 중 하나
-      expect(['ALLOWED', 'UNSTATED', 'FORBIDDEN'].map((a) => ctaFor(a as never, DRAFT_ON)).some((t) => bar.includes(t)), s).toBe(true);
+      expect(['ALLOWED', 'UNSTATED', 'FORBIDDEN'].map((a) => ctaFor(a as never, DRAFT_ON)).some((t) => bar.includes(kindLine(catOf.get(s)!, t))), s).toBe(true);
       expect(h, s).toContain('공고 원문 보기');
       const sec = h.slice(h.indexOf('id="rel-h"'));
       const rows = [...sec.slice(0, sec.indexOf('</ul>')).matchAll(/href="\/g\/([^/"]+)\/"/g)].map((m) => m[1]);

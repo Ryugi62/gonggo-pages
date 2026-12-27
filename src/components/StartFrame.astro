@@ -450,7 +450,7 @@ import Toast from './Toast.astro';
     $<HTMLImageElement>('body-hero').src = heroOf(tone === 'warn' ? 'C' : v.state);   // 다듬기만 되는 공고는 금지 그림이 아니다
     paintTitle($('title'), shown.name, status, shown.full);
     const line = (id: string, text: string | null) => { $(id).textContent = text ?? ''; $(id).hidden = !text; };
-    line('title-note', v.note); line('title-forbid', tone ? banLineOf(row.kit?.aiBanQuote) : null); $('title-forbid').classList.toggle('warn', tone === 'warn'); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);
+    line('title-note', v.note); line('title-forbid', tone ? banLineOf(row.kit?.aiBanQuote, row.category) : null); $('title-forbid').classList.toggle('warn', tone === 'warn'); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);
     if (!showAiCopy(v)) document.getElementById('copy-ai')?.remove();   // AI 금지(B)엔 AI 점검 버튼이 없다
     const can = v.state === 'M';
     showMake(can);

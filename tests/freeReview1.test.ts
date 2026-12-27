@@ -15,9 +15,9 @@ describe('무료판 1차 검수', () => {
   it('다 만들면 초안 자리로 내려 준다', () => { expect(editor).toContain('scrollIntoView'); });
   it('이미 있는 초안은 「초안 보기」', () => {
     const ok = { kind: 'ok' as const, preview: { heading: 'a', text: 'b', truncated: false }, headings: ['a'] };
-    expect(ctaLabelFor('UNSTATED', ok)).toBe(DRAFT_SEE);
-    expect(ctaLabelFor('UNSTATED', null)).toContain('초안 만들기');
-    expect(ctaLabelFor('FORBIDDEN', ok)).toContain('준비 시작하기');
+    expect(ctaLabelFor('UNSTATED', ok, '공모전')).toBe(DRAFT_SEE);
+    expect(ctaLabelFor('UNSTATED', null, '공모전')).toContain('초안 만들기');
+    expect(ctaLabelFor('FORBIDDEN', ok, '공모전')).toContain('준비 시작하기');
   });
   it('쓰던 것이 있을 때만 「이어 쓰기」, 답한 적 없으면 「돌아가기」라 하지 않는다', () => {
     expect(editorLinkLabel(true)).toContain('이어 쓰기'); expect(editorLinkLabel(false)).not.toContain('이어');

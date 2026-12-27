@@ -5,7 +5,8 @@ import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
 import { keepDate, ROOM } from '../domain/format.ts';
 import Keep from './Keep.astro';
-interface Props { notice?: string | null; line: string; rows: { label: string; value: string; quote?: true }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; cal?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
+import { kindLine, type Listing } from '@gonggokok/core';
+interface Props { category: Listing['category']; notice?: string | null; line: string; rows: { label: string; value: string; quote?: true }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; cal?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
 const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tracks, cal, rest = [], tagLinks = [], whoHref } = Astro.props;
 const dateAt = (s: string) => s.search(/\d+월[ \u00a0]\d+일/);
 const whenName = (s: string) => s.slice(0, dateAt(s));   // 「1단계 신청 2027년 」
@@ -14,7 +15,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
   {closed && <p class="fit-badge no">{Astro.props.notice ?? '마감됐어요'}</p>}
-  <ul class="info-rows" aria-label="대회 정보">
+  <ul class="info-rows" aria-label={kindLine(Astro.props.category, '대회 정보')}>
     {rows.map((r) => {
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
       const links = r.label === DETAIL_ROW_LABELS.eligibility && tagLinks.length > 0 && r.value === tagJoined;
@@ -73,7 +74,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   import { fillRelEmpty } from '../application/relEmpty.ts';
   import { clampRelNames } from '../application/relClamp.ts';
 
-  fillRelEmpty(document);   // 비슷한 공고 줄이 날 지남으로 다 숨었으면 없어요 글(12/26)
+  try { fillRelEmpty(document, (JSON.parse(document.getElementById('fit-data')!.textContent!) as Listing).category); } catch { /* 자료를 못 읽으면 글 없이 */ }   // 비슷한 공고 줄이 날 지남으로 다 숨었으면 없어요 글(12/26)
   clampRelNames(document);   // 긴 이름은 두 줄(폭 359 이하 세 줄) 말줄임(§86)
 
   // 주 버튼 — 초안을 만들 수 있는 대회면 「초안 만들기」와 하루 횟수 한 줄, 아니면 「준비 시작하기」. 누른 것을 준비 화면에 알려 두 번 누르지 않게 한다
@@ -88,7 +89,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       const makes = !!notice && !notice.hidden;   // 만들 수 있는 공고인지는 서버가 그릴 때 정해 두었다
       const paintCta = () => {
         if (!toFrame()) return;
-        main.textContent = ctaLabelFor(l.aiUse, got);
+        main.textContent = ctaLabelFor(l.aiUse, got, l.category);
         if (notice) notice.hidden = !canDraft(l.aiUse, got) || got?.kind === 'ok';
       };
       main.addEventListener('click', () => { if (makes && toFrame() && canDraft(l.aiUse, got)) markPressed(sessionStorage, l.slug); });
