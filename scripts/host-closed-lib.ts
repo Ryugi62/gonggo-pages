@@ -63,7 +63,7 @@ export function nearShut(html: string, name: string): string | null {
 /** 접수가 끝났다고 알린 문장. 조건을 말하는 문장(될 수 있음, 시 마감)은 아니다 */
 export function shutSentence(html: string): string | null {
   const t = pageText(html);
-  const m = /(?:예산|자금|사업비|지원금)[^.。※]{0,14}소진[^.。※]{0,20}(?:접수|신청|모집|사업|지원)[^.。※]{0,12}(?:마감|종료)(?:되었|됐|하였|했|합니다|됨을|되었음)[^.。※]{0,12}|(?:예산|사업비|자금)[이가은는]?\s?(?:모두|전액|전부)\s?소진(?:되었습니다|되었음|됐습니다)|소진으로\s?인한\s?조기\s?(?:모집|접수|신청)\s?(?:마감|종료)(?!\s?(?:될|가능))|(?:접수|신청|모집|사업)[이가은는을를]?\s?(?:조기\s?)?(?:마감|종료)(?:되었습니다|되었음|됐습니다|하였습니다|했습니다)/.exec(t);
+  const m = /(?:예산|자금|사업비|지원금)[^.。※]{0,14}소진[^.。※]{0,20}(?:접수|신청|모집|사업|지원)[^.。※]{0,12}(?:마감|종료)(?:되었|됐|하였|했|합니다|됨을|되었음)[^.。※]{0,12}|(?:예산|사업비|자금)[이가은는]?\s?(?:모두|전액|전부)\s?소진(?:되었습니다|되었음|됐습니다)|예산\s?소진으로\s?(?:조기\s?)?마감되었|(?:접수|신청|모집)\s?마감\s?완료|일\s?기준(?:으로)?\s?마감되었습니다|소진으로\s?인한\s?조기\s?(?:모집|접수|신청)\s?(?:마감|종료)(?!\s?(?:될|가능))|(?:접수|신청|모집|사업)[이가은는을를]?\s?(?:조기\s?)?(?:마감|종료)(?:되었습니다|되었음|됐습니다|하였습니다|했습니다)/.exec(t);
   return m && !/경우|수 있/.test(t.slice(m.index - 20 < 0 ? 0 : m.index - 20, m.index + m[0].length + 12)) ? m[0].trim() : null;
 }
 /** 사업 관리 누리집이 스스로 내는 상태 칸 */
@@ -87,11 +87,13 @@ export const badgeShut = (url: string, html: string): string | null => {
 /** 글 하나를 여는 주소인가. 첫 화면이나 목록에는 다른 사업과 다른 지역의 말이 섞여 있다(지식재산센터 첫 화면은 센터마다 마감이 다름) */
 export const isDetail = (u: string): boolean => { try { const p = new URL(u); return p.search.length > 1 || /\d{2,}/.test(p.pathname) || /view|detail/i.test(p.pathname); } catch { return false; } };
 /** 접수일정이라고 적는 곳(전북경제통상진흥원)까지 접수 기간으로 읽는다 */
-const cellPast = (html: string, today: string): string | null => {
+const cellPast = (html: string, name: string, today: string): string | null => {
+  if (/상시/.test(name)) return null; // 상시 공고는 칸에 어림한 날을 넣어 두는 곳이 있다(대구 청년 Tech-Up: 칸 ~11.7, 공고문 ~모집완료시)
   if (/(?:접수|신청|모집)\s?기간\s*[:：]?\s*(?:매월|월별|분기별|매\s?분기)/.test(pageText(html))) return null; // 달마다 새로 받는 사업의 지난달 글
-  const q = windowPast(pageText(html).replace(/접수\s?일정(?=\s*20\d{2})/g, '접수기간').replace(/접수기간\/상태/g, '접수기간').replace(/\(\s*\)/g, ' ').replace(/(접수|신청|모집)\s(기간)/g, '$1$2'), today);
+  if (/[은는]\s?(?:연중\s?)?(?:상시|수시)\s?(?:모집|접수|신청)/.test(pageText(html))) return null; // 여러 공고를 묶은 글: 칸은 한 공고 것이고 나머지는 상시(중기부 외국인력 추천)
+  const q = windowPast(pageText(html).replace(/접수\s?일정(?=\s*20\d{2})/g, '접수기간').replace(/접수기간(?:\/상태|\s필수)/g, '접수기간').replace(/\(\s*\)/g, ' ').replace(/(접수|신청|모집)\s(기간)/g, '$1$2'), today);
   return q && `주최 ${q}`;
 };
 /** 주최 쪽이 끝났으면 근거 문장, 아니면 null */
 export const hostClosed = (url: string, name: string, html: string, today: string): string | null =>
-  !isDetail(url) ? null : badgeShut(url, html) ?? cellPast(html, today) ?? titleShut(html, name) ?? nearShut(html, name) ?? shutSentence(html);
+  !isDetail(url) ? null : badgeShut(url, html) ?? cellPast(html, name, today) ?? titleShut(html, name) ?? nearShut(html, name) ?? shutSentence(html);

@@ -11,7 +11,8 @@ import { decodePage, hostClosed, hostTargets, hostUrl, liveUrl, noticeId } from 
 import { siteGap } from './site-gap.ts';
 
 const FIX = 'data/deadline-fix.jsonl', SRC = 'data/host-source.json', today = process.env.TODAY ?? todayKst();
-const until = Date.now() + Number(process.env.BUDGET_S ?? '400') * 1000;
+const budget = Number(process.env.BUDGET_S ?? '400') * 1000, until = Date.now() + budget;
+const srcUntil = Date.now() + budget / 3; // 새 주소 모으기가 시간을 다 쓰면 주최 쪽을 하나도 못 읽는다
 const rest = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 const UA = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/143.0 Safari/537.36', accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'accept-language': 'ko-KR,ko;q=0.9' };
 // 주최 일곱 곳은 인증서 사슬이 빠졌거나 기한이 지났다(브라우저는 채워서 연다). 공개된 글을 읽기만 하고 보내는 것이 없어 그때만 인증서 확인 없이 읽는다
@@ -38,7 +39,7 @@ const src: Record<string, string> = existsSync(SRC) ? JSON.parse(readFileSync(SR
 let added = 0, badInRow = 0;
 for (const l of targets) {
   const id = noticeId(l.url)!;
-  if (src[id] !== undefined || Date.now() > until || badInRow >= 3) continue;
+  if (src[id] !== undefined || Date.now() > srcUntil || badInRow >= 3) continue;
   const saved = `.cache/fill/${createHash('sha1').update(l.url).digest('hex')}.html`;
   const html = existsSync(saved) ? readFileSync(saved, 'utf8') : (await page(l.url))?.html;
   if (!html?.includes('s_title')) { badInRow++; continue; }
@@ -70,7 +71,7 @@ await Promise.all(Array.from({ length: 16 }, async () => {
       if (!quote) continue;
       closed++;
       console.log(`주최 쪽은 끝남 · ${l.name} · 「${quote}」 · ${u} · ${l.url}`);
-      if (!process.env.DRY) appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: null, deadline: null, quote: `${quote} (${u})`, checkedAt: today, closed: true })}\n`);
+      if (!process.env.DRY) appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: null, deadline: null, quote: `주최 쪽 · ${quote} (${u})`, checkedAt: today, closed: true })}\n`);
     }
   }
 }));
