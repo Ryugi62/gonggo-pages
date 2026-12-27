@@ -79,7 +79,8 @@ export function linkOf(u: Upcoming, open: readonly Open[], today = '0000-00-00')
 /** 둘째 줄 갈래 줄임과 예산 글 */
 export const TYPE_SHORT: Record<string, string> = { '멘토링 컨설팅 교육': '멘토링·교육', '시설 공간 보육': '시설·보육', '행사 네트워크': '행사', '기술개발 (R&D)': '기술개발(R&D)' };
 export const typeShort = (t: string): string => TYPE_SHORT[t] ?? t;
-export const budgetText = (b: string): string => (/\d/.test(b) ? `${b.trim()}억 원` : '');
+/** 0은 금액이 아니라 새로 모집하는 몫(공고예산)이 따로 없다는 뜻이라 쓰지 않는다(12/27 0억 원 43줄) */
+export const budgetText = (b: string): string => (/[1-9]/.test(b) ? `${b.trim()}억 원` : '');
 /** 꼬리표 달: 원문에 두 달이면 「2~3월」(’27.2월 또는 3월, ’27.3~4월, ’27.1~ 2월), (미정)(예정)은 뺀다. 그 밖엔 month의 달 */
 export function monthTag(u: Pick<Upcoming, 'month' | 'when'>): string {
   const m = Number(u.month.slice(5));

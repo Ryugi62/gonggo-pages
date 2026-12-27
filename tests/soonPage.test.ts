@@ -35,6 +35,7 @@ describe('줄 글', () => {
   });
   it('예산과 갈래 줄임', () => {
     expect(budgetText('4,221')).toBe('4,221억 원'); expect(budgetText('-')).toBe('');
+    expect([budgetText('0'), budgetText('0.0'), budgetText('0.006')]).toEqual(['', '', '0.006억 원']);
     expect(typeShort('멘토링 컨설팅 교육')).toBe('멘토링·교육'); expect(typeShort('기술개발 (R&D)')).toBe('기술개발(R&D)');
   });
   it('와/과', () => { expect(gwa('경남')).toBe('과'); expect(gwa('경기')).toBe('와'); expect(subLine(10, { reg: '제주' })).toBe('제주와 전국 사업 10건'); });
