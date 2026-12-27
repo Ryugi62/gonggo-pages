@@ -101561,13 +101561,13 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261016005400213956",
    "organizer": "전남광주통합특별시",
    "prize": null,
-   "eligibilityQuote": "광주 남구 거주",
+   "eligibilityQuote": "광주 남구 거주(아니어도 되는 경우 있음)",
    "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "광주",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -103982,7 +103982,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260318005400212193",
    "organizer": "경기도 군포시",
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 군포시 거주",
+   "eligibilityQuote": "연령 19~39세 · 군포시 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -103990,7 +103990,7 @@
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "경기",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -107041,7 +107041,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212969",
    "organizer": "천안시 청년정책과",
    "prize": null,
-   "eligibilityQuote": "천안시 거주",
+   "eligibilityQuote": "천안시 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -107049,7 +107049,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "충남",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -112129,7 +112129,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261224005400215053",
    "organizer": "강원특별자치도 삼척시",
    "prize": null,
-   "eligibilityQuote": "연령 18~49세 · 삼척시 거주 · 취업 (예비)창업자",
+   "eligibilityQuote": "연령 18~49세 · 삼척시 거주(아니어도 되는 경우 있음) · 취업 (예비)창업자",
    "tags": [
     "청년",
     "창업자"
@@ -112138,7 +112138,7 @@
     "minAge": 18,
     "maxAge": 49,
     "studentOnly": false,
-    "region": "강원",
+    "region": null,
     "business": [
      "예비창업",
      "사업자"
@@ -156732,7 +156732,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261020005400214154",
    "organizer": "경상북도 울진군",
    "prize": null,
-   "eligibilityQuote": "연령 19~49세 · 울진군 거주",
+   "eligibilityQuote": "연령 19~49세 · 울진군 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -156740,7 +156740,7 @@
     "minAge": 19,
     "maxAge": 49,
     "studentOnly": false,
-    "region": "경북",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -158091,7 +158091,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261020005400214135",
    "organizer": "전남광주통합특별시 광산구",
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 광주 광산구 거주",
+   "eligibilityQuote": "연령 19~39세 · 광주 광산구 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -158099,7 +158099,7 @@
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "광주",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -162982,15 +162982,16 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260406005400212460",
    "organizer": "인천광역시 도시계획국 토지정보과",
    "prize": null,
-   "eligibilityQuote": "인천 거주",
+   "eligibilityQuote": "인천 거주(아니어도 되는 경우 있음)",
    "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "인천",
+    "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED",
@@ -174937,7 +174938,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260408005400212616",
    "organizer": "전남광주통합특별시",
    "prize": null,
-   "eligibilityQuote": "광주 거주",
+   "eligibilityQuote": "광주 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -174945,9 +174946,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "광주",
+    "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED",
@@ -175899,7 +175901,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260513005400213202",
    "organizer": "부산광역시 청년산학국 청년정책과",
    "prize": null,
-   "eligibilityQuote": "연령 15~39세 · 부산 거주 · 취업 미취업자",
+   "eligibilityQuote": "연령 15~39세 · 부산 거주(아니어도 되는 경우 있음) · 취업 미취업자",
    "tags": [
     "청년"
    ],
@@ -175907,9 +175909,10 @@
     "minAge": 15,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "부산",
+    "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED",
@@ -176282,7 +176285,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261030005400214636",
    "organizer": "부산광역시 사하구 경제환경국",
    "prize": null,
-   "eligibilityQuote": "연령 19~39세 · 부산 사하구 거주",
+   "eligibilityQuote": "연령 19~39세 · 부산 사하구 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -176290,7 +176293,7 @@
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "부산",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -176871,7 +176874,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260319005400212229",
    "organizer": "경기도 안성시",
    "prize": null,
-   "eligibilityQuote": "연령 18~39세 · 안성시 거주",
+   "eligibilityQuote": "연령 18~39세 · 안성시 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -176879,7 +176882,7 @@
     "minAge": 18,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "경기",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -177162,7 +177165,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260428005400212899",
    "organizer": "전북특별자치도 전주시",
    "prize": null,
-   "eligibilityQuote": "연령 18~39세 · 전주시 거주",
+   "eligibilityQuote": "연령 18~39세 · 전주시 거주(아니어도 되는 경우 있음)",
    "tags": [
     "청년"
    ],
@@ -177170,7 +177173,7 @@
     "minAge": 18,
     "maxAge": 39,
     "studentOnly": false,
-    "region": "전북",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
