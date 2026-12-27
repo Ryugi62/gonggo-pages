@@ -100273,30 +100273,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "sampatti-2027-825e1c1a",
-   "name": "Sampatti 2027",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://unstop.com/competitions/sampatti-2027-fore-school-of-management-new-delhi-1861352",
-   "organizer": "FORE School of Management (FSM), New Delhi",
-   "prize": null,
-   "eligibilityQuote": "Open to students from all B-Schools.",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "samvad-call-for-article-0c376d78",
    "name": "Samvad: Call For Article",
    "category": "공모전",

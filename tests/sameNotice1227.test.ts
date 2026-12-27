@@ -15,7 +15,7 @@ describe('12/27 같은 공고', () => {
     ['2026-8e7743a0', 'g-space-tips-2026-g-demoday-g-mentoring-day-8bb6d968'], ['2026-9977584e', '2026-d396e9c4'], ['2026-97737b41', '2026-1f3fcd97'],
     ['2027-11-aco-458d537b', '2027-11-aco-7679bfb1'], ['2027-06c22fef', '2027-5beb1beb'], ['4-4e360698', '4-79e4aad7'],
     ['1-x-ace-etf-02a1b3ef', '1-x-ace-etf-ace-ace-etf-bfbfa7f6'], ['ai-1-200-69a1f5d8', 'ai-f15b454a'], ['1-gsc-1f2d0003', '1-gsc-c694c0ed'], ['g-7cdff129', '2026-0dd4ef5c'],
-    ['2027-7c7c98d4', '2027-dd7df6f5'], ['2026-ai-dde05815', 'ai-2026-ec4c33b8'],
+    ['sampatti-2027-825e1c1a', 'sampatti-2027-4687be9a'], ['2027-7c7c98d4', '2027-dd7df6f5'], ['2026-ai-dde05815', 'ai-2026-ec4c33b8'],
   ];
   it.each(pairs)('%s의 옛 주소는 %s로 간다', (gone, keep) => {
     expect(by.has(gone)).toBe(false);
