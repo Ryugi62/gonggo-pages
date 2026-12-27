@@ -2,6 +2,7 @@
 // 찾기 전체 화면 필터 본체(토스 UX 브리프 1, 웹 검수5 r1) — 마감 범위(이번 주·이번 달·전체) · 분류(전체·공모전·지원사업·대외활동) → 하단 고정 「N건 보기」(Layout bottomCta, id=apply), 초기화, 뒤로 가기 = 찾기.
 // 고른 값은 찾기 화면이 쓰는 sessionStorage(gk_find)에 그대로 넣고 돌아간다 — 검색어·순서·스크롤 위치는 건드리지 않는다. 시트·모달 0.
 import BackLine from './BackLine.astro';
+import PickStyle from './PickStyle.astro';
 import { EXPLORE_FACETS, FACET_NOTE, FILTER_CATEGORIES, FILTER_DUES } from '../application/findFlow.ts';
 ---
 <BackLine fallback="/find/" id="back" manual />
@@ -15,9 +16,10 @@ import { EXPLORE_FACETS, FACET_NOTE, FILTER_CATEGORIES, FILTER_DUES } from '../a
   <ul class="chips" role="radiogroup" aria-labelledby="f-cat">{FILTER_CATEGORIES.map((o) => <li><button type="button" class="chip gray" role="radio" data-cat={o.id} aria-checked="false">{o.label}</button></li>)}</ul>
 </section>
 
+<PickStyle />
 <div class="explore-fields">
   {EXPLORE_FACETS.map(f => <label>{f.label}
-    <select data-facet={f.key}>
+    <select class="pick" data-facet={f.key}>
       <option value="">전체</option>
       {f.options.map(x => <option value={x}>{x}</option>)}
     </select>
@@ -27,8 +29,8 @@ import { EXPLORE_FACETS, FACET_NOTE, FILTER_CATEGORIES, FILTER_DUES } from '../a
 <style is:global>
   .explore-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px; }
   .explore-fields label {font-size:17px;font-weight:700}
-  .explore-fields select { display:block; margin-top:12px; width:100%; min-height:48px; font:inherit; font-size:16px; font-weight:500; border:1px solid var(--line); border-radius:12px; padding:0 8px; background:var(--card); color:inherit; }
-  .explore-note { margin:12px 0 24px; }
+  .explore-fields select.pick { display:block; margin-top:12px; width:100%; min-height:48px; font:inherit; font-size:16px; font-weight:500; border:1px solid var(--line); border-radius:12px; background-color:var(--card); color:inherit; }
+  p.explore-note { margin:8px 0 24px; }
 
   .flt-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
   .flt-head h1 { margin: 0; }

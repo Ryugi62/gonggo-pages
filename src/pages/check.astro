@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PickStyle from '../components/PickStyle.astro';
 import { REGIONS } from '../domain/eligibility.ts';
 import { listings } from '../adapters/site/data.ts';
 ---
 <Layout title="내가 낼 수 있는 공고 찾기 — 나이·학생·지역·사업자로 거르기 | 공고콕"
   description={`나이, 대학생 여부, 사는 지역, 사업자 여부만 고르면 접수 중인 공고 ${listings.length}건 중 낼 수 있는 공고를 골라 드려요. 입력값은 브라우저 밖으로 나가지 않아요.`}
   path="/check/">
+  <PickStyle />
   <div id="checker" class="has-own-cta">
     <div class="topline">
       <p class="small" id="progress" aria-live="polite">1 / 2</p>
@@ -32,7 +34,7 @@ import { listings } from '../adapters/site/data.ts';
       <h1>지역과 사업자 여부를 알려 주세요</h1>
       <label class="field">
         <span>사는 곳(사업장 소재지)</span>
-        <select id="region">
+        <select class="pick" id="region">
           <option value="">선택 안 함</option>
           {REGIONS.map((r) => <option value={r}>{r}</option>)}
         </select>
@@ -87,7 +89,9 @@ import { listings } from '../adapters/site/data.ts';
   .step h1 { margin-bottom: 24px; }
   .field { display: block; border: 0; padding: 0; margin: 0 0 28px; }
   .field > span, .field legend { display: block; font-weight: 600; font-size: 15px; color: var(--sub); margin-bottom: 8px; padding: 0; }
-  input[type='number'], select { width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 18px; padding: 0 16px; font-family: inherit; }
+  input[type='number'], select { width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--line); background-color: var(--card); color: var(--text); font-size: 18px; font-family: inherit; }
+  input[type='number'] { padding: 0 16px; }
+  .field small.small { display: block; margin-top: 8px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .seg.three { grid-template-columns: 1fr 1fr 1fr; }
   .seg label { position: relative; }

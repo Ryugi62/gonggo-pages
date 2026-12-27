@@ -1284,3 +1284,10 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-102-2: 매일 회차의 자격 단계(`scripts/body-elig.ts`)가 고치므로 새로 들어온 정책도 같다. 자격 조건과 칩은 바뀌지 않는다.
 - AC-102-3: 쉼표로 이은 번호(①, ②, ③ 모두 충족)는 줄을 나누지 않는다. 항목 번호 앞은 전처럼 나눈다.
 - 검사: `tests/policyComma1228.test.ts`, `tests/dist/policyComma1228.test.ts`.
+
+## §103 고르는 칸은 모두 한 규칙 (2026-12-28)
+**까닭**: 필터의 분야와 참가 대상이 사파리 엔진에서 높이 23으로 납작했다(기본 모양은 min-height를 안 따른다). 둥글기, 여백, 화살표도 세 곳 모두 엔진마다 달랐다. 정한 모양은 Jarvis 볼트 projects/공고콕-앱인토스-2026/정한모양-고르는칸-2026-12-28.md.
+- AC-103-1: 웹의 모든 select는 class pick을 달고, 기본 모양 끄기, 여백(왼쪽 16, 오른쪽 40), 화살표(20, 오른쪽 12, 보조 글자색)는 `PickStyle.astro` 한 곳에만 있다. select를 쓰는 화면만 싣는다(Layout에 두면 상세 쪽이 40KB 한도에 걸린다).
+- AC-103-2: 높이와 둥글기, 바탕색은 쓰는 폼의 글 넣는 칸을 따른다(필터와 메일 48에 12, 자격 체커 56에 16). 거기서 background 줄임 속성과 padding은 쓰지 않는다.
+- AC-103-3: 설명 글은 칸 아래 8, 필터 설명 글 아래는 24. 키보드 초점은 2px 파란 선, 바깥 2.
+- 검사: `tests/pick1228.test.ts`, 눌러 보기 `scripts/pick-e2e.mjs`.

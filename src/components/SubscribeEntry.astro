@@ -3,7 +3,9 @@
 // 저장은 기존 POST /api/pro-request(kind:"sub"), 계측은 /intent/sub/{click,request}.
 import { SUB_TOPICS, SUB_TOPIC_LABEL } from '../domain/subscribe.ts';
 import Chevron from './Chevron.astro';
+import PickStyle from './PickStyle.astro';
 ---
+<PickStyle />
 <section class="sub-entry row-entry" data-sub-entry aria-labelledby="sub-h">
   <button class="row" id="sub-open" type="button" aria-expanded="false" aria-controls="sub-form">
     <span class="rt"><b id="sub-h">마감 임박 공고를 메일로 받기</b><span>무료예요. 운영자가 공고를 정리할 때 마감이 가까운 공고를 골라 보내요.</span></span>
@@ -14,7 +16,7 @@ import Chevron from './Chevron.astro';
       <input id="sub-email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="예: me@example.com" />
     </label>
     <label class="rf"><span>관심 분야 <span class="nw">(하나만</span> 골라요)</span>
-      <select id="sub-topic">
+      <select class="pick" id="sub-topic">
         {SUB_TOPICS.map((t) => <option value={t}>{SUB_TOPIC_LABEL[t]}</option>)}
       </select>
     </label>
@@ -25,14 +27,15 @@ import Chevron from './Chevron.astro';
   <p id="sub-done" hidden role="status"><strong>신청이 접수됐어요.</strong> 운영자가 다음에 공고를 정리할 때 마감이 가까운 공고를 골라 메일로 보낼게요. 끊고 싶으면 그 메일에 「수신 거부」라고 답장해 주세요.</p>
 </section>
 <style>
-  .rf input:focus-visible, .rc input:focus-visible, .sub-entry select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .rf input:focus-visible, .rc input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   #sub-msg { scroll-margin-bottom: 104px; } /* 고정 하단 CTA에 안내가 가리지 않게(SPEC §35 AC-147) */
   .sub-entry [hidden] { display: none !important; }
   .sub-entry .btn.block { margin-top: 16px; }
   #sub-form { margin: 0 0 16px; }
   .sub-entry .rf { display: block; margin-top: 16px; }
   .sub-entry .rf > span { display: block; font-weight: 600; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
-  .sub-entry .rf input, .sub-entry .rf select { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 16px; padding: 0 16px; font-family: inherit; }
+  .sub-entry .rf input, .sub-entry .rf select { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--line); background-color: var(--bg); color: var(--text); font-size: 16px; font-family: inherit; }
+  .sub-entry .rf input { padding: 0 16px; }
   .sub-entry .rc { display: flex; gap: 12px; align-items: flex-start; margin-top: 4px; padding: 12px 0 10.5px; min-height: 48px; box-sizing: border-box; font-size: 14px; line-height: 1.5; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .sub-entry .rc > span { padding-top: 1.5px; }
   .sub-entry .rc input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
