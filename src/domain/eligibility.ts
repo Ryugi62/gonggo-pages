@@ -109,11 +109,68 @@ const REGION_BLOCS: [string, Region[]][] = [
   ['수도권', ['서울', '인천', '경기']], ['충청권', ['대전', '세종', '충북', '충남']], ['호남권', ['광주', '전북', '전남']],
   ['동남권', ['부산', '울산', '경남']], ['부울경', ['부산', '울산', '경남']], ['대경권', ['대구', '경북']],
 ];
+/** 시·군 → 시도(12/27 #18e6). 두 시도에 같은 이름이 있는 광주(경기)·고성은 뺀다. 「곡성군」「여수시」처럼 시·군을 붙여 쓴 것만 읽는다(「예산」「상주」「고령」은 다른 뜻). */
+const CITY_SIDO: [Region, string][] = [
+  ['경기', '수원 성남 의정부 안양 부천 광명 평택 동두천 안산 고양 과천 구리 남양주 오산 시흥 군포 의왕 하남 용인 파주 이천 안성 김포 화성 양주 포천 여주 연천 가평 양평'],
+  ['강원', '춘천 원주 강릉 동해 태백 속초 삼척 홍천 횡성 영월 평창 정선 철원 화천 양구 인제 양양'],
+  ['충북', '청주 충주 제천 보은 옥천 영동 증평 진천 괴산 음성 단양'],
+  ['충남', '천안 공주 보령 아산 서산 논산 계룡 당진 금산 부여 서천 청양 홍성 예산 태안'],
+  ['전북', '전주 군산 익산 정읍 남원 김제 완주 진안 무주 장수 임실 순창 고창 부안'],
+  ['전남', '목포 여수 순천 나주 광양 담양 곡성 구례 고흥 보성 화순 장흥 강진 해남 영암 무안 함평 영광 장성 완도 진도 신안'],
+  ['경북', '포항 경주 김천 안동 구미 영주 영천 상주 문경 경산 의성 청송 영양 영덕 청도 고령 성주 칠곡 예천 봉화 울진 울릉 군위'],
+  ['경남', '창원 진주 통영 사천 김해 밀양 거제 양산 의령 함안 창녕 남해 하동 산청 함양 거창 합천'],
+  ['제주', '제주 서귀포'],
+];
+const CITY_RE = new RegExp(`(${CITY_SIDO.flatMap(([, s]) => s.split(' ')).join('|')})(?:특례시|시|군)`, 'g');
+const citySido = (base: string): Region => CITY_SIDO.find(([, s]) => s.split(' ').includes(base))![0];
+/** 광주의 다섯 구 — [전남광주] 꼬리표 안에서만 광주로 읽는다(다른 시에도 같은 구 이름이 있다) */
+const GWANGJU_GU = /^(?:광산구|동구|서구|남구|북구)/;
+/** 전국에서 낸다는 말 — 꼬리표·제목으로 지역을 좁히지 않는다(보성군 「국내ㆍ외 단체관광객 유치 여행사」) */
+const NATIONWIDE = /국내\s*[ㆍ·]?\s*외|전국|지역\s*(?:제한\s*없|무관)|관내\s*[ㆍ·]\s*외|관내외/;
+/** 밖에 있어도 낼 수 있는 말 — 「연천군으로 이전 예정인」「사업확장을 희망하는」「정착을 희망하는」「생활인구」「거주하거나 활동하는」 */
+const OUTSIDER = /이전\s*(?:예정|희망|할)|(?:사업\s*)?확장을\s*희망|정착을\s*희망|이주\s*(?:예정|희망)|생활인구|거주하거나\s*(?:\S+\s*){0,3}활동|기반으로\s*활동/;
+/** 자격이 그 시·도·시군 안인 것 — 「관내 소재」「도내 중소기업」. 어디인지는 제목에서 읽는다 */
+const LOCAL_WORD = /(?:관내|도내|군내|시내(?=\s*(?:거주|소재)))(?!\s*[ㆍ·]\s*외|외)/;
+/** 제목(꼬리표 포함)에서 처음 나오는 시도나 시·군 */
+function placeInName(name: string): { r: Region; city: boolean } | null {
+  const tag = name.match(/^\s*\[([^\]]{2,20})\]/)?.[1]?.trim();
+  const tagBase = tag?.replace(/(?:특례시|시|군)$/, '');
+  if (tagBase && CITY_SIDO.some(([, s]) => s.split(' ').includes(tagBase))) return { r: citySido(tagBase), city: true };
+  let best: { i: number; r: Region; city: boolean } | null = null;
+  for (const [alias, r] of REGION_ALIASES) {
+    const i = name.search(new RegExp(`${alias}(?!광주)`));
+    if (i >= 0 && (!best || i < best.i)) best = { i, r, city: false };
+  }
+  for (const m of name.matchAll(CITY_RE)) if (!best || m.index! < best.i) { best = { i: m.index!, r: citySido(m[1]!), city: true }; break; }
+  return best;
+}
+/** [전남광주](전남광주통합특별시) 꼬리표 — 제목의 시군구나 자격 글로 전남·광주를 가르고, 못 가르면 둘 다 */
+function jeonnamGwangju(quote: string, name: string): Regions {
+  const rest = name.replace(/^\s*\[[^\]]*\]\s*/, '');
+  const city = rest.match(new RegExp(`^${CITY_RE.source}`));
+  if (city && citySido(city[1]!) === '전남') return { region: '전남', regions: null, local: 'city' };
+  if (GWANGJU_GU.test(rest)) return { region: '광주', regions: null, local: /^광산구/.test(rest) || /관내/.test(quote) ? 'city' : 'sido' };
+  const text = `${quote} ${rest}`;
+  if (/\d\s*개\s*자치구|구\s*광주광역시|광주광역시/.test(text)) return { region: '광주', regions: null, local: 'sido' };
+  if (/도내|전라남도|전남(?!광주)/.test(text)) return { region: '전남', regions: null, local: 'sido' };
+  return { region: null, regions: ['광주', '전남'], local: 'sido' };
+}
 const REGION_ALT = REGION_ALIASES.map(([a]) => a).join('|');
 const REGION_BEFORE = new RegExp(`(${REGION_ALT})\\s*(?:[·ㆍ・,/]|및|또는|과|와)?\\s*$`);
 const aliasRegion = (a: string): Region => REGION_ALIASES.find(([x]) => x === a)![1];
 /** 지역 하나면 region, 여러 시도를 묶었으면 regions(12/27 #462c: 841c045는 비워서 다른 지역 사람에게도 맞음이 나왔다) */
-function parseRegions(quote: string, name: string): { region: Region | null; regions: Region[] | null } {
+/** local — 꼬리표·관내·시군 이름으로 정한 지역(12/27 #18e6). city면 시도보다 좁은 시군구 자격이라 시도 안이어도 맞음이라 하지 않는다 */
+type Regions = { region: Region | null; regions: Region[] | null; local?: 'city' | 'sido' };
+function parseRegions(quote: string, name: string): Regions {
+  if (/전국\s*(?:기업|사업자|기관|중소기업)|(?<!기술)이전\s*(?:예정|희망)기업/.test(quote)) return { region: null, regions: null, local: 'city' };
+  const places = quote.match(/참여\s*가능\s*지역\s*[:：]\s*([^\n]+)/)?.[1];
+  if (places) {
+    const cities = [...places.matchAll(CITY_RE)];
+    const provinces = new Set(cities.map(m => citySido(m[1]!)));
+    if (provinces.size === 1 && cities.length === places.split(/[,ㆍ·]/).length) {
+      return { region: cities.length ? citySido(cities[0]![1]!) : null, regions: null, local: 'city' };
+    }
+  }
   const prefix = name.match(/^\s*\[([^\]]{2,20})\]/);
   if (prefix) {
     const hit = REGION_ALIASES.find(([a]) => prefix[1].trim() === a);
@@ -148,9 +205,27 @@ function parseRegions(quote: string, name: string): { region: Region | null; reg
       rs.forEach((r) => found.add(r));
     }
   }
+  // 「시흥시민」「여수시 소재」「순천시에 사업장」 — 시·군 이름도 그 시도(12/27 #18e6)
+  const outsider = NATIONWIDE.test(quote) || OUTSIDER.test(quote);
+  const bySido = found.size > 0;
+  let local: Regions['local'];
+  if (!outsider) for (const m of quote.matchAll(new RegExp(`${CITY_RE.source}(?:민|\\s*(?:내\\s*|에\\s*)?(?:거주|소재|사업장|본사|주소))`, 'g'))) {
+    if (/^[^,.;:()\n]{0,14}출신/.test(quote.slice(m.index + m[0].length))) continue;
+    if (/우대[^.\n]{0,20}$/.test(quote.slice(0, m.index))) continue;
+    found.add(citySido(m[1]!));
+    if (!bySido) local = 'city';
+  }
+  // 「관내 소재 중소기업」「도내 소상공인」 — 어디 안인지는 제목에서(12/27 #18e6)
+  // 12/27 #18e6 — [전남광주] 꼬리표만 있고 자격 글에 지역이 없어 다른 지역 사업자에게도 맞음이 떴다
+  if (found.size === 0 && !outsider && prefix?.[1]?.trim() === '전남광주') return jeonnamGwangju(quote, name);
+  if (found.size === 0 && !outsider && LOCAL_WORD.test(quote)) {
+    const at = placeInName(name);
+    if (at) { found.add(at.r); local = at.city ? 'city' : 'sido'; }
+  }
+  const tail = local ? { local } : {};
   if (found.size === 0) return { region: null, regions: null };
-  if (found.size === 1) return { region: [...found][0]!, regions: null };
-  return { region: null, regions: REGIONS.filter((r) => found.has(r)) };
+  if (found.size === 1) return { region: [...found][0]!, regions: null, ...tail };
+  return { region: null, regions: REGIONS.filter((r) => found.has(r)), ...tail };
 }
 
 /** 자격 인용(quote)과 공고명(name)에서 조건을 읽는다. 나이는 인용에서만 읽는다. */
@@ -172,10 +247,10 @@ export function parseConstraints(quote: string, name: string, year: number = new
     if (PRE_FOUNDER_RE.test(text)) business = ['예비창업', '사업자'];
     else if (BUSINESS_RE.test(text)) business = ['사업자'];
   }
-  const { region, regions } = parseRegions(quote, name);
-  // 태어난 해가 적혔는데 나이로 못 읽은 것(홀로 쓴 「2014년생까지」)은 맞음이라 하지 않는다(12/27 RE:SSO)
+  const { region, regions, local } = parseRegions(quote, name);
   const born = (minAge === null && maxAge === null && b === 'unsure') || (b !== null && b !== 'unsure' && b.gap) || cut;
-  return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open, ...(born ? { unsure: true } : {}) };
+  const narrow = local === 'city' || (!!local && minAge === null && maxAge === null && !studentOnly && business === null && !open);
+  return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open, ...(born || narrow ? { unsure: true } : {}) };
 }
 
 export function tagsFor(quote: string, name: string, c: Constraints): EligibilityTag[] {

@@ -3270,11 +3270,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -3475,11 +3476,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "충북",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -5058,8 +5060,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -5220,9 +5227,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -6548,6 +6556,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -8794,9 +8806,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -16357,11 +16370,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -17605,6 +17619,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -19480,7 +19498,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "강원",
     "business": null,
     "open": false,
     "unsure": true
@@ -20993,6 +21011,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -21469,9 +21491,10 @@
     "minAge": 12,
     "maxAge": 19,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -22634,6 +22657,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -30758,6 +30785,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -31982,7 +32013,7 @@
     "minAge": 14,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "충북",
     "business": null,
     "open": false,
     "unsure": true
@@ -32287,9 +32318,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경북",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -34210,9 +34242,10 @@
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -36474,7 +36507,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
     "open": false,
     "unsure": true
@@ -36501,9 +36534,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전북",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -36842,9 +36876,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "제주",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -41934,9 +41969,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -41966,9 +42002,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -41996,9 +42033,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -42020,9 +42058,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -42044,9 +42083,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -42070,9 +42110,10 @@
     "minAge": null,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -46380,9 +46421,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -46404,9 +46446,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -46428,9 +46471,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -46454,9 +46498,10 @@
     "minAge": null,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -46488,6 +46533,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -49108,9 +49157,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -53394,9 +53444,10 @@
     "minAge": null,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -53421,11 +53472,12 @@
     "minAge": 18,
     "maxAge": 40,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -53455,9 +53507,10 @@
     "minAge": null,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -54543,9 +54596,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -55870,6 +55924,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -55897,7 +55955,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -55923,9 +55981,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -55947,9 +56006,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -55979,11 +56039,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -56005,9 +56066,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -56029,9 +56091,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -56061,9 +56124,10 @@
     "minAge": null,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -56093,11 +56157,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -56127,11 +56192,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -56164,9 +56230,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -60371,9 +60438,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -60401,9 +60469,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -60427,11 +60496,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -60453,9 +60523,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -60479,9 +60550,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -63248,9 +63320,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -63274,9 +63347,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -63304,9 +63378,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -64542,8 +64617,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -64568,6 +64648,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -64594,8 +64678,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67151,8 +67240,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67174,9 +67268,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67198,9 +67293,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -67222,9 +67318,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -72721,6 +72818,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -74064,9 +74165,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -74090,9 +74192,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -74114,9 +74217,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -74138,9 +74242,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -77546,9 +77651,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -77570,9 +77676,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -79493,8 +79600,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -79523,8 +79635,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -79549,6 +79666,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -79574,9 +79695,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -87124,9 +87246,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -100399,7 +100522,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -105202,11 +105325,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "인천",
+    "region": null,
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -105334,11 +105458,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -105362,11 +105487,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "광주",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -107613,7 +107739,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],
@@ -118018,7 +118144,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
     "open": false,
     "unsure": true
@@ -120317,11 +120443,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -120346,11 +120473,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -121978,11 +122106,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -122953,7 +123082,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경기",
     "business": null,
     "open": false,
     "unsure": true
@@ -123005,11 +123134,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -126414,7 +126544,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -130028,7 +130158,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "강원",
     "business": null,
     "open": false,
     "unsure": true
@@ -131065,9 +131195,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -146900,11 +147031,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "강원",
+    "region": null,
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -158495,7 +158627,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "광주",
     "business": [
      "사업자"
     ],
@@ -158523,7 +158655,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -158543,7 +158675,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126473",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "마을기업, 협동조합 및 고용 10인미만의 사회연대 경제 관련 비영리 법인ㆍ단체",
+   "eligibilityQuote": "마을기업, 협동조합 및 고용 10인미만의 사회연대 경제 관련 비영리 법인ㆍ단체 · 참여가능 지역 : 담양군, 화순군, 무안군",
    "tags": [
     "청년",
     "창업자"
@@ -158552,11 +158684,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -158679,7 +158812,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -158707,7 +158840,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -158735,7 +158868,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
@@ -158761,9 +158894,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -158787,7 +158921,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "광주",
     "business": [
      "사업자"
     ],
@@ -158848,9 +158982,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "광주",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -158873,8 +159008,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -158898,7 +159038,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "광주",
     "business": [
      "사업자"
     ],
@@ -158927,6 +159067,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -158980,9 +159124,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -159006,11 +159151,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -159038,9 +159184,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -159062,9 +159209,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -159116,9 +159264,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -159148,11 +159297,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -159174,9 +159324,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -159200,11 +159351,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -162037,7 +162189,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121195",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "5인 이상 우선지원대상기업, 충북소재 중견기업",
+   "eligibilityQuote": "5인 이상 우선지원대상기업, 충북소재 중견기업 · 참여가능 지역 : 충북 청주시, 증평군, 진천군, 옥천군, 영동군, 보은군, 괴산군",
    "tags": [
     "청년",
     "창업자"
@@ -162050,7 +162202,8 @@
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -167989,7 +168142,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "강원",
     "business": [
      "사업자"
     ],
@@ -168093,7 +168246,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],
@@ -168165,7 +168318,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],
@@ -168191,9 +168344,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -168301,7 +168455,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],
@@ -169778,7 +169932,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경북",
     "business": null,
     "open": false,
     "unsure": true
@@ -169892,11 +170046,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "강원",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -170511,9 +170666,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -170537,7 +170693,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "전북",
     "business": [
      "사업자"
     ],
@@ -170951,9 +171107,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -170977,11 +171134,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -171005,11 +171163,12 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "경남",
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -172043,7 +172202,7 @@
     "minAge": 13,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "충북",
     "business": null,
     "open": false
    },
@@ -172110,9 +172269,10 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "충북",
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [
     {
@@ -172205,7 +172365,7 @@
     "minAge": 19,
     "maxAge": 39,
     "studentOnly": false,
-    "region": null,
+    "region": "충북",
     "business": null,
     "open": false
    },
@@ -172266,7 +172426,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "충북",
     "business": null,
     "open": false,
     "unsure": true
