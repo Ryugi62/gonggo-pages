@@ -58,7 +58,7 @@ export const sameRow = (row: string, name: string): boolean => {
 };
 /** 목록에서 우리 글 줄 하나(같은 이름이 여럿이면 우리 글 번호를 가려야 하므로 상태가 갈리면 null)에 적힌 끝남 표시 */
 export function rowShut(rows: string[], name: string): string | null {
-  const shut = (r: string) => /(?:접수|모집|신청|공고)\s?(?:마감|완료|종료)(?!\s?(?:시|일))|(?:^|[\s[(<【])(?:마감|완료|종료)(?=$|[\s\])>】])(?!\s?임박)/.test(r);
+  const shut = (r: string) => /마감\s?(?:되었습니다|되었음|됐습니다)|(?:접수|모집|신청|공고)\s?(?:마감|완료|종료)(?!\s?(?:시|일))|(?:^|[\s[(<【])(?:마감|완료|종료)(?=$|[\s\])>】])(?!\s?임박)/.test(r);
   const own = rows.map((r) => r.replace(/\s+/g, ' ').trim()).filter((r) => sameRow(r, name));
   const notice = own.find((r) => /(?:종료|마감)\s?공고/.test(r)); // 원래 글은 두고 종료 공고를 따로 올리는 시군(속초, 공주, 산청, 세종)
   return notice ? `주최 종료 공고: ${notice.slice(0, 150)}` : own.length && own.every(shut) ? `주최 목록: ${own[0]!.slice(0, 150)}` : null;
@@ -147,11 +147,26 @@ export const softPast = (html: string, today: string): string | null => {
   const w = softEnd(html, today);
   return w && w.end < today && w.end >= `${Number(today.slice(0, 4)) - 1}${today.slice(4)}` ? w.quote : null;
 };
+/** 신청은 소진시까지여도 지원이 끝나는 날을 못 박은 글(지원 완료 시점 2026년 10월 31일까지, 지원기간 협약일로부터 2026.10.30.까지). 그 날이 지났으면 신청해도 받을 것이 없다.
+ * 끝날이 여럿이면 가장 늦은 것으로 보고, 시작일(뒤에 ~가 오는 날)과 해가 없는 날은 읽지 않는다 */
+export function supportPast(html: string, today: string): string | null {
+  const t = pageText(html).split(/이전\s?글|다음\s?글/)[0]!, floor = new Date(Date.parse(today) - 180 * 864e5).toISOString().slice(0, 10); // 반년 넘게 지난 끝날은 해를 잘못 적은 글일 수 있어 사람이 본다(4월에 올린 홈쇼핑 공고의 ‘25. 12. 31까지)
+  let last: { end: string; quote: string } | null = null;
+  const re = /(?:지원|사업|협약|수행|과제)\s?(?:완료\s?(?:시점|기한|일)|종료일|기간)[\s:：)\]※|]*(?:(?:협약|선정|계약|과제\s?수행)[가-힣\s]{0,8}(?:로?부터|이후|후|일|시점)?\s*)?[~∼～〜]?\s*(?:[‘’']?(\d{4}|\d{2})\s*[.년]\s*)(\d{1,2})\s*[.월]\s*(\d{1,2})\s*[.일]?\s*(?:\([가-힣]\))?\s*(?:까지|이내)/g;
+  for (const m of t.matchAll(re)) {
+    const end = `${m[1]!.length === 2 ? `20${m[1]}` : m[1]}-${m[2]!.padStart(2, '0')}-${m[3]!.padStart(2, '0')}`;
+    if (!last || end > last.end) last = { end, quote: m[0].replace(/\s+/g, ' ').trim() };
+  }
+  if (!last || last.end >= today || last.end < floor) return null;
+  // 다른 지원·사업 기간이 아직 남아 있으면(여러 사업을 묶은 글) 둔다
+  const live = [...t.matchAll(/[~∼～〜]\s*(?:[‘’']?(\d{4}|\d{2})\s*[.\-년]\s*)(\d{1,2})\s*[.\-월]\s*(\d{1,2})/g)].some((m) => `${m[1]!.length === 2 ? `20${m[1]}` : m[1]}-${m[2]!.padStart(2, '0')}-${m[3]!.padStart(2, '0')}` >= today);
+  return live ? null : `주최 ${last.quote}`;
+}
 /** 접수 기간이나 상시·소진시까지라는 말이 쪽에 있나. 없으면 그냥 받은 글이 비어 있는 것이라 브라우저로 다시 연다 */
 export const saysWindow = (html: string): boolean => /(?:접수|신청|모집)\s?(?:기\s?간|기한|일정)\s*[:：|)]?\s*[‘'’`]?(?:\d|상시|수시|연중|공고일)|소진\s?시|(?:상시|수시)\s?(?:접수|모집)/.test(pageText(html));
 /** 끝남 표시를 글이 아니라 목록에만 다는 곳(12/27 눌러서 확인). 지식재산보호원(koipa)은 같은 이름으로 다시 올려 어느 줄이 우리 글인지 못 가리므로 뺀다 */
-export const LIST_ONLY = /^(?:www\.)?(?:utp|gwtp|gbia|dglabors|d-fmts|bsms|riia)\.(?:or\.kr|re\.kr)$|^global\.at\.or\.kr$/;
+export const LIST_ONLY = /^(?:www\.)?(?:utp|gwtp|gbia|dglabors|d-fmts|bsms|riia|50plus)\.(?:or\.kr|re\.kr)$|^global\.at\.or\.kr$/;
 const softShut = (html: string, name: string, today: string) => { const q = /상시/.test(name) ? null : softPast(html, today); return q && `주최 ${q}`; };
 /** 주최 쪽이 끝났으면 근거 문장, 아니면 null */
 export const hostClosed = (url: string, name: string, html: string, today: string): string | null =>
-  !isDetail(url) ? null : badgeShut(url, html) ?? cellPast(html, name, today) ?? softShut(html, name, today) ?? titleShut(html, name) ?? nearShut(html, name) ?? shutSentence(html);
+  !isDetail(url) ? null : badgeShut(url, html) ?? cellPast(html, name, today) ?? softShut(html, name, today) ?? supportPast(html, today) ?? titleShut(html, name) ?? nearShut(html, name) ?? shutSentence(html);

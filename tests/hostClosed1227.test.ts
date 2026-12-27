@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { badgeShut, decodePage, hostClosed, hostTargets, hostUrl, isDetail, liveUrl, nearShut, noticeId, rowShut, saysWindow, shutSentence, softPast, titleShut } from '../scripts/host-closed-lib.ts';
+import { badgeShut, decodePage, hostClosed, hostTargets, hostUrl, isDetail, liveUrl, nearShut, noticeId, rowShut, saysWindow, shutSentence, softPast, titleShut, supportPast } from '../scripts/host-closed-lib.ts';
 import { applyDeadlineFix } from '../src/application/deadlineFix.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
@@ -107,6 +107,18 @@ describe('§98 주최 쪽 상태 읽기', () => {
     const b = new Uint8Array([...new TextEncoder().encode('<meta charset="euc-kr">'), 0xb8, 0xb6, 0xb0, 0xa8]);
     expect(decodePage(b)).toContain('마감');
     expect(decodePage(new TextEncoder().encode('<script charset="euc-kr"></script>사업이 마감'))).toContain('사업이 마감'); // 끼운 스크립트의 글자 이름에 속지 않는다
+  });
+  it('지원이 끝나는 날을 못 박은 글은 그 날이 지나면 끝이다(12/27 세 번째 검수에서 놓침)', () => {
+    const d = '2026-12-27';
+    expect(supportPast('<p>신청기간 2026년 8월 10일(월) ~ 예산 소진시까지 지원 완료 시점 ※ 2026년 10월 31일까지 (기한 내 모든 지원)</p>', d)).toContain('10월 31일까지');
+    expect(supportPast('<p>(지원기간) 협약일로부터 2026.10.30. 까지 (접수기간) 2026. 7. 2.(목) ~ 사업비 소진 시까지</p>', d)).toContain('2026.10.30');
+    for (const s of ['사업기간 2026. 3. 1. ~ 소진시까지', '사업기간 선정일로부터 2026년 12월 31일까지', '지원기간 협약일로부터 2026.10.30.까지 / 2차 지원기간 협약일 ~ 2027.2.28.', '지원기간 선정 후 3개월 이내', '사업기간 2024. 10. 30.까지', '사업기간 : 선정일 ~ ‘25. 12. 31까지'])
+      expect([s, supportPast(`<p>${s}</p>`, d)]).toEqual([s, null]);
+  });
+  it('목록 줄에 마감되었습니다라고 적는 곳(서울시50플러스)', () => {
+    const n = '[서울] 2026년 중장년 경력 인재 지원(채용형) 참여기업 모집 공고', r = "경력인재지원 중장년 경력 인재 지원(채용형) 참여기업 모집 모집기간 : 2026-02-03~2026-12-31";
+    expect(rowShut([`${r} 마감되었습니다`], n)).toContain('마감되었습니다');
+    expect(rowShut([`${r} 마감되었습니다`, `${r} 접수중`], n)).toBeNull();
   });
   it('매일 회차가 주최 쪽을 다시 보고 주소를 저장한다', () => {
     if (!existsSync('.github/workflows/daily.yml')) return;
