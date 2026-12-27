@@ -48,6 +48,13 @@ describe('AC-60-5 daily.yml', () => {
     expect(road).not.toMatch(/curl[^\n]* (-k|--insecure)/);
     expect(road.trimEnd().endsWith('exit 0')).toBe(true);
   });
+  it('서울 서버로 돌아가는 곳은 이름만, 겹치지 않고, 저마다 127.0.0.x 하나씩(§98)', () => {
+    const rows = readFileSync('collector/road-hosts.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
+    for (const r of rows) expect(r, r).toMatch(/^[a-z0-9.-]+\.kr( 80)?$/);
+    expect(new Set(rows.map((r) => r.split(' ')[0])).size).toBe(rows.length);
+    expect(rows.length).toBeLessThan(250);
+    expect(rows).toEqual(expect.arrayContaining(['www.gov.kr', 'apis.data.go.kr', 'www.mss.go.kr', 'www.jinju.go.kr', 'announce.incheon.go.kr 80']));
+  });
   it('같은 날 다시 돌아도 앞 회차의 새 공고를 이어 센다(12/25: 79개가 0개로)', () => {
     expect(wf).toContain('node scripts/keep-new-slugs.ts && KEEP_PREV=1');
   });
