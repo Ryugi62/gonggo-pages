@@ -66,7 +66,8 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
     } finally { await ctx.close(); }
   });
 
-  for (const [q, n] of [['zzqqxx없는말', 0], ['디자인', 30]] as const) for (const width of [390, 1280]) it(`검색어 결과 ${n}줄로 돌아오면 회색 틀로 열고 밀림 0.1 아래 (폭 ${width})`, async () => {
+  // 줄 수가 날마다 바뀌어도 늘 30줄이 넘는 말로 잰다(디자인은 12/27에 한 건이 닫혀 29줄)
+  for (const [q, n] of [['zzqqxx없는말', 0], ['지원사업', 30]] as const) for (const width of [390, 1280]) it(`검색어 결과 ${n}줄로 돌아오면 회색 틀로 열고 밀림 0.1 아래 (폭 ${width})`, async () => {
     hold();
     const { ctx, pg } = await page(width, JSON.stringify({ text: q, chip: 'all', sort: 'soon', due: 'all', shown: 30, y: 0 }));
     try {
