@@ -10,48 +10,7 @@ import { eligSide, noAnswerQuote } from '../domain/extract.ts';
 import { assertPublicSafe } from './exportPublicListings.ts';
 import { isTakenDown, type TakedownEntry } from '../domain/takedown.ts';
 
-// §85-9 신청 없는 정책과 접수 미확인 행사
-const policyOnly = new Set([
-  "20260408005400212642",
-  "20260922005400113549",
-  "20260922005400113550",
-  "20260922005400113551",
-  "20260922005400113554",
-  "20260922005400113555",
-  "20260923005400113559",
-  "20260923005400113574",
-  "20260923005400113589",
-  "20261001005400213786",
-  "20261001005400213787",
-  "20261001005400213788",
-  "20261001005400213790",
-  "20261001005400213793",
-  "20261002005400213813",
-  "20261002005400213816",
-  "20261002005400213817",
-  "20261002005400213818",
-  "20261002005400213820",
-  "20261004005400113865",
-  "20261004005400113866",
-  "20261004005400113869",
-  "20261004005400113870",
-  "20261004005400113871",
-  "20261004005400113897",
-  "20261004005400213841",
-  "20261004005400213847",
-  "20261004005400213853",
-  "20261004005400213855",
-  "20261004005400213856",
-  "20261004005400213894",
-  "20261004005400213902",
-  "20261006005400113907",
-  "20261007005400213917",
-  "20261007005400213926",
-]);
-const withoutApplication = (url: string) => {
-  const id = /^https?:[/][/]www[.]youthcenter[.]go[.]kr[/].*[/]ythPlcyDetail[/]([0-9]+)(?:[/?#]|$)/.exec(url)?.[1];
-  return !!id && policyOnly.has(id);
-};
+import { withoutApplication } from '../domain/youthPolicy.ts';
 const urlKey = (u: string) => u.replace(/#.*$/, '').replace(/\/$/, '');
 const order = (a: PublicListing, b: PublicListing) =>
   (a.deadline ?? '9999').localeCompare(b.deadline ?? '9999') || a.name.localeCompare(b.name, 'ko');
@@ -128,7 +87,7 @@ export function mergeListings(prev: PublicListing[], fresh: PublicListing[], tak
   const uniq = alignStaleCopies(out, stale, opts.verified).filter((l) => (seen.has(l.slug) ? false : (seen.add(l.slug), true)));
   const titled = uniq.flatMap((l) => { const t = scrubTitle(l.name); // 옛 목록: 중복 표시 공고는 URL·앱 번들 slug 보존(9617fee)을 위해 메모만 걷고 남긴다. 요청에 의한 비공개만 뺀다.
     return t.reason === 'hidden' ? [] : [t.name === l.name ? l : { ...l, name: t.name }]; });
-  const merged = titled.map(scrubListing).map(reconcileDeadlineTime).sort(order);
+  const merged = titled.map(l => l.url.endsWith('/20261004005400113891') ? { ...l, rolling: false, deadline: '2027-12-10', deadlineTime: '23:59' } : l).map(scrubListing).map(reconcileDeadlineTime).sort(order);
   assertPublicSafe(merged);
   return merged;
 }

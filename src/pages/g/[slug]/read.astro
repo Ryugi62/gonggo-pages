@@ -30,6 +30,8 @@ interface Props { l: PublicListing }
 const { l } = Astro.props;
 const card = readCardOf(l.category)!;
 const title = readCardTitle(card.kind);
+import { policyNotice } from '../../../domain/youthPolicy.ts';
+const notice = policyNotice(l);
 const closed = isClosed(l, today, nowHM);
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
 const related = closed ? index.related(l, 3, anchor) : [];
@@ -45,7 +47,7 @@ const cta = closed
 ---
 <Layout title={`${title} — ${l.name}`} description={`${l.name}를 읽을 때 볼 4칸 — 니즈·평가 전략·맞춤 아이디어·완성도.`} path={`/g/${l.slug}/read/`} noindex bottomCta={cta}>
   <nav class="crumb back" aria-label="위치"><a href={`/g/${l.slug}/`} data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:4px"><path d="M15 5l-7 7 7 7"/></svg>공고 상세로 돌아가기</a></nav>
-  {closed && <span class="bd lg closed" style="margin-top:8px">마감됐어요</span>}
+  {closed && <span class="bd lg closed" style="margin-top:8px">{notice ?? '마감됐어요'}</span>}
   <h1>{title}</h1>
   <p class="sub rd-sub" style="margin-top:8px"><a href={`/g/${l.slug}/`}><Keep text={displayTitle(l.name)} flat /></a><span class="ql"><Keep text={`${deadlineText}${l.deadline ? ' 마감' : ''}`} flat /></span>{l.prize && <span class="ql"><Keep text={l.prize} flat /></span>}</p>
 

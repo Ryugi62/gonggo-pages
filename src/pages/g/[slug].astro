@@ -29,6 +29,8 @@ export function getStaticPaths() {
 interface Props { l: PublicListing }
 const { l } = Astro.props;
 const abroad = abroadNotes(l); // 「교환학생·해외취업에 좋아요」 근거(판단은 core)
+import { policyNotice } from '../../domain/youthPolicy.ts';
+const notice = policyNotice(l);
 const closed = isClosed(l, today, nowHM); // 마감된 공고 — 첫 화면이 「마감됐어요 + 지금 열린 비슷한 공고」(SPEC §31, 마감 상세 63%가 막다른 길이던 문제)
 const googleIndexable = isGoogleIndexableListing(l, today, nowHM, prepSlugs, bodyUrls); // SPEC §53·§59 마감·빈약 상세는 googlebot noindex(네이버 유지)
 const anchor = new Date(Date.parse(`${today}T12:00:00Z`) + 14 * 86_400_000).toISOString().slice(0, 10);
@@ -146,7 +148,7 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
   {organizer && <p class="d-org"><Keep text={organizer} /></p>}
   {l.aiUse === 'FORBIDDEN' && <p class={`ai-badge ${banToneOf(kit?.aiBanQuote)}`}>{aiBanLabel(kit?.aiBanQuote)}</p>}
   {l.aiUse === 'ALLOWED' && <p class="ai-badge ok">원문에 AI 활용 가능 문장이 있어요</p>}
-  <DetailFit line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} tracks={trackData(l, today, true)} cal={l.deadline ? JSON.stringify({ days: calendarDays(l, today), tracks: l.tracks }) : undefined} rest={trackRest(l, today, nowHM)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
+  <DetailFit notice={notice} line={fit0.line} rows={infoShown} tagLinks={tagLinks} whoHref={whoHref} sourceUrl={l.url} slug={l.slug} closed={closed} deadline={l.deadline} deadlineTime={deadlineTimeOf(l.deadlineTime)} tracks={trackData(l, today, true)} cal={l.deadline ? JSON.stringify({ days: calendarDays(l, today), tracks: l.tracks }) : undefined} rest={trackRest(l, today, nowHM)} data={JSON.stringify(coreL).replace(/</g, '\\u003c')} />
   {body.lead.length > 0 && (   /* 12/22 채점 r1~r3 — 앱 초안 홍보보다 먼저: 검색으로 온 사람의 첫 물음 */
   <section aria-labelledby="body-h" class="body-lines">
     <h2 id="body-h">어떤 공고인가요?</h2>
@@ -194,8 +196,8 @@ const organizer = slots.org && !shownName.includes(slots.org) ? slots.org : null
     <dl class="sum-facts"><dt>참가 대상</dt><dd><Keep text={pf.audience} /></dd><dt>만들 결과물</dt><dd><Keep text={pf.work} /></dd><dt>제출 전 확인</dt><dd><Keep text={pf.check} /></dd></dl>
   </section>
   )}
-  <section class="rows" style="margin-top:0" data-closed-show hidden={!closed} aria-label="끝난 원문">   {/* 5차 검수: 앱 문 줄과 같은 묶음처럼 붙임 */}
-    <a class="row" href={l.url} target="_blank" rel="noopener"><span class="rt"><b>끝난 원문 공고 보기</b><span>주최 사이트로 이동해요</span></span><Chevron /></a>
+  <section class="rows" style="margin-top:0" data-closed-show hidden={!closed} aria-label={notice ? '사업 원문' : '끝난 원문'}>   {/* 5차 검수: 앱 문 줄과 같은 묶음처럼 붙임 */}
+    <a class="row" href={l.url} target="_blank" rel="noopener"><span class="rt"><b>{notice ? '사업 원문 보기' : '끝난 원문 공고 보기'}</b><span>{notice ? '주관 기관의 최신 모집 공고를 확인해 주세요.' : '주최 사이트로 이동해요'}</span></span><Chevron /></a>
   </section>
   {elig && closed && (   /* 6차 검수 r1: 마감 상세는 행동 줄 뒤에 인용 */
   <section>

@@ -5,7 +5,7 @@ import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
 import { badgeClassOfDday } from '../domain/freshness.ts';
 import { keepDate, ROOM } from '../domain/format.ts';
 import Keep from './Keep.astro';
-interface Props { line: string; rows: { label: string; value: string; quote?: true }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; cal?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
+interface Props { notice?: string | null; line: string; rows: { label: string; value: string; quote?: true }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; cal?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
 const { line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tracks, cal, rest = [], tagLinks = [], whoHref } = Astro.props;
 const dateAt = (s: string) => s.search(/\d+월[ \u00a0]\d+일/);
 const whenName = (s: string) => s.slice(0, dateAt(s));   // 「1단계 신청 2027년 」
@@ -13,7 +13,7 @@ const whenDate = (s: string) => keepDate(s.slice(dateAt(s)).replace(/ \d\d:\d\d$
 const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: 자격 값이 태그 목록 그대로면 값 안에서 링크로(아래 칩 없음 → 「누구나」 한 번)
 ---
 <section class="fit" aria-label="내 조건 확인" id="fit">
-  {closed && <p class="fit-badge no">마감됐어요</p>}
+  {closed && <p class="fit-badge no">{Astro.props.notice ?? '마감됐어요'}</p>}
   <ul class="info-rows" aria-label="대회 정보">
     {rows.map((r) => {
       const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
