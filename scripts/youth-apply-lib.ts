@@ -2,9 +2,9 @@
 // 신청기간 칸의 「상시」는 등록한 사람이 대충 고른 값이라 근거가 아니다(건립사업, 통계 작성도 상시로 올라온다).
 import { eventPast, windowPast, youthClosedQuote, youthTermPast } from './rolling-closed-lib.ts';
 
-export type YouthPolicy = { DOCID?: string; PLCY_NM?: string; APLY_PRD_SE_CD?: string; PLCY_EXPLN_CN?: string; PLCY_SPRT_CN?: string; PLCY_APLY_MTHD_CN?: string; SRNG_MTHD_CN?: string; SBMSN_DCMNT_CN?: string; BIZ_PRD_BGNG_YMD?: string; BIZ_PRD_END_YMD?: string; APLY_PRD_END_YMD?: string; SPRT_TRGT_AGE_LMT_YN?: string; SPRT_TRGT_MIN_AGE?: string; SPRT_TRGT_MAX_AGE?: string; STDG_NM?: string; MRG_STTS_NM?: string; EMPM_STTS_NM?: string; QLFC_ACBG_NM?: string; SPRVSN_INST_CD_NM?: string; LAST_MDFCN_DT?: string; ADD_APLY_QLFC_CND_CN?: string; APLY_URL_ADDR?: string; REF_URL_ADDR1?: string; REF_URL_ADDR2?: string };
-/** open = 신청 근거 있음 · org = 대학이나 기관이 내는 사업 · none = 신청할 것이 없는 사업 · ended = 끝남 · unknown = 근거를 못 찾음. open만 싣는다 */
-export type ApplyKind = 'open' | 'org' | 'none' | 'ended' | 'unknown';
+export type YouthPolicy = { DOCID?: string; PLCY_NM?: string; APLY_PRD_SE_CD?: string; PLCY_EXPLN_CN?: string; PLCY_SPRT_CN?: string; PLCY_APLY_MTHD_CN?: string; SRNG_MTHD_CN?: string; SBMSN_DCMNT_CN?: string; BIZ_PRD_BGNG_YMD?: string; BIZ_PRD_END_YMD?: string; APLY_PRD_BGNG_YMD?: string; APLY_PRD_END_YMD?: string; SPRT_TRGT_AGE_LMT_YN?: string; SPRT_TRGT_MIN_AGE?: string; SPRT_TRGT_MAX_AGE?: string; STDG_NM?: string; MRG_STTS_NM?: string; EMPM_STTS_NM?: string; QLFC_ACBG_NM?: string; SPRVSN_INST_CD_NM?: string; LAST_MDFCN_DT?: string; ADD_APLY_QLFC_CND_CN?: string; APLY_URL_ADDR?: string; REF_URL_ADDR1?: string; REF_URL_ADDR2?: string };
+/** open = 신청 근거 있음 · org = 대학이나 기관이 내는 사업 · none = 신청할 것이 없는 사업 · ended = 끝남 · later = 아직 안 열림 · unknown = 근거를 못 찾음. open만 싣는다 */
+export type ApplyKind = 'open' | 'org' | 'none' | 'ended' | 'later' | 'unknown';
 export type ApplyVerdict = { kind: ApplyKind; quote: string };
 
 const flat = (s: string | undefined) => (s ?? '').replace(/&[a-z]+;|&#\d+;/gi, ' ').replace(/\s+/g, ' ').trim();

@@ -17,18 +17,29 @@ type Live = { quote: string | null; region: Region | null; regions: Region[] | n
 function live(p: YouthPolicy): Live {
   const places = (p.STDG_NM ?? '').split(',').map((s) => s.trim()).filter(Boolean), got = new Set(places.map(sidoOf).filter((r): r is Region => !!r)), all = REGIONS.filter((r) => got.has(r));
   if (!all.length || all.length >= NATION) return { quote: null, region: null, regions: null, city: null };
+  if (/거주지\s?(?:무관|제한\s?없)/.test(`${p.PLCY_EXPLN_CN ?? ''} ${p.PLCY_SPRT_CN ?? ''} ${p.ADD_APLY_QLFC_CND_CN ?? ''}`)) return { quote: null, region: null, regions: null, city: null };
   if (all.length > 1) return { quote: `${all.join('·')} 거주`, region: null, regions: all, city: null };
-  const parts = places.length === 1 ? places[0]!.split(/\s+/) : [], town = parts[1] && parts[1] !== parts[0] && all[0] !== '세종' ? parts[1] : null;
+  // 한 시의 구를 모두 고른 것은 그 시다(전주시 완산구, 전주시 덕진구)
+  const cities = new Set(places.map((s) => s.split(/\s+/).slice(0, 2).join(' '))), one = places.length === 1 ? places[0]! : cities.size === 1 && /시$/.test([...cities][0]!) ? [...cities][0]! : null;
+  const parts = one ? one.split(/\s+/) : [], town = parts[1] && parts[1] !== parts[0] && all[0] !== '세종' ? parts[1] : null;
   // 도의 부서가 도 이름만으로 올렸는데 시군 하나만 골라 둔 것은 도 전체 사업이다(경북 청년신혼부부 월세가 울진군으로만 올라와 있다)
-  const org = p.SPRVSN_INST_CD_NM ?? '', stem = town?.slice(0, -1) ?? '', whole = !!town && /^(?:\S+도|제주도청)\s+\S+(?:국|실|본부|관|과)(?:\s|$)/.test(org) && !`${org} ${p.PLCY_NM}`.replace(/^\S+/, '').includes(stem);
+  const org = p.SPRVSN_INST_CD_NM ?? '', stem = town?.slice(0, -1) ?? '', whole = !!town && /^(?:\S+도|제주도청)\s+\S+(?:국|실|본부|관|과)(?:\s|$)/.test(org) && !`${org} ${p.PLCY_NM} ${p.PLCY_EXPLN_CN ?? ''}`.replace(/^\S+/, '').includes(stem);
   if (!town || whole) return { quote: `${all[0]} 거주`, region: all[0]!, regions: null, city: null };
   return { quote: /구$/.test(town) || /^(?:광주시|고성군)$/.test(town) ? `${all[0]} ${town} 거주` : `${town} 거주`, region: all[0]!, regions: null, city: town };
 }
 
 const RANGE = /(?:만\s*)?(\d{2})\s*세?\s*(?:이상)?\s*[~∼～–-]\s*(?:만\s*)?(\d{2})\s*세/g;
+/** 청년이 아니어도 되는 정책 — 글의 나이는 청년이 더 받는 조건이거나 부부 가운데 한 사람 것이다 */
+const WIDER = /청년\*?\s?외|일반층|일반인\s?:|중\s?(?:1명|한\s?명|1인)\s?이\s*(?:만\s|만?\d|청년)/;
+/** 「19세 이상 30세 미만」은 29세까지다 */
+const UNDER = /(\d{2})\s*세?\s*(?:이상\s*[~∼～–-]?|[~∼～–-])\s*(?:만\s*)?(\d{2})\s*세\s*미만/;
 /** 상세는 제한 여부가 Y면 제한없음으로 보여 준다. 글의 나이가 칸과 다르면 글을 따르고, 글 안에서도 갈리면 말하지 않는다 */
 function age(p: YouthPolicy): [number | null, number | null] | null {
-  const said = [...new Set([...`${p.PLCY_NM ?? ''} ${p.PLCY_EXPLN_CN ?? ''} ${p.PLCY_SPRT_CN ?? ''} ${p.ADD_APLY_QLFC_CND_CN ?? ''}`.matchAll(RANGE)].filter((m) => Number(m[1]) >= 13 && Number(m[2]) > Number(m[1])).map((m) => `${m[1]}~${m[2]}`))];
+  const body = `${p.PLCY_NM ?? ''} ${p.PLCY_EXPLN_CN ?? ''} ${p.PLCY_SPRT_CN ?? ''} ${p.ADD_APLY_QLFC_CND_CN ?? ''}`;
+  if (WIDER.test(body)) return null;
+  const under = UNDER.exec(body);
+  if (under && Number(under[1]) >= 13) return [Number(under[1]), Number(under[2]) - 1];
+  const said = [...new Set([...body.matchAll(RANGE)].filter((m) => Number(m[1]) >= 13 && Number(m[2]) > Number(m[1])).map((m) => `${m[1]}~${m[2]}`))];
   if (said.length > 1) return null;
   if (said.length === 1) return said[0]!.split('~').map(Number) as [number, number];
   const lo = Number(p.SPRT_TRGT_MIN_AGE), hi = Number(p.SPRT_TRGT_MAX_AGE);

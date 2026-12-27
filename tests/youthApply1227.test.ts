@@ -45,7 +45,7 @@ describe('새 정책이 들어올 때', () => {
   const mk = (n: number, name: string): PublicListing => ({ ...base, slug: `t-${n}`, name, rolling: true, deadline: null, url: `https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/2027010100540099900${n}` });
   const hall = mk(1, '새솔동 청년문화센터 건립사업'), rent = mk(2, '새솔동 청년 이사비 지원'), stats = mk(3, '새솔시 청년 네트워크 지원');
   const P = (l: PublicListing, more: Partial<YouthPolicy> = {}): YouthPolicy => ({ DOCID: /(\d+)$/.exec(l.url)![1], PLCY_NM: l.name, APLY_PRD_SE_CD: '상시', ...more });
-  const reader: YouthReader = { policies: async () => [P(hall), P(rent, { PLCY_APLY_MTHD_CN: '주민센터 방문 신청' }), P(stats, { REF_URL_ADDR1: 'https://city.example/youth?id=1' })], page: async () => '청년 네트워크 소개' };
+  const reader: YouthReader = { policies: async () => [P(hall), P(rent, { PLCY_APLY_MTHD_CN: '주민센터 방문 신청', REF_URL_ADDR1: 'https://city.example/move?id=2' }), P(stats, { REF_URL_ADDR1: 'https://city.example/youth?id=1' })], page: async (u) => (u.includes('move') ? `청년 이사비 지원 안내 ${'글 '.repeat(150)}` : '청년 네트워크 소개') };
   vi.spyOn(console, 'log').mockImplementation(() => {});
 
   it('신청할 것이 없는 새 정책은 열린 목록에서 빠지고, 신청 방법이 있는 것은 실린다', async () => {

@@ -1,8 +1,10 @@
 // SPEC §105 — 매일 회차가 온통청년을 받아, 지금 신청할 수 있는 정책만 싣는다. 글은 모두 12/28 온통청년 목록의 실제 정책이다
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { judgeApply, nearName, readPage, shutTwin, type YouthPolicy } from '../scripts/youth-apply-lib.ts';
+import { judgeApply, nearName, readConfirmed, readPage, shutTwin, type YouthPolicy } from '../scripts/youth-apply-lib.ts';
 import { already, placed, sameYouth, youthFields } from '../scripts/youth-fields.ts';
 import { dropNoApply, stillKnown } from '../scripts/youth-apply.ts';
+import { applyEnds, notYet, readShut, shutOn, stillShut } from '../scripts/youth-shut-lib.ts';
 import { youthTermPast } from '../scripts/rolling-closed-lib.ts';
 import type { PublicListing } from '../src/domain/listing.ts';
 
@@ -143,8 +145,8 @@ describe('AC-105-1 날짜가 있는 정책도 같은 기준으로 거른다', ()
   });
   it('신청할 것이 없는 날짜 있는 정책은 빠지고, 실리는 것은 자격 칸이 채워진다', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
-    const rows = [P({ DOCID: '11', APLY_PRD_SE_CD: '진행중', APLY_PRD_END_YMD: '20261231' }), P({ DOCID: '12', PLCY_NM: '청년정책위원회 운영', APLY_PRD_SE_CD: '진행중', APLY_PRD_END_YMD: '20261231', PLCY_APLY_MTHD_CN: '' })];
-    const got = await dropNoApply([mk('11', '청년 이사비 지원'), mk('12', '청년정책위원회 운영')], [], [], DAY, { policies: async () => rows, page: async () => null });
+    const rows = [P({ DOCID: '11', APLY_PRD_SE_CD: '진행중', APLY_PRD_END_YMD: '20261231', REF_URL_ADDR1: 'https://city.example/move?id=2' }), P({ DOCID: '12', PLCY_NM: '청년정책위원회 운영', APLY_PRD_SE_CD: '진행중', APLY_PRD_END_YMD: '20261231', PLCY_APLY_MTHD_CN: '' })];
+    const got = await dropNoApply([mk('11', '청년 이사비 지원'), mk('12', '청년정책위원회 운영')], [], [], DAY, { policies: async () => rows, page: async () => `청년 이사비 지원 안내 ${'글 '.repeat(150)}` });
     expect(got.map((l) => l.name)).toEqual(['[경남] 청년 이사비 지원']);
     expect(got[0]).toMatchObject({ slug: 'y-11', organizer: '경상남도 진주시 인구청년과', constraints: { region: '경남', minAge: 19 } });
   });
@@ -204,5 +206,63 @@ describe('12/28 실을 372개를 읽고 고친 것', () => {
     const o = { slug: 'old', url: 'https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/31?isNew=N' } as PublicListing;
     const got = await dropNoApply([{ ...o, slug: 'new', url: o.url.replace('?isNew=N', '') }], [o], [], DAY);
     expect(got.map((l) => [l.slug, l.url])).toEqual([[o.slug, o.url]]);
+  });
+});
+
+describe('§105 AC-105-10~13 기관 쪽에서 끝난 것, 아직 안 열린 것', () => {
+  const T = '2026-12-28';
+  it('이름 바로 뒤의 신청기간이 모두 지났으면 끝난 것', () => {
+    expect(shutOn('경기청년 기후특사단 접수기간 2026-06-11 09:00~2026-06-25 18:00 경기도 의 또 다른 사업! 근로자 지원 접수기간 2026-12-24~2027-01-15', '경기청년 기후특사단', T, false)).toContain('2026-06-11');
+    expect(shutOn('청년 면접정장 대여사업 신청기간 : 2026. 1. 27.(화) ~ 2026-11-25 12:00', '진주시 청년 면접정장 대여사업', T, true)).not.toBeNull();
+    expect(shutOn('주거비 신청기간: ’26. 3. 3.(화) ~ 3. 23.(월) 지원기간: 최대 6년', '모두가 주거비', T, false)).not.toBeNull();
+  });
+  it('마감이라는 말은 그 사업 것일 때만 읽는다', () => {
+    expect(shutOn('청년공유주택 모집마감', '청년공유주택', T, false)).not.toBeNull();
+    expect(shutOn('청년공유주택 입주 안내 문의. 다른 특강 모집마감', '청년 창업자금', T, true)).toBeNull();
+    expect(shutOn('일자리종합지원센터 특강 [모집마감]', '천안시 일자리종합지원센터', T, true)).toBeNull();
+    expect(shutOn('청년공유주택 모집마감 임박 신청하기', '청년공유주택', T, false)).toBeNull();
+  });
+  it('아직 받는 칸이 하나라도 있거나 날을 모르면 두고 본다(1차 104, 263)', () => {
+    expect(applyEnds('신청기간 : 2024.12. ~ 2025.12. (사업별 상이) 신청기간 : 2025.1.1.~2025.11.30.')).toEqual([null, '2025-11-30']);
+    expect(shutOn('대출이자 지원 신청기간 : 2024.12. ~ 2025.12. 신청기간 : 2025.1.1.~2025.11.30.', '대출이자 지원', T, false)).toBeNull();
+    expect(shutOn('이자 지원 신청기간 2026. 1. 1. ~ 2026. 12. 31.', '이자 지원', T, false)).toBeNull();
+    expect(shutOn('이자 지원 신청기간 2026. 1. 1. ~ 예산 소진 시까지', '이자 지원', T, false)).toBeNull();
+  });
+  it('닫힌 신청 폼', () => { expect(shutOn('참여할 수 없는 설문입니다', '캠퍼스 참여자', T, false)).toBe('참여할 수 없는 설문'); });
+  it('시작일이 안 왔으면 그날까지 안 싣는다', () => {
+    expect(notYet({ APLY_PRD_BGNG_YMD: '20270201' }, T)).toBe('신청 시작 2027-02-01');
+    expect(notYet({ APLY_PRD_BGNG_YMD: '20270201' }, '2027-02-01')).toBeNull();
+    expect(notYet({ APLY_PRD_BGNG_YMD: '0' }, T)).toBeNull();
+  });
+  it('사람이 뺀 것: 다시 볼 날 전에는 그대로, 뒤에는 끝난 것만 글이 바뀔 때까지', () => {
+    const s = { id: '1', mod: 'a', kind: 'ended' as const, quote: '', source: '', checkedAt: T, again: '2027-01-18' };
+    expect([stillShut(s, 'b', T), stillShut(s, 'a', '2027-01-18'), stillShut(s, 'b', '2027-01-18'), stillShut({ ...s, kind: 'unknown' }, 'a', '2027-01-18'), stillShut(undefined, 'a', T)]).toEqual([true, true, false, false, false]);
+  });
+  it('뺀 표와 확인한 표에 같은 정책이 없고, 뺀 것은 목록에 없다', () => {
+    const shut = readShut(readFileSync('data/youth-shut.jsonl', 'utf8')), sure = readConfirmed(readFileSync('data/youth-apply.jsonl', 'utf8'), T);
+    expect([...shut.keys()].filter((k) => sure.has(k))).toEqual([]);
+    expect([...shut.values()].filter((s) => !s.quote || !s.source || s.again <= s.checkedAt)).toEqual([]);
+  });
+  it('안쪽 쪽을 하나도 못 읽은 새 정책은 안 싣고, 읽었는데 안 끝났으면 싣는다', async () => {
+    const base = { APLY_PRD_SE_CD: '상시', PLCY_APLY_MTHD_CN: '정부24 온라인 신청', PLCY_EXPLN_CN: '이사비 지원', STDG_NM: '경상남도 진주시', SPRVSN_INST_CD_NM: '경상남도 진주시', LAST_MDFCN_DT: '2026-12-01' };
+    const pol = [{ ...base, DOCID: '91', PLCY_NM: '가나다 이사비', APLY_URL_ADDR: 'https://a.kr/' }, { ...base, DOCID: '92', PLCY_NM: '라마바 월세', APLY_URL_ADDR: 'https://b.kr/x?id=2' }, { ...base, DOCID: '93', PLCY_NM: '사아자 응시료', APLY_URL_ADDR: 'https://c.kr/x?id=3' }];
+    const fresh = pol.map((p) => ({ url: `https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/${p.DOCID}`, name: p.PLCY_NM, rolling: true, deadline: null, slug: p.DOCID })) as unknown as PublicListing[];
+    const page = async (u: string) => (u.includes('c.kr') ? `사아자 응시료 신청기간 2026.1.1 ~ 2026.3.1 ${'글'.repeat(300)}` : `라마바 월세 안내 ${'글'.repeat(300)}`);
+    const got = await dropNoApply(fresh, [], [], T, { policies: async () => pol, page });
+    expect(got.map((l) => l.slug)).toEqual(['92']);
+  });
+});
+
+describe('§105 AC-105-14 나이와 사는 곳', () => {
+  const q = (p: YouthPolicy) => youthFields({ PLCY_NM: '보증료 지원', SPRT_TRGT_AGE_LMT_YN: 'Y', ...p }).eligibilityQuote;
+  it('청년 외도 받는 정책은 나이를 말하지 않는다', () => {
+    expect(q({ STDG_NM: '울산광역시 중구,울산광역시 남구', PLCY_SPRT_CN: '무주택 청년(19세~39세)·청년 외(추가)·신혼부부' })).toBe('울산 거주');
+    expect(q({ STDG_NM: '울산광역시 중구,울산광역시 남구', PLCY_SPRT_CN: '청년* 외 임차인 90% * 만19세~만39세' })).toBe('울산 거주');
+    expect(q({ STDG_NM: '울산광역시 중구,울산광역시 남구', PLCY_SPRT_CN: '부부 중 1명이 만 19~39세' })).toBe('울산 거주');
+  });
+  it('30세 미만은 29세까지', () => { expect(q({ PLCY_SPRT_CN: '만19세 ~ 30세 미만 미혼청년' })).toBe('연령 19~29세'); });
+  it('한 시의 구를 모두 고르면 그 시, 거주지 무관이면 조건 없음', () => {
+    expect(q({ STDG_NM: '전북특별자치도 전주시 완산구,전북특별자치도 전주시 덕진구' })).toBe('전주시 거주');
+    expect(q({ STDG_NM: '전남광주통합특별시 곡성군', PLCY_SPRT_CN: '모집 대상 ※거주지 무관' })).toBeNull();
   });
 });
