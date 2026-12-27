@@ -116203,6 +116203,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "guilty-as-charged-genesis-2027-1306412b",
+   "name": "Guilty As Charged || GENESIS 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-02",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/guilty-as-charged-genesis-2027-fore-school-of-management-new-delhi-1892710",
+   "organizer": "FORE School of Management (FSM), New Delhi",
+   "prize": null,
+   "eligibilityQuote": "There is no limit on how many teams can register from one institution; however, one student can only be a part of one team.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "hackathon-ragnatho-c896a474",
    "name": "Hackathon - RAGNATHO",
    "category": "해커톤",
@@ -130244,6 +130269,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "coil-n-contact-instronova-2k27-e43b7824",
+   "name": "COIL-N-CONTACT – INSTRONOVA 2K27",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-16",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/coil-n-contact-instronova-2k27-instronova-2k27-jadavpur-university-kolkata-1881637",
+   "organizer": "Jadavpur University (JU), Kolkata",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "cyber-threat-intelligence-challenge-2027-doomsda-99c40248",
    "name": "Cyber Threat Intelligence Challenge 2027 – Doomsday Edition",
    "category": "공모전",
@@ -139986,6 +140035,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "xploitx-2-0-international-cybersecurity-capture-f89b2f7d",
+   "name": "XPLOITX 2.0 – International Cybersecurity Capture The Flag (CTF) 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-05",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/xploitx-20-international-cybersecurity-capture-the-flag-ctf-2027-xploitx-20-international-ctf-2027-prathyus-1843499",
+   "organizer": "PRATHYUSHA ENGINEERING COLLEGE",
+   "prize": null,
+   "eligibilityQuote": "Open to college and university students. Cybersecurity enthusiasts and aspiring ethical hackers are welcome. Participants with knowledge of computer networks, programming, Linux, and cybersecurity are encouraged to participate.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
