@@ -65,13 +65,15 @@ const part = (head: string, s: string | undefined) => { const got = lines(s); re
 export function youthFields(p: YouthPolicy): YouthFields {
   const at = live(p), a = age(p), raw = clean(p.PLCY_NM).replace(/\s+/g, ' ').trim();
   const job = only(p.EMPM_STTS_NM), school = only(p.QLFC_ACBG_NM), wed = only(p.MRG_STTS_NM);
-  const quote = [a && (a[0] === null ? `연령 ${a[1]}세 이하` : a[1] === null ? `연령 ${a[0]}세 이상` : `연령 ${a[0]}~${a[1]}세`), at.quote, school && `학력 ${school}`, job && `취업 ${job}`, wed].filter(Boolean).join(' · ') || null;
+  // 안 살아도 되는 길이 있으면 사는 곳으로 안 맞음을 내지 않고 원문을 보게 한다
+  const free = !!at.quote && elsewhere(p);
+  const quote = [a && (a[0] === null ? `연령 ${a[1]}세 이하` : a[1] === null ? `연령 ${a[0]}세 이상` : `연령 ${a[0]}~${a[1]}세`), at.quote && (free ? `${at.quote}(아니어도 되는 경우 있음)` : at.quote), school && `학력 ${school}`, job && `취업 ${job}`, wed].filter(Boolean).join(' · ') || null;
   // 이름만으로 어디 정책인지 모르면 기업마당처럼 [경남]을 앞에 단다. 같은 이름의 지역 정책이 열 개 넘게 나란히 선다
   const known = at.region && (raw.includes(at.region) || (at.city && raw.includes(at.city.replace(/[시군구]$/, ''))) || /^\s*\[/.test(raw));
   const name = at.region && !known ? `[${at.region}] ${raw}` : raw;
   const student = !!school && school.split(', ').every((x) => /^(?:대학 재학|석·박사)$/.test(x));
   const founder = !!job && job.split(', ').every((x) => /창업자|자영업/.test(x));
-  const constraints: Constraints = { minAge: a?.[0] ?? null, maxAge: a?.[1] ?? null, studentOnly: student, region: at.region, ...(at.regions ? { regions: at.regions } : {}), business: founder ? ['예비창업', '사업자'] : null, open: false, ...(at.city ? { unsure: true } : {}) };
+  const constraints: Constraints = { minAge: a?.[0] ?? null, maxAge: a?.[1] ?? null, studentOnly: student, region: free ? null : at.region, ...(at.regions && !free ? { regions: at.regions } : {}), business: founder ? ['예비창업', '사업자'] : null, open: false, ...(at.city || free ? { unsure: true } : {}) };
   const org = clean(p.SPRVSN_INST_CD_NM).replace(/\s+/g, ' ').trim(), town = at.city ?? (at.region ? (p.STDG_NM ?? '').split(/\s+/)[0]! : null);
   const organizer = !org ? null : town && /(?:과|팀|관|처|담당관)$/.test(org) && !/[시도군구부처청원]\s|재단|공사|공단|대학교|부$/.test(org) ? `${town} ${org}` : org;
   return { name, organizer, eligibilityQuote: quote, constraints, tags: tagsFor(quote ?? '', raw, constraints).filter((t) => t !== '누구나'), ...(formOnly(p) ? { formOnly: true as const } : {}),
@@ -134,3 +136,7 @@ export function placed(list: readonly YouthPolicy[]): YouthPolicy[] {
     return !to || (at.length === 1 && (at[0] === to || at[0]!.startsWith(`${to} `))) ? p : { ...p, STDG_NM: to };
   });
 }
+
+/** 그곳에 안 살아도 되는 길이 원문에 있는가 — 그곳 학교, 기업, 면접이거나, 부모가 살거나, 이제 옮겨 오는 사람(12/28: 258개를 읽어 12개) */
+const ELSEWHERE = /소재(?:의|한)?\s*(?:대학|학교)[^.○※]{0,20}(?:재학|재\s?\(휴\)|출신|졸업)|소재\s*기업\s*면접|에\s*소재\s*(?:한\s*)?중소기업|부\s*또는\s*모가\s[^.]{0,30}거주|거주\s?\(예정\)|거주\s*또는\s*전입|(?:으로|로)\s*전입\s?오는|전까지\s[^.]{0,12}전입을?\s*완료|방문하는\s*청년/;
+export const elsewhere = (p: YouthPolicy): boolean => ELSEWHERE.test([p.PLCY_EXPLN_CN, p.PLCY_SPRT_CN, p.ADD_APLY_QLFC_CND_CN, p.PTCP_PRP_TRGT_CN, p.ETC_MTTR_CN].map((s) => clean(s).replace(/\s+/g, ' ')).join(' / '));

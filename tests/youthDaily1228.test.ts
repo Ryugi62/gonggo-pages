@@ -266,3 +266,15 @@ describe('§105 AC-105-14 나이와 사는 곳', () => {
     expect(q({ STDG_NM: '전남광주통합특별시 곡성군', PLCY_SPRT_CN: '모집 대상 ※거주지 무관' })).toBeNull();
   });
 });
+
+describe('AC-105-15 그곳에 안 살아도 되는 길이 원문에 있으면 사는 곳으로 안 맞음을 내지 않는다', () => {
+  const f = (more: Partial<YouthPolicy>) => youthFields({ PLCY_NM: '면접정장 대여', SPRT_TRGT_AGE_LMT_YN: 'Y', STDG_NM: '전북특별자치도 전주시', SPRVSN_INST_CD_NM: '전북특별자치도 전주시', ...more } as YouthPolicy);
+  it.each([
+    ['부모가 산다', { ETC_MTTR_CN: '예비부부 중 한 명 이상의 부 또는 모가 전주시에 주민등록을 두고 거주하고 있는 사람' }],
+    ['그곳 학교에 다닌다', { PLCY_SPRT_CN: '본인이 남구 주민이거나 남구 소재 대학교에 재(휴)학 중인 청년' }],
+    ['그곳 기업 면접을 본다', { ADD_APLY_QLFC_CND_CN: '타 지역 거주(거소) 청년의 경우 부산소재 기업 면접 시 가능' }],
+    ['옮겨 온다', { PLCY_SPRT_CN: '(대상) 울진군으로 전입오는 무주택 청년' }],
+    ['살 예정이다', { PLCY_SPRT_CN: '(대상) 군포시 거주(예정) 1인가구 청년' }],
+  ])('%s', (_, more) => { const x = f(more); expect(x.constraints).toMatchObject({ region: null, unsure: true }); expect(x.eligibilityQuote).toContain('전주시 거주(아니어도 되는 경우 있음)'); expect(x.name).toBe('[전북] 면접정장 대여'); });
+  it('사는 사람만 받으면 그대로', () => { const x = f({ PLCY_SPRT_CN: '전주시에 주민등록을 두고 거주하는 청년. 부모 명의 주택 거주자 제외' }); expect(x.constraints.region).toBe('전북'); expect(x.eligibilityQuote).toBe('전주시 거주'); });
+});
