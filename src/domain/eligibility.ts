@@ -62,22 +62,33 @@ function parseAge(text: string): { minAge: number | null; maxAge: number | null 
   return { minAge, maxAge };
 }
 
+const REGION_BLOCS: [string, Region[]][] = [
+  ['수도권', ['서울', '인천', '경기']], ['충청권', ['대전', '세종', '충북', '충남']], ['호남권', ['광주', '전북', '전남']],
+  ['동남권', ['부산', '울산', '경남']], ['부울경', ['부산', '울산', '경남']], ['대경권', ['대구', '경북']],
+];
 const REGION_ALT = REGION_ALIASES.map(([a]) => a).join('|');
 const REGION_BEFORE = new RegExp(`(${REGION_ALT})\\s*(?:[·ㆍ・,/]|및|또는|과|와)?\\s*$`);
 const aliasRegion = (a: string): Region => REGION_ALIASES.find(([x]) => x === a)![1];
 /** 지역 하나면 region, 여러 시도를 묶었으면 regions(12/27 #462c: 841c045는 비워서 다른 지역 사람에게도 맞음이 나왔다) */
 function parseRegions(quote: string, name: string): { region: Region | null; regions: Region[] | null } {
-  const prefix = name.match(/^\s*\[([^\]]{2,10})\]/);
+  const prefix = name.match(/^\s*\[([^\]]{2,20})\]/);
   if (prefix) {
     const hit = REGION_ALIASES.find(([a]) => prefix[1].trim() === a);
     if (hit) return { region: hit[1], regions: null };
+    // 「[대구ㆍ경북ㆍ전북]」「[충남ㆍ충북ㆍ대전ㆍ세종]」 — 꼬리표 낱말이 모두 시도면 그 묶음(12/27 #462c 검수 막힘 1)
+    const parts = prefix[1].split(/\s*[·ㆍ・,/]\s*/);
+    const hits = parts.map((x) => REGION_ALIASES.find(([a]) => x.trim() === a)?.[1]);
+    if (parts.length > 1 && hits.every(Boolean)) return { region: null, regions: REGIONS.filter((r) => hits.includes(r)) };
   }
   // 12/26 — 「○○ 소재 기업은 신청 제외」는 그 지역만 못 내는 것이라 조건이 아니다
   const found = new Set<Region>();
   for (const [alias, region] of REGION_ALIASES) {
-    const re = new RegExp(`${alias}\\s*(?:내\\s*|지역에\\s*)?(?:거주|소재|주소|도민|시민|주민|지역\\s*(?:청년|기업|소상공인|주민))(?!\\s*(?:기업|업체|자)?(?:은|는)?\\s*(?:신청\\s*)?제외)`, 'g');
+    // 12/27 검수 막힘 1: 「전북 지역 중기업」「경남 지역 거주자」「서울/경기 청년」「전남통합특별시 소재」도 같은 자격
+    const re = new RegExp(`${alias}(?:통합특별시)?\\s*(?:내\\s*|지역에\\s*)?(?:거주|소재|주소|도민|시민|주민|청년|지역\\s*(?:청년|기업|소상공인|주민|거주|중기업|중소기업|소기업|소재))(?!\\s*(?:기업|업체|자)?(?:은|는)?\\s*(?:신청\\s*)?제외)`, 'g');
     for (const m of quote.matchAll(re)) {
-      if (/^[^,.;:()\n]{0,14}출신/.test(quote.slice(m.index + m[0].length))) continue;   // 「경남지역에 소재한 고등학교 출신」은 지금 사는 곳이 아니다
+      if (/^[^,.;:()\n]{0,14}출신/.test(quote.slice(m.index + m[0].length))) continue;
+      if (/우대[^.\n]{0,20}$/.test(quote.slice(0, m.index))) continue;   // 「우대 사항 : 대구·경북 지역 거주자」는 자격이 아니다(2027-022eb30b)
+      if (/^청년/.test(m[0].slice(alias.length).trim()) && /^\s*기본\s*조례/.test(quote.slice(m.index + m[0].length))) continue;   // 「서울특별시 청년 기본 조례에 따른 청년」은 나이 뜻   // 「경남지역에 소재한 고등학교 출신」은 지금 사는 곳이 아니다
       found.add(region);
       // 「서울, 인천, 경기, 강원 소재」 — 앞에 줄줄이 붙은 시도도 같은 자격
       let head = quote.slice(0, m.index);
@@ -85,6 +96,13 @@ function parseRegions(quote: string, name: string): { region: Region | null; reg
         found.add(aliasRegion(b[1]!));
         head = head.slice(0, b.index);
       }
+    }
+  }
+  // 「수도권 거주」「충청권 소재」 — 권 이름도 그 시도 묶음. 「비수도권」은 반대 뜻이라 안 읽는다(12/27 검수 막힘 1)
+  for (const [bloc, rs] of REGION_BLOCS) {
+    for (const m of quote.matchAll(new RegExp(`(?<!비)${bloc}\\s*(?:내\\s*|지역\\s*)?(?:거주|소재)`, 'g'))) {
+      if (/우대[^.\n]{0,20}$/.test(quote.slice(0, m.index))) continue;
+      rs.forEach((r) => found.add(r));
     }
   }
   if (found.size === 0) return { region: null, regions: null };
@@ -105,7 +123,9 @@ export function parseConstraints(quote: string, name: string): Constraints {
     else if (BUSINESS_RE.test(text)) business = ['사업자'];
   }
   const { region, regions } = parseRegions(quote, name);
-  return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open };
+  // 「2002년생~2008년생」은 나이로 못 읽으니 맞음이라 하지 않는다(12/27 RE:SSO: 지역만 읽혀 30살 서울 사람에게 맞음)
+  const born = minAge === null && maxAge === null && /\d{4}\s*년\s*생/.test(quote);
+  return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open, ...(born ? { unsure: true } : {}) };
 }
 
 export function tagsFor(quote: string, name: string, c: Constraints): EligibilityTag[] {

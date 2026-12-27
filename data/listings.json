@@ -478,6 +478,10 @@
     "maxAge": 29,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "경기"
+    ],
     "business": null,
     "open": false
    },
@@ -836,6 +840,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대전",
+     "세종"
+    ],
     "business": [
      "사업자"
     ],
@@ -7401,6 +7409,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "부산",
+     "울산",
+     "경남"
+    ],
     "business": null,
     "open": false,
     "unsure": true
@@ -8395,6 +8408,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대전",
+     "세종"
+    ],
     "business": [
      "사업자"
     ],
@@ -8582,6 +8599,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "부산",
+     "울산",
+     "경남"
+    ],
     "business": null,
     "open": false
    },
@@ -43198,6 +43220,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "인천",
+     "경기"
+    ],
     "business": null,
     "open": false,
     "unsure": true
@@ -43609,6 +43636,11 @@
     "maxAge": 29,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "인천",
+     "경기"
+    ],
     "business": null,
     "open": false
    },
@@ -47422,6 +47454,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "부산",
+     "울산",
+     "경남"
+    ],
     "business": [
      "사업자"
     ],
@@ -104210,6 +104247,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "전북",
+     "경북"
+    ],
     "business": [
      "사업자"
     ],
@@ -104372,6 +104414,10 @@
     "maxAge": 29,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "경기"
+    ],
     "business": null,
     "open": false
    },
@@ -110356,6 +110402,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "인천",
+     "경기"
+    ],
     "business": null,
     "open": false,
     "unsure": true
@@ -111768,6 +111819,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "부산",
+     "경남"
+    ],
     "business": null,
     "open": false,
     "unsure": true
@@ -124705,8 +124760,13 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "경기"
+    ],
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -152925,6 +152985,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": [
      "사업자"
     ],
@@ -153606,6 +153670,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전북",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -154423,6 +154492,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": [
      "사업자"
     ],
@@ -156338,6 +156411,12 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "인천",
+     "경기",
+     "강원"
+    ],
     "business": [
      "사업자"
     ],
@@ -158502,6 +158581,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "광주",
+     "전남"
+    ],
     "business": [
      "사업자"
     ],
@@ -159878,6 +159961,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "전북",
+     "제주"
+    ],
     "business": [
      "사업자"
     ],
@@ -161449,6 +161536,12 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대전",
+     "세종",
+     "충북",
+     "충남"
+    ],
     "business": [
      "사업자"
     ],
@@ -168673,6 +168766,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "인천",
+     "경기"
+    ],
     "business": null,
     "open": false,
     "unsure": true
