@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27",
+ "generatedAt": "2026-12-28",
  "listings": [
   {
    "slug": "2026-b311bd85",
@@ -96931,7 +96931,8 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": true
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -97084,7 +97085,9 @@
    "organizer": "잠자리 컴퍼니",
    "prize": null,
    "eligibilityQuote": "20세 이상 블로그를 운영하는 누구나",
-   "tags": [],
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -97136,7 +97139,9 @@
    "organizer": "보령시",
    "prize": null,
    "eligibilityQuote": "제한없음",
-   "tags": [],
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -97353,7 +97358,9 @@
    "organizer": "거창군",
    "prize": null,
    "eligibilityQuote": "공고일 기준 만 19세 이상 대한민국 국민으로, 거창관광 홍보활동에 관심이 있는 자 현장 취재를 바탕으로 글쓰기, 사진 및 동영상 촬영·편집에 능숙한 자 개인 소셜미디어(SNS) 운영이 활발하고, 사진(DSLR, 스마트폰 등) 및 동영상 촬영 장비를 보유하고 활용이 가능한 자 인스타그램 계정을 공개 상태로 운영하며, 공동작업자 게시가 가능한 자 월 1건 이상 콘텐츠 제작 및 성실히 활동이 가능한 자 거창군에서 주관하는 간담회, 교육 등에 참석할 수 있는 자",
-   "tags": [],
+   "tags": [
+    "누구나"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -97513,16 +97520,15 @@
    "organizer": "대학생기후행동",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [
-    "대학생"
-   ],
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": true,
+    "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -98483,7 +98489,9 @@
    "organizer": "Bharat Academix",
    "prize": null,
    "eligibilityQuote": "Open to undergraduate and postgraduate students, graduates, researchers, and working professionals. Participants from all academic backgrounds and disciplines are welcome. Both individual and team participation are permitted. Team size: 1–6 members.",
-   "tags": [],
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -98491,8 +98499,7 @@
     "region": null,
     "business": null,
     "open": false,
-    "unsure": true,
-    "abroad": "인도에 있는 사람만"
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -98593,8 +98600,7 @@
     "region": null,
     "business": null,
     "open": false,
-    "unsure": true,
-    "abroad": "인도에 있는 학교 학생만"
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -101240,6 +101246,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "make-it-happen-7227d01a",
+   "name": "Make it Happen",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-29",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/make-it-happen-gd-goenka-university-gurugram-1896074",
+   "organizer": "GD Goenka University, Gurugram",
+   "prize": null,
+   "eligibilityQuote": "Students passionate about AI, innovation, creativity and personal development. No coding experience required. Beginner-friendly competition. Open to students from different academic backgrounds, subject to eligibility.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "mergex-4e7e2b01",
    "name": "MergeX",
    "category": "공모전",
@@ -102167,6 +102197,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "1-ai-da66dd61",
+   "name": "제 1회 AI 숏폼 페스타",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-30",
+   "deadlineTime": "18:00",
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113051",
+   "organizer": "전남광주통합특별시",
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -124761,6 +124815,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "humaner-case-competition-infusion-2027-975b377f",
+   "name": "HumaneR Case Competition Infusion 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/humaner-case-competition-infusion-2027-infusion-2027-iim-rohtak-1895980",
+   "organizer": "Indian Institute of Management (IIM), Rohtak",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "incursion-1-0-one-reality-infinite-possibilities-7e1e32b9",
    "name": "INCURSION 1.0 - One Reality. Infinite Possibilities.",
    "category": "해커톤",
@@ -133016,6 +133095,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "drone-racing-bffd12b2",
+   "name": "Drone Racing",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/drone-racing-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895818",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Open to drone enthusiasts with piloting experience.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "global-equity-valuation-competition-season-4-a90139ce",
    "name": "Global Equity Valuation Competition (Season 4)",
    "category": "공모전",
@@ -133289,6 +133392,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "lnm-tech-expo-e4d70e50",
+   "name": "LNM Tech Expo",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/lnm-tech-expo-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895781",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "lnmhacks-9-0-ctf-4-o-74f08b1c",
    "name": "LNMHacks 9.0: CTF 4.O",
    "category": "해커톤",
@@ -133366,6 +133493,54 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "maze-solver-8b62c28c",
+   "name": "Maze Solver",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/maze-solver-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895816",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "micro-mouse-7b70d157",
+   "name": "Micro Mouse",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/micro-mouse-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895820",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Open to robotics enthusiasts with knowledge of algorithm development and microcontroller programming.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "mocha-moonshot-creator-bounty-competition-4a4cbb08",
    "name": "Mocha Moonshot Creator Bounty Competition",
    "category": "공모전",
@@ -133391,6 +133566,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "moto-boat-bfc3ed4a",
+   "name": "Moto Boat",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/moto-boat-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895780",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "nirmaan-27-1d7d169b",
    "name": "Nirmaan '27",
    "category": "해커톤",
@@ -133403,6 +133602,33 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
    "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "nitro-racing-4546bcd9",
+   "name": "Nitro Racing",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/nitro-racing-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895822",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Open to students and enthusiasts with knowledge of mechanical design, engine tuning and electronics. Inter-college teams allowed; each participant can join only one team.",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -133542,6 +133768,54 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "rc-plane-27efd3d9",
+   "name": "RC Plane",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/rc-plane-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895817",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "robo-transporter-387fbe14",
+   "name": "Robo Transporter",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/robo-transporter-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895814",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Open to robotics enthusiasts with knowledge of autonomous systems and mechanical design.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "robocup-c18d9432",
    "name": "RoboCup",
    "category": "공모전",
@@ -133553,6 +133827,30 @@
    "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
    "prize": null,
    "eligibilityQuote": "Open to students with robotics and programming experience.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "roborace-c0755eff",
+   "name": "Roborace",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/roborace-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1895777",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -133880,6 +134178,31 @@
    "tags": [
     "누구나"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "argus-lens-astrophotography-b8772999",
+   "name": "Argus' Lens (Astrophotography)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-21",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/argus-lens-astrophotography-spacecon-2027-netaji-subhas-university-of-technology-nsut-delhi-1896068",
+   "organizer": "Netaji Subhas University of Technology (NSUT), Delhi",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
