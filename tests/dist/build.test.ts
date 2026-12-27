@@ -107,7 +107,8 @@ describe('공개 산출물 전체 금지 토큰 0', () => {
     console.log(`금지 토큰 검사 ${mine.length}/${all.length}`);
     expect(mine.length).toBeGreaterThan(0);
     for (const f of mine) {
-      let s = readFileSync(f, 'utf8').replace(/github\.com\/Ryugi62\/gonggo-pages/g, '');
+      // /_astro/ 파일 이름의 해시는 우연히 금지 글자(GU 등)를 품을 수 있어 뺀다(12/27 DetailFit…GU-hS_GR.js)
+      let s = readFileSync(f, 'utf8').replace(/github\.com\/Ryugi62\/gonggo-pages/g, '').replace(/\/_astro\/[^"'\s)]+/g, '');
       if (proFiles.includes(f)) for (const v of Object.values(OPERATOR)) s = s.split(v).join('');
       expect(findForbidden(s), f).toEqual([]);
     }
