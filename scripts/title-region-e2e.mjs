@@ -7,7 +7,7 @@ const out = [];
 for (const [ename, eng] of [['chromium', chromium], ['webkit', webkit]]) {
   const b = await eng.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   // 1) 상세의 내 조건 판정(시작 답 gk_start)
-  const CASES = [['2026-4-e267c006', ['서울', '광주', '전남', '']], ['2026-3c65bc99', ['서울', '전남', '광주', '']], ['2026-f6cc21e7', ['서울', '광주', '전남', '']], ['g-b7f168d7', ['서울', '경남', '']]];
+  const CASES = [['2026-4-db9ecdd5', ['광주','전남','서울']], ['2026-4-e267c006', ['서울', '광주', '전남', '']], ['2026-3c65bc99', ['서울', '전남', '광주', '']], ['2026-f6cc21e7', ['서울', '광주', '전남', '']], ['g-b7f168d7', ['서울', '경남', '']]];
   for (const [slug, regions] of CASES) for (const region of regions) {
     await p.goto(`${BASE}/`); await p.evaluate((r) => localStorage.setItem('gk_start', JSON.stringify({ status: '기창업', age: '30', field: '상경', goals: ['창업 자금'], hours: 8, region: r, mode: '대면 가능' })), region);
     await p.goto(`${BASE}/g/${slug}/`); await p.waitForTimeout(300);
