@@ -26,6 +26,12 @@ describe('AC-99 상세 = 읽는 법 한 줄 진입, 4칸은 /read/', () => {
       expect(existsSync(`dist/g/${l.slug}/read/index.html`), l.slug).toBe(hasCard(l.category, l.name));
     }
   }, 60_000);
+  it('§95 읽는 법 설명 글은 이름 뒤 조사 없이 같은 한 줄, 이름은 제목에', () => {
+    for (const l of live.filter((x) => hasCard(x.category, x.name))) {
+      const h = readPage(l.slug), metas = [...h.matchAll(/<meta (?:name|property)="(?:og:)?description" content="([^"]*)"/g)].map((m) => m[1]);
+      expect(metas, l.slug).toEqual(Array(2).fill('이 공고를 읽을 때 볼 4칸 — 니즈·평가 전략·맞춤 아이디어·완성도.'));
+    }
+  }, 60_000);
   it('읽는 법 화면: #read-card 1개·4축·4행·noindex·유형 이름 제목', () => {
     for (const l of live.filter((x) => hasCard(x.category, x.name))) {
       const h = readPage(l.slug);

@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { generatedAt, listings } from '../adapters/site/data.ts';
 import { SITE_NAME, REPO_URL } from '../infrastructure/config.ts';
 ---
-<Layout title={`정리 기준 | ${SITE_NAME}`} description={`${SITE_NAME}가 공고의 자격·마감·상금을 어떻게 정리하는지, 무엇을 싣지 않는지 설명해요.`} path="/about/">
+<Layout title={`정리 기준 | ${SITE_NAME}`} description={`${SITE_NAME}이 공고의 자격·마감·상금을 어떻게 정리하는지, 무엇을 싣지 않는지 설명해요.`} path="/about/">
   <h1>정리 기준</h1>
   <section class="card" style="margin-top:20px">
     <div class="big">{listings.length}건</div>
