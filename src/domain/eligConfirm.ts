@@ -123,7 +123,7 @@ function hintsOf(l: Src, e: string, narrow: string | null, korean: boolean): Eli
   const out: EligibilityTag[] = [];
   const no = /(?:대학생|대학교)[^.\n]{0,12}(?:없음|불가|제외)/;
   const upper = /\bages?\s*\d+\s*(?:to|-|–)\s*1\d\b|\bclass(?:es)?\s+(?:\d|[IVX]+\b)|high[- ]school(?:ers| students)? only/i;
-  if (korean ? new RegExp(COLLEGE.source).test(e) && !no.test(e) : !upper.test(e) && /\b(?:college|universit(?:y|ies)|under-?graduates?|post-?graduates?|UG|PG)\b/i.test(e)) out.push('대학생');
+  if (korean ? new RegExp(COLLEGE.source).test(e) && !no.test(e) && !/학교 및 청소년 기관/.test(e) : !upper.test(e) && /\b(?:college|universit(?:y|ies)|under-?graduates?|post-?graduates?|UG|PG)\b/i.test(e)) out.push('대학생');
   if (korean && !narrow && (OPEN_WORD.test(e) || /제한\s*없음|일반인/.test(e.replace(ONE_CELL, ' '))) && !LONE_CELL.test(e.trim()) && !BOUND.test(e) && !GROUP_ANYONE.test(e) && !NAME_NARROW.test(l.name) && !/거주자?만|직장인\s*만|재학|\d\s*(?:세)?\s*[~∼–-]\s*\d{1,2}\s*세|이하|미만/.test(e)) out.push('누구나');
   return out;
 }
