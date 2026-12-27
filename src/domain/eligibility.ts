@@ -22,6 +22,8 @@ export interface Constraints {
   maxAge: number | null;
   studentOnly: boolean;
   region: Region | null;
+  /** 여러 시도를 묶은 자격(「대구·경북 소재」) — 그 가운데 한 곳이면 된다. region과 같이 쓰지 않는다(12/27 #462c) */
+  regions?: Region[] | null;
   /** 허용되는 사업자 상태. null = 사업자 조건 없음 */
   business: BusinessStatus[] | null;
   /** 「누구나」「제한 없음」 명시 */
@@ -60,23 +62,34 @@ function parseAge(text: string): { minAge: number | null; maxAge: number | null 
   return { minAge, maxAge };
 }
 
-const REGION_BEFORE = new RegExp(`(?:${REGION_ALIASES.map(([a]) => a).join('|')})\\s*(?:[·ㆍ・,/]|및|또는|과|와)?\\s*$`);
-function parseRegion(quote: string, name: string): Region | null {
+const REGION_ALT = REGION_ALIASES.map(([a]) => a).join('|');
+const REGION_BEFORE = new RegExp(`(${REGION_ALT})\\s*(?:[·ㆍ・,/]|및|또는|과|와)?\\s*$`);
+const aliasRegion = (a: string): Region => REGION_ALIASES.find(([x]) => x === a)![1];
+/** 지역 하나면 region, 여러 시도를 묶었으면 regions(12/27 #462c: 841c045는 비워서 다른 지역 사람에게도 맞음이 나왔다) */
+function parseRegions(quote: string, name: string): { region: Region | null; regions: Region[] | null } {
   const prefix = name.match(/^\s*\[([^\]]{2,10})\]/);
   if (prefix) {
     const hit = REGION_ALIASES.find(([a]) => prefix[1].trim() === a);
-    if (hit) return hit[1];
+    if (hit) return { region: hit[1], regions: null };
   }
-  // 12/26 — 여러 시도를 묶은 자격(「서울, 인천, 경기, 강원 소재」「대구·경북 거주」)은 지역 하나로 좁히지 않는다. 「소재 기업은 신청 제외」는 그 지역만 못 내는 것이라 조건이 아니다
+  // 12/26 — 「○○ 소재 기업은 신청 제외」는 그 지역만 못 내는 것이라 조건이 아니다
   const found = new Set<Region>();
   for (const [alias, region] of REGION_ALIASES) {
     const re = new RegExp(`${alias}\\s*(?:내\\s*|지역에\\s*)?(?:거주|소재|주소|도민|시민|주민|지역\\s*(?:청년|기업|소상공인|주민))(?!\\s*(?:기업|업체|자)?(?:은|는)?\\s*(?:신청\\s*)?제외)`, 'g');
     for (const m of quote.matchAll(re)) {
-      if (REGION_BEFORE.test(quote.slice(0, m.index))) return null;
+      if (/^[^,.;:()\n]{0,14}출신/.test(quote.slice(m.index + m[0].length))) continue;   // 「경남지역에 소재한 고등학교 출신」은 지금 사는 곳이 아니다
       found.add(region);
+      // 「서울, 인천, 경기, 강원 소재」 — 앞에 줄줄이 붙은 시도도 같은 자격
+      let head = quote.slice(0, m.index);
+      for (let b = head.match(REGION_BEFORE); b; b = head.match(REGION_BEFORE)) {
+        found.add(aliasRegion(b[1]!));
+        head = head.slice(0, b.index);
+      }
     }
   }
-  return found.size === 1 ? [...found][0]! : null;
+  if (found.size === 0) return { region: null, regions: null };
+  if (found.size === 1) return { region: [...found][0]!, regions: null };
+  return { region: null, regions: REGIONS.filter((r) => found.has(r)) };
 }
 
 /** 자격 인용(quote)과 공고명(name)에서 조건을 읽는다. 나이는 인용에서만 읽는다. */
@@ -91,7 +104,8 @@ export function parseConstraints(quote: string, name: string): Constraints {
     if (PRE_FOUNDER_RE.test(text)) business = ['예비창업', '사업자'];
     else if (BUSINESS_RE.test(text)) business = ['사업자'];
   }
-  return { minAge, maxAge, studentOnly, region: parseRegion(quote, name), business, open };
+  const { region, regions } = parseRegions(quote, name);
+  return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open };
 }
 
 export function tagsFor(quote: string, name: string, c: Constraints): EligibilityTag[] {

@@ -18,15 +18,16 @@ export function matchListing(c: Constraints, p: Profile): MatchVerdict {
   }
   if (c.studentOnly && p.student === false) return '안 맞음';
   if (c.region && p.region && p.region !== c.region) return '안 맞음';
+  if (c.regions?.length && p.region && !(c.regions as string[]).includes(p.region)) return '안 맞음';   // 12/27 #462c 여러 시도 묶음
   if (c.business && p.business && !c.business.includes(p.business)) return '안 맞음';
 
   const unknown =
     ((c.minAge !== null || c.maxAge !== null) && p.age === null) ||
     (c.studentOnly && p.student === null) ||
-    (c.region !== null && !p.region) ||
+    ((c.region !== null || !!c.regions?.length) && !p.region) ||
     (c.business !== null && !p.business);
   if (unknown || c.unsure) return '확인 필요';
 
-  const hasAny = c.minAge !== null || c.maxAge !== null || c.studentOnly || c.region !== null || c.business !== null || c.open;
+  const hasAny = c.minAge !== null || c.maxAge !== null || c.studentOnly || c.region !== null || !!c.regions?.length || c.business !== null || c.open;
   return hasAny ? '맞음' : '확인 필요';
 }

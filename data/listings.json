@@ -3122,6 +3122,10 @@
     "maxAge": 39,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": null,
     "open": false,
     "unsure": true
@@ -3936,6 +3940,10 @@
     "maxAge": 39,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": null,
     "open": false,
     "unsure": true
@@ -12197,6 +12205,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": [
      "사업자"
     ],
@@ -22297,6 +22309,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대전",
+     "세종"
+    ],
     "business": [
      "사업자"
     ],
@@ -31746,6 +31762,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": [
      "사업자"
     ],
@@ -43928,6 +43948,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": [
      "예비창업",
      "사업자"
@@ -151340,6 +151364,12 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "부산",
+     "울산",
+     "전남",
+     "경남"
+    ],
     "business": [
      "사업자"
     ],
@@ -154361,6 +154391,10 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "대구",
+     "경북"
+    ],
     "business": [
      "사업자"
     ],
@@ -155474,6 +155508,11 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "부산",
+     "울산",
+     "경남"
+    ],
     "business": [
      "사업자"
     ],
@@ -156327,6 +156366,12 @@
     "maxAge": null,
     "studentOnly": false,
     "region": null,
+    "regions": [
+     "서울",
+     "인천",
+     "경기",
+     "강원"
+    ],
     "business": [
      "사업자"
     ],

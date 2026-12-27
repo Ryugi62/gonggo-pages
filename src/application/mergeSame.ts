@@ -22,7 +22,7 @@ function fill(w: PublicListing, x: PublicListing, says: (l: PublicListing, quote
   // 남는 쪽이 못 읽은 나이·지역·학생만 조건은 사라지는 쪽에서 채운다(같은 자격 문장인데 한 사이트만 「만 18세 이상」을 읽은 것. 12/24 에임무비)
   else if (w.constraints && x.constraints) {
     const c = w.constraints, d = x.constraints;
-    out.constraints = { ...c, minAge: c.minAge ?? d.minAge, maxAge: c.maxAge ?? d.maxAge, region: c.region ?? d.region, studentOnly: c.studentOnly || d.studentOnly };
+    out.constraints = { ...c, minAge: c.minAge ?? d.minAge, maxAge: c.maxAge ?? d.maxAge, region: c.region ?? d.region, regions: c.region ?? d.region ? undefined : c.regions ?? d.regions ?? undefined, studentOnly: c.studentOnly || d.studentOnly };
   }
   const ai = x.aiUse !== w.aiUse && (w.aiUse === 'UNSTATED' || x.aiUse === 'FORBIDDEN');
   if (ai) out.aiUse = x.aiUse;
