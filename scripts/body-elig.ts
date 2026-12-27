@@ -14,6 +14,7 @@ const twins = new Map(file.listings.flatMap((l) => { const b = bodies.get(l.url)
 let n = 0;
 const stat = { sure: 0, unsure: 0, abroad: 0 };
 const listings = file.listings.map((raw) => {
+  if (!raw.rolling && !raw.deadline) return raw; // 접수가 닫힌 안내는 기존 자격을 보존한다.
   const q = tidyElig(raw.eligibilityQuote), machine = raw.clauses.some((c) => tidyElig(c.quote) !== c.quote);
   const l = q === raw.eligibilityQuote && !machine ? raw : { ...raw, eligibilityQuote: q, clauses: raw.clauses.flatMap((c) => { const t = tidyElig(c.quote); return t ? [{ ...c, quote: t }] : []; }) };
   const b = bodies.get(l.url) ?? twins.get(key(l)), e = raw.constraints.unsure ? null : eligFromBody(l, b?.lines ?? [], b?.who);
