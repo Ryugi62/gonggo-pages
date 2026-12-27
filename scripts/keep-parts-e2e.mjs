@@ -26,8 +26,10 @@ if (all) {   // 12/26 — 상세만이 아니라 dist의 모든 화면(공고 �
   const seen = new Set([...paths, '/find/', '/me/', '/check/', '/start/review/']); paths.push(...walk('/').filter((u) => !seen.has(u)));
 }
 if (process.env.PATHS) paths.splice(0, paths.length, ...process.env.PATHS.split(','));   // 몇 쪽만 볼 때(쉼표로)
+const [SI, SN] = (process.env.SHARD ?? '1/1').split('/').map(Number);   // 12/27 — SHARD=2/4면 네 묶음 가운데 둘째만. 한꺼번에 띄워 전체를 빨리 잰다(묶음은 서로 겹치지 않고 합치면 전체)
 const LIVE = ['/find/', '/find/?q=' + encodeURIComponent('올림피아드'), '/me/', '/check/', '/start/review/'];   // 화면에서 줄을 그리는 곳
 if (!process.env.PATHS) paths.push(...LIVE);
+if (SN > 1) paths.splice(0, paths.length, ...paths.filter((_, i) => i % SN === SI - 1));
 const W = Number(process.env.WIDTH ?? 320);   // 12/27 — WIDTH=1280처럼 넓은 화면도(사파리 PC 1280에서 동의 글 날( 이 갈렸다). THEME=dark면 검은 테마
 const engine = pw[process.env.ENGINE ?? 'webkit'];
 let b = await engine.launch(), ver = b.version(), next = 0, limit = 0; const res = {}, fail = [];
@@ -72,8 +74,14 @@ const look = () => {
     const n = ts[k + 1];
     if (n && t.nextSibling?.nodeName !== 'WBR' && t.data.length && n.data.length && H.test(t.data.at(-1)) && H.test(n.data[0]) && blk(n.parentElement) === blk(t.parentElement)) { const a = top(t, t.data.length - 1), c = top(n, 0); if (a != null && c != null && c - a > 5) out.push(`낱말 ${t.data.slice(-6)}⏎${n.data.slice(0, 4)} (칸 경계)`); }
   });
-  // 12/26 — 마침표·쉼표만 줄 첫머리로 떨어진 곳(덩어리 칸 바로 뒤)
-  document.querySelectorAll('.nb,nobr').forEach((e) => { const n = e.nextSibling; if (n?.nodeType !== 3 || !/^[.,]/.test(n.data) || !e.getClientRects().length) return; const a = [...e.getClientRects()].at(-1), c = top(n, 0); if (c != null && c - a.top > 12) out.push(`마침 ${e.textContent.slice(-8)}⏎${n.data[0]}`); });
+  // 12/27 — 마침표·쉼표가 줄 첫머리에 홀로 떨어진 곳. 전에는 덩어리 칸(.nb,nobr) 바로 뒤만 봐서 「(기술분야)⏎,」처럼 묶음이 없는 글을 놓쳤다. 띄어쓰기 없이 앞 글자에 붙은 마침표·쉼표를 모두 센다
+  const flow = (e) => { while (e && getComputedStyle(e).display.startsWith('inline')) e = e.parentElement; return e; };
+  ts.forEach((t, k) => { for (const m of t.data.matchAll(/[.,]/g)) {
+    let n = t, j = m.index - 1; if (j < 0) { n = ts[k - 1]; j = n ? n.data.length - 1 : -1; if (!n || flow(n.parentElement) !== flow(t.parentElement)) continue; }
+    if (j < 0 || !n.data[j].trim()) continue;
+    const a = top(n, j), c = top(t, m.index);
+    if (a != null && c != null && c - a > 5) out.push(`마침 ${n.data.slice(Math.max(0, j - 9), j + 1)}⏎${t.data.slice(m.index, m.index + 4)} <${t.parentElement.closest('section,aside,ul,details,main,dialog')?.className || t.parentElement.tagName}>`);
+  } });
   if (document.documentElement.scrollWidth > innerWidth) out.push('밀림');
   return out;
 };

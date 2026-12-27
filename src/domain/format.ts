@@ -46,9 +46,16 @@ const CLOSE_PAREN = '(?<![^\\s(\\[【「『〈《])[^\\s()\\[\\]【】「」『�
 const WORD_CLOSE = '[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}[ \\u00a0]+[)\\]】」』〉》]+';   // 「( 모집대상 )」처럼 한 낱말 괄호는 통째로
 const OPEN_GROUP = `${OPEN}[^\\s()\\[\\]【】「」『』〈〉《》]{1,16}${RISKY_END}`;   // 「(인턴형)」」·「(‘25.12.30.)」 — 괄호 통째로
 const CLOSE_TAIL_SP = '(?:[ \\u00a0]+[)\\]】」』〉》]+)?';   // 영어 낱말·한 글자 뒤는 띄어 쓴 닫는 괄호만 — 붙은 「(IIIT),」의 )까지 묶으면 크롬 768에서 줄이 한 낱말 밀린다(12/26)
+/** 12/27 — 닫는 괄호나 따옴표 뒤에 붙은 쉼표·마침표(만생종)⏎, · creativity”⏎,)도 사파리 26.4가 가른다. 그 낱말을 띄어쓰기·여는 괄호부터 쉼표까지 통째로 글(inline)로 묶는다(가운데서 시작하면 크롬이 그 앞에서 줄을 바꾼다).
+ *  수의 쉼표(「(1),000」)와 영어 낱말 하나짜리 괄호(「(IIIT),」 — 묶으면 크롬 768이 한 낱말 밀림)는 그대로. 날짜·수 덩어리 뒤 쉼표는 withStop이 그 덩어리에 넣는다 */
+const STOP_END = `(?:${CLOSERS}|['"’”])[.,](?!\\d)`;
+/** 크롬이 이미 줄을 바꾸는 자리(· / ~ - _ 뒤, + 앞)가 낱말 안에 있으면 그 자리 뒤부터만 묶는다(「사이드 프로젝트(웹·앱·⏎자동화),」) — 통째로 묶으면 크롬에서 줄이 하나 는다 */
+const WORD16 = '[^\\s()\\[\\]【】「」『』〈〉《》·/~\\-_+]{1,16}?';
+const STOP_TIGHT = `(?:(?<![^\\s·/~\\-_])|(?=\\+))\\+?${WORD16}${STOP_END}`;
+const STOP_GROUP = `${OPEN}(?!${LUMP_SOURCE})(?![A-Za-z0-9]{1,12}[)\\]])${WORD16}${STOP_END}`;
 const OPEN_PAREN = `${OPEN}(?:${WORD_CLOSE}${CLOSE_TAIL}|(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN.replace('(?<![가-힣(])', '')})${CLOSE_TAIL}|[A-Za-z0-9]{2,12}(?![A-Za-z0-9])${CLOSE_TAIL_SP}|[^\\s(\\[【「『〈《)\\]】」』〉》]${CLOSE_TAIL_SP})`;
-const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${OPEN_GROUP}|${OPEN_PAREN}|${CLOSE_PAREN}|${CLOSE_TIGHT}`, 'gu');   // u: 이모지를 한 글자로(12/26 「(🎬」를 반으로 잘라 깨진 글자가 나오던 것)
-const TIGHT_ONLY = new RegExp(`^(?:${OPEN_GROUP}|${CLOSE_TIGHT})$`, 'u');   // 붙은 닫는 괄호 묶음도 글(inline)로 — 날짜·시각·수 덩어리(LUMP_ONLY)는 전처럼 칸
+const LUMP = new RegExp(`(?:${LUMP_SOURCE})${CLOSE_TAIL}|(?:${WORD_PAREN})${CLOSE_TAIL}|${STOP_GROUP}|${OPEN_GROUP}|${OPEN_PAREN}|${CLOSE_PAREN}|${STOP_TIGHT}|${CLOSE_TIGHT}`, 'gu');   // u: 이모지를 한 글자로(12/26 「(🎬」를 반으로 잘라 깨진 글자가 나오던 것)
+const TIGHT_ONLY = new RegExp(`^(?:${STOP_GROUP}|${OPEN_GROUP}|${STOP_TIGHT}|${CLOSE_TIGHT})$`, 'u');   // 붙은 닫는 괄호 묶음도 글(inline)로 — 날짜·시각·수 덩어리(LUMP_ONLY)는 전처럼 칸
 const LUMP_ONLY = new RegExp(`^(?:(?:${LUMP_SOURCE})|(?:${WORD_PAREN}))${CLOSE_TAIL}$`, 'u');
 const OPEN_ONLY = new RegExp(`^(?:${OPEN}(?:${WORD_CLOSE}|[A-Za-z0-9]{2,12}${CLOSE_TAIL}|[^\\s]${CLOSE_TAIL})|${CLOSE_PAREN})$`, 'u');   // 영어 낱말은 통째로(「(NGO」 — 낱말을 태그로 가르지 않게). 닫는 괄호 덩어리도 글(inline)로
 /** 목록 줄의 부문 마감 글을 이름과 날짜로 가른다(「제출 2027년 」 + 「2월 24일(수) 18:00」). 날이 지나면 dayScript가 같은 자리에서 다시 가르므로

@@ -2,7 +2,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { linkOf, monthTag, soonRows, soonFilter, waitingCount, budgetText, moneyText, typeShort, type Upcoming } from '../src/application/upcoming.ts';
-import { keepParts } from '../src/domain/format.ts';
 import { rowHtml, listHtml, monthChips, subLine, gwa, tagText, moreHtml, line3 } from '../src/application/soonView.ts';
 
 const U = (o: Partial<Upcoming>): Upcoming => ({ id: 's27-x', month: '2027-01', when: '’27.1월', reg: '전국', type: '사업화', title: '', biz: '', summary: '', support: [], target: '', budget: '', gov: '', org: '', note: '', section: '', scope: '중앙', ...o });
@@ -98,8 +97,7 @@ describe('줄 HTML — 서버와 스크립트가 같은 함수', () => {
     const h = moreHtml(g, '2026-12-27', 'https://www.k-startup.go.kr/x');
     for (const t of ['<wbr><nobr>(탈</nobr>', '<wbr><nobr>(신</nobr>', '<wbr><nobr>(만</nobr>', '<wbr><nobr>(3</nobr>', '<wbr><nobr>(최</nobr>']) expect(h).toContain(t);
     expect(h).not.toMatch(/[가-힣]\((?!<)/);   // 묶이지 않은 여는 괄호 0
-    expect(moreHtml(soonRows([U({ id: 's27-c', biz: '팁스', target: '예비창업자(기술분야), 청년' })], [], '2026-12-27')[0], '2026-12-27', 'x')).toContain('<nobr>),</nobr> 청년');   // 닫는 괄호+쉼표 한 덩어리(곧 열릴 쪽만 켬)
-    expect(keepParts('예비창업자(기술분야), 청년').some((p) => p.text === '),')).toBe(false);   // 상세 쪽 기본값은 그대로
+    expect(moreHtml(soonRows([U({ id: 's27-c', biz: '팁스', target: '예비창업자(기술분야), 청년' })], [], '2026-12-27')[0], '2026-12-27', 'x')).toContain('<nobr>(기술분야),</nobr> 청년');   // 괄호부터 쉼표까지 한 덩어리(12/27, 모든 쪽)
     const b = soonRows([U({ id: 's27-n', biz: '팁스', budget: '1,563.2' })], [], '2026-12-27')[0];
     expect(rowHtml(b, '2026-12-27')).toContain('<nobr>1,563.2억</nobr>'); expect(moreHtml(b, '2026-12-27', 'x')).toContain('<nobr>1,563.2억</nobr>');   // 소수점까지 한 덩어리
   });
