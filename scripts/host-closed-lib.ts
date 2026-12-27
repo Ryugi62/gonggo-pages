@@ -43,11 +43,27 @@ export function titleShut(html: string, name: string): string | null {
   }
   return null;
 }
+const plain = (s: string) => s.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/20\d{2}(?:년도?)?|참여|참가|수혜|기업|업체|모집|공고|지원|사업|신청|추가|변경|수정/g, '').replace(/[^가-힣A-Za-z0-9]/g, '');
+const pairs = (s: string) => new Set(Array.from({ length: Math.max(0, s.length - 1) }, (_, i) => s.slice(i, i + 2)));
+const round = (s: string) => [...new Set((s.match(/\d+\s?차|\d\s?분기|[상하]반기|추경/g) ?? []).map(squeeze))].sort().join();
+/** 해 다음에 나오는 고장 이름(2026년 울산자유무역지역, 2026년 김천시 중소기업). 같은 사업을 고장마다 따로 여는 곳이 많다 */
+const places = (s: string) => (/20\d{2}\s?년도?(.*)/.exec(s)?.[1] ?? '').match(/서울|부산|대구|인천|광주|대전|울산|세종|강원|경기|충북|충남|전북|전남|경북|경남|제주|마산|군산|(?<![가-힣])[가-힣]{2}(?=[시군](?![가-힣]))/g) ?? [];
+/** 목록 한 줄이 우리 공고인가: 두 글자씩 7할 넘게 겹치고 차수·반기·분기가 같다. 선정 결과와 지난해 글은 아니다 */
+export const sameRow = (row: string, name: string): boolean => {
+  const mine = pairs(plain(name)), theirs = pairs(plain(row));
+  const years: string[] = row.replace(/20\d{2}\s*[-./]\s*\d{1,2}/g, '').match(/20\d{2}(?=\s?년)/g) ?? [], own: string[] = name.match(/20\d{2}(?=\s?년)/g) ?? [];
+  const near = mine.size >= 6 ? [...mine].filter((x) => theirs.has(x)).length / mine.size >= 0.7 : mine.size >= 3 && plain(row).includes(plain(name)); // 짧은 이름은 통째로 들어 있어야
+  return near && round(row) === round(name)
+    && places(row).every((p) => name.includes(p)) && places(name).every((p) => row.includes(p)) && !/결과|선정자|교육생/.test(row) && (!years.length || !own.length || years.some((y) => own.includes(y)));
+};
+/** 목록에서 우리 글 줄 하나(같은 이름이 여럿이면 우리 글 번호를 가려야 하므로 상태가 갈리면 null)에 적힌 끝남 표시 */
+export function rowShut(rows: string[], name: string): string | null {
+  const shut = (r: string) => /(?:접수|모집|신청|공고)\s?(?:마감|완료|종료)(?!\s?(?:시|일))|(?:^|[\s[(<【])(?:마감|완료|종료)(?=$|[\s\])>】])(?!\s?임박)/.test(r);
+  const own = rows.map((r) => r.replace(/\s+/g, ' ').trim()).filter((r) => sameRow(r, name));
+  return own.length && own.every(shut) ? `주최 목록: ${own[0]!.slice(0, 150)}` : null;
+}
 /** 주최가 제목을 조금 다르게 적었을 때. 끝남 표시 바로 옆 글이 우리 이름과 두 글자씩 7할 넘게 겹치고 차수·반기가 같아야 한다(같은 사업의 1차 글이 옆 줄에 있는 쪽이 많다) */
 export function nearShut(html: string, name: string): string | null {
-  const plain = (s: string) => s.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/20\d{2}(?:년도?)?|참여|참가|수혜|기업|업체|모집|공고|지원|사업|신청|추가|변경|수정/g, '').replace(/[^가-힣A-Za-z0-9]/g, '');
-  const pairs = (s: string) => new Set(Array.from({ length: Math.max(0, s.length - 1) }, (_, i) => s.slice(i, i + 2)));
-  const round = (s: string) => [...new Set(s.match(/\d+\s?차|[상하]반기|추경/g) ?? [])].sort().join();
   const mine = pairs(plain(name)), t = pageText(html), w = name.length + 12;
   if (mine.size < 6) return null;
   for (const m of t.matchAll(/[[(<【（]\s*(?:예산\s?소진\s?)?(?:접수|모집|신청|공고|사업)?\s?(?:마감|종료|완료)\s*[\])>】）]/g)) {
@@ -79,13 +95,19 @@ const BADGE: [RegExp, RegExp][] = [
   [/^https?:\/\/(?:www\.)?bepa\.kr\//, /종료(?= .{4,80}신청기간 20\d{2})/],
   [/^https?:\/\/(?:www\.)?gdtp\.or\.kr\//, /공고상태 (?:마감|종료|완료)/],
   [/^https?:\/\/(?:www\.)?cnsp\.or\.kr\//, /모집종료(?= .{4,80}사업기간)/],
+  [/^https?:\/\/(?:www\.)?jbtp\.or\.kr\//, /상태 ?: ?마감 마감일 ?: ?[\d-]+/],
+  [/^https?:\/\/(?:www\.)?itp\.or\.kr\//, /진행상태 마감 마감일 [\d-]+/], // 상태가 그림이라 그림 설명으로 읽는다
+  [/^https?:\/\/(?:www\.)?sbiz24\.kr\//, /접수 기간이 마감 ?되었습니다/],
+  [/^https?:\/\/(?:www\.)?fanfandaero\.kr\//, /신청마감(?= 목록 사업기간)/],
 ];
+/** 작은 상태 그림(마감·진행중)은 그림 설명을 글로 바꿔 읽는다 */
+const withAlt = (html: string) => html.replace(/<img\b[^>]*\balt="([^"<>]{1,12})"[^>]*>/gi, ' $1 ');
 export const badgeShut = (url: string, html: string): string | null => {
-  const t = `${pageText(html)} ${[...html.matchAll(/alert\('([^']{4,80})'\)/g)].map((a) => a[1]).join(' ')}`, r = BADGE.find(([u]) => u.test(url))?.[1], m = r && r.exec(t);
+  const t = `${pageText(withAlt(html))} ${[...html.matchAll(/alert\('([^']{4,80})'\)/g)].map((a) => a[1]).join(' ')}`, r = BADGE.find(([u]) => u.test(url))?.[1], m = r && r.exec(t);
   return m ? `주최 상태 칸: ${m[0].trim()}` : null;
 };
 /** 글 하나를 여는 주소인가. 첫 화면이나 목록에는 다른 사업과 다른 지역의 말이 섞여 있다(지식재산센터 첫 화면은 센터마다 마감이 다름) */
-export const isDetail = (u: string): boolean => { try { const p = new URL(u); return p.search.length > 1 || /\d{2,}/.test(p.pathname) || /view|detail/i.test(p.pathname); } catch { return false; } };
+export const isDetail = (u: string): boolean => { try { const p = new URL(u); return p.search.length > 1 || /\d{2,}/.test(p.pathname + p.hash) || /view|detail/i.test(p.pathname); } catch { return false; } };
 /** 접수일정이라고 적는 곳(전북경제통상진흥원)까지 접수 기간으로 읽는다 */
 const cellPast = (html: string, name: string, today: string): string | null => {
   if (/상시/.test(name)) return null; // 상시 공고는 칸에 어림한 날을 넣어 두는 곳이 있다(대구 청년 Tech-Up: 칸 ~11.7, 공고문 ~모집완료시)
@@ -94,6 +116,10 @@ const cellPast = (html: string, name: string, today: string): string | null => {
   const q = windowPast(pageText(html).replace(/접수\s?일정(?=\s*20\d{2})/g, '접수기간').replace(/접수기간(?:\/상태|\s필수)/g, '접수기간').replace(/\(\s*\)/g, ' ').replace(/(접수|신청|모집)\s(기간)/g, '$1$2'), today);
   return q && `주최 ${q}`;
 };
+/** 접수 기간이나 상시·소진시까지라는 말이 쪽에 있나. 없으면 그냥 받은 글이 비어 있는 것이라 브라우저로 다시 연다 */
+export const saysWindow = (html: string): boolean => /(?:접수|신청|모집)\s?(?:기\s?간|기한|일정)\s*[:：|)]?\s*[‘'’`]?(?:\d|상시|수시|연중|공고일)|소진\s?시|(?:상시|수시)\s?(?:접수|모집)/.test(pageText(html));
+/** 끝남 표시를 글이 아니라 목록에만 다는 곳(12/27 눌러서 확인). 지식재산보호원(koipa)은 같은 이름으로 다시 올려 어느 줄이 우리 글인지 못 가리므로 뺀다 */
+export const LIST_ONLY = /^(?:www\.)?(?:utp|gwtp|gbia|dglabors|d-fmts|bsms|riia)\.(?:or\.kr|re\.kr)$|^global\.at\.or\.kr$/;
 /** 주최 쪽이 끝났으면 근거 문장, 아니면 null */
 export const hostClosed = (url: string, name: string, html: string, today: string): string | null =>
   !isDetail(url) ? null : badgeShut(url, html) ?? cellPast(html, name, today) ?? titleShut(html, name) ?? nearShut(html, name) ?? shutSentence(html);

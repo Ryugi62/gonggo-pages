@@ -7,7 +7,8 @@ set -uo pipefail
 SERVER=ubuntu@43.202.151.104
 SITE=www.bizinfo.go.kr
 LINE="127.0.0.1 $SITE"
-EXTRA=(www.chungbuk.go.kr www.gov.kr youthforest.iksan.go.kr www.mohw.go.kr apis.data.go.kr)
+EXTRA=(www.chungbuk.go.kr www.gov.kr youthforest.iksan.go.kr www.mohw.go.kr apis.data.go.kr
+  www.jbtp.or.kr www.jinju.go.kr sido.daegu.go.kr www.sinbo.or.kr iact.or.kr www.suncheon.go.kr www.yeongdo.go.kr) # 둘째 줄은 기업마당 주최(SPEC §98)
 FWD=(); for i in "${!EXTRA[@]}"; do FWD+=(-L "127.0.0.$((i + 2)):443:${EXTRA[$i]}:443"); done
 LIST="https://$SITE/sii/siia/selectSIIA200View.do?rows=15&cpage=1&schEndAt=N"
 K="$(mktemp -d)"

@@ -1,12 +1,13 @@
 // SPEC §98 — 열린 기업마당 상시 공고를 주최 쪽에서 다시 보고, 끝났으면 data/deadline-fix.jsonl에 적는다(수집 도구, 빌드·런타임 아님).
 // 기업마당은 주최가 끝내도 예산 소진시까지로 열어 둔다. 주최 주소는 data/host-source.json에 모아 두고, 새로 들어온 것만 기업마당 상세를 연다(4초에 한 건).
-// DRY=1 이면 적지 않고 말만 한다.
+// DRY=1 이면 적지 않고 말만 한다. ONLY=gbia.or.kr,… 이면 그 주최만 본다(깃허브에서 안 열려 맥에서 볼 때).
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
-import { hostClosed, hostTargets, hostUrl, liveUrl, noticeId } from './host-closed-lib.ts';
+import { openBrowser, render } from './host-browser.ts';
+import { hostClosed, hostTargets, hostUrl, LIST_ONLY, liveUrl, noticeId, rowShut, sameRow, saysWindow } from './host-closed-lib.ts';
 import { readPage } from './host-page.ts';
 import { siteGap } from './site-gap.ts';
 
@@ -40,13 +41,21 @@ for (const l of targets) {
   const u = src[noticeId(l.url)!];
   if (!u) continue;
   const h = new URL(liveUrl(u)).host;
+  if (process.env.ONLY && !process.env.ONLY.split(',').includes(h)) continue;
   byHost.set(h, [...(byHost.get(h) ?? []), l]);
 }
 let seen = 0, closed = 0, unread = 0;
-const down: string[] = [], queue = [...byHost];
+type Look = { l: (typeof targets)[number]; u: string };
+const down: string[] = [], queue = [...byHost], again: Look[][] = [];
+const close = ({ l, u }: Look, quote: string) => {
+  closed++;
+  console.log(`주최 쪽은 끝남 · ${l.name} · 「${quote}」 · ${u} · ${l.url}`);
+  if (!process.env.DRY) appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: null, deadline: null, quote: `주최 쪽 · ${quote} (${u})`, checkedAt: today, closed: true })}\n`);
+};
 await Promise.all(Array.from({ length: 16 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) {
     let bad = 0;
+    const look: Look[] = [];
     for (const l of job[1]) {
       if (Date.now() > until || bad >= 2) { unread++; continue; }
       const u = liveUrl(src[noticeId(l.url)!]!), p = await page(u);
@@ -55,12 +64,30 @@ await Promise.all(Array.from({ length: 16 }, async () => {
       seen++;
       // 짧은 주소(a.to)는 옮겨 간 끝 주소로 본다
       const quote = hostClosed(p.url, l.name, p.html, today);
-      if (!quote) continue;
-      closed++;
-      console.log(`주최 쪽은 끝남 · ${l.name} · 「${quote}」 · ${u} · ${l.url}`);
-      if (!process.env.DRY) appendFileSync(FIX, `${JSON.stringify({ url: l.url, reported: null, deadline: null, quote: `주최 쪽 · ${quote} (${u})`, checkedAt: today, closed: true })}\n`);
+      if (quote) close({ l, u }, quote);
+      else if (LIST_ONLY.test(new URL(p.url).host) || !saysWindow(p.html)) look.push({ l, u });
     }
+    if (look.length) again.push(look);
   }
 }));
+// 두 번째: 그냥 받은 글에 기간이 없거나 끝남 표시를 목록에만 다는 곳은 브라우저로 연다. 목록에만 다는 곳부터
+const more = Date.now() + Number(process.env.BROWSER_S ?? '300') * 1000, all = again.flat().length, b = all ? await openBrowser() : null;
+const listOnly = (u: string) => LIST_ONLY.test(new URL(u).host);
+let opened = 0;
+if (b) {
+  again.sort((x, y) => Number(listOnly(y[0]!.u)) - Number(listOnly(x[0]!.u)) || y.length - x.length);
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let job = again.shift(); job; job = again.shift()) for (const one of job) {
+      if (Date.now() > more) continue;
+      const p = await render(b, one.u, listOnly(one.u) ? (row) => sameRow(row, one.l.name) : null);
+      if (p?.status !== 200) continue;
+      opened++;
+      const quote = hostClosed(p.url, one.l.name, p.html, today) ?? rowShut(p.rows, one.l.name);
+      if (quote) close(one, quote);
+    }
+  }));
+  await b.close();
+}
+console.log(b || !all ? `브라우저로 다시 봄 ${opened}/${all}` : `브라우저로 다시 볼 것 ${all} · 크롬이 없어 못 봄`);
 if (down.length) console.log(`못 연 주최: ${down.join(', ')}`);
 console.log(`기업마당 상시 공고 ${targets.length} · 새 주최 주소 ${added} · 주최 쪽 읽음 ${seen} · 못 읽음 ${unread} · 주소 없음 ${targets.filter((l) => !src[noticeId(l.url)!]).length} · 끝나서 닫음 ${closed}`);

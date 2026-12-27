@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { badgeShut, decodePage, hostClosed, hostTargets, hostUrl, isDetail, liveUrl, nearShut, noticeId, shutSentence, titleShut } from '../scripts/host-closed-lib.ts';
+import { badgeShut, decodePage, hostClosed, hostTargets, hostUrl, isDetail, liveUrl, nearShut, noticeId, rowShut, saysWindow, shutSentence, titleShut } from '../scripts/host-closed-lib.ts';
 import { applyDeadlineFix } from '../src/application/deadlineFix.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
@@ -25,6 +25,31 @@ describe('§98 주최 쪽 상태 읽기', () => {
     expect(badgeShut('https://www.gepa.kr/?vid=2175', '<p>참여기업 모집공고 종료 담당자 이</p>')).toContain('종료');
     expect(badgeShut('https://www.gepa.kr/?vid=2175', '<p>참여기업 모집공고 진행중 담당자 이</p>')).toBeNull();
   });
+  it('상태가 그림이나 자기 칸에만 있는 곳도 읽는다(12/27 검수에서 놓친 것)', () => {
+    const itp = (a: string) => `<dt><span>진행상태</span></dt><dd><img src="/i/icon_txt_03.png" alt="${a}"></dd><dt><span>마감일</span></dt><dd>2026-10-19</dd>`;
+    expect(badgeShut('https://itp.or.kr/intro.asp?seq=1', itp('마감'))).toContain('마감');
+    expect(badgeShut('https://itp.or.kr/intro.asp?seq=1', itp('진행중'))).toBeNull();
+    expect(badgeShut('https://www.jbtp.or.kr/v?x=1', '<p>상태 :마감 마감일 :2026-07-24 18:00</p>')).toContain('2026-07-24');
+    expect(badgeShut('https://www.jbtp.or.kr/v?x=1', '<p>상태 :접수중 마감일 :2027-01-31 18:00</p>')).toBeNull();
+    expect(badgeShut('https://www.sbiz24.kr/#/pbanc/591', '<p>접수 기간이 마감 되었습니다.</p>')).toContain('마감');
+  });
+  it('목록에만 있는 끝남 표시는 우리 글 줄 것만 읽는다', () => {
+    const a = '[경남] 김해시 2026년 중소기업 수출보험료 지원사업 공고';
+    expect(rowShut(['819 2026년 중소기업 수출보험료 지원사업 공고 김해의생명산업진흥원 09-16 접수완료 934'], a)).toContain('접수완료');
+    expect(rowShut(['819 2026년 중소기업 수출보험료 지원사업 공고 김해의생명산업진흥원 09-16 접수중 934'], a)).toBeNull();
+    expect(rowShut(['사업안내 종료 2026년도 노동존중 기업 모집 안내 2026-06-26 1,187 회'], '[대구] 2026년 노동존중 기업 모집 공고')).toContain('종료');
+    const u = '[울산] 2026년 울산자유무역지역 역량강화 기업지원사업 참여기업 모집 공고'; // 군산·마산 것이 옆 줄에 있다
+    expect(rowShut(['「2026년 마산자유무역지역 역량강화 기업지원사업」 닥터FTZ 모집 마감', '2026년 자유무역지역 역량강화 기업지원사업 수혜기업 모집 공고 2026-04-10 ~ 2026-05-15 마감'], u)).toBeNull();
+    expect(rowShut(['종료 「2026년 김천시 중소기업 기숙사 임차비 지원사업」추가모집 공고'], '[경북] 영천시 2026년 중소기업 기숙사 임차비 지원사업 참여기업 모집 공고')).toBeNull();
+    const k = '[강원] 2026년 K-브랜드분쟁 대응전략 지원사업 수시 공고(강원연계)', kr = '[수시_강원연계] 2026년 K-브랜드분쟁 대응전략 지원사업 수시 공고 관리자';
+    expect(rowShut([`${kr} 2026-07-01 완료`, `${kr} 2026-04-01 진행중`], k)).toBeNull(); // 같은 이름이 여럿이고 하나는 받는 중
+    expect(rowShut(['2026년 AX얼라이언스 산·학·연 종합프로그램 지원 수혜기업 모집 공고 마감'], '[전북] 군산시 2026년 2차 AX얼라이언스 산ㆍ학ㆍ연 종합프로그램 지원 수혜기업 모집 공고')).toBeNull(); // 1차 글
+    expect(rowShut(['마감 임박 기타 화성특례시 중소기업지원센터 제품 홍보관 참여기업 모집 D-3 진행중'], '[경기] 화성시 2026년 중소기업지원센터 제품 홍보관 참여기업 모집 공고')).toBeNull();
+  });
+  it('그냥 받은 글에 접수 기간이 없으면 브라우저로 다시 열 것으로 가른다', () => {
+    expect([saysWindow('<p>접수기간 : 2026-01-02 ~ 소진시까지</p>'), saysWindow('<p>상시 모집</p>')]).toEqual([true, true]);
+    expect([saysWindow('<dt>접수기간</dt><dd></dd><p>문의처</p>'), saysWindow('<p>글 목록</p>')]).toEqual([false, false]);
+  });
   it('접수 기간 칸이 지났으면 닫고, 달마다 새로 받거나 소진시까지면 둔다', () => {
     const u = 'https://h.kr/view?id=11';
     expect(hostClosed(u, '무엇', '접수기간 2026-11-10 11:00 ~ 2026-12-23 17:00 지역', today)).toContain('2026-12-23');
@@ -37,7 +62,7 @@ describe('§98 주최 쪽 상태 읽기', () => {
     expect(hostClosed(u, '무엇', '접수기간 필수 2026-06-09 ~ 2026-10-08 15:00:00 사업기간 접수 기간 `26.06.05(금) ~ 수시', today)).toBeNull(); // 칸과 본문이 다르면 둔다
     expect(hostClosed(u, '무엇', '접수기간 2026-09-01 ~ 2027-02-28', today)).toBeNull();
     expect(hostClosed('https://pms.ripc.org/smallbiz/', '무엇', '접수기간 2026-01-01 ~ 2026-02-01', today)).toBeNull(); // 첫 화면은 여러 사업이 섞임
-    expect([isDetail('https://gdtp.or.kr/post/3113'), isDetail('https://www.a.kr/')]).toEqual([true, false]);
+    expect([isDetail('https://gdtp.or.kr/post/3113'), isDetail('https://www.a.kr/'), isDetail('https://www.sbiz24.kr/#/pbanc/591')]).toEqual([true, false, true]);
   });
   it('글 제목에 붙은 끝남 표시만 읽고 다른 글의 표시와 마감일은 안 읽는다', () => {
     const n = '[강원] 춘천시 2026년 지식재산 국내분쟁 비용지원 사업 모집 연장 공고';
