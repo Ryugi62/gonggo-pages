@@ -33,7 +33,7 @@ const SRC_NOTE = '예정 달은 바뀔 수 있어요. 신청은 실제 공고가
 function body(r: SoonRow, today: string): string {
   const rel = r.l?.kind === 'rel' ? (() => { const d = dday(r.l!.deadline, today); return `<a class="up-rel" href="/g/${esc(r.l!.slug)}/"><span><small>관련 공고가 떴어요 · 기관이 내는 공고</small>${kept(r.l!.name)}</span><span class="bd${d.tone ? ` ${d.tone}` : ''}">${d.label}</span></a>`; })() : '';
   return `${r.summary ? `<p>${kept(r.summary)}</p>` : ''}<dl class="up-dl">${r.support.length ? `<dt>지원 내용</dt><dd><ul>${r.support.map((s) => `<li>${kept(s)}</li>`).join('')}</ul></dd>` : ''}`
-    + `${r.target ? `<dt>대상</dt><dd>${kept(r.target)}</dd>` : ''}${r.budget ? `<dt>예산</dt><dd>${kept(`${r.budget} (2027년 전체)`)}</dd>` : ''}`
+    + `${r.target ? `<dt>대상</dt><dd>${kept(r.target)}</dd>` : ''}${r.money ? `<dt>예산</dt><dd>${kept(r.money)}</dd>` : ''}`
     + `<dt>맡은 곳</dt><dd>${kept(r.gov)}${r.org ? `<br>${kept(r.org)}` : ''}</dd><dt>예정 달</dt><dd>${kept(r.when)}</dd></dl>${rel}`;
 }
 /** 폰: 줄 아래 펼침 */

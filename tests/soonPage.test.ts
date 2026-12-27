@@ -1,7 +1,7 @@
 // 곧 열릴 쪽(정한모양-곧열릴공고-2026-12-27): 잇기 규칙 §4, 꼬리표 §3, 거르기 §5, 줄 HTML, 입구 §1
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { linkOf, monthTag, soonRows, soonFilter, waitingCount, budgetText, typeShort, type Upcoming } from '../src/application/upcoming.ts';
+import { linkOf, monthTag, soonRows, soonFilter, waitingCount, budgetText, moneyText, typeShort, type Upcoming } from '../src/application/upcoming.ts';
 import { keepParts } from '../src/domain/format.ts';
 import { rowHtml, listHtml, monthChips, subLine, gwa, tagText, moreHtml, line3 } from '../src/application/soonView.ts';
 
@@ -35,6 +35,8 @@ describe('줄 글', () => {
   });
   it('예산과 갈래 줄임', () => {
     expect(budgetText('4,221')).toBe('4,221억 원'); expect(budgetText('-')).toBe('');
+    expect([moneyText('4,221', '4,411'), moneyText('5', '5'), moneyText('0', '1.8'), moneyText('', '165'), moneyText('0', ''), moneyText('', '비예산')])
+      .toEqual(['4,221억 원 (사업 전체 4,411억 원)', '5억 원', '사업 전체 1.8억 원', '사업 전체 165억 원', '', '']);
     expect([budgetText('0'), budgetText('0.0'), budgetText('0.006')]).toEqual(['', '', '0.006억 원']);
     expect(typeShort('멘토링 컨설팅 교육')).toBe('멘토링·교육'); expect(typeShort('기술개발 (R&D)')).toBe('기술개발(R&D)');
   });
@@ -69,7 +71,7 @@ describe('실제 자료(12/27)', () => {
 });
 
 describe('줄 HTML — 서버와 스크립트가 같은 함수', () => {
-  const r = soonRows([U({ id: 's27-a', biz: '<b>사업</b>', org: '창업진흥원', budget: '5', when: '’27.1월' })], [], '2026-12-27')[0];
+  const r = soonRows([U({ id: 's27-a', biz: '<b>사업</b>', org: '창업진흥원', budget: '5', total: '7', when: '’27.1월' })], [], '2026-12-27')[0];
   it('보통 줄은 눌러 펼치는 단추, 저장·신청 단추 없음, 글자는 이스케이프', () => {
     const h = rowHtml(r, '2026-12-27');
     expect(h).toContain('<button type="button" class="row up" aria-expanded="false" aria-controls="up-x-s27-a">');
@@ -89,7 +91,7 @@ describe('줄 HTML — 서버와 스크립트가 같은 함수', () => {
   });
   it('펼친 곳에 원문 링크와 바뀔 수 있다는 글', () => {
     const h = moreHtml(r, '2026-12-27', 'https://www.k-startup.go.kr/x');
-    expect(h).toContain('예정 달은 바뀔 수 있어요'); expect(h).toContain('href="https://www.k-startup.go.kr/x" target="_blank"'); expect(h.replace(/<\/?nobr>/g, '')).toContain('5억 원 (2027년 전체)');
+    expect(h).toContain('예정 달은 바뀔 수 있어요'); expect(h).toContain('href="https://www.k-startup.go.kr/x" target="_blank"'); expect(h.replace(/<\/?nobr>/g, '')).toContain('5억 원 (사업 전체 7억 원)');
   });
   it('펼친 본문 모든 칸이 줄 글과 같은 괄호·수 묶음을 거친다(12/27 검수 고침 2 — 사파리가 여는 괄호 뒤에서 줄을 바꿈)', () => {
     const g = soonRows([U({ id: 's27-k', biz: '팁스', gov: '기후에너지환경부(탈탄소녹색산업혁신과)', org: '중소벤처기업부(신산업기술창업과)', target: '초기청년창업자(만19세~39세)', summary: '창업기업(3년 이내) 지원', support: ['사업화 자금(최대 1억 원)'], budget: '156320', when: '’27.1월' })], [], '2026-12-27')[0];

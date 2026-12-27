@@ -2,7 +2,7 @@
 // 마감도 신청 주소도 없는 예고라 초안·알림·캘린더 판정에 섞지 않는다. 실제 공고가 수집되면 그 공고로 잇고 목록에서 뺀다. 순수.
 export type Upcoming = {
   id: string; month: string; when: string; reg: string; type: string; title: string; biz: string;
-  summary: string; support: string[]; target: string; budget: string; gov: string; org: string; note: string; section: string; scope: string;
+  summary: string; support: string[]; target: string; budget: string; /** 원문 괄호 속 사업예산(사업 전체). budget은 공고예산(새로 모집하는 몫) */ total?: string; gov: string; org: string; note: string; section: string; scope: string;
 };
 type Open = { slug: string; name: string; deadline?: string | null; rolling?: boolean; organizer?: string | null };
 const ROLE = /주관기관|운영기관|멘토기관|수행기관|위탁기관|협력기관/;
@@ -81,6 +81,12 @@ export const TYPE_SHORT: Record<string, string> = { '멘토링 컨설팅 교육'
 export const typeShort = (t: string): string => TYPE_SHORT[t] ?? t;
 /** 0은 금액이 아니라 새로 모집하는 몫(공고예산)이 따로 없다는 뜻이라 쓰지 않는다(12/27 0억 원 43줄) */
 export const budgetText = (b: string): string => (/[1-9]/.test(b) ? `${b.trim()}억 원` : '');
+/** 펼친 곳의 예산: 공고예산과 사업 전체가 다르면 둘 다, 공고예산이 없으면 사업 전체만(§92) */
+export function moneyText(budget: string, total = ''): string {
+  const b = budgetText(budget), t = budgetText(total);
+  if (!b) return t && `사업 전체 ${t}`;
+  return t && t !== b ? `${b} (사업 전체 ${t})` : b;
+}
 /** 꼬리표 달: 원문에 두 달이면 「2~3월」(’27.2월 또는 3월, ’27.3~4월, ’27.1~ 2월), (미정)(예정)은 뺀다. 그 밖엔 month의 달 */
 export function monthTag(u: Pick<Upcoming, 'month' | 'when'>): string {
   const m = Number(u.month.slice(5));
@@ -96,7 +102,7 @@ export function monthTag(u: Pick<Upcoming, 'month' | 'when'>): string {
 export const whenLong = (w: string): string => w.replace(/’27\./g, '2027년 ').replace(/’(\d\d)\./g, '20$1년 ').replace(/\s+/g, ' ').trim();
 
 /** 쪽 자료 한 줄(soon.json). l = 실제 공고 잇기, over = 예정 달이 지났는데 못 찾음 */
-export type SoonRow = { id: string; m: string; tag: string; when: string; reg: string; type: string; biz: string; summary: string; support: string[]; target: string; budget: string; gov: string; org: string; l?: Link; over?: boolean };
+export type SoonRow = { id: string; m: string; tag: string; when: string; reg: string; type: string; biz: string; summary: string; support: string[]; target: string; budget: string; money: string; gov: string; org: string; l?: Link; over?: boolean };
 const prevMonth = (ym: string): string => { const [y, m] = ym.split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
 /** 보일 줄과 순서: 예정 달 다음 달 말까지 보이고(지남), 한 달 안은 공고 떴어요 → 전국 → 예산 큰 순. 기관이 낸 공고만 뜬 줄은 그대로 예정 */
 export function soonRows(rows: readonly Upcoming[], open: readonly Open[], today: string): SoonRow[] {
@@ -104,7 +110,7 @@ export function soonRows(rows: readonly Upcoming[], open: readonly Open[], today
   const num = (b: string) => Number(b.replace(/[^\d.]/g, '')) || 0;
   return rows.filter((u) => u.month >= from).map((u): SoonRow => {
     const l = linkOf(u, open, today) ?? undefined;
-    return { id: u.id, m: u.month, tag: monthTag(u), when: whenLong(u.when), reg: u.reg, type: typeShort(u.type), biz: u.biz || u.title, summary: u.summary, support: u.support, target: u.target, budget: budgetText(u.budget), gov: u.gov, org: u.org, ...(l ? { l } : {}), ...(u.month < cur && l?.kind !== 'live' ? { over: true } : {}) };
+    return { id: u.id, m: u.month, tag: monthTag(u), when: whenLong(u.when), reg: u.reg, type: typeShort(u.type), biz: u.biz || u.title, summary: u.summary, support: u.support, target: u.target, budget: budgetText(u.budget), money: moneyText(u.budget, u.total), gov: u.gov, org: u.org, ...(l ? { l } : {}), ...(u.month < cur && l?.kind !== 'live' ? { over: true } : {}) };
   }).sort((a, b) => (a.m !== b.m ? (a.m < b.m ? -1 : 1)
     : (+(b.l?.kind === 'live') - +(a.l?.kind === 'live')) || (+(b.reg === '전국') - +(a.reg === '전국')) || (num(b.budget) - num(a.budget)) || (a.id < b.id ? -1 : 1)));
 }
