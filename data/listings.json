@@ -103090,6 +103090,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "lights-camera-action-quiz-9-whisper-network-rele-dcacd655",
+   "name": "Lights, Camera, Action : Quiz 9: Whisper Network Release",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2026-12-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/lights-camera-action-quiz-9-whisper-network-release-iim-rohtak-1892701",
+   "organizer": "Indian Institute of Management (IIM), Rohtak",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "mind-race-math-battle-02-live-1v1-maths-contest-8a1ecd4f",
    "name": "Mind Race Math Battle 02: Live 1v1 Maths Contest",
    "category": "공모전",
@@ -133161,6 +133186,31 @@
     "open": false,
     "unsure": true,
     "abroad": "인도에 있는 사람만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ideathon-0965fe34",
+   "name": "Ideathon",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-20",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/ideathon-plinth-2027-lnm-institute-of-information-technology-lnmiit-jaipur-1894986",
+   "organizer": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "prize": null,
+   "eligibilityQuote": "Open to students from all institutions.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
