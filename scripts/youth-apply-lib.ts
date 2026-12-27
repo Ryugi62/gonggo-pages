@@ -15,11 +15,16 @@ const ORG = /개인\s?신청\s?불가|컨소시엄|학교별 신청서|전국 �
 const LATER = /추후|(?:공고|시행|추진|모집|접수)\s?(?:할\s)?예정|상세 공고를 확인|시행 목표|공석 발생|공실\s?발생|공고가 뜨면|모집\s시\s|\d{4}년 이후|별도\s?공고/;
 const ACT = /신청|접수|가입|예약|제출|방문|등록|응모|청구|송부|후\s지원|직접\s?지원|선착순\s?지원|공개모집/;
 /** 신청 방법 칸에 신청하는 곳만 적은 것(「(온라인) 정부24」). 참고, 문의, 상이가 붙으면 근거로 보지 않는다 */
-const PLACE = /온라인|정부24|고용24|복지로|주민센터|복지센터|홈페이지|누리집|플랫폼|포털|정보망|https?:\/\//, ASIDE = /참고|참조|확인|문의|상이|고시|입학/;
+const PLACE = /온라인|정부24|고용24|복지로|주민센터|복지센터|홈페이지|누리집|플랫폼|포털|정보망|https?:\/\//, ASIDE = /참고|참조|확인|문의|상이|고시|입학|게시|공지|공개/;
+/** 신청이 없다고 적은 것(「별도 신청 없음」「신청 불필요」). 신청이라는 낱말이 있어도 근거가 아니다 */
+const NO_ACT = /(?:별도\s?)?(?:신청|접수)\s?(?:절차\s?)?(?:없음|없이|없습니다|불필요|필요\s?없|하지\s?않|안\s?함|대상\s?아님)/g;
 /** 신청 방법 글 하나를 읽는다. 문의처나 「별도 문의」만 있으면 근거가 아니다 */
 export function readMethod(text: string | undefined): ApplyVerdict | null {
   const t = flat(text), quote = t.slice(0, 120);
   if (EMPTY.test(t)) return null;
+  // 「방문 신청 불필요, 온라인 신청」처럼 다른 신청 길이 남으면 아래에서 읽는다
+  const rest = t.replace(NO_ACT, ' ');
+  if (rest !== t && !ACT.test(rest)) return { kind: 'none', quote };
   if (ORG.test(t)) return { kind: 'org', quote };
   if (LATER.test(t)) return { kind: 'unknown', quote };
   return ACT.test(t) || (PLACE.test(t) && !ASIDE.test(t)) ? { kind: 'open', quote } : null;
@@ -42,7 +47,8 @@ export function readPage(text: string): ApplyVerdict | null {
 export const readCounsel = (text: string): string | null => /상담[^.]{0,60}(?:전화|☎)\s*[:：]?\s*0\d{1,2}[-)]\s?\d{3,4}-\d{4}/.exec(text)?.[0] ?? null;
 
 /** 이름만으로 신청할 것이 없는 사업 */
-const NOTHING = /(?:건립|조성|구축|실태조사|통계|통계\s?작성|홍보|소식지|고도화|유지보수|연구용역)(?:\s?(?:사업|추진|작성|운영))?(?:\s*[('‘「].*)?$/;
+const NOTHING = /(?:건립|조성|구축|실태조사|통계|통계\s?작성|홍보|소식지|고도화|유지보수|연구용역)(?:[\s·]?(?:사업|추진|작성|운영))?(?:\s*[('‘「].*)?$/;
+const PORTAL_APPLY = /(?:정부24|고용24|복지로|포털|누리집|홈페이지|https?:\/\/).{0,60}?(?:신청|접수)(?!\s?(?:없|불필요))/;
 const ORG_TARGET = /(?:사업\s?(?:대상|주체)|참여 대학)\)?\s*[:：]?\s*[^,.]{0,20}대(?:학교?)?[,)(\s]|대학\s?\d+개교|\d+개\s?대학|수행대학|대학부설연구소/;
 
 /** pages = 걸린 주관 기관 쪽의 글(첫 화면은 넣지 않는다). null이면 못 읽은 쪽 */
@@ -51,8 +57,10 @@ export function judgeApply(p: YouthPolicy, pages: readonly (string | null)[], to
   const over = youthClosedQuote(p.APLY_PRD_SE_CD) ?? eventPast(p.PLCY_EXPLN_CN ?? '', today);
   if (over) return { kind: 'ended', quote: over };
   const own = readMethod(p.PLCY_APLY_MTHD_CN);
+  // 이름이 건립, 통계, 홍보 같은 사업은 신청 방법 글보다 이름을 먼저 본다(이메일 접수, 홈페이지 게시는 기관끼리 하는 일).
+  // 신청하는 누리집과 신청이 함께 적힌 것(「고용24를 통해 신청」)만 근거로 본다
+  if (NOTHING.test(name)) return own?.kind === 'open' && PORTAL_APPLY.test(flat(p.PLCY_APLY_MTHD_CN)) ? own : { kind: 'none', quote: own && own.kind !== 'open' ? own.quote : name };
   if (own) return own;
-  if (NOTHING.test(name)) return { kind: 'none', quote: name };
   const read = pages.filter((t): t is string => t !== null);
   for (const t of read) {
     const past = windowPast(t, today);
