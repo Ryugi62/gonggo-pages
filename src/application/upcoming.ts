@@ -81,11 +81,11 @@ export const TYPE_SHORT: Record<string, string> = { '멘토링 컨설팅 교육'
 export const typeShort = (t: string): string => TYPE_SHORT[t] ?? t;
 /** 0은 금액이 아니라 새로 모집하는 몫(공고예산)이 따로 없다는 뜻이라 쓰지 않는다(12/27 0억 원 43줄) */
 export const budgetText = (b: string): string => (/[1-9]/.test(b) ? `${b.trim()}억 원` : '');
-/** 펼친 곳의 예산: 공고예산과 사업 전체가 다르면 둘 다, 공고예산이 없으면 사업 전체만(§92) */
+/** 펼친 곳의 예산: 공고예산과 사업 전체가 다르면 이름을 붙여 한 줄씩, 공고예산이 없으면 사업 전체만(§92) */
 export function moneyText(budget: string, total = ''): string {
   const b = budgetText(budget), t = budgetText(total);
   if (!b) return t && `사업 전체 ${t}`;
-  return t && t !== b ? `${b} (사업 전체 ${t})` : b;
+  return t && t !== b ? `새로 모집 ${b}\n사업 전체 ${t}` : b;
 }
 /** 꼬리표 달: 원문에 두 달이면 「2~3월」(’27.2월 또는 3월, ’27.3~4월, ’27.1~ 2월), (미정)(예정)은 뺀다. 그 밖엔 month의 달 */
 export function monthTag(u: Pick<Upcoming, 'month' | 'when'>): string {
