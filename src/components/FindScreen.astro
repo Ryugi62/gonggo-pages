@@ -85,10 +85,10 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
 
 <button type="button" class="btn secondary block" id="more-btn" hidden>더 보기</button>
 </div>
-{/* 첫 그림 전에 한 번: 칸 최소 높이(건수 줄 아래부터 첫 화면 끝까지 — 안내 줄과 3일 안 마감 줄이 접혀도 아래 구역이 첫 화면에 안 들어온다)를 재고, 내 조건이 저장돼 있거나(맞아요 표시가 줄에 붙음) 줄이 달라질 수 있는 때(돌아오기·주소 조건·3일 안 마감만·늦은 순·마감 달력·빌드 날짜가 오늘 아님)면 서버 줄에 회색 틀(B)을 씌운다. 아니면 서버 줄 그대로(A) */}
+{/* 첫 그림 전에 한 번: 칸 최소 높이(건수 줄 아래부터 첫 화면 끝까지 — 안내 줄과 3일 안 마감 줄이 접혀도 아래 구역이 첫 화면에 안 들어온다)를 재고, 내 조건이 저장돼 있거나(맞아요 표시가 줄에 붙음) 줄이 달라질 수 있는 때(돌아오기·주소 조건·3일 안 마감만·늦은 순·마감 달력·빌드 날짜가 오늘 아님)면 서버 줄에 회색 틀(B)을 씌운다. 아니면 서버 줄 그대로(A). 분야·대상을 골라 뒀으면 그 칩 줄의 자리만 비워 둔다(글은 paintPicks가 — §104) */}
 <script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta');if(!b||!m)return;
 var fit=function(){try{var h=Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY));b.style.minHeight=Math.max(parseFloat(b.style.minHeight)||0,h,0)+'px';}catch(e){}};fit();window.gkFitList=fit;
-var sk=false,nf=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;var f=JSON.parse(sessionStorage.getItem('gk_find')||'null')||{},p=new URLSearchParams(location.search),t=p.get('q')||f.text||'',o=p.get('s')||f.sort||'soon';if(p.get('q')||p.get('c')||p.get('s'))sk=true;nf=!!(String(t).trim()||o!=='soon'||(f.due&&f.due!=='all')||f.topic||f.audience||sessionStorage.getItem('gk_find_soon')==='1');if(nf||(f.chip&&f.chip!=='all')||f.y>0)sk=true;if(localStorage.getItem('gk_start'))sk=true;if(document.querySelector('[data-due-open]')){var d=JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)sk=true;}}catch(e){sk=true;}
+var sk=false,nf=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;var f=JSON.parse(sessionStorage.getItem('gk_find')||'null')||{},p=new URLSearchParams(location.search),t=p.get('q')||f.text||'',o=p.get('s')||f.sort||'soon';if(p.get('q')||p.get('c')||p.get('s'))sk=true;nf=!!(String(t).trim()||o!=='soon'||(f.due&&f.due!=='all')||f.topic||f.audience||sessionStorage.getItem('gk_find_soon')==='1');if(nf||(f.chip&&f.chip!=='all')||f.y>0)sk=true;if(f.topic||f.audience){var c=document.getElementById('facet-clear');c.classList.add('hold');c.hidden=false;}if(localStorage.getItem('gk_start'))sk=true;if(document.querySelector('[data-due-open]')){var d=JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)sk=true;}}catch(e){sk=true;}
 if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('sk');});if(nf){var r=document.getElementById('soon-row');if(r)r.hidden=true;}})();</script>
 <div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 
@@ -137,6 +137,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   .find-meta .chip.sort { gap: 4px; flex: none; }
   .find-chips .chip.on { background: var(--btn); color: var(--on-brand); }
   #facet-clear { margin-top: 8px; }
+  #facet-clear.hold { visibility: hidden; min-height: 44px; }
   #find-meta[hidden], #list-wrap[hidden], #facet-clear[hidden], .find-chips .chip[hidden] { display: none; }
   .find-count { margin: 0; font-size: 14px; }
   /* §87 목록 자료를 받는 동안 줄은 안 보이되 자리는 남긴다 — 접으면 아래 분류 구역이 올라왔다 내려간다. 불러오는 글은 건수 자리에 겹친다 */
@@ -362,7 +363,8 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   // 되살리기 전에는 저장하지 않는다 — 브라우저가 스크롤을 먼저 되돌리며 낸 scroll 이벤트가 기본값으로 저장 값을 덮어쓰던 결함(12/08 4회차 r1, 2,400px에서 재현)
   history.scrollRestoration = 'manual';
   let ready = false;
-  const save = () => { if (!ready) return; try { sessionStorage.setItem(KEY, serializeFind(st, window.scrollY)); sessionStorage.setItem(SOON_KEY, soonOnly ? '1' : ''); } catch { /* 무시 */ } };
+  const store = (y: number) => { try { sessionStorage.setItem(KEY, serializeFind(st, y)); sessionStorage.setItem(SOON_KEY, soonOnly ? '1' : ''); } catch { /* 무시 */ } };
+  const save = () => { if (!ready) return; store(window.scrollY); };
   const restore = (): number | null => {
     let raw: string | null = null;
     try { raw = sessionStorage.getItem(KEY); } catch { raw = null; }
@@ -380,7 +382,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   const dropOldQuery = () => { const rest = withoutFindQuery(location.search); if (rest !== location.search) history.replaceState(history.state, '', location.pathname + rest + location.hash); };
   // 필터에서 보기를 눌러 돌아왔으면 저장한 조건이 먼저 — 주소의 옛 조건은 뺀다. 필터에서 뒤로만 누르면 표시가 없어 받은 주소 그대로
   const urlOrFilter = () => { let f = false; try { f = takeFromFilter(sessionStorage); } catch { f = false; } if (f) dropOldQuery(); else fromUrl(); };
-  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); restore(); urlOrFilter(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
+  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); initialY = restore(); urlOrFilter(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } else paintPicks(); } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
 
   const polish = new Set(($('find-search').dataset.polish ?? '').split(' '));
   function rowOf(l: Visible): HTMLLIElement {
@@ -406,8 +408,23 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     a.append(bd, rt); li.append(a); marks.add(li,l.slug,l.name); preview?.add(li,l); teams?.add(li,l.slug); return li;
   }
 
+  /** 고른 조건 표시(칩, ✕ 칩, 필터 숫자, 검색어, 순서 글) — 목록 자료와 상관없이 조건만 보고 그린다(§104). 이 표시를 그리는 곳은 여기 하나 */
+  function paintPicks() {
+    $('soon-chip').hidden = !soonOnly;
+    $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
+    $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
+    const label = facetLabel(st);
+    $('facet-clear').hidden = !label; $('facet-clear').classList.remove('hold'); $('facet-clear').textContent = label ? label + ' ✕' : '';
+    const n = activeFilterCount(st); const fb = $('flt-badge'); fb.hidden = n === 0; fb.textContent = String(n);   // 필터 페이지에서 고른 조건 수
+    $('flt').setAttribute('aria-label', n ? `필터 · ${n}개 적용` : '필터');
+    const ap = appliedChip(st); const ac = $<HTMLButtonElement>('applied');   // 칩에 없는 분류·마감 범위도 결과 위에서 켜진다 — 누르면 그 값만 풀린다
+    ac.hidden = !ap; if (ap) { ac.textContent = `${ap.label} ✕`; ac.setAttribute('aria-label', `${ap.label} 적용 중 · 누르면 풀어요`); ac.dataset.clear = JSON.stringify(ap.clear); }
+    document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => { const on = c.dataset.chip === st.chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+    $<HTMLInputElement>('q').value = st.text;
+  }
+
   function paint() {
-    syncToggle(); announce('');
+    syncToggle(); announce(''); paintPicks();
     const source = choice.open && choice.saved && linked.length ? [...pool!,...linked] : pool!;
     allMatches = findRows(openRowsNow(source, kstNow()), st, today);
     if (soonOnly) allMatches = foldRows(allMatches.filter((l) => isSoon(l, today)), today, 0).soon;
@@ -415,21 +432,10 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     const fold = !soonOnly && !choice.open && canFold(st) ? foldRows(all, today) : null;
     result = fold ? fold.rest : all;
     const soonRow = $('soon-row'); soonRow.hidden = !fold?.soon.length; soonRow.querySelector('b')!.textContent = soonLine(fold?.soon.length ?? 0);
-    $('soon-chip').hidden = !soonOnly;
     const aiCount=all.filter(l=>l.aiUse==='ALLOWED'||l.aiUse==='FORBIDDEN').length;
     $('ai-note').hidden=!result.length;
     $('ai-note').textContent=aiNoteLine(aiCount);
     $('count').textContent = String(all.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
-    $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
-    const label = facetLabel(st);
-    $('facet-clear').hidden = !label; $('facet-clear').textContent = label ? label + ' ✕' : '';
-    const n = activeFilterCount(st); const fb = $('flt-badge'); fb.hidden = n === 0; fb.textContent = String(n);   // 필터 페이지에서 고른 조건 수
-    $('flt').setAttribute('aria-label', n ? `필터 · ${n}개 적용` : '필터');
-    const ap = appliedChip(st); const ac = $<HTMLButtonElement>('applied');   // 칩에 없는 분류·마감 범위도 결과 위에서 켜진다 — 누르면 그 값만 풀린다
-    ac.hidden = !ap; if (ap) { ac.textContent = `${ap.label} ✕`; ac.setAttribute('aria-label', `${ap.label} 적용 중 · 누르면 풀어요`); ac.dataset.clear = JSON.stringify(ap.clear); }
-    document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => { const on = c.dataset.chip === st.chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
-    $<HTMLInputElement>('q').value = st.text;
     $('empty').hidden = result.length > 0;
     const eh = searchEmptyLine(st.text); $('empty-hint').textContent = eh ?? ''; $('empty-hint').hidden = !eh;   // 검색어가 있는 0건엔 해결 한 줄
     $('empty-bar').hidden = result.length > 0;
@@ -454,13 +460,15 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   }
 
   const apply = () => { st.shown = FIND_PAGE; paint(); save(); dropOldQuery(); };
+  // 사람이 조건을 바꿨다. 목록이 아직 없으면(받는 중, 못 받음) 표시만 바로 바꾸고 맨 위 자리로 저장한다 — 목록은 다시 불러오기가 맡는다(§104)
+  const changed = () => { touched = true; if (pool) { apply(); return; } st.shown = FIND_PAGE; paintPicks(); store(0); dropOldQuery(); };
   let tick = 0;
   let watching = false;
 
   // 네트워크 응답 뒤에 사용자가 먼저 쓴 검색어를 덮어쓰지 않는다.
-  const initialY = restore();
+  let initialY = restore();
   urlOrFilter();
-  $<HTMLInputElement>('q').value = st.text;
+  paintPicks();   // 자료를 기다리지 않는다
   let touched = false;
   let skeleton = $('list-wrap').classList.contains('sk');
   async function load() {
@@ -519,14 +527,14 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && st.shown < FIND_AUTO) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }
   }
 
-  $<HTMLInputElement>('q').addEventListener('input', (e) => { st.text = (e.target as HTMLInputElement).value; touched = true; if (pool) apply(); });
-  document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => c.addEventListener('click', () => { st.chip = c.dataset.chip as FindChip; touched = true; if (pool) apply(); }));
-  $('applied').addEventListener('click', (e) => { const c = JSON.parse((e.currentTarget as HTMLElement).dataset.clear ?? '{}') as { chip?: FindChip; due?: 'all' }; if (c.chip) st.chip = c.chip; if (c.due) st.due = c.due; touched = true; if (pool) apply(); });
-  const setSoon = (on: boolean) => { soonOnly = on; touched = true; if (pool) apply(); };
+  $<HTMLInputElement>('q').addEventListener('input', (e) => { st.text = (e.target as HTMLInputElement).value; changed(); });
+  document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => c.addEventListener('click', () => { st.chip = c.dataset.chip as FindChip; changed(); }));
+  $('applied').addEventListener('click', (e) => { const c = JSON.parse((e.currentTarget as HTMLElement).dataset.clear ?? '{}') as { chip?: FindChip; due?: 'all' }; if (c.chip) st.chip = c.chip; if (c.due) st.due = c.due; changed(); });
+  const setSoon = (on: boolean) => { soonOnly = on; changed(); };
   $('soon-row').addEventListener('click', () => { setSoon(true); $('soon-chip').focus({ preventScroll: true }); $('soon-chip').scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
-  $('soon-chip').addEventListener('click', () => { setSoon(false); $('soon-row').focus({ preventScroll: true }); });
-  $('facet-clear').addEventListener('click', () => { st.topic = st.audience = ''; touched = true; if (pool) apply(); });
-  $('sort').addEventListener('click', () => { st.sort = st.sort === 'soon' ? 'late' : 'soon'; touched = true; if (pool) apply(); });
+  $('soon-chip').addEventListener('click', () => { setSoon(false); (pool ? $('soon-row') : document.querySelector<HTMLElement>('[data-chip=all]')!).focus({ preventScroll: true }); });
+  $('facet-clear').addEventListener('click', () => { st.topic = st.audience = ''; changed(); });
+  $('sort').addEventListener('click', () => { st.sort = st.sort === 'soon' ? 'late' : 'soon'; changed(); });
   $('more-btn').addEventListener('click', () => { more(); save(); });
   $('reset-find').addEventListener('click', () => {
     if (opener) { choice = calendarState(null,today); updateDates(); }
