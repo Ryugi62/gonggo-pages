@@ -199,6 +199,10 @@
   "to": "1-a52b2648",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611290002"
  },
+ "1-gsc-1f2d0003": {
+  "to": "1-gsc-c694c0ed",
+  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240021"
+ },
  "1-rayple-ai-8f0e44d3": {
   "to": "1-rayple-ai-0692f361",
   "url": "https://www.all-con.co.kr/view/contest/545674"
@@ -214,6 +218,10 @@
  "1-rayple-ai-d2bc8c72": {
   "to": "1-rayple-ai-0692f361",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611300032"
+ },
+ "1-x-ace-etf-02a1b3ef": {
+  "to": "1-x-ace-etf-ace-ace-etf-bfbfa7f6",
+  "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113088"
  },
  "10-20ce223e": {
   "to": "10-76b3f281",
@@ -611,6 +619,10 @@
   "to": "2026-42509774",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612010017"
  },
+ "2026-0fba96a7": {
+  "to": "2026-e3fca0a7",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127545"
+ },
  "2026-1-37df5f20": {
   "to": "2026-1-f33e0690",
   "url": "https://linkareer.com/activity/371725"
@@ -843,9 +855,21 @@
   "to": "2026-b1ec174d",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611130039"
  },
+ "2026-8e7743a0": {
+  "to": "g-space-tips-2026-g-demoday-g-mentoring-day-8bb6d968",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118858"
+ },
  "2026-8ec003c0": {
   "to": "2026-bbd372ea",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612040062"
+ },
+ "2026-97737b41": {
+  "to": "2026-1f3fcd97",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126620"
+ },
+ "2026-9977584e": {
+  "to": "2026-d396e9c4",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121221"
  },
  "2026-9b612ca8": {
   "to": "2026-5aef268a",
@@ -922,6 +946,10 @@
  "2026-ai-c9d964b5": {
   "to": "2026-ai-86ce0142",
   "url": "https://linkareer.com/activity/359799"
+ },
+ "2026-ai-dde05815": {
+  "to": "ai-2026-ec4c33b8",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126877"
  },
  "2026-ai-e825cfce": {
   "to": "2026-ai-43f222f5",
@@ -1019,6 +1047,10 @@
   "to": "2026-girl-group-project-8a7d3180",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611100040"
  },
+ "2026-iot-100194ea": {
+  "to": "kea-2026-iot-91a27f81",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128348"
+ },
  "2026-jst-dream-up-9e022272": {
   "to": "2026-jst-dream-up-e1c53051",
   "url": "https://linkareer.com/activity/371391"
@@ -1099,6 +1131,10 @@
   "to": "2027-8edc8ccc",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612030016"
  },
+ "2027-06c22fef": {
+  "to": "2027-5beb1beb",
+  "url": "https://www.all-con.co.kr/view/contest/546483"
+ },
  "2027-076e942f": {
   "to": "2027-16f22fee",
   "url": "https://linkareer.com/activity/371329"
@@ -1159,12 +1195,16 @@
   "to": "2027-1-4acb01ed",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612160050"
  },
+ "2027-11-aco-458d537b": {
+  "to": "2027-11-aco-7679bfb1",
+  "url": "https://linkareer.com/activity/372636"
+ },
  "2027-11-aco-8364fa9a": {
-  "to": "2027-11-aco-458d537b",
+  "to": "2027-11-aco-7679bfb1",
   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112994"
  },
  "2027-11-aco-ce6e5c3f": {
-  "to": "2027-11-aco-458d537b",
+  "to": "2027-11-aco-7679bfb1",
   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113738"
  },
  "2027-12-31-dbf40537": {
@@ -1328,7 +1368,7 @@
   "url": "https://linkareer.com/activity/372689"
  },
  "2027-43ef1d80": {
-  "to": "2027-f6cfc8f7",
+  "to": "2027-46b06768",
   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180006"
  },
  "2027-46dc68c5": {
@@ -1454,6 +1494,10 @@
  "2027-78cbb592": {
   "to": "2027-3792a562",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&str_no=202611200007"
+ },
+ "2027-7c7c98d4": {
+  "to": "2027-dd7df6f5",
+  "url": "https://www.campuspick.com/activity/view?id=37423"
  },
  "2027-8-069e369c": {
   "to": "2027-8-b915268d",
@@ -1658,6 +1702,10 @@
  "2027-ee3212ba": {
   "to": "2027-62790cf9",
   "url": "https://www.all-con.co.kr/view/contest/546011"
+ },
+ "2027-f6cfc8f7": {
+  "to": "2027-46b06768",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128450"
  },
  "2027-h-a-n-d-cb31b613": {
   "to": "2027-acda2538",
@@ -2019,6 +2067,10 @@
   "to": "4-06538a63",
   "url": "https://linkareer.com/activity/370766"
  },
+ "4-4e360698": {
+  "to": "4-79e4aad7",
+  "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113045"
+ },
  "4-6e87fc16": {
   "to": "4-fc645223",
   "url": "https://www.all-con.co.kr/view/contest/545907"
@@ -2310,6 +2362,10 @@
  "ai-0eb09b49": {
   "to": "ai-eb693bde",
   "url": "https://linkareer.com/activity/368649"
+ },
+ "ai-1-200-69a1f5d8": {
+  "to": "ai-f15b454a",
+  "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113091"
  },
  "ai-11ed1b9f": {
   "to": "ai-6ceac3bb",
@@ -2707,6 +2763,10 @@
   "to": "g-1834fe0e",
   "url": "https://www.all-con.co.kr/view/contest/546271"
  },
+ "g-2e17b099": {
+  "to": "announcement-on-the-call-for-applications-for-re-3f53036b",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118430"
+ },
  "g-3167bf86": {
   "to": "g-da36767f",
   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260922005400113552?isNew=N"
@@ -2867,6 +2927,10 @@
   "to": "g-8f143a8b",
   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612040053"
  },
+ "g-7cdff129": {
+  "to": "2026-0dd4ef5c",
+  "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113050"
+ },
  "g-8162d8e5": {
   "to": "g-2e215e10",
   "url": "https://linkareer.com/activity/366319"
@@ -2966,6 +3030,10 @@
  "g-aae79acc": {
   "to": "g-369cfaf6",
   "url": "https://linkareer.com/activity/370684"
+ },
+ "g-ac37806f": {
+  "to": "g-76ea09fd",
+  "url": "https://gnstartup.kr/business/8339db24-725a-45bc-baf9-d778adc7b0d8/10806/detail"
  },
  "g-b3fa9305": {
   "to": "g-24ee9db8",
