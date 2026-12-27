@@ -86,6 +86,7 @@ export function landPhrase(land: string, evidence: readonly string[]): string {
 export function confirmElig(l: Src, said: readonly string[], narrow: string | null, lands: readonly string[] = []): Confirmed {
   const had = l.constraints.unsure === true;
   const { unsure: _u, abroad: _a, ...base } = l.constraints;
+  if ((base.region || base.regions?.length) && lands.some(line => /^관할 *구역 *[:：].*[가-힣]{1,6}[군구](?:[ (,]|$)/.test(line))) base.unsure = true;
   const claims = l.tags.some((t) => t === '누구나' || t === '대학생' || t === '신입생');
   const quote = l.eligibilityQuote, cell = !!quote && isClassCell(quote);
   const squash = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '');

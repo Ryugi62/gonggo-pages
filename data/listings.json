@@ -153124,7 +153124,8 @@
     "business": [
      "사업자"
     ],
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"

@@ -63,3 +63,10 @@ it.each([['담양군, 화순군, 무안군','전남'], ['충북 청주시, 증�
   const c = parseConstraints(`참여가능 지역 : ${places}`, '[전남광주] 참여기업 모집');
   expect(c).toMatchObject({ region, unsure: true });
 });
+it('관할구역이 일부 시군구인 도약장려금', async () => {
+  const { confirmElig } = await import('../src/domain/eligConfirm.ts');
+  const l = JSON.parse((await import('node:fs')).readFileSync('data/listings.json','utf8')).listings.find((x: {slug:string}) => x.slug === '2026-db249987');
+  const lines = ['관할구역 : 대구광역시 서구, 달서구, 달성군, 남구, 경상북도 칠곡군(석적 3공단 제외), 고령군, 성주군'];
+  const c = confirmElig({...l, constraints:parseConstraints(l.eligibilityQuote,l.name)}, [], null, lines).constraints;
+  expect(['대구','경북','서울',null].map(r => matchListing(c,who(r)))).toEqual(['확인 필요','확인 필요','안 맞음','확인 필요']);
+});
