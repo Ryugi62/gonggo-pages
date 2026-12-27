@@ -17,5 +17,5 @@ describe('AC-104-2 목록 없이 바꿔도 저장한다', () => {
   it('스크롤 저장은 되살린 뒤에만', () => { expect(src).toContain('const save = () => { if (!ready) return; store(window.scrollY); };'); });
 });
 describe('AC-104-4 칩 줄 자리', () => {
-  it('첫 그림 전 스크립트는 자리만 비우고, 그릴 때 걷는다', () => { expect(count("classList.add('hold')")).toBe(1); expect(count("classList.remove('hold')")).toBe(1); });
+  it('첫 그림 전 스크립트는 자리만 비우고, 그릴 때 걷는다', () => { expect(count("c.classList.add('pre')")).toBe(1); expect(count("$('facet-clear').classList.remove('pre')")).toBe(1); });
 });

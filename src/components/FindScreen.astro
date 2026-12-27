@@ -88,7 +88,7 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
 {/* 첫 그림 전에 한 번: 칸 최소 높이(건수 줄 아래부터 첫 화면 끝까지 — 안내 줄과 3일 안 마감 줄이 접혀도 아래 구역이 첫 화면에 안 들어온다)를 재고, 내 조건이 저장돼 있거나(맞아요 표시가 줄에 붙음) 줄이 달라질 수 있는 때(돌아오기·주소 조건·3일 안 마감만·늦은 순·마감 달력·빌드 날짜가 오늘 아님)면 서버 줄에 회색 틀(B)을 씌운다. 아니면 서버 줄 그대로(A). 분야·대상을 골라 뒀으면 그 칩 줄의 자리만 비워 둔다(글은 paintPicks가 — §104) */}
 <script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta');if(!b||!m)return;
 var fit=function(){try{var h=Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY));b.style.minHeight=Math.max(parseFloat(b.style.minHeight)||0,h,0)+'px';}catch(e){}};fit();window.gkFitList=fit;
-var sk=false,nf=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;var f=JSON.parse(sessionStorage.getItem('gk_find')||'null')||{},p=new URLSearchParams(location.search),t=p.get('q')||f.text||'',o=p.get('s')||f.sort||'soon';if(p.get('q')||p.get('c')||p.get('s'))sk=true;nf=!!(String(t).trim()||o!=='soon'||(f.due&&f.due!=='all')||f.topic||f.audience||sessionStorage.getItem('gk_find_soon')==='1');if(nf||(f.chip&&f.chip!=='all')||f.y>0)sk=true;if(f.topic||f.audience){var c=document.getElementById('facet-clear');c.classList.add('hold');c.hidden=false;}if(localStorage.getItem('gk_start'))sk=true;if(document.querySelector('[data-due-open]')){var d=JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)sk=true;}}catch(e){sk=true;}
+var sk=false,nf=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;var f=JSON.parse(sessionStorage.getItem('gk_find')||'null')||{},p=new URLSearchParams(location.search),t=p.get('q')||f.text||'',o=p.get('s')||f.sort||'soon';if(p.get('q')||p.get('c')||p.get('s'))sk=true;nf=!!(String(t).trim()||o!=='soon'||(f.due&&f.due!=='all')||f.topic||f.audience||sessionStorage.getItem('gk_find_soon')==='1');if(nf||(f.chip&&f.chip!=='all')||f.y>0)sk=true;if(f.topic||f.audience){var c=document.getElementById('facet-clear');c.classList.add('pre');c.hidden=false;}if(localStorage.getItem('gk_start'))sk=true;if(document.querySelector('[data-due-open]')){var d=JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)sk=true;}}catch(e){sk=true;}
 if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('sk');});if(nf){var r=document.getElementById('soon-row');if(r)r.hidden=true;}})();</script>
 <div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
 
@@ -137,7 +137,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   .find-meta .chip.sort { gap: 4px; flex: none; }
   .find-chips .chip.on { background: var(--btn); color: var(--on-brand); }
   #facet-clear { margin-top: 8px; }
-  #facet-clear.hold { visibility: hidden; min-height: 44px; }
+  #facet-clear.pre { visibility: hidden; min-height: 44px; }
   #find-meta[hidden], #list-wrap[hidden], #facet-clear[hidden], .find-chips .chip[hidden] { display: none; }
   .find-count { margin: 0; font-size: 14px; }
   /* §87 목록 자료를 받는 동안 줄은 안 보이되 자리는 남긴다 — 접으면 아래 분류 구역이 올라왔다 내려간다. 불러오는 글은 건수 자리에 겹친다 */
@@ -414,7 +414,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
     $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
     const label = facetLabel(st);
-    $('facet-clear').hidden = !label; $('facet-clear').classList.remove('hold'); $('facet-clear').textContent = label ? label + ' ✕' : '';
+    $('facet-clear').hidden = !label; $('facet-clear').classList.remove('pre'); $('facet-clear').textContent = label ? label + ' ✕' : '';
     const n = activeFilterCount(st); const fb = $('flt-badge'); fb.hidden = n === 0; fb.textContent = String(n);   // 필터 페이지에서 고른 조건 수
     $('flt').setAttribute('aria-label', n ? `필터 · ${n}개 적용` : '필터');
     const ap = appliedChip(st); const ac = $<HTMLButtonElement>('applied');   // 칩에 없는 분류·마감 범위도 결과 위에서 켜진다 — 누르면 그 값만 풀린다
