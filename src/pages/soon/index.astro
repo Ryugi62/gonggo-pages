@@ -181,10 +181,13 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
   });
   $('up-q').addEventListener('click', () => { f.q = ''; open.clear(); syncUrl(); render(); });
 
-  // 뒤로 오면 펼친 줄과 굴린 자리를 그대로
-  const viewKey = () => `${KEY}:${location.search}`;
+  // 뒤로 오거나 새로 고치면 펼친 줄과 굴린 자리를 그대로, 링크로 새로 들어오면 맨 위(§94).
+  // 표는 방문 기록 칸마다 하나(history.state)라 뒤로·새로고침에만 남아 있고, 새로 들어온 칸에는 없다
+  const visit: string = history.state?.up ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  history.replaceState({ ...history.state, up: visit }, '');
+  const viewKey = `${KEY}:${visit}`;
   let ready = false;
-  function save() { if (!ready) return; try { sessionStorage.setItem(viewKey(), JSON.stringify({ y: scrollY, open: [...open], picked })); } catch { /* 이번 화면만 */ } }
+  function save() { if (!ready) return; try { sessionStorage.setItem(viewKey, JSON.stringify({ y: scrollY, open: [...open], picked })); } catch { /* 이번 화면만 */ } }
   addEventListener('pagehide', save);
   history.scrollRestoration = 'manual';
 
@@ -196,7 +199,7 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
       const j = await r.json(); rows = j.rows as SoonRow[]; today = j.today ?? BUILD;
     } catch { $('up-err').hidden = false; return; }
     let back: { y: number; open: string[]; picked: string } | null = null;
-    try { back = JSON.parse(sessionStorage.getItem(viewKey()) ?? 'null'); } catch { back = null; }
+    try { back = JSON.parse(sessionStorage.getItem(viewKey) ?? 'null'); } catch { back = null; }
     if (back) { back.open.forEach((id) => open.add(id)); picked = back.picked ?? ''; }
     render();
     if (back?.y) scrollTo({ top: back.y });
@@ -241,6 +244,8 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
   .row.up .rt span.up-live { display: inline-block; margin: 0 0 4px; padding: 2px 6px; border-radius: 6px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; line-height: 16px; }
   .row.up .rt span.cmp { color: var(--muted); }
   .row.up:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  /* 펼친 줄은 아래에 요약이 바로 붙어 있어 올림·눌림 둘레(8px)의 아래쪽만 자른다 — 요약 첫 줄 글자를 덮었다(§94) */
+  .row.up[aria-expanded="true"]:not(:focus-visible) { clip-path: inset(-8px -8px 0px); }
   .up-more { padding: 0 0 20px; }
   .up-more > p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--sub); }
   .up-dl { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 12px; margin: 16px 0 0; font-size: 14px; line-height: 1.6; }
