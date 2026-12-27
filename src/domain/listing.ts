@@ -21,6 +21,8 @@ export interface PublicListing {
   /** 조항 판독 — 원문 인용만 */
   clauses: Clause[];
   aiUse: AiUseVerdict;
+  /** 신청 방법과 제출 서류에 쓰는 글이 없는 온통청년 정책(§105) — 초안 대신 요건 검토. 있는 것만 붙는다 */
+  formOnly?: boolean;
   /** 부문마다 마감이 다른 공고만(§70) — track = 지금 마감이 어느 부문 것인지. 자료 파일에는 없고 읽을 때 붙는다 */
   track?: string;
   tracks?: readonly DeadlineTrack[];

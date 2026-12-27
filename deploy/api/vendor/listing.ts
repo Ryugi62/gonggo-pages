@@ -11,6 +11,8 @@ export interface Constraints {
   maxAge: number | null;
   studentOnly: boolean;
   region: string | null;
+  /** 여러 시도를 묶은 자격(「대구·경북 소재」) — 그 가운데 한 곳이면 된다. region과 같이 오지 않는다(12/27 #462c) */
+  regions?: string[] | null;
   business: BusinessStatus[] | null;
   open: boolean;
   /** 원문 자격을 다 읽었는지 확신할 수 없음 — 「맞음」이라 하지 않는다(안 맞는 것은 그대로 안 맞음) */
@@ -44,6 +46,10 @@ export interface Listing {
   deliverable: string | null;
   /** 원문(공고 내용·자격·심사)에 빌려 주는 말(융자·대출·이차보전·보증료…)이 있다 — 원문을 가진 쪽이 lendingText로 채운다(12/26). 없으면 모름 */
   lending?: boolean;
+  /** 원문의 신청 방법과 제출 서류에 쓰는 글(계획서·자기소개서…)이 없는 정책(12/28 온통청년). 원문을 가진 웹이 채운다. 없으면 모름 */
+  formOnly?: boolean;
+  /** 기업마당 사업수행기관 이름(주최가 빈 글만, 12/26 같은 이름 줄) — 목록 둘째 줄 누가(whoLine)의 재료. 원문 칸을 가진 웹 빌드가 채운다 */
+  agency?: string;
   /** 채점표 인용(원문 평가 문장·주최 목적·심사위원) — 원문을 못 읽었으면 없음 */
   kit?: KitQuotes | null;
 }

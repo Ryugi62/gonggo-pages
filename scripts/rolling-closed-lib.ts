@@ -17,6 +17,10 @@ export function youthStates(payload: string): Map<string, string> | null {
 /** 원문이 마감일 때만 근거 문장. 목록에 없다는 것만으로는 닫지 않는다 */
 export const youthClosedQuote = (state: string | undefined): string | null => (state === '마감' ? '온통청년 신청기간: 마감' : null);
 
+/** §105 — 상시로 적혀 있어도 온통청년이 적은 사업 기간이 지났으면 끝난 것이다(칸이 비었거나 0이면 모른다) */
+export const youthTermPast = (row: { APLY_PRD_SE_CD?: string; BIZ_PRD_BGNG_YMD?: string; BIZ_PRD_END_YMD?: string } | undefined, today: string): string | null =>
+  row?.APLY_PRD_SE_CD === '상시' && /^\d{8}$/.test(row.BIZ_PRD_END_YMD ?? '') && row.BIZ_PRD_END_YMD! < today.replaceAll('-', '') ? `온통청년 사업기간: ${row.BIZ_PRD_BGNG_YMD ?? ''}~${row.BIZ_PRD_END_YMD}` : null;
+
 /** 슈퍼팀 지원금 이름(주소 끝) */
 export const superteamSlug = (url: string): string | null => /^https?:\/\/earn\.superteam\.fun\/grants\/([^/?#]+)/.exec(url)?.[1] ?? null;
 export const PAUSED_QUOTE = 'Applications Paused (슈퍼팀 지원 멈춤)';
@@ -91,7 +95,7 @@ export function chungbukPast(text: string, today: string): string | null {
   return end < today && Number(r[5]) >= Number(r[2]) ? `신청시기 ${m[1]!.trim()}` : null;
 }
 
-type YouthRow = { DOCID?: string; PLCY_EXPLN_CN?: string; APLY_URL_ADDR?: string; REF_URL_ADDR1?: string; REF_URL_ADDR2?: string };
+type YouthRow = { DOCID?: string; APLY_PRD_SE_CD?: string; BIZ_PRD_BGNG_YMD?: string; BIZ_PRD_END_YMD?: string; PLCY_EXPLN_CN?: string; APLY_URL_ADDR?: string; REF_URL_ADDR1?: string; REF_URL_ADDR2?: string };
 /** 온통청년 찾기 답 → 정책 번호 → 한 줄(글과 주관 기관 주소) */
 export function youthRows(payload: string): Map<string, YouthRow> {
   try { return new Map(((JSON.parse(payload) as { searchResult?: { youthpolicy?: YouthRow[] } }).searchResult?.youthpolicy ?? []).filter((r) => r.DOCID).map((r) => [r.DOCID!, r])); } catch { return new Map(); }

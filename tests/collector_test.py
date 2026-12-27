@@ -163,6 +163,25 @@ class RowsTest(unittest.TestCase):
 class RunTest(unittest.TestCase):
     """AC-60-6 — 채널 하나 실패해도 계속, 0건 채널은 오류."""
 
+    def test_youth(self):
+        """SPEC §105 AC-105-1 — 온통청년 목록 한 번. 마감과 끝날이 지난 것은 빼고, 날짜가 0이면 상시"""
+        row = lambda i, st, end, nm="청년 이사비 지원": {"DOCID": i, "PLCY_NM": nm, "APLY_PRD_SE_CD": st, "APLY_PRD_END_YMD": end, "SPRVSN_INST_CD_NM": "진주시"}  # noqa: E731
+        raw = json.dumps({"searchResult": {"youthpolicy": [row("1", "상시", "0"), row("2", "진행중", "20991231"), row("3", "마감", "20200101"), row("4", "진행중", "20200101"), row("", "상시", "0"), row("6", "상시", "20991130")]}})
+        asked = []
+
+        def fetch(url, headers=None, post=None):
+            asked.append((url, post))
+            return raw
+        rows, report = collect.run(fetch, TODAY, channels=["youth"])
+        self.assertEqual([(r["url"].rsplit("/", 1)[1], r["due"]) for r in rows], [("1", "상시"), ("2", "2099-12-31"), ("6", "상시")])
+        self.assertEqual((report["youth"]["n"], report["youth"]["error"], len(asked)), (3, None, 1))
+        self.assertTrue(all(r["kind"] == "지원사업" and r["source"] == "온통청년" for r in rows))
+
+    def test_youth_broken_is_error(self):
+        rows, report = collect.run(lambda *a, **k: "<html>점검</html>", TODAY, channels=["youth"])
+        self.assertEqual((rows, report["youth"]["n"]), ([], 0))
+        self.assertTrue(report["youth"]["error"])
+
     def fake(self, broken=()):
         seen = {}
         files = {"wevity.com": "wevity.html", "all-con.co.kr": "allcon.json", "thinkcontest.com": "thinkcontest.json"}

@@ -11,6 +11,8 @@ export const PUBLIC_KEYS = [
   'slug', 'name', 'category', 'kind', 'deadline', 'deadlineTime', 'rolling', 'url',
   'organizer', 'prize', 'eligibilityQuote', 'tags', 'constraints', 'clauses', 'aiUse',
 ] as const;
+/** 있는 공고에만 붙는 칸(§105) */
+export const OPTIONAL_KEYS = ['formOnly'] as const;
 
 // Pro v0.1: 운영자 개인 사유로 컷된 행(조건불가)·이미 낸 행도 공고 자체는 공개(상태·사유는 내보내지 않음). 중복·수혜완료만 제외.
 const PUBLIC_STATES = new Set(['후보', '신청예정', '조건불가', '제출함', '탈락']);
@@ -99,7 +101,7 @@ export function assertPublicSafe(listings: PublicListing[]): void {
   for (const l of listings) {
     const hit = findInternalJudgement([l.eligibilityQuote ?? '', ...l.clauses.map((c) => c.quote)].join(' \n '));
     if (hit.length) throw new Error(`자격·조항 인용에 내부 판단 낱말: ${l.slug} ${hit.join(', ')}`);
-    const extra = Object.keys(l).filter((k) => !(PUBLIC_KEYS as readonly string[]).includes(k));
+    const extra = Object.keys(l).filter((k) => ![...PUBLIC_KEYS, ...OPTIONAL_KEYS].some((x) => x === k));
     if (extra.length) throw new Error(`허용 밖 키: ${extra.join(', ')}`);
   }
 }

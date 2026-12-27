@@ -11,7 +11,7 @@ import { closedEarly, noticeIds } from '../src/domain/closedEarly.ts';
 import { savedOpenIds } from './open-list.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 import { siteGap } from './site-gap.ts';
-import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, chungbukPast, eventPast, formLinks, formOpen, isBoard, pageText, reopenTargets, windowPast, youthPages, youthRows, rollingTargets, superteamPaused, superteamSlug, youthClosedQuote, youthId, youthStates } from './rolling-closed-lib.ts';
+import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, chungbukPast, eventPast, formLinks, formOpen, isBoard, pageText, reopenTargets, windowPast, youthPages, youthRows, rollingTargets, superteamPaused, superteamSlug, youthClosedQuote, youthId, youthStates, youthTermPast } from './rolling-closed-lib.ts';
 
 const FIX = 'data/deadline-fix.jsonl', LIST = 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?rows=15&schEndAt=N&cpage=';
 const today = process.env.TODAY ?? todayKst(), saved = process.env.SAVED;
@@ -95,7 +95,7 @@ else {
     const yid = youthId(l.url), slug = superteamSlug(l.url);
     if (yid) {
       if (!youth) return undefined;
-      const row = rows.get(yid), own = youthClosedQuote(youth.get(yid)) ?? eventPast(row?.PLCY_EXPLN_CN ?? '', today);
+      const row = rows.get(yid), own = youthClosedQuote(youth.get(yid)) ?? youthTermPast(row, today) ?? eventPast(row?.PLCY_EXPLN_CN ?? '', today);
       if (own || !row) return own;
       let miss = false;
       for (const u of youthPages(row)) {

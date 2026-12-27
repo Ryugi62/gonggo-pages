@@ -41,7 +41,7 @@ export function toCoreListing(l: PublicListing, p?: PrepSource, lending?: boolea
     slug: l.slug, name: l.name, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime, rolling: l.rolling, url: l.url,
     organizer: l.organizer, prize: l.prize, eligibilityQuote: poolQuote(l), constraints: l.constraints,
     clauses: (l.clauses ?? []).filter((c) => KEEP_CLAUSES.includes(c.kind) && !(c.kind === 'ELIGIBILITY' && (l.eligibilityQuote || l.constraints.abroad))).map((c) => ({ kind: c.kind, quote: cut(c.quote, 80)! })),
-    aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null, ...(lending ? { lending: true } : {}),
+    aiUse: l.aiUse ?? 'UNSTATED', judging: p?.judging ?? null, deliverable: p?.deliverable ?? null, ...(lending ? { lending: true } : {}), ...(l.formOnly ? { formOnly: true } : {}),
   };
 }
 

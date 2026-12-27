@@ -20,7 +20,7 @@ export const DRAFT_MAX_EXAMPLES = 2;
 export interface DraftSection { heading: string; body: string; }
 export interface ParsedDraft { sections: DraftSection[]; ok: boolean; reasons: string[]; }
 /** 판정이 읽는 칸 — 제출물(deliverable)은 장학금만 본다 */
-export type GateListing = Pick<Listing, 'name' | 'category' | 'judging'> & Partial<Pick<Listing, 'deliverable' | 'lending'>>;
+export type GateListing = Pick<Listing, 'name' | 'category' | 'judging'> & Partial<Pick<Listing, 'deliverable' | 'lending' | 'formOnly'>>;
 export type DraftGate = 'ai_forbidden' | 'not_writing' | 'no_criteria';
 
 /** 초안 목차 = 원문에 나온 순서. 화면의 평가항목은 배점순이라 pos(원문 순서)로 되돌린다. pos가 없으면 받은 순서 그대로. */
@@ -58,6 +58,7 @@ const ESSAY_RE = /자기\s*소개\s*서|자소서|에세이|계획서|지원\s*�
 /** 요건만 맞으면 받는 지원(신청서·계획서 작성이 본질이 아님) — 장려금·대출·환급·바우처, 임신·출산·육아·돌봄 복지, 그리고 제출물에 글이 없는 장학금(모르면 없는 것으로 본다). 공식 평가항목이 있거나 계획서를 심사하면 false. */
 export function notWritingSupport(l: GateListing, officialCriteria: boolean): boolean {
   if (officialCriteria) return false;
+  if (l.formOnly) return true;
   if (l.category === '장학') return !ESSAY_RE.test(l.deliverable ?? '');
   if (BENEFIT_ANY_RE.test(l.name) && !COMPETITIVE_RE.test(l.judging ?? '')) return true;
   if (l.category !== '지원사업') return false;

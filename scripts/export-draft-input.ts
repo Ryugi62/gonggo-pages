@@ -36,7 +36,7 @@ for (const l of pool) {
     throw Error('원문과 교차 확인한 평가 기준이 없습니다. ' + l.slug);
   }
   out[l.slug] = {
-    l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, ...(l.deliverable ? {deliverable:l.deliverable} : {}), ...(l.lending ? { lending: true } : {}), aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote, ...(l.kit.brief && l.kit.source === l.url ? { brief: l.kit.brief } : {}) } : null },
+    l: { name: l.name, category: l.category, organizer: l.organizer ?? null, eligibilityQuote: l.eligibilityQuote ?? null, judging: l.judging ?? null, ...(l.deliverable ? {deliverable:l.deliverable} : {}), ...(l.lending ? { lending: true } : {}), ...(l.formOnly ? { formOnly: true } : {}), aiUse: l.aiUse, kit: l.kit ? { criteriaQuote: l.kit.criteriaQuote, purposeQuote: l.kit.purposeQuote, ...(l.kit.brief && l.kit.source === l.url ? { brief: l.kit.brief } : {}) } : null },
     source: f.source,
     // pos = 원문 순서(초안 목차) · evidence = 넣을 근거 후보 2개(프롬프트가 항목 옆에 싣는다)
     criteria: f.criteria.map((c) => ({ name: c.name, weight: c.weight, pos: c.pos ?? 0, evidence: c.evidence.slice(0, 2) })),

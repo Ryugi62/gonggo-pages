@@ -81,6 +81,7 @@ describe('AC-60-5 daily.yml', () => {
   });
   it('받은 자격 칸을 자료와 함께 저장한다 — 다음 회차가 다시 받지 않게', () => {
     expect(wf).toMatch(/git add .*data\/fill\.jsonl data\/fill-miss\.json/);
+    expect(wf).toMatch(/git add .*data\/youth-seen\.json/); // §105 — 온통청년에서 근거를 못 찾은 정책
   });
   it('맥 배포가 화면 통과 표시를 새로 남긴다', () => {
     const sh = readFileSync('deploy/aws/deploy.sh', 'utf8');

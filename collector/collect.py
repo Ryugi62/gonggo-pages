@@ -226,6 +226,22 @@ def parse_unstop(payload, kind="공모"):
     return out, int(d.get("last_page") or 1)
 
 
+YOUTH_LIST = "https://www.youthcenter.go.kr/pubot/search/portalPolicySearch"
+YOUTH_PAGE = "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/"
+
+
+def parse_youth(payload):
+    """온통청년 정책 찾기 답(SPEC §105) — 마감이 아닌 것 전부. 신청할 것이 있는지, 자격 칸은 뒤 단계(scripts/youth-apply.ts)가 같은 목록에서 읽는다."""
+    out = {}
+    for x in ((payload or {}).get("searchResult") or {}).get("youthpolicy") or []:
+        pid, state, end = str(x.get("DOCID") or ""), x.get("APLY_PRD_SE_CD"), str(x.get("APLY_PRD_END_YMD") or "")
+        if not pid.isdigit() or state not in ("상시", "진행중"):
+            continue
+        due = "상시" if state == "상시" else (f"{end[:4]}-{end[4:6]}-{end[6:8]}" if re.match(r"^\d{8}$", end) else None)
+        out.setdefault(pid, {**cand("youth", _txt(x.get("PLCY_NM")), YOUTH_PAGE + pid, due=due, kind="지원사업"), "source": "온통청년"})
+    return list(out.values())
+
+
 # ---------------------------------------------------------------- 행 만들기(순수)
 def to_rows(cands, today: str):
     """후보 → 원천 행. 마감 지난 것·주소 없는 것·마감 모르는 것·중복 URL은 뺀다(AC-60-1)."""
@@ -254,7 +270,7 @@ def to_rows(cands, today: str):
         if c.get("eligibility"):
             note.append(f"응모대상 「{c['eligibility']}」")
         rows.append({"state": "후보", "kind": c.get("kind") or "공모", "name": name, "url": url,
-                     "due_date": due_date, "due": due_txt, "note": " · ".join(note)})
+                     "due_date": due_date, "due": due_txt, "note": " · ".join(note), **({"source": c["source"]} if c.get("source") else {})})
     return rows
 
 
@@ -380,8 +396,14 @@ def ch_unstop(fetch, today):
     return out
 
 
+def ch_youth(fetch, today):
+    """목록 전체를 한 번에 준다(12/28: 4,159개, 4초)"""
+    body = json.dumps({"query": "", "pageNum": 1, "listCount": 10000, "searchFields": "all", "sortFields": ""})
+    return parse_youth(_json(fetch(YOUTH_LIST, {"Content-Type": "application/json"}, post=body)))
+
+
 CHANNELS = {"wevity": ch_wevity, "linkareer": ch_linkareer, "bizinfo": ch_bizinfo, "k-startup": ch_kstartup, "all-con": ch_allcon,
-            "thinkcontest": ch_thinkcontest, "contestkorea": ch_contestkorea, "unstop": ch_unstop}
+            "thinkcontest": ch_thinkcontest, "contestkorea": ch_contestkorea, "unstop": ch_unstop, "youth": ch_youth}
 
 
 def run(fetch, today: str, channels=None):
