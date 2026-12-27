@@ -4,7 +4,7 @@ import type { PublicListing } from '../domain/listing.ts';
 import { reconcileDeadlineTime } from '../domain/freshness.ts';
 import { scrubQuote, isOptionListQuote, tidyOptionList } from '../domain/quoteScrub.ts';
 import { findInternalJudgement } from '../domain/privacy.ts';
-import { parseConstraints, tagsFor } from '../domain/eligibility.ts';
+import { bornYear, parseConstraints, tagsFor } from '../domain/eligibility.ts';
 import { scrubTitle } from '../domain/titleScrub.ts';
 import { eligSide, noAnswerQuote } from '../domain/extract.ts';
 import { assertPublicSafe } from './exportPublicListings.ts';
@@ -23,17 +23,17 @@ export function scrubListing(l: PublicListing): PublicListing {
   const clauses = l.clauses.filter((c) => findInternalJudgement(c.quote).length === 0);
   if (isBadElig(l)) { // 잘린 인용은 비우고(다음 회차가 원문에서 다시 채운다) ☞로 다른 칸이 붙은 인용은 자격 쪽만(12/22)
     const rest = eligSide(l.eligibilityQuote!), eligibilityQuote = noAnswerQuote(rest) ? null : rest;
-    const constraints = parseConstraints(eligibilityQuote ?? '', l.name);
+    const constraints = parseConstraints(eligibilityQuote ?? '', l.name, bornYear(l.deadline));
     return scrubListing({ ...l, eligibilityQuote, constraints, tags: tagsFor(eligibilityQuote ?? '', l.name, constraints) });
   }
   if (l.eligibilityQuote && isOptionListQuote(l.eligibilityQuote)) { // 선택지 목록 인용은 정리하고(제한 없음만·지역 제한이면 버림), 그 목록에서 읽은 조건·칩도 다시 읽는다
     const eligibilityQuote = tidyOptionList(l.eligibilityQuote);
-    const constraints = parseConstraints(eligibilityQuote ?? '', l.name);
+    const constraints = parseConstraints(eligibilityQuote ?? '', l.name, bornYear(l.deadline));
     return { ...l, clauses, eligibilityQuote, constraints, tags: tagsFor(eligibilityQuote ?? '', l.name, constraints) };
   }
   if (!l.eligibilityQuote || findInternalJudgement(l.eligibilityQuote).length === 0 && !/AI\s*과거\s*수상작/.test(l.eligibilityQuote)) return clauses.length === l.clauses.length ? l : { ...l, clauses };
   const eligibilityQuote = scrubQuote(l.eligibilityQuote);
-  const constraints = parseConstraints(eligibilityQuote ?? '', l.name);
+  const constraints = parseConstraints(eligibilityQuote ?? '', l.name, bornYear(l.deadline));
   return { ...l, clauses, eligibilityQuote, constraints, tags: tagsFor(eligibilityQuote ?? '', l.name, constraints) };
 }
 

@@ -56,11 +56,11 @@ describe('여러 시도 묶음 자격(#462c)', () => {
       expect(matchListing({ ...l.constraints, unsure: false }, { ...who(l.constraints.regions[0]), age: 25 }), s).not.toBe('안 맞음');
     }
   });
-  it('태어난 해로만 적힌 나이는 못 읽으니 확인 필요(RE:SSO)', () => {
-    const c = parseConstraints('서울·경기 지역 거주자 2002년생~ 2008년생', '');
-    expect(c.unsure).toBe(true);
-    expect(matchListing(c, who('서울'))).toBe('확인 필요');
-    expect(matchListing(c, who('제주'))).toBe('안 맞음');
-    expect(parseConstraints('만 15세 이상 24세 이하(2003년생~2012년생)', '').unsure).toBeUndefined();
+  it('태어난 해로만 적힌 나이는 접수 해 기준 나이로(RE:SSO, bornAge1227)', () => {
+    const c = parseConstraints('서울·경기 지역 거주자 2002년생~ 2008년생', '', 2027);
+    expect([c.minAge, c.maxAge, c.unsure]).toEqual([18, 25, undefined]);
+    expect(matchListing(c, who('서울'))).toBe('안 맞음');
+    expect(matchListing(c, { ...who('서울'), age: 22 })).toBe('맞음');
+    expect(matchListing(c, { ...who('제주'), age: 22 })).toBe('안 맞음');
   });
 });

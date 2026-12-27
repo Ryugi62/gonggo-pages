@@ -1178,7 +1178,7 @@
    ],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -5873,7 +5873,7 @@
    "eligibilityQuote": "◆참가 자격 - 꿈과 열정을 가진 시니어 (1981년 이전 출생) - 지역 상관없이 신청 가능",
    "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 44,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -5897,7 +5897,7 @@
    "eligibilityQuote": "● 참가 자격 - 1981년 이전 출생자 ● 공모 주제",
    "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 44,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -16194,8 +16194,8 @@
     "대학생"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -16456,8 +16456,8 @@
     "대학생"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -25871,7 +25871,7 @@
    ],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 39,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -26085,8 +26085,8 @@
     "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 14,
+    "maxAge": 35,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -26136,8 +26136,8 @@
    "eligibilityQuote": "● 참가 자격 - Youth: 2007 - 2013년생 - Junior: 2014 - 2021년생",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 4,
+    "maxAge": 19,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -26866,8 +26866,8 @@
     "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 14,
+    "maxAge": 35,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -32125,7 +32125,7 @@
     "창업자"
    ],
    "constraints": {
-    "minAge": null,
+    "minAge": 15,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -33877,8 +33877,8 @@
    "eligibilityQuote": "● 지원 자격 - 2004년생부터 2013년생까지 / 성별, 국적 무관 * 오디션 당일, 신원을 확인할 수 있는 서류 필참(신분증, 학생증, 여권, 주민등록등본 중 택 1)",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 12,
+    "maxAge": 22,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -34257,8 +34257,8 @@
    "eligibilityQuote": "● 참가 자격 - 참가자의 학년과 관계없이 출생연도를 기준으로 구분합니다. - Youth 부문: 2007년생~2013년생",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 12,
+    "maxAge": 19,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -35012,7 +35012,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 23,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -35479,8 +35479,8 @@
    "eligibilityQuote": "○ 지원자격 - 2004년생부터 2013년생까지 / 성별, 국적 무관 * 오디션 당일, 신원을 확인할 수 있는 서류 필참(신분증, 학생증, 여권, 주민등록등본 중 택 1)",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 12,
+    "maxAge": 22,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -106743,8 +106743,8 @@
    "eligibilityQuote": "GIRL GROUP PROJECT / 2014 TO 2005 / OPEN TO ALL NATIONALITIES (2005~2014년생, 국적 무관)",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 11,
+    "maxAge": 21,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -106894,7 +106894,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 19,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -107050,7 +107050,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 19,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -107172,8 +107172,8 @@
    "eligibilityQuote": "- 2008년생 ~ 2016년생 - 성별, 국적, 거주 국가/지역, 사용 언어 등에 관계없이 지원 가능 - 법정대리인 동의 필요 시 이메일 동의(24시간 이내 완료) 또는 서면 동의서 업로드",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 9,
+    "maxAge": 18,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -107247,7 +107247,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 18,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -108926,8 +108926,8 @@
    "eligibilityQuote": "만 15세 이상 24세 이하(2003년생~2012년생) 국내 거주 중인 등록 발달장애인(지적장애 또는 자폐성장애) 바이올린 또는 첼로에 적성과 재능이 있고, 전문 음악인으로 성장하려는 의지가 있는 분 장학생 OT 및 장학증서 수여식 참석, 중간·결과보고서 제출, 빛의소리나눔콘서트 연주(2028년 제14회, 2029년 제15회)에 협조할 수 있는 분",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 15,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -111476,8 +111476,8 @@
    "eligibilityQuote": "■ 모집대상 초등6학년(2014년생) ~ 만24세(2002년생) 까지 ■ 모집인원",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 11,
+    "maxAge": 24,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -119148,8 +119148,8 @@
    "eligibilityQuote": "2006년 ~ 2017년생 / 성별·국적 무관",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 9,
+    "maxAge": 21,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -122210,7 +122210,7 @@
    "eligibilityQuote": "개인(청년부) 2003-2011년생 개인(성인부) 2002년 이전 출생 단체(기업) 2026년 3월 이전 사업자등록증을 보유한 기업 같은 계정으로 최소 1개 분야부터 최대 4개 분야까지 출품할 수 있으며 분야별로 1작품씩 출품합니다. 작품마다 별도의 출품권이 필요합니다. 외국인 참가자는 FilmFreeway 영어 페이지에서 참가비를 결제하고 접수합니다.",
    "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 15,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -124756,8 +124756,8 @@
    "eligibilityQuote": "서울·경기 지역 거주자 2002년생~ 2008년생",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 25,
     "studentOnly": false,
     "region": null,
     "regions": [
@@ -124765,8 +124765,7 @@
      "경기"
     ],
     "business": null,
-    "open": false,
-    "unsure": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -126961,12 +126960,13 @@
    "eligibilityQuote": "성인 2008년생 및 이전 출생자 | 아역 2013년생 ~ 2017년생 노래, 연기, 안무 등 뮤지컬에 필요한 역량을 갖춘 자 연습 및 공연 전 일정에 참여 가능한 자",
    "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 9,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -127769,7 +127769,7 @@
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 18,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -128808,8 +128808,8 @@
     "대학생"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 8,
+    "maxAge": 18,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -131141,8 +131141,8 @@
    "eligibilityQuote": "○ 지원자격 - 대상: 5세(2023년생) ~ 19세(2009년생) 어린이 및 청소년 (부문통합 1인 1작품, 개인접수 불가) [참가 안내]",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 3,
+    "maxAge": 19,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -133447,7 +133447,7 @@
    "eligibilityQuote": "만 15세 이상 누구나 (2010년생 및 이전 출생자) 개인 또는 팀(최대 3인)으로 참여 가능 1인(팀)당 부문 구분 없이 최대 3점까지 출품 가능",
    "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 15,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -134235,8 +134235,8 @@
    "eligibilityQuote": "2007년생 – 2016년생 (성별, 국적 무관) [분야 : PICK YOUR CARD] ACE CARD : 보컬 / 랩 / 댄스 / 연기 (택1) => 각 분야의 실력을 보여줄 수 있는 카드 ✦ WILD CARD : 그 외 모든 분야 => 자신만의 매력을 보여줄 수 있는 카드",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 10,
+    "maxAge": 20,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -140916,8 +140916,8 @@
    "eligibilityQuote": "5세(2023년생) ~ 13세(2015년생) 어린이 (부문통합 1인 1작품, 개인접수 불가) 작품수: 기관당 최소 4점~최대 30점 공모 주제 : 자유 주제",
    "tags": [],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 3,
+    "maxAge": 13,
     "studentOnly": false,
     "region": null,
     "business": null,
@@ -143096,7 +143096,7 @@
    "eligibilityQuote": "K-POP과 버추얼 세상을 사랑하는 전 세계 참가자(국적·거주지역 무관) - 2013년 1월 1일 이전 출생자 - 현재 무소속 개인 연습생(데뷔 이력 가수 무관) - 해외 출입국에 결격 사유가 없고, 버추얼 콘텐츠 및 모션 캡처 슈트 착용에 거부감이 없는 자",
    "tags": [],
    "constraints": {
-    "minAge": null,
+    "minAge": 14,
     "maxAge": null,
     "studentOnly": false,
     "region": null,

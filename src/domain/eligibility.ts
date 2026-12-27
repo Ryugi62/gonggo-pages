@@ -62,6 +62,48 @@ function parseAge(text: string): { minAge: number | null; maxAge: number | null 
   return { minAge, maxAge };
 }
 
+/**
+ * 12/27 — 「2008년생 ~ 2016년생」「2007년 이후 출생자」처럼 태어난 해로만 적힌 나이를 접수 해 기준 만 나이로 읽는다.
+ * 생일을 모르니 끝은 넉넉히: 가장 늦게 난 해는 (해 - 그 해 - 1)살부터, 가장 일찍 난 해는 (해 - 그 해)살까지.
+ * 부문이 여럿이면(Youth·Junior, 청년부·성인부) 모두 합친 폭. 아이 나이(출생아)·고용할 사람·홀로 쓴 「○년생까지」는 읽지 않는다.
+ */
+const INF = Number.POSITIVE_INFINITY;
+const Y4 = '((?:19|20)\\d{2})';
+const BORN_RANGE = [
+  new RegExp(`${Y4}\\s*\\.\\s*\\d{1,2}\\s*\\.\\s*\\d{1,2}\\s*\\.?\\s*[~∼\\-–]\\s*${Y4}\\s*\\.\\s*\\d{1,2}\\s*\\.\\s*\\d{1,2}\\s*\\.?\\s*출생(?!아)`, 'g'),
+  new RegExp(`${Y4}\\s*(?:년\\s*(?:생\\s*)?)?(?:[~∼\\-–]|부터)\\s*${Y4}\\s*년\\s*생`, 'g'),
+];
+const BORN_SIDE = /((?:19|20)\d{2}|['’‘]?\d{2})\s*년\s*(?:(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*)?(?:생\s*)?(?:\([^)]{0,12}\)\s*)?(?:및\s*)?(이후|이전)\s*(?:에\s*)?출생(?!아)/g;
+const BORN_ONE = /((?:19|20)\d{2})\s*년\s*생(\s*까지)?/g;
+const bornSkip = (after: string) => /^[^.\n]{0,30}(?:고용|채용)/.test(after);
+/** 태어난 해를 나이로 바꿀 기준 해 — 마감 해, 상시면 올해 */
+export const bornYear = (deadline: string | null | undefined): number => Number(deadline?.slice(0, 4)) || new Date().getFullYear();
+function parseBorn(quote: string, year: number): { lo: number; hi: number; gap: boolean } | 'unsure' | null {
+  const base = Number(quote.match(/(20\d{2})\s*년\s*기준/)?.[1] ?? year);
+  const yy = (t: string) => { const n = Number(t.replace(/['’‘]/g, '')); return t.replace(/['’‘]/g, '').length === 4 ? n : n <= base % 100 ? 2000 + n : 1900 + n; };
+  let q = quote, lo = INF, hi = -INF, any = false, lone = false;
+  const spans: [number, number][] = [];
+  const take = (a: number, b: number, span = true) => { lo = Math.min(lo, a); hi = Math.max(hi, b); any = true; if (span) spans.push([a, b]); };
+  for (const re of BORN_RANGE) q = q.replace(re, (m, a, b, off, all) => { if (bornSkip(all.slice(off + m.length))) return m; const [x, y] = [Number(a), Number(b)].sort(); take(x!, y!); return ' '; });
+  q = q.replace(BORN_SIDE, (m, y, mo, d, side, off, all) => {
+    if (bornSkip(all.slice(off + m.length))) return m;
+    let n = yy(y);
+    if (side === '이전') { if (Number(mo) === 1 && Number(d) === 1) n -= 1; take(-INF, n); } else take(n, INF);
+    return ' ';
+  });
+  for (const m of q.matchAll(BORN_ONE)) { if (bornSkip(q.slice(m.index + m[0].length))) continue; if (m[2]) lone = true; else take(Number(m[1]), Number(m[1]), false); }   // 홀로 쓴 해는 「(2014년생) ~ (2002년생)」의 양 끝이라 빈 사이를 따지지 않는다
+  if (lone && !any) return 'unsure';
+  if (!any) return /\d{4}\s*년\s*생/.test(q) ? 'unsure' : null;
+  let old = lo === -INF ? -INF : base - lo, young = hi === INF ? INF : base - hi - 1;   // old=가장 많은 나이, young=가장 적은 나이
+  // 「5세(2023년생) ~ 19세(2009년생)」 — 곁에 적힌 나이도 받는다(셈하는 해가 달라 한 살 어긋나도 넉넉한 쪽)
+  for (const m of quote.matchAll(/(\d{1,2})\s*세\s*\(\s*(?:19|20)\d{2}\s*년\s*생\s*\)/g)) { const n = Number(m[1]); if (Number.isFinite(old)) old = Math.max(old, n); if (Number.isFinite(young)) young = Math.min(young, n); }
+  // 「성인 2008년생 및 이전 | 아역 2013년생 ~ 2017년생」처럼 부문 사이가 비면 그 사이 나이는 모르니 확인 필요
+  spans.sort((x, y) => x[0] - y[0]);
+  let reach = -INF, gap = false;
+  for (const [a, b] of spans) { if (reach !== -INF && a > reach + 1) gap = true; reach = Math.max(reach, b); }
+  return { lo: old, hi: young, gap };
+}
+
 const REGION_BLOCS: [string, Region[]][] = [
   ['수도권', ['서울', '인천', '경기']], ['충청권', ['대전', '세종', '충북', '충남']], ['호남권', ['광주', '전북', '전남']],
   ['동남권', ['부산', '울산', '경남']], ['부울경', ['부산', '울산', '경남']], ['대경권', ['대구', '경북']],
@@ -111,11 +153,16 @@ function parseRegions(quote: string, name: string): { region: Region | null; reg
 }
 
 /** 자격 인용(quote)과 공고명(name)에서 조건을 읽는다. 나이는 인용에서만 읽는다. */
-export function parseConstraints(quote: string, name: string): Constraints {
+export function parseConstraints(quote: string, name: string, year: number = new Date().getFullYear()): Constraints {
   const text = `${quote} ${name}`;
   const free = quote.replace(FIELD_FREE, ' ');
   const open = OPEN_RE.test(free);
-  const { minAge, maxAge } = parseAge(quote);
+  let { minAge, maxAge } = parseAge(quote);
+  const b = minAge === null || maxAge === null ? parseBorn(quote, year) : null;
+  if (b && b !== 'unsure') {
+    if (minAge === null && Number.isFinite(b.hi)) minAge = Math.max(0, b.hi);
+    if (maxAge === null && Number.isFinite(b.lo)) maxAge = b.lo;
+  }
   const studentOnly = STUDENT_RE.test(text) && !STUDENT_OPEN_RE.test(free);
   let business: BusinessStatus[] | null = null;
   if (!open && !BUSINESS_NEG_RE.test(text)) {
@@ -123,8 +170,8 @@ export function parseConstraints(quote: string, name: string): Constraints {
     else if (BUSINESS_RE.test(text)) business = ['사업자'];
   }
   const { region, regions } = parseRegions(quote, name);
-  // 「2002년생~2008년생」은 나이로 못 읽으니 맞음이라 하지 않는다(12/27 RE:SSO: 지역만 읽혀 30살 서울 사람에게 맞음)
-  const born = minAge === null && maxAge === null && /\d{4}\s*년\s*생/.test(quote);
+  // 태어난 해가 적혔는데 나이로 못 읽은 것(홀로 쓴 「2014년생까지」)은 맞음이라 하지 않는다(12/27 RE:SSO)
+  const born = (minAge === null && maxAge === null && b === 'unsure') || (b !== null && b !== 'unsure' && b.gap);
   return { minAge, maxAge, studentOnly, region, ...(regions ? { regions } : {}), business, open, ...(born ? { unsure: true } : {}) };
 }
 

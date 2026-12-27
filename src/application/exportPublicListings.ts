@@ -1,5 +1,5 @@
 import { classify } from '../domain/category.ts';
-import { parseConstraints, tagsFor } from '../domain/eligibility.ts';
+import { bornYear, parseConstraints, tagsFor } from '../domain/eligibility.ts';
 import { cleanName, decodeEntities, extractEligibility, extractOrganizer, extractPrize, sanitizeQuote } from '../domain/extract.ts';
 import type { PublicListing, SourceRow } from '../domain/listing.ts';
 import { findForbidden, findInternalJudgement, isClean } from '../domain/privacy.ts';
@@ -60,7 +60,7 @@ export function exportPublicListings(rows: SourceRow[], today: string, fill: Rea
     const why = decodeEntities(String(r.why ?? ''));
     const timeM = deadline ? (r.due ?? '').match(/^\d{4}-\d{2}-\d{2}\s+(\d{1,2}:\d{2})/) : null;
     const eligibilityQuote = extractEligibility(note) ?? (fill.has(url) ? sanitizeQuote(fill.get(url)!) : null);
-    const constraints = parseConstraints(eligibilityQuote ?? '', name);
+    const constraints = parseConstraints(eligibilityQuote ?? '', name, bornYear(deadline));
     const reading = readClauses({ name, note, gateQuote: r.gate_quote == null ? null : String(r.gate_quote), gate: r.gate == null ? null : String(r.gate), gateEvidence: r.gate_evidence == null ? null : String(r.gate_evidence), url });
 
     let slug = makeSlug(name, url);
