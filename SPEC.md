@@ -1261,3 +1261,10 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-99-3: 공유 설명은 접수 끝남 대신 같은 안내를 쓴다.
 - AC-99-4: 안내가 없는 쪽은 한 글자도 안 바뀐다.
 - 검사: `tests/policyNotice1227.test.ts`, `tests/dist/policyNoticeDist.test.ts`, 눌러 보기 `scripts/policy-notice-e2e.mjs`.
+
+## §100 필터 단추는 센 뒤에만 숫자를 쓴다 (2026-12-27)
+**까닭**: /find/filter/ 맨 아래 단추가 자료를 받기 전에는 고른 조건과 상관없이 전체 수로 보였다. 느린 인터넷에서는 틀린 수가 최대 8초 보인다. 정한 모양은 Jarvis 볼트 projects/공고콕-앱인토스-2026/정한모양-필터건수단추-2026-12-27.md.
+- AC-100-1: 서버가 그린 첫 글과 자료를 받는 동안의 글은 고른 조건으로 보기다. 조건을 바꾸거나 초기화해도 같고, 그때도 눌러서 고른 조건을 들고 찾기로 간다.
+- AC-100-2: 못 받거나 8초를 넘겨도 같은 글이다. 누르면 찾기 화면이 오류를 말한다.
+- AC-100-3: 자료가 온 뒤는 전과 같다. 1건 이상이면 N건 보기, 0건이면 맞는 공고가 없어요(안 눌림).
+- 검사: `tests/filterCount1227.test.ts`, 눌러 보기 `scripts/filter-count-e2e.mjs`.

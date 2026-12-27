@@ -89,5 +89,5 @@ import { EXPLORE_FACETS, FACET_NOTE, FILTER_CATEGORIES, FILTER_DUES } from '../a
   document.getElementById('back')!.addEventListener('click', (e) => { if (fromFind()) { e.preventDefault(); history.back(); } });
 
   paint();
-  fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { pool = withTargets(decodePool(j), targetsOf(j), facetsOf(j)); paint(); }).catch(() => { apply.textContent = '건수 확인 불가 · 조건 적용'; });
+  fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { pool = withTargets(decodePool(j), targetsOf(j), facetsOf(j)); paint(); }).catch(() => { /* 서버가 그린 글 그대로 — 눌러서 가면 찾기가 오류를 말한다(§100) */ });
 </script>
