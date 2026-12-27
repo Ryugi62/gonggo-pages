@@ -370,6 +370,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "lh-2-1-115-995cc947",
+   "name": "[LH한국토지주택공사] 판교제2테크노밸리 기업지원허브 업무지원시설(지상 1층 115호실) 임대공급 공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-10-30",
+   "deadlineTime": "16:00",
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179577",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-play-e5fa8128",
    "name": "2026 영상공모전 ‘PLAY 동두천!’",
    "category": "공모전",
@@ -28597,6 +28625,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-d396e9c4",
+   "name": "2026년 중동상황 대응 「수출위기 극복 물류지원금」 지원사업 모집",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-11-16",
+   "deadlineTime": "13:35",
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179018",
+   "organizer": "서울경제진흥원",
+   "prize": null,
+   "eligibilityQuote": "서울 소재 수출기업으로서, 아래의 ①, ②, ③ 요건을 모두 충족하는 기업",
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "서울",
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2026-film-festa-24798df4",
    "name": "2026년 천씨씨커피 Film Festa 영상 공모전",
    "category": "공모전",
@@ -52245,6 +52301,34 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-mjc-4f1f5cd2",
+   "name": "2026 명지전문대학 MJC 창업보육(Ⅰ)센터 신규 입주기업 상시모집 안내",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-01",
+   "deadlineTime": "17:00",
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178835",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -77451,6 +77535,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "1-e688cbb7",
+   "name": "(주)미래서비스 1인 창조기업 지원센터 입주기업 모집공고",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2026-12-17",
+   "deadlineTime": "11:00",
+   "rolling": false,
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178289",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": null,
+   "tags": [
+    "창업자"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": [
+     "사업자"
+    ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-3946115a",
    "name": "[경남] 진주시 2027년 유기농업자재 지원사업 신청 공고",
    "category": "지원사업",
@@ -98924,7 +99036,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-28",
-   "deadlineTime": null,
+   "deadlineTime": "09:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179995",
    "organizer": null,
@@ -99042,7 +99154,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-28",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180024",
    "organizer": null,
@@ -99308,7 +99420,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-28",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179977",
    "organizer": null,
@@ -100878,7 +100990,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-29",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179994",
    "organizer": null,
@@ -101599,7 +101711,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-30",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027",
    "organizer": null,
@@ -103416,34 +103528,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "1-e688cbb7",
-   "name": "(주)미래서비스 1인 창조기업 지원센터 입주기업 모집공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-17",
-   "deadlineTime": "11:00",
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178289",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "sm-ai-sm-x-bc5c64e0",
    "name": "(SM유니버스)-생성형 AI 코딩 기반 엔터테인먼트 플랫폼 엔지니어 양성과정 (SM유니버스x코스모)",
    "category": "대외활동",
@@ -104934,7 +105018,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180016",
    "organizer": null,
@@ -105037,7 +105121,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179258",
    "organizer": null,
@@ -105533,7 +105617,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178023",
    "organizer": null,
@@ -106133,7 +106217,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177837",
    "organizer": null,
@@ -106335,34 +106419,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-mjc-4f1f5cd2",
-   "name": "2026 명지전문대학 MJC 창업보육(Ⅰ)센터 신규 입주기업 상시모집 안내",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-01",
-   "deadlineTime": "17:00",
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178835",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-1db3b220",
    "name": "2026 뮤직팜 오디션",
    "category": "공모전",
@@ -106418,7 +106474,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179925",
    "organizer": null,
@@ -106569,7 +106625,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180010",
    "organizer": null,
@@ -107333,7 +107389,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179933",
    "organizer": null,
@@ -107701,7 +107757,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176739",
    "organizer": null,
@@ -107729,7 +107785,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176741",
    "organizer": null,
@@ -108260,7 +108316,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177432",
    "organizer": null,
@@ -108394,34 +108450,6 @@
      "source": "https://www.gimpo.go.kr/portal/selectBbsNttView.do?bbsNo=292&key=999&nttNo=988886"
     }
    ],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-d396e9c4",
-   "name": "2026년 중동상황 대응 「수출위기 극복 물류지원금」 지원사업 모집",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-11-16",
-   "deadlineTime": "13:35",
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179018",
-   "organizer": "서울경제진흥원",
-   "prize": null,
-   "eligibilityQuote": "서울 소재 수출기업으로서, 아래의 ①, ②, ③ 요건을 모두 충족하는 기업",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "서울",
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -108594,7 +108622,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "19:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179996",
    "organizer": null,
@@ -109389,7 +109417,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180020",
    "organizer": null,
@@ -109685,7 +109713,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179618",
    "organizer": null,
@@ -111988,7 +112016,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178850",
    "organizer": null,
@@ -119063,7 +119091,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-05",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179979",
    "organizer": null,
@@ -119087,7 +119115,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-05",
-   "deadlineTime": null,
+   "deadlineTime": "23:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179951",
    "organizer": null,
@@ -122729,7 +122757,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-07",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180021",
    "organizer": null,
@@ -126316,7 +126344,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-12",
-   "deadlineTime": null,
+   "deadlineTime": "17:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179901",
    "organizer": null,
@@ -126344,7 +126372,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-12",
-   "deadlineTime": null,
+   "deadlineTime": "17:59",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179890",
    "organizer": null,
@@ -127028,7 +127056,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-13",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180025",
    "organizer": null,
@@ -130613,7 +130641,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-18",
-   "deadlineTime": null,
+   "deadlineTime": "17:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180026",
    "organizer": null,
@@ -133101,7 +133129,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-22",
-   "deadlineTime": null,
+   "deadlineTime": "15:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180019",
    "organizer": null,
@@ -138484,7 +138512,7 @@
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-02-02",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180013",
    "organizer": null,
@@ -145067,34 +145095,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "lh-2-1-115-995cc947",
-   "name": "[LH한국토지주택공사] 판교제2테크노밸리 기업지원허브 업무지원시설(지상 1층 115호실) 임대공급 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-10-30",
-   "deadlineTime": "16:00",
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179577",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-0369ddc0",
    "name": "2027 아산 이봉주 희망나눔 마라톤",
    "category": "공모전",
@@ -145954,6 +145954,38 @@
     "unsure": true
    },
    "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "g-32b290f2",
+   "name": "농식품 바우처 사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": "2027-12-10",
+   "deadlineTime": "23:59",
+   "rolling": false,
+   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "연령 19~34세 · 학력 제한없음 · 취업 제한없음 · 생계급여 수급가구 중 임산부, 영유아, 아동, 청년 포함 가구",
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": 19,
+    "maxAge": 34,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [
+    {
+     "kind": "ELIGIBILITY",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891"
+    }
+   ],
    "aiUse": "UNSTATED"
   },
   {
@@ -168372,38 +168404,6 @@
     "unsure": true
    },
    "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-32b290f2",
-   "name": "농식품 바우처 사업",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-12-10",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "연령 19~34세 · 학력 제한없음 · 취업 제한없음 · 생계급여 수급가구 중 임산부, 영유아, 아동, 청년 포함 가구",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": 19,
-    "maxAge": 34,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891"
-    }
-   ],
    "aiUse": "UNSTATED"
   },
   {

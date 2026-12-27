@@ -13,6 +13,7 @@ import { fillFetchUrl, textOf } from '../src/domain/fillExtract.ts';
 import { devpostEnd, postedDate, termTime, unstopRegnEnd, wevityTerm, yearSlip } from '../src/domain/deadlineYear.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 import { siteGap } from './site-gap.ts';
+import { untimedKstartup } from './kstartup-time.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const FIX = 'data/deadline-fix.jsonl', SEEN = 'data/deadline-check.json', CACHE = '.cache/deadline';
@@ -28,7 +29,8 @@ const seen: Record<string, string> = Object.fromEntries(Object.entries<string>(e
 const known = readDeadlineFixes(FIX);
 const fresh = existsSync(source) ? exportPublicListings(readSourceRows(source), today).listings : [];
 const published = existsSync(LISTINGS_PATH) ? readListings(LISTINGS_PATH).listings : [];
-const targets = deadlineTargets(fresh, published, today, farDays, new Set(Object.keys(seen)));
+const far = deadlineTargets(fresh, published, today, farDays, new Set(Object.keys(seen)));
+const targets = [...far, ...untimedKstartup(fresh, published, today, new Set(far.map((l) => l.url)))]; // SPEC §97
 
 const save = (l: (typeof targets)[number], hit: { deadline: string; quote: string; time?: string }) => {
   console.log(`마감 바로잡음 ${l.deadline} → ${hit.deadline} · ${l.name} · 「${hit.quote}」 · ${l.url}`);
