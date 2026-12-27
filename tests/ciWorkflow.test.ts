@@ -50,7 +50,7 @@ describe('AC-60-5 daily.yml', () => {
   });
   it('서울 서버로 돌아가는 곳은 이름만, 겹치지 않고, 저마다 127.0.0.x 하나씩(§98)', () => {
     const rows = readFileSync('collector/road-hosts.txt', 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
-    for (const r of rows) expect(r, r).toMatch(/^[a-z0-9.-]+\.kr( 80)?$/);
+    for (const r of rows) expect(r, r).toMatch(/^[a-z0-9.-]+\.(kr|com|org|net|io)( 80)?$/);
     expect(new Set(rows.map((r) => r.split(' ')[0])).size).toBe(rows.length);
     expect(rows.length).toBeLessThan(250);
     expect(readFileSync('collector/bizinfo-road.sh', 'utf8')).toContain('ip_unprivileged_port_start=80'); // 443이면 80을 못 열어 길 전체가 안 열린다(12/28 시험)

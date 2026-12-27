@@ -47,6 +47,7 @@ for (const l of targets) {
 let seen = 0, closed = 0, unread = 0;
 type Look = { l: (typeof targets)[number]; u: string };
 const down: string[] = [], queue = [...byHost], again: Look[][] = [];
+const lost: Look[][] = [], why = new Map<string, string>(); // 못 연 글과 까닭(0은 연결이 안 됨). 쿠키를 받아야 열리는 곳이 있어 브라우저로 한 번 더 연다
 const close = ({ l, u }: Look, quote: string) => {
   closed++;
   console.log(`주최 쪽은 끝남 · ${l.name} · 「${quote}」 · ${u} · ${l.url}`);
@@ -55,12 +56,16 @@ const close = ({ l, u }: Look, quote: string) => {
 await Promise.all(Array.from({ length: 16 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) {
     let bad = 0;
-    const look: Look[] = [];
+    const look: Look[] = [], miss: Look[] = [];
     for (const l of job[1]) {
-      if (Date.now() > until || bad >= 2) { unread++; continue; }
-      const u = liveUrl(src[noticeId(l.url)!]!), p = await page(u);
-      if (!p) { bad++; unread++; if (bad === 2) down.push(job[0]); continue; }
-      if (p.status !== 200) { unread++; continue; } // 지운 글과 막힌 것을 못 가르니 닫지 않는다
+      const u = liveUrl(src[noticeId(l.url)!]!);
+      if (Date.now() > until || bad >= 2) { unread++; miss.push({ l, u }); why.set(u, '0'); continue; }
+      const p = await page(u);
+      if (p?.status !== 200) { // 지운 글과 막힌 것을 못 가르니 닫지 않는다
+        unread++; miss.push({ l, u }); why.set(u, `${p?.status ?? 0}`);
+        if (!p && ++bad === 2) down.push(job[0]);
+        continue;
+      }
       seen++;
       // 짧은 주소(a.to)는 옮겨 간 끝 주소로 본다
       const quote = hostClosed(p.url, l.name, p.html, today);
@@ -68,12 +73,13 @@ await Promise.all(Array.from({ length: 16 }, async () => {
       else if (LIST_ONLY.test(new URL(p.url).host) || !saysWindow(p.html)) look.push({ l, u });
     }
     if (look.length) again.push(look);
+    if (miss.length) lost.push(miss);
   }
 }));
 // 두 번째: 그냥 받은 글에 기간이 없거나 끝남 표시를 목록에만 다는 곳은 브라우저로 연다. 목록에만 다는 곳부터
-const more = Date.now() + Number(process.env.BROWSER_S ?? '300') * 1000, all = again.flat().length, b = all ? await openBrowser() : null;
+const more = Date.now() + Number(process.env.BROWSER_S ?? '300') * 1000, all = again.flat().length, b = all || lost.length ? await openBrowser() : null;
 const listOnly = (u: string) => LIST_ONLY.test(new URL(u).host);
-let opened = 0;
+let opened = 0, found = 0;
 if (b) {
   again.sort((x, y) => Number(listOnly(y[0]!.u)) - Number(listOnly(x[0]!.u)) || y.length - x.length);
   await Promise.all(Array.from({ length: 8 }, async () => {
@@ -86,8 +92,21 @@ if (b) {
       if (quote) close(one, quote);
     }
   }));
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let job = lost.shift(); job; job = lost.shift()) for (let i = 0, bad = 0; i < job.length && bad < 2 && Date.now() < more; i++) {
+      const one = job[i]!, p = await render(b, one.u, null);
+      if (p?.status !== 200) { if (!p?.status) bad++; continue; }
+      found++; seen++; unread--; why.delete(one.u);
+      const quote = hostClosed(p.url, one.l.name, p.html, today);
+      if (quote) close(one, quote);
+    }
+  }));
   await b.close();
 }
 console.log(b || !all ? `브라우저로 다시 봄 ${opened}/${all}` : `브라우저로 다시 볼 것 ${all} · 크롬이 없어 못 봄`);
 if (down.length) console.log(`못 연 주최: ${down.join(', ')}`);
+const count = new Map<string, number>();
+for (const [u, c] of why) { const k = `${new URL(u).host} ${c}`; count.set(k, (count.get(k) ?? 0) + 1); }
+if (count.size) console.log(`못 읽은 까닭: ${[...count].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k}×${n}`).join(', ')}`);
+if (b) console.log(`못 연 글을 브라우저로 읽음 ${found}`);
 console.log(`기업마당 상시 공고 ${targets.length} · 새 주최 주소 ${added} · 주최 쪽 읽음 ${seen} · 못 읽음 ${unread} · 주소 없음 ${targets.filter((l) => !src[noticeId(l.url)!]).length} · 끝나서 닫음 ${closed}`);

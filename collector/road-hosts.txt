@@ -113,3 +113,44 @@ www.yeongdo.go.kr
 www.yeongjong.go.kr
 www.yeosu.go.kr
 www.yuseong.go.kr
+# 관공서가 아니어도 공고가 둘 넘게 걸린 주최(12/28 시험에서 pms.gtp.or.kr, itp.or.kr, www.semas.or.kr이 깃허브에서만 안 열림)
+ccei.creativekorea.or.kr
+fanfandaero.kr
+giba.or.kr
+gyef.or.kr 80
+i.listovey.com
+itp.or.kr
+ksa.or.kr
+old.gwep.or.kr
+pms.gtp.or.kr
+pohangcci.korcham.net 80
+sejongcci.korcham.net 80
+www.bizbc.or.kr
+www.btp.or.kr
+www.cba.ne.kr
+www.cistep.re.kr
+www.cnsinbo.co.kr
+www.foodpolis.kr
+www.gepa.kr
+www.gitc.or.kr
+www.gjep.or.kr
+www.gjtp.or.kr
+www.gwtp.or.kr
+www.inservice.co.kr
+www.jbba.kr
+www.jif.re.kr
+www.kcl.re.kr
+www.kdeadk.or.kr 80
+www.keri.re.kr
+www.keti.re.kr
+www.khidi.or.kr
+www.kimm.re.kr
+www.kipa.org
+www.kitox.re.kr
+www.kordi.or.kr
+www.mainbiz.or.kr
+www.pumico.or.kr 80
+www.riia.or.kr
+www.semas.or.kr
+www.sida.kr
+www.ubpi.or.kr
