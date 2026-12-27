@@ -1,5 +1,5 @@
 // SPEC §70 — 부문(회차·지역)마다 마감이 다른 공고. 아직 안 지난 가장 이른 마감을 그 공고의 마감으로 쓴다. 순수.
-import { deadlineTimeOf, isOpen } from './freshness.ts';
+import { deadlineTimeOf, isOpen, timeTail } from './freshness.ts';
 import { formatDate } from './format.ts';
 
 export interface DeadlineTrack { label: string; deadline: string; time?: string | null }
@@ -29,25 +29,22 @@ export const trackPrefix = (l: { track?: string }): string => (l.track ? `${l.tr
 /** 목록 글자 — 「고등부 2027년 1월 8일(금), 중등부 1월 24일(일)」. 둘째 날짜는 시각을 빼고 첫 날짜와 해가 같으면 해도 뺀다. 셋째부터는 「외 N개」 */
 export function trackLine(left: readonly DeadlineTrack[], today: string): string {
   const [a, b] = left as [DeadlineTrack, DeadlineTrack?];
-  const time = deadlineTimeOf(a.time);
-  return `${a.label} ${formatDate(a.deadline, today)}${time ? ` ${time}` : ''}${b ? `, ${b.label} ${formatDate(b.deadline, a.deadline)}` : ''}${left.length > 2 ? ` 외 ${left.length - 2}개` : ''}`;
+  return `${a.label} ${formatDate(a.deadline, today)}${timeTail(a.time)}${b ? `, ${b.label} ${formatDate(b.deadline, a.deadline)}` : ''}${left.length > 2 ? ` 외 ${left.length - 2}개` : ''}`;
 }
 type Due = { deadline: string | null; deadlineTime?: string | null; tracks?: readonly DeadlineTrack[] };
 /** 목록 행의 마감 글자 한 곳 — 서버가 그리는 목록과 찾기·저장 목록이 같은 글자를 쓴다 */
 export function dueText(l: Due, today: string, hm?: string): string {
   if (!l.deadline) return '상시 모집';
   if (l.tracks?.length) return `${trackLine(tracksLeft(l.tracks, today, hm), today)} 마감`;
-  const time = deadlineTimeOf(l.deadlineTime);
-  return `${formatDate(l.deadline, today)}${time ? ` ${time}` : ''} 마감`;
+  return `${formatDate(l.deadline, today)}${timeTail(l.deadlineTime)} 마감`;
 }
 /** 상세 마감 줄 밑에 한 줄씩 — 첫 줄 뒤에 남은 부문 모두. i = 부문 차례(날이 지나면 DAY_SCRIPT가 걷는다) */
 export function trackRest(l: Due, today: string, hm?: string): { i: number; text: string }[] {
   if (!l.tracks) return [];
   const [first, ...rest] = tracksLeft(l.tracks, today, hm);
   return rest.map((t) => {
-    const time = deadlineTimeOf(t.time);
     // 좁은 폰에서 날짜와 시각이 두 줄로 갈리지 않게 한 덩어리로(모찌가드 320, 12/23)
-    const when = `${formatDate(t.deadline, first!.deadline)}${time ? ` ${time}` : ''}`.replace(/(월) (\d+일)\(/, '$1\u00a0$2\u2060(').replace(/ (\d\d:\d\d)$/, '\u00a0$1');
+    const when = `${formatDate(t.deadline, first!.deadline)}${timeTail(t.time)}`.replace(/(월) (\d+일)\(/, '$1\u00a0$2\u2060(').replace(/ (\d\d:\d\d)$/, '\u00a0$1');
     return { i: l.tracks!.indexOf(t), text: `${t.label} ${when}까지` };
   });
 }

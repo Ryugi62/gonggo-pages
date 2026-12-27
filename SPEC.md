@@ -1268,3 +1268,9 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-100-2: 못 받거나 8초를 넘겨도 같은 글이다. 누르면 찾기 화면이 오류를 말한다.
 - AC-100-3: 자료가 온 뒤는 전과 같다. 1건 이상이면 N건 보기, 0건이면 맞는 공고가 없어요(안 눌림).
 - 검사: `tests/filterCount1227.test.ts`, 눌러 보기 `scripts/filter-count-e2e.mjs`.
+
+## §101 마감 시각 00:00은 어떤 글에도 쓰지 않는다 (2026-12-28)
+**까닭**: 00:00은 원문에 날짜만 적힌 칸이다. 화면은 날짜만 보이는데(§35 AC-142, §36 AC-150) 공유 설명과 일정 파일에는 「마감 2026-12-31 00:00」이 나와 하루 일찍 끝나는 것처럼 읽혔다.
+- AC-101-1: 공유 설명, 일정 파일 제목과 설명, 구글 캘린더 주소, 읽는 법의 마감 한 줄, 첫 요약, 구독 메일, 점검표, 저장 비교의 마감 뒤에 00:00이 없다. 00:00이 아닌 시각은 전과 같다.
+- AC-101-2: 시각을 글로 쓰는 자리는 공용 core의 `timeTail`(또는 `deadlineTimeOf`)만 쓴다. 자료 칸(deadlineTime)의 값은 바꾸지 않는다.
+- 검사: `tests/midnightTime1228.test.ts`, `tests/dist/midnightTime1228.test.ts`, core `test/midnightTime1228.test.ts`.

@@ -4,7 +4,7 @@ import type { PublicListing } from './listing.ts';
 
 import { nextDay, serializeCalendar, type DeadlineEvent } from '@gonggokok/core/calendar';
 import { tracksLeft, trackPrefix, trackLine, dueText, type DeadlineTrack } from './tracks.ts';
-import { isOpen } from './freshness.ts';
+import { isOpen, timeTail } from './freshness.ts';
 import { josa } from './josa.ts';
 export { nextDay, escapeText, foldLine, serializeCalendar, type DeadlineEvent, type CalendarInput } from '@gonggokok/core/calendar';
 const compact = (d: string) => d.replace(/-/g, '');
@@ -22,7 +22,7 @@ const trackTail = (name: string, track?: string | null): string => {
 export function deadlineEvent(l: PublicListing, site: string, opts: { brief?: boolean } = {}): DeadlineEvent | null {
   if (!l.deadline) return null;
   const url = detailUrl(site, l.slug);
-  const when = `${trackPrefix(l)}${l.deadline}${l.deadlineTime ? ' ' + l.deadlineTime : ''}`;
+  const when = `${trackPrefix(l)}${l.deadline}${timeTail(l.deadlineTime)}`;
   // 구독 피드(brief)는 마감·상금·상세 링크만 — 원문 주소·주최·안내 문장은 상세 페이지와 단건 .ics에 있다(SPEC §11 C2 1MB 상한, 2026-10-15).
   const description = opts.brief
     ? [`마감 ${when}${l.prize ? ` · ${l.prize}` : ''}`, `공고콕: ${url}`].join('\n')
@@ -35,7 +35,7 @@ export function deadlineEvent(l: PublicListing, site: string, opts: { brief?: bo
   return {
     uid: `${l.slug}@gonggo`,
     date: l.deadline,
-    summary: `[마감] ${l.name}${trackTail(l.name, l.track)}${l.deadlineTime ? ' ' + l.deadlineTime : ''}`,
+    summary: `[마감] ${l.name}${trackTail(l.name, l.track)}${timeTail(l.deadlineTime)}`,
     description,
     url,
   };

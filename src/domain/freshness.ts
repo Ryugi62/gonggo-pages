@@ -1,11 +1,11 @@
 import { policyNotice } from './youthPolicy.ts';
-import { ddayToneOfDays } from '@gonggokok/core';
+import { ddayToneOfDays, deadlineTimeOf } from '@gonggokok/core';
 // SPEC §31 — 데이터 신선도. 순수: 열림 판정·원문 인용에서 마감 시각 읽기.
 import type { PublicListing } from './listing.ts';
 
 /** 열림 = 상시이거나 마감일 ≥ 오늘 */
 /** SPEC §36 AC-150 — 마감 시각: 00:00은 「시각 없음」(그날 23:59까지). 빌드·DAY_SCRIPT 속성·칩·목록이 이 한 함수를 쓴다 */
-export const deadlineTimeOf = (t: string | null | undefined): string | null => (t && t !== '00:00' ? t : null);
+export { deadlineTimeOf, timeTail } from '@gonggokok/core';
 
 export const isOpen = (l: Pick<PublicListing, 'deadline' | 'rolling'> & { deadlineTime?: string | null }, today: string, nowHM?: string): boolean => {
   if (l.rolling) return true;

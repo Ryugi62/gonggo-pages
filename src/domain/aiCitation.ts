@@ -2,10 +2,11 @@
 import { trackPrefix } from './tracks.ts';
 import type { PublicListing } from './listing.ts';
 import { formatDate } from './format.ts';
+import { timeTail } from './freshness.ts';
 import { aiUseSentence } from './searchLanding.ts';
 
 export function deadlineLabel(l: Pick<PublicListing, 'deadline' | 'deadlineTime' | 'track'>, today?: string): string | null {
-  return l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${l.deadlineTime ? ` ${l.deadlineTime}` : ''}` : null;
+  return l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${timeTail(l.deadlineTime)}` : null;
 }
 
 /** 2문장: 무슨 공고인지 + AI 사용 판독(기존 문장 그대로) */
