@@ -53,6 +53,7 @@ describe('AC-60-5 daily.yml', () => {
     for (const r of rows) expect(r, r).toMatch(/^[a-z0-9.-]+\.kr( 80)?$/);
     expect(new Set(rows.map((r) => r.split(' ')[0])).size).toBe(rows.length);
     expect(rows.length).toBeLessThan(250);
+    expect(readFileSync('collector/bizinfo-road.sh', 'utf8')).toContain('ip_unprivileged_port_start=80'); // 443이면 80을 못 열어 길 전체가 안 열린다(12/28 시험)
     expect(rows).toEqual(expect.arrayContaining(['www.gov.kr', 'apis.data.go.kr', 'www.mss.go.kr', 'www.jinju.go.kr', 'announce.incheon.go.kr 80']));
   });
   it('같은 날 다시 돌아도 앞 회차의 새 공고를 이어 센다(12/25: 79개가 0개로)', () => {
