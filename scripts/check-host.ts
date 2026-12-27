@@ -3,34 +3,21 @@
 // DRY=1 이면 적지 않고 말만 한다.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { request } from 'node:https';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
-import { decodePage, hostClosed, hostTargets, hostUrl, liveUrl, noticeId } from './host-closed-lib.ts';
+import { hostClosed, hostTargets, hostUrl, liveUrl, noticeId } from './host-closed-lib.ts';
+import { readPage } from './host-page.ts';
 import { siteGap } from './site-gap.ts';
 
 const FIX = 'data/deadline-fix.jsonl', SRC = 'data/host-source.json', today = process.env.TODAY ?? todayKst();
 const budget = Number(process.env.BUDGET_S ?? '400') * 1000, until = Date.now() + budget;
 const srcUntil = Date.now() + budget / 3; // 새 주소 모으기가 시간을 다 쓰면 주최 쪽을 하나도 못 읽는다
 const rest = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
-const UA = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/143.0 Safari/537.36', accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'accept-language': 'ko-KR,ko;q=0.9' };
-// 주최 일곱 곳은 인증서 사슬이 빠졌거나 기한이 지났다(브라우저는 채워서 연다). 공개된 글을 읽기만 하고 보내는 것이 없어 그때만 인증서 확인 없이 읽는다
-const loose = (url: string, hop = 0): Promise<{ status: number; html: string; url: string } | null> => new Promise((ok) => {
-  const q = request(url, { headers: UA, rejectUnauthorized: false, timeout: 20_000 }, (r) => {
-    if (r.headers.location && hop < 4) { r.resume(); const to = new URL(r.headers.location, url).href; ok(to.startsWith('https:') ? loose(to, hop + 1) : null); return; }
-    const parts: Buffer[] = [];
-    r.on('data', (d: Buffer) => parts.push(d)).on('end', () => ok({ status: r.statusCode ?? 0, url, html: decodePage(new Uint8Array(Buffer.concat(parts))) })).on('error', () => ok(null));
-  });
-  q.on('timeout', () => q.destroy()).on('error', () => ok(null)).end();
-});
-async function page(url: string): Promise<{ status: number; html: string; url: string } | null> {
-  try {
-    const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20_000) });
-    return { status: r.status, url: r.url, html: decodePage(new Uint8Array(await r.arrayBuffer())) };
-  } catch (e) {
-    return /CERT|LEAF_SIGNATURE|SELF_SIGNED/.test((e as { cause?: { code?: string } }).cause?.code ?? '') ? await loose(url) : null;
-  } finally { await rest(siteGap(url)); }
+async function page(url: string) {
+  const p = await readPage(url);
+  await rest(siteGap(url));
+  return p;
 }
 
 const { listings } = readListings(LISTINGS_PATH), known = readDeadlineFixes(FIX);
