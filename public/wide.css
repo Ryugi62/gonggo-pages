@@ -64,4 +64,4 @@
   .cal-add:focus-visible:not(.quiet)::after { content: ''; position: absolute; inset: 6px -8px; border-radius: 8px; outline: 2px solid var(--brand); }
 }
 
-/* 상세(12/28 새 틀) — 761~1100은 본문 + 할 일 260, 1101부터 왼쪽 같은 주제 232 + 본문 + 할 일 288 */
+/* 상세(12/28 새 틀) — 761~1100은 본문 + 할 일 260, 1101~1239는 본문 + 할 일 288, 1240부터 왼쪽 같은 주제 232 + 본문 + 할 일 288 */

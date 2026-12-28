@@ -15,7 +15,7 @@ export function onceWide(wide: Wide, draw: () => void): void {
   else wide.addEventListener('change', draw, { once: true });   // 좁은 데서 처음 바뀌면 늘 넓어진 것이다
 }
 export function drawSide(box: HTMLElement | null): void {
-  if (box) onceWide(matchMedia('(min-width: 1101px)'), () => void fillSide(box));
+  if (box) onceWide(matchMedia('(min-width: 1240px)'), () => void fillSide(box));
 }
 async function fillSide(box: HTMLElement): Promise<void> {
   try {
