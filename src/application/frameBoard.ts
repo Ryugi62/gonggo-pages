@@ -1,6 +1,6 @@
 // SPEC §52 빈칸 1 — 준비 틀 채점표 화면 모델. 판단·문장은 공용 core(buildPrepFrame), 여기는 화면 줄과 kit 붙이기만.
 // 원문 인용은 「원문 인용」 배지 + 출처 링크, 없는 칸은 지어내지 않고 「원문에 없음」·「공개 안 됨」.
-import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, SITE_BUTTONS, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame, type QuoteLines } from '@gonggokok/core';
+import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame, type QuoteLines } from '@gonggokok/core';
 
 export { quoteParts, foldedCount, type QuoteLines, type QuotePart } from '@gonggokok/core';   // 나누는 규칙은 앱과 같은 공용 하나(§118)
 
@@ -45,9 +45,9 @@ export interface FrameBoard {
   scorecard: string[];
 }
 
-/** 「원문 없음」「언급 없음」 같은 빈 표시와 너무 짧은 글, 사이트 단추 글은 인용으로 보이지 않는다 */
+/** 「원문 없음」「언급 없음」 같은 빈 표시와 너무 짧은 글은 인용으로 보이지 않는다. 사이트 단추 글은 공용 criteriaOnly가 먼저 뺀다(§121) */
 const EMPTY_MARK = /^(?:원문\s*(?:에\s*)?없|언급\s*없|없음|미기재|미열람|미확인|확인\s*불가|해당\s*없|못\s*읽|-)/;
-const usableQuote = (q: string | null): string | null => (q && q.trim().length >= 8 && !EMPTY_MARK.test(q.trim()) && !SITE_BUTTONS.test(q) ? q : null);
+const usableQuote = (q: string | null): string | null => (q && q.trim().length >= 8 && !EMPTY_MARK.test(q.trim()) ? q : null);
 
 export function frameBoard(f: PrepFrame, organizer: string | null): FrameBoard {
   const official = f.source === '공식';

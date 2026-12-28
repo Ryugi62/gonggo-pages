@@ -1466,7 +1466,9 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-121-2 진짜 기준과 배점은 한 글자도 빠지지 않는다. 뒤에 기준이 다시 나오거나 어느 쪽인지 모르면 그대로 둔다.
 - AC-121-3 남는 기준이 없으면 심사 기준 칸을 보이지 않는다.
 - AC-121-4 `data/kit.json`의 인용과 초안 서버가 읽는 글은 그대로다.
-- 검사: 공용 `criteriaStray1229.test.ts`, 웹 `tests/criteriaStray1229.test.ts`.
+- AC-121-5 기업마당 화면 글(바로보기 다운로드, 만족하셨나요)이 든 인용은 화면마다 따로 가리지 않고 같은 규칙이 뺀다. 복사 글에도 나오지 않는다.
+- AC-121-6 장부의 겹친 괄호 메모를 떼고 남은 「에 없음)」 토막을 심사 칸과 제출물 칸에 싣지 않는다(`prepSources.ts`).
+- 검사: 공용 `criteriaStray1229.test.ts`, 웹 `tests/criteriaStray1229.test.ts`, `tests/prepMemo1229.test.ts`.
 
 ## §122 심사 기준은 원문 끝까지 (2026-12-29)
 **까닭**: 인용을 모을 때 400자를 떠서 300자에서 잘라 뒤쪽 항목과 배점이 안 보였다(#29ef, Hack Uttar Pradesh 2026, Code for Humanity). 「…」 없이 문장 끝에서 조용히 끊긴 것(QuantFest, Build Beyond)과, 심사 기준이 아닌 자리를 짚은 것(Imagica Build, HackSmart 2.0, Hack'A'Day, INCURSION 1.0)도 있었다.
