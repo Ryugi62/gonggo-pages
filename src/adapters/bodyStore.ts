@@ -4,7 +4,8 @@ import { putBorrowed } from '../application/mergeSame.ts';
 
 /** data/body.jsonl — 원문에서 옮긴 공고 내용(SPEC §66). 줄이 없는 행(lines: [])은 「원문을 봤지만 옮길 글이 없음」 */
 /** narrow: 자격 칸 밖에서 사람을 가리는 원문 줄(§67) · who: 원문이 말하는 자격(판정용) · limit: 영어 원문이 낼 수 있는 사람을 좁히는 정도 */
-export interface BodyRow { url: string; lines: string[]; at: string; who?: string[]; limit?: 'only' | 'student'; narrow?: string }
+/** hand: 사람이 원문을 보고 옮긴 글 — 규칙이 바뀌어 다시 읽어도(REDO) 덮지 않는다 */
+export interface BodyRow { url: string; lines: string[]; at: string; hand?: true; who?: string[]; limit?: 'only' | 'student'; narrow?: string }
 export const BODY_PATH = 'data/body.jsonl';
 
 export function readBodies(path = BODY_PATH): Map<string, BodyRow> {

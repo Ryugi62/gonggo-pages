@@ -11,6 +11,9 @@ import { keptBodies } from './fill-body-lib.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 import { siteGap } from './site-gap.ts';
+import { webReader } from './youth-apply.ts';
+import { placed, youthBodies } from './youth-fields.ts';
+import { youthId } from './rolling-closed-lib.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const today = process.env.TODAY ?? todayKst();
@@ -23,7 +26,7 @@ const file = (dir: string, url: string) => join('.cache', dir, `${createHash('sh
 
 const all = readListings(LISTINGS_PATH).listings;
 const open = all.filter((l) => !isClosed(l, today) && bodyHost(l.url));
-const have = new Map([...readBodies()].filter(([url]) => !process.env.REDO || !bodyHost(url))); // REDO=1 옮기는 규칙이 바뀌면 받아 둔 원문으로 전부 다시(자동으로 못 읽는 사이트의 글은 남긴다)
+const have = new Map([...readBodies()].filter(([url, r]) => !process.env.REDO || r.hand || !bodyHost(url))); // REDO=1 옮기는 규칙이 바뀌면 받아 둔 원문으로 전부 다시(자동으로 못 읽는 사이트의 글은 남긴다)
 const rows = new Map(keptBodies(all, have, today, again).map((r) => [r.url, r]));
 const stat = { kept: rows.size, cache: 0, fetched: 0, none: 0, fail: 0, left: 0 };
 const put = (l: (typeof open)[number], lines: string[] | null, raw: string) => {
@@ -57,5 +60,14 @@ await Promise.all([...todo].map(async ([, ls]) => {
     await new Promise((r) => setTimeout(r, Math.max(0, siteGap(l.url) - (Date.now() - at))));
   }
 }));
+// §115 온통청년 상세는 글을 나중에 그려 쪽에서 못 읽는다. 내용이 빈 정책이 있을 때만 정책 목록을 한 번 받아 채운다
+const bare = all.filter((l) => youthId(l.url) && !isClosed(l, today) && !rows.get(l.url)?.lines.length).map((l) => l.url);
+if (bare.length) {
+  try {
+    const got = youthBodies(bare, placed(await webReader.policies()), (u) => youthId(u) ?? null);
+    for (const [url, lines] of got) rows.set(url, { url, lines, at: today });
+    console.log(`온통청년 내용 채움 ${got.size}/${bare.length}`);
+  } catch { console.log('::warning::온통청년 정책 목록을 못 읽음 — 빈 내용은 다음 회차에'); }
+}
 writeBodies(rows.values());
 console.log(`공고 내용: 열린 ${open.length} · 있음 ${[...rows.values()].filter((r) => r.lines.length).length}`, stat);

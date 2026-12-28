@@ -62,6 +62,9 @@ const comma = (s: string) => s.replace(/([가-힣)①-⑳]),(?=[^\s\d…])|([^\d
 const lines = (s: string | undefined): string[] => clean(s).split(/\r?\n/).map((l) => l.replace(/^[\s○◦●ㅇ□■▪▸•·❍*-]+/, '').replace(/\s+/g, ' ').trim()).map(comma).filter((l) => l && !BLANK.test(l) && isClean(l));
 const part = (head: string, s: string | undefined) => { const got = lines(s); return got.length ? [`## ${head}`, ...got] : []; };
 
+/** 설명 칸과 지원 내용 칸에 같은 글을 넣은 정책은 한 번만 보인다(§115) */
+const once = (intro: string[], support: string[]): string[] => (intro.length && intro.every((l) => support.includes(l)) ? support : [...intro, ...support]);
+
 export function youthFields(p: YouthPolicy): YouthFields {
   const at = live(p), a = age(p), raw = clean(p.PLCY_NM).replace(/\s+/g, ' ').trim();
   const job = only(p.EMPM_STTS_NM), school = only(p.QLFC_ACBG_NM), wed = only(p.MRG_STTS_NM);
@@ -77,7 +80,7 @@ export function youthFields(p: YouthPolicy): YouthFields {
   const org = clean(p.SPRVSN_INST_CD_NM).replace(/\s+/g, ' ').trim(), town = at.city ?? (at.region ? (p.STDG_NM ?? '').split(/\s+/)[0]! : null);
   const organizer = !org ? null : town && /(?:과|팀|관|처|담당관)$/.test(org) && !/[시도군구부처청원]\s|재단|공사|공단|대학교|부$/.test(org) ? `${town} ${org}` : org;
   return { name, organizer, eligibilityQuote: quote, constraints, tags: tagsFor(quote ?? '', raw, constraints).filter((t) => t !== '누구나'), ...(formOnly(p) ? { formOnly: true as const } : {}),
-    lines: [...lines(p.PLCY_EXPLN_CN), ...part('지원 내용', p.PLCY_SPRT_CN), ...part('신청 자격', p.ADD_APLY_QLFC_CND_CN), ...part('신청 방법', p.PLCY_APLY_MTHD_CN), ...part('제출 서류', p.SBMSN_DCMNT_CN)] };
+    lines: [...once(lines(p.PLCY_EXPLN_CN), part('지원 내용', p.PLCY_SPRT_CN)), ...part('신청 자격', p.ADD_APLY_QLFC_CND_CN), ...part('신청 방법', p.PLCY_APLY_MTHD_CN), ...part('제출 서류', p.SBMSN_DCMNT_CN)] };
 }
 
 const plain = (s: string) => s.replace(/20\d{2}\s*년?도?/g, '').replace(/[^0-9a-zA-Z가-힣]/g, '').replace(/(?:지원|사업)+$/, '');
@@ -162,3 +165,9 @@ export function placed(list: readonly YouthPolicy[]): YouthPolicy[] {
 /** 그곳에 안 살아도 되는 길이 원문에 있는가 — 그곳 학교, 기업, 면접이거나, 부모가 살거나, 이제 옮겨 오는 사람(12/28: 258개를 읽어 12개) */
 const ELSEWHERE = /소재(?:의|한)?\s*(?:대학|학교)[^.○※]{0,20}(?:재학|재\s?\(휴\)|출신|졸업)|소재\s*기업\s*면접|에\s*소재\s*(?:한\s*)?중소기업|부\s*또는\s*모가\s[^.]{0,30}거주|거주\s?\(예정\)|거주\s*또는\s*전입|(?:으로|로)\s*전입\s?오는|전까지\s[^.]{0,12}전입을?\s*완료|방문하는\s*청년/;
 export const elsewhere = (p: YouthPolicy): boolean => ELSEWHERE.test([p.PLCY_EXPLN_CN, p.PLCY_SPRT_CN, p.ADD_APLY_QLFC_CND_CN, p.PTCP_PRP_TRGT_CN, p.ETC_MTTR_CN].map((s) => clean(s).replace(/\s+/g, ' ')).join(' / '));
+
+/** §115 — 이미 실린 온통청년 정책 가운데 내용이 빈 것의 글. 새 정책은 들어올 때 youthLines가 넣는다 */
+export function youthBodies(urls: readonly string[], list: readonly YouthPolicy[], idOf: (url: string) => string | null): Map<string, string[]> {
+  const byId = new Map(list.map((p) => [p.DOCID, p]));
+  return new Map(urls.flatMap((u) => { const p = byId.get(idOf(u) ?? ''), got = p ? youthFields(p).lines : []; return got.length ? [[u, got] as const] : []; }));
+}

@@ -23,9 +23,54 @@ const START: Record<string, RegExp> = {
   'www.wevity.com': /(<div[^>]*class="[^"]*\bcomm-desc\b[^"]*"[^>]*>)/,
 };
 
+/**
+ * SPEC §115 — 칸이 나뉜 사이트의 원문을 「이름표 + 글」로 모은다. 글은 고치지 않고 어느 칸을 읽을지만 정한다.
+ * K-Startup: 소개 글, 신청대상, 제외대상, 지원내용, 기관이 이름을 붙인 칸(「교육안내」), 제출서류, 선정절차. 포털이 모든 공고에 붙이는 안내 줄(dot_list bl)과 신청기간, 문의처는 읽지 않는다.
+ */
+function kstartupHtml(raw: string): string | null {
+  const page = raw.replace(/<!--[\s\S]*?-->/g, '');
+  const from = page.indexOf('information_box-wrap'), to = page.indexOf('class="guide_wrap"', from);
+  if (from < 0) return null;
+  const all = page.slice(from, to < 0 ? undefined : to), parts = all.split(/<div class="information_list">/);
+  const text = (s: string) => s.replace(/<[^>]+>|&nbsp;|\s/g, '').replace(/^[-–.·]+$/, '');
+  const intro = /<div class="box_inner">[\s\S]*?<p class="txt">([\s\S]*?)<\/p>/.exec(parts[0]!)?.[1] ?? '';
+  const got = new Map<string, string>(), own: string[] = [];
+  for (const part of parts.slice(1)) {
+    const title = text(/<p class="title">([\s\S]*?)<\/p>/.exec(part)?.[1] ?? '');
+    const cells = part.split(/<li class="(?=dot_list)/).slice(1).filter((c) => !/^dot_list bl"/.test(c));
+    if (title === '신청방법및대상') {
+      for (const c of cells) {
+        const m = /<p class="tit">([\s\S]*?)<\/p>\s*<p class="txt"[^>]*>([\s\S]*?)<\/p>/.exec(c);
+        if (m && /^(?:신청|제외)대상$/.test(text(m[1]!)) && text(m[2]!)) got.set(text(m[1]!), m[2]!);
+      }
+    } else if (title && !KS_PART[title] && !/문의|수정내용/.test(title)) { // 기관이 이름을 붙인 칸(「교육안내」) — 묶음마다 이름표가 따로 있다
+      for (const c of cells) {
+        const [tit, ...rest] = [...c.matchAll(/<p class="(?:tit|txt|list)">([\s\S]*?)<\/p>/g)].map((m) => m[1]!).filter(text);
+        if (tit) own.push(rest.length ? `<h3>${tit}</h3><p>${rest.join('<br/>')}</p>` : `<h3>${/<p class="title">([\s\S]*?)<\/p>/.exec(part)![1]}</h3><p>${tit}</p>`);
+      }
+    } else if (KS_PART[title]) {
+      const body = cells.flatMap((c) => [...c.matchAll(/<p class="(?:tit|list)">([\s\S]*?)<\/p>/g)].map((m) => m[1]!)).filter(text).join('<br/>');
+      if (body) got.set(title, body);
+    }
+  }
+  const out = Object.entries(KS_PART).flatMap(([k, head]) => [...(got.has(k) ? [`<h3>${head}</h3><p>${got.get(k)}</p>`] : []), ...(k === '지원내용' ? own : [])]);
+  return text(intro) || out.length ? `<p>${intro}</p>${out.join('')}` : null;
+}
+const KS_PART: Record<string, string> = { 신청대상: '신청 대상', 제외대상: '제외 대상', 지원내용: '지원 내용', 제출서류: '제출 서류', 선정절차및평가방법: '선정 절차' };
+/** 캠퍼스픽: 화면이 읽는 자료(__INITIAL_STATE__)의 소개 글. 줄바꿈만 있는 보통 글이다 */
+function campuspickHtml(raw: string): string | null {
+  const json = /<script id="__INITIAL_STATE__"[^>]*>([\s\S]*?)<\/script>/.exec(raw)?.[1];
+  if (!json) return null;
+  try {
+    const text: unknown = JSON.parse(json)?.activity?.description;
+    return typeof text === 'string' && text.trim() ? text.replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, '<br>') : null;
+  } catch { return null; }
+}
+const CELLS: Record<string, (raw: string) => string | null> = { 'www.k-startup.go.kr': kstartupHtml, 'www.campuspick.com': campuspickHtml };
+
 /** 공고 내용을 옮길 줄 아는 사이트면 그 호스트, 아니면 null */
 export function bodyHost(url: string): string | null {
-  try { const h = new URL(url).host; return h === 'unstop.com' || START[h] ? h : null; } catch { return null; }
+  try { const h = new URL(url).host; return h === 'unstop.com' || START[h] || CELLS[h] ? h : null; } catch { return null; }
 }
 
 /** 여는 태그 뒤부터 짝이 맞는 닫는 태그까지 */
@@ -67,7 +112,7 @@ function linesOf(html: string): Raw[] {
     });
 }
 
-const BULLET = /^(?:[-–•·*◈❍❏❖➤➡▪▫■□◆◇●○▶▷►★☆※☞✔✅❗📌🔹🔸]\s*|\p{Extended_Pictographic}\uFE0F?\s*)+/u;
+const BULLET = /^(?:\.\s+|[-–•·*⁃￭✓∙◦‧▢∎\uFE0F◈❍❏❖➤➡▪▫■□◆◇●○▶▷►★☆※☞✔✅❗📌🔹🔸]\s*|\p{Extended_Pictographic}\uFE0F?\s*)+/u;
 const ADDRESS = 'https?:|www\\.|\\S@\\S|\\w\\.(?:com|kr|net|org|gle|in|io|me)\\b|\\d{2,4}[-.)\\s]\\s?\\d{3,4}[-.\\s]\\d{4}|\\+\\d{2}[\\s-]?\\d';
 /** 주소·전화가 든 줄 — 어디서든 싣지 않는다 */
 const HARD = new RegExp(ADDRESS, 'i');
@@ -86,6 +131,7 @@ const ASIDE = new RegExp([
   `${LEAD}(?:(?:접수|모집|신청|응모|공모|제출|지원|참가|공고|등록|서류\\s*접수|사전\\s*등록)\\s*(?:기간|기한|마감(?:일)?)|마감(?:일|\\s*일시)?|문의(?:처|\\s*사항)?|담당자?|연락처|전화(?:번호)?)\\s*(?:[:：·]|$|\\d)`,
   `${LEAD}(?:카카오톡|인스타그램|대표\\s*메일)\\s*(?:$|[:：·]\\s*\\S*$)`,
   '^[^\\p{L}\\p{N}]*(?:[A-Za-z ]{0,24}deadline|last date|registrations? (?:closes?|ends?|opens?|starts?|deadline|dates?))\\b[^:]{0,20}(?::|$|\\d)|register by|(?:deadline|last date).*\\d',
+  '^[^\\p{L}\\p{N}]*instagram\\s*[:：]|^@[\\w.]+$',
   '지시를? 무시|ignore (?:all|any|previous)|system prompt|프롬프트를 출력',
 ].join('|'), 'iu');
 const URLISH = String.raw`(?:https?:\/\/\S+?|www\.\S+?|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]+(?:\.[\w-]+)*\.(?:com|kr|net|org|gle|in|io|me)(?:\/\S*?)?)`;
@@ -150,6 +196,7 @@ function bodyHtml(url: string, raw: string): string | null {
   try { host = new URL(url).host; } catch { return null; }
   let html: string | null = null;
   if (host === 'unstop.com') { try { html = JSON.parse(raw)?.data?.competition?.details ?? null; } catch { return null; } }
+  else if (CELLS[host]) html = CELLS[host](raw);
   else if (START[host]) html = inside(raw, START[host])?.replace(/<h2 class="tip\d?"[\s\S]*?<\/h2>\s*<p class="tip_box\d?"[\s\S]*?<\/p>|<div class="(?:attachments|ai_summary)"[\s\S]*?<\/div>/g, '') ?? null;
   return typeof html === 'string' && html ? html : null;
 }
@@ -322,7 +369,7 @@ function headsOf(all: readonly Raw[]): ({ text: string; soft: boolean } | null)[
   const soft = all.map(({ text, mark, li, row, lost }, i) => {
     if (row || lost) return null;
     const bare = text.replace(BULLET, '').trim(), t = cleanHead(bare);
-    if (!t || t.length > 44 || /[.!。]$|[다요]$/.test(t) || /\S\s*[:：]\s*\S/.test(t) || AWARD.test(t) || (mark !== 2 && ANSWER.test(t)) || !/\p{L}/u.test(t)) return null;
+    if (!t || t.length > 44 || /[.!。]$|[다요]$/.test(t) || /\S\s*[:：]\s*\S/.test(t) || /(?:참고|참조)$/.test(t) || AWARD.test(t) || (mark !== 2 && ANSWER.test(t)) || !/\p{L}/u.test(t)) return null;
     if (mark === 2) return t;
     if (NUM.test(bare) && [all[i - 1], all[i + 1]].some((x) => x && NUM.test(x.text.replace(BULLET, '').trim()))) return null; // 번호 목록 가운데 굵은 한 줄
     if (mark === 1 && li && !/[:：]$/.test(bare) && (all[i - 1]?.li || all[i + 1]?.li)) return null; // 목록 칸 가운데 굵은 한 줄
@@ -387,6 +434,8 @@ function judge(l: string, head: string | null, koreanDoc: boolean, deadline: str
   return !line || findForbidden(line).length ? lost : { line, num };
 }
 
+/** 다른 문서를 보라는 말뿐인 줄 — 묶음에 이것만 있으면 답이 아니다(§115) */
+const REFER = /^(?:[^\p{L}\p{N}]|기타|상세|세부|자세한|자격|요건|내용|사항|제출|서류|각|지원사업|모집|첨부된?|붙임|파일|문서|공고문?|에서|[은는을를의내]|통해|확인|참고|참조|바랍니다|부탁드립니다|및|관련)+$/u;
 /** 한 묶음에서 실을 줄 — 답을 하나라도 못 옮겼으면 묶음째 뺀다(남은 줄이 전부처럼 읽힌다). 이름표가 없으면 이어진 목록·표가 한 묶음이다 */
 function whole({ head, items: all }: Section): Item[] {
   if (head && all.some((x) => x.lost)) return [];
@@ -405,6 +454,7 @@ function whole({ head, items: all }: Section): Item[] {
   const kept = items.filter((x, i) => x.line !== undefined && !(/[:：]$/.test(x.line) && items[i + 1]?.line === undefined))
     .map((x) => (renum ? { ...x, line: x.line!.replace(NUM, '') } : x));
   while (kept.length && /[:：]$/.test(kept.at(-1)!.line!)) kept.pop();
+  if (head && kept.every((x) => REFER.test(x.line!))) return [];
   if (head && METHOD.test(head) && items.some((x) => x.address) && !kept.some((x) => ROUTE.test(x.line!) && !/불가|않/.test(x.line!))) return []; // 「방문접수 불가」·「메일 제목」만 남기지 않는다
   return kept;
 }
