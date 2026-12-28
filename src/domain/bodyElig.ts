@@ -78,6 +78,17 @@ export const listTargets = (l: Parameters<typeof audienceOf>[0]): string[] => {
 const brief = (who: readonly string[]): string => { let q = ''; for (const x of who) { if (q && q.length + x.length > 280) break; q += (q ? ' ' : '') + x; } return q; };
 const only = (c: Partial<Constraints>): Constraints => ({ minAge: null, maxAge: null, studentOnly: false, region: null, business: null, open: false, ...c });
 
+/** §117 본문 줄에 이름표째 든 자격 — 「[1] 모집대상: …」 「Eligibility: …」. 묶음 제목(## )은 화면이 통째로 옮기니 여기서 안 본다. 사람을 말하지 않는 줄(팀 크기, 미정)은 자격이 아니다 */
+const SAID_LINE = /^[^\p{L}\p{N}]*(?:\d{1,2}[.)\]]\s*)?(?:(?:참가|참여|지원|신청|응모|모집)\s*(?:자격|대상)|Eligibility(?:\s+Criteria)?)\s*[:：]\s*(\S.*)$/iu;
+const SAID_KO = /대학|재학|휴학|누구나|\d\s*세|학생|기업|업자|업체|소상공인|주민|시민|국민|작가|장애인|청년|청소년|성인|단체|기관|학교|(?:한|인|는|은|있는|싶은)\s*(?:분|자|사람)(?![가-힣])/;
+export function labelWho(lines: readonly string[]): string[] {
+  for (const l of lines) {
+    const v = l.startsWith('## ') ? null : SAID_LINE.exec(l)?.[1]?.trim();
+    if (v && v.length <= 300 && (/[가-힣]/.test(v) ? SAID_KO.test(v) : EN_AUDIENCE.test(v))) return [v];
+  }
+  return [];
+}
+
 /** 자격 칸이 분류와 같은 말뿐인데 원문에 더 말한 자격이 있으면 그 줄, 아니면 null */
 export function saidQuote(l: { tags: readonly string[]; eligibilityQuote: string | null; clauses: { kind: string; quote: string }[] }, said: readonly string[] = []): string | null {
   if (!said.length || eligQuoteShown(l) || !/대학|재학|휴학|누구나|\d\s*세|학생|기업|업자|주민|시민|국민|작가|이용자|장애인|청년|청소년/.test(said[0]!) || /\d\s*만\s*원/.test(said[0]!)) return null;

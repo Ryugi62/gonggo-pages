@@ -138,7 +138,7 @@ function dedupe(lines: readonly string[], quote: string | null | undefined): { p
   return { parts, who };
 }
 
-const WHO_LABEL_LINE = /^(?:(?:\d{1,2}|[가-하])[.)]\s*)?(?:\S{1,6}\s?)?(?:자격|대상)\s*[:：]/;
+const WHO_LABEL_LINE = /^(?:[[(]?(?:\d{1,2}|[가-하])[.)\]]\s*)?(?:\S{1,6}\s?)?(?:자격|대상)\s*[:：]/;
 /** 실린 글에서 자격이 적힌 줄(이름표나 「참가 대상: …」) — 자격 칸이 이 줄로 데려간다 */
 export function whoLineOf(shown: readonly string[]): string | undefined {
   // 「대상 : 150만 원 (1건)」은 참가 대상이 아니라 상 이름이다(12/23 채점: 7쪽이 상금 줄로 감). 이름표가 있으면 이름표가 먼저

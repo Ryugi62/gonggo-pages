@@ -28,11 +28,13 @@ export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow(
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);
 
+const PRE_FOUNDER = /(?:청년\s*)?\(?예비\s*\)?\s*창업자/;
 /** 추천 자료에 싣는 자격 인용 — 확인 못 한 공고는 「확인 필요」 옆에 앞머리만, 다른 나라만 받는 공고는 그 말(abroad)이 답이라 싣지 않는다(§67, 전송 크기) */
 const poolQuote = (l: PublicListing): string | null => {
   const q = l.eligibilityQuote;
   if (!q || l.constraints.abroad) return null;
-  return cut(q, !/[가-힣]/.test(q) ? 50 : l.constraints.unsure ? 80 : 120);
+  const short = cut(q, !/[가-힣]/.test(q) ? 50 : l.constraints.unsure ? 80 : 120)!, late = short === q ? null : PRE_FOUNDER.exec(q)?.[0];
+  return late && !PRE_FOUNDER.test(short) ? `${short} ${late}` : short; // 줄인 글 뒤쪽의 「청년 예비창업자」가 빠지면 받는 사람에게 못 낸다고 한다(§117, 남원 특례보증)
 };
 
 /** lending = 원문에 빌려 주는 말이 있음(adapters/lendingStore, 12/26) — core notWritingSupport가 이름과 함께 본다 */
