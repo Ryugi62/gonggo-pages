@@ -290,3 +290,22 @@ describe('AC-105-16 겹쳐서 뺀 정책은 짝이 실린 뒤 회차에서도 �
   it('첫 회차에서는 하나만', async () => expect((await run(pol, [])).map((l) => l.slug)).toEqual(['71', '73']));
   it('짝이 실린 다음 회차에서도 안 실린다', async () => expect((await run([pol[1]!, pol[2]!], [pol[0]!])).map((l) => l.slug)).toEqual(['73']));
 });
+
+describe('AC-105-17 다른 사이트에서 먼저 실린 시군 정책과 꼬리말만 다른 정책은 한 번만 싣는다', () => {
+  const at = (region: string | null) => ({ minAge: null, maxAge: null, studentOnly: false, region, business: null, open: false }) as PublicListing['constraints'];
+  const pol = (PLCY_NM: string, STDG_NM: string) => ({ PLCY_NM, STDG_NM }) as YouthPolicy;
+  const GJ = ['동구', '서구', '남구', '북구', '광산구'].map((g) => `전남광주통합특별시 ${g}`).join(',');
+  it.each([
+    ['2026년 지역인재채용 인센티브지원사업', '경상북도 청송군', '[경북] 청송군 2026년 지역인재채용 인센티브 지원사업 참여기업 모집 공고', '경북'],
+    ['2026년도 청년창업특례보증 지원', GJ, '[광주] 2026년 청년창업특례보증 지원계획 공고', '광주'],
+    ['청년도전지원사업', '충청남도 당진시', '[고용노동부] 2026년 당진시 청년도전지원사업 분야 : 기타', null],
+  ])('같은 정책: %s', (n, place, name, region) => expect(already(pol(n, place), { name, constraints: at(region) })).toBe(true));
+  it.each([
+    ['다른 시군이 따로 받는 같은 이름', '청년도전지원사업', '충청남도 서산시', '[고용노동부] 2026년 당진시 청년도전지원사업 분야 : 기타', null],
+    ['시군 이름이 없는 공고', '청년도전지원사업', '충청남도 당진시', '2026년 청년도전지원사업 참여자 모집', '충남'],
+    ['다른 시도의 같은 구 이름', '청년도전지원사업', '대구광역시 남구', '2027 남구 청년도전지원사업 참여자 모집', null],
+    ['도 정책과 시 공고', '청년창업 특례보증', '경기도 수원시 장안구,경기도 평택시', '[경기] 평택시 청년창업 특례보증 지원 공고', '경기'],
+    ['다른 해', '2026년 청년도전지원사업', '충청남도 당진시', '2027년 당진시 청년도전지원사업', '충남'],
+    ['수행기관마다 모집하는 전국 사업', '청년일자리도약장려금', '', '[종로여성인력개발센터] 2026년 청년일자리도약장려금 참여기업 모집 공고', null],
+  ])('다른 공고: %s', (_, n, place, name, region) => expect(already(pol(n, place), { name, constraints: at(region) })).toBe(false));
+});

@@ -91,8 +91,30 @@ const loose = (s: string): string => plain(clean(s).replace(/^\s*[[(][^\])]*[\])
 const aside = (s: string): string => /.\(([^)]*)\)/.exec(clean(s))?.[1] ?? '';
 /** 이름이 사실상 같은가. 괄호 설명이 둘 다 있고 다르면 다른 사업이다(고용이음 지원금의 비자발적 퇴사와 이·전직) */
 const alike = (a: string, b: string): boolean => { const [x, y] = [aside(a), aside(b)]; return loose(a).length >= 6 && loose(a) === loose(b) && (!x || !y || x === y); };
-/** 다른 곳에서 와서 이미 실린 공고와 같은 정책인가. 사는 곳까지 같을 때만 */
-export const already = (p: YouthPolicy, l: { name: string; constraints: Constraints }): boolean => { const at = live(p); return !at.city && !at.regions && !l.constraints.regions && !l.constraints.unsure && at.region === (l.constraints.region ?? null) && alike(p.PLCY_NM ?? '', l.name); };
+const seenAt = new WeakMap<YouthPolicy, Live>();
+/** live를 한 번만 — 새 정책 하나를 열린 공고 수천 개와 견준다 */
+const where = (p: YouthPolicy): Live => { const o = seenAt.get(p) ?? live(p); seenAt.set(p, o); return o; };
+/** 다른 사이트가 이름 끝에 붙이는 말(「지원계획 공고」, 「참여기업 모집 공고」, 위비티의 「분야 : 기타」) */
+const TAIL = /(?:참여\s?(?:기업|자|청년)|지원\s?계획|시행\s?계획|상시|\s|모집|공고|안내)+$/;
+const core = (s: string, town: string | null): string => {
+  const t = clean(s).replace(/\s*분야\s*:.*$/, '').replace(/^\s*[[(][^\])]*[\])]/, ' ').replace(TAIL, '');
+  return loose(town ? t.replace(new RegExp(`${town}|(?<![가-힣])${town.slice(0, -1)}(?=\\s)`, 'g'), ' ') : t);
+};
+const yearOf = (s: string): string | undefined => /20\d{2}(?=\s*년)/.exec(s)?.[0];
+/** 이름만으로는 어느 시도인지 모르는 시군구 */
+const TWICE = /구$|^(?:광주시|고성군)$/;
+/** 다른 곳에서 와서 이미 실린 공고와 같은 정책인가. 사는 곳까지 같을 때만. 시군 정책은 그 시군 이름이 공고 이름에 있어야 한다(같은 이름의 사업을 시군마다 따로 받는다, AC-105-17) */
+export const already = (p: YouthPolicy, l: { name: string; constraints: Constraints }): boolean => {
+  const c = l.constraints;
+  if (c.regions || c.unsure) return false;
+  const at = where(p);
+  if (at.regions || (c.region ?? at.region) !== at.region || (!at.city && at.region !== (c.region ?? null)) || (at.city && !l.name.includes(at.city))) return false;
+  const name = p.PLCY_NM ?? '', [x, y] = [yearOf(clean(name)), yearOf(l.name)];
+  if (x && y && x !== y) return false;
+  // 전국 정책은 꼬리말까지 떼어 견주지 않는다 — 수행기관마다 따로 모집한다(청년일자리도약장려금)
+  if (!at.city) return alike(name, l.name) || (!!at.region && core(name, null).length >= 6 && core(name, null) === core(l.name, null) && aside(name) === aside(l.name));
+  return (!!c.region || !TWICE.test(at.city)) && core(name, at.city).length >= 4 && core(name, at.city) === core(l.name, at.city);
+};
 /** 같은 기관이 이름과 신청 방법 글까지 같은 사업을 더 넓은 지역으로 또 올린 것(광주로 올린 뒤 전남·광주로 다시 올림) */
 const covers = (big: YouthPolicy, small: YouthPolicy): boolean => {
   if (head(big) !== head(small)) return false;

@@ -100822,11 +100822,11 @@
    "name": "정신건강 심리상담 바우처",
    "category": "지원사업",
    "kind": "지원금",
-   "deadline": "2026-12-29",
+   "deadline": null,
    "deadlineTime": null,
-   "rolling": false,
+   "rolling": true,
    "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005567",
-   "organizer": null,
+   "organizer": "보건복지부",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -100839,7 +100839,8 @@
     "open": false
    },
    "clauses": [],
-   "aiUse": "UNSTATED"
+   "aiUse": "UNSTATED",
+   "formOnly": true
   },
   {
    "slug": "g-369cfaf6",
@@ -104401,32 +104402,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-5a1ae17d",
-   "name": "[경북] 2026년 지역인재채용 인센티브지원사업",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260325005400212268",
-   "organizer": "경상북도 청송군 기획감사실",
-   "prize": null,
-   "eligibilityQuote": "연령 19~49세 · 청송군 거주 · 취업 재직자",
-   "tags": [],
-   "constraints": {
-    "minAge": 19,
-    "maxAge": 49,
-    "studentOnly": false,
-    "region": "경북",
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
-  },
-  {
    "slug": "2026-05cf0fc6",
    "name": "[경북] 2026년도 청년 신혼부부 월세지원사업",
    "category": "지원사업",
@@ -104637,32 +104612,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-5e3cbff0",
-   "name": "[고용노동부] 2026년 당진시 청년도전지원사업 분야 : 기타",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104344",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "① 구직단념청년: 최근 6개월간 취(창)업 및 교육·직업훈련 참여 이력이 없는 만 18~34세 ② 자립준비청년: 아동복지시설 등에서 보호를 받고 퇴소한 지 5년 이내 청년 또는 퇴소일자를 연장한 만 18~34세 ③ 청소년복지시설 입퇴소 청년: 청소년 복지시설에 입퇴소한 만 18~34세 ④ 북한이탈청년: 북한을 이탈한 만 18~34세 ⑤ 지역특화청년: 아래에 해당하는 청년 *참여인원의 30% 이내 선정 1) 주 30시간 이내 근로 중인 아르바이트 청년(만 18~34세)",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": 18,
-    "maxAge": 34,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-2569fe87",
    "name": "[고용노동부]2026년 청년일자리도약장려금",
    "category": "지원사업",
@@ -104688,32 +104637,6 @@
    "clauses": [],
    "aiUse": "UNSTATED",
    "formOnly": true
-  },
-  {
-   "slug": "2026-365ba9bc",
-   "name": "[광주] 2026년도 청년창업특례보증 지원",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260407005400212572",
-   "organizer": "전남광주통합특별시",
-   "prize": null,
-   "eligibilityQuote": "광주 거주",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "광주",
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
   },
   {
    "slug": "g-66caddf3",
@@ -157993,20 +157916,20 @@
    "name": "[광주] 2026년 청년창업특례보증 지원계획 공고",
    "category": "지원사업",
    "kind": "지원사업",
-   "deadline": null,
+   "deadline": "2026-12-31",
    "deadlineTime": null,
-   "rolling": true,
+   "rolling": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120234",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "광주광역시 소재 청년 창업기업",
+   "eligibilityQuote": "광주광역시 소재 청년 창업기업(만 39세 이하, 업력 7년 이내인 소기업ㆍ소상공인)",
    "tags": [
     "청년",
     "창업자"
    ],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 39,
     "studentOnly": false,
     "region": "광주",
     "business": [
@@ -167572,24 +167495,24 @@
   },
   {
    "slug": "g-bd752d97",
-   "name": "[충남] 청년도전지원사업",
+   "name": "[충남] 당진시 청년도전지원사업",
    "category": "지원사업",
    "kind": "지원사업",
-   "deadline": null,
+   "deadline": "2026-12-31",
    "deadlineTime": null,
-   "rolling": true,
+   "rolling": false,
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400213007",
-   "organizer": "당진시 지역경제과",
+   "organizer": "고용노동부, 충남산학융합원",
    "prize": null,
-   "eligibilityQuote": "당진시 거주 · 취업 미취업자",
+   "eligibilityQuote": "연령 18~34세(당진시에 사는 청년은 39세까지) · 구직단념청년, 자립준비청년, 청소년복지시설 입퇴소 청년, 북한이탈청년 등",
    "tags": [
     "청년"
    ],
    "constraints": {
-    "minAge": null,
-    "maxAge": null,
+    "minAge": 18,
+    "maxAge": 39,
     "studentOnly": false,
-    "region": "충남",
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -177059,31 +176982,6 @@
    },
    "clauses": [],
    "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-6a245ec8",
-   "name": "심리상담 바우처 사업(구 전국민 마음투자 지원사업)",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260107005400212076",
-   "organizer": "보건복지부",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
   },
   {
    "slug": "g-794257b4",
