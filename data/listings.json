@@ -93806,8 +93806,8 @@
    "name": "Build Setu 2026: National Prototype & Ai Hackathon",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2026-12-24",
-   "deadlineTime": null,
+   "deadline": "2026-12-30",
+   "deadlineTime": "01:30",
    "rolling": false,
    "url": "https://unstop.com/hackathons/build-setu-2026-national-prototype-ai-hackathon-gyan-setu-1837448",
    "organizer": "Gyan Setu",
@@ -98280,8 +98280,8 @@
    "name": "Data-Tales",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2026-12-27",
-   "deadlineTime": null,
+   "deadline": "2026-12-30",
+   "deadlineTime": "03:29",
    "rolling": false,
    "url": "https://unstop.com/competitions/data-tales-detox-1875005",
    "organizer": "DETOX",
@@ -144608,7 +144608,7 @@
   },
   {
    "slug": "mu-3a5c52ff",
-   "name": "MU",
+   "name": "Asian Parliamentary Debate",
    "category": "공모전",
    "kind": "대회",
    "deadline": "2027-02-19",
@@ -144617,10 +144617,8 @@
    "url": "https://unstop.com/competitions/mun-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854067",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all school and college students",
-   "tags": [
-    "대학생"
-   ],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Arts, Commerce, Sciences & Others, School Students",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -144633,7 +144631,7 @@
    "clauses": [
     {
      "kind": "ONSITE",
-     "quote": "API region offline · ails: Dates: February 26-28, 2027 Mode: Offline (in-person) Venue: IIT Jodhpur campus Eligibility: Open to all school an…",
+     "quote": "API region offline · Offline Round",
      "source": "https://unstop.com/competitions/mun-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854067"
     }
    ],
@@ -148537,31 +148535,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "n-a-e33cc968",
-   "name": "N/A",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2027-04-06",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://ai-content-engine-hackathon.devpost.com/",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "Who can participate N/A Above legal age of majority in country of residence Students only",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"

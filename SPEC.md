@@ -743,6 +743,8 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-56-2: Given 항목 {slug} 또는 {name} Then 같은 slug·같은 이름(앞뒤 공백 무시) 공고도 0건 — 다른 주소로 다시 수집돼도 막는다.
 - AC-56-3: Given 빈 목록 Then 병합 결과는 목록 없을 때와 같다.
 - AC-56-4: Given 저장소의 `data/takedown.json` When `data/listings.json`을 보면 Then 목록에 걸리는 공고 0.
+- AC-56-5: 제목이 비었거나 N/A인 공고 0. 주최가 제목과 소개를 N/A로 둔 글은 이름을 지어 붙이지 않고 게시 종료 목록에 이름 `N/A`로 적어, 다른 주소의 N/A 글도 싣지 않는다(12/29 #480f).
+- AC-56-6: 부문 표(§70)의 신청 줄이 지났는데 주최의 신청 칸이 다시 열려 있으면 신청 칸을 따른다. 글에 적힌 제출 날이 아직 안 지났고 더 이르면 그날이 맨 위다. 검사: `tests/namelessTitle1229.test.ts`.
 **비목표**: 410 응답·검색 엔진 삭제 요청 자동화·서버의 옛 백업(site.prev-*) 정리.
 **되돌리는 법**: `data/takedown.json`에서 그 줄을 지우고 `npm run release:aws`.
 **변경 이력**: v1.36 2026-12-08 §56 추가(한화생명금융서비스 서울금융지사 HFL 4기 게시 종료 요청).
