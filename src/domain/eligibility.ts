@@ -1,4 +1,4 @@
-import { youthOnly } from '@gonggokok/core';
+import { youthOnly, type Welcome } from '@gonggokok/core';
 import type { EligibilityTag } from './category.ts';
 
 export type BusinessStatus = '없음' | '예비창업' | '사업자';
@@ -32,6 +32,8 @@ export interface Constraints {
   unsure?: boolean;
   /** 다른 나라에 있는 사람만 받는 공고의 자격 한 줄(「인도에 있는 학교 학생만」) */
   abroad?: string | null;
+  /** 자격 글과 공고 내용이 함께 받는다고 말하는 답(§110 AC-110-11) — 없으면 모름 */
+  welcome?: Welcome[];
 }
 
 const OPEN_RE = /누구나|제한\s*없|전\s*국민|국민\s*누구|일반인|모든\s*(?:사람|국민)|All countries|anyone/i;
