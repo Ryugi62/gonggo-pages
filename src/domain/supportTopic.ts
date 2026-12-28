@@ -11,13 +11,13 @@ export const isHousing = (l: Item): boolean => HOUSING.test(l.name) && !forFirm(
 
 const JOB = /취업|면접|구직|자격증|응시료|일경험|인턴|일자리|이력서|증명사진|직업\s*훈련|직무|도전\s*지원|청년성장프로젝트|잡\s*\(?JOB|정장|활력옷장|고용서비스|채용\s*연계|공공근로|뉴딜\s*아카데미|청년-기업 어울림|공동훈련센터/i;
 /** 이름은 일자리인데 돈을 받거나 신청하는 쪽이 회사이거나, 이미 다니는 사람 몫인 것 */
-const JOB_FIRM = /도약\s*장려금|시니어\s*인턴|현장실습\s*훈련|안심공제|군민채용제|희망일자리/;
+const JOB_FIRM = /도약\s*장려금|시니어\s*인턴|현장실습\s*훈련|안심공제|군민채용제|희망일자리|잡\s*\(JOB\)\s*(?:매칭\s*인턴|챌린지)/;
 export const isJob = (l: Item): boolean => JOB.test(l.name) && (/구직자/.test(l.name) || !forFirm(l)) && !JOB_FIRM.test(l.name);
 
 const STARTUP = /창업|스타트업|start-?ups?\b|액셀러|accelerat|앤틀러|antler|entrepreneur|AWS Activate|디캠프|\bTIPS\b|팁스|청년\s*사업가/i;
 const STARTUP_WHO = /예비\s*\)?\s*창업|(?:창업|업력)\s*\d+년\s*이내/;
 /** 창업하는 사람이 아니라 돕는 기관이나 상 받을 사람을 찾는 것, 상가 분양, 공고가 아닌 안내 글 */
-const STARTUP_NOT = /주관기관|멘토\s*기관|포상|추천\s*공고|채용기업|수의계약|임대공급|요약본/;
+const STARTUP_NOT = /주관기관|멘토\s*기관|포상|추천\s*공고|채용기업|수의계약|임대공급|요약본|통합\s*공고/;
 const startupWho = (q: string): boolean => !/중견/.test(q) && STARTUP_WHO.test(q.replace(/취업 [^·]*/g, ''));
 export const isStartup = (l: Item): boolean => (STARTUP.test(l.name) || startupWho(l.eligibilityQuote ?? '')) && !STARTUP_NOT.test(l.name);
 

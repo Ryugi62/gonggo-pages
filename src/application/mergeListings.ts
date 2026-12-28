@@ -6,6 +6,7 @@ import { scrubQuote, isOptionListQuote, tidyOptionList } from '../domain/quoteSc
 import { findInternalJudgement } from '../domain/privacy.ts';
 import { bornYear, parseConstraints, tagsFor } from '../domain/eligibility.ts';
 import { scrubTitle } from '../domain/titleScrub.ts';
+import { fixRegionTag } from '../domain/regionTag.ts';
 import { eligSide, noAnswerQuote } from '../domain/extract.ts';
 import { assertPublicSafe } from './exportPublicListings.ts';
 import { isTakenDown, type TakedownEntry } from '../domain/takedown.ts';
@@ -66,6 +67,14 @@ function alignStaleCopies(out: PublicListing[], stale: ReadonlySet<string>, veri
   return fix.size ? out.map((l) => (fix.has(l.slug) ? { ...l, ...fix.get(l.slug)! } : l)) : out;
 }
 
+/** §107 — 이미 실린 쪽도 시도 꼬리표를 고치고 사는 곳 조건을 다시 읽는다. 주소(slug)와 다른 칸은 그대로 */
+export function healRegionTag(l: PublicListing): PublicListing {
+  const name = fixRegionTag(l.name);
+  if (name === l.name) return l;
+  const { regions: _, ...rest } = l.constraints, c = parseConstraints(l.eligibilityQuote ?? '', name, bornYear(l.deadline));
+  return { ...l, name, constraints: { ...rest, region: c.region, ...(c.regions ? { regions: c.regions } : {}) } };
+}
+
 /** takedown = SPEC §56 게시 종료 목록(data/takedown.json) — 옛·새 목록 어디에 있어도 뺀다. */
 /** opts.keepPrev = 같은 slug·주소의 옛 공고는 옛 값 그대로(매일 수집의 얇은 행이 다듬은 값을 덮지 않게, SPEC §60 AC-60-2) */
 export function mergeListings(prev: PublicListing[], fresh: PublicListing[], takedown: readonly TakedownEntry[] = [], opts: { keepPrev?: boolean; verified?: ReadonlyMap<string, string | null> } = {}): PublicListing[] {
@@ -87,7 +96,7 @@ export function mergeListings(prev: PublicListing[], fresh: PublicListing[], tak
   const uniq = alignStaleCopies(out, stale, opts.verified).filter((l) => (seen.has(l.slug) ? false : (seen.add(l.slug), true)));
   const titled = uniq.flatMap((l) => { const t = scrubTitle(l.name); // 옛 목록: 중복 표시 공고는 URL·앱 번들 slug 보존(9617fee)을 위해 메모만 걷고 남긴다. 요청에 의한 비공개만 뺀다.
     return t.reason === 'hidden' ? [] : [t.name === l.name ? l : { ...l, name: t.name }]; });
-  const merged = titled.map(l => l.url.endsWith('/20261004005400113891') ? { ...l, rolling: false, deadline: '2027-12-10', deadlineTime: '23:59' } : l).map(scrubListing).map(reconcileDeadlineTime).sort(order);
+  const merged = titled.map(l => l.url.endsWith('/20261004005400113891') ? { ...l, rolling: false, deadline: '2027-12-10', deadlineTime: '23:59' } : l).map(healRegionTag).map(scrubListing).map(reconcileDeadlineTime).sort(order);
   assertPublicSafe(merged);
   return merged;
 }

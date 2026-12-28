@@ -6,6 +6,7 @@ import { findForbidden, findInternalJudgement, isClean } from '../domain/privacy
 import { makeSlug } from '../domain/slug.ts';
 import { readClauses } from '../domain/clause.ts';
 import { scrubTitle } from '../domain/titleScrub.ts';
+import { fixRegionTag } from '../domain/regionTag.ts';
 
 export const PUBLIC_KEYS = [
   'slug', 'name', 'category', 'kind', 'deadline', 'deadlineTime', 'rolling', 'url',
@@ -52,7 +53,7 @@ export function exportPublicListings(rows: SourceRow[], today: string, fill: Rea
     if (!/^https?:\/\/\S+$/.test(url) || !isClean(url)) { dropped.url++; continue; }
     const st = scrubTitle(cleanName(r.name ?? ''));
     if (st.drop) { dropped.memo++; continue; }
-    const name = st.name;
+    const name = fixRegionTag(st.name);
     if (name.length < 2 || !isClean(name)) { dropped.name++; continue; }
     const urlKey = url.replace(/#.*$/, '').replace(/\/$/, '');
     if (seenUrl.has(urlKey)) { dropped.duplicate++; continue; }

@@ -4763,7 +4763,7 @@
   },
   {
    "slug": "2026-54288b73",
-   "name": "[경남] 경산시 2026년 여성친화기업 환경개선 지원사업 참여기업 모집 공고",
+   "name": "[경북] 경산시 2026년 여성친화기업 환경개선 지원사업 참여기업 모집 공고",
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2026-11-04",
@@ -4780,7 +4780,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "경남",
+    "region": "경북",
     "business": [
      "사업자"
     ],
@@ -115618,7 +115618,7 @@
    "name": "KB증권 소상공인 지원사업 2026 깨비상점 (함께만드는세상)",
    "category": "지원사업",
    "kind": "지원사업",
-   "deadline": "2026-12-31",
+   "deadline": null,
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.thinkcontest.com",
@@ -159076,7 +159076,7 @@
   },
   {
    "slug": "2026-c63847b3",
-   "name": "[대구] 유성구 2026년 하반기 디지털 골목상점 참여업소 모집 공고",
+   "name": "[대전] 유성구 2026년 하반기 디지털 골목상점 참여업소 모집 공고",
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": null,
@@ -159093,7 +159093,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": "대구",
+    "region": "대전",
     "business": [
      "사업자"
     ],
