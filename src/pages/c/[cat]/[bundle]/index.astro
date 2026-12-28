@@ -52,7 +52,7 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
         <li data-slug={l.slug} data-name={l.name} data-group={id} data-tracks={keepDate(trackData(l, today, false) ?? '') || undefined} data-row-deadline={l.deadline ?? '9999-12-31'} data-row-time={time}>
           <RowLink l={l} />
         </li>))}</ul>;
-      return id === 'b-rest' ? ul : <section id="soon" hidden={!soon.length} aria-labelledby="soon-h"><h2 id="soon-h">3일 안에 마감해요</h2>{ul}</section>;
+      return id === 'b-rest' ? ul : <section id="soon" hidden={!soon.length} aria-labelledby="soon-h"><h2 id="soon-h">모레까지 마감해요</h2>{ul}</section>;
     })}
     <a class="b-all" href={catPath}>접수 중인 {catName} 전체 보기<i aria-hidden="true"></i></a>
   </section>

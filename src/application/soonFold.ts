@@ -2,8 +2,8 @@
 import type { FindQuery } from '@gonggokok/core';
 
 type Row = { deadline: string | null };
-export const SOON_CHIP = '3일 안 마감';
-export const soonLine = (n: number): string => `3일 안에 마감하는 ${n.toLocaleString('ko-KR')}건`;
+export const SOON_CHIP = '모레까지 마감';
+export const soonLine = (n: number): string => `모레까지 마감하는 ${n.toLocaleString('ko-KR')}건`;
 export const isSoon = (l: Row, today: string): boolean => !!l.deadline && (Date.parse(`${l.deadline}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000 <= 2;
 const byDue = (a: Row, b: Row) => (a.deadline! < b.deadline! ? -1 : a.deadline! > b.deadline! ? 1 : 0);
 /** soon = 접는 것(마감 차례), rest = 보이는 것. 나머지가 min보다 적으면 접지 않는다 */

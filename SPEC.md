@@ -1362,4 +1362,6 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-110-6: 제목, 설명, 주소, 구조화 자료, 사이트맵은 바꾸지 않는다.
 - 검사: `tests/topicShape1228.test.ts`, 공용 `shelfTopic1228.test.ts`, 완성본 시험.
 - AC-110-8 Given 폰(760 이하) 상세 When 보면 Then 고정 단추 아래에 하루 횟수 글이 없고, 단추를 누른 준비 화면에는 있다. PC는 단추 아래에 있다. AC-68-10의 상세 칸은 이 줄을 따른다.
+- AC-110-9 Given 열린 공고 상세 When 자격 원문(인용과 공고 내용의 자격 묶음)이 초중고(유치부까지)만이라고 말할 때 Then 「초중고 학생이 내는 공고예요」만 보인다. 이름만 청소년, 어린이이거나 어른도 되는 말이 하나라도 있거나 모르면 다섯 단추를 보이고, 고른 답에 「못 내요」라고 하지 않는다(`kidsOnly.ts`, 공용 `schoolOnly`).
+- AC-110-10 Given PC에서 고르는 창이 열림 When 바깥을 누름 Then 창만 닫히고 그 누름은 아래 공고나 단추로 이어지지 않는다.
 - AC-110-7 Given 새 틀의 상세 When 지으면 Then 40KB 안이고 공고 내용을 던 쪽이 0이다. 줄 스타일은 shelfRow.css만 싣고, PC 두 칸과 세 칸은 `/detail-wide.css`(761px부터)로 뺀다.

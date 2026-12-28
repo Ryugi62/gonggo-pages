@@ -136,6 +136,8 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   </div>
   <ul class="chips" style="margin-top:16px">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
 </section>
+{/* 첫 화면만: 팀원 후보와 포트폴리오 줄 — 위 분류 줄과 같은 칸 안이라 왼쪽이 저절로 맞는다 */}
+<slot />
 
 </div>
 </div>
@@ -184,7 +186,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   .due-box [aria-pressed="true"] { background: var(--btn); color: white; }
   .due-box [aria-pressed="true"] small { color: inherit; }
   .due-box p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
-  .watch-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .watch-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
   .watch-list[hidden], .watch-toggle[hidden], .watch-note[hidden] { display: none; }
   .watch-list button, .watch-toggle { min-height: 44px; color: var(--brand-text); background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .watch-toggle { margin-right: auto; padding: 0 4px; white-space: nowrap; }
@@ -646,7 +648,10 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
     closePop(true); changed();
   }));
   document.querySelectorAll('[data-to-filter]').forEach((a) => a.addEventListener('click', toFilter));
-  document.addEventListener('pointerdown', (e) => { const t = e.target as Element; if (popOf && !t.closest('.pop') && !t.closest('[data-pop]')) closePop(); });
+  // 창이 열린 채 바깥을 누르면 닫기만 한다 — 그 누름이 아래 공고나 단추로 이어지지 않게 다음 click 하나를 삼킨다
+  let eat = false;
+  document.addEventListener('pointerdown', (e) => { const t = e.target as Element; eat = !!popOf && !t.closest('.pop') && !t.closest('[data-pop]'); if (eat) closePop(); }, true);
+  document.addEventListener('click', (e) => { if (!eat) return; eat = false; if (e.detail) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('keydown', (e) => {
     if (!popOf) return;
     if (e.key === 'Escape') { closePop(true); return; }

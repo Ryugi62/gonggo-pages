@@ -111,7 +111,8 @@ import { ctaFor, kindLine, aiBanLabel, titleNameFull, draftGate, buildPrepFrame 
 import { DRAFT_ON, DRAFT_NOTE, banToneOf } from '../../application/draftFlow.ts';
 import { REL_EMPTY } from '../../application/relEmpty.ts';
 import CanApply from '../../components/CanApply.astro';
-import { SHELF_TOPICS, youthOnly, cleanWho } from '@gonggokok/core';
+import { kidsOnly } from '../../application/kidsOnly.ts';
+import { SHELF_TOPICS, cleanWho } from '@gonggokok/core';
 import { SHELF_COLOR, SHELF_CLOSED, leftText, topicHref } from '../../application/shelfRows.ts';
 import { nextInTopic, topicOf, topicRows } from '../../adapters/site/shelf.ts';
 import DetailFit from '../../components/DetailFit.astro';
@@ -140,7 +141,7 @@ const whoHref = closed ? undefined : elig ? '#who' : whoHeadAt ? '#who-body' : u
 const topic = topicOf(l), topicN = topicRows(topic).length, color = closed ? SHELF_CLOSED : SHELF_COLOR[topic];
 const tracks = trackData(l, today, true), rest = trackRest(l, today, nowHM);
 const when = /^(.*?)(\d+월[ \u00a0]\d+일.*?)(?: (\d\d:\d\d))?$/.exec(deadlineText);
-const youth = !closed && youthOnly(l.name, l.eligibilityQuote);
+const youth = !closed && kidsOnly(l, bodyOf(l.url));
 const canQuote = (() => { const q = cleanWho(plainQuote(eligRaw || (bodyWho && !isBodyHead(bodyWho) ? bodyWho : whoFromBody) || '')); return q ? (q.length > 120 ? `${q.slice(0, 120)}…` : q) : null; })();
 const infoShown = rows.filter((r) => !(youth && r.label === DETAIL_ROW_LABELS.eligibility) && r.label !== DETAIL_ROW_LABELS.deadline && r.label !== DETAIL_ROW_LABELS.prize).map((r) => (r.value === ELIG_FALLBACK && whoBelow ? { ...r, value: ELIG_BELOW } : r));   // 16회차 r1: 명세 정보 줄(마감·자격·상금) — 자격을 모르는 칸도 줄은 둔다(값 = 원문 확인 안내). 위 판정은 보조 글자 줄
 const team = !closed && isTeamContest(l);
