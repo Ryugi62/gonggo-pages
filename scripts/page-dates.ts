@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { shownBodies } from '../src/adapters/bodyStore.ts';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
+import { withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
 import { detailContent, listContent, setDateModified, setLastmod, stampPages, type PageDates } from '../src/application/pageDates.ts';
 import { sitemapUrls } from '../src/application/indexNow.ts';
 import { CANONICAL_ORIGIN, LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
@@ -30,7 +31,7 @@ const today = buildDay(), nowHM = buildTime();
 const json = (p: string) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {});
 const kit = json('data/kit.json'), prepFile = json('data/prep.json'), prep = prepFile.items ?? prepFile;
 const bodies = shownBodies(), tracks = readDeadlineTracks();
-const detail = new Map(readListings(LISTINGS_PATH).listings.map((l) => [l.slug, detailContent(l, { lines: bodies.get(l.url)?.lines ?? [], kit: kit[l.slug], prep: prep[l.slug], tracks: tracks.get(l.url) }, today, nowHM)]));
+const detail = new Map(readListings(LISTINGS_PATH).listings.map((l) => [l.slug, detailContent(l, { lines: bodies.get(l.url)?.lines ?? [], kit: withCriteriaLines(kit[l.slug]), prep: prep[l.slug], tracks: tracks.get(l.url) }, today, nowHM)]));
 
 const contents: Record<string, string> = {};
 for (const [slug, c] of detail) contents[`/g/${slug}/`] = c;

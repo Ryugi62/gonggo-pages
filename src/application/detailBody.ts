@@ -1,11 +1,12 @@
 import { foldAt } from '@gonggokok/core';
 import type { UniqueBlock } from '../domain/googleIndexBody.ts';
 import { HEAD_MARK } from '../domain/bodyExtract.ts';
+import { markedLines } from '../domain/criteriaLines.ts';
 
 /** SPEC §64 — 상세 한 건의 자료(kit·prep 인용 칸)에서 고유 본문 블록을 만든다. 칸은 원문을 그대로 옮긴 값이라 문장을 만들지 않는다. */
 export type DetailBodyInput = {
   quote: string | null; // 상세에 이미 보이는 자격 인용 — 같은 문장은 고유 본문이 아니라 다시 싣지 않는다
-  kit?: { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null };
+  kit?: { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null; /** §116 원문의 줄과 표 행 자리에서 나눈 criteriaQuote */ criteriaLines?: readonly string[] };
   prep?: { judging?: string | null; deliverable?: string | null };
 };
 
@@ -13,7 +14,7 @@ const norm = (s: string) => s.normalize('NFKC').replace(/\s+/g, '').toLowerCase(
 
 /** 문장 중간에서 잘려 시작하거나, 괄호 짝이 깨졌거나, 포털이 붙인 글이 섞인 인용 — 고쳐 쓰지 않고 싣지 않는다 */
 const broken = (q: string): boolean => {
-  if (/^(?:에|을|를|이|가|은|는|의|로|으로|와|과|및)\s/.test(q) || /콘테스트코리아|씽굿|해시태그|\S@\S/.test(q)) return true;
+  if (/^(?:에|을|를|이|가|은|는|의|로|으로|와|과|및)\s/.test(q) || /콘테스트코리아|씽굿|해시태그|\S@\S|바로보기\s*다운로드|정보에 만족하셨나요/.test(q)) return true;
   let depth = 0;
   for (const c of q.replace(/(^|[\s,.])(?:\d{1,2}|[가-하a-z])\)/gi, '$1')) { if (c === '(') depth++; else if (c === ')' && --depth < 0) return true; }
   return false;
@@ -37,7 +38,8 @@ export function detailBodyBlocks(input: DetailBodyInput): UniqueBlock[] {
   const out: UniqueBlock[] = [];
   const add = (kind: UniqueBlock['kind'], lines: string[]) => { if (lines.length) out.push({ kind, lines }); };
   add('summary', pick(input.kit?.purposeQuote));
-  add('criteria', pick(input.kit?.criteriaQuote, input.kit?.judgesQuote, input.prep?.judging));
+  const cq = input.kit?.criteriaQuote?.trim();
+  add('criteria', pick(input.kit?.criteriaQuote, input.kit?.judgesQuote, input.prep?.judging).flatMap((l) => (l === cq ? input.kit?.criteriaLines ?? markedLines(l) : [l])));
   add('prep', pick(input.prep?.deliverable));
   return out;
 }
