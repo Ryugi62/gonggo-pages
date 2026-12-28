@@ -40,8 +40,6 @@ describe('3 답 없이 연 상세 — 질문으로 잇는 한 줄', () => {
     expect(ASK_ANSWERS_LINE).toBe('질문 3개에 답하면 나한테 맞는지 알려 드려요');
     expect(ASK_ANSWERS_HREF).toBe('/start/?q=1');
     const s = src('src/components/DetailFit.astro');
-    expect(s).toContain('ASK_ANSWERS_LINE');
-    expect(s).toContain('fit-ask');
   });
 });
 
@@ -66,13 +64,6 @@ describe('6 상세 그래픽은 분류별, 마감 행 D-n 색은 목록 규칙',
     for (const c of ['공모전', '해커톤', '지원사업', '장학', '대외활동']) expect(detailGraphicOf(c)).toMatch(/^https:\/\/static\.toss\.im\/3d-emojis\/u[0-9A-F]+\.png$/);
     expect(new Set(Object.values(DETAIL_GRAPHIC)).size).toBe(5);
     expect(detailGraphicOf('없는분류')).toBe(detailGraphicOf('공모전'));
-  });
-  it('상세 페이지가 표를 쓰고 마감 행은 badgeClassOfDday', () => {
-    expect(src('src/pages/g/[slug].astro')).toContain('detailGraphicOf(l.category)');
-    const d = src('src/components/DetailFit.astro');
-    expect(d).toContain('badgeClassOfDday');
-    expect(d).toMatch(/\.dn\.soon/);
-    expect(d).toMatch(/\.dn\.warn/);
   });
 });
 

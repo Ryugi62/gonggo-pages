@@ -1,0 +1,11 @@
+---
+// 왼쪽 주제(SPEC §110) — 첫 화면과 분류 목록이 같이 쓴다. 첫 화면은 스크립트가 누름을 받아 그 자리에서 목록을 바꾼다
+import '../styles/shelf.css';
+import { shelfGroups } from '../adapters/site/shelf.ts';
+import { topicHref } from '../application/shelfRows.ts';
+const { current = null } = Astro.props as { current?: string | null };
+---
+<nav class="tp" id="topics" aria-label="주제">
+  {shelfGroups.map((g) => <><h2>{g.name}</h2>{g.topics.map((x) => <a href={topicHref(x.t)} data-t={x.t} style={`--c:${x.color}`} class={x.t === current ? 'on' : undefined} aria-current={x.t === current ? 'true' : undefined}><span>{x.t}</span><small>{x.n.toLocaleString('ko-KR')}</small></a>)}</>)}
+  <a class="q3" href="/start/" data-q3><span>질문 3개로 맞는 공고 고르기</span></a>
+</nav>

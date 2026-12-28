@@ -2,8 +2,8 @@
 // SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
 // 대필 금지 문장 하단 고정. 모두 무료이고 잠긴 것이 없다(12/23). 초안은 저장된 것이 있으면 바로, 없으면 「AI 초안 만들기」를 눌렀을 때만 만든다.
 import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OPEN_LABEL, NEXT_PICKS_LABEL, editorLinkLabel } from '../application/draftFlow.ts';
-import { FRAME_COPY_LABEL, EMPTY_STATE, SCREEN_COPY, SCREEN_GRAPHIC, NO_ANSWERS } from '@gonggokok/core';
-import { EMPTY_GRAPHIC, HERO_PX } from '../application/emptyGraphics.ts';
+import { FRAME_COPY_LABEL, EMPTY_STATE, SCREEN_COPY, NO_ANSWERS } from '@gonggokok/core';
+import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
 import Toast from './Toast.astro';
 ---
@@ -14,7 +14,7 @@ import Toast from './Toast.astro';
 
   <!-- 초안 전체(상태 A) — 그 밖의 상태는 아래 준비 틀 -->
   <section id="draft" hidden>
-    <div class="f-titlerow"><img class="f-hero" id="draft-hero" src={SCREEN_GRAPHIC.draft} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
+    <div class="f-titlerow"><i class="f-dot" aria-hidden="true"></i><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
     <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
     <div id="draft-full"></div>
     <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
@@ -22,7 +22,7 @@ import Toast from './Toast.astro';
   </section>
 
   <article id="body" hidden>
-    <div class="f-titlerow"><img class="f-hero" id="body-hero" src={SCREEN_GRAPHIC.frame} alt="" width={HERO_PX} height={HERO_PX} /><div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"></span><span class="f-ts" id="title-status"></span></h1></div></div>
+    <div class="f-titlerow"><i class="f-dot" aria-hidden="true"></i><div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"></span><span class="f-ts" id="title-status"></span></h1></div></div>
     <a class="prep-info" id="body-info" hidden><span class="pi-t"></span></a>
     <p class="sub" id="title-note" hidden></p>
     <a class="draft-has to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
@@ -139,7 +139,7 @@ import Toast from './Toast.astro';
   .f-tn::after { content: ' '; white-space: pre-wrap; }   /* 이름과 상태 말 사이 공백 — 줄이 바뀌면 줄 머리에서 접힌다(마진은 줄 머리에 남아 들여써 보였다) */
   .f-ts:empty { display: none; }
   .f-tf { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }   /* 전체 이름 보조 줄 — 줄바꿈만, 말줄임 없음 */
-  .f-hero { width: 40px; height: 40px; display: block; }
+  .f-dot { flex: none; width: 10px; height: 10px; margin: 12px 0 0; border-radius: 3px; background: var(--dot, var(--muted)); }
   .more-d section[hidden] { display: none; }
   .more-d section { margin-top: 32px; }   /* 절 사이·「목차」 제목 위 ≥24px — 위 글에 붙지 않게(6회차 r1) */
   .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -238,10 +238,9 @@ import Toast from './Toast.astro';
   .draft-srcrow .draft-next:active { opacity: .6; }
   @media (hover: hover) { .draft-srcrow .draft-next:hover, .draft-srcrow .orig:hover { opacity: .8; } }
   #draft-bar .cta { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-  .f-titlerow { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .f-titlerow .f-tt { width: 100%; min-width: 0; }
+  .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
+  .f-titlerow .f-tt { flex: 1; min-width: 0; }
   .f-titlerow h1 { margin: 0; }
-  .f-hero { flex: none; }
   .nogw { white-space: pre-line; max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); text-align: center; }   /* 꽉 찬 버튼에 붙은 글은 가운데(§71) */
   .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
@@ -270,13 +269,15 @@ import Toast from './Toast.astro';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, heroOf, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
+  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, nameDue, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
+  import { paintTopicDot } from '../application/topicDot.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const slug = new URLSearchParams(location.search).get('g') ?? '';
+  if (slug) void paintTopicDot(slug, document.querySelectorAll<HTMLElement>('.f-dot'));
   const today = kstToday();
   const UKEY = 'gk_usage';
   const store: UsageStore = {
@@ -447,7 +448,6 @@ import Toast from './Toast.astro';
       return;
     }
     const tone = v.state === 'B' ? banToneOf(row.kit?.aiBanQuote) : null;
-    $<HTMLImageElement>('body-hero').src = heroOf(tone === 'warn' ? 'C' : v.state);   // 다듬기만 되는 공고는 금지 그림이 아니다
     paintTitle($('title'), shown.name, status, shown.full);
     const line = (id: string, text: string | null) => { $(id).textContent = text ?? ''; $(id).hidden = !text; };
     line('title-note', v.note); line('title-forbid', tone ? banLineOf(row.kit?.aiBanQuote, row.category) : null); $('title-forbid').classList.toggle('warn', tone === 'warn'); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);

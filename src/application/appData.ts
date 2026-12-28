@@ -2,7 +2,7 @@
 import { isOpen, deadlineTimeOf } from '../domain/freshness.ts';
 import { audienceOf } from '../domain/bodyElig.ts';
 import type { PublicListing } from '../domain/listing.ts';
-import { applyAiBan } from '@gonggokok/core';
+import { applyAiBan, shelfTopicOf } from '@gonggokok/core';
 
 /** §64 앱이 읽는 공고 = 웹 화면과 같은 AI 판정 — 원문 금지 인용(kit.aiBanQuote)이 있으면 FORBIDDEN(core applyAiBan 한 곳, 웹 data.ts와 같은 함수). 12/16 실측: 빠지면 웹 상세 금지 22건이 앱에선 규정 없음 */
 export const appDataListings = <T extends { slug: string; aiUse: string }>(listings: T[], kit: Record<string, { aiBanQuote?: string | null } | undefined> | null | undefined): T[] => applyAiBan(listings, kit);
@@ -18,6 +18,7 @@ export interface CatalogRow {
   rolling: boolean;
   aiUse: string;
   prize: string | null; // §64 목록 행 비교 줄(혜택)
+  shelf: string; // §110 화면 주제 — 앱의 첫 화면이 이 값으로 나눈다
   target: string | null; // §64 대상 태그를 「 · 」로 — 앱 번들 목록(target)과 같은 꼴
 }
 export interface StatusDoc {
@@ -31,12 +32,12 @@ export interface StatusDoc {
 export const catalogRows = (listings: PublicListing[], today: string, nowHM?: string): CatalogRow[] =>
   listings.filter((l) => isOpen(l, today, nowHM)).map((l) => ({
     slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: deadlineTimeOf(l.deadlineTime), hasEligibility: !!l.eligibilityQuote, rolling: l.rolling, aiUse: l.aiUse,
-    prize: l.prize ?? null, target: audienceOf(l).join(' · ') || null,
+    prize: l.prize ?? null, target: audienceOf(l).join(' · ') || null, shelf: shelfTopicOf(l),
   }));
 
 export const detailDoc = (l: PublicListing) => ({
   slug: l.slug, name: l.name, organizer: l.organizer, category: l.category, deadline: l.deadline, deadlineTime: l.deadlineTime,
-  rolling: l.rolling, prize: l.prize, eligibilityQuote: l.eligibilityQuote, aiUse: l.aiUse, url: l.url,
+  rolling: l.rolling, prize: l.prize, eligibilityQuote: l.eligibilityQuote, aiUse: l.aiUse, url: l.url, shelf: shelfTopicOf(l),
   raw: l, // 12/15 앱 검수 — 앱이 번들에 없는 새 공고도 준비 틀 후보를 같은 함수(prepCandidates)로 만든다(공개 페이지에 이미 나가는 공개 자료)
 });
 

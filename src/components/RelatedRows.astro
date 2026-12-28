@@ -1,42 +1,27 @@
 ---
+// 공고 줄(SPEC §110) — 이름·주최 / 자격 / 날짜와 남은 날. 첫 화면, 분류 목록, 상세가 모두 이 줄. 스크립트가 그리는 rowView.rowLink와 같은 칸.
+// 행마다 마감일을 달아 날이 지나면 화면에서 걷는다(DAY_SCRIPT, §31·§34).
 import { dueText, trackData } from '../domain/tracks.ts';
-import { keepDate, ROOM } from '../domain/format.ts';
-import When from './When.astro';
-import Keep from './Keep.astro';
-import { listTargets } from '../domain/bodyElig.ts';
-// SPEC §31·§34 — 비슷한 공고·목록 행: 구분선 행(TDS ListRow) + D-day 배지. 행마다 마감일을 달아 날이 지나면 화면에서 걷는다(DAY_SCRIPT).
+import { keepDate } from '../domain/format.ts';
+import RowLink from './RowLink.astro';
 import type { PublicListing } from '../domain/listing.ts';
-import { badgeState, deadlineTimeOf } from '../domain/freshness.ts';
-import { displayTitle } from '../domain/displayText.ts';
+import { deadlineTimeOf } from '../domain/freshness.ts';
 import { today, nowHM, whoRows } from '../adapters/site/data.ts';
-import { whoOfRow, postedTags } from '../application/listWho.ts';
+import { orgOf } from '../adapters/site/shelf.ts';
+import { postedTags } from '../application/listWho.ts';
 import { extraTagNames } from '../application/abroadFilter.ts';
-import { cleanTitle } from '../application/findFlow.ts';
-import { compareLine, AI_POLISH_LABEL } from '@gonggokok/core';
-interface Props { items: PublicListing[]; group?: string; cap?: number; hideCategory?: boolean; compare?: boolean; liClass?: string; aiMark?: string }
-const { items, group = 'rel', cap, hideCategory = false, compare = false, liClass, aiMark } = Astro.props;   // liClass: 스크립트가 붙일 줄 꾸밈(찜 자리)을 서버가 미리 — 자료가 와도 줄 높이가 안 바뀐다   // §64 compare = 둘째 줄 비교(주최 · 대상) — 탐색 목록
-// §49 AC-230 분류 목록은 분류 이름을 되풀이하지 않고 주최를 앞에
-// §89 누가 = 주최 → 기업마당 사업수행기관 → 장소 머리표 → 지역(16자에서 자름). 같은 이름 줄이 둘째 줄까지 같으면 끝에 기업마당 등록일
-const who = (l: PublicListing) => whoOfRow(l, whoRows.get(l.slug)?.agency);
-const lead = (l: PublicListing) => (hideCategory ? who(l) : l.category);
+interface Props { items: PublicListing[]; group?: string; cap?: number; liClass?: string; /** 위 큰 칸에 이미 나온 줄의 차례(1부터) */ leads?: readonly string[] }
+const { items, group = 'rel', cap, liClass, leads = [] } = Astro.props;   // liClass: 스크립트가 붙일 저장 자리를 서버가 미리 — 자료가 와도 줄 높이가 안 바뀐다
 const due = (l: PublicListing) => keepDate(dueText(l, today, nowHM));
-// aiMark(다듬기만 되는 공고 slug, 빈칸 구분)를 주면 찾기 스크립트와 같은 AI 표시를 둘째 줄 끝에 — 자료가 와서 붙으면 좁은 폰에서 줄이 늘었다(12/27 320 폭)
-const polishSet = aiMark === undefined ? null : new Set(aiMark.split(' '));
-const aiTag = (l: PublicListing): { tone: string; text: string } | null => !polishSet || (l.aiUse !== 'FORBIDDEN' && l.aiUse !== 'ALLOWED') ? null
-  : polishSet.has(l.slug) ? { tone: 'orange', text: ` · ${AI_POLISH_LABEL}` } : l.aiUse === 'FORBIDDEN' ? { tone: 'red', text: ' · AI 사용 금지' } : { tone: 'green', text: ' · AI 사용 가능' };
-const posted = hideCategory ? postedTags(items, (l) => [lead(l), due(l), l.prize].filter(Boolean).join(' · '), (s) => whoRows.get(s)?.posted) : new Map<string, string>();
+// §89 같은 이름 줄이 주최와 날짜까지 같으면 기업마당 등록일을 붙인다
+const posted = postedTags(items, (l) => [orgOf(l), due(l), l.prize].filter(Boolean).join(' · '), (s) => whoRows.get(s)?.posted);
 ---
 <ul class="rel rows" data-rows={group}>
   {items.map((l) => {
-    const b = l.deadline ? badgeState(l.deadline, today, false, l.deadlineTime, nowHM) : null;
+    const at = leads.indexOf(l.slug) + 1, time = deadlineTimeOf(l.deadlineTime) ?? undefined;
     return (
-    <li class={liClass} data-tracks={keepDate(trackData(l, today, false) ?? '') || undefined} data-row-deadline={l.deadline ?? '9999-12-31'} data-group={group} data-cap={cap ? String(cap) : undefined} data-row-time={deadlineTimeOf(l.deadlineTime) ?? undefined} data-tags={[...l.tags, ...extraTagNames(l), l.category].join(',')}>
-      <a class="row" href={`/g/${l.slug}/`}>
-        {b ? <span class={`bd ${b.tone === 'closed' ? 'closed' : b.tone === 'urgent' ? 'soon' : b.tone === 'warn' ? 'warn' : ''}`} data-deadline={l.deadline} data-deadline-time={deadlineTimeOf(l.deadlineTime) ?? undefined}>{b.label}</span> : <span class="bd">상시</span>}
-        <span class="rt"><b><Keep text={displayTitle(cleanTitle(l.name))} room={ROOM.row} /></b>{hideCategory && lead(l) && !l.prize && !l.tracks   // 부문마다 마감이 다른 줄(긴 마감)과 상금 줄은 예전처럼 줄바꿈 — 한 줄로 묶으면 폭을 넘는다
-          ? <span class="ln"><span class="lnI"><span class="who">{lead(l)}</span><span>{due(l)}</span>{posted.has(l.slug) && <span>{posted.get(l.slug)}</span>}</span></span>
-          : <span>{lead(l) && <><Keep text={lead(l)!} />{' · '}</>}{l.tracks ? <><When text={due(l).replace(/ 마감$/, '')} /> 마감</> : <Keep text={due(l)} />}{l.prize && <> · <Keep text={l.prize} /></>}{posted.has(l.slug) && <> · <Keep text={posted.get(l.slug)!} /></>}{aiTag(l) && <span data-find-ai={aiTag(l)!.tone}>{aiTag(l)!.text}</span>}</span>}{compare && compareLine({ organizer: who(l), target: listTargets(l) }) && <span class="cmp">{compareLine({ organizer: who(l), target: listTargets(l) })}</span>}</span>
-      </a>
+    <li class={liClass} data-lead={at || undefined} data-tracks={keepDate(trackData(l, today, false) ?? '') || undefined} data-row-deadline={l.deadline ?? '9999-12-31'} data-group={group} data-cap={cap ? String(cap) : undefined} data-row-time={time} data-tags={[...l.tags, ...extraTagNames(l), l.category].join(',')}>
+      <RowLink l={l} posted={posted.get(l.slug)} />
     </li>
   );})}
 </ul>

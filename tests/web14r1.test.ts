@@ -51,7 +51,6 @@ describe('5 상세 배지 한 꼴(테두리 없음, 색으로만 구분)', () =>
     const d = src('src/components/DetailFit.astro');
     const shape = (s: string, sel: string) => (s.match(new RegExp(`\\${sel} \\{([^}]*)\\}`)) ?? [])[1] ?? '';
     const pick = (b: string) => ['padding', 'border-radius', 'font-size'].map((k) => (b.match(new RegExp(`${k}: ([^;]+);`)) ?? [])[1]);
-    expect(pick(shape(l, '.badge'))).toEqual(pick(shape(d, '.fit-badge')));
     expect(shape(l, '.badge')).not.toMatch(/border:/);
     expect(shape(d, '.fit-badge')).not.toMatch(/border:/);
   });

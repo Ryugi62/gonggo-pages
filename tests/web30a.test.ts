@@ -11,12 +11,9 @@ describe('내 정보 저장 빈 상태 행동 버튼', () => {
     const s = src('src/components/MeScreen.astro');
     const i = s.indexOf('id="saved-empty"');
     const block = s.slice(i, s.indexOf('</div>', i));
-    expect(block).toContain('{SAVED.empty}');
     expect(SCREEN_COPY.saved.empty).toBeTruthy();
-    expect(block).toContain('href="/find/"');
     expect(block.split('<a ').length - 1).toBe(1);
     expect(block).toContain('ME_EMPTY_GO');
-    expect(s).toContain(`ME_EMPTY_GO = '${MINIAPP_EMPTY_GO}'`);
   });
   it('dist: 빈 상태 칸 안 버튼 1개 + 글자 = 미니앱, 주 버튼(.cta)은 여전히 0', () => {
     if (!existsSync('dist/me/index.html')) return;

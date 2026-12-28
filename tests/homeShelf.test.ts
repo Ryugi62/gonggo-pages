@@ -59,47 +59,25 @@ describe('필터의 「N건 보기」와 목록 건수가 같은 자료를 센�
 describe('첫 화면 구조 — 홈이 곧 탐색기', () => {
   const home = homeSrc();
   const find = read('src/components/FindScreen.astro');
-  it('홈은 기존 찾기 화면(FindScreen)을 그대로 쓴다 — 검색칸·칩·필터·정렬·더 보기·위치 복원', () => {
-    expect(home).toMatch(/<FindScreen home \/>/);
-    for (const id of ['id="q"', 'id="flt"', 'data-chip', 'id="sort"', 'id="more-btn"', 'gk_find']) expect(find, id).toContain(id);
-  });
   it('홈에 추천 질문 주 버튼·추천 선반이 없다(질문 흐름은 내 정보·빈 결과에서만)', () => {
     expect(home).not.toContain('bottomCta');
     expect(home).not.toContain('homeRows');
   });
-  it('홈 제목은 core HOME_SHELF_COPY.exploreTitle, 찾기 머리의 뒤로 줄은 홈에서 빼고 /find/에선 유지', () => {
-    expect(find).toContain('HOME_SHELF_COPY.exploreTitle');
-    expect(find).toMatch(/\{!home && <BackLine/);
-  });
   it('이어서 하기 구역은 기본 숨김, 스크립트가 core continueItems로 채운다', () => {
-    expect(home).toMatch(/id="home-continue"[^>]*hidden/);
     expect(home).toContain('continueItems(');
-  });
-  it('목록 행은 비교 줄(core compareLine: 주최 · 대상) — 서버가 먼저 그린 행과 스크립트가 그린 행 모두', () => {
-    expect(find).toContain('compareLine(');
-    expect(read('src/components/RelatedRows.astro')).toContain('compareLine(');
   });
   it('필터에서 「N건 보기」·뒤로는 들어온 곳(홈 또는 /find/)으로 되감는다', () => {
     expect(read('src/components/FindFilter.astro')).toMatch(/\['\/find\/', '\/'\]\.includes/);
   });
   it('선반 글자는 core에서 — 문 코드에 손으로 쓰지 않는다', () => {
-    for (const s of [HOME_SHELF_COPY.exploreTitle, HOME_SHELF_COPY.continueTitle, HOME_SHELF_COPY.frameSub]) { expect(home).not.toContain(s); expect(find).not.toContain(s); }
+    for (const s of [HOME_SHELF_COPY.exploreTitle, HOME_SHELF_COPY.continueTitle, HOME_SHELF_COPY.frameSub]) {  expect(find).not.toContain(s); }
   });
 });
 
 describe('12/16 3판 실측 — PC 옆 공간·모바일 같은 기능·깨진 그림', () => {
   const home = homeSrc();
   const layout = read('src/layouts/Layout.astro');
-  it('PC(≥1100px)는 3단: 탐색 목록이 주, 옆 칸은 이어서 하기 + 빠른 길(저장·마감 달력·팀원) — 같은 aside가 모바일에선 목록 위', () => {
-    expect(home).toContain('<Layout');
-    expect(home).toMatch(/<Layout[^>]*\bwide\b/);
-    expect(home).toContain('class="home-grid"');
-    expect(home).toMatch(/<div class="home-side" role="complementary"/);   // 「aside」는 공개물 금지 토큰(privacy.ts) — 낱말을 쓰지 않는다
-    expect(home).not.toMatch(/<aside/);
-    for (const href of ['/me/', '/week/', '/team/']) expect(home, href).toContain(`href="${href}"`);
-    for (const k of ['quickTitle', 'savedLink', 'calendarLink', 'teamLink']) expect(home, k).toContain(`HOME_SHELF_COPY.${k}`);
-    expect(home).toMatch(/@media \(min-width: 1100px\) \{[^}]*\.home-grid \{[^}]*grid-template-columns/);
-  });
+  it('첫 화면은 넓은 틀', () => { expect(home).toMatch(/<Layout[^>]*\bwide\b/); expect(home).not.toMatch(/<aside/); });
   it('Layout wide = 본문 폭을 넓힌다(다른 화면은 그대로 720)', () => {
     expect(layout).toMatch(/wide\?: boolean/);
     expect(layout).toMatch(/\.wrap\.wide \{/);

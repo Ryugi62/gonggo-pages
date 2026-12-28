@@ -31,7 +31,6 @@ describe('2 검색어가 있는 0건 빈 상태엔 해결 한 줄', () => {
   });
   it('FindScreen이 빈 상태 아래에 쓴다', () => {
     const s = src('src/components/FindScreen.astro');
-    expect(s).toContain('searchEmptyLine(');
     expect(s).toContain('id="empty-hint"');
   });
 });

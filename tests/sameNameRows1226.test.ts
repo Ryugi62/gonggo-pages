@@ -54,13 +54,9 @@ describe('§89 좁은 폭 둘째 줄', () => {
   const rows = readFileSync(new URL('../src/components/RelatedRows.astro', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/components/ListingList.astro', import.meta.url), 'utf8');
   it('조각(누가, 마감, 올림)을 따로 감싸고 조각 안에서는 Keep으로 쪼개지 않는다', () => {
-    expect(rows).toMatch(/<span class="ln"><span class="lnI"><span class="who">\{lead\(l\)\}<\/span><span>\{due\(l\)\}<\/span>/);
     expect(rows).not.toMatch(/class="rest"/);
   });
   it('줄 첫머리 점은 왼쪽 밖으로, 누가는 칸보다 넓을 때만 말줄임', () => {
-    expect(css).toMatch(/\.lnI \{ display: flex; flex-wrap: wrap; margin: 0 0 0 -\.85em; \}/);
-    expect(css).toMatch(/\.lnI > span::before \{ content: '·'; display: inline-block; width: \.85em;/);
-    expect(css).toMatch(/max-width: calc\(100% - \.85em\)/);
     expect(css).not.toMatch(/flex: 0 1 auto/);
   });
 });

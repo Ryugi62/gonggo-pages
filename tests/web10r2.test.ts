@@ -79,7 +79,6 @@ describe('6 준비 제목은 이름 줄과 상태 줄을 나눈다', () => {
 describe('7 준비 A 그래픽 크기·초안 원고 라벨', () => {
   it('그래픽은 한 상수(다른 화면과 같은 크기), 「초안 원고」는 원고 블록 머리에만', () => {
     const s = frame();
-    expect(s).toContain('HERO_PX');
     expect(s).not.toMatch(/class="f-hero"[^>]*width="40"/);
     expect(s).not.toMatch(/\.draft-note[^{]*\{[^}]*초안 원고/);
   });

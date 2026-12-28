@@ -19,7 +19,7 @@ export const FIND_COPY = SCREEN_COPY.find;
 export type { Listing, Conditions };
 /** 주소에서 찾기 조건(q·c·s)만 뺀 나머지(§93). 뺄 것이 없으면 받은 글 그대로 */
 export function withoutFindQuery(search: string): string {
-  const p = new URLSearchParams(search), keys = ['q', 'c', 's'];
+  const p = new URLSearchParams(search), keys = ['q', 'c', 's', 't'];
   if (!keys.some((k) => p.has(k))) return search;
   for (const k of keys) p.delete(k);
   const rest = p.toString();
@@ -44,7 +44,7 @@ export const isFit = (l: Listing, c: Conditions): boolean => judgeEligibility(l,
 // 번들 스크립트(domain·application만 import, AC-64)가 쓰도록 여기서 한 번 더 내보낸다.
 export {
   DATE_KEY, moveMonth, deadlineGrid, calendarState, createSearchShelf, EXPLORE_FACETS, FACET_NOTE, facetLabel, FIND_CHIPS, FILTER_CATEGORIES, FILTER_DUES, chipOfListing, sortChipLabel, activeFilterCount, inDueRange,
-  findQueryToSearch, findQueryFromSearch, serializeFind, parseFind, FIND_PAGE, FIND_AUTO, FIND_SORT_LINE, findRows,
+  FIND_SORTS, findQueryToSearch, findQueryFromSearch, serializeFind, parseFind, FIND_PAGE, FIND_AUTO, FIND_SORT_LINE, findRows,
 } from '@gonggokok/core';
 export { AI_POLISH_LABEL } from '@gonggokok/core';
 export type { FindChip, FindSort, FindDue, FindQuery } from '@gonggokok/core';

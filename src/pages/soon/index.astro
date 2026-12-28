@@ -1,10 +1,9 @@
 ---
 // 곧 열릴 지원사업 — 2027 창업지원사업 통합공고 예고를 달별로(정한모양-곧열릴공고-2026-12-27). 지금 접수 중인 목록과 섞지 않는다.
-// 첫 화면 틀(빠른 길·가운데 목록·PC 오른쪽 미리보기 칸)을 그대로 쓴다. 서버는 오늘 달과 다음 달 줄만 그리고, 나머지는 스크립트가 soon.json으로 같은 함수로 이어 그린다.
+// 가운데 목록과 PC 오른쪽 미리보기 칸(12/28 새 줄 모양, SPEC §110). 서버는 오늘 달과 다음 달 줄만 그리고, 나머지는 스크립트가 soon.json으로 같은 함수로 이어 그린다.
 import '@gonggokok/core/preview.css';
-import '../../styles/home.css';
+import '../../styles/shelf.css';
 import Layout from '../../layouts/Layout.astro';
-import HomeQuick from '../../components/HomeQuick.astro';
 import { HEADER_ICON } from '@gonggokok/core';
 import { soon, soonSource } from '../../adapters/site/soon.ts';
 import { today } from '../../adapters/site/data.ts';
@@ -18,9 +17,8 @@ const title = `2027 창업지원사업 통합공고 달별 정리 · 곧 열릴 
 const description = `중소벤처기업부 2027 창업지원사업 통합공고에 실린 ${soon.length}개 사업을 공고 예정 달별로 정리했어요. 지역과 갈래로 걸러 보고, 실제 공고가 뜨면 바로 이어 드려요.`;
 ---
 <Layout title={title} description={description} path="/soon/" headerAction={{ href: '/me/', label: HEADER_ICON.label }} toTop wide>
-  <div class="home-grid up-page">
-    <div class="home-side" role="complementary" aria-label="빠른 길"><HomeQuick current="soon" /></div>
-    <div class="home-main" id="up-main" data-src={soonSource.url} data-today={today}>
+  <div class="up-page">
+    <div class="up-col" id="up-main" data-src={soonSource.url} data-today={today}>
       <div class="up-head"><h1>곧 열릴 지원사업</h1><p id="up-sub">{subLine(soon.length, {})}</p></div>
       <div class="up-intro"><b>중소벤처기업부 2027 창업지원사업 통합공고</b>(12월 24일)에 실린 사업과 예정 달이에요. 아직 신청은 못 해요. 실제 공고가 뜨면 이 목록에서 바로 이어 드려요.<br><a href={soonSource.url} target="_blank" rel="noopener">통합공고 원문 보기 ↗</a></div>
       <div class="up-filters" role="group" aria-label="거르기">
@@ -121,7 +119,7 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
 
   // 달 칩: 누르면 그 달 머리로(거르지 않음). 굴리는 동안 보이는 달 칩이 켜진다
   const bar = document.querySelector<HTMLElement>('.up-months')!;
-  const topOf = () => (document.querySelector<HTMLElement>('header.top')?.offsetHeight ?? 57) + bar.offsetHeight;
+  const topOf = () => bar.offsetHeight;
   $('up-months').addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a.chip'); if (!a) return;
     e.preventDefault();
@@ -212,8 +210,15 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
 
 <style is:global>
   /* 곧 열릴 쪽(정한모양-곧열릴공고 곧열림.css). 사이트 토큰만, 새 색 없음 */
-  .up-head h1 { position: static !important; width: auto !important; height: auto !important; clip: auto !important; overflow: visible !important; margin: 8px 0 0 !important; font-size: 22px; line-height: 1.4; }
-  @media (min-width: 800px) { .up-head h1 { margin: 0 !important; font-size: 24px; } }
+  .up-col { min-width: 0; }
+  .up-head h1 { margin: 8px 0 0; font-size: 27px; line-height: 1.28; letter-spacing: -.04em; }
+  @media (min-width: 800px) {
+    .up-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: start; }
+    .up-head h1 { margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -.035em; }
+    #listing-preview { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box; padding: 24px; border: 1px solid var(--line); border-radius: 20px; }
+    #listing-preview:empty { visibility: hidden; }
+  }
+  @media (max-width: 799px) { #listing-preview { display: none; } }
   .up-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
   .up-intro { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--radius-md, 12px); background: var(--card); font-size: 14px; line-height: 1.6; color: var(--sub); }
   .up-intro b { color: var(--text); font-weight: 700; }
@@ -223,7 +228,7 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
   .up-filters .chip i { font-style: normal; margin-left: 4px; color: var(--muted); }
   .up-filters .chip.on i { color: inherit; }
   /* 달 칩 줄: 위에 붙어 따라온다. 바탕과 아래 선은 폰에서 화면 끝까지(음수 여백 없이 겉 칸 ::before로) */
-  .up-months { position: sticky; top: 57px; z-index: 2; margin: 0; padding: 12px 0; background: var(--bg); }
+  .up-months { position: sticky; top: 0; z-index: 2; margin: 0; padding: 12px 0; background: var(--bg); }
   .up-months[hidden] { display: none; }
   .up-months::before { content: ""; position: absolute; top: 0; bottom: 0; left: -20px; right: -20px; z-index: -1; background: var(--bg); border-bottom: 1px solid var(--line); }
   .up-mi { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
@@ -237,10 +242,8 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
   .up-mh small { font-size: 13px; font-weight: 400; color: var(--muted); }
   .rows.up-rows { margin: 0; padding: 0; list-style: none; }
   /* 줄: 목록 .row 그대로, 오른쪽 꼬리표만 테두리 회색 */
-  .row.up { display: flex; align-items: flex-start; }
-  .row.up .bd { order: 2; flex: none; margin: 0; }
-  .row .bd.up-bd { background: transparent; outline: 1px solid var(--line); outline-offset: -1px; color: var(--sub); white-space: nowrap; }
-  .row.up .rt b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row.up { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; }
+  .row.up .bd { order: 2; margin: 0; padding: 0; background: transparent; outline: 0; min-width: 0; color: var(--sub); font-size: 15px; line-height: 24px; font-weight: 600; text-align: right; white-space: nowrap; }
   .row.up .rt span.up-live { display: inline-block; margin: 0 0 4px; padding: 2px 6px; border-radius: 6px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; line-height: 16px; }
   .row.up .rt span.cmp { color: var(--muted); }
   .row.up:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -255,7 +258,7 @@ const description = `중소벤처기업부 2027 창업지원사업 통합공고�
   .up-dl li + li { margin-top: 4px; }
   .up-rel { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 12px 14px; border-radius: var(--radius-md, 12px); background: var(--card); font-size: 14px; color: var(--text); text-decoration: none; }
   .up-rel small { display: block; font-size: 12px; color: var(--muted); }
-  .up-rel .bd { margin: 0 0 0 auto; }
+  .up-rel .bd { margin: 0 0 0 auto; align-self: center; height: auto; }
   .up-more > p.up-src, .up-src { margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
   .up-src a { display: inline-flex; align-items: center; min-height: 28px; color: var(--brand-text); font-weight: 600; text-decoration: none; }
   .up-empty { margin: 32px 0; text-align: center; font-size: 15px; color: var(--sub); }

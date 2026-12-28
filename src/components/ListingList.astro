@@ -1,16 +1,18 @@
 ---
-// SPEC §32 — 목록도 상세의 「비슷한 공고」와 같은 모양(구분선 행 + D-day 배지). 회색 카드 목록 폐지.
+// 분류·주별·상시 목록(SPEC §32·§110) — 첫 화면과 같은 큰 칸과 줄. 큰 칸에 나온 공고는 아래 줄에 또 안 보인다(칩으로 좁히면 큰 칸을 걷고 줄로 돌아온다)
 import type { PublicListing } from '../domain/listing.ts';
 import RelatedRows from './RelatedRows.astro';
-interface Props { items: PublicListing[]; group?: string; cap?: number; hideCategory?: boolean }
-const { items, group = 'list', cap, hideCategory = false } = Astro.props;
+import LeadCard from './LeadCard.astro';
+import { leadsOf } from '../adapters/site/shelf.ts';
+interface Props { items: PublicListing[]; group?: string; cap?: number; cards?: boolean }
+const { items, group = 'list', cap, cards = false } = Astro.props;
+const lead = cards ? leadsOf(items, 3) : [];
 ---
-<RelatedRows items={items} group={group} cap={cap} hideCategory={hideCategory} />
+{lead.length > 0 && <div class="cards" data-lead-cards>{lead.map((l) => <LeadCard l={l} />)}</div>}
+<RelatedRows items={items} group={group} cap={cap} leads={lead.map((l) => l.slug)} />
 <style is:global>
-  /* §89 분류 목록 둘째 줄(정한 글 7번): 누가 · 마감 · 올림 조각을 한 덩어리로, 다 안 들면 조각 사이에서만 줄을 바꾸고 줄 첫머리 점은 왼쪽 밖으로 내보내 가린다. 누가는 16자 자르기만(칸보다 넓을 때만 말줄임). 목록 쪽에만 싣는다(상세 40KB 한도) */
-  .row .rt span.ln { display: block; overflow: hidden; }
-  .row .rt .lnI { display: flex; flex-wrap: wrap; margin: 0 0 0 -.85em; }
-  .row .rt .lnI > span { display: block; margin: 0; white-space: nowrap; min-width: 0; max-width: calc(100% - .85em); }
-  .row .rt .lnI > span::before { content: '·'; display: inline-block; width: .85em; text-align: center; }
-  .row .rt .lnI > .who { overflow: hidden; text-overflow: ellipsis; }
+  body:not(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) li[data-lead="1"] { display: none; }
+  @media (min-width: 761px) { body:not(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) li[data-lead="2"] { display: none; } }
+  @media (min-width: 1101px) { body:not(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) li[data-lead="3"] { display: none; } }
+  body:is(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) [data-lead-cards] { display: none; }
 </style>

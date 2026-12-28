@@ -1,44 +1,40 @@
 ---
-// U5 대회 찾기(명세 §7) — 검색칸 → 칩 한 줄(전체·공모전·지원사업 + 순서) → 목록 행(내 조건 맞아요 배지). 주 버튼 없음(행이 행동).
-// 필터 화면·시트·모달 0. 4화면 넘으면 Layout 공용 「맨 위로」, 상세에서 돌아오면 검색·칩·순서·스크롤 위치 유지(sessionStorage).
-// 서버가 마감 임박 앞 30행을 먼저 그려 두고(검색 노출·JS 전), 스크립트가 열린 공고 전체(pool.json)로 이어받는다. 글자는 core.
+// 찾기 본체(SPEC §110, 정한모양 12/28) — 첫 화면과 /find/가 같은 화면.
+// PC(761 이상): 왼쪽 주제 + 고른 주제 목록(기본은 첫 주제). 폰: 주제마다 큰 칸 하나와 줄 셋(#home-view), 주제나 조건을 고르면 목록(#topic-view).
+// 서버가 첫 주제 목록과 폰의 모든 주제를 먼저 그리고, 스크립트가 열린 공고 전체(/start/all.json)로 이어받는다. 주제는 주소(?t=)에, 나머지 조건은 sessionStorage에. 글자는 core.
 import Chevron from './Chevron.astro';
 import RelatedRows from './RelatedRows.astro';
-import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, HOME_SHELF_COPY } from '@gonggokok/core';
-import { FIND_CHIPS, FIND_SORT_LINE, FIND_PAGE, findRows, sortChipLabel } from '../application/findFlow.ts';
-import { index, listings, categories, tags, today as buildToday } from '../adapters/site/data.ts';
-import BackLine from './BackLine.astro';
+import LeadCard from './LeadCard.astro';
+import TopicNav from './TopicNav.astro';
 import SoonRow from './SoonRow.astro';
-import { foldRows, SOON_CHIP, aiNoteLine } from '../application/soonFold.ts';
-import { aiPolishOnly } from '@gonggokok/core';
-import { kitOf, teamlessOf } from '../adapters/site/data.ts';
-import { poolOrder } from '../application/startFlow.ts';
+import { ERROR_LINE, HOME_SHELF_COPY } from '@gonggokok/core';
+import { EXPLORE_FACETS, FILTER_DUES, FIND_SORTS, FIND_PAGE, sortChipLabel } from '../application/findFlow.ts';
+import { index, categories, tags, today as buildToday } from '../adapters/site/data.ts';
+import { foldRows, SOON_CHIP } from '../application/soonFold.ts';
+import { topicHref } from '../application/shelfRows.ts';
+import { polishSet, shelfLead, shelfTopics, topicRows } from '../adapters/site/shelf.ts';
 import { soonWaiting } from '../adapters/site/soon.ts';
 
-const FIND = SCREEN_COPY.find;
-const polish = listings.filter((l) => aiPolishOnly(kitOf(l.slug)?.aiBanQuote)).map((l) => l.slug).join(' ');   // 다듬기만 되는 공고 — 줄에서도 「금지」라 하지 않는다
-// §64 home = 첫 화면이 곧 이 탐색기(뒤로 줄 없음·제목은 core exploreTitle). /find/는 그대로 같은 화면(옛 링크·필터 되감기)
-interface Props { home?: boolean }
-const { home = false } = Astro.props;
-const teamless = home ? listings.filter((l) => teamlessOf(l)).map((l) => l.slug).join(' ') : undefined;   // §75 미리보기의 팀원 찾기를 빼는 공고
-const firstFold = foldRows(findRows(poolOrder(listings, buildToday), { text: '', chip: 'all', sort: 'soon' }, buildToday), buildToday);   // 받는 동안 모습 A: 스크립트(pool.json)와 같은 공고·같은 순서여야 자료가 와도 줄이 안 섞인다
-const first = firstFold.rest.slice(0, FIND_PAGE);   // 첫 줄도 스크립트와 같은 순서(core findRows에서 3일 안 마감을 접은 것 — §72)
-const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse === 'ALLOWED' || l.aiUse === 'FORBIDDEN').length;    // AI 안내 줄도 스크립트와 같은 글로 자리를 먼저 둔다(§87)
+const first = shelfTopics[0]!;
+const lead3 = shelfLead(first.t, 3), leadSet = new Set(lead3.map((l) => l.slug));
+const fold = foldRows(topicRows(first.t), buildToday);   // 스크립트와 같은 공고, 같은 순서 — 자료가 와도 줄이 안 섞인다
+const rows = fold.rest.filter((l) => !leadSet.has(l.slug)).slice(0, FIND_PAGE);
+const homeOf = (t: typeof first.t) => { const lead = shelfLead(t, 1); return { lead, rows: topicRows(t).filter((l) => !lead.includes(l)).slice(0, 3) }; };
+const audiences = EXPLORE_FACETS.find((f) => f.key === 'audience')!.options;
+const num = (n: number) => n.toLocaleString('ko-KR');
 ---
-{!home && <BackLine fallback="/" />}
-<h1 style="margin-top:0">{home ? HOME_SHELF_COPY.exploreTitle : FIND.title}</h1>
-<div class="find-search" id="find-search" data-polish={polish} data-teamless={teamless}>
-  <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={home ? HOME_SHELF_COPY.search : FIND.search} aria-label={home ? HOME_SHELF_COPY.search : FIND.search} />
-  <a class="flt-btn find-flt" id="flt" href="/find/filter/" aria-label="필터"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>필터<span class="flt-badge" id="flt-badge" hidden>0</span></a>
-</div>
-<div class="find-chips" role="group" aria-label={FIND.title}>
-  {FIND_CHIPS.map((c, i) => <button type="button" class={`chip gray${i === 0 ? ' on' : ''}`} data-chip={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
-  <button type="button" class="chip gray on applied" id="applied" aria-pressed="true" hidden></button>
-  <button type="button" class="chip gray on applied" id="soon-chip" aria-pressed="true" aria-label={`${SOON_CHIP} 적용 중 · 누르면 풀어요`} hidden>{SOON_CHIP} ✕</button>
-</div>
-<button id="facet-clear" class="chip gray on" type="button" hidden></button>
+<div class="pg" id="find-pg" data-polish={[...polishSet].join(' ')} data-first={first.t}>
+<TopicNav current={first.t} />
+<div class="fm">
+<h1 class="h1">어떤 공고를 찾으세요</h1>
+<div class="home-side" id="home-side"><nav class="home-quick" aria-label="쓰던 것"></nav></div>
+<section class="home-sec" id="home-continue" aria-labelledby="cont-h" hidden>
+  <h2 id="cont-h">{HOME_SHELF_COPY.continueTitle}</h2>
+  <ul class="rel rows" id="cont-list"></ul>
+  <a class="tm-textbtn" id="cont-more" href="/me/" hidden></a>
+</section>
 <div class="watch-list" data-watch-list role="group" aria-label="저장한 검색" hidden></div>
-  <p class="watch-note" data-watch-note role="status" hidden></p>
+<p class="watch-note" data-watch-note role="status" hidden></p>
 <section class="due-box" id="due-box" aria-label="마감 달력" hidden>
     <div class="due-tools">
       <button type="button" data-month="-1" aria-label="이전 달">‹</button>
@@ -54,43 +50,76 @@ const firstAi = [...firstFold.soon, ...firstFold.rest].filter((l) => l.aiUse ===
     </div>
     <p data-month-note role="status"></p>
   </section>
-<div class="find-meta" id="find-meta">
-  <p id="find-loading" class="sub" role="status" hidden>공고를 불러오고 있어요</p>
-  <p class="sub find-count"><span id="count">{listings.length}</span>건</p>
-  <button type="button" class="watch-toggle" data-watch-toggle hidden></button>
-  <button type="button" class="chip gray sort" id="sort" aria-pressed="false" aria-label={`${FIND.chipSort} · ${FIND_SORT_LINE.soon}`}><span id="sort-label">{sortChipLabel('soon')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
+
+<section id="topic-view" aria-labelledby="view-h">
+  <div class="hh" id="find-meta">
+    <h2 id="view-h"><a class="up-home" href="/" data-home aria-label="모든 주제"></a><span id="view-t">{first.t}</span><small id="count" aria-live="polite">{num(first.n)}</small></h2>
+    <div class="ch-row">
+      <button type="button" class="ch" data-pop="audience" aria-haspopup="dialog" aria-expanded="false">누가 내나</button>
+      <button type="button" class="ch" data-pop="due" aria-haspopup="dialog" aria-expanded="false">마감</button>
+      <button type="button" class="ch" data-pop="sort" aria-haspopup="dialog" aria-expanded="false">{sortChipLabel('prep')}</button>
+      <button type="button" class="ch" data-watch-toggle aria-pressed="false">이 검색 저장</button>
+    </div>
+  </div>
+  <div class="picked">
+    <button type="button" class="ch on" id="applied" hidden></button>
+    <button type="button" class="ch on" id="facet-clear" hidden></button>
+    <button type="button" class="ch on" id="soon-chip" aria-label={`${SOON_CHIP} 적용 중, 누르면 풀어요`} hidden>{SOON_CHIP} ✕</button>
+  </div>
+  <SoonRow id="soon-row" n={fold.soon.length} hidden={!fold.soon.length} />
+  <a class="b-soon up-line" id="up-sup" href="/soon/" hidden><span class="bd up-tag">곧 열림</span><b>2027년에 열릴 창업 지원사업 {num(soonWaiting)}건</b><i aria-hidden="true"></i></a>
+  <a class="b-soon up-line" id="up-find" href="/soon/" hidden><span class="bd up-tag">곧 열림</span><b></b><i aria-hidden="true"></i></a>
+  <div id="list-box" data-build={buildToday}>
+    <div id="list-wrap"><div class="cards">{lead3.map((l) => <LeadCard l={l} />)}</div><RelatedRows items={rows} group="find" liClass="save-row" /></div>
+    <div id="sentinel" aria-hidden="true"></div>
+    <section class="none" id="empty" hidden>
+      <p class="line" id="empty-line"></p>
+      <p class="sub" id="empty-hint"></p>
+      <button id="reset-find" class="btn secondary" type="button" hidden>필터 풀기</button>
+      <ul class="rows" id="empty-topics">{shelfTopics.slice(0, 4).map((x) => <li><a class="ask" href={topicHref(x.t)} data-t={x.t}><span>{x.t}</span><small>{num(x.n)}</small></a></li>)}</ul>
+    </section>
+    <section class="none" id="err" role="alert" hidden>
+      <p class="line">{ERROR_LINE}</p>
+      <button class="btn secondary" id="retry" type="button">다시 불러오기</button>
+    </section>
+    <button type="button" class="more" id="more-btn" hidden>더 보기</button>
+  </div>
+</section>
+
+<div id="home-view">
+  <nav class="jp" id="jp" aria-label="주제로 가기">{shelfTopics.map((x, i) => <a href={`#s-${i}`} class={i ? undefined : 'on'}>{x.t}</a>)}</nav>
+  {shelfTopics.map((x, i) => { const h = homeOf(x.t); return <>
+    <section class="sec" id={`s-${i}`} aria-labelledby={`sh-${i}`}>
+      <h2 id={`sh-${i}`}>{x.t}<a href={topicHref(x.t)} data-t={x.t} aria-label={`${x.t} ${num(x.n)}개 모두 보기`}>{num(x.n)}개 모두 보기</a></h2>
+      {h.lead.map((l) => <LeadCard l={l} group={`h${i}`} />)}
+      <RelatedRows items={h.rows} group={`hr${i}`} />
+    </section>
+    {i === 1 && <a class="ask q3" href="/start/" data-q3><span>질문 3개로 맞는 공고 고르기<small>고른 값은 이 기기에만 저장돼요</small></span><Chevron /></a>}
+  </>; })}
 </div>
 
-<p class="sub" id="ai-note">{aiNoteLine(firstAi)}</p>
-<SoonRow id="soon-row" n={firstFold.soon.length} hidden={!firstFold.soon.length} />   {/* 검수 12/26: 자리를 서버가 처음부터 둔다 — 스크립트가 늦게 펴면 목록이 88px 내려갔다 */}
-{/* 곧 열릴 공고로 가는 줄 둘(정한모양-곧열릴공고 §1): 지원사업 칩일 때 곧 열림 줄, 찾은 말이 곧 열릴 사업에도 걸리면 그 수 */}
-<a class="b-soon up-line" id="up-sup" href="/soon/" hidden><span class="bd up-tag">곧 열림</span><b>2027년에 열릴 창업 지원사업 {soonWaiting.toLocaleString('ko-KR')}건</b><i aria-hidden="true"></i></a>
-<a class="b-soon up-line" id="up-find" href="/soon/" hidden><span class="bd up-tag">곧 열림</span><b></b><i aria-hidden="true"></i></a>
-{/* 받는 동안 모습(12/27 정한모양-받는동안): 목록·결과 없음·오류·더 보기를 한 칸으로 묶고 첫 화면 아래 끝까지 자리를 둔다 — 결과가 0~몇 줄이어도 아래 분류 구역이 튀어 오르지 않는다 */}
-<div id="list-box" data-build={buildToday}>
-<div id="list-wrap"><RelatedRows items={first} group="find" compare liClass={home ? 'save-row pre-peek' : 'save-row'} aiMark={polish} /></div>
-<div id="sentinel" aria-hidden="true"></div>
-
-<section class="state" id="empty" hidden>
-  <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
-  <p class="line">{SCREEN_COPY.picks.empty}</p>
-  <p class="sub" id="empty-hint" hidden></p>
-  <button id="reset-find" class="btn secondary" type="button">검색어와 필터 초기화</button>
-</section>
-<section class="state" id="err" role="alert" hidden>
-  <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
-  <p class="line">{ERROR_LINE}</p>
-  <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
-</section>
-
-<button type="button" class="btn secondary block" id="more-btn" hidden>더 보기</button>
+<div class="pop" id="pop-audience" role="dialog" aria-label="누가 내나" hidden>
+  <div role="radiogroup" aria-label="누가 내나">{['', ...audiences].map((v) => <button type="button" role="radio" data-set="audience" data-v={v} aria-checked="false">{v || '전체'}</button>)}</div>
+  <a href="/find/filter/" data-to-filter>필터 더 보기</a>
 </div>
-{/* 첫 그림 전에 한 번: 칸 최소 높이(건수 줄 아래부터 첫 화면 끝까지 — 안내 줄과 3일 안 마감 줄이 접혀도 아래 구역이 첫 화면에 안 들어온다)를 재고, 내 조건이 저장돼 있거나(맞아요 표시가 줄에 붙음) 줄이 달라질 수 있는 때(돌아오기·주소 조건·3일 안 마감만·늦은 순·마감 달력·빌드 날짜가 오늘 아님)면 서버 줄에 회색 틀(B)을 씌운다. 아니면 서버 줄 그대로(A). 분야·대상을 골라 뒀으면 그 칩 줄의 자리만 비워 둔다(글은 paintPicks가 — §104) */}
-<script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta');if(!b||!m)return;
-var fit=function(){try{var h=Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY));b.style.minHeight=Math.max(parseFloat(b.style.minHeight)||0,h,0)+'px';}catch(e){}};fit();window.gkFitList=fit;
-var sk=false,nf=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;var f=JSON.parse(sessionStorage.getItem('gk_find')||'null')||{},p=new URLSearchParams(location.search),t=p.get('q')||f.text||'',o=p.get('s')||f.sort||'soon';if(p.get('q')||p.get('c')||p.get('s'))sk=true;nf=!!(String(t).trim()||o!=='soon'||(f.due&&f.due!=='all')||f.topic||f.audience||sessionStorage.getItem('gk_find_soon')==='1');if(nf||(f.chip&&f.chip!=='all')||f.y>0)sk=true;if(f.topic||f.audience){var c=document.getElementById('facet-clear');c.classList.add('pre');c.hidden=false;}if(localStorage.getItem('gk_start'))sk=true;if(document.querySelector('[data-due-open]')){var d=JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)sk=true;}}catch(e){sk=true;}
-if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('sk');});if(nf){var r=document.getElementById('soon-row');if(r)r.hidden=true;}})();</script>
-<div class="cta-bar" id="empty-bar" hidden><a class="cta" href="/start/">{EMPTY_STATE.cta}</a></div>
+<div class="pop" id="pop-due" role="dialog" aria-label="마감" hidden>
+  <div role="radiogroup" aria-label="마감">{[...FILTER_DUES].reverse().map((d) => <button type="button" role="radio" data-set="due" data-v={d.id} aria-checked="false">{d.label}</button>)}</div>
+  <a href="/find/filter/" data-to-filter>필터 더 보기</a>
+</div>
+<div class="pop" id="pop-sort" role="dialog" aria-label="차례" hidden>
+  <div role="radiogroup" aria-label="차례">{FIND_SORTS.map((s) => <button type="button" role="radio" data-set="sort" data-v={s} aria-checked="false">{sortChipLabel(s)}</button>)}</div>
+</div>
+
+{/* 첫 그림 전에 한 번: 폰에서 목록으로 열릴지(주소의 주제·찾는 말·필터에서 옴·돌아옴)와, 서버 줄이 곧 바뀔 때 씌울 회색 틀(.sk)을 정한다. 칸 최소 높이는 첫 화면 끝까지 — 아래 분류 구역이 튀어 오르지 않게 */}
+<script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta'),g=document.getElementById('find-pg');if(!b||!g)return;
+var fit=window.gkFitList=function(){try{b.style.minHeight=Math.max(0,Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY)))+'px'}catch(e){}};
+var list=false,sk=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;
+var p=new URLSearchParams(location.search),t=p.get('t'),n=(performance.getEntriesByType('navigation')[0]||{}).type,back=n==='back_forward'||n==='reload'||!!sessionStorage.getItem('gk_find_from_filter'),f=back?JSON.parse(sessionStorage.getItem('gk_find')||'null')||{}:{};
+list=!!(t||p.get('q')||p.get('c')||p.get('s')||String(f.text||'').trim()||f.shelf||f.topic||f.audience||(f.due&&f.due!=='all')||(f.chip&&f.chip!=='all')||(back&&sessionStorage.getItem('gk_find_soon')==='1')||location.hash==='#cal');
+if((list&&t!==g.dataset.first)||f.y>0||(f.sort&&f.sort!=='prep')||localStorage.getItem('gk_start'))sk=true;
+var d=back&&JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)list=sk=true;
+if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementById('view-t').textContent=t}
+}catch(e){sk=true}if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add('wait');document.getElementById('soon-row').classList.add('pre')}fit()})();</script>
 
 {/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 구역(목록 아래). 접힘으로 두면 눌러 볼 수 없는 링크가 되어 평범한 구역으로 둔다. 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}
 <section class="find-more" aria-labelledby="cat-h">
@@ -103,9 +132,38 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   <ul class="chips" style="margin-top:16px">{tags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`}>{t.name}</a></li>)}</ul>
 </section>
 
+</div>
+</div>
 <style is:global>
-
-
+  #topic-view { margin-top: 0; }
+  .h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  .hh { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .hh h2 { min-width: 0; margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -.035em; font-weight: 700; }
+  .hh h2 small { margin-left: 10px; font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .up-home { display: none; }
+  .ch-row, .picked { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picked:has(> :not([hidden])) { margin-bottom: 16px; }
+  .ch { flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s ease; }
+  .ch.on { background: var(--text); color: var(--bg); }
+  .ch[hidden] { display: none; }
+  .ch:focus-visible, .pop button:focus-visible, .pop a:focus-visible, .more:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
+  .pop { position: absolute; z-index: 20; width: 320px; max-width: calc(100vw - 2 * var(--pad)); padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 12px 32px rgb(0 0 0 / .28); }
+  .pop[hidden] { display: none; }
+  .pop button, .pop a { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+  .pop button[aria-checked=true] { background: var(--card); }
+  .pop button[aria-checked=true]::after { content: ''; width: 6px; height: 11px; margin-right: 4px; border: solid var(--brand-text); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .pop a { margin-top: 8px; border-top: 1px solid var(--line); border-radius: 0; color: var(--sub); font-size: 14px; }
+  @media (hover: hover) { .ch:not(.on):hover { background: var(--pressed); } .pop button:hover { background: var(--card); } .pop a:hover { color: var(--text); } .more:hover { background: var(--pressed); } }
+  .more { width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+  .more[hidden], .none[hidden], .home-sec[hidden], .home-quick:not(:has(> :not([hidden]))) { display: none; }
+  .home-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .none { margin: 0; padding: 32px 0 20px; }
+  .none .line { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .none .btn { margin-top: 20px; }
+  .none .rows { margin: 20px 0 0; padding: 0; list-style: none; }
+  .ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 700; text-decoration: none; }
+  .ask small { font-size: 14px; font-weight: 400; color: var(--sub); }
+  .ask span small { display: block; }
   .due-box { margin: 12px auto; max-width: 560px; padding: 0; }
   .due-box[hidden] { display: none; }
   .due-tools { display: flex; align-items: center; gap: 4px; }
@@ -126,68 +184,58 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   .watch-toggle { margin-right: auto; padding: 0 4px; white-space: nowrap; }
   .watch-list button { max-width: 100%; overflow-wrap: anywhere; background: var(--card); padding: 8px 12px; border-radius: 12px; text-align: left; }
   .watch-note { font-size: 14px; margin: 8px 0; color: var(--muted); }
-  .find-search { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
-  .find-flt { flex: none; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; }
-  .find-search input { flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; }
-  .find-search input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
-  .find-chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }   /* 14회차 r1: 칩이 켜져도 한 줄 — 순서 칩은 결과 수 줄로 내렸다 */
-  .find-chips::-webkit-scrollbar { display: none; }
-  .find-chips .chip { flex: none; white-space: nowrap; }
-  .find-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
-  .find-meta .chip.sort { gap: 4px; flex: none; }
-  .find-chips .chip.on { background: var(--btn); color: var(--on-brand); }
-  #facet-clear { margin-top: 8px; }
-  #facet-clear.pre { visibility: hidden; min-height: 44px; }
-  #find-meta[hidden], #list-wrap[hidden], #facet-clear[hidden], .find-chips .chip[hidden] { display: none; }
-  .find-count { margin: 0; font-size: 14px; }
-  /* §87 목록 자료를 받는 동안 줄은 안 보이되 자리는 남긴다 — 접으면 아래 분류 구역이 올라왔다 내려간다. 불러오는 글은 건수 자리에 겹친다 */
-  .find-meta { position: relative; }
-  .find-meta.wait > :not(#find-loading) { visibility: hidden; }
-  #soon-row.pre { pointer-events: none; cursor: default; }   /* A: 서버 줄 그대로 보이되 3일 안 마감 줄은 자료가 와야 누른다 */
-  @media (min-width: 800px) { #list-wrap li.pre-peek { padding-inline: 12px; } #list-wrap li.pre-peek .rt { margin-right: 64px; } }   /* 첫 화면 PC: 미리보기 단추가 붙을 자리를 서버 줄에도(core preview.css와 같은 값) */
-  /* B 회색 줄 틀(디자이너 틀.css 그대로): 서버 줄을 그대로 두고 글만 회색 막대로 덮는다 */
-  #list-wrap.sk, #soon-row.sk, #ai-note.sk { visibility: visible !important; pointer-events: none; }
-  #list-wrap.sk .row * { color: transparent !important; }
-  #list-wrap.sk .row svg { visibility: hidden; }
-  #list-wrap.sk .row .bd { background: var(--card) !important; border-radius: 8px; }
-  #list-wrap.sk .row .rt > b { background: linear-gradient(var(--card) 0 0) 0 3.2px / 100% 16px no-repeat, linear-gradient(var(--card) 0 0) 0 25.6px / 60% 16px no-repeat; }
-  #list-wrap.sk .row .rt > span { width: fit-content; max-width: 100%; background: linear-gradient(var(--card) 0 0) 0 3.9px / 100% 13px no-repeat; }
-  #soon-row.sk * { visibility: hidden; }
-  #ai-note.sk { color: transparent !important; width: min(60%, 320px); background: linear-gradient(var(--card) 0 0) 0 4px / 100% 16px no-repeat; }
-  #list-wrap.sk .row .bd, #list-wrap.sk .row .rt > *, #soon-row.sk, #ai-note.sk { animation: gk-sk 1.6s ease-in-out infinite; }
-  @keyframes gk-sk { 50% { opacity: .5; } }
-  @media (prefers-reduced-motion: reduce) { #list-wrap.sk .row .bd, #list-wrap.sk .row .rt > *, #soon-row.sk, #ai-note.sk { animation: none; } }
-  #find-loading { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin: 0; font-size: 14px; }
-  #find-loading[hidden] { display: none; }
-  #list-wrap > .rel { margin-top: 8px; }
+  .watch-list button { background: var(--card); }
+  .watch-toggle { margin: 0; }
+  .home-side { display: flex; flex-wrap: wrap; gap: 8px; }
+  .home-side:has(> :not([hidden])) { margin-bottom: 20px; }
+  .home-side > button, .home-side > a { min-height: 40px !important; width: auto !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 10px !important; background: var(--card) !important; color: var(--text) !important; font: inherit; font-size: 14px !important; font-weight: 600 !important; }
+  .home-side > [hidden] { display: none !important; }
+  .home-sec { margin: 0 0 28px; }
+  .home-sec h2 { margin: 0; font-size: 18px; }
+  #cont-more[hidden], #cont-list:empty { display: none; }
+  .b-soon { margin: 0 0 12px; }
   .bd.up-tag { background: var(--brand-weak); color: var(--brand-text); }
-  .b-soon:not([hidden]) + .up-line, .up-line:not([hidden]) + .up-line { margin-top: 4px; }
-  #up-sup:not([hidden]) ~ #list-box > .up-line { margin-top: 4px; }   /* 찾은 말 줄은 목록 칸 안에 들어가 위 규칙에 안 걸린다(§94) */
-  #empty .up-line { margin-top: 16px; }
-  #list-wrap .row .rt span.fit { display: inline; margin: 0; color: var(--brand-text); font-weight: 600; }
+  #list-wrap > .rel { margin: 0; }
+  #list-wrap[hidden] { display: none; }
   #sentinel { height: 1px; }
-  /* 제목은 2줄까지(말줄임) · 오른쪽 D 배지 칸은 고정 폭이라 제목 시작 위치가 줄마다 같다 */
-  #list-wrap .row .rt b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  #cont-list .bd { order:1; min-width:56px; white-space:nowrap; }
-  #list-wrap .bd { order: 1; min-width: 56px; white-space: nowrap; }
-  #list-wrap .save-row .bd { margin-bottom:42px; }
-  #list-wrap .save-row .row { min-height:94px; }
-  #list-wrap .row .rt span[data-find-ai] { display:inline; font-weight:600; margin:0; color:var(--brand-text); }
-  #list-wrap .row .rt span[data-find-ai=red] { color:var(--no); }
-  #list-wrap .row .rt span[data-find-ai=orange] { color:var(--warn); }
-  .save-row { position:relative; }
-  .save-row [data-mark] { position:absolute; top:50%; right:5px; width:48px; height:44px; padding:0; border:0; display:grid; place-items:center; background:transparent; color:var(--muted); cursor:pointer; border-radius:12px; }
-  .save-row [data-mark][aria-pressed=true] { color:var(--brand-text); }
-  .save-row [data-mark][aria-pressed=true] svg { fill:currentColor; }
-  .save-row [data-mark]:focus-visible { outline:2px solid currentColor; }
-  .save-row .save-feedback:not(:empty) { display:block; padding:6px 0; font-size:14px; color:inherit; }
-
-  #list-wrap .row .rt span.cmp { color: var(--muted); }   /* §64 비교 줄(주최 · 대상) — 셋째 단 글자색 */   /* 폭은 글자 따라(D-3901도 한 줄) — 고정 폭이면 세 자리 숫자가 줄바꿈 */
-  #more-btn { margin-top: 16px; }
-  #more-btn[hidden] { display: none; }
-  .find-more { margin-top: 32px; }
+  #soon-row.pre { pointer-events: none; }
+  /* 받는 동안 — 서버 줄 자리는 그대로 두고 글만 회색으로 덮는다 */
+  .hh.wait #count { visibility: hidden; }
+  #list-wrap.sk { pointer-events: none; }
+  #list-wrap.sk .cd { background: var(--card); }
+  #list-wrap.sk .cd *, #list-wrap.sk .row * { color: transparent !important; }
+  #list-wrap.sk .rt b { background: linear-gradient(var(--card) 0 0) 0 4px / 78% 16px no-repeat; }
+  #list-wrap.sk .rt .o { background: linear-gradient(var(--card) 0 0) 0 4px / 40% 13px no-repeat; }
+  #list-wrap.sk .cd, #list-wrap.sk .row { animation: gk-sk 1.6s ease-in-out infinite; }
+  #list-wrap.sk li:nth-child(n+7) { visibility: hidden; }
+  .pg:has(#list-wrap.sk) #soon-row { visibility: hidden; }
+  @keyframes gk-sk { 50% { opacity: .5; } }
+  @media (prefers-reduced-motion: reduce) { #list-wrap.sk .cd, #list-wrap.sk .row { animation: none; } }
+  .find-more { margin-top: 56px; }
   .find-more h2 { margin: 0; }
-  body:has(#empty-bar:not([hidden])) { padding-bottom: 116px; }   /* 하단 고정 바 92 + 24 — 푸터 정정 요청 줄이 바에 닿지 않게 */
+  @media (min-width: 761px) { #home-view { display: none; } }
+  @media (max-width: 760px) {
+    main.wrap:has(#find-pg) { padding-top: 0; padding-inline: 0; }
+    .fm > :not(#home-view, .h1, .pop), .fm > .h1, #home-view > :not(.jp) { margin-inline: var(--pad); }
+    .pg:not(.list) #topic-view, .pg.list #home-view, .pg.list .h1 { display: none; }
+    .pg:not(.list) .h1 { position: static; width: auto; height: auto; clip: auto; margin-block: 0; padding: 10px 0 6px; font-size: 27px; line-height: 1.28; letter-spacing: -.04em; }
+    .hh { display: block; margin-bottom: 12px; padding-top: 10px; }
+    .hh h2 { display: flex; align-items: baseline; font-size: 27px; }
+    .up-home { display: block; flex: none; align-self: center; width: 32px; height: 44px; position: relative; }
+    .up-home::before { content: ''; position: absolute; top: 17px; left: 4px; width: 10px; height: 10px; border-left: 2px solid var(--text); border-bottom: 2px solid var(--text); transform: rotate(45deg); }
+    .ch-row { flex-wrap: nowrap; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+    .ch-row::-webkit-scrollbar, .jp::-webkit-scrollbar { display: none; }
+    .jp { position: sticky; top: 0; z-index: 3; display: flex; gap: 20px; overflow-x: auto; padding: 0 var(--pad); border-bottom: 1px solid var(--line); background: var(--bg); scrollbar-width: none; }
+    .jp a { display: flex; align-items: center; min-height: 46px; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; text-decoration: none; }
+    .jp a.on { color: var(--text); border-color: var(--text); }
+    #home-view > .sec { margin-block: 0; padding-top: 28px; scroll-margin-top: 40px; }
+    .sec h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; font-size: 21px; letter-spacing: -.03em; }
+    .sec h2 a { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--sub); text-decoration: none; white-space: nowrap; }
+    .sec .rel.rows { margin: 0; }
+    .ask.q3 { margin-top: 20px; }
+    .home-side { padding-top: 12px; }
+  }
+  @media (max-width: 760px) { .home-side:not(:has(> :not([hidden]))) { padding: 0; } }
 </style>
 
 <script>
@@ -195,17 +243,15 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   import { draftKey } from '../application/draftEditor.ts';
   import { boardRow, draftHref } from '../application/listingActions.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
-  import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, listingPreview, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { AI_POLISH_LABEL, DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, facetLabel, searchEmptyLine, FIND_SORT_LINE, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, activeFilterCount, appliedChip, type FindChip, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
+  import { DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, FILTER_CATEGORIES, FILTER_DUES, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, type FindDue, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
-  import { badgeClassOfDday } from '../domain/freshness.ts';
-  import { compareLine } from '../application/homeShelf.ts';
-  import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
+    import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
   import { whoOfRow } from '../application/listWho.ts';   // §89 셋째 줄 주최 자리 = 누가(분류 목록과 같은 함수)
-  import { dDayLabel } from '../domain/format.ts';
-  import { setKept } from '../application/keepText.ts';
+  import { rowLink, leadCard } from '../application/rowView.ts';
+  import { withShelf, leadRows, topicHref, isShelfTopic, type Shelved } from '../application/shelfRows.ts';
 
-  import { foldRows, canFold, isSoon, soonLine, aiNoteLine } from '../application/soonFold.ts';
+  import { foldRows, canFold, isSoon, soonLine } from '../application/soonFold.ts';
   import { soonFilter, type SoonRow } from '../application/upcoming.ts';
   // 곧 열릴 공고 자료 — 찾은 말이 있을 때만 받는다(정한모양-곧열릴공고 §7)
   let soonData: SoonRow[] | null = null;
@@ -213,8 +259,9 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   const needSoon = (): Promise<void> => soonAsk ??= fetch('/soon/soon.json', { signal: AbortSignal.timeout?.(8000) }).then((r) => (r.ok ? r.json() : null)).then((j) => { soonData = Array.isArray(j?.rows) ? j.rows : []; }).catch(() => { soonData = []; });
   const SOON_WAIT = 300;   // 목록이 온 뒤 곧 열릴 자료를 더 기다리는 시간(§94) — 넘으면 목록부터 그리고 곧 열림 줄은 온 뒤에
   function paintUp(empty: boolean) {
-    $('up-sup').hidden = st.chip !== 'support' || soonOnly;
-    const line = $<HTMLAnchorElement>('up-find'), q = st.text.trim();
+    const q = st.text.trim();
+    $('up-sup').hidden = !(st.chip === 'support' || eff().shelf === '창업') || soonOnly || !!q;
+    const line = $<HTMLAnchorElement>('up-find');
     const n = q && soonData ? soonFilter(soonData, { q }).length : 0;
     line.hidden = !n;
     if (!n) return;
@@ -229,12 +276,19 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   const ANCHOR_KEY = 'gk_find_anchor';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const today = kstToday();
-  let pool: Listing[] | null = null;
-  let targets = new Map<string, string[]>();   // §64 비교 줄의 대상(pool.json 끝 칸)
+  type Row = Listing & Shelved;
+  let pool: Row[] | null = null;
+  const pg = $('find-pg'), FIRST = pg.dataset.first!;
+  const phone = matchMedia('(max-width: 760px)'), mid = matchMedia('(max-width: 1100px)');
   let cond: Conditions | null = null;
   try { cond = answersToConditions(JSON.parse(localStorage.getItem('gk_start') ?? 'null') ?? {}); } catch { cond = null; }
-  const st: FindQuery & { shown: number } = { text: '', chip: 'all', sort: 'soon', due: 'all', shown: FIND_PAGE };
-  type Visible = Listing | LinkedRow;
+  const st: FindQuery & { shown: number } = { text: '', chip: 'all', sort: 'prep', due: 'all', shelf: '', shown: FIND_PAGE };
+  /** 아무것도 안 고른 상태인가 — PC는 첫 주제 목록, 폰은 주제마다 보이는 첫 화면 */
+  const bare = () => !st.shelf && !st.text.trim() && st.chip === 'all' && (st.due ?? 'all') === 'all' && !st.topic && !st.audience && !soonOnly && !choice.open;
+  const eff = (): typeof st => (bare() && !phone.matches ? { ...st, shelf: FIRST } : st);
+  /** 첫 주제 목록에서 조건을 고르면 그 주제를 고른 것으로 */
+  const pin = () => { if (bare() && !phone.matches) st.shelf = FIRST; };
+  type Visible = Row | LinkedRow;
   let linked:LinkedRow[]=[];
   let partial=false;
   let result: Visible[] = [];
@@ -267,11 +321,6 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     try { n = openRowsNow(savedRows(parseSaved(localStorage.getItem(SAVED_KEY)), [...pool, ...linked]), kstNow()).length; } catch { /* 저장소를 못 읽으면 숫자 없이 */ }
     savedChip.textContent = n ? `${savedLabel} ${n.toLocaleString('ko-KR')}` : savedLabel;
   }
-  const teamless = new Set(($('find-search').dataset.teamless ?? '').split(' '));
-  const preview = listingPreview(document.getElementById('listing-preview'), {
-    load:loadDetail,
-    board: slug => teamless.has(slug) ? null : boardRow(slug).href, draft: draftHref, draftKey,
-  });
   const marks=bookmarks($('list-wrap'),{
     // 웹 저장소는 오래된 순서다. 앱과 같이 최근 두 건부터 비교한다.
     synced:keys=>compare?.sync([...keys].reverse(),pool??[]),
@@ -315,7 +364,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   }
   opener?.addEventListener('click',e=>{
     e.preventDefault(); choice.open=!choice.open; updateDates();
-    if(choice.open && pool) box.scrollIntoView({block:'nearest'});
+    if(choice.open) window.scrollTo(0,0);
   });
   box.addEventListener('click',e=>{
     const hit=(e.target as Element).closest<HTMLButtonElement>('button');
@@ -335,8 +384,8 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
   const note = document.querySelector<HTMLElement>('[data-watch-note]')!;
   const announce = (s: string) => { note.hidden = !s; note.textContent = s; };
   const syncToggle = () => {
-    const view = shelf.state(st);
-    toggle.hidden = !view.visible; toggle.textContent = view.label;
+    const q = eff(), view = shelf.state(q);
+    toggle.hidden = !!pool && !view.visible; toggle.textContent = view.label; toggle.classList.toggle('on', view.active);
     toggle.setAttribute('aria-pressed',String(view.active));
   };
   const syncSearches = () => {
@@ -348,7 +397,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
       b.addEventListener('click', () => {
         const q = shelf.open(i);
         if (!q) return;
-        soonOnly = false; Object.assign(st,q); apply(); syncSearches();
+        leave(); soonOnly = false; Object.assign(st,q); go(); syncSearches();
         announce(opt.added ? '지난 확인 뒤 새로 보이는 공고 '+opt.added+'건이 포함돼요' : '');
         savedList.querySelectorAll('button')[i]?.focus({preventScroll:true});
       });
@@ -356,96 +405,114 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     }));
   };
   toggle.addEventListener('click', () => {
-    announce(shelf.toggle(st,allMatches).message); syncSearches();
+    const q = eff(); announce(shelf.toggle(q,allMatches).message); syncSearches();
   });
 
 
   // 되살리기 전에는 저장하지 않는다 — 브라우저가 스크롤을 먼저 되돌리며 낸 scroll 이벤트가 기본값으로 저장 값을 덮어쓰던 결함(12/08 4회차 r1, 2,400px에서 재현)
   history.scrollRestoration = 'manual';
   let ready = false;
-  const store = (y: number) => { try { sessionStorage.setItem(KEY, serializeFind(st, y)); sessionStorage.setItem(SOON_KEY, soonOnly ? '1' : ''); } catch { /* 무시 */ } };
+  const store = (y: number) => { try { sessionStorage.setItem(KEY, serializeFind(eff(), y)); sessionStorage.setItem(SOON_KEY, soonOnly ? '1' : ''); } catch { /* 무시 */ } };
   const save = () => { if (!ready) return; store(window.scrollY); };
-  const restore = (): number | null => {
+  const restore = (persisted = false): number | null => {
     let raw: string | null = null;
+    // 새로 들어온 사람은 깨끗한 첫 화면 — 뒤로·새로고침·필터에서 온 때만 하던 자리를 되살린다
+    const came = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+    let filtered = false; try { filtered = !!sessionStorage.getItem('gk_find_from_filter'); } catch { /* 표시 없음 */ }
+    if (!persisted && came !== 'back_forward' && came !== 'reload' && !filtered) { choice = calendarState(null, today); try { sessionStorage.removeItem(SOON_KEY); } catch { /* 무시 */ } return null; }
     try { raw = sessionStorage.getItem(KEY); } catch { raw = null; }
     try { soonOnly = sessionStorage.getItem(SOON_KEY) === '1'; } catch { soonOnly = false; }
     const p = parseFind(raw);
     if (!p) return null;
     st.topic = p.state.topic; st.audience = p.state.audience;
-    st.text = p.state.text; st.chip = p.state.chip; st.sort = p.state.sort; st.due = p.state.due ?? 'all'; st.shown = p.state.shown;
+    st.text = p.state.text; st.chip = p.state.chip; st.sort = p.state.sort; st.due = p.state.due ?? 'all'; st.shown = p.state.shown; st.shelf = p.state.shelf ?? '';
     return p.y;
   };
-  // 주소 쿼리(?c=&s=&q=)가 있으면 그 값이 먼저(공유·딥링크 — 쓰는 쪽은 findQueryToSearch). 상태 유지의 본체는 sessionStorage:
-  // 칩을 누를 때마다 주소를 바꾸면 「뒤로」가 칩 하나씩 되돌리는 기록이 되고(보행 도구도 칩을 「이동」으로 센다), 그래서 조건을 주소에 쓰지 않는다.
-  // 다만 사람이 조건을 바꾸면 들어올 때의 옛 조건은 주소에서 뺀다(§93) — 남겨 두면 새로고침·상세에서 돌아올 때 fromUrl이 바꾼 조건을 덮는다. 기록은 늘지 않는다.
-  const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; };
-  const dropOldQuery = () => { const rest = withoutFindQuery(location.search); if (rest !== location.search) history.replaceState(history.state, '', location.pathname + rest + location.hash); };
+  // 주제는 주소(?t=)가 정본 — 누르면 기록이 하나 늘고, 뒤로·새로고침에서 그대로. 찾는 말·분류·차례는 주소에 있으면(공유·머리줄 찾기) 그 값이 먼저이고, 사람이 바꾸면 주소에서 뺀다(§93)
+  const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; st.shelf = u.shelf ?? ''; };
+  const urlNow = () => { const p = new URLSearchParams(withoutFindQuery(location.search)); if (st.shelf) p.set('t', st.shelf); const q = p.toString(); return location.pathname + (q ? `?${q}` : ''); };
+  const syncUrl = () => { const u = urlNow(); if (u !== location.pathname + location.search || location.hash) history.replaceState(history.state, '', u); };
+  /** 지금 자리를 이 기록에 적어 둔다 — 뒤로 왔을 때 되살린다 */
+  const leave = () => { history.replaceState({ find: serializeFind(st, window.scrollY), soon: soonOnly }, ''); };
+  /** 새 기록으로 옮겨 맨 위에서 다시 그린다 */
+  const go = () => { history.pushState(null, '', urlNow()); st.shown = FIND_PAGE; touched = true; paintAll(); window.scrollTo(0, 0); save(); };
+  function openTopic(t: string) {
+    leave(); choice.open = false; try { sessionStorage.setItem(DATE_KEY, JSON.stringify(choice)); } catch { /* 이번 화면 */ }
+    st.shelf = t; st.text = ''; soonOnly = false; go();
+  }
+  const paintAll = () => { if (pool) paint(); else { paintPicks(); if (!$('list-wrap').hidden) { $('list-wrap').classList.add('sk'); $('find-meta').classList.add('wait'); } } };
+  window.addEventListener('popstate', (e) => {
+    const p = parseFind((e.state as { find?: string } | null)?.find ?? null);
+    Object.assign(st, { text: '', chip: 'all', sort: 'prep', due: 'all', topic: '', audience: '', shown: FIND_PAGE }, p?.state ?? {});
+    soonOnly = !!(e.state as { soon?: boolean } | null)?.soon;
+    st.shelf = findQueryFromSearch(location.search).shelf ?? '';
+    paintAll(); window.scrollTo(0, p?.y ?? 0); store(p?.y ?? 0);
+  });
   // 필터에서 보기를 눌러 돌아왔으면 저장한 조건이 먼저 — 주소의 옛 조건은 뺀다. 필터에서 뒤로만 누르면 표시가 없어 받은 주소 그대로
-  const urlOrFilter = () => { let f = false; try { f = takeFromFilter(sessionStorage); } catch { f = false; } if (f) dropOldQuery(); else fromUrl(); };
-  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); initialY = restore(); urlOrFilter(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } else paintPicks(); } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
+  const urlOrFilter = () => { let f = false; try { f = takeFromFilter(sessionStorage); } catch { f = false; } if (f) syncUrl(); else fromUrl(); };
+  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { void marks.load(); initialY = restore(true); urlOrFilter(); if (pool) { shelf.load(pool, today, true); syncSearches(); paint(); } else paintPicks(); } });   // 뒤로가기 캐시로 돌아와도 같은 칩·순서·검색어
 
-  const polish = new Set(($('find-search').dataset.polish ?? '').split(' '));
+  const polish = new Set((pg.dataset.polish ?? '').split(' '));
+  const orgOf = (l: Visible) => whoOfRow(l) ?? l.category;
+  const view = (l: Visible) => ({ ...l, name: cleanTitle(l.name) });
   function rowOf(l: Visible): HTMLLIElement {
     const li = document.createElement('li');
-    const a = document.createElement('a'); a.className = 'row'; a.href = `/g/${l.slug}/`;
-    const bd = document.createElement('span'); bd.className = 'bd';
-    const label = l.deadline ? dDayLabel(l.deadline, today) : '상시';
-    bd.textContent = label === 'D-day' ? '오늘 마감' : label; const tone = badgeClassOfDday(label); if (tone) bd.classList.add(tone);
-    const rt = document.createElement('span'); rt.className = 'rt';
-    const b = document.createElement('b'); setKept(b, cleanTitle(l.name));
-    const m = document.createElement('span');
-    setKept(m, [l.category, whenText(l, today, kstNow().hm), l.prize].filter(Boolean).join(' · '));
-    if (cond && 'constraints' in l && isFit(l, cond)) { const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; m.append(f); }   // 같은 줄 끝에 붙여 행 높이가 안 바뀐다
-    if(l.aiUse==='FORBIDDEN' || l.aiUse==='ALLOWED'){
-      const ai=document.createElement('span');
-      const only=polish.has(l.slug);
-      ai.dataset.findAi=only?'orange':l.aiUse==='FORBIDDEN'?'red':'green';
-      ai.textContent=only?` · ${AI_POLISH_LABEL}`:l.aiUse==='FORBIDDEN'?' · AI 사용 금지':' · AI 사용 가능';m.append(ai);
-    }
-    rt.append(b, m);
-    const cl = compareLine({ organizer: whoOfRow(l), target: targets.get(l.slug) ?? ('target' in l && l.target ? l.target.split(' · ') : []) });   // §64 둘째 줄 비교: 주최 · 대상
-    if (cl) { const c = document.createElement('span'); c.className = 'cmp'; c.textContent = cl; rt.append(c); }
-    a.append(bd, rt); li.append(a); marks.add(li,l.slug,l.name); preview?.add(li,l); teams?.add(li,l.slug); return li;
+    const fit = cond && 'constraints' in l && isFit(l, cond) ? FIND_COPY.mine! : null;
+    const tracked = 'tracks' in l && l.tracks ? whenText(l, today, kstNow().hm) : null;
+    li.append(rowLink(view(l), { today, org: orgOf(l), polish: polish.has(l.slug), fit, when: tracked }));
+    marks.add(li, l.slug, l.name); teams?.add(li, l.slug); return li;
   }
 
-  /** 고른 조건 표시(칩, ✕ 칩, 필터 숫자, 검색어, 순서 글) — 목록 자료와 상관없이 조건만 보고 그린다(§104). 이 표시를 그리는 곳은 여기 하나 */
+  /** 고른 조건 표시(제목, 왼쪽 켜진 점, 단추 글, 풀기 칩, 찾는 말) — 목록 자료와 상관없이 조건만 보고 그린다(§104). 이 표시를 그리는 곳은 여기 하나 */
   function paintPicks() {
+    const q = eff(), text = st.text.trim(), dot = text ? '' : q.shelf ?? '';
+    pg.classList.toggle('list', !bare());
+    $('view-t').textContent = text ? '찾은 공고' : q.shelf || (choice.open ? '마감 달력' : '고른 공고');
+    document.querySelectorAll<HTMLAnchorElement>('#topics [data-t]').forEach((a) => { const on = a.dataset.t === dot; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const set = (k: string, label: string, on: boolean) => { const b = document.querySelector<HTMLButtonElement>(`[data-pop=${k}]`)!; b.textContent = label; b.classList.toggle('on', on); };
+    const due = st.due ?? 'all';
+    set('audience', st.audience || '누가 내나', !!st.audience);
+    set('due', due === 'all' ? '마감' : FILTER_DUES.find((d) => d.id === due)!.label, due !== 'all');
+    set('sort', sortChipLabel(st.sort), st.sort !== 'prep');
+    document.querySelectorAll<HTMLButtonElement>('.pop [data-set]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === (b.dataset.set === 'audience' ? st.audience ?? '' : b.dataset.set === 'due' ? due : st.sort))));
+    // 필터 화면에서만 고르는 분류와 분야는 풀기 칩으로
+    const cat = st.chip === 'all' ? null : FILTER_CATEGORIES.find((c) => c.id === st.chip)?.label ?? null;
+    const chip = (id: string, label: string | null) => { $(id).hidden = !label; if (label) { $(id).textContent = `${label} ✕`; $(id).setAttribute('aria-label', `${label} 적용 중, 누르면 풀어요`); } };
+    chip('applied', cat); chip('facet-clear', st.topic || null);
     $('soon-chip').hidden = !soonOnly;
-    $('sort').setAttribute('aria-label', `${FIND_COPY.chipSort} · ${FIND_SORT_LINE[st.sort]}`);
-    $('sort-label').textContent = sortChipLabel(st.sort);   // 칩 글자 = 현재 값
-    const label = facetLabel(st);
-    $('facet-clear').hidden = !label; $('facet-clear').classList.remove('pre'); $('facet-clear').textContent = label ? label + ' ✕' : '';
-    const n = activeFilterCount(st); const fb = $('flt-badge'); fb.hidden = n === 0; fb.textContent = String(n);   // 필터 페이지에서 고른 조건 수
-    $('flt').setAttribute('aria-label', n ? `필터 · ${n}개 적용` : '필터');
-    const ap = appliedChip(st); const ac = $<HTMLButtonElement>('applied');   // 칩에 없는 분류·마감 범위도 결과 위에서 켜진다 — 누르면 그 값만 풀린다
-    ac.hidden = !ap; if (ap) { ac.textContent = `${ap.label} ✕`; ac.setAttribute('aria-label', `${ap.label} 적용 중 · 누르면 풀어요`); ac.dataset.clear = JSON.stringify(ap.clear); }
-    document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => { const on = c.dataset.chip === st.chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
-    $<HTMLInputElement>('q').value = st.text;
+    const input = $<HTMLInputElement>('q'); if (input.value !== st.text) input.value = st.text;
   }
 
+  let lead: Visible[] = [];
   function paint() {
-    syncToggle(); announce(''); paintPicks();
-    const source = choice.open && choice.saved && linked.length ? [...pool!,...linked] : pool!;
-    allMatches = findRows(openRowsNow(source, kstNow()), st, today);
+    announce(''); paintPicks(); syncToggle();
+    const q = eff();
+    const source = choice.open && choice.saved && linked.length ? [...pool!, ...linked] : pool!;
+    allMatches = findRows(openRowsNow(source, kstNow()), q, today);
     if (soonOnly) allMatches = foldRows(allMatches.filter((l) => isSoon(l, today)), today, 0).soon;
     const all = showDates();
-    const fold = !soonOnly && !choice.open && canFold(st) ? foldRows(all, today) : null;
-    result = fold ? fold.rest : all;
+    const fold = !soonOnly && !choice.open && canFold(q) ? foldRows(all, today) : null;
+    const rest = fold ? fold.rest : all;
+    lead = q.shelf && !q.text.trim() && !soonOnly && !choice.open && q.sort === 'prep' ? leadRows(rest as (Visible & { lead?: boolean })[], phone.matches ? 1 : mid.matches ? 2 : 3, today) : [];
+    const used = new Set(lead.map((l) => l.slug));
+    result = rest.filter((l) => !used.has(l.slug));
     const soonRow = $('soon-row'); soonRow.hidden = !fold?.soon.length; soonRow.querySelector('b')!.textContent = soonLine(fold?.soon.length ?? 0);
-    const aiCount=all.filter(l=>l.aiUse==='ALLOWED'||l.aiUse==='FORBIDDEN').length;
-    $('ai-note').hidden=!result.length;
-    $('ai-note').textContent=aiNoteLine(aiCount);
-    $('count').textContent = String(all.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    $('empty').hidden = result.length > 0;
-    const eh = searchEmptyLine(st.text); $('empty-hint').textContent = eh ?? ''; $('empty-hint').hidden = !eh;   // 검색어가 있는 0건엔 해결 한 줄
-    $('empty-bar').hidden = result.length > 0;
-    paintUp(!result.length);
-    if (st.text.trim() && !soonData) void needSoon().then(() => { if (pool && $('list-box').getBoundingClientRect().top >= 0) paintUp(!result.length); });   // 이미 내려 보는 중이면 보던 줄이 밀리니 다음에 그릴 때 넣는다
+    $('count').textContent = all.length.toLocaleString('ko-KR');
+    const none = !result.length && !lead.length, text = q.text.trim(), filtered = q.chip !== 'all' || (q.due ?? 'all') !== 'all' || !!q.topic || !!q.audience || soonOnly;
+    $('empty').hidden = !none;
+    if (none) {
+      $('empty-line').textContent = text ? `${text}에 맞는 공고가 없어요` : '고른 조건에 맞는 공고가 없어요';
+      $('empty-hint').textContent = text ? '낱말을 줄이거나 주제에서 골라 보세요.' : filtered ? '필터를 풀거나 다른 주제에서 골라 보세요.' : '다른 주제에서 골라 보세요.';
+      $('reset-find').hidden = !filtered;
+    }
+    paintUp(none);
+    if (text && !soonData) void needSoon().then(() => { if (pool && $('list-box').getBoundingClientRect().top >= 0) paintUp(none); });   // 이미 내려 보는 중이면 보던 줄이 밀리니 다음에 그릴 때 넣는다
     const ul = document.createElement('ul'); ul.className = 'rel rows'; ul.dataset.rows = 'find';
-    preview?.reset();
     ul.append(...result.slice(0, st.shown).map(rowOf));
-    preview?.sync();
-    $('list-wrap').replaceChildren(ul);
+    const cards = document.createElement('div'); cards.className = 'cards';
+    cards.append(...lead.map((l) => leadCard(view(l), { today, org: orgOf(l) })));
+    $('list-wrap').classList.remove('sk'); $('find-meta').classList.remove('wait');
+    $('list-wrap').replaceChildren(...(lead.length ? [cards] : []), ul);
     syncMore();
   }
 
@@ -459,45 +526,39 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
     syncMore();
   }
 
-  const apply = () => { st.shown = FIND_PAGE; paint(); save(); dropOldQuery(); };
+  const apply = () => { st.shown = FIND_PAGE; paint(); save(); syncUrl(); };
   // 사람이 조건을 바꿨다. 목록이 아직 없으면(받는 중, 못 받음) 표시만 바로 바꾸고 맨 위 자리로 저장한다 — 목록은 다시 불러오기가 맡는다(§104)
-  const changed = () => { touched = true; if (pool) { apply(); return; } st.shown = FIND_PAGE; paintPicks(); store(0); dropOldQuery(); };
+  const changed = () => { touched = true; if (pool) { apply(); return; } st.shown = FIND_PAGE; paintAll(); store(0); syncUrl(); };
+  let touched = false;
   let tick = 0;
   let watching = false;
 
   // 네트워크 응답 뒤에 사용자가 먼저 쓴 검색어를 덮어쓰지 않는다.
   let initialY = restore();
+  if (location.hash === '#cal') { choice = calendarState(null, today); choice.open = true; }
   urlOrFilter();
   paintPicks();   // 자료를 기다리지 않는다
-  let touched = false;
-  let skeleton = $('list-wrap').classList.contains('sk');
-  async function load() {
+  async function load(again = false) {
     $('err').hidden = true;
-    // A(서버 줄 그대로)인지 B(회색 틀)인지는 첫 그림 전 인라인 스크립트가 정해 #list-wrap.sk로 남긴다 — 여기서는 읽기만(한 곳)
-    const wait = (on: boolean) => {
-      $('find-loading').hidden = !on; $('find-meta').classList.toggle('wait', on);
-      for (const id of ['list-wrap', 'soon-row', 'ai-note']) $(id).classList.toggle('sk', on && skeleton);
-      $('soon-row').classList.toggle('pre', on);
-    };
-    $('list-wrap').hidden = $('ai-note').hidden = false;
-    if (skeleton) $('soon-row').hidden = soonOnly || !canFold(st);   // B: 곧 뜰 접힌 줄 자리도 남긴다(A는 서버가 그린 그대로)
-    (window as { gkFitList?: () => void }).gkFitList?.();   // 글꼴이 자리 잡아 위가 달라졌을 수 있어 한 번 더(줄이기만 안 한다)
+    $('list-wrap').hidden = false;
+    pg.querySelector('.tp')!.classList.remove('nonum');
+    if (again) { $('list-wrap').classList.add('sk'); $('find-meta').classList.add('wait'); }
     $('list-wrap').setAttribute('aria-busy', 'true');
-    wait(true);
+    $('soon-row').classList.add('pre');
     try {
       if (st.text.trim()) void needSoon();   // 찾은 말로 돌아왔으면 곧 열릴 자료도 같이 받아 목록과 한 번에 그린다
-      const r = await fetch('/start/pool.json', { signal: AbortSignal.timeout?.(8000) });
+      const r = await fetch('/start/all.json', { signal: AbortSignal.timeout?.(8000) });
       if (!r.ok) throw new Error(String(r.status));
-      const raw = await r.json(); targets = targetsOf(raw); pool = withTargets(decodePool(raw), targets, facetsOf(raw));
-    } catch {   // 못 받음(8초): 틀을 걷고 오류 글. 건수 줄은 자리만 남기고(칸 최소 높이의 기준) 안내 줄·3일 안 마감 줄은 접는다 — 칸이 첫 화면 끝까지라 아래 분류 구역은 안 들어온다. 다시 불러오기는 회색 틀로
-      wait(false); skeleton = true; $('find-meta').classList.add('wait');
-      $('list-wrap').hidden = $('more-btn').hidden = $('soon-row').hidden = $('ai-note').hidden = true; $('err').hidden = false; return;
+      const raw = await r.json(); pool = withShelf(withTargets(decodePool(raw), targetsOf(raw), facetsOf(raw)), raw);
+    } catch {   // 못 받음(8초): 고른 주제와 조건은 그대로 두고 오류 글. 폰 첫 화면은 서버가 그린 줄이라 그대로 쓴다
+      $('list-wrap').hidden = $('more-btn').hidden = $('soon-row').hidden = true; $('err').hidden = false; $('find-meta').classList.add('wait'); pg.querySelector('.tp')!.classList.add('nonum'); return;
     }
     finally { $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();
     if (soonAsk) await Promise.race([soonAsk, new Promise((r) => setTimeout(r, SOON_WAIT))]);
     shelf.load(pool, today, true); syncSearches();
-    wait(false);   // 새 줄을 그리는 것과 같은 차례에 보인다
+    $('soon-row').classList.remove('pre');
+    markFits();
     if (touched) st.shown = FIND_PAGE;
     const y = touched ? null : initialY;
     paint();
@@ -508,7 +569,7 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
         const a = JSON.parse(sessionStorage.getItem(ANCHOR_KEY) ?? 'null') as { href: string; top: number } | null;
         sessionStorage.removeItem(ANCHOR_KEY);
         if (!a || typeof a.href !== 'string' || !Number.isFinite(a.top)) return;
-        const el = [...document.querySelectorAll<HTMLAnchorElement>('#list-wrap a.row')].find((x) => x.getAttribute('href') === a.href);
+        const el = [...document.querySelectorAll<HTMLAnchorElement>('#list-wrap a.row, #home-view a.row, .cd')].filter((x) => x.offsetParent).find((x) => x.getAttribute('href') === a.href);
         if (el) window.scrollBy(0, el.getBoundingClientRect().top - a.top);
       } catch { /* 맞추기는 덤 */ }
     };
@@ -523,26 +584,81 @@ if(sk)['list-wrap','soon-row','ai-note'].forEach(function(i){var e=document.getE
       };
       window.scrollTo(0, y); last = window.scrollY;
       requestAnimationFrame(settle);
-    } else { ready = true; if (touched) { save(); dropOldQuery(); } }
+    } else { ready = true; if (touched) { save(); syncUrl(); } }
     if (!watching) { watching = true; new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && st.shown < FIND_AUTO) { more(); save(); } }, { rootMargin: '600px' }).observe($('sentinel')); }
   }
 
-  $<HTMLInputElement>('q').addEventListener('input', (e) => { st.text = (e.target as HTMLInputElement).value; changed(); });
-  document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((c) => c.addEventListener('click', () => { st.chip = c.dataset.chip as FindChip; changed(); }));
-  $('applied').addEventListener('click', (e) => { const c = JSON.parse((e.currentTarget as HTMLElement).dataset.clear ?? '{}') as { chip?: FindChip; due?: 'all' }; if (c.chip) st.chip = c.chip; if (c.due) st.due = c.due; changed(); });
-  const setSoon = (on: boolean) => { soonOnly = on; changed(); };
-  $('soon-row').addEventListener('click', () => { setSoon(true); $('soon-chip').focus({ preventScroll: true }); $('soon-chip').scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
-  $('soon-chip').addEventListener('click', () => { setSoon(false); (pool ? $('soon-row') : document.querySelector<HTMLElement>('[data-chip=all]')!).focus({ preventScroll: true }); });
-  $('facet-clear').addEventListener('click', () => { st.topic = st.audience = ''; changed(); });
-  $('sort').addEventListener('click', () => { st.sort = st.sort === 'soon' ? 'late' : 'soon'; changed(); });
-  $('more-btn').addEventListener('click', () => { more(); save(); });
-  $('reset-find').addEventListener('click', () => {
-    if (opener) { choice = calendarState(null,today); updateDates(); }
-    soonOnly = false; Object.assign(st, { text: '', chip: 'all', sort: 'soon', due: 'all', topic: '', audience: '' }); apply(); $('q').focus();
+  /** 폰 첫 화면(서버가 그린 줄)에도 내 조건 표시 — 주최 줄은 한 줄로 잘려 높이가 안 바뀐다 */
+  function markFits() {
+    if (!cond || !pool) return;
+    const by = new Map(pool.map((l) => [`/g/${l.slug}/`, l]));
+    document.querySelectorAll<HTMLAnchorElement>('#home-view a.nr').forEach((a) => {
+      const l = by.get(a.getAttribute('href') ?? ''), o = a.querySelector('.o');
+      if (!l || !o || o.querySelector('.fit') || !isFit(l, cond!)) return;
+      const f = document.createElement('span'); f.className = 'fit'; f.textContent = ` · ${FIND_COPY.mine!}`; o.append(f);
+    });
+  }
+  const input = $<HTMLInputElement>('q');
+  input.addEventListener('input', () => { const was = bare(); st.text = input.value; if (was || !st.text) window.scrollTo(0, 0); changed(); });
+  input.form!.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
+  // 주제 — 왼쪽, 폰의 모두 보기, 없음 화면의 넷. 새 탭으로 여는 누름은 링크 그대로
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-t], a[data-home], a.brand');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (isShelfTopic(a.dataset.t)) { e.preventDefault(); openTopic(a.dataset.t!); return; }
+    if (location.pathname !== '/') return;
+    e.preventDefault(); leave(); choice.open = false; soonOnly = false; try { sessionStorage.setItem(DATE_KEY, JSON.stringify(choice)); } catch { /* 이번 화면 */ }
+    Object.assign(st, { text: '', chip: 'all', sort: 'prep', due: 'all', topic: '', audience: '', shelf: '' }); go();
   });
-  $('retry').addEventListener('click', () => void load());
+  // 폰 주제 줄 — 누르면 그 구역으로, 굴리면 켜진 표시가 따라간다
+  const jp = $('jp'), jumps = [...jp.children] as HTMLAnchorElement[], secs = jumps.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  jp.addEventListener('click', (e) => { const i = jumps.indexOf((e.target as Element).closest('a') as HTMLAnchorElement); if (i < 0) return; e.preventDefault(); secs[i]!.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });
+  const follow = () => {
+    if (!phone.matches || pg.classList.contains('list')) return;
+    let c = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 90) c = i; });
+    jumps.forEach((a, i) => { const on = i === c; if (on && !a.classList.contains('on')) jp.scrollTo({ left: a.offsetLeft - 20, behavior: calm.matches ? 'auto' : 'smooth' }); a.classList.toggle('on', on); });
+  };
+  window.addEventListener('scroll', follow, { passive: true });
+  // 단추 아래 작은 창 — 폰은 누가 내나와 마감이 필터 화면으로. 바깥 누름과 Esc로 닫힌다
+  let popOf: HTMLButtonElement | null = null;
+  const closePop = (focus = false) => { if (!popOf) return; $(`pop-${popOf.dataset.pop}`).hidden = true; popOf.setAttribute('aria-expanded', 'false'); if (focus) popOf.focus(); popOf = null; };
+  const toFilter = () => { pin(); store(window.scrollY); syncUrl(); };
+  document.querySelectorAll<HTMLButtonElement>('[data-pop]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.pop!, again = popOf === b; closePop(); if (again) return;
+    if (phone.matches && k !== 'sort') { toFilter(); location.href = '/find/filter/'; return; }
+    const pop = $(`pop-${k}`); pop.hidden = false; popOf = b; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), w = pop.offsetWidth, pad = 16;
+    pop.style.top = `${r.bottom + scrollY + 8}px`; pop.style.left = `${Math.max(pad, Math.min(r.left, document.documentElement.clientWidth - w - pad))}px`;
+    pop.querySelector<HTMLElement>('[aria-checked=true]')?.focus();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.pop [data-set]').forEach((b) => b.addEventListener('click', () => {
+    pin(); const v = b.dataset.v!;
+    if (b.dataset.set === 'audience') st.audience = v; else if (b.dataset.set === 'due') st.due = v as FindDue; else st.sort = v as FindSort;
+    closePop(true); changed();
+  }));
+  document.querySelectorAll('[data-to-filter]').forEach((a) => a.addEventListener('click', toFilter));
+  document.addEventListener('pointerdown', (e) => { const t = e.target as Element; if (popOf && !t.closest('.pop') && !t.closest('[data-pop]')) closePop(); });
+  document.addEventListener('keydown', (e) => {
+    if (!popOf) return;
+    if (e.key === 'Escape') { closePop(true); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const list = [...$(`pop-${popOf.dataset.pop}`).querySelectorAll<HTMLElement>('button, a')], i = list.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault(); list[(i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length]?.focus();
+  });
+  window.addEventListener('resize', () => closePop());
+  for (const m of [phone, mid]) m.addEventListener('change', () => { if (pool) paint(); else paintPicks(); });
+  $('applied').addEventListener('click', () => { st.chip = 'all'; changed(); });
+  $('facet-clear').addEventListener('click', () => { st.topic = ''; changed(); });
+  const setSoon = (on: boolean) => { if (on) pin(); soonOnly = on; changed(); };
+  $('soon-row').addEventListener('click', () => { setSoon(true); $('soon-chip').focus({ preventScroll: true }); });
+  $('soon-chip').addEventListener('click', () => { setSoon(false); $('soon-row').focus({ preventScroll: true }); });
+  if (cond) document.querySelectorAll<HTMLAnchorElement>('[data-q3]').forEach((a) => { a.href = '/start/picks/'; const s = a.querySelector('span')!; s.textContent = '나한테 맞는 공고 보기'; });
+  $('more-btn').addEventListener('click', () => { more(); save(); });
+  $('reset-find').addEventListener('click', () => { soonOnly = false; Object.assign(st, { chip: 'all', due: 'all', topic: '', audience: '' }); changed(); });
+  $('retry').addEventListener('click', () => void load(true));
   window.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(save); }, { passive: true });
   window.addEventListener('pagehide', save);
-  $('list-wrap').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.row'); if (a) { try { sessionStorage.setItem(ANCHOR_KEY, JSON.stringify({ href: a.getAttribute('href'), top: a.getBoundingClientRect().top })); } catch { /* 무시 */ } } });
+  pg.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.row, .cd'); if (a) { try { sessionStorage.setItem(ANCHOR_KEY, JSON.stringify({ href: a.getAttribute('href'), top: a.getBoundingClientRect().top })); } catch { /* 무시 */ } } });
   void load();
 </script>

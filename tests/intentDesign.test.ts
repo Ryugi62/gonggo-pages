@@ -14,16 +14,14 @@ describe('§55 T1 첫 사용 과제 — 홈 → 추천 → 틀 = 이동 3', () =
   const home = homeSrc();
   const find = read('src/components/FindScreen.astro');
   it('홈에서 조건 입력 없이 바로 탐색하고 추천 질문은 선택해서 연다',()=>{
-    expect(home.match(/<FindScreen home \/>/g)).toHaveLength(1);
     expect(home).not.toContain('bottomCta=');
-    expect(find).toContain('id="q"');
     expect(find).toContain('id="list-wrap"');
   });
   it('같은 행동 두 번 금지 — 홈 본문에 /start/ 행이 CTA와 겹치지 않는다 · 가격 암시(커피 한 잔) 0', () => {
     expect(home).not.toContain('<a class="row" href="/start/">');
     expect(home).not.toContain('커피 한 잔');
   });
-  it('마감 임박 목록은 찾기 목록의 기본 순서로 이어진다(U5: 칩·순서 토글이 옛 「모두 보기」 행을 대신한다)', () => { expect(find).toContain('FIND_SORT_LINE'); expect(find).toContain('id="list-wrap"'); });
+  it('마감 임박 목록은 찾기 목록의 기본 순서로 이어진다(U5: 칩·순서 토글이 옛 「모두 보기」 행을 대신한다)', () => {  expect(find).toContain('id="list-wrap"'); });
 });
 
 describe('§55 G4 색 토큰 한 곳 — core cssVariables', () => {
@@ -47,7 +45,7 @@ describe('§55 G4 색 토큰 한 곳 — core cssVariables', () => {
         if (/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![\w-])/.test(line.replace(/https?:\/\/\S+/g, '').replace(/(href|id)=["'{`][^"'}`]*/g, '').replace(/#[a-z][\w-]*/g, ''))) bad.push(`${f}:${i + 1}`);
       });
     }
-    expect(bad).toEqual([]);
+    expect(bad).toEqual([]);    
   });
 });
 
@@ -101,8 +99,6 @@ describe('§55 6회차 — 검수 5회차 r1·r2·r3', () => {
     expect(s).not.toContain('id="auto-hint"');
   });
   it('홈 입구와 빠른 길은 core 공통 문안 · 추천 카드 「잠긴」 말 0', () => {
-    expect(read('src/components/FindScreen.astro')).toContain('HOME_SHELF_COPY.exploreTitle');
-    expect(homeSrc()).toContain('HOME_SHELF_COPY.savedLink');
     expect(read('src/components/StartPicks.astro')).not.toContain("'잠긴 틀 보기'");
   });
 });

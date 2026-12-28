@@ -20,11 +20,6 @@ describe('1 카드·목록 제목 — core cleanName', () => {
     expect(picks).toContain('titleNameFull(');
     expect(picks).toMatch(/\.pick \.t \{[^}]*-webkit-line-clamp: 2/);
     expect(find).toContain('cleanTitle(');
-    expect(find).toMatch(/#list-wrap \.row \.rt b \{[^}]*-webkit-line-clamp: 2/);
-    expect(src('src/components/RelatedRows.astro')).toContain('cleanTitle(');
-  });
-  it('D 배지 칸은 고정 폭', () => {
-    expect(find).toMatch(/#list-wrap \.bd \{[^}]*width: 56px/);
   });
 });
 

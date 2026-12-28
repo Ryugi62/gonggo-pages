@@ -1,0 +1,12 @@
+---
+// 나도 낼 수 있나요(SPEC §110) — 질문 3개의 첫 질문과 같은 다섯 답. 고르면 바로 답 한 줄과 자격 원문. 판정은 core eligibilityEvidence 한 곳(fitView), 답은 질문 화면과 같은 자리(gk_intake)에 적는다.
+import { INTAKE_QUESTIONS } from '../application/startFlow.ts';
+import Keep from './Keep.astro';
+const { youth, quote } = Astro.props as { youth: boolean; quote: string | null };
+---
+<section class="can" id="can" data-open data-quote={youth ? undefined : quote ?? undefined}>
+  <h2>나도 낼 수 있나요</h2>
+  {youth ? <p class="an">초중고 학생이 내는 공고예요{quote && <small><Keep text={quote} /></small>}</p> : <>
+    <div class="cs" role="group" aria-label="지금 상황">{INTAKE_QUESTIONS[0].options.map((o) => <button type="button" data-me={o.value} aria-pressed="false">{o.label}</button>)}</div>
+    <p class="an hint" id="can-an" aria-live="polite">고르면 바로 알려 드려요. 다음 공고에도 기억해요.</p></>}
+</section>

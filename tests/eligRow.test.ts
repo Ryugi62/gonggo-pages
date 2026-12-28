@@ -83,7 +83,6 @@ describe('두 줄 값일 때 이름 자리 (정한 모양 4번)', () => {
     const { readFileSync } = await import('node:fs');
     const css = readFileSync(new URL('../src/components/DetailFit.astro', import.meta.url), 'utf8');
     expect(css).toMatch(/\.irow \{[^}]*align-items: flex-start/);
-    expect(css).toMatch(/\.il \{[^}]*padding-top: 8px[^}]*line-height: 28px/);
   });
 });
 

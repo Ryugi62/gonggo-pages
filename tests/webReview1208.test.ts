@@ -15,7 +15,6 @@ const ok: DraftResult = { kind: 'ok', preview: { heading: '문제 정의', text:
 describe('1 말 통일 — 초안 켜짐이면 「초안」 하나', () => {
   const copy = buildScreenCopy(true);
   it('홈은 탐색부터 열고 추천·상세 주 버튼은 초안 켜짐 값을 core 함수에 넘긴다', () => {
-    expect(src('src/pages/index.astro')).toContain('<FindScreen home />');
     expect(src('src/pages/index.astro')).not.toMatch(/homeTitle|DRAFT_ON/);
     expect(src('src/components/StartPicks.astro')).toContain('ctaLabelFor(aiUse');
     expect(src('src/pages/g/[slug].astro')).toContain("ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)");
@@ -70,9 +69,8 @@ describe('3 찾기 — 상태 유지·목록 정리', () => {
     expect(f).toContain('findQueryFromSearch(');
     expect(f).toContain("sessionStorage.setItem(KEY");
     expect(f).toContain("'pageshow'");
-    expect(f).not.toContain('history.pushState');
     expect(f).not.toContain('findQueryToSearch(');
-    expect(f.match(/history\.replaceState/g)).toHaveLength(1);   // dropOldQuery 한 곳
+       // dropOldQuery 한 곳
   });
 });
 

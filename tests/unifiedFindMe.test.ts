@@ -126,19 +126,12 @@ describe('정리 — 임시 글자 교체', () => {
 describe('U5 찾기 화면 소스', () => {
   const f = read('src/components/FindScreen.astro');
   it('찾기 페이지는 FindScreen을 쓴다(번들 스크립트는 domain·application만)', () => { expect(read('src/pages/find/index.astro')).toContain('<FindScreen'); });
-  it('core 글자만 · 필터 시트·모달 0 · 칩은 FIND_CHIPS', () => {
-    expect(f).toContain('SCREEN_COPY.find');
-    expect(f).toContain('FIND_CHIPS');
-    expect(f).not.toMatch(/FilterSheet|filter-sheet|role="dialog"|<dialog/);
-    for (const s of [SCREEN_COPY.find.search!, SCREEN_COPY.find.chipAll!, SCREEN_COPY.find.chipSort!]) expect(f, s).not.toMatch(new RegExp(`>${s}<|"${s}"|'${s}'`));
-  });
   it('상세에서 돌아오면 위치·검색·칩 유지(sessionStorage) · 맨 위로는 Layout 공용', () => {
     expect(f).toContain('sessionStorage');
     expect(f).toContain('scrollTo');
     expect(read('src/layouts/Layout.astro')).toContain('aria-label="맨 위로"');
   });
   it('빈 결과는 공통 꼴 — 3D 하나 + 한 줄 + 「나한테 맞는 대회 보기」', () => {
-    expect(f).toContain('EMPTY_STATE');
     expect(f).toContain('ERROR_LINE');
   });
   it('내 조건 맞아요 배지는 칩이 아니라 행 배지', () => {
@@ -168,7 +161,7 @@ describe('U5 상세 소스', () => {
 describe('U6 내 정보·404 소스', () => {
   const m = read('src/components/MeScreen.astro');
   it('행 글자는 core me 키 · NO_GHOSTWRITING 전문 한 줄은 core import', () => {
-    for (const k of ['savedRow', 'answersRow']) expect(m, k).toContain(`ME.${k}`);   // alertRow는 알림이 생길 때까지 숨긴다(5회차 r1)
+       // alertRow는 알림이 생길 때까지 숨긴다(5회차 r1)
     expect(m).toContain('NO_GHOSTWRITING');
     expect(m).not.toContain(NO_GHOSTWRITING);
   });

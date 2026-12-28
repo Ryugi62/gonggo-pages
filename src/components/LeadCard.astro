@@ -1,0 +1,14 @@
+---
+// 큰 칸 하나(SPEC §110) — 스크립트가 그리는 rowView.leadCard와 같은 칸
+import Keep from './Keep.astro';
+import type { PublicListing } from '../domain/listing.ts';
+import { today } from '../adapters/site/data.ts';
+import { orgOf, topicOf } from '../adapters/site/shelf.ts';
+import { ROOM } from '../domain/format.ts';
+import { deadlineTimeOf } from '../domain/freshness.ts';
+import { cleanTitle } from '../application/findFlow.ts';
+import { SHELF_COLOR, dayText, leftText } from '../application/shelfRows.ts';
+const { l, group = 'lead' } = Astro.props as { l: PublicListing; group?: string };
+const time = deadlineTimeOf(l.deadlineTime) ?? undefined;
+---
+<a class="cd" href={`/g/${l.slug}/`} style={`--c:${SHELF_COLOR[topicOf(l)]}`} data-row-deadline={l.deadline ?? '9999-12-31'} data-row-time={time} data-group={group}><i>{orgOf(l)}</i><b><Keep text={cleanTitle(l.name)} room={ROOM.row} /></b><span><u>{l.deadline ? `${dayText(l.deadline, today)}까지` : '상시'}</u>{l.prize ? <u class="pz">{l.prize}</u> : <u class="pz" data-deadline={l.deadline ?? undefined} data-deadline-time={time} data-left>{leftText(l.deadline, today, l.deadlineTime)}</u>}</span></a>

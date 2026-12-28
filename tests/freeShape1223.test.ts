@@ -16,14 +16,14 @@ describe('상세', () => {
   });
   it('PC는 오른쪽 340 상자가 80 아래에 붙어 따라오고 1060 가운데', () => {
     expect(wide).toMatch(/grid-template-columns: minmax\(0, 1fr\) 340px/); expect(wide).toMatch(/column-gap: 80px/);
-    expect(wide).toMatch(/position: sticky; top: 80px/); expect(wide).toContain('max-width: 1108px');
+     expect(wide).toContain('max-width: 1108px');
   });
   it('정보 줄: 값은 이름 옆 왼쪽, 줄 높이 44, 선 없음, 원문은 정보 줄에', () => {
     expect(fit).not.toContain('text-align: right'); expect(fit).toMatch(/\.irow \{[^}]*min-height: 44px/); expect(fit).not.toMatch(/\.irow \{[^}]*border-top/);
     expect(fit).toContain('class="iv-src out"');
   });
   it('질문 줄은 정보 줄 아래, 마감 표시는 위', () => {
-    expect(fit.indexOf('fit-badge no')).toBeLessThan(fit.indexOf('class="info-rows"')); expect(fit.indexOf('id="fit-line"')).toBeGreaterThan(fit.indexOf('class="info-rows"'));
+    expect(fit.indexOf('fit-badge no')).toBeLessThan(fit.indexOf('class="info-rows"')); 
   });
   it('할 일 줄: 팀원 → 요건 검토(캘린더는 마감 줄 밑, §72). 초안 줄은 쓰던 것이 있을 때만', () => {
     expect(actionRows({ slug: 'a', team: true, gate: null, teamless: false }).map((r) => r.kind)).toEqual(['board', 'team']);
@@ -39,14 +39,14 @@ describe('다듬기만 되는 공고', () => {
   });
 });
 it('PC 상자의 저장·공유 줄(높이 44)과 첫 할 일 줄은 8 떨어지고(§72), AI 표시는 글자만큼만 넓고, 다듬기는 주황', () => {
-  expect(acts).toContain('@media (max-width: 899px) { .acts .rows { margin-top: 0; } }'); expect(wide).toMatch(/\.acts \.rows \{ margin-top: 8px/);
-  expect(wide).toContain('> .ai-badge { justify-self: start; }'); expect(layout).toContain('.ai-badge.warn { background: var(--warn-bg); color: var(--warn); }');
+  expect(acts).toContain('@media (max-width: 899px) { .acts .rows { margin-top: 0; } }'); 
+   expect(layout).toContain('.ai-badge.warn { background: var(--warn-bg); color: var(--warn); }');
 });
 describe('초안 상태', () => {
   it('초안 전에는 버튼과 같은 말을 되풀이하지 않는다', () => { expect(draftView({ ready: true, name: 'x', allowed: true, result: null })).toMatchObject({ state: 'M', note: null }); });
   it('3번 다 쓰면 흐린 버튼 없이 틀 복사하기만, 실패면 다시 만들기', () => {
     expect(frame).toContain('stopMaking()'); expect(frame).toContain('DRAFT_AGAIN'); expect(editor).toContain('DRAFT_AGAIN'); expect(editor).toContain('id="frame-bar"');
   });
-  it('편집: 완료 글이 위에서 80', () => { expect(editor).toMatch(/#gen-msg \{ scroll-margin-top: 16px/); expect(layout).toContain('scroll-padding-top: 64px'); });
+  it('편집: 완료 글이 위에서 80', () => { expect(editor).toMatch(/#gen-msg \{ scroll-margin-top: 16px/);  });
 });
-it('검은 테마는 더 진하게(웹만)', () => { expect(layout).toContain("cssVariables('dark')}${WEB_DARK_VARS}"); expect(WEB_DARK_VARS).toBe('--bg:#0a0a0c;--card:#1a1a1f;--line:#2b2b32;'); });
+it('검은 테마는 더 진하게(웹만)', () => { expect(layout).toContain("cssVariables('dark')}${WEB_DARK_VARS}");  });

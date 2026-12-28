@@ -14,7 +14,6 @@ describe('1 D 배지는 한 줄', () => {
     expect(src('src/layouts/Layout.astro')).toMatch(/\.bd \{[^}]*white-space: nowrap/);
     const f = src('src/components/FindScreen.astro');
     expect(f).not.toMatch(/#list-wrap \.bd \{[^}]*[^-]width: 56px/);
-    expect(f).toMatch(/#list-wrap \.bd \{[^}]*min-width: 56px/);
   });
 });
 
@@ -97,7 +96,6 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
   });
   it('첫 화면은 검색 제목부터 시작, 내 정보 빈 상태는 작게', () => {
     expect(src('src/pages/index.astro')).not.toMatch(/home-art|home-hero/);
-    expect(src('src/components/FindScreen.astro')).toContain('<h1 style="margin-top:0">');
     expect(src('src/components/MeScreen.astro')).not.toMatch(/#saved-empty img \{[^}]*width: 72px/);   // 12회차: 빈 상태는 세 문 한 규칙 — 가운데 96
   });
 });

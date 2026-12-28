@@ -5,9 +5,9 @@ import { generatedAt } from '../adapters/site/data.ts';
 import { OG_COMMON } from '../domain/ogCard.ts';
 import LegalFooter from '../components/LegalFooter.astro';
 import { DAY_SCRIPT } from '../infrastructure/dayScript.ts';
-import { cssVariables, WEB_DARK_VARS, HEADER_ICON } from '@gonggokok/core';
+import { cssVariables, WEB_DARK_VARS, WEB_LIGHT_VARS, HEADER_ICON } from '@gonggokok/core';
 // §55 G4: 색·라운드·모션 변수는 core designTokens 한 곳(앱 문과 같은 값, 글자 대비 4.5:1 시험) — 여기서 손으로 쓰지 않는다
-const TOKENS = `:root{${cssVariables('light')}color-scheme:light dark;}@media (prefers-color-scheme:dark){:root{${cssVariables('dark')}${WEB_DARK_VARS}}}`;
+const TOKENS = `:root{${cssVariables('light')}${WEB_LIGHT_VARS}color-scheme:light dark;}@media (prefers-color-scheme:dark){:root{${cssVariables('dark')}${WEB_DARK_VARS}}}`;
 
 interface Props {
   title: string;
@@ -41,7 +41,9 @@ interface Props {
 }
 const { title, description, path, jsonLd = [], noindex = false, googleNoindex = false, bottomCta, pageCta = false, origin, analytics = true, legal = false, bare = false, headerAction, bottomLink, toTop = false, wide = false, ogImage = OG_COMMON } = Astro.props;
 // 세 문 통일 「빼거나 옮기는 것 1」 — 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(HEADER_ICON, 필터 화면 같은 bare·내 정보 자신 제외). 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐고 /check/ 주소는 그대로 열려 있다.
-const action = headerAction ?? (path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: HEADER_ICON.label });
+const ME_LABEL = '내 공고';   // 12/28 새 머리줄 — 저장한 공고와 내 상황이 같이 있는 곳
+const home = path === '/' || path === '/find/';
+const action = headerAction ?? (path === '/me/' ? undefined : { href: `/${HEADER_ICON.to}/`, label: ME_LABEL });
 const canonical = new URL(path, origin ?? Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 ---
@@ -68,7 +70,7 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#3182F6" />
   <meta name="naver-site-verification" content="b075ec90d3f456a4ecbac88671fff441169d5b8b" />
-  <link rel="stylesheet" href="/wide.css" media="(min-width:900px)" />
+  <link rel="stylesheet" href="/wide.css?v=1228b" media="(min-width:900px)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   {IS_AWS
@@ -81,10 +83,10 @@ const ogUrl = new URL(ogImage, Astro.site).href;
 <body class={`${bottomCta || pageCta ? 'has-cta' : ''}${bottomCta?.note ? ' has-note' : ''}${bottomLink ? ' has-link' : ''}`.trim()}>
   <header class="top">
     <div class="wrap top-in">
-      {path === '/'
-        ? <span class="brand"><span class="dot" aria-hidden="true"></span>{SITE_NAME}</span>
-        : <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}><span class="dot" aria-hidden="true"></span>{SITE_NAME}</a>}
-      {action && <nav aria-label="주요 메뉴"><a href={action.href}>{action.label}</a></nav>}
+      <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}>{SITE_NAME}</a>
+      {!bare && <nav class="nv" aria-label="둘러보기"><a href="/#cal" data-due-open={home ? '' : undefined} role={home ? 'button' : undefined} aria-expanded={home ? 'false' : undefined} aria-controls={home ? 'due-box' : undefined}>마감 달력</a><a href="/team/?board=1">팀원 찾기</a><a href="/soon/" aria-current={path === '/soon/' ? 'page' : undefined}>곧 열릴 공고</a></nav>}
+      {!bare && <form class="hq" action="/" role="search"><input id={home ? 'q' : undefined} name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="공고 이름이나 주최" aria-label="공고 찾기" /></form>}
+      {action && <nav class="me" aria-label="내 것"><a href={action.href} data-saved-chip>{ME_LABEL}</a></nav>}
     </div>
   </header>
   <main class={wide ? 'wrap wide' : 'wrap'}>
@@ -106,10 +108,6 @@ const ogUrl = new URL(ogImage, Astro.site).href;
     </div>
   )}
   {toTop && <button type="button" class="to-top" aria-label="맨 위로" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>}
-  {/* 16회차 r1: 뒤로 꺾쇠가 있는 하위 화면은 왼쪽 위 누를 것 = 꺾쇠 하나 — 로고는 링크가 아닌 글자로(홈으로 튀는 오터치 0) */}
-  <script is:inline>
-    (function(){var a=document.querySelector('a.brand');if(a&&document.querySelector('.bl')){var s=document.createElement('span');s.className='brand';s.innerHTML=a.innerHTML;a.replaceWith(s)}})();
-  </script>
   {/* 위로 올리는 스크롤에 나타난다. 입력 이벤트 유무로 거르지 않는다(스크립트 스크롤에도 — 12/08 4회차 r1) — 열린 직후 1초의 복원 스크롤만 뺀다(11/22 검수) */}
   {legal && toTop && <script is:inline set:html={TO_TOP_SCRIPT}></script>}   {/* 나머지 화면은 /door.js가 싣는다 — 상세 40KB 안에 공고 내용을 더 싣게(§66) */}
   <script is:inline>
@@ -134,15 +132,23 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   body:has(.cta-link) .to-top { bottom: calc(148px + env(safe-area-inset-bottom)); }
   a { color: var(--brand-text); }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-  @media (min-width: 800px) { .wrap.wide { max-width: none; } }
-  .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: var(--bg); }
-  .top-in { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-  body:has(.bl) .brand { display: none; }   /* 18회차 r1: 하위 화면 머리줄은 꺾쇠(.bl, 왼쪽 44)만 — 로고·서비스 이름은 첫 화면에서만(토스 본 화면 꼴) */
-  body:has(.bl) .top nav { margin-left: auto; }
+  :root { --pad: 20px; --top: 56px; } @media (min-width: 761px) { :root { --pad: 24px; --top: 64px; } } @media (min-width: 1101px) { :root { --pad: 40px; } }
+  .top .wrap, .foot .wrap, .wrap.wide { max-width: 1360px; padding-inline: var(--pad); }
+  .top-in { display: flex; align-items: center; gap: 24px; height: var(--top); }   /* 머리줄(12/28 새 틀) — 따라오지 않는다. 뒤로 꺾쇠가 있는 쪽도 로고가 보이고 눌린다 */
+  body:has(.bl) .top-in { padding-left: calc(var(--pad) + 30px); }
+  .brand { flex: none; display: flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--sub); text-decoration: none; white-space: nowrap; }
+  .nv { display: flex; gap: 22px; margin-left: 12px; }
+  .nv a[aria-current], .nv a[aria-expanded=true] { color: var(--text); }
+  .me { margin-left: auto; }
+  .hq { margin-left: auto; }
+  .hq + .me { margin-left: 0; }
+  .hq input { width: 320px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; -webkit-appearance: none; appearance: none; }
+  .hq input::placeholder { color: var(--muted); }
+  .hq input:focus { outline: 2px solid var(--brand-text); outline-offset: 0; }
+  @media (max-width: 1100px) { .hq input { width: 240px; } }
+  @media (max-width: 760px) { .top-in { gap: 14px; } .nv { display: none; } .hq { flex: 1; min-width: 0; margin: 0; } .hq input { width: 100%; font-size: 16px; } }
   body:has(.bl) main.wrap { padding-top: 16px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--brand); display: inline-block; }
-  .top nav a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 0; display: inline-block; }
   main.wrap { padding-top: 24px; padding-bottom: 32px; } /* §34 AC-133 — .wrap(클래스)이 main(태그) 여백을 0으로 덮던 것 */
   .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
   .more-q { border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0; cursor: pointer; }
@@ -204,19 +210,19 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   dl.facts dd { margin: 0; font-size: 16px; }
   details { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
   summary { cursor: pointer; color: var(--sub); font-size: 15px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
-  .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 16px; font-size: 16px; font-weight: 700; border: 0; cursor: pointer; text-decoration: none; font-family: inherit; }
+  .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 12px; font-size: 16px; font-weight: 700; border: 0; cursor: pointer; text-decoration: none; font-family: inherit; }
   .btn.primary { background: var(--btn); color: var(--on-brand); }
   .btn.secondary { background: var(--brand-weak); color: var(--brand-text); }
   .btn.block { width: 100%; }
   .cta-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }   /* 하단 고정 바 한 꼴(20회차 r1) — 윗선 + 흰 띠, 어느 화면이든 이 한 곳 */
-  .cta { display: flex; justify-content: center; align-items: center; height: 56px; max-width: 680px; margin: 0 auto; border-radius: 16px; background: var(--btn); color: var(--on-brand); font-size: 17px; font-weight: 700; text-decoration: none; }
+  .cta { display: flex; justify-content: center; align-items: center; height: 52px; max-width: 680px; margin: 0 auto; border-radius: 12px; background: var(--btn); color: var(--on-brand); font-size: 17px; font-weight: 700; text-decoration: none; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .tile { display: block; padding: 16px 20px; border-radius: 16px; background: var(--card); text-decoration: none; color: var(--text); }
   .tile b { display: block; font-size: 17px; }
   .tile span { font-size: 13px; color: var(--muted); }
   .foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 32px; color: var(--muted); font-size: 13px; }
   body:has(.cta-bar:not([hidden])) .foot { border-top: 0; }   /* 하단 고정 바 윗선과 푸터 윗선이 16px 간격으로 겹쳐 보이던 것 — 선은 바 윗선 하나(20회차 r1) */
-  .foot p { margin: 0 0 8px; }
+  .foot p { max-width: 720px; margin: 0 0 8px; }
   .foot strong { color: var(--sub); }
   .foot a { color: var(--muted); text-decoration: none; }   /* 보조 글자 링크는 토스 텍스트 버튼 — 밑줄 0, 호버는 색으로 */
   .foot a.fix { display: inline-flex; align-items: center; min-height: 44px; } /* 터치 44(§37 AC-163) */
@@ -330,10 +336,10 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   .flt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: 36px; height: 44px; border-radius: 12px; color: var(--text); } /* §48 AC-223 아이콘은 본문 왼쪽 선에 */
   /* §47 AC-213 — 구독 주소 한 줄 + 주소 복사 */
   .cal-addr .btn { flex: none; width: auto; min-height: 48px; padding: 0 16px; }
-  main.wrap { min-height: calc(100vh - 57px); min-height: calc(100dvh - 57px); box-sizing: border-box; } /* §48 AC-225 꼬리말은 늘 첫 화면 아래에서 시작 */
+  main.wrap { min-height: calc(100vh - var(--top)); min-height: calc(100dvh - var(--top)); box-sizing: border-box; } /* §48 AC-225 꼬리말은 늘 첫 화면 아래에서 시작 */
   body:has(#picks) main.wrap { min-height: 0; }   /* 18회차 r1: 맞는 대회는 목록 바로 밑에 고지(내용이 짧을 때 최소 높이가 만든 430px 빈칸 제거) */
-  @media (hover: hover) { .top nav a:hover, .foot a:hover { color: var(--text); } .brand:hover { color: var(--brand-text); } } /* §48 AC-226 */
-  html { scroll-padding-top: 64px; } /* §47 AC-216 상단바 높이 — 돌아온 행이 상단바 밑에 가리지 않게 */
+  @media (hover: hover) { .top nav a:hover, .foot a:hover { color: var(--text); }  } /* §48 AC-226 */
+  html { scroll-padding-top: 16px; }
   @media (min-width: 960px) { h1 { font-size: 28px; } }
   /* 빈·오류 공통 꼴(명세 §11) — 3D 하나 + 한 줄 + 버튼 하나. 찾기·내 정보·404·맞는 대회가 같은 모양 */
   .state { text-align: center; padding: 48px 0 24px; }

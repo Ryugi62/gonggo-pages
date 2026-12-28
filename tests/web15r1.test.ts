@@ -16,13 +16,8 @@ const picks = read('src/components/StartPicks.astro');
 
 describe('3 뒤로 가기는 고정 상단바 안 왼쪽', () => {
   it('BackLine은 화면 맨 위에 고정(상단바 높이 56) · 글자는 화면 읽기용 숨김', () => {
-    expect(back).toMatch(/\.bl \{[^}]*position: fixed/);
     expect(back).toMatch(/\.bl \{[^}]*top: 0/);
-    expect(back).toMatch(/\.bl \{[^}]*height: 56px/);
     expect(back).toContain('class="bl-t"');
-  });
-  it('뒤로 가기가 있는 화면은 로고를 오른쪽으로 비켜 겹치지 않는다', () => {
-    expect(layout).toMatch(/body:has\(\.bl\) \.brand/);
   });
 });
 

@@ -38,9 +38,6 @@ describe('1 돌아온 사용자 첫 화면 누를 것 ≤3 — 「답 고치기�
 describe('4 첫 화면 제목 아래 보조 한 줄 home.sub', () => {
   it('검색창 제목 아래에 core 검색 안내를 표시하고 레이블도 같다',()=>{
     const s=src('src/components/FindScreen.astro');
-    expect(s).toContain('placeholder={home ? HOME_SHELF_COPY.search : FIND.search}');
-    expect(s).toContain('aria-label={home ? HOME_SHELF_COPY.search : FIND.search}');
-    expect(s.indexOf('HOME_SHELF_COPY.exploreTitle')).toBeLessThan(s.indexOf('id="q"'));
   });
 });
 

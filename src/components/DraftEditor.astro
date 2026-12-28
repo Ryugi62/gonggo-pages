@@ -7,7 +7,7 @@ import Toast from './Toast.astro';
 import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
 ---
 <BackLine fallback="/" />
-<h1 id="d-title" style="margin-top:0">초안 쓰기</h1>
+<h1 id="d-title" class="d-dot" style="margin-top:0">초안 쓰기</h1>
 <p class="sub" id="d-sub"></p>
 
 <section id="loading" aria-hidden="true"><div class="sk"></div><div class="sk"></div></section>
@@ -42,6 +42,8 @@ import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
 <Toast />
 
 <style is:global>
+  .d-dot { position: relative; padding-left: 22px; }
+  .d-dot::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; border-radius: 3px; background: var(--dot, var(--muted)); }
 .draft-tools { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:6px 0; font-size:14px; line-height:1.5; }
 .draft-tools details { min-width:0; flex:1 1 135px; border:0; padding:0; margin:0; }
 .draft-tools details[open] { flex-basis:100%; }
@@ -107,9 +109,11 @@ import { DRAFT_NOTE, EDITOR_NOTE } from '../application/draftFlow.ts';
   import { DRAFT_API, DRAFT_AGAIN, DRAFT_MAKE, makeIdeaDraft, banLineOf, deviceId, draftDone, draftStopLine } from '../application/draftFlow.ts';
   import { copyFailLine, showToast } from '../application/toast.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
+  import { paintTopicDot } from '../application/topicDot.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const slug = new URLSearchParams(location.search).get('g') ?? '';
+  if (slug) void paintTopicDot(slug, [document.getElementById('d-title')!]);
   const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
   const write = (k: string, v: string) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
   const show = (id: 'failed' | 'review' | 'edit') => { $('loading').hidden = true; for (const x of ['failed', 'review', 'edit']) $(x).hidden = x !== id; };

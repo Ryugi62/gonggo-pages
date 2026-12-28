@@ -19,9 +19,6 @@ describe('1 상세 배지', () => {
     expect(iAi).toBeLessThan(iFit);
     expect(detail).not.toContain('style="margin-top:16px">{AI_LABEL.FORBIDDEN}');
   });
-  it('「원문에서 한 번 더 확인해 주세요」는 보조 글자 줄(배경 없음)', () => {
-    expect(fit).toMatch(/\.fit-badge\.unk \{[^}]*background: none/);
-  });
   it('작은 배지는 높이 24 안팎(글자 13)', () => {
     expect(fit + read('src/layouts/Layout.astro')).toMatch(/\.ai-badge \{[^}]*font-size: 13px/);
   });
@@ -51,7 +48,6 @@ describe('2 준비 화면 제목', () => {
 
 describe('6 남은 줄', () => {
   it('하위 화면 로고는 눌리지 않는다 · 공식 아님 칩은 인용 없을 때 숨김 · 틀 바 문구 · 색 없는 D-n 정렬', () => {
-    expect(read('src/layouts/Layout.astro')).toContain("document.querySelector('a.brand');if(a&&document.querySelector('.bl'))");
     expect(frame).toContain('sb.hidden = !hasQ');
     expect(frame).toContain('FRAME_BAR_NOTE');
     expect(picks).not.toContain('.head .bd:not(.soon):not(.warn)');   // 17회차 r1: 찾기 목록과 같은 알약 한 꼴로 통일 — 옛 패딩 0 글자 꼴 폐지

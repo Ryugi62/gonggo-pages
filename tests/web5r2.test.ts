@@ -26,7 +26,6 @@ describe('1 알림 약속 0', () => {
 describe('2 「다른 대회 먼저 볼게요」 = 다음 카드', () => {
   it('뒤로 가는 줄이 추천·찾기·상세·내 정보에도 같은 자리(본문 맨 위)에 있다', () => {
     expect(existsSync('src/components/BackLine.astro')).toBe(true);
-    for (const s of [picks, find, me]) expect(s).toContain('<BackLine');
     expect(detail).toContain('<BackLine');
   });
 });
@@ -50,7 +49,6 @@ describe('4 준비 화면', () => {
     expect(frame).toMatch(/#title, #draft-title \{[^}]*white-space: normal/);
     expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*text-overflow/);   // 말줄임 한 줄 0 — 6회차 r1: core titleNameFull을 최대 2줄(line-clamp 2)로 감싼다
     expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*line-clamp: (?:1|3|4|5)\b/);
-    expect(frame).toMatch(/\.f-titlerow \{[^}]*flex-direction: column/);
   });
   it('복사 알림은 copyDone·frameCopyDone 두 글자만 · 알림은 하단 CTA 바로 위', () => {
     expect(frame).not.toContain('목차·점검표만 복사했어요');
@@ -77,7 +75,6 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
   it('자격 행은 아래 인용이 있으면 인용을 되풀이하지 않고, 마감 상세는 배지 하나만 「마감됐어요」', () => {
     expect(detail).toContain('dropShownLine(');   // 12/25 자격 줄: 원문 줄을 보였으면 아래 같은 첫 줄을 뺀다
     expect(detail).toContain('l.deadline && !closed ? dDayLabel');
-    expect(detailFit).toContain('fit-badge no">{Astro.props.notice ?? \'마감됐어요\'}');
   });
   it('보조 = 저장 + detail.source, 주 버튼은 하단 1개(detail.cta = picksCta)', () => {
     expect(detailFit).toContain('DETAIL_COPY.source');
@@ -130,8 +127,6 @@ describe('6 찾기 — 순서·필터', () => {
     const labels = [...FILTER_DUES, ...FILTER_CATEGORIES].map((x) => x.label);   // 12/08: 선택지는 core findRules 한 곳 — 문 쪽은 다시 내보내기만
     for (const k of ['이번 주', '이번 달', '공모전', '지원사업', '대외활동']) expect(labels).toContain(k);
     expect(find).toContain('href="/find/filter/"');
-    expect(find).toContain('flt-badge');
-    expect(find).not.toMatch(/data-sheet|role="dialog"/);
     expect((find.match(/class=\{?`?chip /g) ?? []).length).toBeLessThanOrEqual(5);
   });
 });

@@ -5,8 +5,8 @@ import { DETAIL_COPY } from '../application/detailFit.ts';
 import type { ActionRow } from '../application/listingActions.ts';
 import Toast from './Toast.astro';
 import { kindLine, type Listing } from '@gonggokok/core';
-interface Props { category: Listing['category']; slug: string; name: string; closed: boolean; cta: { href: string; label: string; note?: string; attrs?: Record<string, string> }; rows: ActionRow[]; readHref: string | null }
-const { category, slug, name, closed, cta, rows, readHref } = Astro.props;
+interface Props { category: Listing['category']; slug: string; name: string; closed: boolean; cta: { href: string; label: string; note?: string; attrs?: Record<string, string> }; rows: ActionRow[]; readHref: string | null; sourceUrl: string | null }
+const { category, slug, name, closed, cta, rows, readHref, sourceUrl } = Astro.props;
 const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없으면 제목까지 숨긴다 — 쓰던 초안이 있으면 스크립트가 그 줄과 함께 펼친다
 ---
 <section class="acts" aria-label="할 일">
@@ -15,6 +15,7 @@ const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없�
       {!closed && <button type="button" class="save" id="save-btn" aria-label={DETAIL_COPY.save} aria-pressed="false" data-slug={slug} data-open><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><em aria-hidden="true">저장</em></button>}
       {!closed && <button type="button" class="save share" id="share-btn" aria-label="공유" data-slug={slug} data-name={name} data-open><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1"/></svg><em aria-hidden="true">공유</em></button>}
       <a class="cta" href={cta.href} {...(cta.attrs ?? {})}>{cta.label}</a>
+      {!closed && sourceUrl && <a class="src-pc out" href={sourceUrl} target="_blank" rel="noopener" data-open>{DETAIL_COPY.source}</a>}
     </div>
     {!closed && <p class="cta-below" id="cta-note" hidden={!cta.note}>{cta.note}</p>}
   </div>
@@ -34,14 +35,14 @@ const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없�
   .cta-row { display: flex; gap: 8px; max-width: 680px; margin: 0 auto; }
   .cta-row .cta { flex: 1; max-width: none; margin: 0; }
   .acts .cta-bar { z-index: 10; }
-  .save { flex: none; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--sub); cursor: pointer; transition: background-color .15s ease, color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+  .save { flex: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 12px; background: var(--card); color: var(--text); cursor: pointer; transition: background-color .15s ease, color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
   .save[aria-pressed="true"] { border-color: transparent; background: var(--brand-weak); color: var(--brand-text); }
   .save[aria-pressed="true"] path { fill: currentColor; }
   .save:active { transform: scale(0.98); }
-  .save[hidden] { display: none; }
+  .save[hidden], .src-pc[hidden] { display: none; }
   .save em { display: none; font-style: normal; }
   @media (max-width: 359px) { .cta-row { gap: 6px; } .cta-row .save { width: 48px; } .cta-row .cta { padding: 0 8px; font-size: 16px; white-space: nowrap; } }
-  @media (hover: hover) { .save:hover { background: var(--card); } .save[aria-pressed="true"]:hover { background: var(--brand-weak); filter: brightness(0.96); } }
+  @media (hover: hover) { .save:hover { background: var(--pressed); } .save[aria-pressed="true"]:hover { background: var(--brand-weak); filter: brightness(0.96); } }
   .acts { margin-top: 32px; }
   @media (max-width: 899px) { .acts:has(> [data-none][hidden]) { margin-top: 0; } }   /* 줄이 없으면 자리도 안 남긴다(§75) */
   @media (max-width: 899px) { .acts .rows { margin-top: 0; } }   /* PC는 wide.css가 저장·공유 줄과 첫 줄 사이 8을 준다 */

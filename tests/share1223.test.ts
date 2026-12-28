@@ -63,9 +63,9 @@ describe('AC-72-3 앞줄 접기', () => {
   });
   it('나머지가 5건보다 적으면(묶음 쪽) 접지 않는다', () => { expect(foldRows(rows.slice(0, 5), T, 5).soon).toEqual([]); expect(foldRows(rows.slice(0, 5), T, 5).rest).toHaveLength(5); });
   it('첫 모습과 분류 알약에서만', () => {
-    const q = { text: '', chip: 'all', sort: 'soon', due: 'all' } as any;
+    const q = { text: '', chip: 'all', sort: 'prep', due: 'all' } as any;
     expect(canFold(q)).toBe(true); expect(canFold({ ...q, chip: 'contest' })).toBe(true);
-    for (const o of [{ text: '영상' }, { sort: 'late' }, { due: 'week' }, { topic: '영상' }, { audience: '대학생' }]) expect(canFold({ ...q, ...o })).toBe(false);
+    for (const o of [{ text: '영상' }, { sort: 'late' }, { sort: 'soon' }, { due: 'week' }, { topic: '영상' }, { audience: '대학생' }]) expect(canFold({ ...q, ...o })).toBe(false);
   });
 });
 describe('AC-72-4 분야 묶음', () => {

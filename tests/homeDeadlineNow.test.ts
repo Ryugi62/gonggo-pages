@@ -43,7 +43,6 @@ describe('홈 첫 화면 확정안(디자이너 12/21)', () => {
     expect(m).toMatch(/\.home-side > \.compare-open:not\(\[hidden\]\) \{ flex: none; width: auto/);   // 2건 이상 저장하면 뜨는 「비교」도 같은 칩 — 폭 100%면 칩 줄이 250px로 늘었다
   });
   it('저장한 공고 칩에 저장 목록과 같은 수를 붙인다', () => {
-    expect(home).toContain('data-saved-chip');
     expect(readFileSync('src/components/FindScreen.astro', 'utf8')).toContain('data-saved-chip');
   });
   it('PC 어두운 화면에서 고른 줄 바탕은 테마 색을 따른다', () => {

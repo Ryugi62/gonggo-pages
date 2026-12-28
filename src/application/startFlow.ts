@@ -47,10 +47,10 @@ export function toCoreListing(l: PublicListing, p?: PrepSource, lending?: boolea
 
 /** pool.json에 실리는 공고와 그 순서 — 같은 출처 주소끼리 모아 둔다(전송 gzip이 비슷한 글을 한 창에서 접는다, §55).
  *  찾기의 서버 첫 30줄도 이 순서로 findRows에 넣는다 — 같은 날 마감끼리는 넣은 순서를 따르므로, 다르면 자료가 온 뒤 줄이 섞인다(12/27 받는 동안 모습) */
-export function poolOrder<T extends PublicListing>(listings: readonly T[], today: string): T[] {
+export const poolOrder = <T extends PublicListing>(listings: readonly T[], today: string): T[] => urlOrder(listings.filter((l) => isOpen(l, today) && !isAudition(l)));
+export function urlOrder<T extends { url: string }>(listings: readonly T[]): T[] {
   const key = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
-  return listings.filter((l) => isOpen(l, today) && !isAudition(l))
-    .sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
+  return [...listings].sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
 }
 
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */

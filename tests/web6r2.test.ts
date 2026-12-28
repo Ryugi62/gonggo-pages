@@ -70,10 +70,6 @@ describe('5·8 핵심 그래픽 — 상태마다 하나, 맨 위', () => {
     expect(heroOf('C')).toBe(SCREEN_GRAPHIC.frame);
     expect(heroOf(null)).toBe(SCREEN_GRAPHIC.frame);
   });
-  it('준비 화면은 상태에 맞게 그림 주소를 바꾸고 상세는 🏆을 맨 위에 둔다', () => {
-    expect(src('src/components/StartFrame.astro')).toContain('heroOf(');
-    expect(src('src/pages/g/[slug].astro')).toContain('detailGraphicOf(l.category)');   // 19회차 r1: 분류별 그래픽 표 한 곳
-  });
 });
 
 describe('4 준비 화면 「더 보기」 — 빈 절 0', () => {

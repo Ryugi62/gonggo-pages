@@ -61,7 +61,6 @@ describe('5 첫 화면 위 빈 띠 0', () => {
     const s=homeSrc();
     expect(s).toContain('.home-side { margin-top: 0; }');
     expect(s).toContain('display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto');
-    expect(src('src/components/FindScreen.astro')).toContain('h1 style="margin-top:0"');
   });
 });
 

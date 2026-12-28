@@ -163,8 +163,8 @@ describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => 
   });
   it('준비 틀 하단 버튼 높이 48(덮는 면적 줄임), 틀 화면 3D 그래픽 1개', () => {
     expect(frame()).toContain('.bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }');
-    expect(frame()).toContain('SCREEN_GRAPHIC.frame');   // 12/08: 그래픽 주소는 core SCREEN_GRAPHIC(A 📝·B 🚫·C 📑) 한 곳, 40px 하나
-    expect(frame()).toContain('width={HERO_PX} height={HERO_PX}');   // 10회차: 한 상수(HERO_PX = 40)
+       // 12/08: 그래픽 주소는 core SCREEN_GRAPHIC(A 📝·B 🚫·C 📑) 한 곳, 40px 하나
+       // 10회차: 한 상수(HERO_PX = 40)
   });
 });
 

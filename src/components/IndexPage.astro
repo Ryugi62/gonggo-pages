@@ -2,7 +2,7 @@
 import { ROOM } from '../domain/format.ts';
 import Keep from './Keep.astro';
 import Layout from '../layouts/Layout.astro';
-import Chevron from './Chevron.astro';
+import TopicNav from './TopicNav.astro';
 import ListingList from './ListingList.astro';
 import CalendarSubscribe from './CalendarSubscribe.astro';
 import BundleChips from './BundleChips.astro';
@@ -37,7 +37,8 @@ const jsonLd = [
     itemListElement: items.slice(0, 50).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${l.slug}/`, name: l.name })) },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 0}>
+<Layout title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 0} wide>
+  <div class="pg"><TopicNav /><div class="fm">
   {/* §47 AC-211 위치 줄 = 홈 › 이 목록(글자) · AC-221 목록 화면은 하단 /check/ CTA 없음(상단 링크가 맡는다) */}
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <span aria-current="page">{crumb ?? heading}</span></nav>
   <h1><Keep text={heading} room={ROOM.title} /></h1>
@@ -53,8 +54,9 @@ const jsonLd = [
   <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 조건에 맞는 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
   <p class="sub" style="margin-top:24px" data-empty="list" hidden={items.length > 0}>지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 전체 보기</a></p>
   {catChipList.length > 1 && <ul class="chips" style="margin-top:12px" aria-label="분야로 좁히기">{catChipList.map((c) => <li><a class="chip gray" href={`/c/${c.slug}/`} data-chip data-slug={c.slug} data-tag={c.name} aria-pressed="false">{c.name}</a></li>)}</ul>}
-  <section class="list-body"><ListingList items={items} hideCategory={items.length > 0 && items.every((l) => l.category === items[0].category)} /></section>
+  <section class="list-body"><div class="lst"><ListingList items={items} cards /></div></section>
   {!filterHref && !catChips && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}   {/* 이번 주 등 대상 칩 없는 목록은 기존대로 끝 상자 */}
   {(chipTags.length > 0 || abroadChip || catChipList.length > 1) && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
   <slot />
+  </div></div>
 </Layout>

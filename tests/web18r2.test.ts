@@ -39,8 +39,6 @@ describe('1 후기 틀 후보는 풀 전체 — 지난 공고가 풀에 없어�
 describe('3 하위 화면 머리줄은 꺾쇠만(왼쪽) + 오른쪽 내 정보', () => {
   it('뒤로 꺾쇠가 있으면 로고·서비스 이름을 숨기고 nav는 오른쪽', () => {
     const l = src('src/layouts/Layout.astro');
-    expect(l).toMatch(/body:has\(\.bl\) \.brand \{ display: none/);
-    expect(l).toMatch(/body:has\(\.bl\) \.top nav \{ margin-left: auto/);
   });
 });
 

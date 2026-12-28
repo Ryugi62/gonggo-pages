@@ -1,0 +1,19 @@
+---
+// 줄 하나의 링크 칸(SPEC §110) — RelatedRows와 분야 묶음이 같이 쓴다. rowView.rowLink와 같은 칸
+import '../styles/shelf.css';
+import When from './When.astro';
+import Keep from './Keep.astro';
+import type { PublicListing } from '../domain/listing.ts';
+import { dueText } from '../domain/tracks.ts';
+import { keepDate, ROOM } from '../domain/format.ts';
+import { deadlineTimeOf } from '../domain/freshness.ts';
+import { displayTitle } from '../domain/displayText.ts';
+import { today, nowHM } from '../adapters/site/data.ts';
+import { orgOf, polishSet, whoText } from '../adapters/site/shelf.ts';
+import { cleanTitle } from '../application/findFlow.ts';
+import { aiMark, leftTone } from '../application/rowView.ts';
+import { dayText, leftText } from '../application/shelfRows.ts';
+const { l, posted } = Astro.props as { l: PublicListing; posted?: string };
+const ai = aiMark(l.aiUse, polishSet.has(l.slug)), time = deadlineTimeOf(l.deadlineTime) ?? undefined;
+---
+<a class="row nr" href={`/g/${l.slug}/`}><span class="rt"><b><Keep text={displayTitle(cleanTitle(l.name))} room={ROOM.row} /></b><span class="o">{orgOf(l)}{ai && <span data-find-ai={ai.tone}>{ai.text}</span>}</span>{l.tracks && <span class="tk"><When text={keepDate(dueText(l, today, nowHM)).replace(/ 마감$/, '')} /> 마감</span>}{posted && <span class="tk">{posted}</span>}</span><span class="q">{l.prize && <strong>{l.prize}</strong>}{whoText(l)}</span><span class="d"><span data-md>{dayText(l.deadline, today)}</span><em class={`lf ${leftTone(l.deadline, today)}`.trim()} data-deadline={l.deadline ?? undefined} data-deadline-time={time} data-left>{leftText(l.deadline, today, l.deadlineTime)}</em></span></a>

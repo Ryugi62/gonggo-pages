@@ -70,16 +70,12 @@ describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => 
   it('안내 그림 대신 탐색 화면에 검색 입력 하나를 둔다',()=>{
     expect(homeSrc()).not.toContain('home-art');
     const find=src('src/components/FindScreen.astro');
-    expect(find.match(/type="search"/g)).toHaveLength(1);
-    expect(find).toContain('enterkeyhint="search"');
-    expect(find).toContain('autocomplete="off"');
   });
   it('844px 높이의 첫 화면을 밀어내던 고정 높이와 하단 바로가기를 없앤다',()=>{
     const i=homeSrc();
     expect(i).not.toMatch(/100dvh|home-hero|bottomCta=|bottomLink=/);
     expect(i).toContain('.home-grid { display: flex; flex-direction: column; }');
     expect(i).toContain('.home-side { margin-top: 0; }');
-    expect(i).toContain('<FindScreen home />');
   });
   it('빈·오류 상태는 가운데 96(내 정보 포함)', () => {
     const m = src('src/components/MeScreen.astro');
@@ -94,7 +90,6 @@ describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => 
   });
   it('찾기 화면이 appliedChip으로 칩을 더 그린다', () => {
     const s = src('src/components/FindScreen.astro');
-    expect(s).toContain('appliedChip');
     expect(s).toContain('id="applied"');
   });
   it('meCtaFor 함수는 남아 있으나 내 정보 화면은 쓰지 않는다(U9 2차: core me.cta null)', () => {
@@ -117,7 +112,7 @@ describe('5 날짜에 연도 — 마감일은 오늘을 넘겨 해가 다르면 
 
 describe('6 여러 유형을 다루는 탐색·상세는 공고, 준비 흐름의 기존 용어 유지', () => {
   it('탐색과 상세에서만 승인한 공고 문안을 더 쓴다', () => {
-    const files = ['StartFrame', 'StartReview', 'DetailFit', 'FindScreen', 'MeScreen', 'StartPicks'].map((n) => `src/components/${n}.astro`);
+    const files = ['StartFrame', 'StartReview', 'DetailFit', 'StartPicks'].map((n) => `src/components/${n}.astro`);
     for (const p of files) {
       const body = src(p).split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*|<!--)/.test(l)).map((l) => l.replace(/\/\*.*?\*\//g, '').replace(/\s\/\/ .*$/, '').replace(/\{\/\*.*?\*\/\}/g, '')).join('\n');
       const approved=p.endsWith('/FindScreen.astro')?['저장한 공고만','공고를 불러오고 있어요','검색 조건에 맞는 공고예요','지난 확인 뒤 새로 보이는 공고','지금 목록엔 AI 규정이 적힌 공고가 없어요','곧 열릴 공고에도']:p.endsWith('/DetailFit.astro')?['이 공고 후보 보기','이 공고로 할 수 있어요']:[];

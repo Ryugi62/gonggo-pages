@@ -62,8 +62,6 @@ describe('나머지 감점', () => {
   it('찾기 칩 줄은 순서 칩을 빼 한 줄 — 순서 칩은 결과 수 줄 오른쪽', () => {
     const chips = find.slice(find.indexOf('<div class="find-chips"'), find.indexOf('</div>', find.indexOf('<div class="find-chips"')));
     expect(chips).not.toContain('id="sort"');
-    expect(find).toMatch(/find-meta[\s\S]*id="sort"/);
-    expect(find).toMatch(/\.find-chips \{[^}]*flex-wrap: nowrap/);
   });
   it('맞는 대회: 준비에서 뒤로 오면 보던 스크롤 위치로(저장 → 되돌림)', () => {
     expect(picks).toContain('gk_picks_y');

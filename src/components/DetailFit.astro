@@ -2,72 +2,49 @@
 // 상세 첫머리 — (마감 표시) → 정보 줄(마감·자격·상금·원문) → 판정 한 줄. 저장과 주 버튼은 DetailActs가 맡는다.
 // 서버는 조건 없이 처음 글자(detail.check)를 그리고, 스크립트가 이 기기에 고른 조건이 있으면 core 판정으로 바꾼다. 판정 글자는 core, 행 이름·값은 detailFit.ts 한 곳.
 import { DETAIL_COPY, DETAIL_ROW_LABELS } from '../application/detailFit.ts';
-import { badgeClassOfDday } from '../domain/freshness.ts';
-import { keepDate, ROOM } from '../domain/format.ts';
+import { ROOM } from '../domain/format.ts';
 import Keep from './Keep.astro';
 import { kindLine, type Listing } from '@gonggokok/core';
-interface Props { category: Listing['category']; notice?: string | null; line: string; rows: { label: string; value: string; quote?: true }[]; sourceUrl: string; slug: string; data: string; closed?: boolean; deadline?: string | null; deadlineTime?: string | null; tracks?: string; cal?: string; rest?: { i: number; text: string }[]; tagLinks?: { name: string; href: string }[]; whoHref?: string }
-const { notice = null, line, rows, sourceUrl, slug, data, closed = false, deadline = null, deadlineTime = null, tracks, cal, rest = [], tagLinks = [], whoHref } = Astro.props;
-const dateAt = (s: string) => s.search(/\d+월[ \u00a0]\d+일/);
-const whenName = (s: string) => s.slice(0, dateAt(s));   // 「1단계 신청 2027년 」
-const whenDate = (s: string) => keepDate(s.slice(dateAt(s)).replace(/ \d\d:\d\d$/, ''));   // 「2월 22일(월)」 — 날이 지나면 dayScript가 같은 자리에서 가른다
+interface Props { category: Listing['category']; notice?: string | null; rows: { label: string; value: string; quote?: true }[]; sourceUrl: string; data: string; closed?: boolean; cal?: string; tagLinks?: { name: string; href: string }[]; whoHref?: string }
+const { notice = null, rows, sourceUrl, data, closed = false, cal, tagLinks = [], whoHref } = Astro.props;
 const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: 자격 값이 태그 목록 그대로면 값 안에서 링크로(아래 칩 없음 → 「누구나」 한 번)
 ---
-<section class="fit" aria-label="내 조건 확인" id="fit">
-  {closed && <p class="fit-badge no">{Astro.props.notice ?? '마감됐어요'}</p>}
-  <ul class="info-rows" aria-label={kindLine(Astro.props.category, '대회 정보')}>
+<section class="fit" aria-label={kindLine(Astro.props.category, '대회 정보')} id="fit">
+  <ul class="info-rows">
     {rows.map((r) => {
-      const dd = r.label === DETAIL_ROW_LABELS.deadline ? /^(.*) · (D-(?:day|\d+))$/.exec(r.value) : null;   // 마감 행의 D-n은 목록과 같은 색 규칙(badgeClassOfDday 한 곳)
-      const links = r.label === DETAIL_ROW_LABELS.eligibility && tagLinks.length > 0 && r.value === tagJoined;
-      const jump = r.label === DETAIL_ROW_LABELS.eligibility && whoHref && !r.quote ? whoHref : null;   // 원문 줄이 값이면 바로가기 없이 마감 값과 같은 글자(12/25 정한 모양 자격 줄)   // 이 공고의 자격이 아래에 있으면 목록으로 내보내지 않는다(12/23 실조작 검수)
-      return <><li class={jump ? 'irow to' : 'irow'}><span class="il">{r.label}</span><span class="iv" data-tracks={dd && tracks ? keepDate(tracks) : undefined}>{dd ? <>{tracks ? <><span data-when><span data-when-name>{whenName(dd[1]!)}</span><span data-when-date>{whenDate(dd[1]!)}</span></span>{' '}<span data-when-time>{dd[1]!.match(/ (\d\d:\d\d)$/)?.[1]}</span></> : <Keep text={keepDate(dd[1]!)} />} · <span class={`dn lg ${badgeClassOfDday(dd[2]!)}`.trim()} data-deadline={deadline ?? undefined} data-deadline-time={deadlineTime ?? undefined}>{dd[2]}</span>{rest.map((x) => <span class="trk" data-trk={x.i}><Keep text={keepDate(x.text)} /></span>)}</> : jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : <Keep text={r.value} room={ROOM.row} />}</span></li>{r.label === DETAIL_ROW_LABELS.deadline && cal && !closed && <li class="irow i-cal" data-open><span class="il"></span><button type="button" class="cal-add" id="cal-add" data-cal={cal} aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>캘린더에 담기</button></li>}</>;
+      const elig = r.label === DETAIL_ROW_LABELS.eligibility;
+      const links = elig && tagLinks.length > 0 && r.value === tagJoined;
+      const jump = elig && whoHref && !r.quote ? whoHref : null;   // 원문 줄이 값이면 바로가기 없이 값 글자(12/25 정한 모양)
+      return <li class={jump ? 'irow to' : 'irow'} id={elig ? 'row-elig' : undefined}><span class="il">{r.label}</span><span class="iv">{jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : <Keep text={r.value} room={ROOM.row} />}</span></li>;
     })}
-    {!closed ? <li class="irow" data-open><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li> : notice && <li class="irow"><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">사업 원문 보기</a></span></li>}
+    {cal && !closed && <li class="irow" data-open><span class="il">일정</span><span class="iv"><button type="button" class="cal-add" id="cal-add" data-cal={cal} aria-haspopup="dialog" aria-expanded="false">캘린더에 담기</button></span></li>}
+    {!closed ? <li class="irow i-src" data-open><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li> : notice && <li class="irow"><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">사업 원문 보기</a></span></li>}
   </ul>
-  {!closed && <p class="fit-badge unk" id="fit-line">{line}</p>}
   <script type="application/json" id="fit-data" set:html={data}></script>
 </section>
 
 <style is:global>
-  /* 판정 배지 → 정보 행 3줄 → 보조. 회색 상자·띠 없이 구분선 행(ListRow) */
-  .fit { margin-top: 16px; }
-  .fit-badge { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; font-weight: 700; }
-  .fit-badge.unk { padding: 0; border-radius: 0; background: none; color: var(--muted); font-size: 14px; font-weight: 500; }   /* 16회차 r1: 「원문에서 한 번 더 확인해 주세요」는 누르는 알약이 아니라 보조 글자 줄 */
-  .dn { white-space: nowrap; }   /* 「D-」와 「69」가 두 줄로 갈라지지 않게 */
-  .dn.soon { color: var(--no); }   /* 마감 행 D-n — 목록 알약과 같은 경계(0 이하 빨강·3 이하 주황), 글자색만 */
-  .dn.warn { color: var(--warn); }
-  .fit-ask { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-text); font-weight: 600; text-decoration: none; }   /* 답이 없을 때 판정 자리 = 질문으로 가는 텍스트 버튼 */
-  .fit-ask:active { opacity: .6; }
-  @media (hover: hover) { .fit-ask:hover { opacity: .8; } }
-  .fit-badge.ok { background: var(--ok-bg); color: var(--ok); }
-  .fit-badge.no { background: var(--card); color: var(--sub); font-size: 13px; padding: 4px 8px; border-radius: 8px; }   /* 9차 검수 r1: 끝난 상태는 회색 — 이 규칙이 Layout 규칙을 덮던 것 */
+  /* 정보 줄(12/28 새 틀) — 이름 72, 값. 마감과 상금은 색 첫머리가 맡는다 */
+  .fit { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .info-rows { list-style: none; margin: 0; padding: 0; }
-  .fit-badge.no + .info-rows { margin-top: 12px; }
-  #fit-line { margin-top: 8px; }
-  .d-orig { margin: 4px 0 0; }   /* 제목 → 회색 줄 폰 8·PC 12, 주최 줄과 같은 간격(12/25 정한 모양) */
-  .d-org { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--sub); }
-  .irow { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; }   /* 두 줄 값이면 이름은 첫 줄 높이(12/25 정한 모양 자격 줄 4번) ·  값은 이름 바로 옆 — 멀리 떨어지면 눈이 줄을 놓친다 */
-  .i-cal { height: 32px; min-height: 0; align-items: flex-end; }   /* 누르는 높이 44는 그대로, 위 12는 마감 줄의 빈 여백과 겹쳐 한 묶음으로 보인다(§72) */
-  .i-cal[hidden] { display: none; }
-  .cal-add { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0; border: 0; background: none; color: var(--brand-text); font: inherit; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; }
-  .cal-add:active { opacity: .6; }
-  .il { flex: none; width: 56px; padding-top: 8px; font-size: 15px; line-height: 28px; color: var(--muted); }   /* 값 첫 줄과 같은 위 8 + 28 줄 — 두 줄이어도 이름은 첫 줄 가운데 */
-  .iv { flex: 1; min-width: 0; padding: 8px 0; font-size: 16px; line-height: 28px; font-weight: 600; }
-  .iv [data-when-time], .iv [data-when-date] { white-space: nowrap; }   /* 사파리 26.4는 붙임 글자를 무시한다(§79) */
-  .trk { display: block; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--sub); }   /* 다음 부문 마감 — 누르지 않아도 첫 줄 바로 밑에(§71) */
-  .trk[hidden] { display: none; }
-  .iv:has(> .iv-jump, > .iv-src) { padding: 0; }
+  .irow { display: flex; align-items: flex-start; gap: 16px; min-height: 44px; }
+  .irow[hidden] { display: none; }
+  .il { flex: none; width: 72px; padding-top: 10px; line-height: 24px; color: var(--muted); }
+  .iv { flex: 1; min-width: 0; padding: 10px 0; line-height: 24px; font-weight: 600; }
+  .iv:has(> .iv-jump, > .iv-src, > .cal-add) { padding: 0; }
   .iv-tag { color: inherit; text-decoration: none; }
-  .iv-tag:active, .iv-jump:active, .iv-src:active { opacity: .6; }
-  .iv-jump { display: inline-block; }
-  .iv-jump, .iv-src { padding: 8px 0; color: var(--brand-text); text-decoration: none; }   /* 누르면 자격이 적힌 자리로(누를 자리 44px) */
+  .iv-jump, .iv-src, .cal-add { display: inline-block; min-height: 44px; padding: 10px 0; border: 0; background: none; color: var(--brand-text); font: inherit; font-weight: 600; line-height: 24px; text-decoration: none; cursor: pointer; }
+  .iv-src { display: inline-flex; }
+  .iv-tag:active, .iv-jump:active, .iv-src:active, .cal-add:active { opacity: .6; }
   #who, #who-body { scroll-margin-top: 16px; }
   #who:focus, #who-body:focus { outline: 2px solid transparent; }   /* 스크립트가 옮긴 초점 — 누르는 것이 아니라 테두리가 안 보이게(고대비 모드에서는 보인다) */
 </style>
 
 <script>
-  import { ASK_ANSWERS_LINE, ASK_ANSWERS_HREF, fitView, type Listing } from '../application/detailFit.ts';
-  import { answersToConditions } from '../application/startFlow.ts';
+  import type { Listing } from '../application/detailFit.ts';
+  import { canApply, pickSituation, situationOf } from '../application/canApply.ts';
+  import { setKept } from '../application/keepText.ts';
+  import { drawSide } from '../application/sideList.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
   import { canDraft, ctaLabelFor, loadDraft, markPressed, type DraftResult } from '../application/draftFlow.ts';
   import { kstToday } from '../application/startFlow.ts';
@@ -79,7 +56,6 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
 
   // 주 버튼 — 초안을 만들 수 있는 대회면 「초안 만들기」와 하루 횟수 한 줄, 아니면 「준비 시작하기」. 누른 것을 준비 화면에 알려 두 번 누르지 않게 한다
   const notice = document.getElementById('cta-note');
-  const line0 = document.getElementById('fit-line');
   const main = document.querySelector<HTMLAnchorElement>('.cta-bar a.cta');
   try {
     const l = JSON.parse(document.getElementById('fit-data')?.textContent ?? 'null') as Listing | null;
@@ -96,29 +72,31 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       if (makes) void loadDraft(l.slug, false, (u, init) => fetch(u, init)).then((r) => { got = r; paintCta(); });
     }
     // 만든 날 뒤에 마감됐으면 저장·원문·할 일 줄을 걷고 버튼 하나만(끝난 원문 줄은 dayScript가 보인다)
-    if (l && main && !toFrame() && document.getElementById('save-btn')) { document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => { el.hidden = true; }); if (notice) notice.hidden = true; if (line0) line0.hidden = true; }
+    if (l && main && !toFrame() && document.getElementById('save-btn')) { document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => { el.hidden = true; }); if (notice) notice.hidden = true; }
   } catch { /* 자료를 못 읽으면 처음 글자 그대로 */ }
 
-  const line = document.getElementById('fit-line');
   const btn = document.getElementById('save-btn') as HTMLButtonElement | null;
   const data = document.getElementById('fit-data');
-  if (line && data) {
-    try {
-      const l = JSON.parse(data.textContent ?? 'null') as Listing | null;
-      const ans = JSON.parse(localStorage.getItem('gk_start') ?? 'null');
-      const c = ans ? answersToConditions(ans) : null;
-      if (l && !c) {   // 답이 없으면 「확인해 주세요」만 두지 않고 질문 3개로 잇는다(웹 19회차 r1)
-        const a = document.createElement('a'); a.className = 'fit-ask'; a.href = ASK_ANSWERS_HREF; a.textContent = `${ASK_ANSWERS_LINE} ›`;
-        line.replaceChildren(a);
-      }
-      if (l && c) {
-        const v = fitView(l, c);
-        line.textContent = v.line;
-        line.classList.toggle('ok', v.verdict === '맞음');
-        line.classList.toggle('no', v.verdict === '안 맞음');
-        line.classList.toggle('unk', v.verdict !== '맞음' && v.verdict !== '안 맞음');
-      }
-    } catch { /* 조건을 못 읽으면 처음 글자 그대로 */ }
+  // 나도 낼 수 있나요 — 고른 답은 질문 화면과 같은 자리(gk_intake)에. 나머지 두 답이 없어도 적는다. 셋이 다 있으면 추천이 읽는 조건(gk_start)도 함께 바꾼다
+  const can = document.getElementById('can'), an = document.getElementById('can-an');
+  if (can && an && data) {
+    const l = JSON.parse(data.textContent!) as Listing, elig = document.getElementById('row-elig'), hint = an.textContent;
+    const readAll = (): Record<string, string> => { try { const v = JSON.parse(localStorage.getItem('gk_intake') ?? '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
+    const show = () => {
+      const a = readAll(), me = situationOf(a);
+      can.querySelectorAll<HTMLButtonElement>('[data-me]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.me === me)));
+      an.classList.toggle('hint', !me); if (elig) elig.hidden = !!me;
+      if (!me) { an.textContent = hint; return; }
+      const v = canApply(l, a, can.dataset.quote ?? null);
+      an.replaceChildren(v.line); if (v.quote) { const s = document.createElement('small'); setKept(s, v.quote); an.append(s); }
+    };
+    can.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('[data-me]'); if (!b) return;
+      const next = pickSituation(readAll(), b.dataset.me!);
+      try { localStorage.setItem('gk_intake', JSON.stringify(next.intake)); if (next.start) localStorage.setItem('gk_start', JSON.stringify(next.start)); else localStorage.removeItem('gk_start'); } catch { /* 적지 못해도 이번 화면에서는 답한다 */ }
+      show();
+    });
+    show(); addEventListener('pageshow', (e) => { if (e.persisted) show(); });
   }
   if (btn) {
     const slug = btn.dataset.slug ?? '';
@@ -144,7 +122,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
   if (calBtn && data) {
     const own = { ...JSON.parse(data.textContent!), ...JSON.parse(calBtn.dataset.cal!) };
     const choice = () => { const now = kstNow(); return calendarChoice(own, own.days, now.today, now.hm, location.origin); };
-    if (!choice()) calBtn.parentElement!.hidden = true;
+    if (!choice()) calBtn.closest<HTMLElement>('.irow')!.hidden = true;
     calBtn.addEventListener('click', () => { const c = choice(); if (c) openCalendarSheet(calBtn, own.slug, c); });
   }
   const shareBtn = document.getElementById('share-btn');
@@ -166,7 +144,9 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       }
     } catch { /* 저장소를 못 읽으면 줄 없이 */ }
   }
+  void drawSide(document.getElementById('sib'));   // 왼쪽 같은 주제 목록(PC 1101 이상)
+
   // PC 상자가 창보다 길면 따라오지 않는다(아래 줄을 못 누르게 되는 것 방지)
   const acts = document.querySelector<HTMLElement>('.acts');
-  if (acts) { const fitBox = () => acts.classList.toggle('tall', acts.offsetHeight + 96 > innerHeight); fitBox(); new ResizeObserver(fitBox).observe(acts); addEventListener('resize', fitBox); }
+  if (acts) { const fitBox = () => acts.classList.toggle('tall', acts.offsetHeight + 32 > innerHeight); fitBox(); new ResizeObserver(fitBox).observe(acts); addEventListener('resize', fitBox); }
 </script>
