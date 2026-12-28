@@ -1479,3 +1479,10 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-122-6 본문에 심사 제목이 있어도 이름만 적힌 항목이 셋 이상 빠졌으면 심사 기준 칸을 숨기지 않는다.
 - AC-122-5 아직 끝이 잘린 공고는 `scripts/criteria-lines.ts`가 이름을 찍는다.
 - 검사: `tests/criteriaFull1229.test.ts`.
+
+## §123 개최 목적에 딴 글을 섞지 않는다 (2026-12-29)
+**까닭**: 준비 화면의 「주최가 왜 여나요」와 틀 복사하기 글에 담당부서, 연락처, 신청하기 같은 사이트 화면 글과 Join Whatsapp Community가 목적처럼 나왔다(#abbe). 규칙은 공용 `purposeStray.ts` 하나이고 `trimPurpose`를 거쳐 상세, 준비 화면, 복사 글, 초안 서버 자료, 독립 앱이 같이 쓴다.
+- AC-123-1 목적 뒤에 붙은 연락처, 위치, 단추 이름, 마감 문장은 그 자리부터 뒤를 뺀다. 이름표만 보지 않고 번호나 단추 이름이 올 때만 뺀다.
+- AC-123-2 인용이 통째로 목적이 아니면(문장 토막, 참가 조건, 심사 항목, 신청서 질문, 사이트 메뉴) 원문에 없음과 같게 다룬다. 우리 말로 채우지 않는다.
+- AC-123-3 진짜 목적은 한 글자도 빠지지 않는다. 모르면 그대로 둔다. `data/kit.json`의 인용은 그대로다.
+- 검사: 공용 `purposeStray.test.ts`, 웹 `tests/purposeStray1229.test.ts`.
