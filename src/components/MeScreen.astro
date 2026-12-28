@@ -43,7 +43,8 @@ import BackLine from './BackLine.astro';
 <script is:inline define:vars={{ key: SAVED_KEY }}>
   // 첫 그림 전에 자리를 먼저 잡는다(스켈레톤 or 빈 꼴) — 목록이 늦게 들어와 화면이 밀리지 않게. 위 요소가 모두 그려진 뒤에 돈다
   (function(){var n=0;try{var v=JSON.parse(localStorage.getItem(key)||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
-  if(n>0){var ul=document.getElementById('saved-list');for(var i=0;i<Math.min(n,5);i++){var li=document.createElement('li');li.className='sk-row';li.setAttribute('aria-hidden','true');ul.appendChild(li)}}
+  if(n>0){var ul=document.getElementById('saved-list');for(var i=0;i<Math.min(n,5);i++){var li=document.createElement('li');li.className='sk-row';li.setAttribute('aria-hidden','true');ul.appendChild(li)}
+  if(innerWidth<761)ul.style.minHeight=97+Math.min(n,5)*172+'px'}   /* 줄마다 진행 표시와 메모가 붙는 높이까지. 자료가 오면 푼다 */
   else{document.getElementById('saved-empty').hidden=false}})();
 </script>
 
@@ -84,7 +85,7 @@ import BackLine from './BackLine.astro';
     getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)
   });
   let revision=0;
-  const empty = () => { tracker.hide(); $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
+  const empty = () => { $('saved-list').style.minHeight = ''; tracker.hide(); $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
 
   const errLine=$('saved-err').querySelector('p')!;
   const defaultError=errLine.textContent;
@@ -115,11 +116,11 @@ import BackLine from './BackLine.astro';
         const li = document.createElement('li');
 li.append(rowLink({ ...l, name: cleanTitle(l.name) }, { today, org: whoOfRow(l) ?? l.category, when: 'tracks' in l && l.tracks ? whenText(l, today, kstNow().hm) : null })); return li;
       }));
-      tracker.attach(rows);
+      tracker.attach(rows); $('saved-list').style.minHeight = '';
       $('saved-empty').hidden = true; $('saved-order').hidden = false;
     } catch {
       if(stamp!==revision)return;
-      tracker.hide(); $('saved-list').replaceChildren();
+      $('saved-list').style.minHeight = ''; tracker.hide(); $('saved-list').replaceChildren();
       $('saved-order').hidden = true; $('saved-empty').hidden = true; $('saved-err').hidden = false;
     }
   }

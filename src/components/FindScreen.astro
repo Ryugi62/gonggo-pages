@@ -151,13 +151,13 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   .ch.on { background: var(--text); color: var(--bg); }
   .ch[hidden] { display: none; }
   .ch:focus-visible, .pop button:focus-visible, .pop a:focus-visible, .more:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
-  .pop { position: absolute; z-index: 20; width: 320px; max-width: calc(100vw - 2 * var(--pad)); padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 12px 32px rgb(0 0 0 / .28); }
+  .pop { position: absolute; z-index: 20; width: 320px; max-width: calc(100vw - 2 * var(--pad)); padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
   .pop[hidden] { display: none; }
   .pop button, .pop a { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
-  .pop button[aria-checked=true] { background: var(--card); }
+  .pop button[aria-checked=true] { background: var(--pressed); }
   .pop button[aria-checked=true]::after { content: ''; padding: 5.5px 3px; margin-right: 4px; border: solid var(--brand-text); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
   .pop a { margin-top: 8px; border-top: 1px solid var(--line); border-radius: 0; color: var(--sub); font-size: 14px; }
-  @media (hover: hover) { .ch:not(.on):hover { background: var(--pressed); } .pop button:hover { background: var(--card); } .pop a:hover { color: var(--text); } .more:hover { background: var(--pressed); } }
+  @media (hover: hover) { .ch:not(.on):hover { background: var(--pressed); } .pop button:hover { background: var(--pressed); } .pop a:hover { color: var(--text); } .more:hover { background: var(--pressed); } }
   .more { width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
   .more[hidden], .none[hidden], .home-sec[hidden], .home-quick:not(:has(> :not([hidden]))) { display: none; }
   .home-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
