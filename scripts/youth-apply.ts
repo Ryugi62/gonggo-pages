@@ -99,7 +99,9 @@ export async function dropNoApply(fresh: PublicListing[], prev: readonly PublicL
   }));
   // 같은 정책을 두 번 올린 것: 이미 실린 것과 같으면 새것을, 새것끼리면 먼저 고친 것을 뺀다
   const open = found.filter((x) => x.v.kind === 'open' && x.p && youthId(x.l.url)).map((x) => x.p!), twice = sameYouth(open);
-  const shown = new Set(prev.filter((l) => l.rolling || (l.deadline ?? '') >= today).flatMap((l) => { const p = byId.get(youthId(l.url) ?? ''); return p ? [youthKey(p)] : []; }));
+  const live = prev.filter((l) => l.rolling || (l.deadline ?? '') >= today).flatMap((l) => byId.get(youthId(l.url) ?? '') ?? []), shown = new Set(live.map(youthKey));
+  // 회차마다 새로 들어온 것만 보면, 앞 회차에서 겹쳐서 뺀 정책이 짝이 실린 뒤에 되살아난다. 이미 실린 것과도 같은 눈으로 견준다(AC-105-16)
+  for (const p of open) if (live.some((o) => sameYouth([o, p]).size)) twice.add(p.DOCID!);
   const elsewhere = prev.filter((l) => !youthId(l.url) && (l.rolling || (l.deadline ?? '') >= today));
   const out = new Set<PublicListing>(), put = new Map<PublicListing, PublicListing>(), count: Record<string, number> = {};
   for (const { l, p, v } of found) {

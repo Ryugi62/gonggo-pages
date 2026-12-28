@@ -157451,34 +157451,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-1-1-01a9f1b1",
-   "name": "[광주] 2026 청년 자산관리 주치의제 (1:1 재무상담)",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260408005400212613",
-   "organizer": "전남광주통합특별시",
-   "prize": null,
-   "eligibilityQuote": "광주 북구 거주",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "광주",
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
-  },
-  {
    "slug": "2026-019d3567",
    "name": "[광주] 2026년 가족친화인증 지원 및 가족친화경영문화 확산을 위한 가족친화경영 컨설팅 참여 기업(관) 모집 공고",
    "category": "지원사업",
@@ -157637,31 +157609,6 @@
    },
    "clauses": [],
    "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-366f2fb2",
-   "name": "[광주] 2026년 성인진로상담",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260618005400213240",
-   "organizer": "전남광주통합특별시",
-   "prize": null,
-   "eligibilityQuote": "광주 거주",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "광주",
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
   },
   {
    "slug": "2026-fbbb9333",
@@ -158255,34 +158202,6 @@
     "region": "광주",
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
-  },
-  {
-   "slug": "g-b14becba",
-   "name": "[광주] 청년도전 지원사업",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261020005400214067",
-   "organizer": "전남광주통합특별시 북구",
-   "prize": null,
-   "eligibilityQuote": "연령 18~39세 · 광주 북구 거주",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": 18,
-    "maxAge": 39,
-    "studentOnly": false,
-    "region": "광주",
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED",
@@ -168338,31 +168257,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-816315a9",
-   "name": "[충북] 전세보증금반환보증 보증료 지원사업",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113877",
-   "organizer": "국토교통부",
-   "prize": null,
-   "eligibilityQuote": "충북 거주",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "충북",
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
-  },
-  {
    "slug": "2026-eb42be5a",
    "name": "[충북] 증평군 2026년 기숙사임차비지원사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -175155,33 +175049,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED",
-   "formOnly": true
-  },
-  {
-   "slug": "g-0b5823fc",
-   "name": "광주청년드림은행(청년재무상담소)",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": null,
-   "deadlineTime": null,
-   "rolling": true,
-   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260408005400212639",
-   "organizer": "전남광주통합특별시",
-   "prize": null,
-   "eligibilityQuote": "광주 거주",
-   "tags": [
-    "청년"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "광주",
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED",

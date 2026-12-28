@@ -278,3 +278,15 @@ describe('AC-105-15 그곳에 안 살아도 되는 길이 원문에 있으면 �
   ])('%s', (_, more) => { const x = f(more); expect(x.constraints).toMatchObject({ region: null, unsure: true }); expect(x.eligibilityQuote).toContain('전주시 거주(아니어도 되는 경우 있음)'); expect(x.name).toBe('[전북] 면접정장 대여'); });
   it('사는 사람만 받으면 그대로', () => { const x = f({ PLCY_SPRT_CN: '전주시에 주민등록을 두고 거주하는 청년. 부모 명의 주택 거주자 제외' }); expect(x.constraints.region).toBe('전북'); expect(x.eligibilityQuote).toBe('전주시 거주'); });
 });
+
+describe('AC-105-16 겹쳐서 뺀 정책은 짝이 실린 뒤 회차에서도 되살아나지 않는다', () => {
+  const pol = [
+    { DOCID: '71', PLCY_NM: '2026 청년 자산관리 주치의제 운영', LAST_MDFCN_DT: '2026-10-20' },
+    { DOCID: '72', PLCY_NM: '청년 자산관리 주치의제(1:1 재무상담)', LAST_MDFCN_DT: '2026-04-09' },
+    { DOCID: '73', PLCY_NM: '청년 이사비 지원', LAST_MDFCN_DT: '2026-04-09' },
+  ].map((p) => ({ APLY_PRD_SE_CD: '상시', STDG_NM: '전남광주통합특별시 북구', PLCY_APLY_MTHD_CN: '북구청년센터 홈페이지 온라인 신청', REF_URL_ADDR1: `https://city.example/a?id=${p.DOCID}`, ...p })) as unknown as YouthPolicy[];
+  const row = (p: YouthPolicy) => ({ url: `https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/${p.DOCID}`, name: p.PLCY_NM, rolling: true, deadline: null, slug: p.DOCID }) as unknown as PublicListing;
+  const run = (fresh: YouthPolicy[], prev: YouthPolicy[]) => { vi.spyOn(console, 'log').mockImplementation(() => {}); return dropNoApply(fresh.map(row), prev.map(row), [], DAY, { policies: async () => pol, page: async () => '안내 '.repeat(200) }); };
+  it('첫 회차에서는 하나만', async () => expect((await run(pol, [])).map((l) => l.slug)).toEqual(['71', '73']));
+  it('짝이 실린 다음 회차에서도 안 실린다', async () => expect((await run([pol[1]!, pol[2]!], [pol[0]!])).map((l) => l.slug)).toEqual(['73']));
+});
