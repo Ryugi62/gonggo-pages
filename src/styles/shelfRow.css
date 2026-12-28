@@ -1,6 +1,6 @@
 /* 공고 줄(SPEC §110) — 상세의 비슷한 공고도 쓰니 줄 규칙만 둔다(40KB 한도) */
 .rows > li { position: relative; }
-a.row.nr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 118px; gap: 0 24px; align-items: start; min-height: 0; padding: 15px 0; border-top: 0; border-bottom: 1px solid var(--line); }
+a.row.nr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 128px; gap: 0 24px; align-items: start; min-height: 0; padding: 15px 0; border-top: 0; border-bottom: 1px solid var(--line); }
 a.row.nr .rt b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 17px; line-height: 1.4; font-weight: 700; letter-spacing: -.01em; }
 a.row.nr .rt > span { margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 a.row.nr .rt .tk { color: var(--sub); }
