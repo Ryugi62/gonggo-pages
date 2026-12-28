@@ -1,4 +1,5 @@
 import { isClean } from './privacy.ts';
+import { joinSpread } from './spreadLabel.ts';
 
 // 조항 판독 — 원천 메모에 「」로 옮겨 둔 공고 원문 문장 중, 지원 가능성을 가르는 문장만 좁은 패턴으로 고른다.
 // 허용 목록 방식: 종류 낱말에 걸리지 않거나 원문이 아닐 수 있는 인용(사용자 발화·메일 회신·내부 메모)은 버린다.
@@ -98,7 +99,7 @@ const SPEAKER_BEFORE = /(?:사용자|님|메일|회신|답변|문의|통화|카�
 const MAX_QUOTE = 300;
 const USER_EVIDENCE = /사용자|발화|채팅|결정|Gmail|메일|회신/i;
 
-const squash = (s: string) => s.replace(/\*\*|^#+\s*|\s#+\s/g, ' ').replace(/\s+/g, ' ').trim();
+const squash = (s: string) => joinSpread(s.replace(/\*\*|^#+\s*|\s#+\s/g, ' ').replace(/\s+/g, ' ').trim());
 
 function classify(q: string): ClauseKind | null {
   for (const [kind, re] of RULES) if (re.test(q)) return kind;

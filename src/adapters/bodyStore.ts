@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { joinSpread } from '../domain/spreadLabel.ts';
 import { putBorrowed } from '../application/mergeSame.ts';
 
 /** data/body.jsonl — 원문에서 옮긴 공고 내용(SPEC §66). 줄이 없는 행(lines: [])은 「원문을 봤지만 옮길 글이 없음」 */
@@ -40,5 +41,5 @@ export function shownBodies(bodies = readBodies(), late = readLate(), off: reado
 export const OFF_PATH = 'data/body-off.json';
 export const readOff = (path = OFF_PATH): string[] => (existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as { url: string }[]).map((x) => x.url) : []);
 export function writeBodies(rows: Iterable<BodyRow>, path = BODY_PATH): void {
-  writeFileSync(path, [...rows].sort((a, b) => (a.url < b.url ? -1 : 1)).map((r) => JSON.stringify(r)).join('\n') + '\n');
+  writeFileSync(path, [...rows].sort((a, b) => (a.url < b.url ? -1 : 1)).map((r) => JSON.stringify({ ...r, lines: r.lines.map(joinSpread), ...(r.who ? { who: r.who.map(joinSpread) } : {}) }))   /* §113 벌어진 이름표 */.join('\n') + '\n');
 }
