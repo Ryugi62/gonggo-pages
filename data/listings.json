@@ -125615,6 +125615,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-2027-1-8-67d5b2aa",
+   "name": "2027년 병무청 기자단 모집( ~ 2027. 1. 8.(금))",
+   "category": "대외활동",
+   "kind": "기타",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113859",
+   "organizer": "병무청",
+   "prize": null,
+   "eligibilityQuote": ": 글과 사진 또는 카드뉴스 형식의 기사 작성 및 콘텐츠 제작이 가능한 사람 영상기자(00명)",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-libna-2027-7e439e7a",
    "name": "2027년 북미건축조명박람회(LIBNA 2027) 참가기업 모집 공고",
    "category": "지원사업",
@@ -126494,6 +126519,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-14-993e6845",
+   "name": "2027 제14회 한복쇼모델 선발대회",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612270002",
+   "organizer": "주식회사 미시즈모델",
+   "prize": null,
+   "eligibilityQuote": "키즈, 초중고 학생 및 성인 남녀 누구나. 나이, 신장, 지역 제한 없음. 한복을 사랑하고 무대에 도전하고 싶은 분을 모집합니다.",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "2027-14-0fdffe7c",
    "name": "2027 제14회 한복쇼모델 선발대회 참가자 모집",
    "category": "공모전",
@@ -127345,6 +127397,30 @@
      "서울",
      "경기"
     ],
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-resso-3dfeeabb",
+   "name": "2027 RESSO 스토리 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-10",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612240028",
+   "organizer": "르쏘",
+   "prize": null,
+   "eligibilityQuote": "서울과 경기도에 거주하는 08~02년생",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
     "business": null,
     "open": false
    },
@@ -147512,6 +147588,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "3-ayms-nyag-a3a39ed2",
+   "name": "제3회 AYMS-NYAG 국제음악콩쿠르",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-03-09",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612250002",
+   "organizer": "AYMS(에이뮤직소사이어티)",
+   "prize": null,
+   "eligibilityQuote": "유/초등부 중/고등부 (홈스쿨링, 국제학교, 재수생 포함) 대학부(대학교 재학생,및 동등학력 이수 중인자,학사 유학생포함) 일반부 (대학 졸업생, 대학원 재학생 및 졸업생, 석/박사 유학생 포함) 아마추어부 : 비전공자 및 취미 연주자(중/고등부,대학,성인) 성인부는 연령제한없음",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "ai-02ed72fe",
    "name": "우분투하우스 AI영상 공모전",
    "category": "공모전",
@@ -149551,6 +149654,30 @@
     "business": [
      "사업자"
     ],
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2027-wec-c89394f6",
+   "name": "2027 WEC 영어말하기대회 대전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-11-06",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240031",
+   "organizer": "세계언어교육사",
+   "prize": null,
+   "eligibilityQuote": "유치부, 초등부, 중등부, 고등부, 일반부",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
     "open": false
    },
    "clauses": [],
@@ -157324,6 +157451,34 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2026-1-1-01a9f1b1",
+   "name": "[광주] 2026 청년 자산관리 주치의제 (1:1 재무상담)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260408005400212613",
+   "organizer": "전남광주통합특별시",
+   "prize": null,
+   "eligibilityQuote": "광주 북구 거주",
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "광주",
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED",
+   "formOnly": true
+  },
+  {
    "slug": "2026-019d3567",
    "name": "[광주] 2026년 가족친화인증 지원 및 가족친화경영문화 확산을 위한 가족친화경영 컨설팅 참여 기업(관) 모집 공고",
    "category": "지원사업",
@@ -157482,6 +157637,31 @@
    },
    "clauses": [],
    "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-366f2fb2",
+   "name": "[광주] 2026년 성인진로상담",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260618005400213240",
+   "organizer": "전남광주통합특별시",
+   "prize": null,
+   "eligibilityQuote": "광주 거주",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "광주",
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED",
+   "formOnly": true
   },
   {
    "slug": "2026-fbbb9333",
@@ -158075,6 +158255,34 @@
     "region": "광주",
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED",
+   "formOnly": true
+  },
+  {
+   "slug": "g-b14becba",
+   "name": "[광주] 청년도전 지원사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261020005400214067",
+   "organizer": "전남광주통합특별시 북구",
+   "prize": null,
+   "eligibilityQuote": "연령 18~39세 · 광주 북구 거주",
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": 18,
+    "maxAge": 39,
+    "studentOnly": false,
+    "region": "광주",
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED",
@@ -168129,6 +168337,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "g-816315a9",
+   "name": "[충북] 전세보증금반환보증 보증료 지원사업",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113877",
+   "organizer": "국토교통부",
+   "prize": null,
+   "eligibilityQuote": "충북 거주",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "충북",
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED",
+   "formOnly": true
+  },
+  {
    "slug": "2026-eb42be5a",
    "name": "[충북] 증평군 2026년 기숙사임차비지원사업 참여기업 모집 공고",
    "category": "지원사업",
@@ -174921,6 +175154,33 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED",
+   "formOnly": true
+  },
+  {
+   "slug": "g-0b5823fc",
+   "name": "광주청년드림은행(청년재무상담소)",
+   "category": "지원사업",
+   "kind": "지원사업",
+   "deadline": null,
+   "deadlineTime": null,
+   "rolling": true,
+   "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260408005400212639",
+   "organizer": "전남광주통합특별시",
+   "prize": null,
+   "eligibilityQuote": "광주 거주",
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": "광주",
+    "business": null,
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED",
