@@ -1474,5 +1474,6 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-122-2 짚은 말이 원문에 없으면 싣지 않는다. 옛 자리로 대신하지 않는다.
 - AC-122-3 이은 글에 문의, 상금, 주소가 딸려 오면 만들기가 멈춘다.
 - AC-122-4 상세, 준비 화면, 복사 글이 이은 글을 쓴다. 인용이 바뀌면 이은 글도 쓰지 않는다. `data/kit.json`과 초안 서버가 읽는 글은 그대로다.
+- AC-122-6 본문에 심사 제목이 있어도 이름만 적힌 항목이 셋 이상 빠졌으면 심사 기준 칸을 숨기지 않는다.
 - AC-122-5 아직 끝이 잘린 공고는 `scripts/criteria-lines.ts`가 이름을 찍는다.
 - 검사: `tests/criteriaFull1229.test.ts`.
