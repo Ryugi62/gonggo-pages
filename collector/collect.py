@@ -29,7 +29,7 @@ UNTIL_FULL = re.compile(r"선착순|선순 ?마감|모집 ?(?:완료|마감) ?�
 CK_BASE = "https://www.contestkorea.com/sub/"
 TC_BASE = "https://www.thinkcontest.com/thinkgood/user/"
 MAX_PAGES = {"wevity": 12, "linkareer": 12, "bizinfo": 150, "k-startup": 12, "all-con": 15, "thinkcontest": 40, "contestkorea": 15, "unstop": 7}
-KSTARTUP_API = "https://apis.data.go.kr/B552735/kisedKstartupService01/getAnnouncementInformation01"  # 창업진흥원 K-Startup 조회 서비스(공공데이터포털 15125364)
+KSTARTUP_API = "https://apis.data.go.kr/B552735/kisedKstartupService02/getAnnouncementInformation02"  # 창업진흥원 K-Startup 조회 서비스(공공데이터포털 15125364)
 VIA = {}  # 채널 → 받은 길("api"|"site"). 보고와 status.json에 남는다
 LISTED = {}  # 채널 → {"whole": 끝까지 읽었나, "ids": 열린 목록의 글 번호 전부}. 마감을 몰라 안 싣는 글도 든다(SPEC §82가 다시 안 묻게)
 

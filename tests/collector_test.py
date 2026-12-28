@@ -276,6 +276,10 @@ class RunTest(unittest.TestCase):
             return fx("kstartup.html") if "page=1" in url else ""
         return fetch, asked
 
+    def test_kstartup_api_uses_current_address(self):
+        """창업진흥원이 11/24에 주소를 02로 바꿈. 01은 90일 뒤 꺼진다."""
+        self.assertTrue(collect.KSTARTUP_API.endswith("/kisedKstartupService02/getAnnouncementInformation02"))
+
     def test_kstartup_api_reads_all_pages(self):
         fetch, asked = self.ks_api(250)
         got = collect.ch_kstartup(fetch, TODAY, key="a+b/c=")
