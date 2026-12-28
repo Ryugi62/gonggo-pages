@@ -126391,6 +126391,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "npu-physical-ai-challenge-2027-28718bd3",
+   "name": "NPU Physical AI Challenge 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-08",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612190008",
+   "organizer": "㈜딥엑스, 한국AI반도체팹리스산업협회, 서울대학교 AI반도체대학원사업단",
+   "prize": null,
+   "eligibilityQuote": "국내외 대학 학부생, 대학원생, 휴학생, 졸업예정자 개인 또는 5명 이하의 팀 다른 대학과의 연합팀 가능",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "pm-ai-bdai-10-d8cd51b7",
    "name": "PM, 마케팅, 영업, 인사, 교육, 데이터 등 '실무경험'이 필요한 사람 주목! AI·빅데이터 학회 BDAI 10기 운영진 모집",
    "category": "대외활동",
@@ -128729,6 +128756,32 @@
     "business": null,
     "open": false,
     "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "ai-f054f3e4",
+   "name": "왕건카레 AI 숏폼 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180005",
+   "organizer": "왕건카레",
+   "prize": null,
+   "eligibilityQuote": "AI 영상과 숏폼 제작에 관심 있는 누구나! 개인 또는 팀 참가 가능 (최대 3인)",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -131711,6 +131764,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "400-e81bf5ed",
+   "name": "네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612200002",
+   "organizer": "주네덜란드 대한민국 대사관",
+   "prize": null,
+   "eligibilityQuote": "대한민국 및 네덜란드 국민 누구나",
+   "tags": [
+    "누구나"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "g-a4dbaecd",
    "name": "디스코걸즈",
    "category": "공모전",
@@ -132742,6 +132822,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "2027-07669185",
+   "name": "[갤러리티] 2027 상반기 전시작가 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612190012",
+   "organizer": "갤러리티",
+   "prize": null,
+   "eligibilityQuote": "국내 작가 · 개인전 또는 단체전 경력이 있는 미술 작가 · 이머징(만 39세 이하)·넥스트(만 40세 이상) 두 부문(나이는 지원서 출생연도 기준) · 학생·동호회 지원 불가 · 한 부문에만 지원(중복 지원 불가)",
+   "tags": [
+    "청년"
+   ],
+   "constraints": {
+    "minAge": 40,
+    "maxAge": 39,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "100-216-1-17-374a3b9b",
    "name": "[링글] 100인 인플루언서 육성 프로젝트 | 수업권 최대 216만 원 + 광고비 전액 지원 (~1/17)",
    "category": "대외활동",
@@ -132915,6 +133021,33 @@
     "maxAge": null,
     "studentOnly": false,
     "region": "강원",
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "2026-2027-sdgs-3aad6375",
+   "name": "2026-2027년 SDGs 사진 공모전「물의 증언」",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180001",
+   "organizer": "강원국제개발협력센터",
+   "prize": null,
+   "eligibilityQuote": "강원특별자치도민 도내 대학 재학생(휴학생 포함)",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
     "business": null,
     "open": false,
     "unsure": true
@@ -148458,6 +148591,31 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "prisma-art-prize-21st-edition-year-6-fdb4f379",
+   "name": "Prisma Art Prize – 21st Edition (Year 6)",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-04-02",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113860",
+   "organizer": "Il Varco srl (IL VARCO)",
+   "prize": null,
+   "eligibilityQuote": "Participation is open to all living artists, with no restrictions on age, gender, nationality or ethnicity. ARTup Prize Eligibility: Submit a valid entry to at least one of the four seasonal calls in the sixth year of",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -169367,7 +169525,7 @@
    "kind": "지원사업",
    "deadline": null,
    "deadlineTime": null,
-   "rolling": true,
+   "rolling": false,
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117953",
    "organizer": null,
    "prize": null,
