@@ -1,3 +1,5 @@
+import { isMenuElig } from '../src/domain/bodyElig.ts';
+import { OPPORTUNITIES } from '../src/portfolio/content.ts';
 import { describe, it, expect } from 'vitest';
 import { bodyHost, bodyLines, whoSaid } from '../src/domain/bodyExtract.ts';
 import { youthBodies, youthFields } from '../scripts/youth-fields.ts';
@@ -52,5 +54,15 @@ describe('실린 자료', () => {
   it('우송대 창업교육에 대상과 교육 날짜가 있다', () => {
     const l = readListings(LISTINGS_PATH).listings.find((x) => x.slug === '2026-ai-local-30f100b7')!, b = readBodies().get(l.url)!.lines.join('\n');
     expect(b).toMatch(/## 신청 대상/); expect(b).toContain('3회차: 2027. 01. 09.(토)'); expect(whoLineOf(readBodies().get(l.url)!.lines)).toBe('## 신청 대상');
+  });
+});
+describe('자격과 정리한 내용', () => {
+  it('모음 사이트 메뉴 글자는 자격이 아니다(AC-115-6)', () => {
+    expect(isMenuElig('응모대상 전체 누구나 참여')).toBe(true); expect(isMenuElig('응모대상 전체')).toBe(true); expect(isMenuElig('국민 누구나')).toBe(false);
+    const l = readListings(LISTINGS_PATH).listings.find((x) => x.slug === '12-ai-d1c8321c');
+    if (l) { expect(l.eligibilityQuote).toContain('초·중·고등학생'); expect(l.tags).not.toContain('누구나'); }
+  });
+  it('원문에서 정리한 내용에 권하는 말을 섞지 않는다(AC-115-7)', () => {
+    for (const o of Object.values(OPPORTUNITIES).flat()) expect(`${o.audience} ${o.work} ${o.check}`).not.toMatch(/팀플|수업에서 다룬|출발점|연습을|팀 자료/);
   });
 });

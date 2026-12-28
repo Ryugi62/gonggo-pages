@@ -1,6 +1,6 @@
 // SPEC §66 AC-66-19 — 옮겨 둔 공고 내용의 자격이 모음 사이트 분류(「제한 없음」)와 어긋나면 원문 자격으로 바꾼다. 매일 회차가 공고 내용 채우기 바로 뒤에 부른다(네트워크 없음).
 import { confirmElig, isClassCell } from '../src/domain/eligConfirm.ts';
-import { bizinfoWho, eligFromBody, saidQuote, spacePolicyCommas, tidyElig, whoLines } from '../src/domain/bodyElig.ts';
+import { bizinfoWho, eligFromBody, isMenuElig, saidQuote, spacePolicyCommas, tidyElig, whoLines } from '../src/domain/bodyElig.ts';
 import { whoLineOf } from '../src/application/detailBody.ts';
 import { readBodies } from '../src/adapters/bodyStore.ts';
 import { readListings, writeListings } from '../src/adapters/listingWriter.ts';
@@ -15,8 +15,10 @@ let n = 0;
 const stat = { sure: 0, unsure: 0, abroad: 0 };
 const listings = file.listings.map((raw) => {
   if (!raw.rolling && !raw.deadline) return { ...raw, eligibilityQuote: raw.eligibilityQuote && spacePolicyCommas(raw.eligibilityQuote), clauses: raw.clauses.map((c) => ({ ...c, quote: spacePolicyCommas(c.quote) })) }; // 접수가 닫힌 안내는 기존 자격을 보존한다(§102 쉼표 뒤 한 칸만).
-  const q = tidyElig(raw.eligibilityQuote), machine = raw.clauses.some((c) => tidyElig(c.quote) !== c.quote);
-  const l = q === raw.eligibilityQuote && !machine ? raw : { ...raw, eligibilityQuote: q, clauses: raw.clauses.flatMap((c) => { const t = tidyElig(c.quote); return t ? [{ ...c, quote: t }] : []; }) };
+  const own = bodies.get(raw.url), menu = (x: string | null) => !!x && !!own && !!whoLineOf(own.lines) && isMenuElig(x); // §115 옮긴 글에 진짜 자격이 있으면 모음 사이트 메뉴 글자는 자격이 아니다
+  const tidy = (x: string | null) => (menu(x) ? null : tidyElig(x));
+  const q = tidy(raw.eligibilityQuote), machine = raw.clauses.some((c) => tidy(c.quote) !== c.quote);
+  const l = q === raw.eligibilityQuote && !machine ? raw : { ...raw, eligibilityQuote: q, clauses: raw.clauses.flatMap((c) => { const t = tidy(c.quote); return t ? [{ ...c, quote: t }] : []; }) };
   const b = bodies.get(l.url) ?? twins.get(key(l)), e = raw.constraints.unsure ? null : eligFromBody(l, b?.lines ?? [], b?.who);
   if (e) { n++; if (process.env.SHOW) console.log(`${l.slug} | ${l.name.slice(0, 40)} | ${l.tags.join('+')} → ${e.tags.join('+') || '-'} | ${(l.eligibilityQuote ?? '').slice(0, 40)} → ${(e.eligibilityQuote ?? '').slice(0, 170)}`); }
   const said = b && !whoLineOf(b.lines) ? saidQuote(l, b.who?.length ? b.who : bizinfoWho(l.url, b.lines)) : null; // 본문에 자격이 안 실렸고 자격 칸도 분류뿐이면 원문의 자격 줄을 옮긴다

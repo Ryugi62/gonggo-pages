@@ -50,6 +50,8 @@ export function tidyElig(q: string | null): string | null {
   const t = q.replace(/^Unstop\s*필터\s*/, 'Eligibility: ').replace(/(^|·\s*)연령\s*0\s*~\s*9{3,}\s*(?:세)?\s*(?:·\s*|$)/g, '$1').replace(/(^|·\s*)연령\s*(\d{1,2})\s*~\s*9{3,}/g, '$1연령 $2세 이상').replace(/(^|·\s*)연령\s*(\d{1,3})\s*~\s*(\d{1,3})(?!\d|\s*세)/g, '$1연령 $2~$3세').replace(/\s*·\s*$/, '').trim();
   return spacePolicyCommas(t) || null;
 }
+/** 위비티 메뉴 글자를 자격 칸으로 잘못 읽은 것 */
+export const isMenuElig = (q: string): boolean => /^응모대상 전체(?:\s*누구나 참여)?$/.test(q.trim());
 /** 청년정책 칸(「연령 19~39세 · 학력 제한없음 · 도내 중독자 및 가족」)에서 제한 없는 칸을 빼고 남는 조건 */
 const policyLeft = (q: string): string => q.split(/\s*·\s*/).filter((x) => !/^(?:연령|학력|취업|전공|소득|혼인)\s*(?:제한\s*없음|무관)$/.test(x)).join(' · ');
 

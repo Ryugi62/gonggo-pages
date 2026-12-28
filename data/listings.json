@@ -109266,7 +109266,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=104233",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "일반인, 기타",
+   "eligibilityQuote": "만 18세~34세 미취업 청년 (※지역특화의 경우, 만 39세 까지!) 신청일 기준, 6개월 간 취업 및 교육·직업 훈련 참여 이력이 없는자! 자립준비청년, 청소년보호시설 입퇴소 청년, 북한이탈 청년! 대학교 졸업 후, 졸업일로 부터 6개월이 지난 청년!",
    "tags": [
     "청년"
    ],
@@ -111377,7 +111377,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111489",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
+   "eligibilityQuote": "농어촌기본소득 지역 17개 군 공모내용 : 기본소득 연계, 지역 사회연대경제 활성화 추진성과와 향후 계획 (‘26년 성과) 사연경 조직 발굴·육성, 기본소득 사용처·생활서비스 확대, 민·관 협력체계 구축 등 사회연대경제 활성화 추진실적 및 성과 (‘27년 계획) 지역여건·주민수요 반영 사회연대경제 활성화 목표, 세부사업 추진계획, 재원조달 및 중장기 지속가능성 확보방안 등 지원내용 : 총 1억원 규모 사업비 지급(3개 지방정부 선정)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -111388,13 +111388,7 @@
     "open": false,
     "unsure": true
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111489"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -111561,7 +111555,7 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113059",
    "organizer": "대학생신재생에너지기자단",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "전공과 지역, 연령과 무관하게 신재생에너지 및 지속가능한 기술에 대한 관심과 열정이 있는 대학(원)생 누구나 지원 가능합니다.",
    "tags": [
     "대학생"
    ],
@@ -112378,7 +112372,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111655",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
+   "eligibilityQuote": "일반인, 대학생, 미등단인, 등단인 등",
    "tags": [
     "대학생"
    ],
@@ -112391,13 +112385,7 @@
     "open": false,
     "unsure": true
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111655"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -113206,13 +113194,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112487"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -113873,10 +113855,8 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112988",
    "organizer": "한전KPS",
    "prize": null,
-   "eligibilityQuote": "제한없음",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "국민, 고객, 협력업체, 지역주민 등 모든 이해관계자(회사 임직원 제외)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -122570,10 +122550,8 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111713",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "응모대상 전체 누구나 참여",
-   "tags": [
-    "누구나"
-   ],
+   "eligibilityQuote": "대한민국 소재 초·중·고등학생 및 청소년 (개인 또는 2인 이하 팀)",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -122583,13 +122561,7 @@
     "open": false,
     "unsure": true
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111713"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -127245,13 +127217,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112450"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -130908,15 +130874,16 @@
    "organizer": "시립창동청소년센터",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false,
-    "unsure": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -132918,7 +132885,7 @@
    "url": "https://linkareer.com/activity/364442",
    "organizer": "하나문화재단",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "2014년생 ~ 2022년생 어린이 유치부 2020~2022년생 / 초등 저학년부 2017~2019년생 / 초등 고학년부 2014~2016년생",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -136848,18 +136815,17 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113043",
    "organizer": "세이브더칠드런",
    "prize": null,
-   "eligibilityQuote": "대학생, 기타",
+   "eligibilityQuote": "아동권리에 관심있는 대학생 및 대학원생",
    "tags": [
     "대학생"
    ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
-    "open": false,
-    "unsure": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -140010,13 +139976,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112300"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -140243,7 +140203,9 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true,
+    "abroad": "영국에 있는 학교 학생만"
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -148881,7 +148843,7 @@
    "url": "https://www.herox.com/KidneyAI",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "For Individuals: Each individual participating on behalf of themselves must be a citizen or permanent resident of the United States to be eligible to receive a cash prize.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -148889,7 +148851,9 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true,
+    "abroad": "미국에 있는 사람만"
    },
    "clauses": [
     {
@@ -149559,13 +149523,7 @@
     "open": false,
     "unsure": true
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112453"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -169163,11 +169121,6 @@
     "unsure": true
    },
    "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "응모대상 전체",
-     "source": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111568"
-    },
     {
      "kind": "ELIGIBILITY",
      "quote": "지원자격 서울에 거주하는 만29세 이하 대학생",
