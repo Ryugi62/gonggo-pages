@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { siteData } from './_data.ts';
-import { BUNDLES } from '../../src/domain/bundle.ts';
+import { BUNDLES, bundlePath } from '../../src/domain/bundle.ts';
 import { ogBundleCard, ogCardOf, ogImagePath } from '../../src/domain/ogCard.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 
@@ -22,8 +22,8 @@ describe('공고별 공유 그림(§73)', () => {
     for (const r of open.filter((x) => !own.includes(x))) expect(r.og, r.l.slug).toBe('/og.png');
     for (const r of rows.filter((x) => x.l.deadline && x.l.deadline < buildDay())) expect(r.og, r.l.slug).toBe('/og.png');
   });
-  it('묶음 다섯 쪽은 공고 모음 그림, 첫 화면은 공통 그림', () => {
-    for (const b of BUNDLES) expect(ogOf(`dist/c/contest/${b.slug}/index.html`)).toBe(ogImagePath(ogBundleCard(b)));
+  it('묶음 쪽은 공고 모음 그림, 첫 화면은 공통 그림', () => {
+    for (const b of BUNDLES) expect(ogOf(`dist${bundlePath(b)}index.html`)).toBe(ogImagePath(ogBundleCard(b)));
     expect(ogOf('dist/index.html')).toBe('/og.png');
   });
 });

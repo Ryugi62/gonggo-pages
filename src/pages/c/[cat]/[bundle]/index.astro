@@ -1,12 +1,12 @@
 ---
-// SPEC §72 — 공모전 분야 묶음. 목록은 D-3부터, 3일 안 마감은 맨 끝 묶음으로. PC는 상세와 같은 틀(목록 640 + 상자 340)
+// SPEC §72 공모전 분야 묶음, §106 지원사업 주제 묶음. 목록은 D-3부터, 3일 안 마감은 맨 끝 묶음으로. PC는 상세와 같은 틀(목록 640 + 상자 340)
 import Layout from '../../../../layouts/Layout.astro';
 import BundleChips from '../../../../components/BundleChips.astro';
 import SoonRow from '../../../../components/SoonRow.astro';
 import Keep from '../../../../components/Keep.astro';
 import When from '../../../../components/When.astro';
 import { bundles, hasFeed, today, nowHM } from '../../../../adapters/site/data.ts';
-import { bundlePath, bundleFeed, type Bundle } from '../../../../domain/bundle.ts';
+import { BUNDLE_CATS, bundlePath, bundleFeed, bundleTitle, type Bundle } from '../../../../domain/bundle.ts';
 import { foldRows } from '../../../../application/soonFold.ts';
 import { BUNDLE_FOLD_MIN } from '../../../../application/bundleScreen.ts';
 import { ogBundleCard, ogImagePath } from '../../../../domain/ogCard.ts';
@@ -18,16 +18,20 @@ import { cleanTitle } from '../../../../application/findFlow.ts';
 import type { PublicListing } from '../../../../domain/listing.ts';
 import { SITE_NAME } from '../../../../infrastructure/config.ts';
 export function getStaticPaths() {
-  return bundles.map(({ b, items }) => ({ params: { bundle: b.slug }, props: { b, items } }));
+  return bundles.map(({ b, items }) => ({ params: { cat: b.cat, bundle: b.slug }, props: { b, items } }));
 }
 interface Props { b: Bundle; items: PublicListing[] }
 const { b, items } = Astro.props;
-const n = items.length, path = bundlePath(b.slug), heading = `${b.name} 공모전`;
+const n = items.length, path = bundlePath(b), heading = bundleTitle(b), catName = BUNDLE_CATS[b.cat], catPath = `/c/${b.cat}/`;
+const siblings = bundles.filter((x) => x.b.cat === b.cat);
+const description = b.lead
+  ? `${b.lead}처럼 지금 접수 중인 ${heading} ${n}건을 마감이 가까운 차례로 모았어요. 자격 조건과 마감일을 공고 원문에서 옮겨 정리했어요.`
+  : `지금 접수 중인 ${heading} ${n}건을 마감이 가까운 차례로 모았어요. 자격 조건과 마감일, 상금을 공고 원문에서 옮겨 정리했어요.`;
 const { soon, rest } = foldRows(items, today, BUNDLE_FOLD_MIN);
-const cal = hasFeed(bundleFeed(b.slug)) ? `${path}cal/` : null;
+const cal = hasFeed(bundleFeed(b)) ? `${path}cal/` : null;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[SITE_NAME, '/'], ['공모전', '/c/contest/'], [heading, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[SITE_NAME, '/'], [catName, catPath], [heading, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })) },
   { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: n, itemListElement: items.slice(0, 50).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${l.slug}/`, name: l.name })) },
 ];
 const rowOf = (l: PublicListing) => {
@@ -37,12 +41,12 @@ const rowOf = (l: PublicListing) => {
 const CAL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/></svg>';
 const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', rows: soon.map(rowOf) }];
 ---
-<Layout title={`접수 중인 ${heading} ${n}건, 자격과 마감 정리 | ${SITE_NAME}`} description={`지금 접수 중인 ${heading} ${n}건을 마감이 가까운 차례로 모았어요. 자격 조건과 마감일, 상금을 공고 원문에서 옮겨 정리했어요.`} path={path} jsonLd={jsonLd} googleNoindex={n === 0} toTop={n > 0} ogImage={ogImagePath(ogBundleCard(b))}>
-  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="/c/contest/">공모전</a> › <span aria-current="page">{b.name}</span></nav>
+<Layout title={`접수 중인 ${heading} ${n}건, 자격과 마감 정리 | ${SITE_NAME}`} description={description} path={path} jsonLd={jsonLd} googleNoindex={n === 0} toTop={n > 0} ogImage={ogImagePath(ogBundleCard(b))}>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={catPath}>{catName}</a> › <span aria-current="page">{b.name}</span></nav>
   <h1>{heading}</h1>
   <p class="b-lead" data-b-some hidden={n === 0}>지금 접수 중인 {heading} <span data-b-count>{n}</span>건이에요.</p>
   <p class="b-lead" data-b-none hidden={n > 0}>지금 접수 중인 {heading}이 없어요.</p>
-  <BundleChips current={b.slug} />
+  <BundleChips cat={b.cat} current={b.slug} />
   <div class="b-head" data-b-some hidden={n === 0}><p class="sub">마감 가까운 순</p>{cal && <a class="b-cal" href={cal}><Fragment set:html={CAL} />캘린더로 받기</a>}</div>
   <section class={n ? 'b-list' : 'b-list b-empty'} aria-label={`${heading} 목록`}>
     <SoonRow id="b-soon-row" n={soon.length} href="#soon" hidden={!soon.length} />
@@ -53,11 +57,11 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
         </li>))}</ul>;
       return id === 'b-rest' ? ul : <section id="soon" hidden={!soon.length} aria-labelledby="soon-h"><h2 id="soon-h">3일 안에 마감해요</h2>{ul}</section>;
     })}
-    <a class="b-all" href="/c/contest/">접수 중인 공모전 전체 보기<i aria-hidden="true"></i></a>
+    <a class="b-all" href={catPath}>접수 중인 {catName} 전체 보기<i aria-hidden="true"></i></a>
   </section>
   <section class="b-side" aria-label="분야와 캘린더">
     <h2>분야</h2>
-    {bundles.map((x) => <a class={x.b.slug === b.slug ? 'on' : undefined} href={bundlePath(x.b.slug)} aria-current={x.b.slug === b.slug ? 'page' : undefined}>{x.b.name}<span data-b-count={x.b.slug === b.slug ? '' : undefined}>{x.items.length}</span></a>)}
+    {siblings.map((x) => <a class={x.b.slug === b.slug ? 'on' : undefined} href={bundlePath(x.b)} aria-current={x.b.slug === b.slug ? 'page' : undefined}>{x.b.name}<span data-b-count={x.b.slug === b.slug ? '' : undefined}>{x.items.length}</span></a>)}
     {cal && <a class="b-sidecal" href={cal} data-b-some hidden={n === 0}><Fragment set:html={CAL} /><span class="bt"><b>마감을 캘린더로 받기</b><span>새 공고도 알아서 들어와요</span></span></a>}
   </section>
 </Layout>

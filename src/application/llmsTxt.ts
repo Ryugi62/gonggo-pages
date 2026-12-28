@@ -9,6 +9,8 @@ export interface LlmsInput {
   weekItems: PublicListing[];
   weekRange: string;
   categories: { name: string; slug: string; count: number }[];
+  /** 분야·주제 묶음 쪽 — 빈 쪽은 빼고 받는다(§106) */
+  bundles?: { title: string; path: string; count: number; lead?: string }[];
   hasRolling: boolean;
   total: number;
 }
@@ -30,6 +32,7 @@ export function llmsTxt(site: string, i: LlmsInput): string {
     link('정리 기준', '/about/', '공고 원문을 어떻게 옮기는지'),
     ...(i.hasRolling ? [link('상시 모집 공고', '/rolling/', '마감일이 없는 공고')] : []),
     ...i.categories.map((c) => link(`${c.name} 공고`, `/c/${c.slug}/`, `${c.count}건`)),
+    ...(i.bundles ?? []).map((b) => link(`접수 중인 ${b.title}`, b.path, b.lead ? `${b.lead} ${b.count}건` : `${b.count}건`)),
     link('사이트맵', '/sitemap.xml', '공고 페이지 주소 목록'),
     link('마감 캘린더 받기', '/cal/all.ics', '전체 공고의 마감일 일정 파일'),
     '',

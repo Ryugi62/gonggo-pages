@@ -14,7 +14,7 @@ import { soloList, SOLO_MIN } from '../../application/soloList.ts';
 import { buildCalendarFeeds } from '../../application/calendarFeeds.ts';
 import { FEED_ORIGIN, SITE_URL, buildDay, buildTime } from '../../infrastructure/config.ts';
 import { CATEGORIES, TAGS } from '../../domain/category.ts';
-import { BUNDLES, bundleItems, bundleFeed, bundlePath } from '../../domain/bundle.ts';
+import { BUNDLES, bundleItems, bundleFeed, bundlePath, bundleTitle } from '../../domain/bundle.ts';
 import { deadlineWeek } from '../../application/buildSiteIndex.ts';
 import { clauseCollections, COLLECTION_PATHS } from '../../domain/clausePreview.ts';
 import type { PublicListing } from '../../domain/listing.ts';
@@ -66,9 +66,9 @@ export const collections = clauseCollections(listings);
 export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as { items?: Record<string, unknown> }).items ?? prepFile));
 
 const bodies = shownBodies();
-/** SPEC §72 — 공모전 분야 묶음 다섯 쪽. 비어도 쪽은 남긴다 */
+/** SPEC §72 — 공모전 분야 묶음 다섯 쪽, §106 지원사업 주제 묶음 네 쪽. 비어도 쪽은 남긴다 */
 export const bundles = BUNDLES.map((b) => ({ b, items: bundleItems(index.sorted, b, (l) => (bodies.get(l.url)?.lines.join('').length ?? 0) + [l.organizer, l.prize, l.eligibilityQuote, l.deadlineTime].filter(Boolean).length) }));
-export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, ''), extra: bundles.map(({ b, items }) => ({ slug: bundleFeed(b.slug), name: `공고콕 — ${b.name} 공모전 마감`, items })) });
+export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, ''), extra: bundles.map(({ b, items }) => ({ slug: bundleFeed(b), name: `공고콕 — ${bundleTitle(b)} 마감`, items })) });
 export const feedUrl = (slug: string) => `${FEED_ORIGIN.replace(/\/$/, '')}/cal/${slug}.ics`;
 export const feedOf = (slug: string) => calendarFeeds.find((f) => f.slug === slug)!;
 export const hasFeed = (slug: string) => calendarFeeds.some((f) => f.slug === slug);
@@ -90,7 +90,7 @@ export function sitePaths(): string[] {
     `/solo/${generatedAt}/`,
     ...COLLECTION_PATHS,
     ...categories.map((c) => `/c/${c.slug}/`),
-    ...bundles.filter((x) => x.items.length).map((x) => bundlePath(x.b.slug)),
+    ...bundles.filter((x) => x.items.length).map((x) => bundlePath(x.b)),
     ...tags.map((t) => `/t/${t.slug}/`),
     ...weeks.map((w) => `/w/${w}/`), // SPEC §59 AC-59-2 0건 빈 주간(/w/) 제외(Soft 404 방지)
     ...(index.rolling.length ? ['/rolling/'] : []),

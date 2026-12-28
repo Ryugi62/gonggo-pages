@@ -59,7 +59,7 @@ for (const l of readListings(LISTINGS_PATH).listings) { const c = ogCardOf(withT
 for (const b of BUNDLES) { const c = ogBundleCard(b); cards.set(ogImagePath(c), c); }
 
 /** 그림을 가리키는 쪽 — 상세와 묶음만 */
-const pages = ['g', 'c/contest'].flatMap((d) => (existsSync(`dist/${d}`) ? readdirSync(`dist/${d}`).map((s) => join('dist', d, s, 'index.html')).filter((p) => existsSync(p)) : []));
+const pages = ['g', 'c/contest', 'c/support'].flatMap((d) => (existsSync(`dist/${d}`) ? readdirSync(`dist/${d}`).map((s) => join('dist', d, s, 'index.html')).filter((p) => existsSync(p)) : []));
 const OG_TAG = /(<meta property="og:image" content="https?:\/\/[^"/]+)(\/og\/[^"]+)"/;
 const wanted = pages.flatMap((page) => { const m = readFileSync(page, 'utf8').match(OG_TAG); return m ? [{ page, path: m[2]! }] : []; });
 

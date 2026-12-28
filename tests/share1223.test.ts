@@ -70,7 +70,7 @@ describe('AC-72-3 앞줄 접기', () => {
 });
 describe('AC-72-4 분야 묶음', () => {
   const pick = (slug: string, rows: any[]) => bundleItems(rows, BUNDLES.find((b) => b.slug === slug)!, () => 0).map((l) => l.name);
-  it('다섯 쪽, 캘린더 주소에는 contest가 붙는다', () => { expect(BUNDLES.map((b) => b.slug)).toEqual(['student', 'photo', 'video', 'design', 'idea']); });
+  it('다섯 쪽, 캘린더 주소에는 contest가 붙는다', () => { expect(BUNDLES.filter((b) => b.cat === 'contest').map((b) => b.slug)).toEqual(['student', 'photo', 'video', 'design', 'idea']); });
   it('오디션과 공모전 아닌 것은 뺀다', () => { expect(pick('video', [L({ name: '영상 공모전' }), L({ name: '영상 오디션 가수' }), L({ name: '영상 지원', category: '지원사업' })])).toEqual(['영상 공모전']); });
   it('디자인: 캐릭터 시나리오와 이름 공모는 빼고, 디자인이 적혔으면 남긴다', () => {
     expect(pick('design', ['캐릭터챗 시나리오 공모전', '캐릭터 이름 공모전', '캐릭터 디자인 시나리오 공모전', '웹툰 캐릭터 & 네이밍 공모전'].map((name, i) => L({ name, deadline: `2027-01-0${i + 1}` })))).toEqual(['캐릭터 디자인 시나리오 공모전', '웹툰 캐릭터 & 네이밍 공모전']);

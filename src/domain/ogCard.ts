@@ -5,6 +5,7 @@ import { deadlineTimeOf, isOpen } from './freshness.ts';
 import { dDay, formatDate } from './format.ts';
 import { tokenHash } from './tokenHash.ts';
 import { tracksLeft } from './tracks.ts';
+import { bundleFeed, bundleTitle, type Bundle } from './bundle.ts';
 
 export interface OgCard { slug: string; label: string; name: string; host: string | null; due: string; track: string | null }
 /** 마감된 공고, 다른 화면, 그림을 못 만든 때 쓰는 공통 그림 */
@@ -33,7 +34,7 @@ export function ogCardOf(l: PublicListing, today: string, hm?: string): OgCard |
   };
 }
 /** 분야 묶음 — 건수는 적지 않는다(대화방에 남은 그림이 틀린 말이 된다) */
-export const ogBundleCard = (b: { slug: string; name: string }): OgCard => ({ slug: `contest-${b.slug}`, label: '공고 모음', name: `${b.name} 공모전`, host: '지금 접수 중인 공고를 마감 가까운 순으로', due: '', track: null });
+export const ogBundleCard = (b: Pick<Bundle, 'cat' | 'slug' | 'name'>): OgCard => ({ slug: bundleFeed(b), label: '공고 모음', name: bundleTitle(b), host: '지금 접수 중인 공고를 마감 가까운 순으로', due: '', track: null });
 
 /** 적는 글이 하나라도 바뀌면 이름이 바뀐다 */
 export const ogImagePath = (c: OgCard): string => `/og/${c.slug}-${tokenHash(JSON.stringify([SHAPE, c.label, c.name, c.host, c.track, c.due]))}.png`;

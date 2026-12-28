@@ -38,7 +38,7 @@ describe('공유 그림에 적는 글(§73)', () => {
     expect(ogImagePath(at({ name: '다른 공모전' })!)).not.toBe(p);
   });
   it('묶음 쪽은 공고 모음, 건수 없음', () => {
-    expect(ogBundleCard({ slug: 'video', name: '영상' })).toEqual({ slug: 'contest-video', label: '공고 모음', name: '영상 공모전', host: '지금 접수 중인 공고를 마감 가까운 순으로', due: '', track: null });
+    expect(ogBundleCard({ cat: 'contest', slug: 'video', name: '영상' })).toEqual({ slug: 'contest-video', label: '공고 모음', name: '영상 공모전', host: '지금 접수 중인 공고를 마감 가까운 순으로', due: '', track: null });
   });
 });
 
