@@ -12,7 +12,7 @@ a.row.nr .rt span[data-find-ai=orange] { color: var(--warn); }
 .nr .d { text-align: right; font-size: 15px; line-height: 24px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .nr .d em { display: block; font-style: normal; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
 .lf.soon, .lf.warn, .nr .d em.soon, .nr .d em.warn { color: var(--warn); }
-a.row.nr:active, a.row.nr:hover { background: none; outline: none; border-radius: 0; border-bottom-color: var(--line); }
+a.row.nr:active, a.row.nr:hover { background: none; outline-color: transparent; border-radius: 0; border-bottom-color: var(--line); }
 a.row.nr:active { transform: none; opacity: .7; }
 a.row.nr:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; border-radius: 6px; }
 @media (hover: hover) {

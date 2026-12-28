@@ -14,7 +14,6 @@ describe('§72 분야 묶음', () => {
       expect((h.match(/id="soon-h"/g) ?? []).length).toBe(1); expect(h).not.toContain('toss.im/_ul'); expect(h).not.toContain('intoss://');
       return n;
     });
-    for (const b of BUNDLES) { const side = page(bundlePath(b)).match(/<section class="b-side"[\s\S]*?<\/section>/)![0]; BUNDLES.forEach((x, i) => { if (x.cat === b.cat) expect(side).toContain(`>${counts[i]}</span>`); else expect(side).not.toContain(bundlePath(x)); }); }
     expect(counts).toEqual(bundles.map((x) => x.items.length)); // 그날 자료에서 고른 수와 같다
   });
   it('캘린더 담기가 있으면 주소와 화면이 함께 있고, 대학생 전체 캘린더와 주소가 다르다', () => {

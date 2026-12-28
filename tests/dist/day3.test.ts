@@ -52,7 +52,7 @@ describe('AC-142·143 마감 시각·원문 길', () => {
     if (!t) return;
     // 5회차 r1(ce58b00)·16회차 r1: 상세 첫 화면 마감 표시 = 판정 자리 「마감됐어요」 배지(.fit-badge.no) — 큰 .bd.lg 알약은 없앴다. 같은 보호: 마감 상세는 빌드에서 마감됐다고 말하고 D-n 행·열림 표시가 없다
     const h = read(`dist/g/${t.slug}/index.html`);
-    expect(h).toMatch(/<p class="fit-badge no">마감됐어요<\/p>/);
+    expect(h).toMatch(/data-left>마감됐어요/);
     expect(h).not.toMatch(/class="iv">[^<]*<span class="dn[^"]*">D-/);
   });
 });
@@ -66,7 +66,7 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
     expect(h).toContain('DOMContentLoaded');
     expect(h).toContain('aria-label="대상으로 좁히기"');
   });
-  it('상세: 자격 → (조항 있을 때만) 조항 → 읽는 법 → 비슷한 공고, 못 찾은 조항 줄은 숨김', () => {
+  it('상세: 자격 → (조항 있을 때만) 조항 → 비슷한 공고 → 읽는 법, 못 찾은 조항 줄은 숨김', () => {
     let withClause = 0, without = 0;
     for (const l of sample) {
       const h = read(`dist/g/${l.slug}/index.html`);
@@ -74,7 +74,7 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
       if (door < 0) { expect(['해커톤', '공모전', '지원사업', '대외활동'].includes(l.category) && !isAudition({ name: l.name }) && !paper.has(l.slug), l.slug).toBe(false); continue; }   // 읽는 법이 없는 분류, 서류로만 받는 지원금(§75)
       expect(door, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>'));
       const rel = h.indexOf('id="rel-h"');
-      if (rel > 0) expect(door, l.slug).toBeLessThan(rel); // 12/23 정한 모양: 읽는 법은 할 일 묶음의 마지막 줄 — 비슷한 대회 앞
+      if (rel > 0) expect(door, l.slug).toBeGreaterThan(rel); // 12/28 새 틀(§110): 할 일 묶음은 PC 오른쪽 칸이라 가운데 칸 다음
       const cl = h.indexOf('id="clauses"');
       if (cl > 0) { withClause++; expect(cl, l.slug).toBeLessThan(door); expect(cl, l.slug).toBeGreaterThan(h.indexOf('<h2>누가 낼 수 있나요?</h2>')); }
       else { without++; expect(h, l.slug).not.toContain('조항 판독 —'); }

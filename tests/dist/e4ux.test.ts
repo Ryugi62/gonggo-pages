@@ -68,9 +68,9 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   });
   it('마감 배지는 상세에 1개(마감됐어요 문구는 본문에 1번)', () => {
     for (const l of pick(closed, 20)) {
-      const t = text(detail(l.slug));
+      const t = text(detail(l.slug).replace(/<a class="on"[\s\S]*?<\/a>/g, ''));   // PC 왼쪽 목록의 지금 보는 줄은 뺀다
       expect((t.match(/마감됐어요/g) ?? []).length, l.slug).toBe(1);
-      expect((detail(l.slug).match(/class="fit-badge no">마감됐어요/g) ?? []).length, l.slug).toBe(1);   // 5회차: 판정 자리의 배지 1개
+      expect((detail(l.slug).match(/data-left>마감됐어요/g) ?? []).length, l.slug).toBe(1);   // §110: 색 첫머리의 남은 날 자리
     }
   });
   it('하단 고정 버튼 1개: 열림 = ctaFor(이 대회로 …, 대회가 아니면 이 공고로 …, 전수), 마감 = 지금 낼 수 있는 공고 보기', () => {
@@ -91,11 +91,12 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
       const h = detail(l.slug);
       expect(h.replace(/<span class="nb">([^<]*)<\/span>|<nobr>([^<]*)<\/nobr>|<wbr(?: class="w")?>/g, '$1$2'), l.slug).toContain(`<h1>${astroEsc(titleNameFull(l.name))}</h1>`);   // 12/24 r1: 제목 속 큰 수는 한 줄 묶음(§79), 글자는 그대로(12/26 긴 이름 이음매 <wbr class="w">도 벗기고 견줌)   // 7회차 r1: 상세 제목 = core titleNameFull(카드·준비와 같은 이름)
       expect(h, l.slug).toContain('application/ld+json');
-      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
+      if (pageFaq({ ...l, aiUse: aiUseOf.get(l.slug) } as any, !!shownElig(l) && !((rowQuote(h) || h.includes('초중고 학생이 내는 공고예요')) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))).length) expect(h, l.slug).toContain('FAQPage'); // §35: 화면에 보이는 질문이 있을 때만(23회차 r1: 칩과 되풀이라 숨긴 자격 인용의 질문은 제외 — pageFaq 한 곳)
       else expect(h, l.slug).not.toContain('FAQPage');
       // §42 AC-184·23회차 r1(a454907): 칩과 같은 말뿐인 인용(예: 「대학생」)은 숨기고 자격은 정보 행 칩 링크로 남는다. 칩에 없는 말(예: 「대한민국 국민」)이 있으면 원문 인용(blockquote)이 그대로 있다 — 자격 원문 소멸 0
       if (l.eligibilityQuote) {
-        if (shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))) expect(h, l.slug).toContain('<blockquote');
+        if (shownElig(l) && !((rowQuote(h) || h.includes('초중고 학생이 내는 공고예요')) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))) expect(h, l.slug).toContain('<blockquote');
+        else if (h.includes('초중고 학생이 내는 공고예요')) expect(h, l.slug).not.toContain('data-me=');   // §110 초중고 공고는 첫 물음에서 바로 답한다
         else if (rowQuote(h)) expect(rowQuote(h)!.length, l.slug).toBeLessThanOrEqual(32);   // 12/25 자격 줄: 원문 줄이 위에 — 자격 원문 소멸 0
         else for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toMatch(new RegExp(`<span class="iv">(?:<a class="iv-jump"[^>]*>[^<]*${reEsc(t)}|.*>${reEsc(t)}</a>|${reEsc(t)}<)`)); // 자격이 아래에 있으면 목록 대신 그 자리로(AC-66-27)
       }
@@ -105,7 +106,7 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
   it('마감 상세의 비슷한 공고는 열린 공고 3건, 열린 상세는 5건 — 모두 열린 공고', () => {
     const openSlugs = new Set(open.map((l) => l.slug));
     for (const l of pick(closed, 15)) {
-      const links = [...detail(l.slug).matchAll(/class="row" href="\/g\/([^/]+)\/"/g)].map((m) => m[1]);
+      const links = [...detail(l.slug).matchAll(/class="row nr" href="\/g\/([^/]+)\/"/g)].map((m) => m[1]);
       // §37 AC-167: 분류·주제어가 겹치는 열린 공고가 3건 안 되면 채우지 않는다 — 기대 건수 = 화면과 같은 색인 함수의 답(최대 3)
       expect(links.length, l.slug).toBe(idx.related(l as any, 3).length);
       for (const s of links) expect(openSlugs.has(s), `${l.slug}→${s}`).toBe(true);
@@ -157,7 +158,7 @@ describe('읽는 법 화면 — 마감 표시·빈칸 0·칸별 행·글자 3단
 describe('/c/<분류>/ 목록 첫 화면 — 결과가 먼저', () => {
   const h = read('dist/c/contest/index.html');
   const body = strip(h);
-  const firstRow = body.indexOf('class="row"');
+  const firstRow = body.indexOf('class="row nr"');
   it('첫 결과 행 앞에 회색 상자(.card·.tile)·캘린더 구독이 없다, 건수는 머리 한 줄', () => {
     expect(firstRow).toBeGreaterThan(0);
     const before = body.slice(0, firstRow);
@@ -168,15 +169,15 @@ describe('/c/<분류>/ 목록 첫 화면 — 결과가 먼저', () => {
     expect(before).toMatch(/\d+건/);
   });
   it('결과 ≥3건이 Pro·캘린더 상자보다 앞', () => {
-    const rows = [...body.matchAll(/class="row"/g)].map((m) => m.index!);
+    const rows = [...body.matchAll(/class="(?:row nr|cd)"/g)].map((m) => m.index!);
     expect(rows.length).toBeGreaterThanOrEqual(idx.byCategory.get('공모전')!.length); // 목록에 실릴 공고가 다 실렸다
     const tile = body.indexOf('class="tile"');
     if (tile >= 0) expect(rows[2]).toBeLessThan(tile);
     const cal = body.indexOf('구글 캘린더');
     if (cal >= 0) expect(rows[2]).toBeLessThan(cal);
   });
-  it('목록 행은 구분선 행 + D-day 배지(상세의 비슷한 공고와 같은 모양)', () => {
-    expect(body).toMatch(/class="row" href="\/g\/[^"]+\/">\s*<span class="bd[^"]*"/);
+  it('목록 행은 구분선 행과 날짜(상세의 비슷한 공고와 같은 모양)', () => {
+    expect(body).toMatch(/class="row nr" href="\/g\/[^"]+\/"/);
     expect(body).not.toContain('class="item"');
   });
 });

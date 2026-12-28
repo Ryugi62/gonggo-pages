@@ -52,10 +52,10 @@ describe('§43 산출물', () => {
     expect(f).toMatch(/data-opt-due="7"/);
   });
   it('AC-191→§46 AC-208 → U6: 머리줄 오른쪽은 어느 화면이나 「내 정보」 하나(/check/ 링크는 머리줄에서 뺌), 홈·상세는 같은 자리', () => {
-    expect(read('dist/check/index.html')).toContain('<nav aria-label="주요 메뉴"><a href="/me/">내 정보</a></nav>');
-    expect(read('dist/me/index.html')).not.toContain('aria-label="주요 메뉴"');
-    expect(read('dist/index.html')).toContain('aria-label="주요 메뉴"');
-    expect(read('dist/g/2026-78ea4251/index.html')).toContain('aria-label="주요 메뉴"');
+    expect(read('dist/check/index.html')).toMatch(/<nav class="me"[^>]*><a href="\/me\/"/);
+    expect(read('dist/me/index.html')).not.toContain('<nav class="me"');
+    expect(read('dist/index.html')).toMatch(/<nav class="me"[^>]*><a href="\/me\/"/);
+    expect(read('dist/g/2026-78ea4251/index.html')).toMatch(/<nav class="me"[^>]*><a href="\/me\/"/);
   });
   it('AC-192 홈 분류는 행, 타일 없음 · 캘린더는 상자 없음', () => {
     expect(read('dist/index.html')).not.toContain('class="tile"');
@@ -66,7 +66,7 @@ describe('§44 산출물', () => {
   it('AC-195 분류 목록: 하단 CTA 없음·상단 링크 있음·구독 아이콘 → cal 페이지·목록 끝 구독 절 없음', () => {
     const h = read('dist/c/contest/index.html');
     expect(h).not.toContain('class="cta-bar"');
-    expect(h).toContain('aria-label="주요 메뉴"');
+    expect(h).toMatch(/<nav class="me"[^>]*><a href="\/me\/"/);
     expect(h).toContain('href="/c/contest/cal/"');
     expect(h).not.toContain('class="cal-sub"');
     expect(read('dist/c/contest/cal/index.html')).toContain('<meta name="robots" content="noindex"');

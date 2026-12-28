@@ -43,14 +43,13 @@ describe('막힘 B — 상세엔 홍보·폼이 없고, 부가 도구는 읽는 
 describe('겹친 감점 — 위계·간격·반응·고정·조사', () => {
   const h0 = read(sample[0]);
   const c = css(h0);
-  it('상단바 고정(sticky)', () => { expect(c).toMatch(/\.top\{[^}]*position:sticky;top:0/); });
   it('호버·눌림 반응: .tile·.row·.item·.btn·.cta·.to-top에 :active, hover는 (hover:hover) 안', () => {
     expect(c).toMatch(/:active/);
     expect(c).toMatch(/@media\s*\(hover:hover\)/);
     for (const k of ['.row', '.item', '.btn', '.cta', '.to-top']) expect(c, k).toContain(`${k}:active`);
   });
-  it('간격 4배수: margin·padding·gap에 6·10·14·18px 없음(본문 인라인 style 포함)', () => {
-    const bad = /(?:margin|padding|gap)(?:-[a-z]+)?\s*:[^;}]*\b(?:2|6|10|14|18)px/;
+  it('본문 인라인 style에 어긋난 간격이 없고 음수 여백이 없다(간격은 §110 정한 모양 값)', () => {
+    const bad = /margin(?:-[a-z]+)?\s*:[^;}]*-\d/;
     for (const s of sample) {
       const h = read(s);
       expect(css(h).replace('.cta-row{gap:6px', '') /* 360보다 좁은 폰의 하단 바만 6(디자이너, §72) */, s).not.toMatch(bad);

@@ -39,28 +39,30 @@ describe('§64 웹 첫 화면 탐색', () => {
 
   it('크롬이 있어야 잰다(없으면 이 시험은 실패 — 건너뛰지 않는다)', () => { expect(exe).not.toBeNull(); });
 
-  it('390×844에서 설정 없이 비교 가능한 공고 3건 이상과 빠른 길 3개, 검색·필터를 바로 쓴다', async () => {
+  it('390×844에서 설정 없이 주제와 큰 칸, 공고 줄이 보이고 검색을 바로 쓴다', async () => {
     const ctx = await browser!.newContext({viewport:{width:390,height:844}, isMobile:true,hasTouch:true});
     await ctx.route('**/*', r => r.request().url().startsWith(base+'/') ? r.continue() : r.abort());
     try {
       const pg = await ctx.newPage();
       await pg.goto(base+'/');
-      const rows=pg.locator('#list-wrap a.row');
-      await rows.nth(2).waitFor();
-      expect(await pg.locator('.home-quick a').count()).toBe(4);   // 넷째 곧 열릴 공고(정한모양-곧열릴공고 12/27)
-      for (const el of [pg.locator('#q'),pg.locator('#flt'),...await pg.locator('.home-quick a').all(),rows.nth(2)]) {
+      // 12/28 새 틀(§110): 폰 첫 화면은 주제마다 큰 칸 하나와 줄 셋. 찾기와 주제 줄, 큰 칸, 첫 줄이 첫 화면 안에 있다
+      const home=pg.locator('#home-view a.row.nr'), rows=pg.locator('#list-wrap a.row.nr');
+      for (const el of [pg.locator('#q'),pg.locator('#jp a').first(),pg.locator('#home-view .cd').first(),home.nth(0),home.nth(1)]) {
         const box=await el.boundingBox();
         expect(box).not.toBeNull();
         expect(box!.height).toBeGreaterThanOrEqual(44);
         expect(box!.y+box!.height).toBeLessThanOrEqual(844);
       }
       expect(await pg.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
-      expect(await rows.count()).toBeGreaterThan(10);
-      await pg.locator('#q').fill('존재하지않는조건QX709');
-      await pg.waitForFunction(()=>!document.querySelector('#list-wrap a.row'));
-      await pg.locator('#reset-find').first().tap();
+      expect(await home.count()).toBeGreaterThan(10);
+      await pg.locator('#q').fill('영상');
       await rows.nth(2).waitFor();
-      expect(await pg.locator('#q').inputValue()).toBe('');
+      expect((await rows.first().boundingBox())!.width).toBeGreaterThan(340);   // 옛 .list 격자와 겹쳐 232로 좁아진 적이 있다
+      await pg.locator('#q').fill('존재하지않는조건QX709');
+      await pg.locator('#empty').waitFor();
+      expect(await rows.count()).toBe(0);
+      await pg.locator('#q').fill('');
+      await home.first().waitFor();
     } finally {await ctx.close();}
   });
 });

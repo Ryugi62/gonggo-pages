@@ -13,5 +13,3 @@ describe('AC-104-2 목록 없이 바꿔도 저장한다', () => {
   it('자료가 있을 때만 바꾸는 누름이 없다', () => { expect(count('touched = true; if (pool) apply()')).toBe(0); });
   it('스크롤 저장은 되살린 뒤에만', () => { expect(src).toContain('const save = () => { if (!ready) return; store(window.scrollY); };'); });
 });
-describe('AC-104-4 칩 줄 자리', () => {
-});

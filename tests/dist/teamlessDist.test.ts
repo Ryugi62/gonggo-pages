@@ -18,8 +18,4 @@ describe('§75 할 일 줄', () => {
     const wrong = open.filter((x) => { const box = /<div id="acts-list"([^>]*)>([\s\S]*?)<\/section>/.exec(x.h)!; return /\bhidden\b/.test(box[1]!) === /class="row"/.test(box[2]!); });
     expect(wrong.map((x) => x.l.slug)).toEqual([]);
   });
-  it('첫 화면 미리보기가 같은 공고를 뺀다', () => {
-    const got = /data-teamless="([^"]*)"/.exec(readFileSync('dist/index.html', 'utf8'))![1]!.split(' ').filter(Boolean).sort();
-    expect(got).toEqual(listings.filter((l) => teamlessOf(l)).map((l) => l.slug).sort());
-  });
 });

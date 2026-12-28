@@ -143,8 +143,8 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   .me { margin-left: auto; }
   .hq { margin-left: auto; }
   .hq + .me { margin-left: 0; }
-  .hq input { width: 320px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; -webkit-appearance: none; appearance: none; }
-  .hq input::placeholder { color: var(--muted); }
+  .hq input { text-overflow: ellipsis; width: 320px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; -webkit-appearance: none; appearance: none; }
+  .hq input::placeholder { color: var(--muted); text-overflow: ellipsis; }
   .hq input:focus { outline: 2px solid var(--brand-text); outline-offset: 0; }
   @media (max-width: 1100px) { .hq input { width: 240px; } }
   @media (max-width: 760px) { .top-in { gap: 14px; } .nv { display: none; } .hq { flex: 1; min-width: 0; margin: 0; } .hq input { width: 100%; font-size: 16px; } }

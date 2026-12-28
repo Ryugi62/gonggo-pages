@@ -43,10 +43,9 @@ describe('U6 보관 5종 — 시험 3', () => {
 describe('U5 찾기 실물', () => {
   const f = pageOf('/find/');
   it('검색칸 + 칩 3 + 순서 = 4(≤5), 필터 시트·모달 없음, 앞 30행이 서버에 있다', () => {
-    expect(f).toContain(`placeholder="${SCREEN_COPY.find.search}"`);
-    expect((f.match(/data-chip=/g) ?? []).length).toBe(3);
-    expect(f).toContain('id="sort"');
-    expect(f).not.toMatch(/<dialog|role="dialog"|filter-sheet/);
+    expect(f).toContain('id="q"');
+    expect((f.match(/data-pop="/g) ?? []).length).toBe(3);   // §110: 누가 내나, 마감, 차례 셋을 작은 창으로
+    expect(f).not.toMatch(/<dialog|filter-sheet/);
     expect((f.match(FIND_ROW) ?? []).length).toBe(firstRows().length);
   });
   it('분류·대상·주별 내부 링크는 접힌 「분류별로 보기」에 남는다', () => {
@@ -61,14 +60,14 @@ describe('U5 찾기 실물', () => {
     expect(f).not.toContain('href="/portfolio/"');
   });
   it('머리줄 오른쪽은 내 정보 하나 · 「내가 낼 수 있나요?」 링크 없음', () => {
-    expect(f).toContain('<nav aria-label="주요 메뉴"><a href="/me/">내 정보</a></nav>');
+    expect(f).toMatch(/<nav class="me"[^>]*><a href="\/me\/"/);
     expect(f).not.toContain('>내가 낼 수 있나요?<');
   });
 });
 
 describe('U5 상세 실물', () => {
   const list = readdirSync('dist/g').filter((d) => existsSync(`dist/g/${d}/index.html`));
-  const open = list.map((s) => pageOf(`/g/${s}/`)).filter((h) => h.includes('id="fit-line"'));
+  const open = list.map((s) => pageOf(`/g/${s}/`)).filter((h) => h.includes('id="can"'));
   it('열린 상세에는 판정 줄·원문 한 줄·저장 토글·주 버튼 picksCta() 하나(채운 버튼 1개)', () => {
     expect(open.length).toBeGreaterThan(0);
     const h = open[0];
@@ -79,8 +78,8 @@ describe('U5 상세 실물', () => {
   });
   it('판정 줄은 제목·마감 요약 바로 아래(첫 화면 안) — AI 배지·누가 낼 수 있나요보다 앞', () => {
     const h = open.find((x) => x.includes('<h2>누가 낼 수 있나요?'))!;
-    expect(h.indexOf('id="fit-line"')).toBeLessThan(h.indexOf('<h2>누가 낼 수 있나요?'));
-    expect(h.indexOf('id="fit-line"')).toBeGreaterThan(h.indexOf('aria-label="마감"'));
+    expect(h.indexOf('id="can"')).toBeLessThan(h.indexOf('<h2>누가 낼 수 있나요?'));
+    expect(h.indexOf('id="can"')).toBeGreaterThan(h.indexOf('class="pn-d"'));
   });
   it('팀 대회 상세에만 「팀원 찾기」 행이 있다', () => {
     const withTeam = list.filter((s) => pageOf(`/g/${s}/`).includes('data-act="team"'));
@@ -106,8 +105,8 @@ describe('U6 내 정보·404 실물', () => {
     expect(m).not.toContain('알림을 보내지');
   });
   it('저장이 비면 3D + 한 줄만 — 주 버튼 없음(U9 2차: core me.cta null)', () => {
-    expect(m).toContain(EMPTY_STATE.emoji);
-    expect(m).toContain(SCREEN_COPY.saved.empty);
+    expect(m).toContain('id="saved-empty"');
+    expect(m).toContain('아직 저장한 공고가 없어요');
     expect(m).not.toContain(`>${EMPTY_STATE.cta}</a>`);
   });
   it('404는 같은 꼴 + 주 버튼 「나한테 맞는 대회 보기」 하나', () => {

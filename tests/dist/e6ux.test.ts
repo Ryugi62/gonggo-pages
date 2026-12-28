@@ -66,8 +66,8 @@ describe('§48 산출물', () => {
     expect(d).not.toMatch(/<p class="cq"[^>]*><span class="ck">/);
   });
   it('AC-223 필터 위치 줄 없음', () => { expect(filter).not.toContain('<nav class="crumb"'); });
-  it('AC-224 → §55 T1: 홈 고정 CTA = 추천(/start/), 마감 임박 전체 목록은 목록 아래 행', () => {
-    expect(home).toMatch(/<a class="cta" href="\/start\/">나한테 맞는 대회 보기<\/a>/);   // 세 문 통일 U2: core home.cta
+  it('AC-224 → §110: 홈에서 질문 3개로 가고, 찾기 앞 줄이 서버에 있다', () => {
+    expect(home).toContain('href="/start/"');   // §110: 질문 3개는 왼쪽 주제 끝과 폰 둘째 주제 다음 줄
     const find = read('dist/find/index.html');
     expect((find.match(FIND_ROW) ?? []).length).toBe(firstRows().length);   // U5: 마감 임박순 앞 30행이 서버에 있다(공모전만이 아니라 전체 칩 기본)
   });

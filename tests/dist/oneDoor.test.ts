@@ -40,7 +40,7 @@ describe('유료 글자 0', () => {
   it('/pro/는 무료 안내로 남아 있고 폼·결제 0', () => {
     const h = read('dist/pro/index.html');
     expect(seen(h)).toContain('무료');
-    expect(h).not.toMatch(/<form|<table|<input|id="pro"|api\/pro-request|static\.toss\.im/);
+    expect(h.replace(/<header[\s\S]*?<\/header>/, '')).not.toMatch(/<form|<table|<input|id="pro"|api\/pro-request|static\.toss\.im/);
   });
   it('약관·환불·처리방침은 그대로 존재', () => { for (const f of LEGAL) expect(existsSync(f), f).toBe(true); });
 });

@@ -98,12 +98,12 @@ describe('막힘 ② 상세 정리 — 중복 제거·회색 상자·행', () =>
       expect(b, s).not.toContain('class="card"');
       const sec = b.slice(b.indexOf('id="rel-h"'), b.indexOf('id="rel-h"') + 3000);
       expect(sec, s).not.toContain('class="item"');
-      expect(sec, s).toContain('class="bd');
+      expect(sec, s).toContain('class="row nr"');   // §110 줄은 날짜와 남은 날
     }
   });
   it('같은 문구 반복 없음: AI 규정·「그대로 옮겼어요」 ≤1, 자격 인용을 조항에서 되풀이하지 않음', () => {
     for (const s of slugs) { // 전수 — 표본이면 날마다 다른 공고가 걸려 문제를 늦게 안다(12/22)
-      const b = body(html(s));
+      const b = body(html(s)).replace(/ data-quote="[^"]*"/g, '');   // 고르면 보일 자격 원문(§110)은 아직 안 보이는 글
       expect((b.match(/AI 사용 규정을 찾지 못했/g) ?? []).length, s).toBeLessThanOrEqual(1);
       expect((b.match(/그대로 옮겼어요/g) ?? []).length, s).toBeLessThanOrEqual(1);
       const l = by.get(s);
@@ -167,7 +167,7 @@ describe('마감 시각 — 원문 인용과 대조', () => {
       if (!t) continue;
       n++;
       const h = body(html(s)).replace(/<span class="nb">([^<]*)<\/span>/g, '$1');   // 한 줄로 묶은 칸(§79)은 벗기고 글자만
-      expect(h, s).toMatch(new RegExp(`class="iv">[^<]*${t}`));   // 5회차: 마감 정보 행 값
+      expect(h.slice(h.indexOf('class="pn-d"'), h.indexOf('</header>', h.indexOf('class="pn-d"'))), s).toContain(t);   // §110: 마감은 색 첫머리에
       expect(l.deadlineTime, s).toBe(t);
     }
     expect(n).toBeGreaterThan(0);
@@ -177,7 +177,7 @@ describe('마감 시각 — 원문 인용과 대조', () => {
 describe('문구 — 해요체·상대 표현', () => {
   it('머리줄 오른쪽은 「내 정보」(U6: 옛 「내가 낼 수 있나요?」 링크는 머리줄에서 뺐다, 반말 없음)', () => {
     const h = html(slugs[0]);
-    expect(h).toContain('<nav aria-label="주요 메뉴"><a href="/me/">내 정보</a></nav>');
+    expect(h).toMatch(/<nav class="me"[^>]*><a href="\/me\/"/);
     expect(h).not.toContain('내가 낼 수 있나?');
   });
   it('동의 문구에 지난 날짜(2026-11-21) 없음 — 상대 표현', () => {

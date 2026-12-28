@@ -34,7 +34,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   import { prioritizeSaved, continueInputOf, continueHrefOf, shelfDetailUrl, savedOpenCount } from '../application/homeShelf.ts';
   import { recoverSaved, parseSaved, SAVED_KEY } from '../application/savedFlow.ts';
   import { kstNow, withTrack, type Tracked } from '../application/startFlow.ts';
-  import { openRowsNow } from '../application/findFlow.ts';
+  import { cleanTitle, openRowsNow } from '../application/findFlow.ts';
   import { rowLink } from '../application/rowView.ts';
   const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
   teamActivity(document.querySelector<HTMLElement>('.home-quick')!, BASE, '/team/#reqs');
@@ -47,7 +47,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   async function paintContinue() {
     const current=++continueGeneration;
     const shelf=document.getElementById('home-continue')!;
-    const clear=()=>{shelf.hidden=true;document.getElementById('cont-list')!.replaceChildren();};
+    // 다음에 열 때 비워 둘 높이(FindScreen의 첫 그림 전 스크립트가 읽는다)
+    const keep=(h:number)=>{shelf.style.minHeight='';try{const v=JSON.parse(read(SAVED_KEY)??'[]');localStorage.setItem('gk_cont_h',JSON.stringify({k:Array.isArray(v)?v.length:0,p:innerWidth<761,h}));}catch{/* 자리 두기는 덤 */}};
+    const clear=()=>{shelf.hidden=true;document.getElementById('cont-list')!.replaceChildren();keep(0);};
     const input = continueInputOf(read(SAVED_KEY), read('gk_usage'));
     prioritizeSaved(input,parseSaved(read(SAVED_KEY)),slug=>progressOf({getItem:read},slug));
     input.draft = latestDraft(read,draftKey);
@@ -64,14 +66,15 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     list.replaceChildren(...items.map((it) => {
       const li = document.createElement('li');
       const kind = it.kind === 'idea' ? HOME_SHELF_COPY.ideaSub : it.kind === 'draft' ? HOME_SHELF_COPY.draftSub : it.kind === 'frame' ? HOME_SHELF_COPY.frameSub : HOME_SHELF_COPY.savedSub;
-      li.append(rowLink({ ...it.row, prize: null }, { today, org: it.kind === 'saved' ? savedProgressText(read, it.row.slug, kind) : kind, href: continueHrefOf(it) })); return li;
+      li.append(rowLink({ ...it.row, name: cleanTitle(it.row.name), prize: null }, { today, org: it.kind === 'saved' ? savedProgressText(read, it.row.slug, kind) : kind, href: continueHrefOf(it) })); return li;
     }));
     const aliveSaved = got.filter((x) => input.savedSlugs.includes(x.slug)).length;
     const savedN = savedOpenCount(parseSaved(read(SAVED_KEY)).length, fetchedSaved.length, aliveSaved), savedShown = items.filter((x) => x.kind === 'saved').length;
     const more = document.getElementById('cont-more') as HTMLAnchorElement;
     more.hidden = savedN <= savedShown;
     if (savedN > savedShown) { more.textContent = HOME_SHELF_COPY.savedMore.replace('{n}', savedN.toLocaleString('ko-KR')); more.hidden = false; }
-    document.getElementById('home-continue')!.hidden = false;
+    shelf.style.minHeight='';shelf.hidden=false;
+    if(shelf.offsetHeight)keep(shelf.offsetHeight);
   }
   addEventListener('saved-change',()=>void paintContinue());
   addEventListener('storage',e=>{if(!e.key||e.key===SAVED_KEY||e.key.startsWith(PROGRESS_PREFIX)||e.key===LAST_DRAFT_KEY||e.key.startsWith(draftKey('')))void paintContinue();});

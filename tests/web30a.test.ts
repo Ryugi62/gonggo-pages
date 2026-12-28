@@ -4,7 +4,6 @@ import { readFileSync, existsSync } from 'node:fs';
 import { SCREEN_COPY } from '@gonggokok/core';
 
 const src = (p: string) => readFileSync(p, 'utf8');
-const MINIAPP_EMPTY_GO = '대회 찾아보기'; // ~/dev/gonggo-appsintoss/src/prep/screens.ts ME_EMPTY_GO 바이트
 
 describe('내 정보 저장 빈 상태 행동 버튼', () => {
   it('소스: saved-empty 안에 한 줄 다음 「대회 찾아보기」 링크 1개', () => {
@@ -21,7 +20,7 @@ describe('내 정보 저장 빈 상태 행동 버튼', () => {
     const i = h.indexOf('id="saved-empty"');
     const block = h.slice(i, h.indexOf('</div>', i));
     expect(block.split('<a ').length - 1).toBe(1);
-    expect(block).toContain(`>${MINIAPP_EMPTY_GO}</a>`);
+    expect(block).toContain('>공고 찾아보기</a>');   // 12/28 새 틀: 대회만이 아니라 모든 공고
     expect(h).not.toMatch(/class="cta"/);
   });
 });

@@ -29,7 +29,7 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
       const f = join(DIST, p);
       if (!f.startsWith(DIST) || !existsSync(f) || statSync(f).isDirectory()) { res.statusCode = 404; res.end('x'); return; }
       const send = () => { res.setHeader('content-type', MIME[extname(f)] ?? 'application/octet-stream'); res.end(readFileSync(f)); };
-      if (p === '/start/pool.json') void gate.then(send); else send();
+      if (p === '/start/all.json') void gate.then(send); else send();
     });
     await new Promise<void>((r) => srv.listen(0, '127.0.0.1', () => r()));
     base = `http://127.0.0.1:${(srv.address() as { port: number }).port}`;
@@ -37,13 +37,14 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
   });
   afterAll(async () => { release(); await browser?.close(); srv?.close(); });
   const hold = () => { gate = new Promise<void>((r) => { release = r; }); };
-  const rows = (pg: Page) => pg.evaluate(() => [...document.querySelectorAll('#list-wrap a.row')].slice(0, 30)
+  // 폰 첫 화면은 주제마다 줄 셋(#home-view), PC는 첫 주제 목록 — 보이는 쪽을 잰다(§110)
+  const rows = (pg: Page) => pg.evaluate(() => [...document.querySelectorAll(innerWidth <= 760 ? '#home-view a.row' : '#list-wrap a.row')].slice(0, 30)
     .map((a) => [a.getAttribute('href'), Math.round(a.closest('li')!.getBoundingClientRect().height), a.querySelector('.rt')!.textContent!.replace(/\s+/g, ' ').trim()].join(' | ')));
   const page = async (width: number, find?: string) => {
     const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 800 } });
     await ctx.route('**/*', (r) => r.request().url().startsWith(base + '/') ? r.continue() : r.abort());
     await ctx.addInitScript((f) => {
-      if (f && !sessionStorage.getItem('gk_t')) { sessionStorage.setItem('gk_find', f); sessionStorage.setItem('gk_t', '1'); }
+      if (f && !sessionStorage.getItem('gk_t')) { sessionStorage.setItem('gk_find', f); sessionStorage.setItem('gk_t', '1'); sessionStorage.setItem('gk_find_from_filter', '1'); }
       const w = window as unknown as { shift: number }; w.shift = 0;
       new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!(e as unknown as { hadRecentInput: boolean }).hadRecentInput) w.shift += (e as unknown as { value: number }).value; }).observe({ type: 'layout-shift', buffered: true });
     }, find ?? '');
@@ -55,14 +56,14 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
     const { ctx, pg } = await page(width);
     try {
       await pg.goto(base + path, { waitUntil: 'domcontentloaded' });
-      await pg.locator('#find-loading').waitFor();
+      await pg.locator('#list-wrap[aria-busy]').waitFor({ state: 'attached' });
       const sk = await pg.locator('#list-wrap').evaluate((e) => e.classList.contains('sk'));
       expect(sk).toBe(buildDay !== kstToday);   // 빌드 날짜가 오늘이 아니면 3일 안 마감 접는 선이 달라 B
       const before = await rows(pg);
       release();
-      await pg.waitForFunction(() => document.querySelector('#list-wrap [data-mark]'));
+      await pg.waitForFunction(() => !document.querySelector('#list-wrap')?.hasAttribute('aria-busy') && document.querySelector('#list-wrap [data-mark]'));
       if (!sk) expect(await rows(pg)).toEqual(before);
-      expect(before.length).toBe(30);
+      expect(before.length).toBeGreaterThanOrEqual(width <= 760 ? 30 : 20);
     } finally { await ctx.close(); }
   });
 
@@ -72,7 +73,7 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
     const { ctx, pg } = await page(width, JSON.stringify({ text: q, chip: 'all', sort: 'soon', due: 'all', shown: 30, y: 0 }));
     try {
       await pg.goto(base + '/find/', { waitUntil: 'domcontentloaded' });
-      await pg.locator('#find-loading').waitFor();
+      await pg.locator('#list-wrap[aria-busy]').waitFor({ state: 'attached' });
       expect(await pg.locator('#list-wrap').evaluate((e) => e.classList.contains('sk') && getComputedStyle(e).pointerEvents === 'none')).toBe(true);
       expect(await pg.locator('#soon-row').isVisible()).toBe(false);   // 검색어가 있으면 3일 안 마감 줄은 안 접는다 — 처음부터 자리 없음
       setTimeout(release, 600);
@@ -80,10 +81,10 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
       await pg.waitForTimeout(800);
       expect(await pg.locator('#list-wrap a.row').count()).toBe(n);
       expect(await pg.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.1);
-      if (!n) {   // 결과 없음 칸 안 순서: 그림 → 글 → 설명 → 초기화 단추
-        const order = await pg.locator('#empty > *:not([hidden])').evaluateAll((es) => es.map((e) => e.tagName + (e.id ? '#' + e.id : '')));
-        expect(order[order.length - 1]).toBe('BUTTON#reset-find');
-        expect(order[0]).toBe('IMG');
+      if (!n) {   // 결과 없음: 글, 할 일, 주제로 가는 줄(§110). 풀 필터가 없으면 필터 풀기도 없다
+        expect(await pg.locator('#empty').innerText()).toContain('맞는 공고가 없어요');
+        expect(await pg.locator('#reset-find').isVisible()).toBe(false);
+        expect(await pg.locator('#empty-topics a').count()).toBe(4);
       }
     } finally { await ctx.close(); }
   });

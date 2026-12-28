@@ -118,8 +118,12 @@ var p=new URLSearchParams(location.search),t=p.get('t'),n=(performance.getEntrie
 list=!!(t||p.get('q')||p.get('c')||p.get('s')||String(f.text||'').trim()||f.shelf||f.topic||f.audience||(f.due&&f.due!=='all')||(f.chip&&f.chip!=='all')||(back&&sessionStorage.getItem('gk_find_soon')==='1')||location.hash==='#cal');
 if((list&&t!==g.dataset.first)||f.y>0||(f.sort&&f.sort!=='prep')||localStorage.getItem('gk_start'))sk=true;
 var d=back&&JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)list=sk=true;
-if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementById('view-t').textContent=t}
-}catch(e){sk=true}if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add('wait');document.getElementById('soon-row').classList.add('pre')}fit()})();</script>
+if(list){g.classList.add('sel');if(t&&t!==g.dataset.first)document.getElementById('view-t').textContent=t}
+}catch(e){sk=true}
+/* 돌아온 사람의 선반은 늦게 온다. 지난번 높이(없으면 저장 수로 어림)만큼 자리를 먼저 둬 아래가 안 밀리게 */
+if(!list)try{var c=document.getElementById('home-continue'),v=JSON.parse(localStorage.getItem('gk_saved')||'[]'),k=Array.isArray(v)?v.length:0,h=JSON.parse(localStorage.getItem('gk_cont_h')||'null');
+h=h&&h.k===k&&h.p===(innerWidth<761)?h.h:k?34+Math.min(k,3)*(innerWidth<761?90:85):0;if(h>0){c.style.minHeight=h+'px';c.hidden=false}}catch(e){}
+if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add('wait');document.getElementById('soon-row').classList.add('pre')}fit()})();</script>
 
 {/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 구역(목록 아래). 접힘으로 두면 눌러 볼 수 없는 링크가 되어 평범한 구역으로 둔다. 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}
 <section class="find-more" aria-labelledby="cat-h">
@@ -151,7 +155,7 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
   .pop[hidden] { display: none; }
   .pop button, .pop a { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
   .pop button[aria-checked=true] { background: var(--card); }
-  .pop button[aria-checked=true]::after { content: ''; width: 6px; height: 11px; margin-right: 4px; border: solid var(--brand-text); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .pop button[aria-checked=true]::after { content: ''; padding: 5.5px 3px; margin-right: 4px; border: solid var(--brand-text); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
   .pop a { margin-top: 8px; border-top: 1px solid var(--line); border-radius: 0; color: var(--sub); font-size: 14px; }
   @media (hover: hover) { .ch:not(.on):hover { background: var(--pressed); } .pop button:hover { background: var(--card); } .pop a:hover { color: var(--text); } .more:hover { background: var(--pressed); } }
   .more { width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
@@ -160,6 +164,7 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
   .none { margin: 0; padding: 32px 0 20px; }
   .none .line { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
   .none .btn { margin-top: 20px; }
+  .none .btn[hidden] { display: none; }
   .none .rows { margin: 20px 0 0; padding: 0; list-style: none; }
   .ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 700; text-decoration: none; }
   .ask small { font-size: 14px; font-weight: 400; color: var(--sub); }
@@ -187,7 +192,7 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
   .watch-list button { background: var(--card); }
   .watch-toggle { margin: 0; }
   .home-side { display: flex; flex-wrap: wrap; gap: 8px; }
-  .home-side:has(> :not([hidden])) { margin-bottom: 20px; }
+  .home-side:has(> :not([hidden], :empty)) { margin-bottom: 20px; }
   .home-side > button, .home-side > a { min-height: 40px !important; width: auto !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 10px !important; background: var(--card) !important; color: var(--text) !important; font: inherit; font-size: 14px !important; font-weight: 600 !important; }
   .home-side > [hidden] { display: none !important; }
   .home-sec { margin: 0 0 28px; }
@@ -213,12 +218,14 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
   @media (prefers-reduced-motion: reduce) { #list-wrap.sk .cd, #list-wrap.sk .row { animation: none; } }
   .find-more { margin-top: 56px; }
   .find-more h2 { margin: 0; }
+  .pg.sel #home-continue { display: none; }   /* 고르거나 찾는 중에는 결과부터. .list라고 쓰면 Layout의 옛 .list 격자가 폰을 232로 좁힌다 */
   @media (min-width: 761px) { #home-view { display: none; } }
+  @media (min-width: 761px) and (max-width: 1100px) { .hh { display: block; } .hh .ch-row { margin-top: 12px; } }
   @media (max-width: 760px) {
     main.wrap:has(#find-pg) { padding-top: 0; padding-inline: 0; }
     .fm > :not(#home-view, .h1, .pop), .fm > .h1, #home-view > :not(.jp) { margin-inline: var(--pad); }
-    .pg:not(.list) #topic-view, .pg.list #home-view, .pg.list .h1 { display: none; }
-    .pg:not(.list) .h1 { position: static; width: auto; height: auto; clip: auto; margin-block: 0; padding: 10px 0 6px; font-size: 27px; line-height: 1.28; letter-spacing: -.04em; }
+    .pg:not(.sel) #topic-view, .pg.sel #home-view, .pg.sel .h1 { display: none; }
+    .pg:not(.sel) .h1 { position: static; width: auto; height: auto; clip: auto; margin-block: 0; padding: 10px 0 6px; font-size: 27px; line-height: 1.28; letter-spacing: -.04em; }
     .hh { display: block; margin-bottom: 12px; padding-top: 10px; }
     .hh h2 { display: flex; align-items: baseline; font-size: 27px; }
     .up-home { display: block; flex: none; align-self: center; width: 32px; height: 44px; position: relative; }
@@ -235,7 +242,7 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
     .ask.q3 { margin-top: 20px; }
     .home-side { padding-top: 12px; }
   }
-  @media (max-width: 760px) { .home-side:not(:has(> :not([hidden]))) { padding: 0; } }
+  @media (max-width: 760px) { .home-side:not(:has(> :not([hidden], :empty))) { padding: 0; } }
 </style>
 
 <script>
@@ -466,7 +473,7 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
   /** 고른 조건 표시(제목, 왼쪽 켜진 점, 단추 글, 풀기 칩, 찾는 말) — 목록 자료와 상관없이 조건만 보고 그린다(§104). 이 표시를 그리는 곳은 여기 하나 */
   function paintPicks() {
     const q = eff(), text = st.text.trim(), dot = text ? '' : q.shelf ?? '';
-    pg.classList.toggle('list', !bare());
+    pg.classList.toggle('sel', !bare());
     $('view-t').textContent = text ? '찾은 공고' : q.shelf || (choice.open ? '마감 달력' : '고른 공고');
     document.querySelectorAll<HTMLAnchorElement>('#topics [data-t]').forEach((a) => { const on = a.dataset.t === dot; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     const set = (k: string, label: string, on: boolean) => { const b = document.querySelector<HTMLButtonElement>(`[data-pop=${k}]`)!; b.textContent = label; b.classList.toggle('on', on); };
@@ -615,7 +622,7 @@ if(list){g.classList.add('list');if(t&&t!==g.dataset.first)document.getElementBy
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   jp.addEventListener('click', (e) => { const i = jumps.indexOf((e.target as Element).closest('a') as HTMLAnchorElement); if (i < 0) return; e.preventDefault(); secs[i]!.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });
   const follow = () => {
-    if (!phone.matches || pg.classList.contains('list')) return;
+    if (!phone.matches || pg.classList.contains('sel')) return;
     let c = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 90) c = i; });
     jumps.forEach((a, i) => { const on = i === c; if (on && !a.classList.contains('on')) jp.scrollTo({ left: a.offsetLeft - 20, behavior: calm.matches ? 'auto' : 'smooth' }); a.classList.toggle('on', on); });
   };
