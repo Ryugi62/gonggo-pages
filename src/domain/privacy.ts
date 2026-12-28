@@ -16,7 +16,7 @@ export const FORBIDDEN_TOKENS: ForbiddenToken[] = [
   { label: 'opp-', re: /opp-/i },
   { label: 'GO', re: word('GO') },
   { label: 'GU', re: word('GU') },
-  { label: 'hold', re: word('hold', 'i') },
+  { label: 'hold', re: /(?<![A-Za-z])(?<!buy[- ]and[- ])hold(?![A-Za-z])/i }, // 투자 말 buy-and-hold는 주최 글이다(§122)
   // 내부 메모 표지(방어 심층)
   { label: 'ryugi', re: /ryugi/i },
   { label: 'Jarvis', re: /jarvis/i },

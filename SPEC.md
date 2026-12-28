@@ -1467,3 +1467,12 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-121-3 남는 기준이 없으면 심사 기준 칸을 보이지 않는다.
 - AC-121-4 `data/kit.json`의 인용과 초안 서버가 읽는 글은 그대로다.
 - 검사: 공용 `criteriaStray1229.test.ts`, 웹 `tests/criteriaStray1229.test.ts`.
+
+## §122 심사 기준은 원문 끝까지 (2026-12-29)
+**까닭**: 인용을 모을 때 400자를 떠서 300자에서 잘라 뒤쪽 항목과 배점이 안 보였다(#29ef, Hack Uttar Pradesh 2026, Code for Humanity). 「…」 없이 문장 끝에서 조용히 끊긴 것(QuantFest, Build Beyond)과, 심사 기준이 아닌 자리를 짚은 것(Imagica Build, HackSmart 2.0, Hack'A'Day, INCURSION 1.0)도 있었다.
+- AC-122-1 데브포스트는 심사 기준 묶음(`judging-criteria`)의 끝까지 싣는다. 나머지는 원문을 읽고 `data/criteria-span.json`에 적은 처음 말과 끝 말 사이를 원문에서 잘라 싣는다. 싣는 글은 모두 원문 글자다.
+- AC-122-2 짚은 말이 원문에 없으면 싣지 않는다. 옛 자리로 대신하지 않는다.
+- AC-122-3 이은 글에 문의, 상금, 주소가 딸려 오면 만들기가 멈춘다.
+- AC-122-4 상세, 준비 화면, 복사 글이 이은 글을 쓴다. 인용이 바뀌면 이은 글도 쓰지 않는다. `data/kit.json`과 초안 서버가 읽는 글은 그대로다.
+- AC-122-5 아직 끝이 잘린 공고는 `scripts/criteria-lines.ts`가 이름을 찍는다.
+- 검사: `tests/criteriaFull1229.test.ts`.

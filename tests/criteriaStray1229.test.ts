@@ -17,6 +17,6 @@ describe('SPEC §121', () => {
   });
   it('실린 나눈 줄에는 뺀 글이 없다', () => {
     const solid = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').replace(/배점|Points/g, '');
-    for (const { q: raw, lines } of Object.values(readCriteriaLines())) { const kept = criteriaOnly(raw); if (kept !== raw) for (const l of lines) expect(solid(kept)).toContain(solid(l)); }
+    for (const { q, full, lines } of Object.values(readCriteriaLines())) { const raw = full ?? q; if (full) expect(criteriaOnly(full)).toBe(full); const kept = criteriaOnly(raw); if (kept !== raw) for (const l of lines) expect(solid(kept)).toContain(solid(l)); }
   });
 });

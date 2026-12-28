@@ -88,6 +88,7 @@ export function criteriaLines(quote: string, raw: string): string[] | null {
     const ask = lines.findIndex((l) => CONTACT.test(l)); // 문의 이름과 전화는 심사 기준이 아니다
     if (ask > 0) lines.splice(ask);
     for (let i = lines.length - 1; i > 0; i--) if (/^[a-z]/.test(lines[i]!) && /[a-z,]$/.test(lines[i - 1]!) && lines[i - 1]!.length > 40) lines.splice(i - 1, 2, `${lines[i - 1]} ${lines[i]}`); // 문장 가운데서 바꾼 줄
+    for (let i = lines.length - 1; i > 0; i--) if (/^[:：]\s/.test(lines[i]!)) lines.splice(i - 1, 2, `${lines[i - 1]} ${lines[i]}`); // 이름 다음 줄이 쌍점으로 시작하면 그 이름의 설명이다
     if (lines.length) lines[0] = lines[0]!.replace(/^[\s:：,.·]+/, '');
     if (/^\(?\d{1,3}%\)?\s*:?$/.test(lines[0] ?? '')) lines.shift(); // 이름표 「Judging (100%):」의 꼬리
     if (cut && ask < 1 && lines.length) lines.push(`${lines.pop()}…`);
