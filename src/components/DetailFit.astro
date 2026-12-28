@@ -142,7 +142,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       }
     } catch { /* 저장소를 못 읽으면 줄 없이 */ }
   }
-  void drawSide(document.getElementById('sib'));   // 왼쪽 같은 주제 목록(PC 1101 이상)
+  drawSide(document.getElementById('sib'));   // 왼쪽 같은 주제 목록(PC 1101 이상, 창을 넓혀도)
 
   // PC 상자가 창보다 길면 따라오지 않는다(아래 줄을 못 누르게 되는 것 방지)
   const acts = document.querySelector<HTMLElement>('.acts');

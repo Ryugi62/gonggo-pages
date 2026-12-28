@@ -8,8 +8,16 @@ export function nearRows(rows: readonly SideRow[], slug: string, today: string, 
   const at = rows.findIndex((r) => r[0] === slug);
   return [...rows.slice(at + 1), ...rows.slice(0, Math.max(at, 0))].filter((r) => r[0] !== slug && (leftDays(r[2], today) ?? 1) > 0).slice(0, n);
 }
-export async function drawSide(box: HTMLElement | null): Promise<void> {
-  if (!box || !matchMedia('(min-width: 1101px)').matches) return;
+type Wide = Pick<MediaQueryList, 'matches' | 'addEventListener'>;
+/** PC 폭이면 바로, 좁게 열었으면 처음 넓어질 때 한 번만 그린다(폰은 목록을 받지 않는다) */
+export function onceWide(wide: Wide, draw: () => void): void {
+  if (wide.matches) draw();
+  else wide.addEventListener('change', draw, { once: true });   // 좁은 데서 처음 바뀌면 늘 넓어진 것이다
+}
+export function drawSide(box: HTMLElement | null): void {
+  if (box) onceWide(matchMedia('(min-width: 1101px)'), () => void fillSide(box));
+}
+async function fillSide(box: HTMLElement): Promise<void> {
   try {
     const r = await fetch(`/start/t/${box.dataset.n}.json`, { signal: AbortSignal.timeout?.(8000) });
     if (!r.ok) return;
