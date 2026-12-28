@@ -130,9 +130,12 @@ function isTitle(q: string, name?: string): boolean {
   return b.length >= 6 && (a.includes(b) || b.includes(a));
 }
 
-/** 메모에 옮길 때 110자 안팎에서 잘린 인용 — 문장 끝이 아니면 「…」로 잘림을 드러낸다 */
+/** 가운데서 끊긴 표시 — 괄호가 안 닫혔거나 뒤말이 와야 하는 말로 끝난다 */
+const OPEN_END = /(?:[가-힣](?:을|를|의|은|는|한|된|및|며|고|거나)|또는|[,:]|\b(?:the|a|an|of|and|or|to|in|for|with|by|that|which|who))$/i;
+const count = (q: string, re: RegExp) => (q.match(re) ?? []).length;
+/** 메모에 옮길 때 끊긴 인용만 「…」로 드러낸다. 길다는 것만으로는 붙이지 않는다 — 다 실린 글이 더 있는 것처럼 보였다(§120) */
 function markCut(q: string): string {
-  return q.length >= 100 && !/[.。!?)\]」다요음함임능됨]$/.test(q) ? `${q}…` : q;
+  return q.length >= 100 && (OPEN_END.test(q) || count(q, /[(（]/g) > count(q, /[)）]/g)) ? `${q}…` : q;
 }
 
 export function deriveAiUse(clauses: Clause[]): AiUseVerdict {

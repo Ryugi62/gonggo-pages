@@ -54,8 +54,8 @@ describe('AC-95 내보내기 병합', () => {
     const bad = exportPublicListings(rows as any, TODAY, new Map([[noQuote.url, '확인 필요 …']])).listings;
     expect(bad.find((l) => l.slug === noQuote.slug)!.eligibilityQuote).toBeNull();
   });
-  it('300자를 넘으면 자른다', () => {
-    const long = exportPublicListings(rows as any, TODAY, new Map([[noQuote.url, '가 나 '.repeat(200)]])).listings;
-    expect(long.find((l) => l.slug === noQuote.slug)!.eligibilityQuote!.length).toBeLessThanOrEqual(301);
+  it('800자를 넘으면 자른다(§120)', () => {
+    const long = exportPublicListings(rows as any, TODAY, new Map([[noQuote.url, '가 나 '.repeat(300)]])).listings;
+    expect(long.find((l) => l.slug === noQuote.slug)!.eligibilityQuote!.length).toBeLessThanOrEqual(801);
   });
 });

@@ -9,13 +9,15 @@ const ELIG_LABEL = '(?:참가\\s*자격|지원\\s*자격|신청\\s*자격|응모
 const ELIG_RE = new RegExp(`${ELIG_LABEL}\\s*[:：]?\\s*「((?:[^「」]|「[^「」]{0,200}」){2,800})」(?![가-힣][^·\\n「」]*」)`, 'g'); // 안쪽 「법 이름」까지 한 문장(12/22 — 안쪽 」에서 잘려 자격이 아닌 글이 실렸다)
 /** 내부 메모로 쓴 「」(공고 원문이 아님) */
 const INTERNAL_QUOTE_RE = /줄\s*없음|미판독|판독\s*전|Live page|[{}]|미기재|확인\s*필요|미확인|원문\s*없음|본문\s*없음|\.\.\.|…/;
-const MAX_QUOTE = 300;
+const MAX_QUOTE = 800; // ELIG_RE가 읽는 길이와 같다(§120 — 300자에서 끊기면 뒤 조건이 사라졌다)
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+/** 너무 길면 마지막 문장 끝에서 멈춘다. 문장 끝이 앞쪽에만 있으면 낱말 사이에서 끊고 「…」로 드러낸다 */
 function clip(s: string, max: number): string {
   if (s.length <= max) return s;
-  const cut = s.slice(0, max);
+  const cut = s.slice(0, max), ends = [...cut.matchAll(/(?:[다요]\.|[.!?])(?=\s)/g)], end = ends.length ? ends.at(-1)!.index + ends.at(-1)![0].length : 0;
+  if (end > max * 0.5) return cut.slice(0, end);
   const sp = cut.lastIndexOf(' ');
   return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).trim()}…`;
 }
@@ -30,7 +32,7 @@ export const eligSide = (q: string): string => {
   return (/니다\.?$/.test(before) ? after : before) || q;
 };
 
-/** 자격 인용 후보 한 줄을 공개 가능한 꼴로: 공백 정리 → 내부 메모 흔적·금지 토큰 거름 → MAX_QUOTE로 자름. 못 쓰면 null. */
+/** 자격 인용 후보 한 줄을 공개 가능한 꼴로: 공백 정리 → 내부 메모 흔적·금지 토큰 거름 → MAX_QUOTE를 넘으면 문장 끝까지만. 못 쓰면 null. */
 export function sanitizeQuote(raw: string): string | null {
   const q0 = eligSide(squash(raw));
   const q = q0.length >= 2 ? scrubQuote(q0) ?? '' : q0; // 내부 분석 메모 문단은 버린다(SPEC §32)
