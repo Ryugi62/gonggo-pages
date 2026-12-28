@@ -657,7 +657,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   for (const m of [phone, mid]) m.addEventListener('change', () => { if (pool) paint(); else paintPicks(); });
   $('applied').addEventListener('click', () => { st.chip = 'all'; changed(); });
   $('facet-clear').addEventListener('click', () => { st.topic = ''; changed(); });
-  const setSoon = (on: boolean) => { if (on) pin(); soonOnly = on; changed(); };
+  const setSoon = (on: boolean) => { if (!on) { soonOnly = false; changed(); return; } leave(); pin(); soonOnly = true; go(); };   // 누르면 기록이 하나 늘어 뒤로 가기로 보던 목록에 돌아온다
   $('soon-row').addEventListener('click', () => { setSoon(true); $('soon-chip').focus({ preventScroll: true }); });
   $('soon-chip').addEventListener('click', () => { setSoon(false); $('soon-row').focus({ preventScroll: true }); });
   if (cond) document.querySelectorAll<HTMLAnchorElement>('[data-q3]').forEach((a) => { a.href = '/start/picks/'; const s = a.querySelector('span')!; s.textContent = '나한테 맞는 공고 보기'; });
