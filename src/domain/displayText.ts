@@ -9,15 +9,23 @@ export function cleanDisplay(s: string): string {
 const DANGLING = /[\s,，·、:：;-]*(?:및|또는|그리고|혹은|등의|등|…|\.{3})?[\s,，·、:：;-]*$/;
 const END = /[.。!?」』)다요음함임됨니다]$/;
 
-/** 인용 꼬리가 접속어·쉼표·말줄임에서 끊겼으면 꼬리만 걷고, 문장 끝이 아니면 마지막 문장 경계까지 자른다 */
+/** 접속어·쉼표로 끝남 = 글이 끊긴 흔적(「등」과 낱말 뒤 말줄임은 꼬리만 걷고 앞글은 남긴다) */
+const HANGING = /(?:(?:^|\s)(?:및|또는|그리고|혹은)|등의|[,，·、:：;-])\s*$/;
+/** 수집이 자격 글을 자르는 길이. 이 길이에 딱 걸린 글만 꼬리가 끊겼을 수 있다 */
+const CLIP = [199, 200];
+/** 문장이 끝난 자리 — 「필요 없음」·「주요 업종」의 요, 「다 구간」의 다, 날짜와 줄임말(U.S.)의 점은 아니다 */
+const SENTENCE = /(?<![\d\s]|\b[A-Z]|\s[가-힣])\. |[가-힣]다 |[세어아해에예려네]요 /g;
+
+/** 문장 뒤에 다음 칸 제목만 딸려 온 꼬리(「가능합니다. 응모 방법」) */
+const NEXT_HEAD = /(?<=[.。]\s*)[●■○◆※]?\s*(?:응모|참가|신청|접수|지원|모집|활동|심사|공모|제출)\s?(?:방법|내용|부문|일정|기간|혜택|서류)(?:\s?및\s?[가-힣]{2,4})?$/;
+/** 끊긴 인용이면 꼬리를 걷고 마지막 문장 끝까지만 남긴다. 끊기지 않은 글은 버리지 않는다(12/28: 뒤에 온 「지원 불가」 줄이 사라지던 것) */
 export function tidyQuote(q: string): string {
-  const t = cleanDisplay(q).trim();
+  const t = cleanDisplay(q).trim().replace(NEXT_HEAD, '').trim();
   if (END.test(t)) return t;
   const body = t.replace(DANGLING, '').trim();
-  if (END.test(body)) return body;
-  const cut = Math.max(body.lastIndexOf('. '), body.lastIndexOf('다 '), body.lastIndexOf('요 '));
-  if (body.length >= 20 && cut >= body.length * 0.4) return body.slice(0, cut + 1).trim();
-  return body;
+  if (END.test(body) || (!CLIP.includes(t.length) && !HANGING.test(t))) return body;
+  const cut = [...body.matchAll(SENTENCE)].reduce((_, m) => m.index + m[0].length - 1, -1);
+  return body.length >= 20 && cut >= body.length * 0.4 ? body.slice(0, cut).trim() : body;
 }
 
 const MARK_BASE = '\\d{1,2}[).]\\s|[①-⑳]|[■□●○◆◇▶▪※•*]\\s?';

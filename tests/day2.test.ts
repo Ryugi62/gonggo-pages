@@ -62,6 +62,21 @@ describe('AC-139 표시 글자', () => {
     expect(tidyQuote('만 19세 이상 선정절차 및')).toBe('만 19세 이상 선정절차');
     expect(tidyQuote('대한민국 국민 누구나')).toBe('대한민국 국민 누구나');
   });
+  it('12/28 끊기지 않은 자격 글은 뒤를 버리지 않는다 — 「필요 없음」이 「필요」로, 「지원 불가」 줄이 사라지던 것', () => {
+    for (const q of [
+      '장기 과정: 일본어 학습이력 150시간 이상 또는 JLPT N5~N2 자격 보유자(단기 과정은 필요 없음) 해외 여행 및 일본 비자 발급에 결격 사유가 없는 자',
+      '매 학기 전체 평점 B0 이상(4.5 만점 기준 3.0 이상) 다문화 가정 지원자는 학자금 지원구간 다 구간 이하',
+      '2027년 1학기 입학생, 복학예정자 지원 가능. 졸업유예자 지원 불가',
+      '본점과 사업장이 모두 경남에 소재하고, 2026. 1. 1. 기준 직접수출실적 보유 기업',
+    ]) expect(tidyQuote(q)).toBe(q);
+    expect(tidyQuote('2인 이상 공동 창작 가능합니다. 응모 방법')).toBe('2인 이상 공동 창작 가능합니다.');
+    expect(tidyQuote('모든 언어 가능. ● 모집 내용')).toBe('모든 언어 가능.');
+  });
+  it('12/28 수집이 200자에서 끊은 글만 마지막 문장까지 — 날짜의 점과 「필요」·「주요」는 문장 끝이 아니다', () => {
+    const cut = (s: string) => s.padStart(200, '가');
+    expect(tidyQuote(cut('문의는 해당 기관으로 하시기 바랍니다. 선정절차 및 평가방법 신'))).toMatch(/바랍니다\.$/);
+    expect(tidyQuote(cut('이수한 사람이 신청할 수 있습니다. 동의가 필요 시 2026. 12. 31. 기준으로 주요 사업장을 둔 곳'))).toMatch(/있습니다\.$/);
+  });
 });
 
 // 가짜 DOM — DAY_SCRIPT가 쓰는 좁은 API만(querySelectorAll·getAttribute·setAttribute·removeAttribute·classList·textContent·hidden)
