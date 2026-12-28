@@ -1366,3 +1366,11 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-110-10 Given PC에서 고르는 창이 열림 When 바깥을 누름 Then 창만 닫히고 그 누름은 아래 공고나 단추로 이어지지 않는다.
 - AC-110-7 Given 새 틀의 상세 When 지으면 Then 40KB 안이고 공고 내용을 던 쪽이 0이다. 줄 스타일은 shelfRow.css만 싣고, PC 두 칸과 세 칸은 `/detail-wide.css`(761px부터)로 뺀다.
 - AC-110-11 Given 열린 공고 상세나 독립 앱 When 「나도 낼 수 있나요」에서 답을 고름 Then 자격 글과 공고 내용의 자격 묶음이 모두 그 사람을 받는다는 말뿐이고 나이, 지역, 학년, 성적, 사업자 같은 다른 조건이 한 마디도 없을 때만 「낼 수 있어요」다. 잘린 글, 모음 사이트 분류 칸 값뿐인 글(대상 제한 없음), 겪은 일을 써야 하는 공고는 「공고문에서 확인해 주세요」다. 이 규칙은 「못 내요」를 만들거나 없애지 않는다(공용 `welcome.ts`, 웹 `welcomed.ts`가 지을 때 한 번 채움, `pool.json` 조건 칸 9번째).
+
+## §111 앱이 받는 공고 내용 파일 (2026-12-28)
+**까닭**: 독립 앱의 목록 자료에는 공고 내용이 없어 상세가 분류와 원문 줄에서 끝났다. 목록에 다 실으면 무거우니 공고마다 작은 파일로 나눠 상세를 열 때만 받는다. 웹 화면과 상세 HTML은 바꾸지 않는다.
+- AC-111-1 Given 열린 공고 When 지으면 Then `/app-data/body/<slug>.json`이 공고마다 하나 있다. 글이 없는 공고도 빈 파일이 있다. 마감된 공고는 만들지 않는다.
+- AC-111-2 칸은 intro(영어 원문의 한국어 안내), lead와 rest(공고 내용), who(자격 줄), summary, criteria, prep, facts(정리한 내용 셋), clauses(이름, 물음, 원문)다. 없는 칸은 키가 없다. 글은 고치지 않는다.
+- AC-111-3 상세 쪽과 파일은 같은 셈(`noticeDoc.ts`)을 쓴다. 파일의 글은 상세 쪽에 모두 있다. 자격은 웹이 자격 줄에 이미 보여 뺀 첫 줄까지 싣는다.
+- AC-111-4 하나가 40KB를 넘지 않는다.
+- 검사: `tests/noticeDoc1228.test.ts`, `tests/dist/noticeDocDist.test.ts`.

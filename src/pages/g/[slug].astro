@@ -6,11 +6,11 @@ import RelatedRows from '../../components/RelatedRows.astro';
 import { index, allListings as listings, generatedAt, today, nowHM, prepSlugs, kitOf, prepOf, bodyOf, bodyUrls, teamlessOf, lendSet } from '../../adapters/site/data.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { audienceOf } from '../../domain/bodyElig.ts';
-import { detailBodyBlocks, splitBody, whoLineOf, isBodyHead, isBodyLabel, bodyText, isEnglishBody, englishIntro } from '../../application/detailBody.ts';
+import { isBodyHead, isBodyLabel, bodyText, englishIntro } from '../../application/detailBody.ts';
 import { categorySlug, tagSlug } from '../../domain/category.ts';
 import { dDayLabel, formatDate, keepDate, ROOM } from '../../domain/format.ts';
 import { isOpen, isClosed, noDateText, deadlineDisplay, deadlineTimeOf } from '../../domain/freshness.ts';
-import { tidyQuote, quoteLines, eligibilityText, eligQuoteShown } from '../../domain/displayText.ts';
+import { noticeParts } from '../../application/noticeDoc.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import { calendarDays } from '../../domain/ics.ts';
 import Keep from '../../components/Keep.astro';
@@ -21,7 +21,7 @@ import { isAudition } from '../../domain/topic.ts';
 import { SITE_NAME } from '../../infrastructure/config.ts';
 import { abroadNotes } from '../../application/abroadFilter.ts';
 import { OPPORTUNITIES, TRACKS } from '../../portfolio/content.ts';
-import { CLAUSE_LABEL, dedupeClauses, clausesFound, clauseFoldTitle } from '../../domain/clause.ts';
+import { CLAUSE_LABEL, clausesFound, clauseFoldTitle } from '../../domain/clause.ts';
 import { searchTitle, searchDescription, pageFaq, faqJsonLd, aiUseSentence, CLAUSE_QUESTION } from '../../domain/searchLanding.ts';
 
 export function getStaticPaths() {
@@ -41,12 +41,8 @@ const related = closed ? [...relLater, ...relPool.filter((x) => !relLater.includ
 const readCard = isAudition(l) ? null : readCardOf(l.category); // 오디션·캐스팅류는 읽는 법 행 없음(SPEC §32) // SPEC §30 — 4칸은 /g/<slug>/read/ 별도 화면, 상세엔 한 줄 진입(장학은 4칸 데이터가 없어 진입 행 없음)
 const dispTime = deadlineDisplay(l); // 00:00은 싣지 않는다(SPEC §35 AC-142, 안내 문구는 §37에서 뺌)
 const deadlineText = l.deadline ? `${trackPrefix(l)}${formatDate(l.deadline, today)}${dispTime.time ? ` ${dispTime.time}` : ''}` : noDateText(l);
-const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
-const eligTidy = eligRaw ? tidyQuote(eligRaw) : '';
-const body = closed ? { lead: [], rest: [], who: null } : splitBody(bodyOf(l.url), eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
-const bodyWho = closed ? undefined : whoLineOf([...body.lead, ...body.rest]);
 const audience = audienceOf(l); // 원문으로 확인된 대상만 들어 있다(§67 body-elig)
-const eligAll = body.who?.join('\n') ?? eligQuoteShown({ ...l, tags: audience }); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
+const { eligRaw, body, bodyWho, eligAll, whoAll, clauses, bodyEn, bodyBlocks } = noticeParts({ l, closed, lines: bodyOf(l.url), audience, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §111 앱의 공고 내용 파일과 같은 셈
 const audienceShown = eligTagNames(audience, l.constraints.business, [eligRaw, eligAll, bodyWho].filter(Boolean).join('\n'));   // 자격 줄에서만 부르는 이름 — 창업자 꼬리표는 (예비)창업자 또는 사업자(12/25 정한 모양). 꼬리표 자료·입구는 그대로
 const tagLinks = l.constraints.abroad ? [] : audience.map((t, i) => ({ name: audienceShown[i]!, href: `/t/${tagSlug(t.replace(/ 등$/, ''))}/` }));   // 자격 행 값 안 링크(아래 칩 대신 — 태그 허브 링크는 그대로)
 // 자격 줄 — 원문 대상 줄이 짧고 대상 낱말로 끝나면 꼬리표 대신 그 줄(12/25 정한 모양). 그 줄을 보였으면 아래 「누가 낼 수 있나요?」의 같은 첫 줄은 뺀다
@@ -61,22 +57,18 @@ const whoFromBody = (() => {
 })();
 const eligSource = (() => { const q = fitView(toCoreListing(l), null).quote ?? whoFromBody; return q && !/기타$/.test(q) ? snipTidy(plainQuote(q)) : null; })();
 const eligRow = infoRows({ deadlineText: null, ddayLabel: null, tags: audienceShown, eligSource, keepTags: !!l.constraints.abroad, unsure: !!l.constraints.unsure })[1]!;
-const whoLines = eligAll ? dropShownLine(body.who ?? quoteLines(tidyQuote(plainQuote(eligAll))), eligRow.quote ? eligRow.value : null) : [];
+const whoLines = dropShownLine(whoAll, eligRow.quote ? eligRow.value : null);
 const elig = whoLines.length ? whoLines.join('\n') : null;
 const hasClauseInfo = clausesFound(l); // 못 찾은 조항 줄은 숨긴다(SPEC §35 AC-145)
 // SPEC §15 — 고객이 검색하는 말(「받을 수 있나요?」「중복 수혜」)로 제목·설명, 화면 질문 = FAQ 구조화 데이터
 const title = searchTitle(l);
 const description = searchDescription(l);
 const faq = pageFaq(l, !!elig); // §48 AC-222 AI 줄을 안 그리면 구조화 데이터에도 없다 · 자격 인용을 숨기면 「누가 낼 수 있나요?」도 없다 — 화면에 없는 질문은 구조화 데이터에도 없다
-// 자격 인용과 같은 문장(말줄임만 다른 경우 포함)은 조항 판독에서 한 번 더 싣지 않는다
-const clauses = dedupeClauses(l.clauses, eligRaw);
 // §44 AC-200 — 포트폴리오 화면이 이 공고를 원문에서 더 자세히 정리해 두었으면 상세에도 같은 내용을 싣는다(상세가 앞 화면보다 얇지 않게)
 const pf = TRACKS.flatMap((t) => OPPORTUNITIES[t]).find((o) => o.slug === l.slug);
 // 자격 줄 → 자격이 적힌 자리. 접힌 칸 안이면 펴고, 글 읽어 주는 도구도 따라가게 초점을 옮긴다
 const WHO_JS = `document.querySelector('.iv-jump')?.addEventListener('click',function(e){var t=document.querySelector(this.hash);if(!t)return;e.preventDefault();var d=t.closest('details');if(d)d.open=true;t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})`;
 const BODY_FOLD_JS = `(function(){var d=document.getElementById('body-more');if(!d)return;var k='body-open:'+location.pathname,n=(performance.getEntriesByType('navigation')[0]||{}).type;try{if(n==='back_forward'||n==='reload'){if(sessionStorage.getItem(k))d.open=true}else sessionStorage.removeItem(k)}catch(e){}d.addEventListener('toggle',function(){if(d.open&&document.activeElement===d.querySelector('summary')){var f=d.querySelector('summary').nextElementSibling;f.tabIndex=-1;f.focus({preventScroll:true})}try{d.open?sessionStorage.setItem(k,'1'):sessionStorage.removeItem(k)}catch(e){}});document.getElementById('body-close').addEventListener('click',function(){d.open=false;document.getElementById('body-h').scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})})})();`;
-const bodyEn = isEnglishBody([...body.lead, ...body.rest]);
-const bodyBlocks = closed ? [] : detailBodyBlocks({ quote: [eligRaw, ...body.lead, ...body.rest].filter(Boolean).join('\n') || null, kit: kitOf(l.slug), prep: prepOf(l.slug) }); // §64 고유 본문 블록(공통 행 위)
 const BODY_LABEL = { summary: '사업·공모 개요', criteria: '심사 기준', prep: '제출·준비물' } as const;
 const catSlug = categorySlug(l.category);
 const openInCategory = (index.byCategory.get(l.category) ?? []).filter((x) => x.slug !== l.slug && isOpen(x, today, nowHM)).length; // §61 마감 카드 「접수 중인 N건」 — 빌드 값
