@@ -51,3 +51,8 @@ describe('AC-110-5 줄은 한 모양', () => {
     for (const p of ['components/RowLink.astro', 'application/rowView.ts']) for (const c of ['row nr', "'rt'|\"rt\"", "'q'|\"q\"", "'d'|\"d\""]) expect(src(p), `${p} ${c}`).toMatch(new RegExp(c));
   });
 });
+
+it('폰 상세 고정 단추 아래에는 하루 횟수 글이 없고 준비 화면에는 있다(AC-110-8)', () => {
+  expect(readFileSync('src/components/DetailActs.astro', 'utf8')).toMatch(/@media \(max-width: 760px\) \{ \.acts \.cta-below \{ display: none; \}/);
+  expect(readFileSync('src/components/StartFrame.astro', 'utf8')).toContain('DRAFT_NOTE');
+});

@@ -1361,4 +1361,5 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-110-5: 공고 줄은 목록, 묶음, 내 공고, 이어서 하기에서 한 모양이다(`RowLink.astro`, `rowView.ts`).
 - AC-110-6: 제목, 설명, 주소, 구조화 자료, 사이트맵은 바꾸지 않는다.
 - 검사: `tests/topicShape1228.test.ts`, 공용 `shelfTopic1228.test.ts`, 완성본 시험.
+- AC-110-8 Given 폰(760 이하) 상세 When 보면 Then 고정 단추 아래에 하루 횟수 글이 없고, 단추를 누른 준비 화면에는 있다. PC는 단추 아래에 있다. AC-68-10의 상세 칸은 이 줄을 따른다.
 - AC-110-7 Given 새 틀의 상세 When 지으면 Then 40KB 안이고 공고 내용을 던 쪽이 0이다. 줄 스타일은 shelfRow.css만 싣고, PC 두 칸과 세 칸은 `/detail-wide.css`(761px부터)로 뺀다.

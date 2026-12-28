@@ -44,6 +44,7 @@ const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없�
   @media (max-width: 359px) { .cta-row { gap: 6px; } .cta-row .save { width: 48px; } .cta-row .cta { padding: 0 8px; font-size: 16px; white-space: nowrap; } }
   @media (hover: hover) { .save:hover { background: var(--pressed); } .save[aria-pressed="true"]:hover { background: var(--brand-weak); filter: brightness(0.96); } }
   .acts { margin-top: 32px; }
+  @media (max-width: 760px) { .acts .cta-below { display: none; } body.has-cta:has(.acts .cta-below:not([hidden])) { padding-bottom: 116px; } }   /* 폰은 누른 뒤 화면에서 알린다(정한모양 12/28 §5) */
   @media (max-width: 899px) { .acts:has(> [data-none][hidden]) { margin-top: 0; } }   /* 줄이 없으면 자리도 안 남긴다(§75) */
   @media (max-width: 899px) { .acts .rows { margin-top: 0; } }   /* PC는 wide.css가 저장·공유 줄과 첫 줄 사이 8을 준다 */
   .acts .row::after { content: ''; flex: none; width: 20px; height: 20px; background: var(--muted); -webkit-mask: var(--chev) center/20px no-repeat; mask: var(--chev) center/20px no-repeat; --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); transition: transform .15s ease; }
