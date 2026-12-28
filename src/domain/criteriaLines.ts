@@ -1,5 +1,5 @@
 import { decodeEntities } from './extract.ts';
-import { quoteLines } from './displayText.ts';
+import { byShare, tight } from '@gonggokok/core';
 
 /** SPEC §116 — 한 줄로 붙은 심사 기준 인용을 원문의 줄과 표 행 자리에서 나눈다. 글자는 원문 그대로, 숫자만 있는 칸 앞에 그 표의 머리글을 붙일 뿐이다. 순수. */
 type Seg = { text: string; line: number; col: number; row: boolean; names: readonly string[] | null };
@@ -20,11 +20,8 @@ const plain = (h: string): string => {
   for (let i = 0; i < 3; i++) t = decodeEntities(t).replace(/&([a-z]{2,6});/g, (m, n: string) => NAMED[n] ?? m);
   return t.replace(/<[^>]*>/g, ' ').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim();
 };
-/** 심사 기준 자리에 딸려 온 사이트 단추 글(기업마당) — 상세와 준비 화면이 같이 거른다 */
-export const SITE_BUTTONS = /바로보기\s*다운로드|정보에 만족하셨나요/;
 /** 맞춰 볼 때 쓰는 글자 — 글머리표, 줄표, 따옴표는 사이트마다 달리 옮겨서 뺀다 */
 const SOLID = /[\p{L}\p{Nd}%]/u;
-export const tight = (s: string): string => [...s].filter((c) => SOLID.test(c)).join('');
 
 /** 원문에서 글이 든 HTML — unstop은 공개 자료의 details와 그 뒤에 이어 읽은 overall_prizes, 나머지는 쪽 전체 */
 function htmlsOf(raw: string): string[] {
@@ -60,12 +57,6 @@ function segsOf(html: string): Seg[] {
   }
   list(html.slice(at));
   return out;
-}
-
-/** 원문이 처음부터 「이름 25% 이름 25% …」로 붙여 적은 표 — 비율이 모두 더해 100일 때만 나눈다 */
-function byShare(l: string): string[] {
-  const parts = l.match(/[^%]+?\s\d{1,3}%/g) ?? [];
-  return parts.length > 2 && !l.replace(/[^%]+?\s\d{1,3}%/g, '').trim() && !parts.some((p) => /^\s*[,/]/.test(p)) && parts.reduce((n, p) => n + Number(/(\d+)%$/.exec(p)![1]), 0) === 100 ? parts.map((p) => p.trim()) : [l];
 }
 
 const join = (cells: readonly string[]): string => cells.reduce((a, c) => (!a ? c : /[:：\-–—]$/.test(a) || /^[:：(\-–—]/.test(c) ? `${a} ${c}` : `${a} · ${c}`), '');
@@ -110,12 +101,4 @@ function slice(text: string, a: number, b: number): string {
   let n = 0, out = '';
   for (const c of text) { const solid = SOLID.test(c); if (n >= a && (n < b || (!solid && n === b))) out += c; if (solid) n += c.length; }
   return out.trim();
-}
-
-/** 원문을 맞춰 볼 수 없을 때 — 한국어 인용 안에 목록 표시(- , ①)가 두 번 넘게 있으면 그 앞에서만 나눈다 */
-export function markedLines(quote: string): string[] {
-  const share = byShare(quote);
-  if (share.length > 1 || !/[가-힣]/.test(quote)) return share;
-  const lines = quoteLines(quote).map((l) => l.replace(/^-\s+/, '').trim()).filter(Boolean);
-  return lines.length > 1 ? lines : [quote];
 }

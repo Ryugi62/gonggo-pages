@@ -1,7 +1,7 @@
 import { foldAt } from '@gonggokok/core';
 import type { UniqueBlock } from '../domain/googleIndexBody.ts';
 import { HEAD_MARK } from '../domain/bodyExtract.ts';
-import { markedLines, SITE_BUTTONS } from '../domain/criteriaLines.ts';
+import { markedLines, SITE_BUTTONS } from '@gonggokok/core';
 
 /** SPEC §64 — 상세 한 건의 자료(kit·prep 인용 칸)에서 고유 본문 블록을 만든다. 칸은 원문을 그대로 옮긴 값이라 문장을 만들지 않는다. */
 export type DetailBodyInput = {

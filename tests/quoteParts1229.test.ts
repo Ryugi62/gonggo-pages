@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { quotePart, quoteParts, foldedCount } from '../src/domain/quoteParts.ts';
+import { quotePart, quoteParts, foldedCount } from '@gonggokok/core';
 import { buildPrepFrame, type Listing } from '@gonggokok/core';
 import { frameBoard, kitLinesOf } from '../src/application/frameBoard.ts';
 import { withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';

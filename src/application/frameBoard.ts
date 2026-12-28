@@ -1,8 +1,8 @@
 // SPEC §52 빈칸 1 — 준비 틀 채점표 화면 모델. 판단·문장은 공용 core(buildPrepFrame), 여기는 화면 줄과 kit 붙이기만.
 // 원문 인용은 「원문 인용」 배지 + 출처 링크, 없는 칸은 지어내지 않고 「원문에 없음」·「공개 안 됨」.
-import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame } from '@gonggokok/core';
-import { SITE_BUTTONS } from '../domain/criteriaLines.ts';
-import type { QuoteLines } from '../domain/quoteParts.ts';
+import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, SITE_BUTTONS, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame, type QuoteLines } from '@gonggokok/core';
+
+export { quoteParts, foldedCount, type QuoteLines, type QuotePart } from '@gonggokok/core';   // 나누는 규칙은 앱과 같은 공용 하나(§118)
 
 export const BADGE_QUOTE = '원문 인용';
 export const BADGE_USUAL = '보통 보는 기준 · 공식 아님';
@@ -30,6 +30,12 @@ export const dropRepeatedCheck = (items: string[]): string[] => items.filter((t)
 /** 「더 보기」 안 절 — 원문이 없는 절은 「원문에 없어요」만 남으니 절째 숨긴다(주최 이름이 있으면 목적 절은 이름만 보인다, 6회차 r1) */
 export const moreSections = (b: { purpose: { badge: string | null; organizer: string | null }; judges: { badge: string | null } }): { purpose: boolean; judges: boolean } =>
   ({ purpose: !!b.purpose.badge || !!b.purpose.organizer, judges: !!b.judges.badge });
+
+/** §119 초안 제목이 모두 원문 인용 안에 있는가 — 글자와 숫자만 견준다 */
+export function headingsInQuote(quote: string, headings: readonly string[]): boolean {
+  const solid = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase(), q = solid(quote);
+  return headings.every((h) => q.includes(solid(h)));
+}
 
 export interface QuoteRow { badge: string | null; text: string; sourceUrl: string | null; english?: boolean; cut?: boolean }
 export interface FrameBoard {

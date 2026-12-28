@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
 import { detailBodyBlocks } from '../src/application/detailBody.ts';
-import { criteriaLines, markedLines } from '../src/domain/criteriaLines.ts';
+import { markedLines } from '@gonggokok/core';
+import { criteriaLines } from '../src/domain/criteriaLines.ts';
 
 const SANGJU = `<p>● 심사 방법</p><table><tbody><tr><th>평가항목</th><th>배점</th><th>심사내용</th></tr>
 <tr><td>정체성 및 기획력</td><td>30</td><td>축제의 방향성과 전체 기획의 완성도</td></tr>

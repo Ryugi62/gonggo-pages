@@ -16,6 +16,9 @@ import Toast from './Toast.astro';
   <section id="draft" hidden>
     <div class="f-titlerow"><i class="f-dot" aria-hidden="true"></i><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
     <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
+    <!-- 원문 평가항목(§119) — 준비 틀의 인용 칸을 그대로 옮겨 온다 -->
+    <section id="draft-kit" aria-labelledby="h-quote" hidden></section>
+    <div id="draft-head" hidden><h2>AI 초안</h2><p class="sub" id="draft-differ" hidden>위 평가항목과 제목이 다르면 위쪽에 맞춰 고쳐 주세요.</p></div>
     <div id="draft-full"></div>
     <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
     <a class="draft-has to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
@@ -196,6 +199,14 @@ import Toast from './Toast.astro';
   .ql.fold li + li { margin-top: 8px; }
   .ql.fold .qd, .ql.fold .over { display: none; }
   .ql.fold .qt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  /* §119 초안 위의 원문 평가항목 — 칸 안은 준비 틀 값 그대로 */
+  #draft-kit { margin-top: 24px; }
+  #draft-kit .kit-h { margin-bottom: 4px; }
+  #draft-kit .kit-src:not([hidden]) { display: flex; width: fit-content; }   /* 더 보기와 다른 줄에 */
+  #draft-head { margin-top: 32px; }
+  #draft-head h2 { margin: 0; }
+  #draft #draft-head .sub { margin: 4px 0 0; font-size: 14px; line-height: 1.55; }
+  #draft #draft-head:not([hidden]) + #draft-full { margin-top: 12px; }
   .more-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .more-d[open] summary::after { transform: rotate(-135deg); }
   .more-d { margin-top: 0; border-top: 1px solid var(--line); }
@@ -281,8 +292,7 @@ import Toast from './Toast.astro';
   import { copyText } from '../application/copyText.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
-  import { frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
-  import { quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../domain/quoteParts.ts';
+  import { frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections, headingsInQuote, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../application/frameBoard.ts';
   import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
@@ -365,6 +375,17 @@ import Toast from './Toast.astro';
     q.classList.add('fold');
     if (full - q.offsetHeight < 24) { q.classList.remove('fold'); return; }   // 접어도 거의 안 줄면 다 보인다
     $('quote-more').hidden = false;
+  }
+
+  /** §119 초안 위에도 원문 평가항목 — 같은 칸을 옮긴다(두 벌이면 id가 겹친다). 인용이 없으면 초안만 */
+  function moveQuote(headings: string[]) {
+    const c = frame && frameBoard(frame, organizer).criteria;
+    if (!c?.quote) return;
+    const src = $<HTMLAnchorElement>('kit-src');
+    $('draft-kit').append(document.querySelector('#body .kit-h')!, $('crit-weight'), $('quote-en'), $('quote'), $('quote-more'), src);
+    src.hidden = !c.cut && src.href === $<HTMLAnchorElement>('draft-src').href;   // 같은 원문은 맨 아래 링크 하나로
+    $('draft-differ').hidden = headingsInQuote(c.quote, headings);
+    $('draft-kit').hidden = false; $('draft-head').hidden = false;
   }
 
   function paintBoard(f: PrepFrame) {
@@ -491,6 +512,7 @@ import Toast from './Toast.astro';
         sec.append(h, rows); return sec;
       }));
       $<HTMLAnchorElement>('draft-src').href = row.url; $<HTMLAnchorElement>('draft-next').href = answeredBefore ? picksHref : '/start/';
+      moveQuote(v.sections.map((s) => s.heading));
       draftText = draftCopyText(row.name, v.sections);
       return;
     }
