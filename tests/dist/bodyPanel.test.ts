@@ -1,18 +1,17 @@
 import { siteData } from './_data.ts';
 import { allListings, bodyOf, today, nowHM } from '../../src/adapters/site/data.ts';
 import { isOpen } from '../../src/domain/freshness.ts';
-import { eligibilityText } from '../../src/domain/displayText.ts';
-import { splitBody } from '../../src/application/detailBody.ts';
+import { noticeParts } from '../../src/application/noticeDoc.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 // SPEC §66 AC-66-6~9 — 12/22 독립 채점 r1~r3 지적이 산출물에서 0인지 전수로 본다
-const pages = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).map((s) => [s, readFileSync(`dist/g/${s}/index.html`, 'utf8')] as const).filter(([, h]) => h.includes('id="body-h"'));
+const pages = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).map((s) => [s, readFileSync(`dist/g/${s}/index.html`, 'utf8')] as const).filter(([, h]) => h.includes('class="body-lines"'));   // 내용이 없는 쪽의 안내 칸(§112)은 뺀다
 const panel = (h: string) => h.slice(h.indexOf('<h2 id="body-h"'), h.indexOf('</section>', h.indexOf('id="body-h"')));
 const bad = (f: (h: string) => boolean) => pages.filter(([, h]) => f(h)).map(([s]) => s).slice(0, 5);
 describe('어떤 공고인가요? 칸', () => {
   const openAt = (slug: string) => { const l = allListings.find((x) => x.slug === slug); return !!l && isOpen(l, today, nowHM); };   // 마감된 쪽은 이 칸을 그리지 않는다
   it('옮긴 내용이 있는 열린 공고에 빠짐없이 실린다', () => {
-    const want = allListings.filter((l) => isOpen(l, today, nowHM) && splitBody(bodyOf(l.url), eligibilityText(l)).lead.length).map((l) => l.slug).sort();
+    const want = allListings.filter((l) => isOpen(l, today, nowHM) && noticeParts({ l, closed: false, lines: bodyOf(l.url), audience: [] }).body.lead.length).map((l) => l.slug).sort();
     expect(want.length).toBeGreaterThan(0);
     expect(pages.map(([s]) => s).sort()).toEqual(want);
   });

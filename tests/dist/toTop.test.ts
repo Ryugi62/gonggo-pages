@@ -19,7 +19,7 @@ describe('AC-105 맨 위로 — 세 문 공통 결정 A(12/08): 4화면 넘는 �
     let long = 0;
     for (const s of slugs) {
       const h = readFileSync(`dist/g/${s}/index.html`, 'utf8');
-      const body = h.includes('id="body-h"');
+      const body = h.includes('class="body-lines"');
       expect((h.match(/<button\b[^>]*aria-label="맨 위로"[^>]*hidden/g) ?? []).length, s).toBe(body ? 1 : 0);
       if (body) long++;
     }

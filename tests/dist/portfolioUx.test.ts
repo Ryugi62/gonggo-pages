@@ -75,8 +75,8 @@ describe('§44 산출물', () => {
     expect(read('dist/c/contest/index.html')).toContain('data-filter-summary');
     expect(read('dist/c/contest/filter/index.html')).not.toContain('class="foot"');
   });
-  it('AC-200 포트폴리오 공고 상세 = 원문에서 정리한 내용', () => {
+  it('AC-200 → §112: 포트폴리오 공고 상세 = 내기 전에 확인하세요', () => {
     const kpr = siteData().listings.find((x) => x.slug === 'kpr-24-kpr-pr-e4e05e1e')!; // 1월 5일 마감 — 끝난 공고에는 이 칸이 없다
-    expect(read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html').includes('원문에서 정리한 내용')).toBe(isOpen(kpr as never, buildDay(), buildTime()));
+    expect(read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html').includes('내기 전에 확인하세요')).toBe(isOpen(kpr as never, buildDay(), buildTime()));
   });
 });

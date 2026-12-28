@@ -132,8 +132,9 @@ describe('막힘 ② 상세 정리 — 중복 제거·회색 상자·행', () =>
   });
   it('설명 열기(조항 판독)는 셰브런 행', () => {
     // 조항 칸이 있는 공고에만 접이식이 그려진다 — 정렬상 첫 공고가 조항 없는 글이어도(12/07 데이터) 접이식이 있는 열린 공고 5건을 전부 센다
-    const withFold = open.map(html).filter((h) => h.includes('<details id="clauses">'));
-    supplyFloor('조항 접이식이 있는 열린 공고', withFold.length, 5);
+    const withFold = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).map(html).filter((h) => h.includes('<details id="clauses">'));   // 열린 공고는 접지 않고 「내기 전에 확인하세요」(§112), 접는 칸은 마감된 쪽에
+    for (const h of open.map(html)) expect(h.includes('<details id="clauses">') && h.includes('id="can"')).toBe(false);
+    supplyFloor('조항 접이식이 있는 마감 공고', withFold.length, 5);
     for (const h of pick(withFold.map((_, i) => String(i)), 5).map((i) => withFold[Number(i)])) expect(h).toMatch(/<summary>[^<]*<svg class="go"/);
   });
 });

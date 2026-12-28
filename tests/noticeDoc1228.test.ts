@@ -8,7 +8,7 @@ const doc = (l: PublicListing, lines: string[] = [], x: object = {}) => noticeDo
 describe('§111 공고 내용 파일', () => {
   it('AC-111-2 아무것도 없으면 빈 파일이다(칸을 지어내지 않는다)', () => expect(doc(L())).toEqual({}));
   it('AC-111-2 글을 고치지 않고 다 싣는다. 제목 줄은 ##, 이어진 빈칸만 하나로', () => {
-    const lines = ['## 공모주제', '기업  PR 기획서', '## 시상 내용', ...Array.from({ length: 12 }, (_, i) => `상 ${i + 1} : 상장과 상금 ${i + 1}00만원을 드립니다`)];
+    const lines = ['## 공모주제', '기업  PR 기획서', '## 시상 내용', ...Array.from({ length: 30 }, (_, i) => `상 ${i + 1} : 상장과 상금 ${i + 1}00만원을 드립니다`)];
     const d = doc(L(), lines);
     expect([...d.lead!, ...(d.rest ?? [])].sort()).toEqual(lines.map((x) => x.replace(/\s+/g, ' ')).sort()); expect(d.rest!.length).toBeGreaterThan(0);
   });

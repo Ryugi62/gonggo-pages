@@ -34,7 +34,7 @@ describe('막힘 B — 상세엔 홍보·폼이 없고, 부가 도구는 읽는 
   it('원문 확인 당부는 상세에서 한 곳(푸터)이고 「원문 공고 열기」 문구 통일', () => {
     for (const s of sample) {
       const h = read(s);
-      expect((h.match(/원문과 다르면 원문이 맞아요/g) ?? []).length, s).toBe(1);
+      expect((h.match(/원문과 다르면 원문이 맞아요/g) ?? []).length, s).toBe(h.includes('class="body-lines"') ? 2 : 1);   // 옮긴 글이 있으면 그 바로 아래에도(§112)
       expect(h, s).not.toContain('공고 원문 열기');
     }
   });

@@ -3,23 +3,28 @@ import type { PublicListing } from '../domain/listing.ts';
 import { CLAUSE_LABEL, dedupeClauses } from '../domain/clause.ts';
 import { eligibilityText, eligQuoteShown, quoteLines, tidyQuote } from '../domain/displayText.ts';
 import { aiUseSentence, CLAUSE_QUESTION } from '../domain/searchLanding.ts';
-import { detailBodyBlocks, englishIntro, isEnglishBody, splitBody, whoLineOf, type DetailBodyInput } from './detailBody.ts';
+import { detailBodyBlocks, englishIntro, foldLines, isEnglishBody, splitBody, whoLineOf, type DetailBodyInput } from './detailBody.ts';
+import { takeWho } from './detailSections.ts';
 import { plainQuote } from './listClean.ts';
 
 export interface NoticeInput { l: PublicListing; closed: boolean; /** 원문에서 옮긴 줄 */ lines: readonly string[]; /** 확인된 대상 꼬리표 */ audience: readonly string[]; kit?: DetailBodyInput['kit']; prep?: DetailBodyInput['prep'] }
 export function noticeParts({ l, closed, lines, audience, kit, prep }: NoticeInput) {
   const eligRaw = eligibilityText(l); // 인용이 없으면 찾은 ELIGIBILITY 조항 문장(SPEC §36 AC-151)
-  const body = closed ? { lead: [], rest: [], who: null } : splitBody(lines, eligRaw); // §66 원문에서 옮긴 공고 내용 — 여섯 줄 높이만 보이고 나머지는 펴서 본다
-  const all = [...body.lead, ...body.rest];
+  const cut = closed ? { lead: [], rest: [], who: null } : splitBody(lines, eligRaw); // §66 원문에서 옮긴 공고 내용 — 서른 줄까지 보이고 넘으면 접는다
+  const all = [...cut.lead, ...cut.rest], bodyWho = closed ? undefined : whoLineOf(all);
+  // 12/28 웹 상세 — 자격 칸이 비었는데 본문에 자격 묶음이 있으면 그 묶음을 「나도 낼 수 있나요」 바로 아래로 옮긴다(같은 글은 한 번만)
+  const moved = !closed && !eligRaw && !cut.who ? takeWho(all, bodyWho) : { who: [], left: [] };
+  const body = moved.who.length ? { ...foldLines(moved.left), who: moved.who } : cut;
   const eligAll = body.who?.join('\n') ?? eligQuoteShown({ ...l, tags: audience }); // §42 AC-184 칩과 같은 낱말뿐이면 인용 숨김 · 23회차 r1 짧은 인용이 칩(자격 값)과 같은 말뿐이면 「누구나」 되풀이라 숨김 — 칩에 없는 말이 남으면 싣는다(displayText.eligQuoteShown 한 곳)
   return {
-    eligRaw, body, eligAll,
-    bodyWho: closed ? undefined : whoLineOf(all),
+    eligRaw, body, eligAll, bodyWho,
+    /** 자격 묶음을 옮기기 전의 공고 내용 전부 */
+    full: all,
     /** 자격 글 줄마다 — 상세는 자격 줄에 이미 보인 첫 줄을 빼고 싣는다 */
     whoAll: eligAll ? (body.who ?? quoteLines(tidyQuote(plainQuote(eligAll)))) : [],
     // 자격 인용과 같은 문장(말줄임만 다른 경우 포함)은 조항 판독에서 한 번 더 싣지 않는다
     clauses: dedupeClauses(l.clauses, eligRaw),
-    bodyEn: isEnglishBody(all),
+    bodyEn: isEnglishBody([...body.lead, ...body.rest]),
     bodyBlocks: closed ? [] : detailBodyBlocks({ quote: [eligRaw, ...all].filter(Boolean).join('\n') || null, kit, prep }), // §64 고유 본문 블록(공통 행 위)
   };
 }

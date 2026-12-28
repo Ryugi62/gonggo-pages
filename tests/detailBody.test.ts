@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { whoLineOf, detailBodyBlocks, splitBody, trimPage, bodyRows, LEAD_ROWS, isEnglishBody, englishIntro } from '../src/application/detailBody.ts';
+import { whoLineOf, detailBodyBlocks, splitBody, trimPage, bodyRows, isEnglishBody, englishIntro } from '../src/application/detailBody.ts';
 
 // SPEC §64 연결 — 상세 한 건의 자료(kit·prep)에서 고유 본문 블록을 만든다. 원문 부분 문자열만.
 const quote = '창업 초기 청년 수산업 경영인의 안정적인 어촌 정착을 지원하는 사업입니다. 심사: 사업성 30점, 지속가능성 70점';
@@ -24,16 +24,17 @@ describe('detailBodyBlocks', () => {
 describe('splitBody (SPEC §66)', () => {
   const l = (i: number) => `${i}번째 줄은 이 공고에만 있는 내용을 담고 있어서 화면에서 두 줄 높이로 보여요`; // 두 줄 높이
   const isHead = (x: string) => x.startsWith('## ');
-  it('보이는 높이로 접는다 — 여섯 줄 안팎, 두 줄만 남으면 접지 않는다', () => {
-    const r = splitBody([1, 2, 3, 4, 5, 6].map(l), null);
-    expect(r.lead).toEqual([1, 2, 3].map(l)); expect(r.rest).toEqual([4, 5, 6].map(l));
-    expect(bodyRows(r.lead)).toBeLessThanOrEqual(LEAD_ROWS);
-    expect(splitBody([1, 2, 3, 4].map(l), null).rest).toEqual([]);
+  const n = (k: number) => Array.from({ length: k }, (_, i) => l(i + 1));
+  it('서른 줄까지는 접지 않고, 소제목이 멀면 스무 줄에서 접는다(12/28)', () => {
+    expect(splitBody(n(15), null).rest).toEqual([]);
+    const r = splitBody(n(16), null);
+    expect(r.lead).toEqual(n(10)); expect([...r.lead, ...r.rest]).toEqual(n(16)); expect(bodyRows(r.lead)).toBe(20);
   });
-  it('미리보기는 이름표로 끝나지 않는다', () => {
-    const r = splitBody([l(1), l(2), '짧은 소개 한 줄이에요', '## 시상 내역', l(3), l(4), l(5)], null);
-    expect(isHead(r.lead.at(-1)!)).toBe(false); expect(r.rest[0]).toBe('## 시상 내역');
+  it('열두 줄을 채운 뒤 처음 만나는 소제목 앞에서 접고, 이름표로 끝나지 않는다', () => {
+    const r = splitBody([...n(7), '## 시상 내역', ...n(12)], null);
+    expect(r.lead).toEqual(n(7)); expect(r.rest[0]).toBe('## 시상 내역');
   });
+  it('네 줄 안으로 남으면 접지 않는다', () => expect(splitBody([...n(9), '가'.repeat(23 * 12), l(1)], null).rest).toEqual([]));
   it('무슨 공고인지(주제) → 혜택 → 자격 순서로 절을 옮기고, 절 안의 순서는 그대로', () => {
     const r = splitBody(['## 참가 자격', l(1), '## 시상 내역', '대상 300만원', '## 공모 주제', l(2)], null);
     expect([...r.lead, ...r.rest]).toEqual(['## 공모 주제', l(2), '## 시상 내역', '대상 300만원', '## 참가 자격', l(1)]);
@@ -48,11 +49,6 @@ describe('splitBody (SPEC §66)', () => {
     expect([...r.lead, ...r.rest]).toEqual([l(1), max, pay, law]);
     expect(r.lead).toContain(max);
   });
-  it('첫 문단이 길면 문장이 끝난 자리에서 나누고 글은 잃지 않는다', () => {
-    const s = Array.from({ length: 8 }, (_, i) => `${i}번째 문장은 서른 글자쯤 되는 길이로 적은 설명입니다.`).join(' ');
-    const r = splitBody([s], null);
-    expect(bodyRows(r.lead)).toBeLessThanOrEqual(LEAD_ROWS); expect([...r.lead, ...r.rest].join(' ')).toBe(s);
-  });
   it('자격 칸에 이미 있는 줄은 되풀이하지 않고, 비게 된 이름표도 뺀다', () => {
     expect(splitBody([l(1), l(2)], `지원 자격: ${l(1)}`).lead).toEqual([l(2)]);
     expect(splitBody(['## 참가 자격', l(1), '## 공모 주제', l(2)], l(1)).lead).toEqual(['## 공모 주제', l(2)]);
@@ -62,13 +58,9 @@ describe('splitBody (SPEC §66)', () => {
     expect(r.who).toEqual([l(1), '성별 : 남자']); expect([...r.lead, ...r.rest]).toEqual(['## 공모 주제', l(2)]);
     expect(splitBody(['## 참가 자격', l(1), '4인 이내', '## 공모 주제', l(2)], `${l(1)} 4인 이내`).who).toBeNull();
   });
-  it('되도록 이름표 묶음이 끝나는 곳에서 접는다', () => {
-    const r = splitBody(['## 공모 주제', l(1), '## 시상 내역', '대상 300만원', '우수상 100만원', '장려상 50만원', '특별상 10만원', '## 유의 사항', l(2), l(3)], null);
-    expect(r.lead).toEqual(['## 공모 주제', l(1)]); expect(r.rest[0]).toBe('## 시상 내역');
-  });
   it('「:」로 끝나는 줄에서 접지 않는다', () => {
-    const r = splitBody([l(1), l(2), '제출할 것:', l(3), l(4), l(5)], null);
-    expect(r.lead.at(-1)).not.toBe('제출할 것:');
+    const r = splitBody([...n(9), '짧은 줄', '제출할 것:', ...n(8)], null);
+    expect(r.lead).toEqual([...n(9), '짧은 줄']); expect(r.rest[0]).toBe('제출할 것:');
   });
   it('한글이 없는 글을 가린다', () => { expect(isEnglishBody(['Teams of 3'])).toBe(true); expect(isEnglishBody(['Teams', '팀'])).toBe(false); expect(isEnglishBody([])).toBe(false); });
 });
@@ -116,7 +108,7 @@ describe('trimPage (SPEC §66)', () => {
 describe('영어 원문 안내 (12/22 재채점 r3)', () => {
   const f = (o: Partial<Parameters<typeof englishIntro>[0]>) => englishIntro({ organizer: 'IIT', category: '공모전', lines: [], ...o });
   it('자격은 분류칸으로 넘겨짚지 않고(§67), 총상금은 있을 때만 붙인다', () => {
-    expect(f({ whoBelow: true, lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 낼 수 있는 사람은 아래 「누가 낼 수 있나요?」에 있어요. 상금은 원문에 「₹25,000」로 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
+    expect(f({ whoBelow: true, lines: ['Prize money: ₹25,000'] })).toBe('IIT에서 여는 해외 대회예요. 낼 수 있는 사람은 위 「누가 낼 수 있나요?」에 있어요. 상금은 원문에 「₹25,000」로 적혀 있어요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ organizer: null, category: '해커톤' })).toBe('해외 해커톤이에요. 낼 수 있는 사람은 공고 원문에서 확인해 주세요. 아래는 주최 측이 쓴 영어 원문이에요.');
     expect(f({ lines: ['1st place: ₹10,000'] })).not.toContain('상금');
   });
@@ -136,10 +128,6 @@ describe('용량·되풀이 (12/22)', () => {
     const p = '<h2 id="body-h">어떤 공고인가요?</h2><p class="sub">하나</p><p class="sub">둘</p><p class="small body-src">안내</p>';
     expect(trimPage(p, new TextEncoder().encode(p).length - 1)).toBe(p.replace('<p class="sub">둘</p>', ''));
     expect(trimPage(p, 10)).toContain('하나');
-  });
-  it('첫 줄이 길고 「:」로 끝나도 답까지 보인다', () => {
-    const r = splitBody([`${'가'.repeat(150)}:`, '나'.repeat(80), '다'.repeat(90), '라'.repeat(90)], null);
-    expect(r.lead.at(-1)).toBe('나'.repeat(80));
   });
 });
 

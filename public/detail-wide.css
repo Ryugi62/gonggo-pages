@@ -15,12 +15,16 @@
   .acts .save em { display: inline; }
   .acts #acts-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
   .acts .rows { margin-top: 8px; }
-  .irow.i-src { display: none; }
+  .go2 { grid-auto-columns: max-content; }
+  .go2 > .src-in, .go2 > .cal-add { padding: 0 20px; }
+  .go2:not(.b) > .src-in { display: none; }
   body.has-cta:has(.dt), body.has-cta:has(.dt):has(.cta-below:not([hidden])) { padding-bottom: 0; }
   body:has(.dt) .foot { border-top: 1px solid var(--line); }
   body:has(.dt) .to-top { bottom: 16px; }
   @media (hover: hover) { .src-pc:hover { background: var(--pressed); } }
 }
+@media (min-width: 761px) and (max-width: 1015px) { .cs { max-width: 440px; } }   /* 다섯 답이 한 줄에 안 들어가면 셋과 둘 */
+@media (min-width: 1101px) and (max-width: 1359px) { .cs { gap: 6px; } .cs button { padding: 0 9px; } }   /* 다섯 답 한 줄 */
 @media (min-width: 1101px) {
   .dt { grid-template-columns: 232px minmax(0, 1fr) 288px; gap: 40px; }
   .sib { display: block; }
@@ -31,5 +35,6 @@
   .sib a small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
   .sib a.on { color: var(--text); }
   @media (hover: hover) { .sib a:hover { color: var(--text); } }
-  .rel-s { display: none; }
+  .rel-s:not(.near), .near .r-ph { display: none; }
+  .near .r-pc { display: block; }
 }

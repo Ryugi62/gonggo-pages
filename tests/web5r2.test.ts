@@ -77,7 +77,7 @@ describe('5 상세 새 꼴 — 판정 배지 → 정보 행 3줄 → 하단 주 
     expect(detail).toContain('l.deadline && !closed ? dDayLabel');
   });
   it('보조 = 저장 + detail.source, 주 버튼은 하단 1개(detail.cta = picksCta)', () => {
-    expect(detailFit).toContain('DETAIL_COPY.source');
+    expect(src('src/components/DetailActs.astro')).toContain('DETAIL_COPY.source');
     expect(src('src/components/DetailActs.astro')).toContain('id="save-btn"');
     expect(detail).toContain("ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)");
   });

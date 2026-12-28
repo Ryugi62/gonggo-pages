@@ -16,3 +16,7 @@ export const rowQuote = (h: string): string | null => {
   return /^(?:누구나|원문에서 확인해 주세요|아래에서 자격 확인)$/.test(t) ? null : t;
 };
 export const reEsc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** §112 — 자격 글(없으면 꼬리표)은 「나도 낼 수 있나요」 아래 한 번. 접수 안내·마감 쪽은 예전 자리의 h2 */
+export const hasElig = (h: string): boolean => h.includes('id="elig-q"');
+export const WHO_AT = /<h[23]>누가 낼 수 있나요\?<\/h[23]>/;
+export const isNewDetail = (h: string): boolean => h.includes('id="can"');

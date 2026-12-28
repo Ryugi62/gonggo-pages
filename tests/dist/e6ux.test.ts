@@ -46,7 +46,7 @@ describe('§47 필터·구독·상세', () => {
   });
   it('AC-218 상세 접힘 제목에 판독 없음', () => {
     const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');
-    expect(d).toContain('지원 전에 확인할 규정');
+    expect(d).toContain('내기 전에 확인하세요');
     expect(d).not.toContain('조항 판독 —');
   });
   it('AC-215·219 CSS: 행 호버 배경·주황 배지', () => {

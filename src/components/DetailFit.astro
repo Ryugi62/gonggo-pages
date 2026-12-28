@@ -17,8 +17,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       const jump = elig && whoHref && !r.quote ? whoHref : null;   // 원문 줄이 값이면 바로가기 없이 값 글자(12/25 정한 모양)
       return <li class={jump ? 'irow to' : 'irow'} id={elig ? 'row-elig' : undefined}><span class="il">{r.label}</span><span class="iv">{jump ? <a class="iv-jump" href={jump}>{r.value}</a> : links ? tagLinks.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>) : <Keep text={r.value} room={ROOM.row} />}</span></li>;
     })}
-    {cal && !closed && <li class="irow" data-open><span class="il">일정</span><span class="iv"><button type="button" class="cal-add" id="cal-add" data-cal={cal} aria-haspopup="dialog" aria-expanded="false">캘린더에 담기</button></span></li>}
-    {!closed ? <li class="irow i-src" data-open><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">{DETAIL_COPY.source}</a></span></li> : notice && <li class="irow"><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">사업 원문 보기</a></span></li>}
+    {closed && notice && <li class="irow"><span class="il">원문</span><span class="iv"><a class="iv-src out" href={sourceUrl} target="_blank" rel="noopener">사업 원문 보기</a></span></li>}
   </ul>
   <script type="application/json" id="fit-data" set:html={data}></script>
 </section>
@@ -43,7 +42,6 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
 <script>
   import type { Listing } from '../application/detailFit.ts';
   import { canApply, pickSituation, situationOf } from '../application/canApply.ts';
-  import { setKept } from '../application/keepText.ts';
   import { drawSide } from '../application/sideList.ts';
   import { parseSaved, toggleSaved, SAVED_KEY } from '../application/savedFlow.ts';
   import { canDraft, ctaLabelFor, loadDraft, markPressed, type DraftResult } from '../application/draftFlow.ts';
@@ -88,7 +86,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       an.classList.toggle('hint', !me); if (elig) elig.hidden = !!me;
       if (!me) { an.textContent = hint; return; }
       const v = canApply(l, a, can.dataset.quote ?? null);
-      an.replaceChildren(v.line); if (v.quote) { const s = document.createElement('small'); setKept(s, v.quote); an.append(s); }
+      an.textContent = v.line;   // 자격 글은 바로 아래에 늘 있다
     };
     can.addEventListener('click', (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>('[data-me]'); if (!b) return;

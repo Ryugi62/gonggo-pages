@@ -1,12 +1,18 @@
 ---
 // 나도 낼 수 있나요(SPEC §110) — 질문 3개의 첫 질문과 같은 다섯 답. 고르면 바로 답 한 줄과 자격 원문. 판정은 core eligibilityEvidence 한 곳(fitView), 답은 질문 화면과 같은 자리(gk_intake)에 적는다.
+// 자격 글은 답 바로 아래에 늘 보인다. 고르기 전과 뒤가 같다(정한모양-웹상세 12/28)
 import Keep from './Keep.astro';
 import { INTAKE_QUESTIONS } from '../application/startFlow.ts';
-const { youth, quote, below } = Astro.props as { youth: boolean; quote: string | null; below: boolean };   // below: 아래 누가 낼 수 있나요에 같은 원문이 있다
+import type { EligLine } from '@gonggokok/core';
+const { youth, quote, lines, tags } = Astro.props as { youth: boolean; quote: string | null; lines: EligLine[]; tags: { name: string; href: string }[] };
 ---
-<section class="can" id="can" data-open data-quote={youth ? undefined : quote ?? undefined}>
+<section class="can" id="can" data-open data-quote={youth || !quote ? undefined : '1'}>
   <h2>나도 낼 수 있나요</h2>
-  {youth ? <p class="an">초중고 학생이 내는 공고예요{quote && !below && <small><Keep text={quote} /></small>}</p> : <>
+  {youth ? <p class="an">초중고 학생이 내는 공고예요</p> : <>
     <div class="cs" role="group" aria-label="지금 상황">{INTAKE_QUESTIONS[0].options.map((o) => <button type="button" data-me={o.value} aria-pressed="false">{o.label}</button>)}</div>
     <p class="an hint" id="can-an" aria-live="polite">고르면 바로 알려 드려요. 다음 공고에도 기억해요.</p></>}
+  {(lines.length > 0 || tags.length > 0) && <div class="who" id="who">
+    <h3>누가 낼 수 있나요?</h3>
+    {lines.length > 0 ? <><div id="elig-q">{lines.map((x) => <p>{x.label && <span>{x.label}</span>}<b><Keep text={x.text} /></b></p>)}</div><button type="button" class="more-q" id="q-more" hidden>자격 모두 보기</button></> : <p>{tags.map((t, i) => <>{i > 0 && ' · '}<a class="iv-tag" href={t.href}>{t.name}</a></>)}</p>}
+  </div>}
 </section>

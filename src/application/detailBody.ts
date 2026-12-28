@@ -1,3 +1,4 @@
+import { foldAt } from '@gonggokok/core';
 import type { UniqueBlock } from '../domain/googleIndexBody.ts';
 import { HEAD_MARK } from '../domain/bodyExtract.ts';
 
@@ -58,13 +59,11 @@ function prizeOf(line: string): string | null {
 /** 영어 원문뿐인 공고의 한국어 안내 — 주최·분류와 확인된 자격, 원문의 총상금만 쓴다. 값이 없으면 그 문장은 없다. 모음 사이트 분류로 누가 내는지 넘겨짚지 않는다(§67) */
 export function englishIntro(l: { organizer: string | null; category: string; abroad?: string | null; lines: readonly string[]; whoBelow?: boolean }): string {
   const kind = l.category === '공모전' ? '대회' : l.category; // unstop 은 퀴즈·사례 풀이까지 「공모전」으로 들어온다
-  const open = l.abroad ? `${l.abroad} 낼 수 있어요.` : l.whoBelow ? '낼 수 있는 사람은 아래 「누가 낼 수 있나요?」에 있어요.' : '낼 수 있는 사람은 공고 원문에서 확인해 주세요.';
+  const open = l.abroad ? `${l.abroad} 낼 수 있어요.` : l.whoBelow ? '낼 수 있는 사람은 위 「누가 낼 수 있나요?」에 있어요.' : '낼 수 있는 사람은 공고 원문에서 확인해 주세요.';
   const pool = l.lines.map(prizeOf).find(Boolean);
   return [`${l.organizer ? `${l.organizer}에서 여는 ` : ''}해외 ${kind}예요.`.replace('해커톤예요', '해커톤이에요').replace('활동예요', '활동이에요'), open, pool ? `상금은 원문에 「${pool}」로 적혀 있어요.` : '', '아래는 주최 측이 쓴 영어 원문이에요.'].filter(Boolean).join(' ');
 }
 
-/** 접힌 채 보이는 높이(폰 390 폭에서 글 줄 수) */
-export const LEAD_ROWS = 6;
 const ROW_CHARS = 23; // 폭 350 ÷ 글자 15
 const rowsOf = (l: string): number => Math.max(1, Math.ceil([...bodyText(l)].reduce((n, c) => n + (/[ㄱ-힣一-龥]/.test(c) ? 1 : /\s/.test(c) ? 0.3 : 0.55), 0) / ROW_CHARS));
 export const bodyRows = (lines: readonly string[]): number => lines.reduce((n, l) => n + rowsOf(l), 0);
@@ -94,16 +93,10 @@ function partsOf(lines: readonly string[]): Part[] {
   return parts.filter((p) => p.lines.length);
 }
 const rank = (p: Part): number => (!p.head ? 0 : BENEFIT.test(p.head.replace(/\s/g, '')) ? 2 : TOPIC.test(p.head) ? 1 : 3);
-/** 긴 한 문단을 문장이 끝난 자리에서 나눈다. 자리가 없으면 통째로 보인다 */
-function cut(line: string, rows: number): [string, string] {
-  const ends = [...line.matchAll(/(?:[다요]\.|[.!?])(?=\s)/g)].map((m) => m.index + m[0].length).filter((i) => rowsOf(line.slice(0, i)) <= rows);
-  const at = ends.at(-1);
-  return at ? [line.slice(0, at), line.slice(at).trim()] : [line, ''];
-}
 
 /**
  * SPEC §66 — 옮긴 공고 내용에서 자격 칸과 같은 줄을 빼고, 무슨 공고인지 → 혜택 → 나머지 순서로 놓은 뒤
- * 보이는 몫(여섯 줄 높이)과 펴서 보는 몫으로 나눈다. 글은 고치지 않는다.
+ * 보이는 몫(서른 줄까지, core foldAt)과 펴서 보는 몫으로 나눈다. 글은 고치지 않는다.
  */
 export function splitBody(lines: readonly string[], quote: string | null | undefined): { lead: string[]; rest: string[]; who: string[] | null } {
   const { parts, who } = dedupe(lines, quote);
@@ -152,32 +145,14 @@ export function whoLineOf(shown: readonly string[]): string | undefined {
     ?? shown.find((l) => !isBodyHead(l) && WHO_LABEL_LINE.test(l) && !/^(?:시상|수상|심사|제외)|^\S*\s?제외/.test(l) && !(/^대상\s*[:：]/.test(l) && award(l)));
 }
 
+/** 접기(12/28 웹 상세) — 서른 줄까지는 다 보인다. 넘으면 열두 줄을 채운 뒤 처음 만나는 소제목 앞에서, 소제목이 멀면 스무 줄에서 접는다. 자리는 core foldAt */
 function fold(parts: Part[]): { lead: string[]; rest: string[] } {
-  const all = parts.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
-    .flatMap(({ p }) => (p.head ? [p.head, ...p.lines] : payFirst(p.lines)));
-  if (bodyRows(all) <= LEAD_ROWS + 2) return { lead: all, rest: [] }; // 두 줄 남기고 접지 않는다
-  const lead: string[] = [];
-  let i = 0;
-  const ends = all.flatMap((l, k) => { const r = isBodyHead(l) ? bodyRows(all.slice(0, k)) : 0; return r >= LEAD_ROWS / 2 && r <= LEAD_ROWS + 3 ? [k] : []; });
-  if (ends.length) { i = ends.filter((k) => bodyRows(all.slice(0, k)) <= LEAD_ROWS + 1).at(-1) ?? ends[0]; lead.push(...all.slice(0, i)); } // 이름표 묶음이 끝나는 곳에서 접는다
-  else while (i < all.length) {
-    let to = i + 1;
-    while (to < all.length && (isBodyHead(all[to - 1]) || isBodyLabel(all[to - 1]))) to++; // 이름표는 첫 내용과 함께만 보인다
-    const next = all.slice(i, to);
-    const now = bodyRows(lead), then = now + bodyRows(next);
-    if (then > LEAD_ROWS && !(lead.length && now <= LEAD_ROWS - 2 && then <= LEAD_ROWS + 2)) break;
-    lead.push(...next);
-    i += next.length;
-  }
-  const rest = all.slice(i);
-  if (!lead.length) { // 첫 내용 줄부터 높이를 넘는다
-    if (isBodyHead(rest[0])) lead.push(rest.shift()!);
-    const [a, b] = cut(rest.shift()!, LEAD_ROWS - bodyRows(lead));
-    lead.push(a);
-    if (b) rest.unshift(b);
-    else while (isBodyLabel(lead.at(-1)!) && rest.length) lead.push(rest.shift()!);
-  }
-  return bodyRows(rest) <= 2 ? { lead: [...lead, ...rest], rest: [] } : { lead, rest };
+  return foldLines(parts.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+    .flatMap(({ p }) => (p.head ? [p.head, ...p.lines] : payFirst(p.lines))));
+}
+export function foldLines(all: string[]): { lead: string[]; rest: string[] } {
+  const at = foldAt(all, rowsOf, isBodyHead);
+  return at === null ? { lead: all, rest: [] } : { lead: all.slice(0, at), rest: all.slice(at) };
 }
 
 export const PAGE_MAX = 40 * 1024;

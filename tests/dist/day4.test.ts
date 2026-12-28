@@ -2,7 +2,7 @@ import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { weeks } from '../../src/adapters/site/data.ts';
 import { describe, it, expect } from 'vitest';
-import { onScreen, shownElig, audienceOf, chipNames, rowQuote } from './_screen.ts';
+import { onScreen, shownElig, audienceOf, chipNames, rowQuote, hasElig, isNewDetail, WHO_AT } from './_screen.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen } from '../../src/domain/freshness.ts';
@@ -36,8 +36,8 @@ describe('AC-151 자격 줄·대체·안내', () => {
   it('번호 마커가 있는 인용은 줄 span 2개 이상, ** 없음', () => {
     const q = open.filter((l: any) => l.eligibilityQuote && /\s2\)\s/.test(l.eligibilityQuote));
     supplyFloor('번호가 붙은 자격 글이 있는 열린 공고', q.length, 1);
-    for (const l of q) { const h = read(`dist/g/${l.slug}/index.html`); expect((h.match(/class="ql"/g) ?? []).length, l.slug).toBeGreaterThanOrEqual(2); }
-    for (const l of open.filter((x: any) => x.eligibilityQuote?.includes('**')).slice(0, 10)) expect(text(read(`dist/g/${l.slug}/index.html`).match(/<blockquote[\s\S]*?<\/blockquote>/)![0]), l.slug).not.toContain('**');
+    for (const l of q) { const h = read(`dist/g/${l.slug}/index.html`); expect(isNewDetail(h) ? (/<div id="elig-q">([\s\S]*?)<\/div>/.exec(h)?.[1]!.match(/<p>/g) ?? []).length : (h.match(/class="ql"/g) ?? []).length, l.slug).toBeGreaterThanOrEqual(2); }
+    for (const l of open.filter((x: any) => x.eligibilityQuote?.includes('**')).slice(0, 10)) expect(text(/<(blockquote|div) id="elig-q"[\s\S]*?<\/\1>/.exec(read(`dist/g/${l.slug}/index.html`))![0]), l.slug).not.toContain('**');
   });
   it('인용이 없고 ELIGIBILITY 조항이 있으면 그 문장이 자격 자리, 문장도 칩도 없으면 절 전체가 없다(§37 AC-160)', () => {
     const viaClause = open.filter((l: any) => !l.eligibilityQuote && eligibilityText(l)); // 표본이 아니라 전부 본다
@@ -45,16 +45,16 @@ describe('AC-151 자격 줄·대체·안내', () => {
     // 23회차 r1(a454907): 조항 문장이 칩과 같은 말뿐이면 인용 절 없이 정보 행 「자격」 칩 링크로 남는다(eligQuoteShown 한 곳) — 그 밖엔 elig-q 그대로
     for (const l of viaClause) {
       const h = read(`dist/g/${l.slug}/index.html`);
-      if (shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))) expect(h, l.slug).toContain('id="elig-q"');
+      if (isNewDetail(h) ? hasElig(h) || shownElig(l) : shownElig(l) && !(rowQuote(h) && !h.includes('<h2>누가 낼 수 있나요?</h2>'))) expect(h, l.slug).toContain('id="elig-q"');
       else { expect(h, l.slug).not.toContain('id="elig-q"'); if (!rowQuote(h)) for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`); }
       expect(h, l.slug).not.toContain('자격 문장을 따로 정리하지 못했어요');
     }
     const none = open.filter((l: any) => !eligibilityText(l) && l.tags.length === 0);
     supplyFloor('자격 글도 표시도 없는 열린 공고', none.length, 1);
-    for (const l of none) { const h = read(`dist/g/${l.slug}/index.html`); expect(h, l.slug).not.toContain('<h2>누가 낼 수 있나요?</h2>'); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
+    for (const l of none) { const h = read(`dist/g/${l.slug}/index.html`); if (!hasElig(h) && !chipNames(l).length) expect(h, l.slug).not.toMatch(WHO_AT); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
     const chipsOnly = open.filter((l: any) => !eligibilityText(l) && l.tags.length > 0).slice(0, 10);
     // 칩만 있는 상세: 23회차 r1부터 자격은 정보 행 「자격」의 칩 링크(절 제목 없음) — 값이 비지 않게 칩이 남는다
-    for (const l of chipsOnly) { const h = read(`dist/g/${l.slug}/index.html`); expect(h, l.slug).not.toContain('id="elig-q"'); if (!rowQuote(h)) for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
+    for (const l of chipsOnly) { const h = read(`dist/g/${l.slug}/index.html`); if (hasElig(h)) continue; /* 공고 내용의 자격 묶음을 옮긴 쪽(§112) */ if (!rowQuote(h)) for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
   });
 });
 

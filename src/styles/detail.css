@@ -24,7 +24,22 @@
 .an small { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--sub); }
 .mn > .fit { padding: 12px 0; }
 .mn > .fit:not(:has(.irow:not([hidden]))) { display: none; }
-.no-body { margin: 26px 0 0; color: var(--sub); }
+.who { margin-top: 18px; }
+.who h3 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted); }
+.who p { display: flex; gap: 12px; margin: 0; font-size: 16px; line-height: 26px; }
+.who p > span { flex: none; width: 72px; color: var(--muted); }
+.who b { min-width: 0; font-weight: 400; }
+#elig-q.cut { max-height: 130px; overflow: hidden; }
+.chk { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px 12px; margin: 0; font-size: 16px; line-height: 26px; }
+.chk dt { color: var(--muted); }
+.chk dd { margin: 0; }
+.chk p { margin: 0; }
+.chk small { display: block; font-size: 14px; line-height: 24px; color: var(--muted); }
+.bare p { margin: 0; color: var(--sub); }
+.go2 { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 16px 0 8px; }
+.go2 > .src-in, .go2 > .cal-add { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.go2 > *:active { background: var(--pressed); }
+.r-pc { display: none; }
 .sib { display: none; }
 .rel-s .rows, .rel-top .rows { margin: 0; }
 .rel-s .more { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 20px; padding: 0 16px; border-radius: 12px; background: var(--card); color: var(--text); font-weight: 700; text-decoration: none; }

@@ -147,7 +147,7 @@ describe('U5 상세 소스', () => {
     expect(g).toContain('<DetailFit');
     expect(g).toContain('isTeamContest');
     const d = read('src/components/DetailFit.astro');
-    expect(d).toContain('DETAIL_COPY.source');
+    expect(read('src/components/DetailActs.astro')).toContain('DETAIL_COPY.source');
     expect(d).toContain('SAVED_KEY');
     for (const s of [SCREEN_COPY.detail.source!, SCREEN_COPY.detail.save!]) expect(d, s).not.toMatch(new RegExp(`>${s}<|'${s}'`));
     expect(g).not.toContain("label: '원문 공고 보기'");
