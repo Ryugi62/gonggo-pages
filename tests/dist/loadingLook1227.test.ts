@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { firstRows } from './_rules.ts';
 import { createServer, type Server } from 'node:http';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
@@ -91,6 +92,7 @@ describe('받는 동안 모습: 서버 줄 그대로(A) · 회색 틀(B) · 목�
 
   it('목록 줄의 AI 표시는 서버 줄에도 같은 글로 있다', () => {
     const html = readFileSync(join(DIST, 'find/index.html'), 'utf8');
-    expect(html).toMatch(/data-find-ai="(red|green|orange)"> · AI/);
+    const n = firstRows().filter((l) => l.aiUse === 'FORBIDDEN' || l.aiUse === 'ALLOWED').length;   // 앞 줄에 AI 표시 공고가 없는 날도 있다(12/29)
+    if (n) expect(html).toMatch(/data-find-ai="(red|green|orange)"> · AI/); else expect(html).not.toMatch(/data-find-ai="(red|green|orange)"> · AI/);
   });
 });
