@@ -1,7 +1,7 @@
 import { foldAt } from '@gonggokok/core';
 import type { UniqueBlock } from '../domain/googleIndexBody.ts';
 import { HEAD_MARK } from '../domain/bodyExtract.ts';
-import { markedLines } from '../domain/criteriaLines.ts';
+import { markedLines, SITE_BUTTONS } from '../domain/criteriaLines.ts';
 
 /** SPEC §64 — 상세 한 건의 자료(kit·prep 인용 칸)에서 고유 본문 블록을 만든다. 칸은 원문을 그대로 옮긴 값이라 문장을 만들지 않는다. */
 export type DetailBodyInput = {
@@ -14,7 +14,7 @@ const norm = (s: string) => s.normalize('NFKC').replace(/\s+/g, '').toLowerCase(
 
 /** 문장 중간에서 잘려 시작하거나, 괄호 짝이 깨졌거나, 포털이 붙인 글이 섞인 인용 — 고쳐 쓰지 않고 싣지 않는다 */
 const broken = (q: string): boolean => {
-  if (/^(?:에|을|를|이|가|은|는|의|로|으로|와|과|및)\s/.test(q) || /콘테스트코리아|씽굿|해시태그|\S@\S|바로보기\s*다운로드|정보에 만족하셨나요/.test(q)) return true;
+  if (/^(?:에|을|를|이|가|은|는|의|로|으로|와|과|및)\s/.test(q) || /콘테스트코리아|씽굿|해시태그|\S@\S/.test(q) || SITE_BUTTONS.test(q)) return true;
   let depth = 0;
   for (const c of q.replace(/(^|[\s,.])(?:\d{1,2}|[가-하a-z])\)/gi, '$1')) { if (c === '(') depth++; else if (c === ')' && --depth < 0) return true; }
   return false;

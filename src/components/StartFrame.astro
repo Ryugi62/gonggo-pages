@@ -184,6 +184,18 @@ import Toast from './Toast.astro';
   .en-note { margin: 8px 0 0; color: var(--muted); }
   .en-note[hidden] { display: none; }
   .quote ~ .sub { margin-top: 12px; }
+  /* §118 나눈 심사 기준 — 이름 왼쪽, 배점 오른쪽 끝, 설명은 아래 */
+  .ql ul { list-style: none; margin: 0; padding: 0; }
+  .ql li { overflow-wrap: anywhere; }
+  .ql li + li { margin-top: 12px; }
+  .ql .qh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .ql .qh b { min-width: 0; font-weight: 600; }
+  .ql .qs { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ql .qd { margin: 2px 0 0; }
+  .ql .qd, .ql .head, .ql .total { font-size: 14px; line-height: 1.55; color: var(--sub); }
+  .ql.fold li + li { margin-top: 8px; }
+  .ql.fold .qd, .ql.fold .over { display: none; }
+  .ql.fold .qt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .more-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
   .more-d[open] summary::after { transform: rotate(-135deg); }
   .more-d { margin-top: 0; border-top: 1px solid var(--line); }
@@ -204,6 +216,7 @@ import Toast from './Toast.astro';
   .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
   .tm-textbtn[hidden] { display: none; }
+  #quote-more { padding-left: 0; }   /* 글자가 다른 줄과 맞게 */
   .state img { display: block; margin: 0 auto 16px; }
   .state h2 { margin-bottom: 8px; }
   .state .btn { margin-top: 12px; }
@@ -268,7 +281,8 @@ import Toast from './Toast.astro';
   import { copyText } from '../application/copyText.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
-  import { frameBoard, attachKit, kitOfDetail, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
+  import { frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections } from '../application/frameBoard.ts';
+  import { quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../domain/quoteParts.ts';
   import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
@@ -286,6 +300,7 @@ import Toast from './Toast.astro';
   };
   let frame: PrepFrame | null = null;
   let organizer: string | null = null;
+  let quoteLines: QuoteLines | null = null;
   // 추천에서 오지 않았으면(공유 링크 등) 뒤로 = 추천 화면
   const pickN = new URLSearchParams(location.search).get('p');
   const picksHref = picksHrefFor(location.search, pickN);
@@ -318,13 +333,45 @@ import Toast from './Toast.astro';
 
   function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }
 
+  /** §118 나눈 줄 하나 — 이름 왼쪽, 배점 오른쪽 끝, 설명은 아래 */
+  function quoteLi(p: QuotePart, over: boolean) {
+    const el = (tag: string, cls: string, text: string) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+    const item = el('li', over ? 'over' : '', '');
+    if (p.kind === 'item') {
+      const h = el('div', 'qh', ''); h.append(el('b', '', p.name)); if (p.score) h.append(el('span', 'qs', p.score));
+      item.append(h); if (p.desc) item.append(el('p', 'qd', p.desc));
+    } else if (p.kind === 'text') item.append(el('div', 'qt', p.desc));
+    else { item.classList.add(p.kind); item.textContent = p.desc; }
+    return item;
+  }
+
+  /** 평가항목 인용 — 줄로 나뉘면 목록으로, 아니면 인용 그대로 두 줄에서 접는다 */
+  function paintQuote(text: string | null) {
+    const q = $('quote'), more = $('quote-more'), parts = quoteParts(text, quoteLines);
+    const long = !parts && (text ?? '').length > 70;
+    q.hidden = !text; q.classList.toggle('ql', !!parts); q.classList.remove('fold'); q.classList.toggle('clamp', long);
+    if (parts) { const keep = foldedCount(parts), ul = document.createElement('ul'); ul.append(...parts.map((p, i) => quoteLi(p, i >= keep))); q.replaceChildren(ul); } else q.textContent = text ?? '';
+    const shut = parts ? 'fold' : 'clamp';
+    more.hidden = !long; more.textContent = '더 보기';
+    more.onclick = () => { more.textContent = q.classList.toggle(shut) ? '더 보기' : '접기'; };
+  }
+
+  /** 인용이 길면 접는다 — 본문이 보인 뒤에 한 번만 잰다(숨은 때는 높이가 0이다) */
+  function foldQuote() {
+    const q = $('quote');
+    if (q.classList.contains('clamp') && q.scrollHeight <= q.clientHeight + 1) { q.classList.remove('clamp'); $('quote-more').hidden = true; }   // 두 줄에 다 들어오면 누를 것이 없다
+    if (!q.classList.contains('ql')) return;
+    const full = q.offsetHeight; if (full <= 200) return;
+    q.classList.add('fold');
+    if (full - q.offsetHeight < 24) { q.classList.remove('fold'); return; }   // 접어도 거의 안 줄면 다 보인다
+    $('quote-more').hidden = false;
+  }
+
   function paintBoard(f: PrepFrame) {
     const b = frameBoard(f, organizer);
     const c = b.criteria;
     const hasQ = !!c.quote;   // 공식 배점이 아니어도 원문 평가 문장이 있으면 늘 인용·출처
-    const q = $('quote'); q.hidden = !hasQ; q.textContent = c.quote ?? '';
-    const qm = $('quote-more'); const long = (c.quote ?? '').length > 70; q.classList.toggle('clamp', long); qm.hidden = !long; qm.textContent = '더 보기';
-    qm.onclick = () => { const open = q.classList.toggle('clamp'); qm.textContent = open ? '더 보기' : '접기'; };
+    paintQuote(c.quote);
     $('crit-sub').textContent = c.sub;
     const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
     // 배지는 맨 위 하나 — 인용이 있으면 「원문 인용」, 없으면 「보통 보는 기준 · 공식 아님」
@@ -488,7 +535,7 @@ import Toast from './Toast.astro';
     try {
       const r = await fetch('/start/pool.json');
       if (!r.ok) throw new Error(String(r.status));
-      const kitRes = await fetch(shelfDetailUrl(slug)).then(async (x) => (x.ok ? kitOfDetail(await x.json(), slug) : {})).catch(() => ({}));   // 인용이 없어도 틀은 열린다
+      const kitRes = await fetch(shelfDetailUrl(slug)).then(async (x) => { if (!x.ok) return {}; const doc: unknown = await x.json(); quoteLines = kitLinesOf(doc, slug); return kitOfDetail(doc, slug); }).catch(() => ({}));   // 인용이 없어도 틀은 열린다
       const pool = attachKit(decodePool(await r.json()), kitRes);
       if (/^[A-Za-z0-9_-]{1,160}$/.test(slug) && !pool.some(l => l.slug === slug)) {
         const detail = await fetch(shelfDetailUrl(slug), { signal: AbortSignal.timeout(6000) });
@@ -515,6 +562,7 @@ import Toast from './Toast.astro';
         render({ ...res.frame, checklist: res.frame.checklist.map((t) => nameDue(t, infoL.track)) });   // 부문마다 마감이 다르면 점검표와 복사한 틀에도 부문 이름(§71)
         const v = draftView({ ready: DRAFT_ON, name: infoL.name, allowed, gate, result });
         if (v) paint(v, infoL);
+        foldQuote();
         $('draft-make').onclick = () => void make(infoL);
         if (v?.state === 'M' && takePressed(sessionStorage, slug)) void make(infoL);
       }

@@ -20,9 +20,11 @@ const plain = (h: string): string => {
   for (let i = 0; i < 3; i++) t = decodeEntities(t).replace(/&([a-z]{2,6});/g, (m, n: string) => NAMED[n] ?? m);
   return t.replace(/<[^>]*>/g, ' ').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim();
 };
+/** 심사 기준 자리에 딸려 온 사이트 단추 글(기업마당) — 상세와 준비 화면이 같이 거른다 */
+export const SITE_BUTTONS = /바로보기\s*다운로드|정보에 만족하셨나요/;
 /** 맞춰 볼 때 쓰는 글자 — 글머리표, 줄표, 따옴표는 사이트마다 달리 옮겨서 뺀다 */
 const SOLID = /[\p{L}\p{Nd}%]/u;
-const tight = (s: string): string => [...s].filter((c) => SOLID.test(c)).join('');
+export const tight = (s: string): string => [...s].filter((c) => SOLID.test(c)).join('');
 
 /** 원문에서 글이 든 HTML — unstop은 공개 자료의 details와 그 뒤에 이어 읽은 overall_prizes, 나머지는 쪽 전체 */
 function htmlsOf(raw: string): string[] {

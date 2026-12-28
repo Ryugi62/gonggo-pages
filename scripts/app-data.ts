@@ -9,6 +9,7 @@ import { isOpen } from '../src/domain/freshness.ts';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { withTrack } from '../src/domain/tracks.ts';
 import { readMoved } from '../src/adapters/movedFile.ts';
+import { withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
 import { readLending } from '../src/adapters/lendingStore.ts';
 import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
 
@@ -28,6 +29,7 @@ const bySlug = new Map(listings.map((l) => [l.slug, l]));
 // 앱 상세도 웹에서 공개한 인용·심사 항목만 사용한다. 목록의 무료 필드는 그대로 둔다.
 const prep=existsSync("data/prep.json") ? JSON.parse(readFileSync("data/prep.json","utf8")) : {};
 const quotes=kitFor(kit??{},rows.map(r=>r.slug));
+for(const k of Object.keys(quotes))quotes[k]=withCriteriaLines(quotes[k]); // §118 준비 화면이 읽는 나눈 줄
 const lend=readLending(listings);
 if(findForbidden(JSON.stringify(quotes)).length)throw Error('공개 인용에 금지된 정보가 있습니다');
 for (const r of rows) {
