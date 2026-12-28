@@ -1,0 +1,22 @@
+// SPEC §121 — 상세의 심사 기준에 주소, 문의 같은 딴 글이 없다
+import { describe, expect, it } from 'vitest';
+import { detailBodyBlocks } from '../src/application/detailBody.ts';
+import { criteriaOnly } from '@gonggokok/core';
+import { readCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
+
+const rows = 'Problem 60% Solution 40% Total 100%', q = `${rows} University Address: Avantika University, Lekoda, Ujjain – 456006, MP, India. See you at VBT!`;
+const criteria = (kit: object, prep = {}) => detailBodyBlocks({ quote: null, kit, prep }).find((b) => b.kind === 'criteria')?.lines;
+
+describe('SPEC §121', () => {
+  it('AC-121-1 주소는 빼고 나눈 줄은 그대로 쓴다', () => {
+    expect(criteria({ criteriaQuote: q, criteriaLines: ['Problem · 60%', 'Solution · 40%', 'Total · 100%'] })).toEqual(['Problem · 60%', 'Solution · 40%', 'Total · 100%']);
+    expect(criteria({ criteriaQuote: q })?.join(' ')).not.toMatch(/Avantika/);
+  });
+  it('AC-121-3 참가 자격만 적힌 칸은 심사 기준으로 보이지 않는다', () => {
+    expect(criteria({}, { judging: 'Eligibility Criteria Open to college and university students.' })).toBeUndefined();
+  });
+  it('실린 나눈 줄에는 뺀 글이 없다', () => {
+    const solid = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').replace(/배점|Points/g, '');
+    for (const { q: raw, lines } of Object.values(readCriteriaLines())) { const kept = criteriaOnly(raw); if (kept !== raw) for (const l of lines) expect(solid(kept)).toContain(solid(l)); }
+  });
+});

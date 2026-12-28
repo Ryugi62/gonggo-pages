@@ -1,7 +1,7 @@
 import { foldAt } from '@gonggokok/core';
 import type { UniqueBlock } from '../domain/googleIndexBody.ts';
 import { HEAD_MARK } from '../domain/bodyExtract.ts';
-import { markedLines, SITE_BUTTONS } from '@gonggokok/core';
+import { criteriaOnly, markedLines, SITE_BUTTONS } from '@gonggokok/core';
 
 /** SPEC §64 — 상세 한 건의 자료(kit·prep 인용 칸)에서 고유 본문 블록을 만든다. 칸은 원문을 그대로 옮긴 값이라 문장을 만들지 않는다. */
 export type DetailBodyInput = {
@@ -38,8 +38,8 @@ export function detailBodyBlocks(input: DetailBodyInput): UniqueBlock[] {
   const out: UniqueBlock[] = [];
   const add = (kind: UniqueBlock['kind'], lines: string[]) => { if (lines.length) out.push({ kind, lines }); };
   add('summary', pick(input.kit?.purposeQuote));
-  const cq = input.kit?.criteriaQuote?.trim();
-  add('criteria', pick(input.kit?.criteriaQuote, input.kit?.judgesQuote, input.prep?.judging).flatMap((l) => (l === cq ? input.kit?.criteriaLines ?? markedLines(l) : [l])));
+  const cq = criteriaOnly(input.kit?.criteriaQuote)?.trim(); // §121 딸려 온 주소, 문의 글은 뺀다
+  add('criteria', pick(cq, input.kit?.judgesQuote, criteriaOnly(input.prep?.judging)).flatMap((l) => (l === cq ? input.kit?.criteriaLines ?? markedLines(l) : [l])));
   add('prep', pick(input.prep?.deliverable));
   return out;
 }

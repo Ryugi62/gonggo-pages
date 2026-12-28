@@ -1,5 +1,6 @@
 // SPEC §116 — 받아 둔 원문(ORIG, 기본 .cache/orig)에서 심사 기준 인용의 줄 자리를 찾아 data/criteria-lines.json에 적는다. 맥에서 export-kit 뒤에 돌린다.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { criteriaOnly } from '@gonggokok/core';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { criteriaLines } from '../src/domain/criteriaLines.ts';
@@ -20,9 +21,9 @@ for (const [slug, k] of Object.entries(kit)) {
   if (!q) continue;
   n.quotes++;
   const f = join(ORIG, `${createHash('sha1').update(k.source).digest('hex')}.html`), old = before[k.source];
-  const lines = existsSync(f) ? criteriaLines(q, readFileSync(f, 'utf8')) : null;
+  const lines = existsSync(f) ? criteriaLines(criteriaOnly(q), readFileSync(f, 'utf8')) : null; // §121 줄은 딴 글을 뺀 인용으로 나눈다
   if (lines && !findForbidden(lines.join('\n')).length) { out[k.source] = { q, lines }; n.split++; }
-  else if (old?.q === q) { out[k.source] = old; n.kept++; } // 원문이 이 맥에 없어도 전에 나눈 것은 남긴다
+  else if (old?.q === q && criteriaOnly(q) === q) { out[k.source] = old; n.kept++; } // 원문이 이 맥에 없어도 전에 나눈 것은 남긴다
   else if (!existsSync(f)) n.noOriginal++; else n.same++;
 }
 writeFileSync(CRITERIA_LINES_PATH, JSON.stringify(Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + '\n');
