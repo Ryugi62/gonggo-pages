@@ -122,7 +122,8 @@ if(list){g.classList.add('sel');if(t&&t!==g.dataset.first)document.getElementByI
 }catch(e){sk=true}
 /* 돌아온 사람의 선반은 늦게 온다. 지난번 높이(없으면 저장 수로 어림)만큼 자리를 먼저 둬 아래가 안 밀리게 */
 if(!list)try{var c=document.getElementById('home-continue'),v=JSON.parse(localStorage.getItem('gk_saved')||'[]'),k=Array.isArray(v)?v.length:0,h=JSON.parse(localStorage.getItem('gk_cont_h')||'null');
-h=h&&h.k===k&&h.p===(innerWidth<761)?h.h:k?34+Math.min(k,3)*(innerWidth<761?90:85):0;if(h>0){c.style.minHeight=h+'px';c.hidden=false}}catch(e){}
+h=h&&h.k===k&&h.p===(innerWidth<761)?h.h:k?34+Math.min(k,3)*(innerWidth<761?90:85):0;if(h>0){c.style.minHeight=h+'px';c.hidden=false}
+var e=document.getElementById('home-side'),q=JSON.parse(localStorage.getItem('gk_side_h')||'null');q=q&&q.k===k&&q.p===(innerWidth<761)?q.h:k>1?(innerWidth<761?52:40):0;if(q>0){e.style.minHeight=q+'px';e.style.marginBottom='20px'}}catch(e){}
 if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add('wait');document.getElementById('soon-row').classList.add('pre')}fit()})();</script>
 
 {/* 크롤 허브 — 분류·대상·주별 주소의 내부 링크를 유지하는 구역(목록 아래). 접힘으로 두면 눌러 볼 수 없는 링크가 되어 평범한 구역으로 둔다. 팀원 찾기·포트폴리오는 주 흐름에서 뺐다 */}

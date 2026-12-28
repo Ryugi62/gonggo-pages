@@ -43,6 +43,12 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     if(!r.ok)throw Error('목록');
     return r.json();
   },recoverSaved);
+  // 쓰던 것 단추(저장한 공고 비교 따위)도 늦게 온다. 첫 그림 전 스크립트가 둔 자리는 단추가 뜨는 순간 풀고, 다 뜬 높이를 다음에 쓰게 적어 둔다
+  const side=document.getElementById('home-side')!;
+  const freeSide=()=>{side.style.minHeight='';side.style.marginBottom='';sideWatch.disconnect();};
+  const sideWatch=new MutationObserver(()=>{if([...side.children].some((e)=>(e as HTMLElement).offsetHeight>0))freeSide();});
+  sideWatch.observe(side,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  setTimeout(()=>{freeSide();try{const v=JSON.parse(read(SAVED_KEY)??'[]');if(side.offsetParent)localStorage.setItem('gk_side_h',JSON.stringify({k:Array.isArray(v)?v.length:0,p:innerWidth<761,h:side.offsetHeight}));}catch{/* 자리 두기는 덤 */}},3000);
   let continueGeneration=0;
   async function paintContinue() {
     const current=++continueGeneration;
