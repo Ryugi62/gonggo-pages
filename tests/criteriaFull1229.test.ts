@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { SITE_BUTTONS, tight } from '@gonggokok/core';
 import { articleRest, criteriaArticle, cutSpans } from '../src/domain/criteriaSpan.ts';
 import { readCriteriaLines, withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
+import { findForbidden } from '../src/domain/privacy.ts';
 import { detailBodyBlocks } from '../src/application/detailBody.ts';
 
 const PAGE = '<article id="judging-criteria"><h3>Judging Criteria</h3><ul><li>Impact 60%</li><li>Style 40%</li></ul></article><p>Questions? Email</p>';
@@ -26,6 +27,10 @@ describe('SPEC §122', () => {
     expect(kit.criteriaQuote).toBe('Idea 50% Style 50%');
     expect(detailBodyBlocks({ quote: null, kit })).toEqual([{ kind: 'criteria', lines: ['Idea 50%', 'Style 50%'] }]);
     expect(withCriteriaLines({ criteriaQuote: 'Idea 70%', source: 'u' }, table)).toEqual({ criteriaQuote: 'Idea 70%', source: 'u' });
+  });
+  it('투자 말 buy-and-hold만 내부 말에서 빠진다', () => {
+    expect(findForbidden('passive buy-and-hold benchmark return, household')).toEqual([]);
+    for (const t of ['hold', 'on hold', 'status: HOLD', 'buy-and-hold, then hold']) expect(findForbidden(t), t).toEqual(['hold']);
   });
   it('실린 줄은 이은 글과 글자가 같고 …로 끝나지 않는다', () => {
     const solid = (s: string) => tight(s).replace(/배점|Points/g, ''), all = Object.entries(readCriteriaLines());
