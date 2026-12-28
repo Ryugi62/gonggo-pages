@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { borrowLines, factsOf, noticeKey, putBorrowed, mergeSame, withMoved, foldMoved } from '../src/application/mergeSame.ts';
 import { moveStored } from '../src/application/movedStore.ts';
 import { movedMaps } from '../src/application/movedMaps.ts';
-import { readBorrow } from '../src/adapters/bodyStore.ts';
+import { readBorrow, shownBodies } from '../src/adapters/bodyStore.ts';
 import { alarmDays, alarmNote } from '../src/domain/ics.ts';
 
 // SPEC §69 — 이름·주최·마감이 모두 같은 공고는 한 쪽
@@ -194,9 +194,11 @@ describe('실제 자료', () => {
   it('12/23 검수에서 사라졌던 줄이 남은 쪽에 실린다', () => {
     const L = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as any[];
     const lines = new Map(readBorrow().map((b) => [b.url, b.lines.join('\n')]));
+    const shown = shownBodies();
     for (const [slug, want] of [['g-1834fe0e', 'AI 활용 불가'], ['3-5-27681a22', '1,100만 원'], ['2-e6e4571d', '400만 원'], ['1-ai-cm-sns-d22c842a', '총상금 100만 원'], ['20-957842ee', '200만 원 상당'], ['koai-2027-0526024d', '중학교 검정고시'], ['koai-2027-0526024d', '전형료'], ['ai-co-scientist-challenge-korea-2027-ai-ddc0d5b5', '신진연구자'], ['2027-2-ddf6ffe8', '2~3학년'], ['1-ai-a4edc117', '만 18세 이상'], ['1-ai-a4edc117', '2026년 01월 이후'], ['1-9d9ea7f9', '1월 3일 23시 59분'], ['g-1834fe0e', '500MB'], ['5-k-women-in-paris-b778ac86', '이름을 기입하면 안되며'], ['2026-90def615', '임시저장'], ['2027-12-31-189a790d', '복지카드'], ['4-06538a63', '10,000자 이상'], ['8-14860782', '300매'], ['2027-1-b911bd30', '규칙서']]) {
       const l = L.find((x) => x.slug === slug);
-      if (l) expect(lines.get(l.url), slug).toContain(want); // 공고가 내려가면 볼 것이 없다
+      if (l) expect(lines.get(l.url) ?? shown.get(l.url)?.lines.join('\n'), slug).toContain(want); // 원문대로 다시 쓴 쪽은 화면에 나가는 글에서 본다(12/28 빛의소리)
+      // 공고가 내려가면 볼 것이 없다
     }
     expect([...lines.values()].join('\n')).not.toContain('3, 4학년 재학생');
   });

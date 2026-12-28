@@ -110327,8 +110327,8 @@
   {
    "slug": "2027-12-31-189a790d",
    "name": "2027 빛의소리 영아티스트 오디션 장학생 모집 (~12/31)",
-   "category": "공모전",
-   "kind": "공모",
+   "category": "장학",
+   "kind": "장학",
    "deadline": "2026-12-31",
    "deadlineTime": null,
    "rolling": false,
@@ -130549,23 +130549,24 @@
   {
    "slug": "dream-next-2027-seed-2-d0f07cb6",
    "name": "[한국증권금융 꿈나눔재단] 희망 Dream Next 2027 음악영재 선발 오디션 (SEED 2기 장학생 모집)",
-   "category": "공모전",
-   "kind": "공모",
+   "category": "장학",
+   "kind": "장학",
    "deadline": "2027-01-14",
-   "deadlineTime": null,
+   "deadlineTime": "18:00",
    "rolling": false,
    "url": "https://linkareer.com/activity/372857",
    "organizer": "한국증권금융 꿈나눔재단",
    "prize": null,
-   "eligibilityQuote": "청소년",
+   "eligibilityQuote": "대한민국 국적의 초등학교 5학년~고등학교 2학년(2027년 기준, 2010~2016년 출생) 클래식 성악은 고등학교 1~2학년만(2010~2011년 출생) 2027년에 대학교나 그에 준하는 과정에 진학했거나 진학 예정인 사람은 지원 불가(2027년 하반기 입학 대입 시험 응시 예정자 포함) 음악(클래식, 국악)에 뛰어난 재능이 있고 연간 프로그램 전체에 참여할 수 있는 사람 취약계층 우대. 2026년 장학생(1기)도 다시 지원 가능",
    "tags": [],
    "constraints": {
     "minAge": null,
-    "maxAge": null,
+    "maxAge": 17,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"

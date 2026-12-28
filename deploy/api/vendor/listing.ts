@@ -58,7 +58,9 @@ export const hasClause = (l: Listing, k: ClauseKind): boolean => l.clauses.some(
 
 /** 오디션·캐스팅류 — 준비 틀이 맞지 않는 유형(웹 입구 topic.ts isAudition과 같은 규칙) */
 const AUDITION_RE = /오디션|캐스팅|아역|배우\s*(?:모집|공개)|엑스트라|모델\s*(?:모집|공개|선발)|출연자\s*모집|시니어\s*모델|(?:가수|성우)\s*(?:공개\s*)?모집/;
-export const isAudition = (l: Pick<Listing, 'name'>): boolean => AUDITION_RE.test(l.name);
+/** 오디션으로 뽑는 장학생 모집은 장학금이다 — 찾기와 추천에 남긴다(12/28 빛의소리, Dream Next) */
+const SCHOLAR_PICK = /장학생\s*(?:모집|선발)/;
+export const isAudition = (l: Pick<Listing, 'name'>): boolean => AUDITION_RE.test(l.name) && !SCHOLAR_PICK.test(l.name);
 
 const tokensOf = (name: string) =>
   new Set((name.replace(/제?\s*\d+\s*(?:회|차|기|년도?)/g, ' ').match(/[가-힣A-Za-z]{2,}/g) ?? []).map((t) => t.toLowerCase()));

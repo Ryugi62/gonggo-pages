@@ -23,6 +23,10 @@ describe('topicsOf / isAudition', () => {
     expect(isAudition(mk('f', '신인 모델 캐스팅 공고'))).toBe(true);
     expect(isAudition(mk('g', '환경 사진 공모전'))).toBe(false);
   });
+  it('§109: 오디션으로 뽑는 장학생 모집은 오디션이 아니다', () => {
+    for (const n of ['2027 빛의소리 영아티스트 오디션 장학생 모집 (~12/31)', '[한국증권금융 꿈나눔재단] 희망 Dream Next 2027 음악영재 선발 오디션 (SEED 2기 장학생 모집)']) expect(isAudition(mk('s', n)), n).toBe(false);
+    for (const n of ['장학재단 후원 신인 가수 오디션', '뮤즈 오디션 (우승자 장학금)']) expect(isAudition(mk('s', n)), n).toBe(true);
+  });
 });
 
 describe('related — 표본 3건 대조', () => {

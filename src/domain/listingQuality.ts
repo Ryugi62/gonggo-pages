@@ -9,6 +9,8 @@ const CONTEST = /공모|경진|대회|경연|어워드|챌린지|해커톤/;
 const RECRUIT = /모집/;
 const SUBMIT = /콩쿠르|오디션|문학상|가요제|작품|원고|작가|전시|배우|가수|싱어송|공연|신춘문예|올림피아드|퍼레이드|참가자|슈퍼스타/;
 const SCHOLAR = /장학생/;
+// 오디션으로 뽑아도 장학생을 모집하는 글은 장학(§109, 12/28 빛의소리와 Dream Next가 공모전으로 들어와 장학 목록에 없었다)
+const SCHOLAR_PICK = /장학생\s*(?:모집|선발)/;
 // 「공모사업」은 기관이 돈을 받아 하는 사업 이름이지 낼 공모가 아니다(「사랑의 열매 공모사업 … 멘토 모집」, 12/22 웹 검수 r1)
 const PROGRAM = /공모\s*사업/g;
 const SUPPORT = /입주기업|참여기업|사업자/;
@@ -25,6 +27,7 @@ const FUND = /펀드|기금/;
 export function refineCategory(category: Category, name: string): Category {
   if (category !== '공모전') return category;
   if (ACTIVITY.test(name)) return '대외활동';
+  if (SCHOLAR_PICK.test(name) && !CONTEST.test(name)) return '장학';
   if (EVENT.test(name) && !CONTEST.test(name)) return '대외활동';
   if (FUND.test(name) && /지원/.test(name) && !CONTEST.test(name.replace(PROGRAM, ''))) return '지원사업';
   if ((GATHERING.test(name) || COURSE.test(name)) && !CONTEST.test(name.replace(PROGRAM, '')) && !GATHER_SUBMIT.test(name)) return '대외활동';
