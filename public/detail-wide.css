@@ -1,0 +1,35 @@
+/* 상세 PC 틀(SPEC §110). 고치면 [slug].astro의 v도 바꾼다 */
+@media (min-width: 761px) {
+  .dt { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+  .dt > .acts { position: sticky; top: 16px; margin: 0; }
+  .dt > .acts.tall { position: static; }
+  .acts .cta-bar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; border: 0; background: none; }
+  .acts .cta-row { display: contents; }
+  .acts .cta-row :is(.cta, .src-pc) { grid-column: 1 / -1; order: -2; width: 100%; }
+  .acts .cta-row .src-pc { order: -1; }
+  a.src-pc.out:not([hidden]) { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background: var(--card); color: var(--text); font-weight: 700; text-decoration: none; }
+  .acts .cta-below { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; text-align: left; }
+  .acts .save { display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; font: inherit; font-weight: 700; }
+  .acts .save[hidden] { display: none; }
+  .acts .save svg { width: 20px; height: 20px; }
+  .acts .save em { display: inline; }
+  .acts #acts-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  .acts .rows { margin-top: 8px; }
+  .irow.i-src { display: none; }
+  body.has-cta:has(.dt), body.has-cta:has(.dt):has(.cta-below:not([hidden])) { padding-bottom: 0; }
+  body:has(.dt) .foot { border-top: 1px solid var(--line); }
+  body:has(.dt) .to-top { bottom: 16px; }
+  @media (hover: hover) { .src-pc:hover { background: var(--pressed); } }
+}
+@media (min-width: 1101px) {
+  .dt { grid-template-columns: 232px minmax(0, 1fr) 288px; gap: 40px; }
+  .sib { display: block; }
+  .sib h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.03em; }
+  .sib h2 small { margin-left: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .sib a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.42; font-weight: 600; color: var(--sub); text-decoration: none; }
+  .sib a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .sib a small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .sib a.on { color: var(--text); }
+  @media (hover: hover) { .sib a:hover { color: var(--text); } }
+  .rel-s { display: none; }
+}

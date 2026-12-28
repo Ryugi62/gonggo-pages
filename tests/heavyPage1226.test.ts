@@ -1,6 +1,6 @@
 // 12/26 — 40KB 덜기: 글과 묶음을 덜기 전에 똑같이 박힌 스크립트부터 파일로. 같은 판의 자격 읽는 규칙(§84)
 import { describe, expect, it } from 'vitest';
-import { hoistScript } from '../src/application/detailBody.ts';
+import { hoistScript, hoistStyle } from '../src/application/detailBody.ts';
 import { keepParts, withStop } from '../src/domain/format.ts';
 import { parseConstraints } from '../src/domain/eligibility.ts';
 
@@ -16,6 +16,14 @@ describe('hoistScript', () => {
     const no = () => { throw new Error('저장하면 안 됨'); };
     expect(hoistScript(page, no)).toBe(page);
     expect(hoistScript('<script>a()</script>', no, 5)).toBe('<script>a()</script>');
+  });
+});
+
+describe('hoistStyle(§110 AC-110-7)', () => {
+  const css = '.a{color:red}'.repeat(100), page = `<style>.b{}</style><style>${css}</style><p>공고 내용</p>`;
+  it('넘친 쪽은 가장 긴 스타일만 같은 자리에서 파일로 부르고 글은 그대로다', () => {
+    expect(hoistStyle(page, () => '/_astro/page.1.css', 200)).toBe('<style>.b{}</style><link rel="stylesheet" href="/_astro/page.1.css"><p>공고 내용</p>');
+    expect(hoistStyle(page, () => { throw new Error('저장하면 안 됨'); })).toBe(page);
   });
 });
 

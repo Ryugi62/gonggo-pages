@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { buildScreenCopy } from '@gonggokok/core';
 import { type DraftResult } from '../src/application/draftFlow.ts';
 import { prepBackAction, prepBackLabel } from '../src/application/picksNav.ts';
-import { homeSrc } from './_homeSrc.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const ok: DraftResult = { kind: 'ok', preview: { heading: '문제 정의', text: '본문', truncated: true }, headings: ['문제 정의', '해결 방식'] };
@@ -58,9 +57,8 @@ describe('4 PC 카드 올림 색은 한 단계 옅은 배경', () => {
 
 describe('5 첫 화면 위 빈 띠 0', () => {
   it('모바일 탐색 위쪽은 큰 빈칸 없이 빠른 길 한 줄과 제목부터',()=>{
-    const s=homeSrc();
-    expect(s).toContain('.home-side { margin-top: 0; }');
-    expect(s).toContain('display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto');
+    expect(readFileSync('src/components/FindScreen.astro', 'utf8')).toMatch(/\.ch-row \{ flex-wrap: nowrap;[^}]*overflow-x: auto/);
+    expect(readFileSync('src/components/FindScreen.astro', 'utf8')).toContain('.home-side:has(> :not([hidden])) { margin-bottom: 20px; }');
   });
 });
 

@@ -148,6 +148,7 @@ const teamless = closed ? null : teamlessOf(l);   // §75 팀이 필요 없는 �
 ---
 <Layout title={title} description={description} path={path} jsonLd={jsonLd} pageCta wide googleNoindex={!googleIndexable} toTop={body.lead.length > 0} ogImage={og ? ogImagePath(og) : undefined}>
   <BackLine fallback={openCat} />
+  <link rel="stylesheet" href="/detail-wide.css?v=1228a" media="(min-width:761px)" />
   <div class="dt">
   <nav class="sib" id="sib" aria-label="같은 주제 공고" data-n={SHELF_TOPICS.indexOf(topic)} data-slug={l.slug}><h2>{topic}<small>{topicN.toLocaleString('ko-KR')}</small></h2><a class="on" href={path} aria-current="page"><span>{shownName}</span>{l.deadline && <small>{leftText(l.deadline, today, l.deadlineTime) || formatDate(l.deadline, today)}</small>}</a><a class="on all" href={topicHref(topic)}>{topic} 모두 보기</a></nav>
   <article>

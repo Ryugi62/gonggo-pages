@@ -33,14 +33,11 @@ describe('지금 열린 줄만', () => {
 });
 
 describe('홈 첫 화면 확정안(디자이너 12/21)', () => {
-  const home = homeSrc();
-  it('폰: 검색칸 48 · 분류 칩 40 · 저장해도 목록 위 줄이 안 생긴다', () => {
-    const m = home.split('@media (max-width: 799px)').slice(1).join('');
-    expect(m).toMatch(/\.find-search \.flt-btn \{ height: 48px/);
-    expect(m).toMatch(/\.find-chips \.chip \{ min-height: 40px/);
-    expect(m).toContain('.home-side #home-continue { display: none; }');
-    expect(m).toContain('.find-meta .sort { min-height: 36px; }');   // 44로 두면 첫 공고가 40.5%로 밀린다
-    expect(m).toMatch(/\.home-side > \.compare-open:not\(\[hidden\]\) \{ flex: none; width: auto/);   // 2건 이상 저장하면 뜨는 「비교」도 같은 칩 — 폭 100%면 칩 줄이 250px로 늘었다
+  it('폰: 단추 40 · 누르는 줄 44 이상 · 주제 줄은 옆으로 민다(12/28 새 틀 §110)', () => {
+    const f = readFileSync('src/components/FindScreen.astro', 'utf8');
+    expect(f).toMatch(/\.ch \{ flex: none; min-height: 40px/);
+    expect(f).toMatch(/\.jp a \{[^}]*min-height: 46px/);
+    expect(f).toMatch(/\.ch-row \{ flex-wrap: nowrap;[^}]*overflow-x: auto/);
   });
   it('저장한 공고 칩에 저장 목록과 같은 수를 붙인다', () => {
     expect(readFileSync('src/components/FindScreen.astro', 'utf8')).toContain('data-saved-chip');

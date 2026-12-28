@@ -74,8 +74,7 @@ describe('4 그래픽 한 규칙 · 필터 칩 · 내 정보 주 버튼', () => 
   it('844px 높이의 첫 화면을 밀어내던 고정 높이와 하단 바로가기를 없앤다',()=>{
     const i=homeSrc();
     expect(i).not.toMatch(/100dvh|home-hero|bottomCta=|bottomLink=/);
-    expect(i).toContain('.home-grid { display: flex; flex-direction: column; }');
-    expect(i).toContain('.home-side { margin-top: 0; }');
+    expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toMatch(/100dvh|100vh/);
   });
   it('빈·오류 상태는 가운데 96(내 정보 포함)', () => {
     const m = src('src/components/MeScreen.astro');

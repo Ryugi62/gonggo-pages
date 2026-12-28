@@ -105,7 +105,7 @@ describe('줄 HTML — 서버와 스크립트가 같은 함수', () => {
 
 describe('입구와 금지(§1·§7)', () => {
   it('첫 화면 넷째 칩, 찾기 줄 둘, 상세 쪽에는 아무것도 안 넣는다', () => {
-    expect(readFileSync('src/components/HomeQuick.astro', 'utf8')).toContain('href="/soon/"');
+    expect(readFileSync('src/layouts/Layout.astro', 'utf8') + readFileSync('src/components/TopicNav.astro', 'utf8') + readFileSync('src/components/FindScreen.astro', 'utf8')).toContain('href="/soon/"');
     const f = readFileSync('src/components/FindScreen.astro', 'utf8');
     expect(f).toContain('id="up-sup"'); expect(f).toContain('id="up-find"');
     expect(readFileSync('src/pages/g/[slug].astro', 'utf8')).not.toMatch(/soon\.json|up-sup|곧 열릴/);

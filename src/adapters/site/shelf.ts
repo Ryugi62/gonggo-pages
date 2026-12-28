@@ -9,6 +9,7 @@ import { urlOrder, toCoreListing } from '../../application/startFlow.ts';
 import { cleanTitle } from '../../application/findFlow.ts';
 import { attachShelf, SHELF_WHO_MAX } from '../../application/shelfRows.ts';
 import { whoOfRow } from '../../application/listWho.ts';
+import { startPool } from './startPool.ts';
 import { allListings, listings, bodyOf, whoRows, today, kitOf } from './data.ts';
 
 /** 초안 다듬기만 되는 공고 — 줄에서도 금지라 하지 않는다 */
@@ -33,7 +34,8 @@ export const leadsOf = (rows: readonly PublicListing[], k: number): PublicListin
 
 /** /start/all.json — 추천 자료(pool.json)와 같은 칸에 주제 칸을 더한 것. 목록이 안 쓰는 조항·심사·제출물은 비운다 */
 export const shelfPool = () => {
-  const rows = attachTracks(attachTargets(encodePool(all.map((l) => ({ ...toCoreListing(l), clauses: [], judging: null, deliverable: null, url: '', agency: whoRows.get(l.slug)?.agency }))), new Map(all.map((l) => [l.slug, listTargets(l)])), new Map(all.map((l) => [l.slug, l.tags]))), new Map(all.flatMap((l) => (l.tracks ? [[l.slug, l.tracks] as const] : []))));
+  const inPool = new Set(startPool().map((r) => String(r[0])));   // 추천 자료에 없는 공고(오디션)는 앱이 원문 주소를 여기서 읽는다
+  const rows = attachTracks(attachTargets(encodePool(all.map((l) => ({ ...toCoreListing(l), clauses: [], judging: null, deliverable: null, url: inPool.has(l.slug) ? '' : l.url, agency: whoRows.get(l.slug)?.agency }))), new Map(all.map((l) => [l.slug, listTargets(l)])), new Map(all.map((l) => [l.slug, l.tags]))), new Map(all.flatMap((l) => (l.tracks ? [[l.slug, l.tracks] as const] : []))));
   return attachShelf(rows, new Map(all.map((l) => { const own = cleanWho(toCoreListing(l).eligibilityQuote ?? ''), w = whoText(l); return [l.slug, { t: SHELF_TOPICS.indexOf(topicOf(l)), who: own && cut(own) === w ? null : w, lead: l.lead }]; })));
 };
 /** /start/t/<번호>.json — 상세 왼쪽 같은 주제 목록. [slug, 이름, 마감, 시각] */

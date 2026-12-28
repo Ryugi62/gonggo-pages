@@ -5,7 +5,6 @@ import { DRAFT_COPY, aiBanExcerpt } from '@gonggokok/core';
 import { banQuoteLine } from '../src/application/draftFlow.ts';
 import { searchEmptyLine } from '../src/application/findFlow.ts';
 import { awardCandidates } from '../src/application/awardFlow.ts';
-import { homeSrc } from './_homeSrc.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 
@@ -43,10 +42,10 @@ describe('3 「 · 」 앞 줄바꿈 금지(nbsp) — 미니앱·어플과 같�
 
 describe('4 첫 화면 묶음은 세로 가운데', () => {
   it('PC 3열 모두 화면 폭에 따라 넓어진다',()=>{
-    const s=homeSrc();
-    expect(s).toContain('@media (min-width: 1100px)');
-    expect(s).toContain('grid-template-columns: minmax(180px, 16fr) minmax(0, 46fr) minmax(0, 38fr)');
-    expect(s).toContain('align-items: start');
+    const s=readFileSync('src/styles/shelf.css', 'utf8');   // 12/28 새 틀(§110): 왼쪽 주제 232 + 나머지, 줄은 세 칸
+    expect(s).toContain('grid-template-columns: 232px minmax(0, 1fr)');
+    expect(s).toContain('grid-template-columns: repeat(3, minmax(0, 1fr))');
+    expect(s).toContain('align-self: start');
   });
 });
 

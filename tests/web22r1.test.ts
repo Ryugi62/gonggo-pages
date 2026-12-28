@@ -10,7 +10,7 @@ const used = { draft: true, aiUse: 'UNSTATED', opened: ['a'], slug: 'b' };
 
 describe('1 음수 margin 0', () => {
   it('첫 화면에서 음수 여백·하단 고정 바 없이 스크롤한다', () => {
-    const h = homeSrc();
+    const h = homeSrc() + readFileSync('src/styles/shelf.css', 'utf8') + readFileSync('src/components/FindScreen.astro', 'utf8').split('<style')[1]!.split('</style>')[0];
     expect(h).not.toMatch(/rootMargin/);
     expect(h).not.toMatch(/(?:margin|padding|gap)[a-z-]*\s*:\s*[^;}]*-\d/i);
     expect(h).not.toMatch(/bottomCta|position: fixed/);
