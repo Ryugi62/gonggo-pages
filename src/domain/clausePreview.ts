@@ -73,6 +73,9 @@ export function withBodyAi<T extends Pick<PublicListing, 'aiUse' | 'clauses' | '
 export interface ClauseSources { ban: (slug: string) => string | null | undefined; body: (url: string) => readonly string[] }
 const NO_SOURCES: ClauseSources = { ban: () => null, body: () => [] };
 
+/** 원문을 옮기며 남은 글머리 기호(`&bull;`, 이모지 꼬리)는 말이 아니라 뗀다 */
+const noBullet = (q: string) => q.replace(/^(?:&bull;|&middot;|&#8226;|[•·\uFE0F\s])+/i, '');
+
 export function clauseCollections(ls: PublicListing[], from: ClauseSources = NO_SOURCES) {
   const ai = { allowed: [] as CollectionItem[], forbidden: [] as CollectionItem[] };
   const duplicate = { allow: [] as CollectionItem[], limit: [] as CollectionItem[] };
@@ -82,9 +85,9 @@ export function clauseCollections(ls: PublicListing[], from: ClauseSources = NO_
     const said = l.aiUse === 'FORBIDDEN' ? ban || aiBanSentence(lines) : l.aiUse === 'ALLOWED' ? aiAllowQuote(lines) : null;
     const a = l.aiUse === 'FORBIDDEN' && ban && aiPolishOnly(ban) ? null
       : said ? { verdict: l.aiUse as AiEvidence['verdict'], quote: said } : aiEvidence(l);
-    if (a) (a.verdict === 'ALLOWED' ? ai.allowed : ai.forbidden).push({ listing: l, quote: a.quote, label: CLAUSE_LABEL.AI_USE });
+    if (a) (a.verdict === 'ALLOWED' ? ai.allowed : ai.forbidden).push({ listing: l, quote: noBullet(a.quote), label: CLAUSE_LABEL.AI_USE });
     const d = duplicateEvidence(l) ?? duplicateQuote(lines);
-    if (d) (d.stance === 'ALLOW' ? duplicate.allow : duplicate.limit).push({ listing: l, quote: d.quote, label: CLAUSE_LABEL[d.kind] });
+    if (d) (d.stance === 'ALLOW' ? duplicate.allow : duplicate.limit).push({ listing: l, quote: noBullet(d.quote), label: CLAUSE_LABEL[d.kind] });
   }
   for (const g of [ai.allowed, ai.forbidden, duplicate.allow, duplicate.limit]) g.sort(byDeadline);
   return { ai, duplicate };

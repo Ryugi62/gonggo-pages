@@ -56,6 +56,8 @@ describe('AC-128 조항 칸이 빈 공고도 모음에 나온다', () => {
     expect(k.ai.forbidden.map((x) => [x.listing.slug, x.quote])).toEqual([['ban', ban.ban], ['ban2', body.ban2![0]]]);
     expect(k.duplicate.allow.map((x) => x.listing.slug)).toEqual(['dup']);
   });
+  it('글머리 기호는 떼고 싣는다', () =>
+    expect(clauseCollections(ls, { ban: () => '&bull; Use of AI tools strictly prohibited.', body: lines }).ai.forbidden[0]!.quote).toBe('Use of AI tools strictly prohibited.'));
   it('마감 임박 허용과 혼자, 해가 바뀌어도 그 달을 읽는다', () => {
     expect(aiOkList(ls, '2027-01-01').map((x) => x.listing.slug)).toEqual(['ok']);
     expect(soloList(ls, '2027-01-01', lines).map((x) => x.listing.slug)).toEqual(['solo']);
