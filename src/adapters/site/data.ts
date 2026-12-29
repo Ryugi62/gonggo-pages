@@ -16,7 +16,7 @@ import { FEED_ORIGIN, SITE_URL, buildDay, buildTime } from '../../infrastructure
 import { CATEGORIES, TAGS } from '../../domain/category.ts';
 import { BUNDLES, bundleItems, bundleFeed, bundlePath, bundleTitle } from '../../domain/bundle.ts';
 import { deadlineWeek } from '../../application/buildSiteIndex.ts';
-import { clauseCollections, COLLECTION_PATHS } from '../../domain/clausePreview.ts';
+import { clauseCollections, withBodyAi, COLLECTION_PATHS } from '../../domain/clausePreview.ts';
 import type { PublicListing } from '../../domain/listing.ts';
 import { isOpen } from '../../domain/freshness.ts';
 import { dedupeSameTitle } from '../../domain/topic.ts';
@@ -48,7 +48,7 @@ export const nowHM: string = buildTime();
 const tracks = readDeadlineTracks();
 const bodies = shownBodies();
 /** 지금까지 공개한 모든 공고 — /g/<slug>/ 상세 URL은 마감 뒤에도 소멸 0(SPEC §31) */
-export const allListings = applyAiBan((file.listings as unknown as PublicListing[]).map(withoutDdayTag), kitFile as never).map(withoutCell).map(withoutAnyoneForYouth).map((l) => withKidsUnsure(l, bodies.get(l.url)?.lines ?? [])).map(withFreshmanTag).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)).map((l) => (isOpen(l, today, nowHM) ? withWelcome(l, bodies.get(l.url)?.lines ?? []) : l)); // §70 부문마다 마감이 다르면 안 지난 가장 이른 마감 · // 12/08 검수 막힘: 원문 AI 금지 38건이 「규정 없음」 → core applyAiBan 한 곳   // 웹 검수3 r1: 초·중·고 누구나 공고에 「누구나」 칩 0(core youthOnly)
+export const allListings = applyAiBan((file.listings as unknown as PublicListing[]).map(withoutDdayTag), kitFile as never).map((l) => withBodyAi(l, bodies.get(l.url)?.lines ?? [])).map(withoutCell).map(withoutAnyoneForYouth).map((l) => withKidsUnsure(l, bodies.get(l.url)?.lines ?? [])).map(withFreshmanTag).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)).map((l) => (isOpen(l, today, nowHM) ? withWelcome(l, bodies.get(l.url)?.lines ?? []) : l)); // §70 부문마다 마감이 다르면 안 지난 가장 이른 마감 · // 12/08 검수 막힘: 원문 AI 금지 38건이 「규정 없음」 → core applyAiBan 한 곳   // 웹 검수3 r1: 초·중·고 누구나 공고에 「누구나」 칩 0(core youthOnly)
 /** 열린 공고(상시 또는 마감일 ≥ 정리 기준일) — 목록·색인·피드·비슷한 공고는 열린 것만 */
 /** 공개 목록 = 열린 공고에서 제목·마감이 같은 것을 한 줄로 합친 것 — 홈 총수·분류·목록·자격 찾기·색인이 모두 이것 하나를 쓴다(SPEC §37 AC-159). 상세 주소(allListings)는 전부 남는다 */
 export const listings = listRows(dedupeSameTitle(allListings.filter((l) => isOpen(l, today, nowHM))), today); // 웹 검수3 r1: core listRows 한 곳(비공고·시험·먼 글 제외 + 같은 대회 하나)
@@ -63,9 +63,10 @@ export const allCategories = CATEGORIES.filter((c) => allListings.some((l) => l.
 export const week = founderWeek(listings, today);
 export const digest = weeklyDigest(listings, today);
 export const aiOk = aiOkList(listings, today);
-const soloAll = soloList(listings, today);
+const linesOf = (url: string) => bodies.get(url)?.lines ?? [];
+const soloAll = soloList(listings, today, linesOf);
 export const solo = soloAll.length >= SOLO_MIN ? soloAll : []; // 3건 미만이면 게시하지 않는다(SPEC §23)
-export const collections = clauseCollections(listings);
+export const collections = clauseCollections(listings, { ban: (slug) => (kitFile as Record<string, SiteKit>)[slug]?.aiBanQuote, body: linesOf }); // §128
 /** SPEC §59 — 준비 틀(심사 기준·제출물) 데이터가 존재하는 공고 슬러그 집합 */
 export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as { items?: Record<string, unknown> }).items ?? prepFile));
 

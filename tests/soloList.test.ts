@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { soloList, soloListFor, soloMonthLabel } from '../src/application/soloList.ts';
-// 규칙 사례는 11월 고정 달로 잰다(SOLO_MONTH는 달이 바뀌면 갱신 — 12/01 12월)
+// 규칙 사례는 11월 고정 달로 잰다
 const soloNov = (ls: PublicListing[], t: string) => soloListFor(ls, t, '2026-11');
 import { findForbidden } from '../src/domain/privacy.ts';
 import type { PublicListing } from '../src/domain/listing.ts';
@@ -42,8 +42,8 @@ describe('AC-82 soloList', () => {
     const r = soloList(d.listings, d.generatedAt);
     for (const x of r) expect(findForbidden(`${x.listing.name} ${x.quote}`)).toEqual([]);
   });
-  it('화면 달 글자 = SOLO_MONTH(§23 갱신 한 곳)', () => {
-    expect(soloMonthLabel('2026-12')).toBe('12월');
-    expect(soloMonthLabel('2026-09')).toBe('9월');
+  it('화면 달 글자 = 빌드 날의 달(§128)', () => {
+    expect(soloMonthLabel('2026-12-29')).toBe('12월');
+    expect(soloMonthLabel('2027-01-01')).toBe('1월');
   });
 });

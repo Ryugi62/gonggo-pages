@@ -1,8 +1,8 @@
 import type { PublicListing } from '../domain/listing.ts';
+import { soloQuote } from '../domain/bodyClause.ts';
 
 // 1인 참가 가능 · 11월 마감 공고 목록(SPEC §23) — 새 판정 없이 기존 TEAM·ELIGIBILITY 인용에서 「개인 참가」 문장만 고른다.
 export const SOLO_MIN = 3;
-export const SOLO_MAX = 30;
 export const SOLO_QUOTE_MAX = 160;
 
 export interface SoloItem { listing: PublicListing; quote: string }
@@ -19,12 +19,12 @@ const clip = (s: string, at: number): string => {
   return `${start > 0 ? '…' : ''}${part}${start + SOLO_QUOTE_MAX < s.length ? '…' : ''}`;
 };
 
-// 월 고정(주간 게시용). 월이 바뀌면 SPEC §23과 함께 갱신한다 — 12/01 12월로(화면 문구는 soloMonthLabel 한 곳).
-export const SOLO_MONTH = '2026-12';
-export const soloMonthLabel = (month = SOLO_MONTH): string => `${Number(month.slice(5, 7))}월`;
-export const soloList = (listings: PublicListing[], today: string): SoloItem[] => soloListFor(listings, today, SOLO_MONTH);
+/** 달은 빌드 날에서 읽는다(§128) — 손으로 바꾸던 달 고정은 해가 바뀌면 0건이 됐다 */
+export const soloMonthLabel = (day: string): string => `${Number(day.slice(5, 7))}월`;
+type BodyLines = (url: string) => readonly string[];
+export const soloList = (listings: PublicListing[], today: string, body: BodyLines = () => []): SoloItem[] => soloListFor(listings, today, today.slice(0, 7), body);
 
-export function soloListFor(listings: PublicListing[], today: string, month: string): SoloItem[] {
+export function soloListFor(listings: PublicListing[], today: string, month: string, body: BodyLines = () => []): SoloItem[] {
   const seen = new Set<string>();
   const out: SoloItem[] = [];
   for (const l of listings) {
@@ -38,11 +38,12 @@ export function soloListFor(listings: PublicListing[], today: string, month: str
       const mt = SOLO.exec(q);
       if (mt) { hit = { listing: l, quote: clip(q, mt.index) }; break; }
     }
+    if (!hit) { const q = soloQuote(body(l.url)); if (q) hit = { listing: l, quote: clip(q, 0) }; } // §128 자동 수집 공고는 조항 칸이 비어 공고 내용에서 읽는다
     if (!hit) continue;
     const key = `${l.name}|${l.deadline}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(hit);
   }
-  return out.sort((a, b) => a.listing.deadline!.localeCompare(b.listing.deadline!) || a.listing.name.localeCompare(b.listing.name, 'ko')).slice(0, SOLO_MAX);
+  return out.sort((a, b) => a.listing.deadline!.localeCompare(b.listing.deadline!) || a.listing.name.localeCompare(b.listing.name, 'ko'));
 }

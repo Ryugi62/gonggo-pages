@@ -3,6 +3,8 @@
 import type { PublicListing } from './listing.ts';
 import type { Clause, ClauseKind } from './clause.ts';
 import { CLAUSE_LABEL } from './clause.ts';
+import { aiAllowQuote, aiBanSentence, duplicateQuote } from './bodyClause.ts';
+import { aiPolishOnly } from '@gonggokok/core';
 
 export interface AiEvidence { verdict: 'ALLOWED' | 'FORBIDDEN'; quote: string }
 export type DupStance = 'ALLOW' | 'LIMIT';
@@ -60,13 +62,27 @@ export function clausePreview(l: PublicListing): string | null {
 export interface CollectionItem { listing: PublicListing; quote: string; label: string }
 const byDeadline = (a: CollectionItem, b: CollectionItem) => (a.listing.deadline ?? '9999').localeCompare(b.listing.deadline ?? '9999');
 
-export function clauseCollections(ls: PublicListing[]) {
+/** §128 — 공고 내용에서 AI를 써도 된다고 적은 공고는 목록·상세·모음이 같은 판정을 읽게 여기 한 곳에서 붙인다. 이미 허용·금지로 읽힌 공고는 그대로 */
+export function withBodyAi<T extends Pick<PublicListing, 'aiUse' | 'clauses' | 'url'>>(l: T, lines: readonly string[]): T {
+  if (l.aiUse !== 'UNSTATED') return l;
+  const quote = aiAllowQuote(lines);
+  return quote ? { ...l, aiUse: 'ALLOWED', clauses: [...l.clauses.filter((c) => c.kind !== 'AI_USE'), { kind: 'AI_USE', quote, source: l.url }] } : l;
+}
+
+/** §128 — 모음이 읽는 원문: 금지 문장(kit.aiBanQuote)과 공고 내용 줄 */
+export interface ClauseSources { ban: (slug: string) => string | null | undefined; body: (url: string) => readonly string[] }
+const NO_SOURCES: ClauseSources = { ban: () => null, body: () => [] };
+
+export function clauseCollections(ls: PublicListing[], from: ClauseSources = NO_SOURCES) {
   const ai = { allowed: [] as CollectionItem[], forbidden: [] as CollectionItem[] };
   const duplicate = { allow: [] as CollectionItem[], limit: [] as CollectionItem[] };
   for (const l of ls) {
-    const a = aiEvidence(l);
+    const lines = from.body(l.url), ban = from.ban(l.slug);
+    // 다듬기만 되는 공고는 목록에 「AI는 다듬기만 돼요」로 나오므로 「금지」 모음에 넣지 않는다
+    const a = l.aiUse === 'FORBIDDEN' && ban ? (aiPolishOnly(ban) ? null : { verdict: 'FORBIDDEN' as const, quote: ban })
+      : aiEvidence(l) ?? (l.aiUse === 'FORBIDDEN' ? ((q) => (q ? { verdict: 'FORBIDDEN' as const, quote: q } : null))(aiBanSentence(lines)) : null);
     if (a) (a.verdict === 'ALLOWED' ? ai.allowed : ai.forbidden).push({ listing: l, quote: a.quote, label: CLAUSE_LABEL.AI_USE });
-    const d = duplicateEvidence(l);
+    const d = duplicateEvidence(l) ?? duplicateQuote(lines);
     if (d) (d.stance === 'ALLOW' ? duplicate.allow : duplicate.limit).push({ listing: l, quote: d.quote, label: CLAUSE_LABEL[d.kind] });
   }
   for (const g of [ai.allowed, ai.forbidden, duplicate.allow, duplicate.limit]) g.sort(byDeadline);
