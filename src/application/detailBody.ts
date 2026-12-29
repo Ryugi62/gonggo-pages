@@ -6,7 +6,7 @@ import { criteriaOnly, markedLines, SITE_BUTTONS, trimPurpose } from '@gonggokok
 /** SPEC §64 — 상세 한 건의 자료(kit·prep 인용 칸)에서 고유 본문 블록을 만든다. 칸은 원문을 그대로 옮긴 값이라 문장을 만들지 않는다. */
 export type DetailBodyInput = {
   quote: string | null; // 상세에 이미 보이는 자격 인용 — 같은 문장은 고유 본문이 아니라 다시 싣지 않는다
-  kit?: { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null; /** §116 원문의 줄과 표 행 자리에서 나눈 criteriaQuote */ criteriaLines?: readonly string[] };
+  kit?: { purposeQuote?: string | null; criteriaQuote?: string | null; /** §116 원문의 줄과 표 행 자리에서 나눈 criteriaQuote */ criteriaLines?: readonly string[] };
   prep?: { judging?: string | null; deliverable?: string | null };
 };
 
@@ -39,8 +39,8 @@ export function detailBodyBlocks(input: DetailBodyInput): UniqueBlock[] {
   const add = (kind: UniqueBlock['kind'], lines: string[]) => { if (lines.length) out.push({ kind, lines }); };
   const why = trimPurpose(input.kit?.purposeQuote ?? ''); // §123 준비 화면과 같은 규칙. 너무 짧게 남으면 목적이 아니다
   add('summary', pick(why.length >= 8 ? why : null));
-  const cq = criteriaOnly(input.kit?.criteriaQuote)?.trim(); // §121 딸려 온 주소, 문의 글은 뺀다
-  add('criteria', pick(cq, input.kit?.judgesQuote, criteriaOnly(input.prep?.judging)).flatMap((l) => (l === cq ? input.kit?.criteriaLines ?? markedLines(l) : [l])));
+  const cq = criteriaOnly(input.kit?.criteriaQuote)?.trim(); // §121 딸려 온 주소, 문의 글은 뺀다. 심사위원 이름(judgesQuote)은 기준이 아니라 싣지 않는다. 준비 화면의 심사위원 칸에 따로 있다
+  add('criteria', pick(cq, criteriaOnly(input.prep?.judging)).flatMap((l) => (l === cq ? input.kit?.criteriaLines ?? markedLines(l) : [l])));
   add('prep', pick(input.prep?.deliverable));
   return out;
 }

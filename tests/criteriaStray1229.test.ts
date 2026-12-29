@@ -15,6 +15,11 @@ describe('SPEC §121', () => {
   it('AC-121-3 참가 자격만 적힌 칸은 심사 기준으로 보이지 않는다', () => {
     expect(criteria({}, { judging: 'Eligibility Criteria Open to college and university students.' })).toBeUndefined();
   });
+  it('AC-121-7 심사위원 이름은 심사 기준 칸에 없고, 이름뿐이면 칸도 없다', () => {
+    const judgesQuote = 'Anudeep Bonagiri Co-Founder & CEO, Cruze';
+    expect(criteria({ criteriaQuote: rows, judgesQuote })?.join(' ')).toBe(rows);
+    expect(criteria({ criteriaQuote: null, judgesQuote })).toBeUndefined();
+  });
   it('실린 나눈 줄에는 뺀 글이 없다', () => {
     const solid = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').replace(/배점|Points/g, '');
     for (const { q, full, lines } of Object.values(readCriteriaLines())) { const raw = full ?? q; if (full) expect(criteriaOnly(full)).toBe(full); const kept = criteriaOnly(raw); if (kept !== raw) for (const l of lines) expect(solid(kept)).toContain(solid(l)); }
