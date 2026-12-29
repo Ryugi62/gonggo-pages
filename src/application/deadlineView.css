@@ -68,7 +68,7 @@
 #due-box .dots{display:flex;gap:3px;height:6px}
 #due-box .cal-n{display:block!important;font-size:12.5px;font-weight:600;color:var(--sub);line-height:16px}
 #due-box .cal-cell[aria-pressed=true]{border-radius:12px;outline:2px solid var(--tx);outline-offset:-2px}
-}@media(max-width:760px){#due-box .cal-panel{display:block;position:fixed;inset:auto 0 0;max-height:58vh;max-height:58dvh;min-height:min(220px,50vh);overflow:auto;background:var(--bg);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;padding:20px 20px 32px;z-index:20}
+}@media(max-width:760px){#due-box .cal-panel{display:block;position:fixed;inset:auto 0 0;max-height:min(58vh,var(--day-room,58vh));max-height:min(58dvh,var(--day-room,58dvh));min-height:min(220px,50vh);overflow:auto;background:var(--bg);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;padding:20px 20px 32px;z-index:20}
 #due-box .cal-panel{animation:cal-up .25s cubic-bezier(.2,.8,.2,1)}
 #due-box .cal-panel .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 #due-box .cal-body{padding-bottom:62vh}

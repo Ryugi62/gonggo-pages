@@ -56,7 +56,12 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   state.day=focusDay=d; state.month=d.slice(0,7); state.sheet=true; state.offset=0; state.limit=12;state.filter='';
   drawPanel();persist();const b=get(`[data-day="${d}"]`);if(!b)return; b.focus({preventScroll:true});
   if(jump)b.scrollIntoView({block:'nearest'});
-  if(phone.matches){const dy=b.getBoundingClientRect().bottom-(innerHeight-panel.offsetHeight);if(dy>0)window.scrollBy(0,dy+4);}
+  if(phone.matches){
+   const room=Math.floor(innerHeight-b.getBoundingClientRect().bottom-4);
+   panel.style.setProperty("--day-room",room+"px");
+   const overlap=panel.offsetHeight-room;
+   if(overlap>0)window.scrollBy(0,overlap);
+  }
  }
  function hideMenu(){menu.hidden=true;topic.setAttribute('aria-expanded','false');}
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target as Node)&&!topic.contains(e.target as Node))hideMenu()});
