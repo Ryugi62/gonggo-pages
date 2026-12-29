@@ -39,7 +39,7 @@ const num = (n: number) => n.toLocaleString('ko-KR');
   <div class="cal-title"><h1>마감 달력<small class="cal-total"></small></h1>
     <div class="cal-controls"><button class="ch" data-saved-only>저장한 공고만</button><button class="ch" data-calendar-topic aria-expanded="false">주제</button><div class="cal-menu" hidden></div><button class="ch" data-cal-who aria-haspopup="dialog" aria-expanded="false">누가 내나</button></div>
     <button class="x" data-close-grid aria-label="마감 달력 닫기">×</button></div>
-  <div class="cal-body"><div class="cal-grid"></div><aside class="cal-panel" hidden aria-live="polite"></aside></div>
+  <div class="cal-body"><div class="cal-grid"></div><div role="complementary" class="cal-panel" hidden aria-live="polite"></div></div>
   <div class="cal-wait" aria-label="불러오는 중"></div><div class="cal-error" role="alert" hidden>공고를 불러오지 못했어요<p>인터넷 연결을 확인해 주세요.</p><button class="ch" data-retry>다시 불러오기</button></div>
   </section>
 

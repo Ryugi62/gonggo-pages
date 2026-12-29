@@ -1,4 +1,4 @@
-#due-box{--tx:var(--text);--sf:var(--card);--mut:var(--muted);--ln:var(--line);overflow-anchor:none}#due-box button{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;font:inherit;text-align:left}#due-box [hidden]{display:none!important}#due-box h1{font-size:34px;line-height:1.25;font-weight:800;letter-spacing:-.03em}
+#due-box{--tx:var(--text);--sf:var(--card);--mut:var(--muted);--ln:var(--line)}#due-box button{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;font:inherit;text-align:left}#due-box [hidden]{display:none!important}#due-box h1{font-size:34px;line-height:1.25;font-weight:800;letter-spacing:-.03em}
 #due-box h1 small,#due-box h2 small{font-size:.55em;font-weight:600;color:var(--mut);margin-left:10px;letter-spacing:0}
 #due-box h2{font-size:20px;line-height:1.4;font-weight:700}
 #due-box .cal-title{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
@@ -75,7 +75,7 @@
 }
 #due-box .cal-n{display:none}
 #due-box h1,#due-box h2{margin:0}#due-box .cal-date .short,#due-box [data-dismiss]{display:none}#due-box .cal-cell{scroll-margin-top:100px}#due-box .cal-cell:disabled{opacity:.35;cursor:default}#due-box .dots .spot{width:6px;height:6px}
-#due-box .cal-panel{overscroll-behavior:contain;overflow-anchor:none}#due-box p{font-size:15px;color:var(--sub);margin:4px 0 14px}#due-box .cal-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:14px 0;align-items:center;border-top:1px solid var(--line)}
+#due-box .cal-panel{overscroll-behavior:contain}#due-box p{font-size:15px;color:var(--sub);margin:4px 0 14px}#due-box .cal-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:14px 0;align-items:center;border-top:1px solid var(--line)}
 #due-box .cal-row a{color:inherit;word-break:keep-all;overflow-wrap:anywhere;text-decoration:none}#due-box .cal-row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:16px;line-height:1.4}#due-box .cal-row a:hover b{text-decoration:underline}#due-box .cal-row a>span,#due-box .cal-row small{display:block;color:var(--sub);font-size:14px;margin-top:4px}
 #due-box [data-mark],#due-box [data-dismiss]{width:44px;height:44px;text-align:center;color:var(--sub);font-size:24px}#due-box [data-mark][aria-pressed=true] svg{fill:var(--text)}#due-box .cal-empty,#due-box [data-late]{padding:24px 4px;font-weight:600}#due-box .cal-empty button,#due-box [data-extra]{padding:12px 16px;border-radius:12px;background:var(--card);font-weight:600}#due-box [data-extra]{width:100%;text-align:center}
 @media(max-width:1250px){#due-box .cal-date .long{display:none}#due-box .cal-date .short{display:inline}}
