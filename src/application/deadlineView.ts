@@ -47,7 +47,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
  function monthOnScroll(){
   if(box.hidden||!grid.firstChild)return;
   const top=get('.cal-bar')?.getBoundingClientRect().bottom??0;
-  const first=[...grid.querySelectorAll<HTMLElement>('[data-week]')].find(r=>r.getBoundingClientRect().bottom>top+1);
+  const first=[...grid.querySelectorAll<HTMLElement>('[data-week]')].find(r=>r.getBoundingClientRect().bottom>top+r.offsetHeight/2);
   const month=grid.getBoundingClientRect().top>1?months[0]:first?plus(first.dataset.week!,6).slice(0,7):months[2];
   grid.querySelectorAll<HTMLElement>('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===month)));
  }
@@ -83,7 +83,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   topic.textContent=filter||'주제';topic.setAttribute('aria-pressed',String(!!filter));
   menu.innerHTML=['',...SHELF_TOPICS].map(t=>`<button data-pick="${t}" aria-pressed=${t===filter}>${t?dot(t):''}${t||'전체'}<em>${t?all.filter(x=>(x.shelf??'그 밖')===t).length:all.length}</em></button>`).join('');
   if(!total){panel.hidden=true;const empty=s.saved&&!all.length;grid.innerHTML=`<div class=cal-empty>${empty?'아직 저장한 공고가 없어요<p>공고에서 책갈피를 누르면 그 마감만 달력에 모여요</p><button data-saved-only>모든 공고 보기</button>':'고른 조건에 맞는 마감이 없어요<p><button data-clear>조건 풀기</button></p>'}</div>`;return;}
-  if(!s.day||s.day>last)s.day=today; if(s.saved&&!at(s.day).length)s.day=dates[0];
+  if(!s.day||s.day>last||s.day<today)s.day=today; if(s.saved&&!at(s.day).length)s.day=dates[0];
   s.month=s.day.slice(0,7);focusDay=s.day;
   const later=dates.filter(d=>d>last).reduce((n,d)=>n+at(d).length,0);
   let html=`<div class=cal-bar><div class=cal-months>${months.map(m=>`<button data-month=${m}>${Number(m.slice(-2))}월 <small>${dates.filter(d=>d.startsWith(m)).reduce((n,d)=>n+at(d).length,0)}</small></button>`).join('')}</div><div class=weekdays>${[...week].map(w=>`<span>${w}</span>`).join('')}</div></div>`;

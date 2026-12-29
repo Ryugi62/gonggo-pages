@@ -344,7 +344,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   }
   function calendarShell(){
     pg.classList.toggle('calendar',choice.open);box.hidden=!choice.open;opener?.setAttribute('aria-expanded',String(choice.open));
-    if(!choice.open)return;
+    if(!choice.open){inside('.cal-menu').hidden=true;inside('[data-calendar-topic]').setAttribute('aria-expanded','false');return;}
     who.textContent=st.audience||'누가 내나';who.setAttribute('aria-pressed',String(!!st.audience));
     inside('[data-saved-only]').setAttribute('aria-pressed',String(choice.saved));
     calStatus(!$('err').hidden);
