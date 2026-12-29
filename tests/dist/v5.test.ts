@@ -9,15 +9,17 @@ const at = (s: string, id: string) => s.indexOf(`id="${id}"`);
 
 describe('§52 AC-260 준비 틀 — 채점표가 위', () => {
   const s = page('/start/frame/');
-  it('인용 → 주최 목적 → 심사위원 → 채점표 점검 → 목차 순서', () => {
-    // 23회차 r1(a454907): 펼침 순서 = 목차 → 점검표(점검표가 끝 — 출구 앞). 평가항목 → 주최 목적 → 심사위원이 위라는 보호는 그대로
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-outline', 'h-check'].map((id) => at(s, id));
+  it('주최 목적 → 심사위원 → 목차 → 점검표 순서, 평가항목 칸은 하나', () => {
+    // §126: 평가항목은 PC에서 오른쪽, 폰에서 이름 아래로 옮겨 다니는 칸 한 벌이라 문서 순서로 재지 않는다(자리는 scripts/frame-paper-e2e.mjs)
+    expect(s.match(/id="h-quote"/g)).toHaveLength(1);
+    const order = ['h-purpose', 'h-judges', 'h-outline', 'h-check'].map((id) => at(s, id));
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
   it('대필 금지 문장 고정, 아직 noindex — 후기 링크는 준비 화면 한 과업(12/08 9ad915f)으로 「내 정보」에만', () => {
     // core 1535d65 켜짐: 준비 화면 고지 = copyNote 「본인 경험으로 바꿔 써야 제출할 수 있어요」, 대필 고지 전문(NO_GHOSTWRITING)은 「내 정보」에 core 바이트 그대로
-    expect(s).toContain(buildScreenCopy(true).prep.copyNote);
+    // §126: 초안이 있을 때만 단추 위에 나오니 화면 코드에서 본다
+    expect(readdirSync('dist/_astro').some((f) => f.endsWith('.js') && readFileSync(`dist/_astro/${f}`, 'utf8').includes(buildScreenCopy(true).prep.copyNote!))).toBe(true);
     expect(s).not.toContain('제공합니다');
     expect(page('/me/')).toContain(NO_GHOSTWRITING);
     expect(s).not.toContain('수상했어요 — 후기 틀 만들기');

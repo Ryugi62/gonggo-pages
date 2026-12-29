@@ -37,7 +37,7 @@ describe('§50 검수 2회차 반영 규칙', () => {
   it('준비 틀 사용법(두 복사의 차이)은 제목 아래가 아니라 하단 고정 바 한 줄로 합침(4회차 r1 — 평가항목이 첫 화면에)', () => {
     const s = src('StartFrame.astro');
     expect(s).not.toContain('class="howto"');
-    expect(s).toContain('{copyNote(DRAFT_ON)}');
+    expect(s).toContain('note(copyNote(DRAFT_ON))');
   });
 });
 
@@ -70,12 +70,6 @@ describe('§50 검수 5회차 반영 규칙(r10~r12)', () => {
   it('하단 고정 바는 단색 + 위 1px 선(비침 없음)', () => {
     expect(readFileSync('src/layouts/Layout.astro', 'utf8')).toMatch(/\.cta-bar \{[^}]*background: var\(--bg\);[^}]*border-top: 1px solid var\(--line\)/);   // 20회차 r1: 고정 바 꼴은 Layout 한 곳
     // 세 문 통일 U3: 질문 화면은 고르면 바로 넘어가 하단 바가 없다(tests/unifiedStart.test.ts)
-  });
-  it('틀 첫 화면: 사용법은 파란 상자 없이 보조 글자, 원문 보기는 배지 줄', () => {
-    const s = src('StartFrame.astro');
-    expect(s).toMatch(/\.howto \{[^}]*font-size: 13px/);
-    expect(s).not.toMatch(/\.howto \{[^}]*background/);
-    expect(s).toMatch(/class="kit-h"><h2 id="h-quote">평가항목<\/h2><span class="src-badge"[^>]*><\/span><\/div>/);   // 14회차 결정 B: 배지는 평가항목 머리줄로, 원문 링크는 본문 안
   });
   it('선택 표시: 고른 줄은 연파랑 채움(세 문 통일 U3 — 「무관」은 core 선택지 「아직 모르겠어요」)', () => {
     expect(src('StartConditions.astro')).toMatch(/\.opt:has\(input:checked\) b \{[^}]*color: var\(--brand-text\)/);   // 5회차: 보기는 ListRow 꼴 — 고른 줄은 글자색+체크
@@ -161,8 +155,8 @@ describe('§50 12회차 — 11회차 검수(gk11a·gk11b·gk11c) 반영', () => 
   it('카드 아랫줄은 줄바꿈 허용(글자 잘림 없음), 무료 소진 뒤 버튼은 짧게', () => {
     expect(picks()).not.toContain('fr.href = door');   // U3b: 카드에 버튼이 없다
   });
-  it('준비 틀 하단 버튼 높이 48(덮는 면적 줄임), 틀 화면 3D 그래픽 1개', () => {
-    expect(frame()).toContain('.bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }');
+  it('준비 틀 단추 높이 52(12/29 정한모양), 틀 화면 3D 그래픽 1개', () => {
+    expect(frame()).toMatch(/\.bar-acts :is\(\.cta, \.copy-md\) \{[^}]*height: 52px/);
        // 12/08: 그래픽 주소는 core SCREEN_GRAPHIC(A 📝·B 🚫·C 📑) 한 곳, 40px 하나
        // 10회차: 한 상수(HERO_PX = 40)
   });
@@ -176,22 +170,6 @@ describe('§50 13회차 — 12회차 검수(gk12a·gk12b·gk12c) 반영', () => 
     expect(picks()).toContain('id="more-picks"');
   });
   it('「조건 바꾸기」는 위 한 곳만(아래 다시 받기 줄 없음)', () => { expect(picks()).not.toContain('id="again"'); });
-  it('준비 틀 제목 줄은 제목만(안내문 없음)', () => { expect(frame()).toMatch(/<div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"><\/span><span class="f-ts" id="title-status"><\/span><\/h1><\/div><\/div>/); });   // 10회차: 이름 줄 + 상태 줄
-});
-
-describe('§50 14회차 — 13회차 검수 반영', () => {
-  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
-  it('점검표 체크 칸에 항목 이름(화면 읽기 도구가 「on」으로 읽지 않게)', () => { expect(frame()).toContain("input.setAttribute('aria-label', t)"); });
-  it('출처 배지는 자격 배지(초록)와 다른 색', () => { expect(frame()).toMatch(/\.src-badge \{[^}]*background: var\(--brand-weak\)/); });
-});
-
-describe('§50 15회차 — 14회차 검수(gk14a·gk14b·gk14c) 반영', () => {
-  const picks = () => readFileSync('src/components/StartPicks.astro', 'utf8');
-  const frame = () => readFileSync('src/components/StartFrame.astro', 'utf8');
-  it('카드 안 누르는 곳은 하나 — 「원문 보기」는 카드에서 빼고 준비 틀에서(gk14a·gk14b·gk14c)', () => {
-    expect(picks()).not.toMatch(/<a class="src"/);
-    expect(picks()).not.toContain("q<HTMLAnchorElement>('.src')");
-  });
 });
 
 describe('§50 16회차 — 15회차 검수(gk15c) 반영', () => {

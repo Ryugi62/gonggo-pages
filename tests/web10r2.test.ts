@@ -72,7 +72,6 @@ describe('6 준비 제목은 이름 줄과 상태 줄을 나눈다', () => {
     expect(prepTitleParts('짧은 대회', '{name} 준비 틀이에요')).toEqual({ name: '짧은 대회', status: '준비 틀이에요', full: null });
     const s = frame();
     expect(s).toContain('prepTitleParts');
-    expect(s).toContain('id="draft-title-name"');
   });
 });
 

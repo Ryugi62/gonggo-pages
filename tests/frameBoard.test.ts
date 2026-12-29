@@ -16,7 +16,7 @@ describe('frameBoard — 화면 줄', () => {
     const f = buildPrepFrame(L({ kit: { ...KIT, criteriaQuote: 'Innovation & Originality Does the project introduce a novel idea?' } }), '2026-12-02');
     const b = frameBoard(f, null);
     expect(b.criteria).toMatchObject({ badge: '원문 인용', quote: 'Innovation & Originality Does the project introduce a novel idea?', official: false });
-    expect(b.criteria.sub).toMatch(/원문 평가 문장/);
+    expect(b.criteria.sub).toMatch(/보통 보는 기준/);
   });
   it('원문 인용이 있으면 「원문 인용」 배지 + 인용문 + 출처 링크', () => {
     const f = buildPrepFrame(L({ kit: KIT }), '2026-12-02');
@@ -79,8 +79,8 @@ describe('attachKit — data/kit.json을 pool에 붙인다', () => {
 describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
   const s = readFileSync('src/components/StartFrame.astro', 'utf8');
   const at = (id: string) => s.indexOf(`id="${id}"`);
-  it('평가항목(인용+항목별 증거 카드) → 주최 목적 → 심사위원 → 점검표 하나 → 목차', () => {
-    const order = ['h-quote', 'h-purpose', 'h-judges', 'h-check'].map(at);
+  it('종이는 항목, 주최 목적, 심사위원, 점검표 차례', () => {
+    const order = ['items', 'h-purpose', 'h-judges', 'h-check'].map(at);
     expect(order.every((n) => n > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
@@ -89,7 +89,7 @@ describe('StartFrame 화면 소스 — 채점표 중심 순서', () => {
     expect(readFileSync('src/components/MeScreen.astro', 'utf8')).toContain('/start/review/');
   });
   it('복사 바 옆 한 줄은 core prep.copyNote(하단 고정 바)', () => {
-    expect(s).toContain('{copyNote(DRAFT_ON)}');
+    expect(s).toContain('note(copyNote(DRAFT_ON))');
   });
   it('인용 출처 링크는 새 창 + noopener', () => {
     expect(s).toMatch(/id="kit-src"[^>]*rel="noopener/);
@@ -120,11 +120,9 @@ describe('검수 r1·r2 — 영어 인용·잘린 인용·화면 조건', () => 
     expect(s).toContain('ENGLISH_NOTE');
     expect(s).toContain('CONTINUE_LABEL');
   });
-  it('첫 화면 깜빡임 없음 — 본문은 판정 전까지 hidden, 배지 글자는 비어 있다', () => {
-    expect(s).toMatch(/<article id="body" hidden>/);
-    expect(s).toMatch(/id="src-badge"><\/span>/);
+  it('첫 화면 깜빡임 없음 — 본문과 단추와 평가항목은 판정 전까지 hidden', () => {
+    for (const id of ['body', 'bar', 'kit', 'links']) expect(s, id).toMatch(new RegExp(`id="${id}"[^>]*hidden>`));
   });
-  it('인용 블록 아래 안내 문장 위 간격', () => { expect(s).toMatch(/\.quote [+~] \.sub[^}]*margin-top: 12px|\.quote-gap/); });
   it('빠른 조건 행은 찾기에서 내렸다(U5: 한 화면 한 과업 — 추천 입구는 첫 화면 주 버튼 하나)', () => { expect(readFileSync('src/components/FindScreen.astro', 'utf8')).not.toContain('u1F393.png'); });
 });
 
@@ -158,14 +156,6 @@ describe('2회차 r1 — 틀 화면 한 줄로 정리', () => {
     expect((s.match(/class="checks"/g) ?? []).length).toBe(1);
     expect(s).not.toContain('id="h-score"');
     expect(s).not.toContain('id="h-crit"');
-    expect(s).toContain('id="crit"');
-  });
-  it('배지는 맨 위 하나(src-badge) — 인용 있으면 「원문 인용」, 없으면 「보통 보는 기준 · 공식 아님」', () => {
-    expect(s).not.toContain('id="src-top"');
-    expect(s).toMatch(/\$\('src-badge'\)/);
-    expect(s).not.toContain('id="purpose-badge"');
-    expect(s).not.toContain('id="judges-badge"');
-    expect(s).not.toContain('id="purpose-en"');
   });
   it('「더 보기」는 펼치면 「접기」로 바뀐다(목차·점검표가 그 안)', () => {
     expect(s).toContain('? MORE_CLOSE_LABEL : MORE_OPEN_LABEL');   // 21회차 r1: 펼치면 접기 · 접으면 「목차와 점검표 보기」
@@ -180,9 +170,6 @@ describe('3회차 r1 — 배지·안내·복사 이름', () => {
     expect(scorecardNotice(sc)).toEqual({ notice: sc[0], items: [sc[1]] });
     expect(scorecardNotice(['창의성 — 들어갔나'])).toEqual({ notice: null, items: ['창의성 — 들어갔나'] });
     expect(s).toContain('id="check-notice"');
-  });
-  it('「원문 인용」 맨 위 배지는 평가 인용이 있을 때만(주최·심사위원 인용만 있으면 띄우지 않는다)', () => {
-    expect(s).toMatch(/hasQ \? '원문 인용'/);
   });
   it('AI용 복사 이름·토스트·두 복사의 차이 한 줄', () => {
     expect(s).toContain('FRAME_COPY_LABEL.secondary');   // §55 2회차: 두 문 같은 글자(core)
@@ -221,7 +208,7 @@ describe('5회차 — 틀 화면 순서·심사위원 원문', () => {
   it('목차는 「더 보기」 안(평가항목 뒤)', () => {
     const at = (t: string) => s.indexOf(t);
     expect(at('id="outline"')).toBeGreaterThan(at('id="more-d"'));
-    expect(at('id="more-d"')).toBeGreaterThan(at('id="crit"'));
+    expect(at('id="more-d"')).toBeGreaterThan(at('id="items"'));
   });
   it('못 나눈 심사위원은 「원문 그대로」+원문 링크', () => { expect(s).toContain('원문에서 심사위원 보기'); });
 });

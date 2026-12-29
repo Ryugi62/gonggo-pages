@@ -16,7 +16,7 @@ describe('준비 B 금지 줄은 core 문장 한 줄뿐', () => {
     expect(f).not.toContain('AI_BAN_BADGE');
   });
   it('금지 줄 요소 하나(title-forbid)에 규정 한 줄이 들어간다', () => {
-    expect(f).toMatch(/class="forbid-line title-forbid" id="title-forbid"/);
+    expect(f).toMatch(/class="forbid-line" id="title-forbid"/);
     expect(f).toMatch(/line\('title-forbid', tone \? banLineOf\(/);
   });
   it('dist: 준비 틀 화면에 배지 글자 「AI 사용 금지」가 정적으로 없다', () => {

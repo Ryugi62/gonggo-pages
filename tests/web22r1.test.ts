@@ -32,9 +32,7 @@ describe('3 첫 화면 분류 행이 먼저', () => {
 describe('4 준비 화면 끝 출구 한 꼴', () => {
   const f = src('src/components/StartFrame.astro');
   it('원문 보기 링크도 꺾쇠 ›와 같은 행 높이·구분선', () => {
-    expect(f).toMatch(/\.orig::after \{[^}]*content: ' ›'/);
-    expect(f).toMatch(/\.more-d \{[^}]*margin-top: 0/);
-    expect(f).toMatch(/\.draft-srcrow \.orig, \.draft-srcrow \.draft-next \{[^}]*min-height: 48px/);   // 23회차: B·C 출구도 같은 행 묶음(.body-exits)
+    expect(f).toMatch(/\.links a \{[^}]*min-height: 48px/);
   });
 });
 

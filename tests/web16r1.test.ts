@@ -37,10 +37,8 @@ describe('2 준비 화면 제목', () => {
     expect(p.full).toBeNull();
     expect(prepTitleShown('짧은 이름 대회')).toEqual({ name: '짧은 이름 대회', full: null });
   });
-  it('화면은 prepTitleShown을 쓰고 이름·상태 줄이 이어 흐른다', () => {
+  it('화면은 prepTitleShown을 쓰고 상태 말은 화면 읽기에만 남긴다', () => {
     expect(frame).toContain('prepTitleShown');
-    expect(frame).toMatch(/\.f-tn \{ display: inline/);
-    expect(frame).toMatch(/\.f-ts \{ display: inline/);
   });
 });
 
@@ -48,17 +46,8 @@ describe('2 준비 화면 제목', () => {
 
 describe('6 남은 줄', () => {
   it('하위 화면 로고는 눌리지 않는다 · 공식 아님 칩은 인용 없을 때 숨김 · 틀 바 문구 · 색 없는 D-n 정렬', () => {
-    expect(frame).toContain('sb.hidden = !hasQ');
     expect(frame).toContain('FRAME_BAR_NOTE');
     expect(picks).not.toContain('.head .bd:not(.soon):not(.warn)');   // 17회차 r1: 찾기 목록과 같은 알약 한 꼴로 통일 — 옛 패딩 0 글자 꼴 폐지
-  });
-});
-
-describe('7 제목 줄 머리 정렬', () => {
-  it('이름 뒤 공백은 ::after(마진 아님) · 초안 블록 위 여백 8', () => {
-    expect(frame).toContain(".f-tn::after { content: ' '");
-    expect(frame).not.toMatch(/\.f-ts \{[^}]*margin-left/);
-    expect(frame).toMatch(/\.draft-text \{ padding-bottom: 16px; margin-top: 8px/);
   });
 });
 

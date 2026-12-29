@@ -57,10 +57,6 @@ describe('3 준비 화면 제목 — 말줄임 없이 최대 2줄', () => {
     expect(v.title).toContain(titleNameFull(long));
     expect(v.title).not.toContain('…');
   });
-  it('제목은 CSS line-clamp 2', () => {
-    const s = src('src/components/StartFrame.astro');
-    expect(s).toMatch(/\.f-tn \{[^}]*display: inline/);   // 16회차: 이름+상태가 이어 흐른다(10회차 이름 줄·상태 줄 분리를 대체): 말줄임 대신 이름 줄(24자) + 상태 줄
-  });
 });
 
 describe('5·8 핵심 그래픽 — 상태마다 하나, 맨 위', () => {
@@ -83,7 +79,7 @@ describe('4 준비 화면 「더 보기」 — 빈 절 0', () => {
     expect(s).toContain('id="sec-purpose"');
     expect(s).toContain('id="sec-judges"');
     expect(s).toContain('moreSections(');
-    expect(s).toMatch(/\.more-d section \{[^}]*margin-top: 32px/);
+    expect(s).toMatch(/\.more-d section \{[^}]*margin-top: 24px/);
   });
 });
 

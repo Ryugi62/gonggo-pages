@@ -36,7 +36,7 @@ describe('B 준비 머리 = 제목 → 대회 정보 한 줄(누르면 상세) �
     expect(prepInfoLine({ deadline: null, tags: [] }, '2026-12-15')).toBe('상시 모집');
   });
   it('준비 화면은 대회 정보 줄(상세 링크)을 제목 바로 아래 두고 옛 배지 줄(.badge-line)을 본문 앞에 두지 않는다', () => {
-    expect((frame.match(/class="prep-info"/g) ?? []).length).toBe(2);   // A·맛보기(#draft)와 B·C 틀(#body)
+    expect((frame.match(/class="prep-info"/g) ?? []).length).toBe(1);
     expect(frame).not.toContain('class="badge-line"');
   });
   it('제목은 이름 전체 한 번 — 잘린 이름 + 전체 이름 보조 줄의 중복 없음', () => {
@@ -46,7 +46,7 @@ describe('B 준비 머리 = 제목 → 대회 정보 한 줄(누르면 상세) �
 
 describe('D AI 배지는 한 꼴 · E 예시 문장 한 번', () => {
   it('B 금지 줄은 상세의 AI 배지와 같은 .badge.no 꼴', () => {
-    expect(frame).toMatch(/class="forbid-line title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
+    expect(frame).toMatch(/class="forbid-line" id="title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
   });
   it('블록 머리에 「예시 문장」(DRAFT_BLOCK_LABEL)을 그리지 않는다 — 항목 소제목 한 번만', () => {
     expect(frame).not.toMatch(/class="ms-label"[^>]*>\{DRAFT_BLOCK_LABEL\}/);

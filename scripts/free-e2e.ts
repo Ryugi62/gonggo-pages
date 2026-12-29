@@ -62,18 +62,18 @@ for (const [name, opt] of Object.entries(VIEW)) {
   if (!ready) { assert.equal(label, '이 대회로 초안 만들기'); assert.equal(await page.locator('#pick-note').innerText(), '하루에 3번까지 만들 수 있어요'); }
   // 버튼 하나로 초안까지
   await page.click('#pick-cta'); if (!ready) { await page.waitForSelector('#draft-make[aria-busy]', { timeout: 8000 }); await shot('2-만드는중'); }
-  await page.waitForSelector('#draft:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(300); await clean(page, `${name} 초안`); await shot('3-초안');
-  assert.ok(await page.locator('#draft-full section').count() >= 1); assert.ok(await page.locator('#draft-cta').isVisible());
+  await page.waitForSelector('#draft-cta:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(300); await clean(page, `${name} 초안`); await shot('3-초안');
+  assert.ok(await page.locator('#items .part').count() >= 1); assert.ok(await page.locator('#draft-cta').isVisible());
   const slug = new URL(page.url()).searchParams.get('g')!;
-  await page.reload({ waitUntil: 'networkidle' }); assert.ok(await page.locator('#draft').isVisible(), '다시 열어도 초안');
-  await page.click('#draft a.to-editor'); await page.waitForSelector('#edit:not([hidden])'); await clean(page, `${name} 편집기`); await shot('4-편집기');
+  await page.reload({ waitUntil: 'networkidle' }); assert.ok(await page.locator('#draft-cta').isVisible(), '다시 열어도 초안');
+  await page.click('#links a.to-editor'); await page.waitForSelector('#edit:not([hidden])'); await clean(page, `${name} 편집기`); await shot('4-편집기');
   if (live) { assert.deepEqual(errs, []); await ctx.close(); continue; }
   // 맞는 대회가 아닌 상세에서 두 번째(늦게 오는 초안)·세 번째·한도
   const pool = JSON.parse(readFileSync('dist/start/pool.json', 'utf8')) as unknown[][];
   const picked = new Set([slug]); const next = () => { const s = String(pool.find((r) => !picked.has(String(r[0])) && existsSync(`dist/g/${r[0]}/index.html`) && readFileSync(`dist/g/${r[0]}/index.html`, 'utf8').includes('이 대회로 초안 만들기'))![0]); picked.add(s); return s; };
-  await go(`/g/${next()}/`); await shot('5-상세'); await page.click('.cta-bar a.cta'); await page.waitForSelector('#draft:not([hidden])', { timeout: 15000 });
+  await go(`/g/${next()}/`); await shot('5-상세'); await page.click('.cta-bar a.cta'); await page.waitForSelector('#draft-cta:not([hidden])', { timeout: 15000 });
   const third = next(); await go(`/start/frame/?g=${third}`); assert.equal(posts, 2, '열기만 하면 만들지 않는다'); assert.ok(await page.locator('#body').isVisible()); await shot('6-준비틀');
-  await page.click('#draft-make'); await page.waitForSelector('#draft:not([hidden])');
+  await page.click('#draft-make'); await page.waitForSelector('#draft-cta:not([hidden])');
   await go(`/start/frame/?g=${next()}`); await page.click('#draft-make'); await page.waitForFunction(() => document.getElementById('nogw')!.textContent!.includes('내일 다시')); await shot('7-하루끝');
   assert.ok(await page.locator('#draft-make').isHidden(), '다 쓰면 흐린 버튼 없음'); assert.ok(await page.locator('#copy-md').isEnabled());
   assert.equal(new Set(whoSeen.slice(-4)).size, 1, '같은 기기 번호'); assert.match(whoSeen.at(-1)!, /^[0-9a-f-]{36}$/);

@@ -55,7 +55,7 @@ async function run([nm, opt, colorScheme, br]) {
   const footSeen = async (w) => {
     const r = await p.evaluate(() => {
       scrollTo({ top: 1e6, behavior: 'instant' });
-      const f = [...document.querySelectorAll('.foot *, main > :not(.cta-bar,.acts,.toast,script,style) *')].filter((x) => x.offsetHeight > 1 && !x.closest('details:not([open]) > :not(summary)') && getComputedStyle(x).position !== 'fixed').sort((x, y) => x.getBoundingClientRect().bottom - y.getBoundingClientRect().bottom).at(-1), b = [...document.querySelectorAll('.cta-bar')].find((x) => x.offsetHeight && getComputedStyle(x).position === 'fixed');
+      const f = [...document.querySelectorAll('.foot *, main > :not(.cta-bar,.acts,.toast,script,style) *')].filter((x) => x.offsetHeight > 1 && !x.closest('.cta-bar') && !x.closest('details:not([open]) > :not(summary)') && getComputedStyle(x).position !== 'fixed').sort((x, y) => x.getBoundingClientRect().bottom - y.getBoundingClientRect().bottom).at(-1), b = [...document.querySelectorAll('.cta-bar')].find((x) => x.offsetHeight && getComputedStyle(x).position === 'fixed');
       const y = { f: f.getBoundingClientRect().bottom, b: b ? b.getBoundingClientRect().top : innerHeight }; scrollTo({ top: 0, behavior: 'instant' }); return y;
     });
     ok(`${w} 끝 글 안 가림`, r.f <= r.b, r);

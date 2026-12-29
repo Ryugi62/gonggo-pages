@@ -39,12 +39,6 @@ describe('2 돌아온 사용자 첫 화면 보조 문장 = home.returnSub', () =
 });
 
 
-describe('4 A 준비 화면 끝 글자 링크 사이 간격', () => {
-  it('링크 줄은 줄 나눔·간격 16', () => {
-    expect(src('src/components/StartFrame.astro')).toMatch(/\.draft-srcrow \{[^}]*flex-direction: column/);
-  });
-});
-
 describe('5 상세 배지 한 꼴(테두리 없음, 색으로만 구분)', () => {
   it('AI 배지와 자격·마감 배지가 같은 radius·padding·글자', () => {
     const l = src('src/layouts/Layout.astro');

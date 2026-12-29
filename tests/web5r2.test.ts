@@ -33,7 +33,7 @@ describe('2 「다른 대회 먼저 볼게요」 = 다음 카드', () => {
 
 describe('4 준비 화면', () => {
   it('A에도 공고 원문 보기(detail.source), 원문 링크 글자는 core', () => {
-    expect(frame).toContain('id="draft-src"');
+    expect(frame).toContain('id="orig"');
     expect(frame).toContain('SCREEN_COPY.detail.source');
     expect(frame).not.toMatch(/>원문 보기</);
   });
@@ -46,7 +46,6 @@ describe('4 준비 화면', () => {
     expect(frame).toContain('banQuoteOf(');
   });
   it('제목은 말줄임 대신 줄바꿈(그림을 제목 위로 올려 폭을 다 쓴다)', () => {
-    expect(frame).toMatch(/#title, #draft-title \{[^}]*white-space: normal/);
     expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*text-overflow/);   // 말줄임 한 줄 0 — 6회차 r1: core titleNameFull을 최대 2줄(line-clamp 2)로 감싼다
     expect(frame).not.toMatch(/#(?:draft-)?title[^{]*\{[^}]*line-clamp: (?:1|3|4|5)\b/);
   });

@@ -34,10 +34,6 @@ describe('5 세 문 같은 꼴 — 카드·상세·준비 제목이 같은 이�
     expect(g).toContain('d-orig');
     expect(src('src/components/StartFrame.astro')).toContain('prepTitleShown(f.title)');   // 16회차: titleNameFull 위에 18자 줄임
   });
-  it('준비 틀 소제목·글머리: ol.crit 한 꼴', () => {
-    const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('<ol class="crit" id="crit"');
-  });
 });
 
 describe('5③ 맞는 대회 카드 아래 — 나머지 맞는 대회 짧은 행(이름·마감 배지, 누르면 그 카드로)', () => {

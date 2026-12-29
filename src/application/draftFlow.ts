@@ -1,12 +1,13 @@
 // 준비 화면의 초안 — 저장된 초안은 바로 보이고(GET), 없으면 사람이 누를 때만 만든다(POST make). 네 상태(A 초안·M 만들 수 있음·B AI 금지·C 초안 없는 공고) 판정.
 // 모두 무료다(12/23). 화면 글자는 core에서만 꺼낸다. 이 파일은 DOM·저장소·fetch 구현을 모른다(대역을 받는다).
 import {
-  buildScreenCopy, ctaFor, kindLine, type DraftGate, DRAFT_COPY, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, skeletonRows, toHaeyo,
+  buildScreenCopy, ctaFor, kindLine, type DraftGate, DRAFT_MAKE, DRAFT_READY, AI_LABEL, AI_POLISH_LINE, aiPolishOnly, aiBanExcerpt, titleNameFull, SCREEN_GRAPHIC, draftAllowed, draftDone, draftNever, draftStopLine, toHaeyo,
   type Listing,
 } from '@gonggokok/core';
 
 export const DRAFT_API = '/api/team/draft';
 export { titleNameFull, toHaeyo, DRAFT_MAKE, draftDone, draftStopLine };
+export { holeParts, paperItem } from '@gonggokok/core';   // 준비 화면 종이의 항목과 [빈칸](§126)
 /** 누르기 전에 보이는 한도 안내 두 줄 — 같은 인터넷 몫(서버 IP_CAP)이 먼저 찰 수 있다. 서버 숫자는 바뀔 수 있어 적지 않는다 */
 export const DRAFT_NOTE = `${DRAFT_MAKE.note}\n학교처럼 같이 쓰는 인터넷은 더 일찍 끝날 수 있어요`;
 /** 저장된 초안을 묻는 시한 */
@@ -161,8 +162,6 @@ export const DRAFT_SEE = '이 대회 초안 보기';
 /** 공고 하나의 주 버튼 글자 — 초안을 만들 수 없는 대회는 「준비 시작하기」(눌렀는데 준비 틀이 열리는 길 0) */
 export const ctaLabelFor = (aiUse: string, r: DraftResult | null, category: Listing['category']): string => kindLine(category, canDraft(aiUse, r) && r?.kind === 'ok' ? DRAFT_SEE : ctaFor(canDraft(aiUse, r) ? aiUse : 'FORBIDDEN', DRAFT_ON));
 
-/** 원고 블록 머리 라벨 — core DRAFT_COPY.draftBlockLabel(「예시 문장」) */
-export const DRAFT_BLOCK_LABEL: string = DRAFT_COPY.draftBlockLabel ?? '';
 /** 준비 화면 「더 보기」 접힘 — 펼치면 무엇이 나오는지 말한다 */
 export const MORE_OPEN_LABEL = '목차와 점검표 보기';
 export const MORE_CLOSE_LABEL = '접기';
@@ -178,14 +177,6 @@ export const prepLinkLabel = (review: boolean, saved: boolean): string => (revie
 /** 편집 화면 끝 한 줄 */
 export const EDITOR_NOTE = '초안은 뼈대예요. 내 경험으로 바꿔서 내 주세요';
 
-/** 준비 A 항목 블록의 줄 — 이름표는 첫 항목(seen.labeled가 아직 false)에만, 둘째부터는 이름표 없이 같은 순서 + 예시 문장은 인용 꼴 */
-export function labelPlan(rows: readonly { label: string | null; text: string }[], seen: { labeled: boolean }): { label: string | null; text: string; quote: boolean }[] {
-  const later = seen.labeled;
-  const out = rows.map((r) => ({ label: later ? null : r.label, text: r.text, quote: later && r.label === DRAFT_BLOCK_LABEL }));
-  if (!later && rows.some((r) => r.label)) seen.labeled = true;
-  return out;
-}
-
 /** AI 점검 복사 버튼 — AI 금지 공고(B)에서는 없다(금지 공고에서 AI를 권하면 실격 위험) */
 export const showAiCopy = (v: DraftView | null): boolean => !v || v.state !== 'B';
 /** 준비 틀 복사 바 옆 한 줄 */
@@ -198,9 +189,6 @@ export const NO_WRITING_NOTE = '자격과 제출 서류를 확인하는 공고�
 export const NO_CRITERIA_NOTE = '원문에서 읽은 요건을 확인해 주세요';
 /** 복사 바 옆 한 줄 — core prep.copyNote(켜짐이면 「본인 경험으로 바꿔 써야 제출할 수 있어요」) */
 export const copyNote = (draft: boolean): string => buildScreenCopy(draft).prep.copyNote ?? '';
-
-/** 초안 본문 → 「이름표 + 글」 줄 — core skeletonRows 한 곳 */
-export const draftRowsOf = (body: string): { label: string | null; text: string }[] => skeletonRows(body);
 
 /** 「초안 복사하기」가 클립보드에 넣는 글 — 뼈대 예시 한 줄 + 항목별 제목·본문 */
 export function draftCopyText(name: string, sections: readonly DraftSection[]): string {

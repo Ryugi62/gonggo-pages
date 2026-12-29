@@ -1,82 +1,86 @@
 ---
-// SPEC v1.0 AC-42 — 준비 틀: 평가항목(출처 배지) → 필요 증거 → 목차 → 점검표, 복사 버튼 한 쌍(core FRAME_COPY_LABEL — 주 「틀 복사하기」·보조 「AI 점검까지 복사하기」),
-// 대필 금지 문장 하단 고정. 모두 무료이고 잠긴 것이 없다(12/23). 초안은 저장된 것이 있으면 바로, 없으면 「AI 초안 만들기」를 눌렀을 때만 만든다.
-import { copyNote, FRAME_BAR_NOTE, DRAFT_ON, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OPEN_LABEL, NEXT_PICKS_LABEL, editorLinkLabel } from '../application/draftFlow.ts';
-import { FRAME_COPY_LABEL, EMPTY_STATE, SCREEN_COPY, NO_ANSWERS } from '@gonggokok/core';
+// SPEC §126 준비 화면 — 왼쪽은 내가 쓸 글이 놓이는 종이 한 장, 오른쪽은 단추와 평가항목. 만들기 전과 뒤가 같은 종이라 빈 줄이 글로 채워진다.
+// 모두 무료이고 잠긴 것이 없다. 초안은 저장된 것이 있으면 바로, 없으면 「AI 초안 만들기」를 눌렀을 때만 만든다.
+import { FRAME_BAR_NOTE, DRAFT_MAKE, DRAFT_COPY_CTA, MORE_OPEN_LABEL, NEXT_PICKS_LABEL, editorLinkLabel } from '../application/draftFlow.ts';
+import { FRAME_COPY_LABEL, PAPER_VARS, EMPTY_STATE, SCREEN_COPY, NO_ANSWERS } from '@gonggokok/core';
 import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
 import BackLine from './BackLine.astro';
 import Toast from './Toast.astro';
+const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#frame{${PAPER_VARS.dark}}}`;
 ---
+<style is:inline set:html={VARS}></style>
 <div id="frame">
   <BackLine fallback="/start/picks/" id="back" manual />
 
-  <div id="skeleton" aria-hidden="true"><div class="sk s1"></div><div class="sk s2"></div><div class="sk s2"></div><div class="sk s2"></div></div>
+  <div class="sheet" id="sheet">
+    <article class="paper" id="paper">
+      <div id="skeleton" aria-hidden="true"><i class="sk t"></i><i class="sk"></i><div class="part"><i class="sk h"></i><i class="sk"></i><i class="sk"></i></div><div class="part"><i class="sk h"></i><i class="sk"></i><i class="sk"></i></div></div>
+      <div id="body" hidden>
+        <h1 id="title"></h1>
+        <a class="prep-info" id="body-info" hidden></a>
+        <p class="note" id="title-note" hidden></p>
+        <p class="forbid-line" id="title-forbid" hidden></p>
+        <p class="ban-quote" id="title-ban" hidden></p>
+        <!-- 폰은 평가항목 칸(#kit)이 여기로 온다. 두 벌이면 id가 겹쳐 한 칸을 옮긴다 -->
+        <p class="say" id="say" hidden><b id="say-ai">AI 초안</b><span id="say-t"></span></p>
+        <div id="items"></div>
+        <details class="more-d" id="more-d"><summary id="more-sum">{MORE_OPEN_LABEL}</summary>
+          <section id="sec-purpose" aria-labelledby="h-purpose">
+            <h3 id="h-purpose">주최가 왜 여나요</h3>
+            <p class="quote-line" id="purpose"></p>
+            <a class="kit-src" id="purpose-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
+            <p class="sub" id="purpose-org" hidden></p>
+          </section>
+          <section id="sec-judges" aria-labelledby="h-judges">
+            <h3 id="h-judges">심사위원</h3>
+            <ul class="judge-list" id="judges-list" hidden></ul>
+            <p class="quote-line" id="judges"></p>
+            <p class="small" id="judges-raw" hidden>원문 그대로</p>
+            <a class="kit-src" id="judges-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
+          </section>
+          <section aria-labelledby="h-outline">
+            <h3 id="h-outline">목차</h3>
+            <ol class="outline" id="outline"></ol>
+          </section>
+          <section aria-labelledby="h-check">
+            <h3 id="h-check">점검표</h3>
+            <p class="sub">채점표 기준으로 한 줄씩 확인해요. 제출하기 전에도 다시 봐요.</p>
+            <p class="small" id="check-notice" hidden></p>
+            <ul class="checks" id="checks"></ul>
+            <button class="tm-textbtn" id="copy-ai" type="button">{FRAME_COPY_LABEL.secondaryLink}</button>
+          </section>
+        </details>
+      </div>
+    </article>
 
-  <!-- 초안 전체(상태 A) — 그 밖의 상태는 아래 준비 틀 -->
-  <section id="draft" hidden>
-    <div class="f-titlerow"><i class="f-dot" aria-hidden="true"></i><div class="f-tt"><h1 id="draft-title"><span class="f-tn" id="draft-title-name"></span><span class="f-ts" id="draft-title-status"></span></h1></div></div>
-    <a class="prep-info" id="draft-info" hidden><span class="pi-t"></span></a>
-    <!-- 원문 평가항목(§119) — 준비 틀의 인용 칸을 그대로 옮겨 온다 -->
-    <section id="draft-kit" aria-labelledby="h-quote" hidden></section>
-    <div id="draft-head" hidden><h2>AI 초안</h2><p class="sub" id="draft-differ" hidden>위 평가항목과 제목이 다르면 위쪽에 맞춰 고쳐 주세요.</p></div>
-    <div id="draft-full"></div>
-    <p class="draft-srcrow"><a class="orig" id="draft-src" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="draft-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
-    <a class="draft-has to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
-  </section>
-
-  <article id="body" hidden>
-    <div class="f-titlerow"><i class="f-dot" aria-hidden="true"></i><div class="f-tt"><h1 id="title"><span class="f-tn" id="title-name"></span><span class="f-ts" id="title-status"></span></h1></div></div>
-    <a class="prep-info" id="body-info" hidden><span class="pi-t"></span></a>
-    <p class="sub" id="title-note" hidden></p>
-    <a class="draft-has to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
-    <p class="forbid-line title-forbid" id="title-forbid" hidden></p>
-    <p class="ban-quote" id="title-ban" hidden></p>
-
-    <section class="kit" aria-labelledby="h-quote">
-      <div class="kit-h"><h2 id="h-quote">평가항목</h2><span class="src-badge" id="src-badge"></span></div>
-      <p class="small crit-weight" id="crit-weight" hidden></p>
-      <p class="en-note small" id="quote-en" hidden></p>
-      <blockquote class="quote clamp" id="quote" hidden></blockquote>
-      <button class="tm-textbtn" id="quote-more" type="button" hidden>더 보기</button>
-      <p class="sub" id="crit-sub"></p>
-      <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer" hidden>출처 원문 보기</a>
-      <ol class="crit" id="crit"></ol>
-      <p class="small" id="process" hidden></p>
-    </section>
-
-    <details class="more-d" id="more-d"><summary id="more-sum">{MORE_OPEN_LABEL}</summary>
-    <section class="kit" id="sec-purpose" aria-labelledby="h-purpose">
-      <h2 id="h-purpose">주최가 왜 여나요</h2>
-      <p class="quote-line" id="purpose"></p>
-      <a class="kit-src" id="purpose-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
-      <p class="sub" id="purpose-org" hidden></p>
-    </section>
-
-    <section class="kit" id="sec-judges" aria-labelledby="h-judges">
-      <h2 id="h-judges">심사위원</h2>
-      <ul class="judge-list" id="judges-list" hidden></ul>
-      <p class="quote-line" id="judges"></p>
-      <p class="small orig-label" id="judges-raw" hidden>원문 그대로</p>
-      <a class="kit-src" id="judges-src" target="_blank" rel="noopener noreferrer" hidden>원문에서 이어 보기</a>
-    </section>
-
-    <section aria-labelledby="h-outline">
-      <h2 id="h-outline">목차</h2>
-      <ol class="outline" id="outline"></ol>
-    </section>
-
-    <section aria-labelledby="h-check">
-      <h2 id="h-check">점검표</h2>
-      <p class="sub">채점표 기준으로 한 줄씩 확인해요. 제출하기 전에도 다시 봐요.</p>
-      <p class="small check-notice" id="check-notice" hidden></p>
-      <ul class="checks" id="checks"></ul>
-      <button class="tm-textbtn" id="copy-ai" type="button">{FRAME_COPY_LABEL.secondaryLink}</button>
-    </section>
-    </details>
-    <p class="draft-srcrow body-exits"><a class="orig" id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source}</a><a class="draft-next" id="body-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a></p>
-
-
-  </article>
+    <div class="side" id="side" role="complementary" aria-label="할 일과 평가항목">
+      <div class="box side-sk" aria-hidden="true"><i class="sk b"></i><i class="sk"></i></div>
+      <div class="cta-bar frame-bar" id="bar" hidden>
+        <p class="nogw" id="nogw" role="status">{FRAME_BAR_NOTE}</p>
+        <div class="bar-acts one" id="bar-acts">
+          <button class="cta" id="draft-make" type="button" hidden>{DRAFT_MAKE.cta}</button>
+          <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
+          <button class="cta" id="draft-cta" type="button" hidden>{DRAFT_COPY_CTA}</button>
+        </div>
+      </div>
+      <section class="kit" id="kit" aria-labelledby="h-quote" hidden>
+        <h2 id="h-quote">평가항목</h2>
+        <p class="kit-from" id="kit-from" hidden>공고 원문 그대로</p>
+        <p class="small" id="crit-weight" hidden></p>
+        <p class="small" id="quote-en" hidden></p>
+        <blockquote class="quote" id="quote" hidden></blockquote>
+        <button class="tm-textbtn" id="quote-more" type="button" hidden>더 보기</button>
+        <p class="sub" id="crit-sub" hidden></p>
+        <p class="small" id="process" hidden></p>
+        <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer" hidden>출처 원문 보기</a>
+      </section>
+      <nav class="links" id="links" aria-label="이어서 할 일" hidden>
+        <a id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source} ›</a>
+        <a class="to-editor" href="/start/draft/" hidden>{editorLinkLabel(false)} ›</a>
+        <a id="body-next" href="/start/picks/">{NEXT_PICKS_LABEL} ›</a>
+      </nav>
+    </div>
+  </div>
 
   <section id="missing" class="state" hidden>
     <img src={EMPTY_GRAPHIC.missing} alt="" width="96" height="96" />
@@ -96,195 +100,154 @@ import Toast from './Toast.astro';
   </section>
 </div>
 
-<div class="cta-bar frame-bar" id="bar" hidden>
-  <p class="nogw" id="nogw" role="status">{FRAME_BAR_NOTE}</p>
-  <div class="bar-acts one" id="bar-acts">
-    <button class="cta" id="draft-make" type="button" hidden>{DRAFT_MAKE.cta}</button>
-    <button class="cta" id="copy-md" type="button">{FRAME_COPY_LABEL.primary}</button>
-  </div>
-</div>
-<div class="cta-bar frame-bar" id="draft-bar" hidden>
-  <p class="nogw" id="draft-nogw">{copyNote(DRAFT_ON)}</p>
-  <div class="bar-acts one"><button class="cta" id="draft-cta" type="button">{DRAFT_COPY_CTA}</button></div>
-</div>
 <div class="cta-bar" id="missing-bar" hidden><a class="cta" href="/start/picks/">{EMPTY_STATE.cta}</a></div>
 <div class="cta-bar" id="no-answers-bar" hidden><a class="cta" href="/start/">{NO_ANSWERS.cta}</a></div>
 <Toast />
 
 <style is:global>
-  /* 스크립트가 만드는 요소(평가항목·점검표)에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
-  #frame { padding-bottom: 202px; }
-  body:has(#frame) main.wrap { padding-top: 24px; }   /* 19회차 r1: 상단바 끝 → 그래픽 약 50px 빈칸 → 24 (실측 원인: 안 쓰는 #draft 구역의 margin-top 32가 위로 새어 나왔다) */
-  #frame > #draft, #frame > #body { margin-top: 0; }
-  .howto { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-  /* 세 문 공통 결정 B(12/08): 제목 → 대회 정보 한 줄(누르면 상세) → 본문. 배지·원문은 본문 안으로 */
-  .prep-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 8px 0 0; font-size: 15px; line-height: 1.4; color: var(--sub); text-decoration: none; }
-  .prep-info .pi-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .prep-info::after { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-top: 2px solid var(--muted); transform: rotate(45deg); }
-  .prep-info[hidden] { display: none; }
+  /* 스크립트가 만드는 요소에 범위 스타일이 붙지 않아 전역 — 이 컴포넌트는 /start/frame/에만 쓰인다 */
+  #frame [hidden], #missing-bar[hidden], #no-answers-bar[hidden] { display: none; }
+  body:has(#frame) main.wrap { padding: 0; }
+  body:has(#frame > .state:not([hidden])) main.wrap { padding: 24px 20px 32px; }
+  #frame section { margin: 0; }
+  #frame :is(h1, h2, h3) { margin: 0; overflow-wrap: anywhere; }
+  #frame .sub { font-size: 14px; line-height: 1.6; }
+
+  .paper { padding: 24px 20px; border-top: 8px solid var(--dot, var(--line)); transition: border-color .15s; }
+  #title { font-size: 24px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; }
+  #title:focus { outline: none; }   /* 초안이 다 되면 스크립트가 옮긴 초점 — 누르는 것이 아니다 */
+  .f-ts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* 상태 말은 화면 읽기에만 */
+  .prep-info { display: inline-block; margin-top: 4px; padding: 8px 0; font-size: 15px; line-height: 1.5; color: var(--sub); text-decoration: none; }
+  .prep-info .last { white-space: nowrap; }
   .prep-info .pi-d { font-weight: 700; }
   .prep-info .pi-d.soon { color: var(--no); }
   .prep-info .pi-d.warn { color: var(--warn); }
   @media (hover: hover) { .prep-info:hover { color: var(--text); } }
-  .more-d:not([open]) + .draft-srcrow.body-exits { margin-top: 0; }   /* 23회차 r1: B·C 출구 행 묶음(공고 원문 보기 · 맞는 대회로 돌아가기)은 펼친 내용 아래(페이지 끝) — A와 같은 꼴·같은 자리 */
-  .orig::after { content: ' ›'; white-space: pre; }
-  .sk { border-radius: 16px; background: var(--card); margin-top: 16px; animation: pulse 1.2s ease-in-out infinite; }
-  .s1 { height: 32px; width: 60%; } .s2 { height: 104px; }   /* 제목 줄 + 항목 3줄 — 아래가 비지 않는 높이 */
-  @keyframes pulse { 50% { opacity: .5; } }
-  .src-badge { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--brand-weak); color: var(--brand-text); }   /* 자격 배지(초록)와 구분(검수 gk13b) */
-  .src-badge[hidden] { display: none; }
-  .src-badge.default { background: var(--card); color: var(--sub); }   /* 11회차: 경고색은 B의 금지 줄 하나만 — 「공식 아님」 배지까지 주황이면 한 화면에 경고가 셋 */
-  #title, #draft-title { font-size: 22px; line-height: 1.4; margin-top: 0; white-space: normal; overflow-wrap: anywhere; }
-  /* 10회차 r1: 이름 줄(core titleName 24자)과 상태 줄을 나눠 상태가 2줄 말줄임에 잘리지 않는다 */
-  #draft-title:focus { outline: none; }   /* 초안이 다 되면 스크립트가 옮긴 초점 — 누르는 것이 아니다 */
-  .f-tn { display: inline; }
-  .f-ts { display: inline; }
-  .f-tn::after { content: ' '; white-space: pre-wrap; }   /* 이름과 상태 말 사이 공백 — 줄이 바뀌면 줄 머리에서 접힌다(마진은 줄 머리에 남아 들여써 보였다) */
-  .f-ts:empty { display: none; }
-  .f-tf { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }   /* 전체 이름 보조 줄 — 줄바꿈만, 말줄임 없음 */
-  .f-dot { flex: none; width: 10px; height: 10px; margin: 12px 0 0; border-radius: 3px; background: var(--dot, var(--muted)); }
-  .more-d section[hidden] { display: none; }
-  .more-d section { margin-top: 32px; }   /* 절 사이·「목차」 제목 위 ≥24px — 위 글에 붙지 않게(6회차 r1) */
-  .orig { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
-  #body section { margin-top: 32px; }
-  #body h2 { margin-bottom: 4px; }
-  #body h2 + .sub { margin-bottom: 8px; font-size: 14px; }
-  .crit { list-style: none; margin: 12px 0 0; padding: 0; }
-  .crit > li { padding: 16px 0; border-top: 1px solid var(--line); }
-  .crit > li:first-child { border-top: 0; }
-  .ch { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .ch b { font-size: 17px; }
-  .w { flex: none; font-size: 15px; font-weight: 700; color: var(--brand-text); }
-  .ev { list-style: none; margin: 8px 0 0; padding: 0; }
-  .ev li { position: relative; padding-left: 20px; font-size: 15px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
-  .ev li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
-  .outline { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: none; }
-  .outline li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
-  .outline li:first-child { border-top: 0; }
-  .checks { list-style: none; margin: 12px 0 0; padding: 0; }
-  .checks label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; min-height: 48px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px; line-height: 1.5; }
-  .checks li:first-child label { border-top: 0; }
-  .checks input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; }
-  .checks input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
-  .checks input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .kit-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .kit-h h2 { margin: 0; }
-  #body .kit-h { margin-bottom: 4px; }
-  .q-badge { flex: none; padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--ok-bg); color: var(--ok); }
-  .quote { margin: 12px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--text); }
-  .quote[hidden], .q-badge[hidden], .kit-src[hidden], .orig[hidden] { display: none; }
-  .crit-weight { margin: 4px 0 0; color: var(--muted); }
-  .crit-weight[hidden], .judge-list[hidden], .orig-label[hidden] { display: none; }
-  .orig-label { margin: 4px 0 0; color: var(--muted); }
-  .judge-list { list-style: none; margin: 8px 0 0; padding: 0; }
-  .judge-list li { padding: 8px 0; border-top: 1px solid var(--line); }
-  .judge-list li:first-child { border-top: 0; }
-  .judge-list b { display: block; font-size: 16px; }
-  .judge-list span { display: block; margin-top: 2px; font-size: 14px; color: var(--sub); }
+  .note, .forbid-line { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--sub); }
+  .forbid-line { color: var(--no); font-weight: 700; }
+  .forbid-line.warn { color: var(--warn); }
+  .ban-quote { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); }
+  .say { margin: 28px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
+  .say b { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 6px; background: var(--brand-weak); color: var(--brand-text); font-size: 13px; }
+
+  /* 항목 — 만들기 전, 만드는 중, 만든 뒤가 같은 자리 */
+  #frame .part { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+  #frame .say:not([hidden]) + #items > .part:first-child { margin-top: 16px; }
+  .part h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 20px; line-height: 1.4; font-weight: 800; }
+  .part h2 .n { min-width: 0; }
+  .part h2 .w { flex: none; font-size: 16px; color: var(--sub); }
+  .lead { margin: 14px 0 0; font-size: 17px; line-height: 1.75; color: var(--text); }
+  .lead + .lead { margin-top: 8px; }
+  .lead mark { padding: 1px 0; border-radius: 4px; background: var(--mark); color: inherit; }   /* 옆 여백을 주면 「[내 경험] 을」처럼 벌어져 보인다 */
+  .tips { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 12px; margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .tips dt { font-weight: 600; color: var(--muted); }
+  .tips dd { margin: 0; }
+  .hole { height: 58px; margin-top: 16px; padding-top: 26px; }
+  .hole i { display: block; border-top: 1px dashed var(--muted); opacity: .5; }
+  .hole i + i { margin-top: 30px; }
+  .sk, #frame[data-making] .hole i { display: block; height: 14px; border: 0; border-radius: 7px; background: var(--line); opacity: 1; animation: pulse 1.2s ease-in-out infinite; }
+  #frame[data-making] .hole { padding-top: 12px; }
+  .sk + .sk, #frame[data-making] .hole i + i { margin-top: 12px; }
+  .part .sk:last-child, #frame[data-making] .hole i + i { width: 62%; }
+  .sk.t { height: 32px; width: 70%; } .sk.h { height: 20px; width: 40%; } .sk.b { height: 52px; border-radius: 12px; }
+  @keyframes pulse { 50% { opacity: .4; } }
+
+  /* 평가항목 — 나누고 접는 규칙은 §118 그대로, 자리와 모양만 */
+  #frame .kit { margin-top: 20px; padding: 16px; border-radius: 12px; background: var(--card); }
+  .kit h2 { font-size: 17px; line-height: 1.5; font-weight: 800; }
+  .kit-from { margin: 0; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .kit .small { margin: 4px 0 0; line-height: 1.5; }
+  .kit .sub { margin-top: 6px; }
+  .quote { margin: 12px 0 0; padding: 0; border: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
   .quote.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.check-notice { margin: 4px 0 0; color: var(--muted); }
-  .check-notice[hidden] { display: none; }
-  .en-note { margin: 8px 0 0; color: var(--muted); }
-  .en-note[hidden] { display: none; }
-  .quote ~ .sub { margin-top: 12px; }
-  /* §118 나눈 심사 기준 — 이름 왼쪽, 배점 오른쪽 끝, 설명은 아래 */
   .ql ul { list-style: none; margin: 0; padding: 0; }
   .ql li { overflow-wrap: anywhere; }
-  .ql li + li { margin-top: 12px; }
+  .ql li + li { margin-top: 10px; }
   .ql .qh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .ql .qh b { min-width: 0; font-weight: 600; }
-  .ql .qs { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ql .qs { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ql .qd { margin: 2px 0 0; }
-  .ql .qd, .ql .head, .ql .total { font-size: 14px; line-height: 1.55; color: var(--sub); }
-  .ql.fold li + li { margin-top: 8px; }
+  .ql .qd, .ql .head, .ql .total { font-size: 13px; line-height: 1.55; color: var(--sub); }
   .ql.fold .qd, .ql.fold .over { display: none; }
   .ql.fold .qt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  /* §119 초안 위의 원문 평가항목 — 칸 안은 준비 틀 값 그대로 */
-  #draft-kit { margin-top: 24px; }
-  #draft-kit .kit-h { margin-bottom: 4px; }
-  #draft-kit .kit-src:not([hidden]) { display: flex; width: fit-content; }   /* 더 보기와 다른 줄에 */
-  #draft-head { margin-top: 32px; }
-  #draft-head h2 { margin: 0; }
-  #draft #draft-head .sub { margin: 4px 0 0; font-size: 14px; line-height: 1.55; }
-  #draft #draft-head:not([hidden]) + #draft-full { margin-top: 12px; }
-  .more-d summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
-  .more-d[open] summary::after { transform: rotate(-135deg); }
-  .more-d { margin-top: 0; border-top: 1px solid var(--line); }
+  .kit-src { display: flex; width: fit-content; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .tm-textbtn { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  @media (hover: hover) { .tm-textbtn:hover, .kit-src:hover, .links a:hover { opacity: .8; } }
+
+  .more-d { margin: 28px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); }
   .more-d summary { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--brand-text); cursor: pointer; list-style: none; }
   .more-d summary::-webkit-details-marker { display: none; }
-  .title-forbid { margin: 12px 0 0; font-weight: 700; }   /* B: 상세와 같은 작은 AI 배지(.ai-badge.no — 19회차 r1: 큰 빨간 알약은 눌리는 칩처럼 보였다) */
-  .title-forbid[hidden] { display: none; }
-  .forbid-line { font-size: 15px; line-height: 1.5; color: var(--no); }   /* 27회차 r1: 금지 줄은 core 문장 한 줄(배지 없음) */
-  .forbid-line.warn { color: var(--warn); }
-  .forbid-line[hidden] { display: none; }
+  .more-d summary::after { content: ''; margin: 0 2px 0 auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+  .more-d[open] summary::after { transform: rotate(-135deg); }
+  #frame .more-d section { margin-top: 24px; }
+  .more-d h3 { font-size: 16px; line-height: 1.5; font-weight: 700; }
   .quote-line { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
-  .quote-line.quoted { padding-left: 16px; border-left: 2px solid var(--line); }
   .quote-line.none { color: var(--muted); }
-  .kit-src { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
-  #body .kit { margin-top: 24px; }
-  #body .kit:first-of-type { margin-top: 24px; }
-  .state { text-align: center; padding: 32px 0; }
-  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--brand-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
-  .tm-textbtn[hidden] { display: none; }
-  #quote-more { padding-left: 0; }   /* 글자가 다른 줄과 맞게 */
-  .state img { display: block; margin: 0 auto 16px; }
-  .state h2 { margin-bottom: 8px; }
-  .state .btn { margin-top: 12px; }
-  .state .btn { margin-top: 24px; }
-  /* 하단 바는 단색 + 위 1px 선 — Layout의 그라데이션 바와 같은 우선순위라 한 겹 더 좁힌다(검수 r10·r11: 본문 글자 비침) */
-  .frame-bar[hidden], #missing-bar[hidden], #no-answers-bar[hidden] { display: none; }
-  /* U4 초안 맛보기 — 회색 상자 없이 여백·Border로 구분, 글자 3단(제목>본문>보조) */
-  #draft[hidden], #draft [hidden], .f-titlerow[hidden] { display: none; }
-  #draft .sub { margin: 16px 0 0; }
-  .draft-text, #draft-full section { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
-  .draft-text { padding-bottom: 16px; margin-top: 8px; }   /* 16회차 r1: 평가항목/초안 첫 항목이 첫 화면 40% 안에서 시작 */
-  /* 14회차 결정 E: 블록 머리의 「예시 문장」 이름은 그리지 않는다 — 항목 소제목(core 이름표) 한 번만 */
-  #draft-full { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
-  #draft-full[hidden] { display: none; }
-  #draft-full section { margin: 0; padding-top: 0; border-top: 0; }
-  #draft-full section + section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .ms { display: block; margin-top: 4px; }   /* 17회차 r1: 인용 막대 반복 폐지 — 「쓸 것」만 본문 글자색, 근거·예시는 보조 글자(위계) */
-  .ms-sub { color: var(--sub); font-size: 14px; line-height: 1.55; }
-  .ms-quote { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--sub); font-size: 14px; line-height: 1.55; }   /* 21회차 r1: 둘째 항목부터 예시 문단은 인용 꼴(왼쪽 선 2px·회색·들여쓰기, 미니앱 수리 23과 한 꼴) */
-  .draft-text .rows .lab, #draft-full .rows .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
-  .draft-text h2, #draft-full h2 { margin: 0 0 8px; font-size: 17px; }
-  .draft-text .rows p, #draft-full .rows p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
-  .draft-text .rows p:first-child, #draft-full .rows p:first-child { margin-top: 0; }
-  .rows .lab { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }   /* 이름표(쓸 것·넣을 근거·예시 문장) — 보조 단 */
-  .ban-quote { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* 15회차: 원문 근거는 두 줄까지 — 평가항목이 첫 화면 위쪽에서 시작 */   /* B 근거 — 금지 강조 줄 아래 원문 한 줄(보조 단) */
-  .ban-quote[hidden] { display: none; }
-  .draft-srcrow { display: flex; flex-direction: column; margin: 16px 0 0; border-top: 1px solid var(--line); }   /* 21회차 r1: 글자 링크가 둘 이상이면 C와 같은 아래 행 묶음(같은 높이·구분선 한 줄씩) */
-  .draft-srcrow .orig, .draft-srcrow .draft-next { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; text-decoration: none; }
-  .draft-srcrow .orig:not([hidden]) + .draft-next { border-top: 1px solid var(--line); }
-  .draft-srcrow .draft-next { color: var(--brand-text); }
-  .draft-srcrow .orig[hidden], .draft-srcrow .draft-next[hidden] { display: none; }
-  .draft-srcrow .draft-next:active { opacity: .6; }
-  @media (hover: hover) { .draft-srcrow .draft-next:hover, .draft-srcrow .orig:hover { opacity: .8; } }
-  #draft-bar .cta { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-  .f-titlerow { display: flex; align-items: flex-start; gap: 12px; }
-  .f-titlerow .f-tt { flex: 1; min-width: 0; }
-  .f-titlerow h1 { margin: 0; }
-  .nogw { white-space: pre-line; max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.4; color: var(--sub); text-align: center; }   /* 꽉 찬 버튼에 붙은 글은 가운데(§71) */
-  .hint { max-width: 680px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
+  .judge-list, .outline, .checks { list-style: none; margin: 4px 0 0; padding: 0; }
+  .judge-list li { padding: 8px 0; }
+  .judge-list b { display: block; font-size: 15px; }
+  .judge-list span { display: block; margin-top: 2px; font-size: 14px; color: var(--sub); }
+  .outline li { padding: 6px 0; font-size: 15px; line-height: 1.5; color: var(--sub); }
+  .checks label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; min-height: 44px; cursor: pointer; font-size: 15px; line-height: 1.6; }
+  .checks input { flex: none; appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid var(--line); background: transparent; cursor: pointer; }
+  .checks input:checked { border-color: var(--btn); background: var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .checks input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .links { padding: 0 20px; }
+  .links a { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--brand-text); text-decoration: none; }
+  .links a:active { opacity: .6; }
+
+  /* 단추 — 폰은 아래 고정, PC는 오른쪽 상자 */
+  .nogw { white-space: pre-line; max-width: 680px; margin: 0 auto 8px; font-size: 13px; line-height: 1.45; color: var(--sub); text-align: center; }   /* 꽉 찬 버튼에 붙은 글은 가운데(§71) */
+  .nogw.bad { color: var(--no); }
   .bar-acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; max-width: 680px; margin: 0 auto; }
   .bar-acts.one { grid-template-columns: 1fr; }
-  @media (max-width: 899px) { #draft-make { order: 1; } }   /* 폰은 왼쪽 틀 복사, 오른쪽 만들기. PC 상자는 만들기가 위 */
-  #draft-make[hidden] { display: none; }
-  #draft-make:disabled { opacity: .55; cursor: default; transform: none; }
-  #draft-make[aria-busy]::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+  .bar-acts :is(.cta, .copy-md) { width: 100%; height: 52px; border: 0; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .copy-md { padding: 0 18px; background: var(--card); color: var(--text); }
+  #draft-make:disabled { opacity: .6; cursor: default; transform: none; }
+  #draft-make[aria-busy]::before { content: ''; width: 16px; height: 16px; margin-right: 8px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { #draft-make[aria-busy]::before { animation-duration: 3s; } }
-  .bar-acts .cta, .copy-md { height: 48px; min-height: 48px; }
-  .bar-acts .cta { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
-  .copy-md { padding: 0 20px; border: 0; border-radius: 16px; background: var(--card); color: var(--sub); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
-  .cta:active, .copy-md:active, .btn:active { transform: scale(0.98); }
-  @media (hover: hover) { .copy-md:hover { background: var(--pressed); } .cta:hover { filter: brightness(1.08); } }
-  #copy-ai { margin-top: 8px; padding: 0; }
-  #title-note { margin: 16px 0 0; }
-  #title-note[hidden] { display: none; }
-  .draft-has { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--brand-text); }   /* 16회차 r1: C 준비 틀 「초안이 있는 맞는 대회 보기 ›」(세 문 같은 글자) */
-  .draft-has[hidden] { display: none; }
+  .cta:active, .copy-md:active, .btn:active { transform: scale(.98); }
+  @media (hover: hover) { .copy-md:hover { filter: brightness(.96); } .cta:hover { filter: brightness(1.08); } }
+
+  @media (max-width: 899px) {
+    body:has(#sheet:not([hidden])) main.wrap { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+    .side-sk { display: none; }
+    #draft-make { order: 1; }   /* 왼쪽 틀 복사, 오른쪽 만들기 */
+  }
+  @media (min-width: 900px) {
+    body:has(#sheet:not([hidden])) { background: var(--card); }
+    body:has(#sheet:not([hidden])) .top { background: var(--bg); border-bottom: 1px solid var(--line); }
+    body:has(#sheet:not([hidden])) main.wrap { max-width: 1108px; padding: 32px 24px 80px; }
+    #sheet { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+    .paper { padding: 44px 56px 48px; border: 1px solid var(--line); border-top: 8px solid var(--dot, var(--line)); border-radius: 6px; background: var(--paper); }
+    #title { font-size: 30px; }
+    #frame .part { margin-top: 36px; padding-top: 36px; }
+    #frame .say:not([hidden]) + #items > .part:first-child { padding-top: 28px; }
+    .more-d { margin-top: 36px; }
+    .lead { font-size: 18px; }
+    .side { position: sticky; top: 24px; display: grid; gap: 16px; min-width: 0; }
+    .side.tall { position: relative; }   /* 창보다 길면 따라오지 않는다. 있던 자리(top)는 스크립트가 지킨다 */
+    #frame .side :is(.box, .kit), #frame .frame-bar { position: static; margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    .side:has(#bar:not([hidden])) .side-sk { display: none; }
+    #frame .frame-bar { display: flex; flex-direction: column; }
+    .frame-bar .copy-md { background: var(--soft); }
+    #frame .frame-bar[hidden] { display: none; }
+    .frame-bar .nogw { order: 2; margin: 12px 0 0; }
+    .frame-bar .bar-acts { grid-template-columns: 1fr; width: 100%; }
+    .links { padding: 0 4px; }
+    .links a { min-height: 44px; }
+  }
+  @media (min-width: 900px) and (prefers-color-scheme: dark) {
+    body:has(#sheet:not([hidden])) { background: var(--bg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sk, #frame[data-making] .hole i { animation: none; } #draft-make[aria-busy]::before { animation-duration: 3s; } }
+
+  /* 보여 줄 대회가 없는 화면 */
+  .state { text-align: center; padding: 32px 0; }
+  .state img { display: block; margin: 0 auto 16px; }
+  #frame .state h2 { margin-bottom: 8px; }
+  .state .btn { margin-top: 24px; }
 </style>
 
 <script>
@@ -292,8 +255,8 @@ import Toast from './Toast.astro';
   import { copyText } from '../application/copyText.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
-  import { frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections, headingsInQuote, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../application/frameBoard.ts';
-  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, labelPlan, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, draftRowsOf, toHaeyo, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
+  import { frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections, headingsInQuote, itemsLine, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../application/frameBoard.ts';
+  import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, copyNote, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, holeParts, paperItem, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, nameDue, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
@@ -301,7 +264,7 @@ import Toast from './Toast.astro';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const slug = new URLSearchParams(location.search).get('g') ?? '';
-  if (slug) void paintTopicDot(slug, document.querySelectorAll<HTMLElement>('.f-dot'));
+  if (slug) void paintTopicDot(slug, [$('paper')]);
   const today = kstToday();
   const UKEY = 'gk_usage';
   const store: UsageStore = {
@@ -319,7 +282,7 @@ import Toast from './Toast.astro';
   // 8회차 r1 막힘: 상세·맞는 대회·찾기 어디서 왔든 같은 사이트 앞 기록이 있으면 온 곳으로(history.back), 준비 화면끼리 옮겨 왔으면 기록을 바꿔 이동(고리 0),
   // 앞 기록이 없을 때만 링크 — 맞는 대회(답이 없으면 질문). 글자도 실제 갈 곳과 같게(prepBackLabel).
   const answeredBefore = localAnswered();
-  if (!answeredBefore) for (const id of ['draft-next', 'body-next']) document.getElementById(id)!.textContent = `${NEXT_FIRST_LABEL} ›`;   // 검색으로 바로 온 사람에게 「돌아가기」라 하지 않는다
+  if (!answeredBefore) $('body-next').textContent = `${NEXT_FIRST_LABEL} ›`;   // 검색으로 바로 온 사람에게 「돌아가기」라 하지 않는다
   let refPath = '';
   try { const ru = document.referrer ? new URL(document.referrer) : null; refPath = ru && ru.origin === location.origin ? ru.pathname : ''; } catch { refPath = ''; }
   const backAct = prepBackAction(refPath, history.length);
@@ -331,21 +294,16 @@ import Toast from './Toast.astro';
     else if (backAct === 'replace') { e.preventDefault(); location.replace(picksHref); }
   });
 
-  /** 제목 = 이름 줄 + 상태 줄(둘 다 늘 보인다) */
-  function paintTitle(h: HTMLElement, nameText: string, status: string, full: string | null = null) {
-    const n = document.createElement('span'); n.className = 'f-tn'; n.id = `${h.id}-name`; n.textContent = nameText;
-    const t = document.createElement('span'); t.className = 'f-ts'; t.id = `${h.id}-status`; t.textContent = status;
-    h.replaceChildren(n, t);
-    // 이름 줄이 말줄임으로 잘렸으면 전체 이름을 제목 아래 보조 줄로(CSS로 다시 자르지 않는다 — 웹 11회차 r1)
-    h.parentElement?.querySelector('.f-tf')?.remove();
-    if (full) { const p = document.createElement('p'); p.className = 'f-tf'; p.id = `${h.id}-full`; p.textContent = full; h.after(p); }
-  }
+  const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+  /** 제목은 공고 이름 하나 — 「초안이에요」 같은 상태 말은 화면 읽기에만 남긴다 */
+  function paintTitle(nameText: string, status: string) { $('title').replaceChildren(nameText, ...(status ? [el('span', 'f-ts', ` ${status}`)] : [])); }
+  /** 글이 없으면 줄째 숨긴다 */
+  function line(id: string, text: string | null) { $(id).textContent = text ?? ''; $(id).hidden = !text; }
 
-  function li(text: string) { const el = document.createElement('li'); el.textContent = text; return el; }
+  const li = (text: string) => el('li', '', text);
 
   /** §118 나눈 줄 하나 — 이름 왼쪽, 배점 오른쪽 끝, 설명은 아래 */
   function quoteLi(p: QuotePart, over: boolean) {
-    const el = (tag: string, cls: string, text: string) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
     const item = el('li', over ? 'over' : '', '');
     if (p.kind === 'item') {
       const h = el('div', 'qh', ''); h.append(el('b', '', p.name)); if (p.score) h.append(el('span', 'qs', p.score));
@@ -355,55 +313,65 @@ import Toast from './Toast.astro';
     return item;
   }
 
-  /** 평가항목 인용 — 줄로 나뉘면 목록으로, 아니면 인용 그대로 두 줄에서 접는다 */
+  /** 평가항목 인용 — 줄로 나뉘면 목록으로, 아니면 인용 그대로. 접기는 자리가 정해진 뒤 foldQuote가 */
+  let quoteOpen = false;
   function paintQuote(text: string | null) {
-    const q = $('quote'), more = $('quote-more'), parts = quoteParts(text, quoteLines);
-    const long = !parts && (text ?? '').length > 70;
-    q.hidden = !text; q.classList.toggle('ql', !!parts); q.classList.remove('fold'); q.classList.toggle('clamp', long);
+    const q = $('quote'), parts = quoteParts(text, quoteLines);
+    q.hidden = !text; q.classList.toggle('ql', !!parts);
     if (parts) { const keep = foldedCount(parts), ul = document.createElement('ul'); ul.append(...parts.map((p, i) => quoteLi(p, i >= keep))); q.replaceChildren(ul); } else q.textContent = text ?? '';
-    const shut = parts ? 'fold' : 'clamp';
-    more.hidden = !long; more.textContent = '더 보기';
-    more.onclick = () => { more.textContent = q.classList.toggle(shut) ? '더 보기' : '접기'; };
+    $('quote-more').onclick = () => { quoteOpen = !quoteOpen; foldQuote(); };
   }
 
-  /** 인용이 길면 접는다 — 본문이 보인 뒤에 한 번만 잰다(숨은 때는 높이가 0이다) */
+  /** 인용이 길면 접는다 — 칸이 보이고 자리가 정해진 뒤에 잰다. 폭이 바뀌어 자리를 옮기면 다시 잰다 */
   function foldQuote() {
-    const q = $('quote');
-    if (q.classList.contains('clamp') && q.scrollHeight <= q.clientHeight + 1) { q.classList.remove('clamp'); $('quote-more').hidden = true; }   // 두 줄에 다 들어오면 누를 것이 없다
-    if (!q.classList.contains('ql')) return;
-    const full = q.offsetHeight; if (full <= 200) return;
-    q.classList.add('fold');
-    if (full - q.offsetHeight < 24) { q.classList.remove('fold'); return; }   // 접어도 거의 안 줄면 다 보인다
-    $('quote-more').hidden = false;
+    const q = $('quote'), more = $('quote-more');
+    q.classList.remove('fold', 'clamp');
+    const full = q.offsetHeight, ql = q.classList.contains('ql'), shut = ql ? 'fold' : 'clamp';
+    let long = ql ? full > 200 : (q.textContent ?? '').length > 70;
+    if (long) { q.classList.add(shut); if (full - q.offsetHeight < (ql ? 24 : 2)) { q.classList.remove(shut); long = false; } }   // 접어도 거의 안 줄면 다 보인다
+    if (quoteOpen) q.classList.remove(shut);
+    more.hidden = !long; more.textContent = quoteOpen ? '접기' : '더 보기';
+    more.setAttribute('aria-expanded', String(quoteOpen));
+    settleSide();
   }
 
-  /** §119 초안 위에도 원문 평가항목 — 같은 칸을 옮긴다(두 벌이면 id가 겹친다). 인용이 없으면 초안만 */
-  function moveQuote(headings: string[]) {
-    const c = frame && frameBoard(frame, organizer).criteria;
-    if (!c?.quote) return;
-    const src = $<HTMLAnchorElement>('kit-src');
-    $('draft-kit').append(document.querySelector('#body .kit-h')!, $('crit-weight'), $('quote-en'), $('quote'), $('quote-more'), src);
-    src.hidden = !c.cut && src.href === $<HTMLAnchorElement>('draft-src').href;   // 같은 원문은 맨 아래 링크 하나로
-    $('draft-differ').hidden = headingsInQuote(c.quote, headings);
-    $('draft-kit').hidden = false; $('draft-head').hidden = false;
+  /** 평가항목 칸은 한 벌 — PC는 오른쪽 단추 아래, 폰은 종이의 공고 이름 아래 */
+  const pc = matchMedia('(min-width: 900px)');
+  function placeKit() {
+    if (pc.matches) $('links').before($('kit')); else $('say').before($('kit'));
+    foldQuote();
   }
+  pc.addEventListener('change', placeKit);
+
+  /** 오른쪽 칸이 창보다 길면 따라오지 않는다 — 있던 자리에 두고(펼칠 때 튀지 않게) 끝까지 굴려 읽게 한다. 위로 올라가면 같이 올라간다 */
+  let sideTop = 0;
+  function settleSide() {
+    const s = $('side'), tall = pc.matches && s.offsetHeight + 48 > innerHeight;
+    if (tall === s.classList.contains('tall')) return;
+    if (tall) sideTop = Math.max(0, Math.min(s.getBoundingClientRect().top - $('sheet').getBoundingClientRect().top, $('sheet').offsetHeight - s.offsetHeight));
+    s.classList.toggle('tall', tall); s.style.top = tall ? `${sideTop}px` : '';
+  }
+  addEventListener('scroll', () => {
+    const s = $('side'); if (!s.classList.contains('tall') || !sideTop) return;
+    const gap = s.getBoundingClientRect().top - 24; if (gap <= 0) return;
+    sideTop = Math.max(0, sideTop - gap); s.style.top = `${sideTop}px`;
+  }, { passive: true });
+  addEventListener('resize', settleSide);
 
   function paintBoard(f: PrepFrame) {
     const b = frameBoard(f, organizer);
     const c = b.criteria;
     const hasQ = !!c.quote;   // 공식 배점이 아니어도 원문 평가 문장이 있으면 늘 인용·출처
     paintQuote(c.quote);
-    $('crit-sub').textContent = c.sub;
-    const ks = $<HTMLAnchorElement>('kit-src'); ks.hidden = !hasQ; ks.href = c.sourceUrl; ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
-    // 배지는 맨 위 하나 — 인용이 있으면 「원문 인용」, 없으면 「보통 보는 기준 · 공식 아님」
-    const sb = $('src-badge'); sb.textContent = hasQ ? '원문 인용' : '보통 보는 기준 · 공식 아님'; sb.classList.toggle('default', !hasQ);
-    sb.hidden = !hasQ;   // 16회차 r1: 「공식 아님」은 아래 설명 줄이 이미 말한다 — 첫 화면 칩·배지 겹침 0
-    const qe = $('quote-en'); qe.hidden = !(hasQ && c.english); qe.textContent = ENGLISH_NOTE;
-    const cw = $('crit-weight'); cw.hidden = !c.weightNote; cw.textContent = c.weightNote ?? '';
+    $('kit-from').hidden = !hasQ;
+    line('crit-sub', hasQ ? null : c.sub);
+    const ks = $<HTMLAnchorElement>('kit-src'); ks.href = c.sourceUrl; ks.hidden = !hasQ || (!c.cut && ks.href === $<HTMLAnchorElement>('orig').href);   // 같은 원문은 아래 링크 하나로
+    ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
+    line('quote-en', hasQ && c.english ? ENGLISH_NOTE : null);
+    line('crit-weight', c.weightNote);
     const row = (id: string, r: { badge: string | null; text: string; sourceUrl: string | null; cut?: boolean }) => {
       $(id).textContent = r.text;
       $(id).classList.toggle('none', !r.badge);
-      $(id).classList.toggle('quoted', !!r.badge);
       const src = $<HTMLAnchorElement>(`${id}-src`); src.hidden = !(r.cut && r.sourceUrl); if (r.sourceUrl) src.href = r.sourceUrl;
     };
     const shownSec = moreSections(b);   // 원문이 없어 「원문에 없어요」뿐인 절은 절째 숨긴다
@@ -420,7 +388,7 @@ import Toast from './Toast.astro';
     $('judges-raw').hidden = !(b.judges.badge && !ppl);
     const js = $<HTMLAnchorElement>('judges-src'); if (b.judges.badge && !ppl && b.judges.sourceUrl) { js.hidden = false; js.href = b.judges.sourceUrl; js.textContent = '원문에서 심사위원 보기'; }
     const sn = scorecardNotice(b.scorecard);
-    const cn = $('check-notice'); cn.hidden = !sn.notice; cn.textContent = sn.notice ?? '';
+    line('check-notice', sn.notice);
     checkList($('checks'), `gk_check_${f.slug}`, mergedChecks(sn.items, f.checklist));
   }
 
@@ -448,46 +416,36 @@ import Toast from './Toast.astro';
     });
   }
 
+  /** 항목 하나 — 만들기 전과 뒤가 같은 틀(제목, 글 자리, 이름표 붙은 도움말) */
+  function part(heading: string, weight: number | null, body: Node[]) {
+    const s = el('section', 'part'), h = el('h2', '');
+    h.append(el('span', 'n', heading)); if (weight !== null) h.append(el('span', 'w', `${weight}점`));
+    s.append(h, ...body); return s;
+  }
+  function tips(rows: readonly { label: string; text: string }[]) {
+    const d = el('dl', 'tips'); for (const r of rows) d.append(el('dt', '', r.label), el('dd', '', r.text)); return d;
+  }
+  function lead(text: string) { const p = el('p', 'lead'); p.append(...holeParts(text).map((x) => (x.hole ? el('mark', '', x.text) : x.text))); return p; }
+  /** 초안이 없는 종이 — 넣을 근거와 글이 들어올 빈 줄 */
+  function paintBlank(f: PrepFrame) {
+    $('items').replaceChildren(...f.criteria.map((c) => {
+      const hole = el('div', 'hole'); hole.append(el('i', ''), el('i', '')); hole.setAttribute('aria-hidden', 'true');
+      return part(c.name, c.weight, [...(c.evidence.length ? [tips(c.evidence.map((text, i) => ({ label: i ? '' : '넣을 근거', text })))] : []), hole]);
+    }));
+  }
+  /** 항목 위 한 줄 — 초안이면 AI 표시, 아니면 항목을 무엇으로 나눴는지 */
+  function paintSay(ai: boolean, text: string | null) { $('say-ai').hidden = !ai; $('say-t').textContent = text ?? ''; $('say').hidden = !ai && !text; }
+
   function render(f: PrepFrame) {
     frame = f;
-    const badge = $('src-badge');
-    const shownT = prepTitleShown(f.title);
-    paintTitle($('title'), shownT.name, '', shownT.full);
+    paintTitle(prepTitleShown(f.title).name, '');
     $<HTMLAnchorElement>('orig').href = f.url;   // 글자는 core detail.source(마크업)
     paintBoard(f);
-    const crit = $('crit');
-    crit.replaceChildren();
-    for (const c of f.criteria) {
-      const item = document.createElement('li');
-      const head = document.createElement('div');
-      head.className = 'ch';
-      const b = document.createElement('b');
-      b.textContent = c.name;
-      head.append(b);
-      if (c.weight !== null) { const w = document.createElement('span'); w.className = 'w'; w.textContent = `${c.weight}점`; head.append(w); }
-      const ev = document.createElement('ul');
-      ev.className = 'ev';
-      c.evidence.forEach((e) => ev.append(li(e)));
-      item.append(head, ev);
-      crit.append(item);
-    }
-    if (f.process.length) { $('process').hidden = false; $('process').textContent = `심사 방식: ${f.process.join(' · ')}`; }
+    paintBlank(f);
+    paintSay(false, itemsLine(frameBoard(f, organizer).criteria));
+    line('process', f.process.length ? `심사 방식: ${f.process.join(' · ')}` : null);
     $('outline').replaceChildren(...f.outline.map(li));
-    $('body').hidden = false;
-    $('bar').hidden = false;
-  }
-
-  /** 초안 본문 → 「이름표 + 글」 줄(core skeletonRows) */
-  function paintRows(box: HTMLElement, body: string, seen: { labeled: boolean }) {
-    // 21회차 r1: 이름표(쓸 것·넣을 근거·예시 문장)는 첫 항목에만 — 둘째부터는 같은 순서, 예시 문단은 인용 꼴
-    const raw = draftRowsOf(body);
-    box.replaceChildren(...labelPlan(raw, seen).map((r, i) => {
-      const was = raw[i]!.label;   // 이름표를 걷어도 어느 칸인지는 원래 이름으로
-      const p = document.createElement('p');
-      if (r.label) { const b = document.createElement('b'); b.className = 'lab'; b.textContent = r.label; p.append(b); }
-      const ms = document.createElement('span'); ms.className = r.quote ? 'ms ms-quote' : was === '쓸 것' || !was ? 'ms' : 'ms ms-sub'; ms.textContent = was === '예시 문장' ? r.text : toHaeyo(r.text); p.append(ms);
-      return p;
-    }));
+    for (const id of ['body', 'bar', 'kit', 'links']) $(id).hidden = false;
   }
 
   type Row = { name: string; url: string } & Parameters<typeof isDraftAllowed>[0] & Parameters<typeof banQuoteOf>[0];
@@ -496,37 +454,30 @@ import Toast from './Toast.astro';
   /** 요건 검토가 열리는 공고인가 — paint가 정하고 복사 알림이 읽는다(누르는 글자는 #frame data-gate) */
   let review = false;
 
-  /** 네 상태 — A는 초안만, M·B·C는 준비 틀 전체. 제목·한 줄·아래 버튼만 달라진다 */
+  /** 네 상태 — 종이와 오른쪽 칸은 그대로 두고 항목의 글, 항목 위 한 줄, 단추만 바뀐다 */
   function paint(v: DraftView, row: Row) {
-    const shown = prepTitleShown(row.name);
-    const status = prepTitleParts(row.name, v.title.replace(titleNameFull(row.name), '{name}')).status;
-    const a = v.state === 'A';
-    $('draft').hidden = !a; $('draft-bar').hidden = !a;
-    $('body').hidden = a; $('bar').hidden = a;
-    if (a) {
-      paintTitle($('draft-title'), shown.name, status, shown.full);
-      const seen = { labeled: false };
-      $('draft-full').replaceChildren(...v.sections.map((s) => {
-        const sec = document.createElement('section'); const h = document.createElement('h2'); h.textContent = s.heading;
-        const rows = document.createElement('div'); rows.className = 'rows'; paintRows(rows, s.body, seen);
-        sec.append(h, rows); return sec;
-      }));
-      $<HTMLAnchorElement>('draft-src').href = row.url; $<HTMLAnchorElement>('draft-next').href = answeredBefore ? picksHref : '/start/';
-      moveQuote(v.sections.map((s) => s.heading));
+    paintTitle(prepTitleShown(row.name).name, prepTitleParts(row.name, v.title.replace(titleNameFull(row.name), '{name}')).status);
+    $('frame').dataset.state = v.state;
+    if (v.state === 'A') {
+      const q = frame && frameBoard(frame, organizer).criteria.quote;
+      $('items').replaceChildren(...v.sections.map((s) => { const p = paperItem(s.heading, s.body); return part(p.heading, null, [...p.lead.map(lead), ...(p.rows.length ? [tips(p.rows)] : [])]); }));
+      paintSay(true, q && !headingsInQuote(q, v.sections.map((s) => s.heading)) ? '평가항목과 제목이 다르면 평가항목에 맞춰 고쳐 주세요.' : null);
       draftText = draftCopyText(row.name, v.sections);
+      $('bar-acts').className = 'bar-acts one'; $('draft-make').hidden = true; $('copy-md').hidden = true; $('draft-cta').hidden = false;
+      note(copyNote(DRAFT_ON));
       return;
     }
     const tone = v.state === 'B' ? banToneOf(row.kit?.aiBanQuote) : null;
-    paintTitle($('title'), shown.name, status, shown.full);
-    const line = (id: string, text: string | null) => { $(id).textContent = text ?? ''; $(id).hidden = !text; };
     line('title-note', v.note); line('title-forbid', tone ? banLineOf(row.kit?.aiBanQuote, row.category) : null); $('title-forbid').classList.toggle('warn', tone === 'warn'); line('title-ban', v.state === 'B' ? banQuoteOf(row) : null);
     if (!showAiCopy(v)) document.getElementById('copy-ai')?.remove();   // AI 금지(B)엔 AI 점검 버튼이 없다
     const can = v.state === 'M';
     showMake(can);
-    $('nogw').textContent = can ? DRAFT_NOTE : reviewNote(v.review);
+    note(can ? DRAFT_NOTE : reviewNote(v.review));
     review = v.review;
   }
 
+  /** 단추 옆 한 줄 — 못 만든 까닭만 빨강 */
+  function note(text: string, bad = false) { $('nogw').textContent = text; $('nogw').classList.toggle('bad', bad); }
   /** 초안을 만들 수 있으면 틀 복사는 보조 버튼, 없으면 틀 복사하기 하나 */
   function showMake(can: boolean) { $('draft-make').hidden = !can; $('bar-acts').classList.toggle('one', !can); $('copy-md').className = can ? 'copy-md' : 'cta'; }
   /** 오늘은 더 눌러도 소용없다 — 흐린 버튼을 남기지 않는다 */
@@ -536,20 +487,22 @@ import Toast from './Toast.astro';
   async function make(row: Row) {
     const b = $<HTMLButtonElement>('draft-make');
     if (b.disabled) return;
-    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; $('nogw').textContent = DRAFT_MAKE.busyNote;
+    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = DRAFT_MAKE.busyCta; note(DRAFT_MAKE.busyNote); $('frame').dataset.making = '';
     const r = await makeDraft(slug, deviceId(localStorage), net);
+    delete $('frame').dataset.making;
     b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = r.kind === 'ok' ? DRAFT_MAKE.cta : DRAFT_AGAIN;
     const v = draftView({ ready: true, name: row.name, allowed: true, result: r })!;
-    paint(v, row);
-    if (v.state === 'A') { window.scrollTo(0, 0); $('draft-title').setAttribute('tabindex', '-1'); $('draft-title').focus({ preventScroll: true }); return; }
-    if (v.state === 'M' && r.kind === 'fallback') { $('nogw').textContent = draftStopLine(r.reason); if (draftDone(r.reason)) stopMaking(); }
+    paint(v, row); settleSide();
+    if (v.state === 'A') { window.scrollTo(0, 0); $('title').setAttribute('tabindex', '-1'); $('title').focus({ preventScroll: true }); return; }
+    if (v.state === 'M' && r.kind === 'fallback') { const done = draftDone(r.reason); note(draftStopLine(r.reason), !done); if (done) stopMaking(); }
   }
 
   async function load() {
     $('err').hidden = true;
-    $('skeleton').hidden = false;
+    $('sheet').hidden = false; $('skeleton').hidden = false;
+    const nothing = () => { $('sheet').hidden = true; $('skeleton').hidden = true; };
     if (!slug) {   // 공고 없이 열었다(빈 g) — 답을 이미 했으면 「질문에 답하기」 대신 맞는 대회로 가는 버튼(6회차 r1). 답이 없을 때만 질문으로(웹 검수3 r1)
-      $('skeleton').hidden = true;
+      nothing();
       if (answeredBefore) { $('missing-title').textContent = '고른 대회가 없어요. 맞는 대회에서 골라 주세요'; $('missing').hidden = false; $('missing-bar').hidden = false; }
       else { $('no-answers').hidden = false; $('no-answers-bar').hidden = false; }
       return;
@@ -569,9 +522,10 @@ import Toast from './Toast.astro';
       const src: ListingSource = { all: async () => pool, bySlug: async (s) => pool.find((l) => l.slug === s) ?? null };
       organizer = pool.find((l) => l.slug === slug)?.organizer ?? null;
       const infoL = pool.find((l) => l.slug === slug);
-      if (infoL) for (const id of ['draft-info', 'body-info']) {   // 세 문 공통 결정 B — 제목 아래 대회 정보 한 줄(누르면 상세)
-        const a = $<HTMLAnchorElement>(id); a.href = `/g/${encodeURIComponent(slug)}/`; const pt = a.querySelector('.pi-t')!; const line = prepInfoLine({ deadline: infoL.deadline, track: infoL.track, tags: prepTagsOf(infoL) }, today); const tone = prepInfoTone(infoL.deadline, today); const dm = tone ? line.match(/^(D-\d+|D-day)/) : null;
-        if (dm && tone) { const d = document.createElement('b'); d.className = `pi-d ${tone}`; d.textContent = dm[1]; pt.replaceChildren(d, line.slice(dm[1].length)); } else pt.textContent = line;   // 15회차 r2: D-n 색 규칙을 정보 줄에도(0 이하 빨강·1~3 주황)
+      if (infoL) {   // 제목 아래 대회 정보 한 줄(누르면 상세). 꺾쇠는 마지막 낱말에 붙는다
+        const a = $<HTMLAnchorElement>('body-info'); a.href = `/g/${encodeURIComponent(slug)}/`; const info = prepInfoLine({ deadline: infoL.deadline, track: infoL.track, tags: prepTagsOf(infoL) }, today); const tone = prepInfoTone(infoL.deadline, today); const dm = tone ? info.match(/^(D-\d+|D-day)/)?.[0] ?? '' : '';
+        const rest = info.slice(dm.length), tag = rest.lastIndexOf(' · ') + 3, at = rest.length - tag <= 12 ? tag : rest.lastIndexOf(' ') + 1;   // 「만 19세 이상」이 줄 끝에서 갈리지 않게 짧은 칸은 통째로
+        a.replaceChildren(...(dm && tone ? [el('b', `pi-d ${tone}`, dm)] : []), rest.slice(0, at), el('span', 'last', `${rest.slice(at)} ›`));   // D-n 색: 오늘 이하 빨강, 1~3일 주황
         a.hidden = false;
       }
       const res = await openFrame(src, store, slug, today, 'open');   // 연 준비 틀 기록은 첫 화면 「이어서 하기」가 쓴다
@@ -584,13 +538,13 @@ import Toast from './Toast.astro';
         render({ ...res.frame, checklist: res.frame.checklist.map((t) => nameDue(t, infoL.track)) });   // 부문마다 마감이 다르면 점검표와 복사한 틀에도 부문 이름(§71)
         const v = draftView({ ready: DRAFT_ON, name: infoL.name, allowed, gate, result });
         if (v) paint(v, infoL);
-        foldQuote();
+        placeKit();
         $('draft-make').onclick = () => void make(infoL);
         if (v?.state === 'M' && takePressed(sessionStorage, slug)) void make(infoL);
       }
-      else { $('skeleton').hidden = true; $('missing').hidden = false; $('missing-bar').hidden = false; }
+      else { nothing(); $('missing').hidden = false; $('missing-bar').hidden = false; }
     } catch {
-      $('skeleton').hidden = true;
+      nothing();
       $('err').hidden = false;
     }
   }

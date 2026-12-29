@@ -55,7 +55,7 @@ describe('4 후기 틀 0건 화면 — 그래픽 1개·제목 고정', () => {
 describe('5 B 금지 줄은 눌리는 칩이 아니라 작은 배지', () => {
   it('title-forbid는 ai-badge 꼴(.badge 큰 알약 아님)', () => {
     const f = src('src/components/StartFrame.astro');
-    expect(f).toMatch(/class="forbid-line title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
+    expect(f).toMatch(/class="forbid-line" id="title-forbid"/);   // 27회차 r1(web30b): 배지 걷고 core 문장 한 줄
   });
 });
 
@@ -64,13 +64,6 @@ describe('6 상세 그래픽은 분류별, 마감 행 D-n 색은 목록 규칙',
     for (const c of ['공모전', '해커톤', '지원사업', '장학', '대외활동']) expect(detailGraphicOf(c)).toMatch(/^https:\/\/static\.toss\.im\/3d-emojis\/u[0-9A-F]+\.png$/);
     expect(new Set(Object.values(DETAIL_GRAPHIC)).size).toBe(5);
     expect(detailGraphicOf('없는분류')).toBe(detailGraphicOf('공모전'));
-  });
-});
-
-describe('7 준비 화면 상단 여백', () => {
-  it('준비 화면 첫 줄은 상단바 아래 24 안', () => {
-    expect(src('src/components/StartFrame.astro')).toMatch(/body:has\(#frame\) main\.wrap \{ padding-top: 24px;/);
-    expect(src('src/components/StartFrame.astro')).toContain('#frame > #draft, #frame > #body { margin-top: 0; }');
   });
 });
 

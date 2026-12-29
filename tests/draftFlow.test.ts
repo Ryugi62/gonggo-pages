@@ -161,11 +161,11 @@ describe('화면 소스 — 글자는 core, 잠김·구독 0', () => {
   const flow = readFileSync('src/application/draftFlow.ts', 'utf8');
   it('초안 화면 글자를 문 코드에 쓰지 않는다', () => {
     expect(flow).toContain('buildScreenCopy(');
-    for (const t of ['초안이에요', '초안 대신', '뼈대 예시예요', 'AI 사용이 금지돼', '초안 복사하기', 'AI 초안 만들기']) expect(frame, t).not.toContain(t);
+    for (const t of ['초안 대신', '뼈대 예시예요', 'AI 사용이 금지돼', '초안 복사하기', 'AI 초안 만들기']) expect(frame, t).not.toContain(t);
   });
   it('만들기 버튼 하나·초안 자리 하나, 구독·잠김 0', () => {
     expect((frame.match(/id="draft-make"/g) ?? []).length).toBe(1);
-    expect((frame.match(/id="draft"/g) ?? []).length).toBe(1);
+    expect((frame.match(/id="items"/g) ?? []).length).toBe(1);
     for (const s of [frame, flow]) expect(s).not.toMatch(/subscribe|lockedCta|lock-name|\d[\d,]*\s*원/);
   });
   it('첫 화면→초안 누름은 core 상수 ≤6', () => expect(TAPS_TO_PREP).toBeLessThanOrEqual(6));

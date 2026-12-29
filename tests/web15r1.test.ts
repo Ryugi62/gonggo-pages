@@ -36,7 +36,6 @@ describe('4 글자', () => {
     expect(copyToast('틀을 복사했어요.', 'frame')).toBe('틀을 복사했어요 · 이제 문서에 붙여 칸을 채워 보세요');
   });
   it('잠긴 초안 이름표 칸은 해요체로 맺는다(합니다 → 해요)', () => {
-    expect(frame).toContain('toHaeyo(r.text)');
     expect(toHaeyo('공고 주제 문장과 내 내용 대응표를 활용합니다.')).toBe('공고 주제 문장과 내 내용 대응표를 활용해요.');
     expect(toHaeyo('근거가 필요합니다')).toBe('근거가 필요해요');
     expect(toHaeyo('이미 보여 줄 수 있어요.')).toBe('이미 보여 줄 수 있어요.');

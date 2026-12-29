@@ -2,7 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { EMPTY_STATE } from '@gonggokok/core';
-import { showAiCopy, draftRowsOf, type DraftView } from '../src/application/draftFlow.ts';
+import { skeletonRows } from '@gonggokok/core';
+import { showAiCopy, type DraftView } from '../src/application/draftFlow.ts';
 import { stepPick, metaLine } from '../src/application/picksNav.ts';
 
 const view = (o: Partial<DraftView>): DraftView => ({
@@ -47,14 +48,14 @@ describe('막힘 2 — 카드 넘김: 점 버튼·←/→, 주 버튼은 보이�
 
 describe('감점 3 — 초안 본문은 core skeletonRows', () => {
   it('이름표 + 글 줄, 「- 」·「**」 없음', () => {
-    const rows = draftRowsOf('- **쓸 것:** 지원 동기\n- 넣을 근거: 수상 이력\n\n- 예시 문장: 저는 ...');
+    const rows = skeletonRows('- **쓸 것:** 지원 동기\n- 넣을 근거: 수상 이력\n\n- 예시 문장: 저는 ...');
     expect(rows).toEqual([
       { label: '쓸 것', text: '지원 동기' }, { label: '넣을 근거', text: '수상 이력' }, { label: '예시 문장', text: '저는 ...' },
     ]);
     for (const r of rows) { expect(r.text).not.toContain('**'); expect(r.text.startsWith('-')).toBe(false); }
   });
   it('화면이 본문을 통째 textContent로 넣지 않고 줄로 그린다', () => {
-    expect(frameSrc).toContain('draftRowsOf(');
+    expect(frameSrc).toContain('paperItem(');
     expect(frameSrc).not.toContain("$('draft-p').textContent");
   });
 });

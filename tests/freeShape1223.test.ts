@@ -14,8 +14,8 @@ describe('상세', () => {
     expect(acts.match(/id="save-btn"/g)).toHaveLength(1); expect(acts.match(/class="cta"/g)).toHaveLength(1);
     expect(fit).not.toContain('fit-acts'); expect(page).not.toContain('bottomCta='); expect(acts).toContain('aria-label={DETAIL_COPY.save}');
   });
-  it('PC는 오른쪽 340 상자가 80 아래에 붙어 따라오고 1060 가운데', () => {
-    expect(wide).toMatch(/grid-template-columns: minmax\(0, 1fr\) 340px/); expect(wide).toMatch(/column-gap: 80px/);
+  it('상세는 1060 가운데, 준비 화면은 종이와 오른쪽 320', () => {
+    expect(frame).toMatch(/grid-template-columns: minmax\(0, 1fr\) 320px; gap: 32px/);
      expect(wide).toContain('max-width: 1108px');
   });
   it('정보 줄: 값은 이름 옆 왼쪽, 줄 높이 44, 선 없음, 원문은 정보 줄에', () => {

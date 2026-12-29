@@ -14,7 +14,7 @@ describe('옛 구독 주소', () => {
 describe('U4 준비 틀 화면의 초안 자리', () => {
   const s = page('/start/frame/');
   it('초안 자리 하나·만들기 버튼 하나·가격 숫자 0', () => {
-    expect((s.match(/id="draft"/g) ?? []).length).toBe(1);
+    expect((s.match(/id="items"/g) ?? []).length).toBe(1);
     expect((s.match(/id="draft-make"/g) ?? []).length).toBe(1);
     expect(s).not.toMatch(/\d[\d,]*\s*원/);
   });

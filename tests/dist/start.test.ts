@@ -39,10 +39,9 @@ describe('§50 AC-241·242 추천·준비 틀', () => {
     expect(buildScreenCopy(true).prep.copyNote).toBe('본인 경험으로 바꿔 써야 제출할 수 있어요');
     expect(buildScreenCopy(false).prep.copyNote).toBe('원고는 대신 쓰지 않아요.');
     expect(bar).toContain(`id="nogw" role="status">${FRAME_BAR_NOTE}</p>`);
-    expect(bar).toContain(`id="draft-nogw">${buildScreenCopy(true).prep.copyNote}</p>`);
     expect(bar).not.toContain('원고는 대신 쓰지 않아요');
     expect(bar.indexOf('id="copy-md"')).toBeGreaterThan(0);
-    expect(bar.slice(0, bar.indexOf('id="draft-bar"'))).not.toContain('id="copy-ai"');
+    expect(bar.slice(0, bar.indexOf('id="kit"'))).not.toContain('id="copy-ai"');
     expect(s.indexOf('id="copy-ai"')).toBeGreaterThan(0);
     expect(s.indexOf('id="copy-ai"')).toBeLessThan(s.indexOf('class="cta-bar frame-bar"'));
   });

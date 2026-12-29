@@ -63,9 +63,6 @@ describe('5 이름은 한 줄(core 24자) + 전체 이름 보조 줄', () => {
     expect(p.name.length).toBeLessThanOrEqual(24);
     expect(p.full).toBe(long);
     expect(prepTitleParts('짧은 대회', '{name} 준비 틀이에요').full).toBeNull();
-    const s = src('src/components/StartFrame.astro');
-    expect(s).toContain('f-tf');
-    expect(s).not.toMatch(/\.f-tf \{[^}]*text-overflow/);
   });
 });
 
@@ -90,9 +87,6 @@ describe('장부 남음 — 복사 뒤 다음 행동·위계·경고색·빈 곳
     expect(copyToast('초안을 복사했어요', 'draft')).toBe('초안을 복사했어요');   // 15회차: 고정 안내와 같은 말을 되풀이하지 않는다
     expect(copyToast('틀을 복사했어요.', 'frame')).toBe('틀을 복사했어요 · 이제 문서에 붙여 칸을 채워 보세요');
     expect(src('src/components/StartFrame.astro')).toContain("copy(toMarkdown(frame), frameCopyDone, review ? 'review' : 'frame'");
-  });
-  it('경고색은 금지 줄 하나만(「공식 아님」 배지는 회색)', () => {
-    expect(src('src/components/StartFrame.astro')).toMatch(/\.src-badge\.default \{ background: var\(--card\)/);
   });
   it('첫 화면은 검색 제목부터 시작, 내 정보 빈 상태는 작게', () => {
     expect(src('src/pages/index.astro')).not.toMatch(/home-art|home-hero/);

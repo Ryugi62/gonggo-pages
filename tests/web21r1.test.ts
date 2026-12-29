@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { infoRows } from '../src/application/detailFit.ts';
-import { labelPlan, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, NEXT_PICKS_LABEL } from '../src/application/draftFlow.ts';
+import { MORE_OPEN_LABEL, MORE_CLOSE_LABEL } from '../src/application/draftFlow.ts';
 
 const src = (p: string) => readFileSync(p, 'utf8');
 const free = { draft: true, aiUse: 'UNSTATED', opened: [] as string[], slug: 'x' };
@@ -15,15 +15,6 @@ describe('1 상세 주 버튼은 맞는 대회 카드와 같은 판정(loadDraft
   });
 });
 
-describe('2 준비 A 끝 「맞는 대회로 돌아가기 ›」 한 행', () => {
-  it('글자와 행이 있다', () => {
-    expect(NEXT_PICKS_LABEL).toBe('맞는 대회로 돌아가기');
-    const f = src('src/components/StartFrame.astro');
-    expect(f).toContain('id="draft-next"');
-    expect(f).toMatch(/\.draft-srcrow \.orig, \.draft-srcrow \.draft-next/);
-  });
-});
-
 describe('3 첫 화면 아래 단서', () => {
   it('첫 화면에 비어 있는 안내 구역을 두지 않고 목록과 분류를 잇는다',()=>{
     const h=src('src/pages/index.astro');
@@ -33,33 +24,6 @@ describe('3 첫 화면 아래 단서', () => {
     expect(f.indexOf('id="list-wrap"')).toBeLessThan(f.indexOf('id="cat-h"'));
   });
 });
-
-describe('4 준비 A 라벨은 첫 항목에만, 둘째부터 예시는 인용 꼴', () => {
-  const rows = [{ label: '쓸 것', text: 'a' }, { label: '넣을 근거', text: 'b' }, { label: '예시 문장', text: 'c' }];
-  it('첫 항목은 라벨 3개 그대로', () => {
-    const seen = { labeled: false };
-    const p = labelPlan(rows, seen);
-    expect(p.map((r) => r.label)).toEqual(['쓸 것', '넣을 근거', '예시 문장']);
-    expect(p.every((r) => !r.quote)).toBe(true);
-    expect(seen.labeled).toBe(true);
-  });
-  it('둘째 항목부터 라벨 없이 같은 순서, 예시만 인용', () => {
-    const seen = { labeled: true };
-    const p = labelPlan(rows, seen);
-    expect(p.map((r) => r.label)).toEqual([null, null, null]);
-    expect(p.map((r) => r.quote)).toEqual([false, false, true]);
-    expect(p.map((r) => r.text)).toEqual(['a', 'b', 'c']);
-  });
-  it('라벨 없는 줄만 있는 항목은 첫 항목 표시를 쓰지 않는다', () => {
-    const seen = { labeled: false };
-    labelPlan([{ label: null, text: 'z' }], seen);
-    expect(seen.labeled).toBe(false);
-  });
-  it('인용 꼴 CSS(왼쪽 선 2px)가 있다', () => {
-    expect(src('src/components/StartFrame.astro')).toMatch(/\.ms-quote \{[^}]*border-left: 2px solid/);
-  });
-});
-
 
 describe('6 「더 보기」가 펼치는 것', () => {
   it('목차와 점검표 보기 / 접기', () => {

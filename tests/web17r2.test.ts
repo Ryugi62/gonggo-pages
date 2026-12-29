@@ -70,7 +70,6 @@ describe('5 D-n 한 꼴 · 인용 막대 위계 · 후기 틀 마감 지난 대�
   it('준비 화면 인용 막대 반복 없음 — 「쓸 것」만 본문, 나머지는 보조 글자', () => {
     const s = src('src/components/StartFrame.astro');
     expect(s).not.toMatch(/\.ms \{[^}]*border-left/);
-    expect(s).toContain('ms-sub');
   });
   it('후기 틀 후보는 풀 전체(18회차 r1: 「마감 지난 대회만」은 풀에 지난 공고가 0건이라 늘 비어 되돌림)', () => {
     const pool = [

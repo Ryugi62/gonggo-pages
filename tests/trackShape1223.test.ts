@@ -84,7 +84,7 @@ describe('AC-71-5 복사 알림', () => {
 });
 
 describe('AC-71-4 모양 규칙', () => {
-  it('보여 줄 대회가 없는 PC 준비 화면은 두 칸 틀을 쓰지 않는다', () => expect(src('public/wide.css')).toContain('main.wrap:has(> #frame > .state:not([hidden]))'));
+  it('보여 줄 대회가 없는 PC 준비 화면은 두 칸 틀을 쓰지 않는다', () => expect(src('src/components/StartFrame.astro')).toMatch(/const nothing = \(\) => \{ \$\('sheet'\)\.hidden = true/));
   it('꽉 찬 버튼에 붙은 한도 글은 가운데', () => {
     expect(src('public/wide.css')).not.toMatch(/\.acts \.cta-below \{[^}]*text-align: left/);
     expect(src('src/components/StartFrame.astro')).toMatch(/\.nogw \{[^}]*text-align: center/);

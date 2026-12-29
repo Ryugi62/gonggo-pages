@@ -49,7 +49,7 @@ describe('화면 구조', () => {
 describe('준비 틀 → 편집기 길(잠김에서 온 사람 막다른 길 0)', () => {
   it('준비 틀 화면에 편집기 행(to-editor) — 연 기록과 상관없이 보인다', () => {
     const f = readFileSync('src/components/StartFrame.astro', 'utf8');
-    expect((f.match(/class="draft-has to-editor"/g) ?? []).length).toBe(2);
+    expect((f.match(/class="to-editor"/g) ?? []).length).toBe(1);
     expect(f).toContain('draftHref(slug)');
     expect(f).not.toMatch(/opened\.includes\(slug\)/);
   });

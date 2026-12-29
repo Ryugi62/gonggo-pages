@@ -45,14 +45,14 @@ for (const [size, opt] of SIZES) for (const scheme of ['light', 'dark']) {
       asked = 0;
       await p.goto(`${base}/start/frame/?g=${s}`); await p.locator('#title-note').waitFor({ state: 'visible' });
       ok(`${w} 한 줄`, (await p.locator('#title-note').innerText()) === '자격과 제출 서류를 확인하는 공고예요', await p.locator('#title-note').innerText());
-      const link = p.locator('#body a.to-editor');
+      const link = p.locator('#links a.to-editor');
       await link.waitFor({ state: 'visible' });
       ok(`${w} 누르는 글자`, (await link.innerText()).trim() === '요건 검토 ›', await link.innerText());
       ok(`${w} 만들기 단추 없음`, !(await p.locator('#draft-make').isVisible()) && !/AI 초안 만들기|하루 \d/.test(await p.locator('body').innerText()));
       ok(`${w} 바 옆 한 줄`, (await p.locator('#nogw').innerText()) === '신청하기 전에 하나씩 확인해 주세요', await p.locator('#nogw').innerText());
       ok(`${w} 서버 안 부름`, asked === 0, String(asked));
       ok(`${w} 초안 없다는 말 없음`, !/아직 초안이 없어/.test(await p.locator('body').innerText()));
-      for (const sel of ['#title-note', '#body a.to-editor', '#nogw']) ok(`${w} ${sel} 한 줄`, await oneLine(p, sel));
+      for (const sel of ['#title-note', '#links a.to-editor', '#nogw']) ok(`${w} ${sel} 한 줄`, await oneLine(p, sel));
       ok(`${w} 옆 밀림 없음`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (s === REF[0] && fname === '429') {
         await p.locator('#copy-md').click(); await p.locator('#toast').waitFor({ state: 'visible' });
@@ -74,14 +74,14 @@ for (const [size, opt] of SIZES) for (const scheme of ['light', 'dark']) {
       const seed = (s) => p.evaluate((s) => localStorage.setItem(`gk_draft:${s}`, JSON.stringify({ v: 1, slug: s, idea: '심어 둔 아이디어', sections: [{ heading: '가', body: '나' }], updatedAt: new Date().toISOString() })), s);
       await seed(REF[0]); await seed('2027-2-ddf6ffe8');   // 혜안에서 이어 쓰기가 나오면 심은 꼴이 맞다는 뜻
       const raw = await p.evaluate((s) => localStorage.getItem(`gk_draft:${s}`), REF[0]);
-      await p.goto(`${base}/start/frame/?g=${REF[0]}`); const link = p.locator('#body a.to-editor'); await link.waitFor({ state: 'visible' });
+      await p.goto(`${base}/start/frame/?g=${REF[0]}`); const link = p.locator('#links a.to-editor'); await link.waitFor({ state: 'visible' });
       ok(`${size} ${scheme} 쓰던 초안이 있어도 요건 검토`, (await link.innerText()).trim() === '요건 검토 ›', `${await link.innerText()} ${raw?.slice(0, 40)}`);
       // 건드리지 않을 것: AI를 막은 공고와 초안을 만드는 공고
       await p.goto(`${base}/start/frame/?g=2027-19-aec2acfc`); await p.locator('#title-forbid').waitFor({ state: 'visible' });
-      ok(`${size} ${scheme} 에몬스 금지 줄 그대로, 누르는 글자 없음`, !(await p.locator('#body a.to-editor').isVisible()) && !(await p.locator('#title-note').isVisible()));
+      ok(`${size} ${scheme} 에몬스 금지 줄 그대로, 누르는 글자 없음`, !(await p.locator('#links a.to-editor').isVisible()) && !(await p.locator('#title-note').isVisible()));
       await p.goto(`${base}/start/frame/?g=2027-2-ddf6ffe8`); await p.waitForTimeout(800);
-      ok(`${size} ${scheme} 혜안은 만들기 길 그대로`, (await p.locator('#draft-make').isVisible()) || (await p.locator('#draft').isVisible()));
-      const hl = p.locator('#body a.to-editor'); ok(`${size} ${scheme} 혜안 누르는 글자는 이어 쓰기(심은 초안이 읽힘)`, (await hl.isVisible()) && /내 초안 이어 쓰기/.test(await hl.innerText()), await hl.innerText().catch(() => ''));
+      ok(`${size} ${scheme} 혜안은 만들기 길 그대로`, (await p.locator('#draft-make').isVisible()) || (await p.locator('#draft-cta').isVisible()));
+      const hl = p.locator('#links a.to-editor'); ok(`${size} ${scheme} 혜안 누르는 글자는 이어 쓰기(심은 초안이 읽힘)`, (await hl.isVisible()) && /내 초안 이어 쓰기/.test(await hl.innerText()), await hl.innerText().catch(() => ''));
       await p.evaluate(() => localStorage.clear());
     }
     ok(`${size} ${scheme} ${fname} 스크립트 오류 0`, errs.length === 0, errs.join(' | '));

@@ -51,7 +51,7 @@ for (const [size, opt] of [['폰', { viewport: { width: 390, height: 844 }, isMo
     const f = await p.locator('main').innerText();
     if (!essay && !kit[s]?.aiBanQuote) ok(`${w} 준비 화면에 없는 말`, /제출 서류/.test(f) && !/학업 계획 구체성|성장 사례|초안 만들기/.test(f), f.slice(0, 300));
     if (essay) ok(`${w} 준비 화면 목차가 양식 칸`, !/학업 계획 구체성|성장 사례|자격 적합성/.test(f), f.slice(0, 300)); // 12/24 검수 r1: 혜안 양식과 목차가 달랐다
-    if (essay) ok(`${w} 준비 화면에서 초안`, /AI 초안 만들기|만드는 중|다시 만들기/.test(f) || (await p.locator('#draft').isVisible()), f.slice(0, 200));
+    if (essay) ok(`${w} 준비 화면에서 초안`, /AI 초안 만들기|만드는 중|다시 만들기/.test(f) || (await p.locator('#draft-cta').isVisible()), f.slice(0, 200));
     if (OUT) await p.screenshot({ path: join(OUT, `${s}-3-${size}.png`), fullPage: true });
   }
   console.log(size, slugs.length, '쪽'); await c.close();

@@ -26,10 +26,10 @@ describe('1 제목 이름 — titleName', () => {
 describe('3 C 하단 주 버튼 1개', () => {
   it('하단 바에는 복사 주 버튼만, 「AI 점검」은 본문 글자 링크', () => {
     const s = src('src/components/StartFrame.astro');
-    const bar = s.slice(s.indexOf('id="bar"'), s.indexOf('id="draft-bar"'));
+    const bar = s.slice(s.indexOf('id="bar"'), s.indexOf('id="kit"'));
     expect(bar).not.toContain('copy-ai');
     expect(bar).toContain('id="copy-md"');
-    const body = s.slice(s.indexOf('<article id="body"'), s.indexOf('id="locked"'));
+    const body = s.slice(s.indexOf('id="body"'), s.indexOf('</article>'));
     expect(body).toContain('id="copy-ai"');
     expect(body).toContain('tm-textbtn');
   });

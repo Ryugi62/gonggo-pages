@@ -24,15 +24,15 @@ describe('1 카드·목록 제목 — core cleanName', () => {
 });
 
 describe('2 준비 화면 C·B — 한 과업', () => {
-  it('순서: 제목 → 상태 줄 → 배지 → 평가항목 → 더 보기 안(목차·점검표·AI 점검 링크)', () => {
-    const b = frame.slice(frame.indexOf('<article id="body"'), frame.indexOf('id="locked"'));
+  it('순서: 제목 → 안내 → 금지 줄 → 항목 → 더 보기 안(목차·점검표·AI 점검 링크)', () => {
+    const b = frame.slice(frame.indexOf('id="body"'), frame.indexOf('</article>'));
     const at = (s: string) => b.indexOf(s);
     expect(at('id="title"')).toBeGreaterThan(-1);
     expect(at('id="title"')).toBeLessThan(at('id="title-note"'));
     expect(at('id="title-note"')).toBeLessThan(at('id="title-forbid"'));
-    expect(at('id="title-forbid"')).toBeLessThan(at('id="src-badge"'));
-    expect(at('id="src-badge"')).toBeLessThan(at('id="crit"'));
-    expect(at('id="crit"')).toBeLessThan(at('id="more-d"'));
+    expect(at('id="title-forbid"')).toBeLessThan(at('id="say"'));
+    expect(at('id="say"')).toBeLessThan(at('id="items"'));
+    expect(at('id="items"')).toBeLessThan(at('id="more-d"'));
     for (const id of ['outline', 'checks', 'copy-ai']) expect(at(`id="${id}"`)).toBeGreaterThan(at('id="more-d"'));
   });
   it('주 버튼 1개 · 후기 틀 행·다른 공고 행은 준비 화면에 없다', () => {
@@ -46,15 +46,15 @@ describe('2 준비 화면 C·B — 한 과업', () => {
     expect(me).toContain('수상했어요 — 후기 틀 만들기');
   });
   it('B 금지 줄은 강조(제목 바로 아래)', () => {
-    expect(frame).toMatch(/\.title-forbid \{[^}]*font-weight: 700/);
+    expect(frame).toMatch(/\.forbid-line \{[^}]*font-weight: 700/);
     expect(frame).toContain("'title-forbid'");
   });
 });
 
-describe('3 준비 화면 로딩 — 스켈레톤(제목 줄 + 항목 3줄)', () => {
-  it('글자 한 줄 대신 스켈레톤 줄 4개', () => {
-    const sk = frame.slice(frame.indexOf('id="skeleton"'), frame.indexOf('<section id="draft"'));
-    expect((sk.match(/class="sk /g) ?? []).length).toBe(4);
+describe('3 준비 화면 로딩 — 회색 줄(제목과 항목 둘)', () => {
+  it('글자 한 줄 대신 종이 자리의 회색 줄', () => {
+    const sk = frame.slice(frame.indexOf('id="skeleton"'), frame.indexOf('<div id="body"'));
+    expect((sk.match(/class="sk[ "]/g) ?? []).length).toBe(8);
     expect(frame).not.toContain('초안을 만들고');
   });
 });
