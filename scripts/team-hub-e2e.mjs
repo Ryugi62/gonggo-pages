@@ -2,7 +2,7 @@
 import { chromium, webkit } from 'playwright-core';
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { call, profile, serve } from './team-hub-serve.mjs';
+import { call, profile, serve, tokenOf } from './team-hub-serve.mjs';
 
 const out = process.argv[2] ?? '/tmp/team-hub'; mkdirSync(out, { recursive: true });
 const pw = `${homedir()}/Library/Caches/ms-playwright`, last = (re) => `${pw}/${readdirSync(pw).filter((x) => re.test(x)).sort().at(-1)}`;
@@ -100,7 +100,7 @@ async function states(name, b, w) {
     for (const [u, x] of [['/team/?g=no-such', '공고를 찾지 못했어요'], ['/team/?board=1&g=no-such', '공고를 찾지 못했어요'], ['/team/?p=b000000000000', '모집이 끝났어요'], ['/team/#need', '어떤 사람을 찾나요'], ['/team/?board=1#reqs', '내 팀']]) { await p.goto('about:blank'); await p.goto(s.base + u); await waitH1(p, x).then(() => check(`${t} ${u}`, true)); }
     await call(s.base, 3, 'POST', `/board/${s.ids[2]}/close`, {}); await p.goto(`${s.base}/team/?p=${s.ids[2]}`); await p.reload(); await waitH1(p, '모집이 끝났어요'); check(`${t} 마친 글 주소`, true);
     // 신고 — 내 모집에 지원한 사람
-    const q = await open(b, w, t); await q.goto(`${s.base}/team/`); await q.evaluate((k) => localStorage.setItem('gk_team_token', k), (await import('./team-hub-serve.mjs')).tokenOf(1));
+    const q = await open(b, w, t); await q.goto(`${s.base}/team/`); await q.evaluate((k) => localStorage.setItem('gk_team_token', k), tokenOf(1));
     await call(s.base, 40, 'POST', '/profile', profile('시험신고', '기획')); await call(s.base, 40, 'POST', `/board/${s.ids[0]}/join`, {});
     await q.goto(`${s.base}/team/#reqs`); await q.reload(); await q.locator('.tv-per', { hasText: '시험신고' }).locator('[data-dots]').click(); await q.locator('[data-toreport]').click(); await q.locator('[data-doreport]').first().click(); await toast(q, '신고를 받았어요'); await q.locator('.tv-per', { hasText: '시험신고' }).waitFor({ state: 'detached' }); check(`${t} 신고하면 숨김`, true); await q.context().close();
     // 못 받음 → 다시, 받는 중
@@ -110,6 +110,43 @@ async function states(name, b, w) {
     await p.goto(`${s.base}/team/?p=${s.ids[3]}`); await p.waitForTimeout(100); check(`${t} 다른 화면은 회색 칸부터`, await p.locator('#tv').isHidden() && await p.locator('#tv-pre').isVisible()); await p.locator('.tv-facts').waitFor();
   } catch (e) { check(`${t} 끝까지`, false, String(e).split('\n').slice(0, 3).join(' ')); await p.screenshot({ path: `${out}/fail-many-${name}-${w}.png` }).catch(() => {}); }
   await p.context().close(); s.close();
+}
+/** 사람처럼 한 자리를 한 번만 누른다. 안내가 사라지며 화면이 밀리면 빗나간다(AC-125-10) */
+async function tap(p, sel, left = false) {
+  const l = p.locator(`${sel}:visible`).first(); await l.scrollIntoViewIfNeeded(); const r = await l.boundingBox(), x = r.x + (left ? 12 : r.width / 2), y = r.y + r.height / 2;
+  if (p.viewportSize().width < 761) await p.touchscreen.tap(x, y); else { await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(60); await p.mouse.up(); }
+  await p.waitForTimeout(250);
+}
+/** 안내를 고친 바로 다음 누름, 만나는 곳, 이미 모집 중인 대회, 창을 연 사이 끝난 모집 (AC-125-10~13) */
+async function taps(name, b, w) {
+  const s = await serve(4), t = `${name} ${w} 첫 누름`, D = '#tv-dialog ', url = 'https://open.kakao.com/o/zz1';
+  const p = await open(b, w, t), m = await open(b, w, t), q = await open(b, w, t);
+  try {
+    await p.goto(`${s.base}/team/#new`); await p.locator('[data-setg]').first().click(); await p.locator('select[data-n=region]').selectOption(''); await vis(p, '[data-submit]').click();
+    eq(`${t} 만나는 곳 안내`, await p.locator('[data-er=region]').innerText(), '만나는 곳을 골라 주세요'); eq(`${t} 안내 수`, await p.locator('.tv-er:visible').count(), 7);
+    await p.locator('select[data-n=region]').selectOption('온라인'); eq(`${t} 고르면 사라짐`, await p.locator('[data-er=region]').count(), 0);
+    await p.locator('[data-n=until]').fill(''); await vis(p, '[data-submit]').click(); eq(`${t} 마감일 안내`, await p.locator('[data-er=until]').count(), 1);
+    await p.locator('[data-n=until]').fill(new Date(Date.now() + 9 * 3600e3 + 864e5).toISOString().slice(0, 10)); eq(`${t} 마감일을 고르면 사라짐`, await p.locator('[data-er=until]').count(), 0);
+    await p.locator('[data-pick=role]').first().click(); await p.locator('select[data-n=field]').selectOption('기획');
+    await p.locator('[data-n=chat]').click(); await p.keyboard.type('https://open'); eq(`${t} 틀린 동안은 안내가 남음`, await p.locator('[data-er=chat]').count(), 1); await p.keyboard.type(url.slice(12)); eq(`${t} 맞으면 바로 사라짐`, await p.locator('[data-er=chat]').count(), 0);
+    await tap(p, 'label.tv-ck:has([data-n=consent])', true); check(`${t} 쓰기 동의 칸`, await p.locator('[data-n=consent]').isChecked());
+    await p.locator('[data-n=nick]').click(); await p.keyboard.type('시험사람'); await tap(p, 'label.tv-pub', true); check(`${t} 쓰기 공개 칸`, await p.locator('[data-n=publish]').isChecked());
+    await tap(p, '[data-submit]'); await waitH1(p, '모집 글을 올렸어요'); check(`${t} 쓰기 올리기`, true);
+
+    await q.goto(`${s.base}/team/?p=${s.ids[1]}`); await vis(q, '[data-join]').click(); await q.locator(`${D}[data-send]`).click(); await q.locator(`${D}[data-n=nick]`).fill('시험지원'); await q.locator(`${D}select`).selectOption('디자인'); await q.locator(`${D}[data-n=chat]`).click(); await q.keyboard.type(url);
+    await tap(q, `${D}label.tv-ck`, true); check(`${t} 지원 창 동의 칸`, await q.locator(`${D}[data-n=consent]`).isChecked());
+    await q.locator(`${D}[data-n=chat]`).fill('x'); await q.locator(`${D}[data-send]`).click(); await q.locator(`${D}[data-n=chat]`).fill(''); await q.locator(`${D}[data-n=chat]`).click(); await q.keyboard.type(url);
+    await tap(q, `${D}[data-send]`); await toast(q, '지원을 보냈어요'); check(`${t} 지원 보내기`, true);
+
+    await m.goto(`${s.base}/team/`); await m.evaluate((k) => localStorage.setItem('gk_team_token', k), tokenOf(1));
+    const slug = (await call(s.base, 1, 'GET', '/board')).posts.find((x) => x.id === s.ids[0]).slug;
+    await m.goto(`${s.base}/team/?g=${slug}`); await m.reload(); await vis(m, '.tv-go').click(); await toast(m, '이미 모집하고 있어요'); check(`${t} 이미 모집 중이면 그 자리에서 알림`, !m.url().includes('#new'), m.url());
+    await m.goto('about:blank'); await m.goto(`${s.base}/team/?g=${slug}#new`); await toast(m, '이미 모집하고 있어요'); eq(`${t} 주소로 열어도 골라 두지 않음`, await m.locator('.tv-pkd').count(), 0);
+
+    await q.goto(`${s.base}/team/?p=${s.ids[2]}`); await vis(q, '[data-join]').click(); await call(s.base, 3, 'POST', `/board/${s.ids[2]}/close`, {}); await q.locator(`${D}[data-send]`).click(); await q.locator(`${D}.tv-er`).waitFor(); await q.waitForTimeout(300);
+    await q.locator(`${D}[data-send]`).click(); await q.waitForTimeout(300); await q.locator(`${D}button[data-x]`).click(); await waitH1(q, '모집이 끝났어요'); eq(`${t} 끝난 모집은 지원하기가 없음`, await q.locator('[data-join]').count(), 0); check(`${t} 초점은 새 제목`, (await focus(q)).startsWith('H1'), await focus(q));
+  } catch (e) { check(`${t} 끝까지`, false, String(e).split('\n').slice(0, 3).join(' ')); for (const [k, x] of [['p', p], ['q', q], ['m', m]]) await x.screenshot({ path: `${out}/fail-tap-${k}-${name}-${w}.png` }).catch(() => {}); }
+  for (const x of [p, m, q]) await x.context().close(); s.close();
 }
 /** 다섯 폭과 두 테마: 옆 넘침, 겹침, 누르는 것 44 */
 async function looks(b, w, scheme) {
@@ -126,7 +163,7 @@ async function looks(b, w, scheme) {
 }
 const shared = { zero: await serve(0), few: await serve(4), many: await serve(30) };
 shared.few.g = (await call(shared.few.base, 1, 'GET', '/board')).posts.find((x) => x.id === shared.few.ids[0]).slug;
-const jobs = [...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => flow(n, b, w))), () => flow('chrome', engines.chrome, 320), ...Object.entries(engines).map(([n, b]) => () => states(n, b, n === 'chrome' ? 1280 : 390)), ...[320, 390, 900, 1280, 1600].map((w) => () => looks(engines.chrome, w, 'dark')), ...[390, 1280].map((w) => () => looks(engines.chrome, w, 'light'))];
+const jobs = [...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => flow(n, b, w))), ...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => taps(n, b, w))), () => flow('chrome', engines.chrome, 320), ...Object.entries(engines).map(([n, b]) => () => states(n, b, n === 'chrome' ? 1280 : 390)), ...[320, 390, 900, 1280, 1600].map((w) => () => looks(engines.chrome, w, 'dark')), ...[390, 1280].map((w) => () => looks(engines.chrome, w, 'light'))];
 await Promise.all([1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
 for (const s of Object.values(shared)) s.close();
 for (const b of Object.values(engines)) await b.close();

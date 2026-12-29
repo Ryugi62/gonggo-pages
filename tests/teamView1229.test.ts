@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { markRequestsSeen, seenRequests } from '../src/application/teamClient.ts';
 import { toHtml } from '../src/application/viewNode.ts';
 import { FIRST_ROWS, FIRST_TEAMS, sheetView, view, type HubState } from '../src/application/teamView.ts';
-import { NO_FILTER, cleanUrl, draftFrom, draftToKeep, newDraft, pickEvent, postProblems, readRoute, type Post } from '../src/domain/teamHub.ts';
+import { NO_FILTER, cleanUrl, isRecruiting, settled, draftFrom, draftToKeep, newDraft, pickEvent, postProblems, readRoute, type Post } from '../src/domain/teamHub.ts';
 import type { TeamEvent } from '../src/domain/teamPick.ts';
 
 const ev = (i: number): TeamEvent => ({ slug: `s${i}`, name: `시험 공모전 ${i}`, org: '주최', deadline: '2027-01-20', time: null, topic: i % 5, prize: null, pick: true });
@@ -57,6 +57,25 @@ describe('§125 쓰기', () => {
     expect(Object.keys(postProblems(newDraft(), '2026-12-29', null, false)).sort()).toEqual(['chat', 'consent', 'field', 'g', 'nick', 'publish', 'role']);
     expect(Object.keys(postProblems(newDraft(), '2026-12-29', null, true)).sort()).toEqual(['g', 'publish', 'role']);
     expect(postProblems({ ...newDraft(), g: 's1', role: '개발', until: '2027-02-01', publish: true }, '2026-12-29', '2027-01-20', true)).toEqual({ until: '공고 마감일까지만 고를 수 있어요' });
+  });
+  it('AC-125-10 안내는 그 칸이 맞는 값이 된 순간 풀리고, 틀린 동안은 그대로다', () => {
+    const ok = (k: Parameters<typeof settled>[0], x: object) => settled(k, { ...newDraft(), g: 's1', until: '2027-01-10', ...x }, '2026-12-29', '2027-01-20');
+    expect(ok('nick', { nick: '시' })).toBe(false); expect(ok('nick', { nick: '시험' })).toBe(true);
+    expect(ok('chat', { chat: 'https://open.kakao' })).toBe(false); expect(ok('chat', { chat: 'https://open.kakao.com/o/zz1' })).toBe(true);
+    expect(ok('until', { until: '2027-02-01' })).toBe(false); expect(ok('until', {})).toBe(true);
+    expect(ok('consent', { consent: true })).toBe(true); expect(ok('region', { region: '' })).toBe(false);
+  });
+  it('AC-125-11 만나는 곳을 비우면 그 칸 아래에 할 일이 나온다', () => {
+    const d = { ...newDraft(), g: 's1', role: '개발', region: '', until: '2027-01-10', publish: true }, problems = postProblems(d, '2026-12-29', '2027-01-20', true);
+    expect(problems).toEqual({ region: '만나는 곳을 골라 주세요' });
+    expect(html(st([], { route: { v: 'new', g: null, p: null }, draft: d, problems }))).toMatch(/data-n="region"[\s\S]*?<\/select><p class="tv-er" data-er="region">만나는 곳을 골라 주세요/);
+  });
+  it('AC-125-12 내가 모집 중인 대회만 가린다 (남의 글, 끝난 내 글은 아님)', () => {
+    const b = st([post(1, { mine: true }), post(2), post(3, { mine: true, remaining: 0 })]).board;
+    expect(['s1', 's2', 's3', 's4', null].map((g) => isRecruiting(b, g))).toEqual([true, false, false, false, false]);
+  });
+  it('AC-125-13 지원 창은 그 사이 목록에서 사라진 글이어도 그려진다', () => {
+    expect(toHtml(sheetView(st([], { fail: '모집이 끝났어요' }), { k: 'join', post: post(1) }))).toContain('개발 역할로 지원할게요');
   });
   it('오픈채팅 주소와 동의는 이 탭에도 남기지 않는다', () => {
     const k = draftToKeep({ ...newDraft(), nick: '나', chat: 'https://open.kakao.com/o/x', consent: true, publish: true });

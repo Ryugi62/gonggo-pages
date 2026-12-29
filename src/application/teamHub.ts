@@ -6,7 +6,7 @@ import { copyFailLine } from './toast.ts';
 import { createTeamClient, markRequestsSeen, seenRequests } from './teamClient.ts';
 import { toDom, type Node_ } from './viewNode.ts';
 import { FIRST_ROWS, FIRST_TEAMS, STEP, eventOf, previewBox, searchRows, sheetView, view, type HubState, type Req, type Sheet } from './teamView.ts';
-import { NO_FILTER, cleanUrl, draftFrom, draftToKeep, newDraft, openPosts, pickEvent, postBody, postProblems, profileBody, profileProblems, readRoute, urlOf, type Board, type Draft, type Filter } from '../domain/teamHub.ts';
+import { NO_FILTER, cleanUrl, draftFrom, draftToKeep, isRecruiting, newDraft, openPosts, pickEvent, postBody, postProblems, profileBody, profileProblems, readRoute, settled, urlOf, type Board, type Draft, type Filter } from '../domain/teamHub.ts';
 import type { TeamEvent } from '../domain/teamPick.ts';
 
 const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -43,6 +43,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
   const drawSheet = () => { if (sheet) put(dialog.firstElementChild!, sheetView(s, sheet)); };
   let toastTimer = 0;
   const toast = (m: string) => { toastBox.textContent = m; toastBox.hidden = false; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { toastBox.hidden = true; }, 3200); };
+  const tellRecruiting = () => toast('이 공고는 이미 모집하고 있어요');
   const firstError = (host: Element) => { const e = host.querySelector('.tv-er'); if (!e) return; const box = e.closest('.tv-f') ?? e.previousElementSibling; const f = box?.querySelector<HTMLElement>('input:not([disabled]),select,button'); (box ?? e).scrollIntoView({ block: 'center' }); f?.focus({ preventScroll: true }); };
 
   // --- 주소와 기록 ---
@@ -55,8 +56,11 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     if (s.route.g) write(LAST, s.route.g);
     if (s.route.v === 'new' && s.route.g && s.draft.g !== s.route.g) { const e = eventOf(s, s.route.g); if (e) s.draft = pickEvent(s.draft, e); }
     if (s.draft.g && s.status === 'ok' && !eventOf(s, s.draft.g)) s.draft = pickEvent(s.draft, null);
+    const twice = s.route.v === 'new' && isRecruiting(s.board, s.draft.g);
+    if (twice) s.draft = pickEvent(s.draft, null);
     draw();
     scrollTo(0, m.y ?? 0);
+    if (twice) tellRecruiting();
     if (focus) root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
     if (s.status !== 'ok') return;
     if (s.route.v === 'people') void loadPeople();
@@ -85,7 +89,8 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
   }
   function hideSheet() {
     sheet = null; if (dialog.open) dialog.close();
-    if (opener) seen(root, opener)?.focus({ preventScroll: true });
+    draw();   // 창을 연 사이 바뀐 자료
+    if (opener) (seen(root, opener) ?? root.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
     const f = onClosed; onClosed = null; f?.();
   }
   const closeSheet = (then?: () => void) => { if (!sheet) { then?.(); return; } onClosed = then ?? null; history.back(); };
@@ -220,7 +225,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     const why = await saveMe();
     const r = why ? null : await client.boardAction(`/${id}/join`, {});
     s.busy = false;
-    if (!r?.ok) { s.fail = why ?? (r as { message: string }).message; drawSheet(); void pull(); return; }
+    if (!r?.ok) { s.fail = why ?? (r as { message: string }).message; drawSheet(); void refresh(false); return; }
     await pull(); keep();
     closeSheet(() => { draw(); root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }); toast('지원을 보냈어요. 답은 내 팀에서 봐요'); });
   }
@@ -245,7 +250,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     const d = t.dataset;
     if (t.tagName === 'A') {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      if ('back' in d) { e.preventDefault(); goBack(); } else if ('go' in d) { e.preventDefault(); const u = t.getAttribute('href')!; if (u !== location.pathname + location.search + location.hash || s.route.v === 'done') go(u); else scrollTo(0, 0); }
+      if ('back' in d) { e.preventDefault(); goBack(); } else if ('go' in d) { e.preventDefault(); const u = t.getAttribute('href')!, to = new URL(u, location.href), r = readRoute(to.search, to.hash); if (r.v === 'new' && isRecruiting(s.board, r.g)) tellRecruiting(); else if (u !== location.pathname + location.search + location.hash || s.route.v === 'done') go(u); else scrollTo(0, 0); }
       return;
     }
     if (s.status === 'load') {   // 받는 중에 고른 주제는 기억했다가 자료가 오면 쓴다
@@ -264,10 +269,10 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     else if ('clear' in d) { s.filter = { ...NO_FILTER, topic: s.filter.topic }; draw(); closeSheet(() => snap()); }
     else if ('moret' in d) { s.teamMax += STEP; draw(); snap(); }
     else if ('morec' in d) { const n = root.querySelectorAll('.tv-ls a').length; s.max += STEP; draw(); snap(); root.querySelectorAll<HTMLElement>('.tv-ls a')[n]?.focus({ preventScroll: true }); }
-    else if (d.setg) { if (s.board!.posts.some((p) => p.mine && p.slug === d.setg && p.remaining > 0)) { toast('이 공고는 이미 모집하고 있어요'); return; } s.draft = pickEvent(s.draft, eventOf(s, d.setg)!); delete s.problems.g; delete s.problems.until; keep(); draw(); root.querySelector<HTMLElement>('[data-ung]')?.focus({ preventScroll: true }); }
+    else if (d.setg) { if (isRecruiting(s.board, d.setg)) { tellRecruiting(); return; } s.draft = pickEvent(s.draft, eventOf(s, d.setg)!); delete s.problems.g; delete s.problems.until; keep(); draw(); root.querySelector<HTMLElement>('[data-ung]')?.focus({ preventScroll: true }); }
     else if ('ung' in d) { s.draft = pickEvent(s.draft, null); keep(); draw(); root.querySelector<HTMLElement>('[data-n=q]')?.focus({ preventScroll: true }); }
     else if ('submit' in d) void submit();
-    else if (d.join) openSheet({ k: 'join', id: d.join }, t);
+    else if (d.join) { const post = s.board!.posts.find((p) => p.id === d.join); if (post) openSheet({ k: 'join', post }, t); }
     else if (d.send) void join(d.send);
     else if (d.star) {
       const all = readStars(), add = !all.has(d.star); if (add) all.add(d.star); else all.delete(d.star);
@@ -295,9 +300,11 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     if (n.startsWith('f.')) { if (e.type !== 'change') return; s.filter = { ...s.filter, [n.slice(2)]: el.value }; s.teamMax = FIRST_TEAMS; draw(); drawSheet(); return; }
     s.draft = { ...s.draft, [n]: el.type === 'checkbox' ? el.checked : el.value } as Draft; keep();
     if (n === 'q') { if (e.type === 'input') document.getElementById('tv-found')!.replaceChildren(...toDom(searchRows(s))); return; }
-    if (n === 'until') { delete s.problems.until; el.previousElementSibling!.textContent = el.value ? `${Number(el.value.slice(5, 7))}월 ${Number(el.value.slice(8))}일` : '날짜 고르기'; }
+    if (n === 'until') { el.previousElementSibling!.textContent = el.value ? `${Number(el.value.slice(5, 7))}월 ${Number(el.value.slice(8))}일` : '날짜 고르기'; }
     const prev = document.getElementById('tv-prev'); if (prev && s.route.v === 'new') prev.replaceChildren(...toDom(previewBox(s)));
-    if (e.type === 'change' && n in s.problems) { delete s.problems[n as keyof typeof s.problems]; el.closest('.tv-f')?.querySelector('.tv-er')?.remove(); const next = el.closest('.tv-ck')?.nextElementSibling; if (next?.classList.contains('tv-er')) next.remove(); }
+    // 맞는 값이 된 순간 지운다. 칸을 떠날 때 지우면 화면이 밀려 다음 누름이 빗나간다
+    const k = n as keyof typeof s.problems;
+    if (s.problems[k] && settled(k, s.draft, kstNow().today, eventOf(s, s.draft.g)?.deadline ?? null)) { delete s.problems[k]; (e.currentTarget as Element).querySelector(`[data-er=${k}]`)?.remove(); }
   }
   for (const host of [root, dialog]) { host.addEventListener('click', press as EventListener); host.addEventListener('input', type); host.addEventListener('change', type); }
   // 날짜 칸은 보이는 글(1월 10일) 위에 덮여 있다 — 어디를 눌러도 달력이 열린다

@@ -40,7 +40,7 @@ const back = (text = '뒤로') => h('a', { class: 'tv-back', href: urlOf('home')
 const bar = (...c: Node_[]) => h('div', { class: 'tv-bar' }, ...c);
 const chips = (key: string, all: readonly string[], on: readonly string[], cls = '') => h('div', { class: `tv-chips ${cls}`.trim(), role: 'group' }, all.map((x) => btn('tv-ch', { pick: key, val: x, 'aria-pressed': on.includes(x) ? 'true' : 'false' }, x)));
 const select = (key: string, all: readonly string[], first: string, v: string, label = first) => h('select', { class: 'tv-in', 'data-n': key, 'aria-label': label }, h('option', { value: '' }, first), all.map((x) => h('option', { value: x, selected: x === v }, x)));
-const err = (t: string | undefined, id?: string) => t && h('p', { class: 'tv-er', id: id ?? null }, t);
+const err = (t: string | undefined, key?: keyof Problems) => t && h('p', { class: 'tv-er', 'data-er': key ?? null }, t);
 const facts = (rows: (Node_[] | null | undefined | false | '')[]) => h('dl', { class: 'tv-facts' }, rows.map((r) => r && [h('dt', {}, r[0]), h('dd', {}, r[1], r[2] ? h('small', {}, r[2]) : null)]));
 const empty = (head: string, text: string, act: Node_) => h('div', { class: 'tv-emp' }, h('h2', {}, head), text && h('p', {}, text), act);
 
@@ -118,10 +118,10 @@ export function postView(s: HubState): Node_ {
 
 /** 프로필 넷 — 쓰기 맨 끝과 지원 창이 같이 쓴다 */
 const profileFields = (d: Draft, pr: Problems) => [
-  h('div', { class: 'tv-f' }, h('h3', {}, '닉네임'), h('input', { class: 'tv-in', 'data-n': 'nick', 'aria-label': '닉네임', maxlength: TEAM_LIMITS.nicknameMax, value: d.nick, placeholder: '예: 새벽기획자', autocomplete: 'off' }), err(pr.nick)),
-  h('div', { class: 'tv-f' }, h('h3', {}, '내가 잘하는 일'), select('field', TEAM_FIELDS, '하나 고르기', d.field, '내가 잘하는 일'), err(pr.field)),
-  h('div', { class: 'tv-f' }, h('h3', {}, '카카오톡 오픈채팅 주소'), h('input', { class: 'tv-in', type: 'url', inputmode: 'url', 'data-n': 'chat', 'aria-label': '카카오톡 오픈채팅 주소', value: d.chat, placeholder: 'https://open.kakao.com/o/…', autocomplete: 'off' }), h('p', { class: 'tv-small' }, '서로 수락한 두 사람만 볼 수 있어요.'), err(pr.chat)),
-  h('label', { class: 'tv-ck' }, h('input', { type: 'checkbox', 'data-n': 'consent', checked: d.consent }), h('span', {}, '닉네임, 분야, 오픈채팅 주소를 팀원 찾기에 쓰는 데 동의해요', h('small', {}, '지워 달라고 하면 바로 지워요.'))), err(pr.consent)];
+  h('div', { class: 'tv-f' }, h('h3', {}, '닉네임'), h('input', { class: 'tv-in', 'data-n': 'nick', 'aria-label': '닉네임', maxlength: TEAM_LIMITS.nicknameMax, value: d.nick, placeholder: '예: 새벽기획자', autocomplete: 'off' }), err(pr.nick, 'nick')),
+  h('div', { class: 'tv-f' }, h('h3', {}, '내가 잘하는 일'), select('field', TEAM_FIELDS, '하나 고르기', d.field, '내가 잘하는 일'), err(pr.field, 'field')),
+  h('div', { class: 'tv-f' }, h('h3', {}, '카카오톡 오픈채팅 주소'), h('input', { class: 'tv-in', type: 'url', inputmode: 'url', 'data-n': 'chat', 'aria-label': '카카오톡 오픈채팅 주소', value: d.chat, placeholder: 'https://open.kakao.com/o/…', autocomplete: 'off' }), h('p', { class: 'tv-small' }, '서로 수락한 두 사람만 볼 수 있어요.'), err(pr.chat, 'chat')),
+  h('label', { class: 'tv-ck' }, h('input', { type: 'checkbox', 'data-n': 'consent', checked: d.consent }), h('span', {}, '닉네임, 분야, 오픈채팅 주소를 팀원 찾기에 쓰는 데 동의해요', h('small', {}, '지워 달라고 하면 바로 지워요.'))), err(pr.consent, 'consent')];
 export const SEARCH_ROWS = 8;
 /** 쓰기의 공고 찾기 결과 — 칸을 칠 때 이 부분만 바꾼다 */
 export function searchRows(s: HubState): Node_ {
@@ -139,14 +139,14 @@ export function newView(s: HubState): Node_ {
   const f = (head: string, opt: boolean, ...c: Node_[]) => h('div', { class: 'tv-f' }, h('h3', {}, head, opt && h('small', {}, '안 골라도 돼요')), ...c);
   const send = (cls: string) => btn(cls, { submit: true, disabled: s.busy }, s.busy ? '올리는 중' : '모집 글 올리기');
   return [back(), h('div', { class: 'tv-co' }, h('div', {}, title('팀원 모집하기'),
-    f('어느 대회에 나가나요', false, e ? h('div', { class: 'tv-pkd', style: color(e) }, h('span', {}, h('b', {}, keptName(e.name)), h('small', {}, due(e.deadline, s))), btn('', { ung: true }, '바꾸기')) : [h('input', { class: 'tv-in', type: 'search', 'data-n': 'q', value: d.q, placeholder: '공고 이름이나 주최로 찾기', 'aria-label': '공고 찾기', autocomplete: 'off' }), h('div', { id: 'tv-found' }, searchRows(s))], err(pr.g)),
-    f('어떤 사람이 필요한가요', false, chips('role', b.roles, [d.role]), err(pr.role)),
+    f('어느 대회에 나가나요', false, e ? h('div', { class: 'tv-pkd', style: color(e) }, h('span', {}, h('b', {}, keptName(e.name)), h('small', {}, due(e.deadline, s))), btn('', { ung: true }, '바꾸기')) : [h('input', { class: 'tv-in', type: 'search', 'data-n': 'q', value: d.q, placeholder: '공고 이름이나 주최로 찾기', 'aria-label': '공고 찾기', autocomplete: 'off' }), h('div', { id: 'tv-found' }, searchRows(s))], err(pr.g, 'g')),
+    f('어떤 사람이 필요한가요', false, chips('role', b.roles, [d.role]), err(pr.role, 'role')),
     f('몇 명', false, h('div', { class: 'tv-stp' }, btn('', { slot: '-1', 'aria-label': '줄이기', disabled: d.slots < 2 }, '−'), h('b', { 'aria-live': 'polite' }, `${d.slots}명`), btn('', { slot: '1', 'aria-label': '늘리기', disabled: d.slots > 19 }, '+'))),
-    f('어디서 만나나요', false, select('region', b.regions, '고르기', d.region, '만나는 곳')),
-    f('언제까지 모집하나요', false, h('label', { class: `tv-in tv-date${e ? '' : ' off'}` }, h('span', {}, d.until ? dayText(d.until, s.today) : e ? '날짜 고르기' : '공고를 먼저 골라 주세요'), h('input', { type: 'date', 'data-n': 'until', 'aria-label': '모집 마감일', min: s.today, max: e?.deadline ?? null, value: d.until, disabled: !e })), e?.deadline && h('p', { class: 'tv-small' }, '이 공고의 접수 마감 ', day(e.deadline, s), '까지 정할 수 있어요.'), err(pr.until)),
+    f('어디서 만나나요', false, select('region', b.regions, '고르기', d.region, '만나는 곳'), err(pr.region, 'region')),
+    f('언제까지 모집하나요', false, h('label', { class: `tv-in tv-date${e ? '' : ' off'}` }, h('span', {}, d.until ? dayText(d.until, s.today) : e ? '날짜 고르기' : '공고를 먼저 골라 주세요'), h('input', { type: 'date', 'data-n': 'until', 'aria-label': '모집 마감일', min: s.today, max: e?.deadline ?? null, value: d.until, disabled: !e })), e?.deadline && h('p', { class: 'tv-small' }, '이 공고의 접수 마감 ', day(e.deadline, s), '까지 정할 수 있어요.'), err(pr.until, 'until')),
     b.meetings?.length ? f('만나는 시간', true, chips('meeting', b.meetings, [d.meeting])) : null, b.experiences?.length ? f('경험', true, chips('experience', b.experiences, [d.experience])) : null,
     !me && h('div', { class: 'tv-me' }, h('h2', {}, '나를 알려 주세요'), h('p', { class: 'tv-sub' }, '처음 한 번만 적어요.'), profileFields(d, pr)),
-    h('label', { class: 'tv-ck tv-pub' }, h('input', { type: 'checkbox', 'data-n': 'publish', checked: d.publish }), h('span', {}, '공고 이름, 역할, 지역, 인원, 마감일과 고른 조건을 모집 목록에 공개할게요')), err(pr.publish)),
+    h('label', { class: 'tv-ck tv-pub' }, h('input', { type: 'checkbox', 'data-n': 'publish', checked: d.publish }), h('span', {}, '공고 이름, 역할, 지역, 인원, 마감일과 고른 조건을 모집 목록에 공개할게요')), err(pr.publish, 'publish')),
   h('div', { class: 'tv-side tv-pc' }, h('div', { id: 'tv-prev' }, previewBox(s)), err(s.fail), send('tv-go'))), bar(err(s.fail), send('tv-go'))];
 }
 export function doneView(s: HubState): Node_ {
@@ -206,11 +206,11 @@ export function view(s: HubState): Node_ {
   }
 }
 
-export type Sheet = { k: 'join'; id: string } | { k: 'more' } | { k: 'close'; id: string } | { k: 'dots' | 'block' | 'report'; id: string; nick: string } | { k: 'card'; text: string };
+export type Sheet = { k: 'join'; post: Post } | { k: 'more' } | { k: 'close'; id: string } | { k: 'dots' | 'block' | 'report'; id: string; nick: string } | { k: 'card'; text: string };
 export function sheetView(s: HubState, x: Sheet): Node_ {
   const off = btn('tv-go2', { x: true }, '닫기'), head = (t: Node_) => h('h2', { id: 'tv-sh', tabindex: -1 }, t);
   if (x.k === 'join') {
-    const p = s.board!.posts.find((y) => y.id === x.id)!;
+    const p = x.post;
     return [head(`${p.role} 역할로 지원할게요`), h('p', { class: 'tv-sub' }, keptName(nameOf(s, p.slug))), s.me ? facts([['닉네임', s.me.nickname], ['내 분야', s.me.fields.join(', ')]]) : profileFields(s.draft, s.problems), h('p', { class: 'tv-small' }, AFTER), err(s.fail), btn('tv-go', { send: p.id, disabled: s.busy }, s.busy ? '보내는 중' : '지원 보내기'), off];
   }
   if (x.k === 'more') {

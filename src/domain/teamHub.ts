@@ -31,6 +31,8 @@ export interface Filter { role: string; region: string; meeting: string; experie
 export const NO_FILTER: Filter = { role: '', region: '', meeting: '', experience: '', topic: null };
 export const FILTER_FROM = 9;
 export const openPosts = (b: Board | null): Post[] => (b?.posts ?? []).filter((p) => p.remaining > 0).sort((x, y) => x.until.localeCompare(y.until));
+/** 내가 이 대회로 이미 모집 중인가 — 서버는 같은 대회의 두 번째 글을 받지 않는다 */
+export const isRecruiting = (b: Board | null, slug: string | null): boolean => !!slug && openPosts(b).some((p) => p.mine && p.slug === slug);
 export const filterTeams = (posts: readonly Post[], f: Filter): Post[] => posts.filter((p) => (!f.role || p.role === f.role) && (!f.region || p.region === f.region) && (!f.meeting || p.meeting === f.meeting) && (!f.experience || p.experience === f.experience));
 export const moreCount = (f: Filter): number => [f.region, f.meeting, f.experience].filter(Boolean).length;
 
@@ -39,7 +41,7 @@ export const newDraft = (): Draft => ({ g: null, role: '', slots: 1, region: '�
 /** 공고를 고르면 모집 마감일은 공고 마감일. 상시면 비워 두고 고르게 한다 */
 export const pickEvent = (d: Draft, e: Pick<TeamEvent, 'slug' | 'deadline'> | null): Draft => ({ ...d, g: e?.slug ?? null, until: e?.deadline ?? '', q: '' });
 
-export type Problems = Partial<Record<'g' | 'role' | 'until' | 'nick' | 'field' | 'chat' | 'consent' | 'publish', string>>;
+export type Problems = Partial<Record<'g' | 'role' | 'region' | 'until' | 'nick' | 'field' | 'chat' | 'consent' | 'publish', string>>;
 export function profileProblems(d: Draft): Problems {
   const n = [...d.nick.trim()].length, out: Problems = {};
   if (n < TEAM_LIMITS.nicknameMin) out.nick = `닉네임을 ${TEAM_LIMITS.nicknameMin}자 이상 적어 주세요`;
@@ -53,6 +55,7 @@ export function postProblems(d: Draft, today: string, deadline: string | null, r
   const out: Problems = {};
   if (!d.g) out.g = '공고를 골라 주세요';
   if (!d.role) out.role = '역할을 골라 주세요';
+  if (!d.region) out.region = '만나는 곳을 골라 주세요';
   if (d.g && !/^20\d\d-\d\d-\d\d$/.test(d.until)) out.until = '모집 마감일을 골라 주세요';
   else if (d.g && daysTo(d.until, today) < 0) out.until = '오늘이나 그 뒤로 골라 주세요';
   else if (d.g && deadline && d.until > deadline) out.until = '공고 마감일까지만 고를 수 있어요';
@@ -60,6 +63,8 @@ export function postProblems(d: Draft, today: string, deadline: string | null, r
   if (!d.publish) out.publish = '공개에 동의해야 올릴 수 있어요';
   return out;
 }
+/** 이 칸은 이제 맞는가 — 적는 중에 물어, 안내를 다음 누름 전에 지운다 */
+export const settled = (k: keyof Problems, d: Draft, today: string, deadline: string | null): boolean => !(k in postProblems(d, today, deadline, false));
 export const postBody = (d: Draft) => ({ slug: d.g, role: d.role, region: d.region, slots: d.slots, until: d.until, publish: d.publish, ...(d.meeting ? { meeting: d.meeting } : {}), ...(d.experience ? { experience: d.experience } : {}) });
 export const profileBody = (d: Draft) => ({ nickname: d.nick.trim(), fields: [d.field], bio: '', awards: [], chatUrl: d.chat.trim(), consent: d.consent });
 
