@@ -1,6 +1,6 @@
 /* 공고를 읽는 칸과 그 공고에서 바로 할 일을 나란히 둔다. */
 @media (min-width: 900px) {
-  main.wrap:has(> :is(.flt-head,.join-board,#saved)) { max-width: 1360px; padding-inline: var(--pad); }
+  main.wrap:has(> :is(.flt-head,.join-board)) { max-width: 1360px; padding-inline: var(--pad); }
   /* 상세 — 가운데 1060(양옆 24). 머리줄·본문·꼬리말·하단 버튼이 같은 양 끝 */
   main.wrap:has(> #d-title) { max-width: 1108px; padding-inline: 24px; }
   body:has(main > #d-title) .cta-bar { padding-inline: max(24px, calc((100% - 1060px) / 2)); }
@@ -12,14 +12,13 @@
   body:has(main > #frame > .state:not([hidden])) main > .cta-bar { position: static; padding: 0; border: 0; background: none; }
   main > #frame ~ .cta-bar > a.cta { width: 340px; max-width: 340px; height: 56px; margin: 40px auto 0; }
   #frame > .state .btn { width: 340px; min-height: 56px; margin: 40px auto 0; }
-  main.wrap:has(> .flt-head), main.wrap:has(> #saved) {
+  main.wrap:has(> .flt-head) {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     align-content: start;
     column-gap: 32px;
   }
-  main.wrap:has(> .flt-head) > :not(.flt), main.wrap:has(> #saved) > :is(h1,.bl) { grid-column: 1 / -1; }
-  main.wrap:has(> #saved) > #saved { grid-row: span 3; }
+  main.wrap:has(> .flt-head) > :not(.flt) { grid-column: 1 / -1; }
   #sections:not(:empty) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
 }
 @media(min-width:900px){

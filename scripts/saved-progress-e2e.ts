@@ -66,7 +66,7 @@ try {
     });
     await row(first).selectOption('saved');
     assert.equal(await row(first).inputValue(),'sent');
-    assert.match(await page.locator('.progress-tools').innerText(),/저장하지 못했어요/);
+    assert.match(await page.locator(isWeb?'#toast':'.progress-tools').innerText(),/저장하지 못했어요/);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.equal(posts,0);
     await page.goto(home);

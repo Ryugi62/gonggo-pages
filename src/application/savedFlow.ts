@@ -46,6 +46,10 @@ export function parseSaved(raw: string | null): string[] {
 
 export const toggleSaved = (list: readonly string[], slug: string): string[] => (list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug]);
 
+/** 저장 해제와 되돌리기(내 공고) — 되돌리면 원래 순서의 그 자리로. 그사이 다른 화면에서 바뀐 저장은 건드리지 않는다 */
+export const dropSaved = (list: readonly string[], slug: string): { rest: string[]; at: number } => ({ rest: list.filter((s) => s !== slug), at: list.indexOf(slug) });
+export const putBackSaved = (list: readonly string[], slug: string, at: number): string[] => (list.includes(slug) ? [...list] : [...list.slice(0, Math.max(0, at)), slug, ...list.slice(Math.max(0, at))]);
+
 /** 저장 목록 → 열린 공고(pool)에서 찾은 것만, 마감 가까운 순(상시는 맨 뒤). 마감되어 pool에서 빠진 것은 보이지 않는다 */
 export function savedRows<T extends Pick<Listing, 'slug' | 'deadline'>>(slugs: readonly string[], pool: readonly T[]): T[] {
   const by = new Map(pool.map((l) => [l.slug, l]));

@@ -1,9 +1,10 @@
 ---
-// U6 내 정보(명세 §9~10) — 첫 줄 「저장한 대회」(마감 가까운 순, 비면 공통 빈 꼴) + 행(내 상황·관심 분야) + 후기 틀 행 + 대필 안 함 한 줄.
+// 내 공고(SPEC AC-내공고, 12/30 정한 가안) — 첫 화면과 같은 한 줄 목록: 왼쪽 이름과 주최, 오른쪽 마감, 상태, 저장 해제. 아래에 내 상황, 후기, 초안 안내.
 // 주 버튼 없음(core me.cta null, U9 2차) — 맞는 대회 길은 첫 화면. 글자는 전부 core. 없는 기능을 약속하는 글자는 쓰지 않는다 — 보내지 않는 기능의 행은 그 기능이 생길 때까지 숨긴다(5회차 r1).
 import '@gonggokok/core/preview.css';
 import '../styles/shelf.css';
 import Chevron from './Chevron.astro';
+import Toast from './Toast.astro';
 import { SCREEN_COPY, EMPTY_STATE, ERROR_LINE, NO_GHOSTWRITING, GHOSTWRITING_CONTEXT } from '@gonggokok/core';   // 하단 고지는 core NO_GHOSTWRITING 바이트 그대로(세 문 같은 글자, 웹 검수3 r1)
 import { SAVED_KEY } from '../application/savedFlow.ts';
 import { EMPTY_GRAPHIC } from '../application/emptyGraphics.ts';
@@ -14,12 +15,14 @@ const ME_EMPTY_GO = '공고 찾아보기';
 import BackLine from './BackLine.astro';
 ---
 <BackLine fallback="/" />
-<h1 style="margin-top:0">내 공고</h1>
+<div id="mine">
+<h1>내 공고 <small id="saved-n"></small></h1>
 
-<section aria-labelledby="saved-h" id="saved" data-key={SAVED_KEY} style="margin-top:24px">
-  <h2 id="saved-h" style="margin:0">저장한 공고</h2>
-  <p class="sub" id="saved-order" hidden>{SAVED.order}</p>
-  <ul class="rel rows" id="saved-list" aria-live="polite"></ul>
+<section aria-labelledby="saved-h" id="saved" data-key={SAVED_KEY}>
+  <h2 id="saved-h">저장한 공고</h2>
+  <p id="saved-order" hidden>{SAVED.order}</p>
+  <div id="sk-gap" hidden></div>
+  <ul class="rel rows" id="saved-list"></ul>
   <div class="state" id="saved-empty" hidden>
     <img src={EMPTY_GRAPHIC.noSaved} alt="" width="96" height="96" />
     <p class="line">아직 저장한 공고가 없어요</p>
@@ -31,7 +34,7 @@ import BackLine from './BackLine.astro';
     <button class="btn secondary block" id="saved-retry" type="button">다시 불러오기</button>
   </div>
 </section>
-<div class="rows">
+<div class="rows me-links">
   <a class="row me-go" href="/#cal"><span class="rt"><b>마감 달력</b><span>날짜마다 끝나는 공고를 봐요</span></span><Chevron /></a>
   <a class="row me-go" href="/team/?board=1"><span class="rt"><b>팀원 찾기</b><span>모집 중인 팀을 보거나 직접 모집해요</span></span><Chevron /></a>
   <a class="row me-go" href="/soon/"><span class="rt"><b>곧 열릴 공고</b><span>2027년에 열릴 창업 지원사업이에요</span></span><Chevron /></a>
@@ -40,27 +43,84 @@ import BackLine from './BackLine.astro';
 </div>
 
 <details class="notice" aria-label="초안 쓰임"><summary>초안은 어떻게 쓰이나요?</summary><p class="notice-h" id="ghost-context">{GHOSTWRITING_CONTEXT}</p><p class="small" id="no-ghost">{NO_GHOSTWRITING}</p></details>
+</div>
+<Toast />
 <script is:inline define:vars={{ key: SAVED_KEY }}>
   // 첫 그림 전에 자리를 먼저 잡는다(스켈레톤 or 빈 꼴) — 목록이 늦게 들어와 화면이 밀리지 않게. 위 요소가 모두 그려진 뒤에 돈다
   (function(){var n=0;try{var v=JSON.parse(localStorage.getItem(key)||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
-  if(n>0){var ul=document.getElementById('saved-list');for(var i=0;i<Math.min(n,5);i++){var li=document.createElement('li');li.className='sk-row';li.setAttribute('aria-hidden','true');ul.appendChild(li)}
-  if(innerWidth<761){ul.style.marginTop='122px';ul.style.minHeight=Math.min(n,5)*172-17+'px'}}   /* 목록 위에 거르기 줄이 끼는 자리(114)와 줄마다 진행 표시와 메모가 붙는 높이까지. 자료가 오면 푼다 */
-  else{document.getElementById('saved-empty').hidden=false}})();
+  if(n>0){var ul=document.getElementById('saved-list'),g=document.getElementById('sk-gap');g.hidden=false;g.className=n>1?'sk-many':'sk-one';for(var i=0;i<Math.min(n,8);i++){var li=document.createElement('li');li.className='sk-row';li.setAttribute('aria-hidden','true');ul.appendChild(li)}}
+  else{document.getElementById('saved-empty').hidden=false;document.getElementById('saved-n').textContent='0'}})();
 </script>
 
 <style is:global>
-  @media (min-width: 761px) { .me-go { display: none; } }   /* PC는 머리줄에 있다 */
-  #saved-list { margin-top: 8px; }
+  #mine { max-width: 1072px; margin: 0 auto; }
+  #mine h1 { margin: 12px 0 16px; font-size: 30px; line-height: 1.35; letter-spacing: -.035em; }
+  #mine h1 small { margin-left: 4px; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--brand-text); }
+  #saved { margin: 0; }
+  #saved-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* 눈에는 위 제목 하나, 읽어 주는 기계에는 목록 이름 */
+  #saved-list { margin: 0 0 24px; }
   #saved-list:empty { display: none; }
-  .sk-row { height: 80px; display: flex; align-items: center; border-top: 1px solid var(--line); }
-  .sk-row:first-child { border-top: 0; }
-  .sk-row::before { content: ''; flex: 1; height: 48px; border-radius: 12px; background: var(--card); animation: sk 1.2s ease-in-out infinite; }
+  /* 거르기와 안내 — 위 줄 단추, 아래 줄 왼쪽 안내와 오른쪽 순서 */
+  #mine .progress-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; line-height: 20px; }
+  #mine .progress-tools > [role=group] { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin: 0; }
+  #mine .progress-tools > [hidden], #saved-order[hidden] { display: none; }
+  #mine .progress-tools button[data-progress-filter] { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  #mine .progress-tools button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  #mine .progress-tools > [role=status] { width: 100%; margin: 0; }
+  #mine .progress-tools > [role=status]:empty { display: none; }
+  #mine .progress-tools > [role=status]:not(:empty) { padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; color: var(--text); }
+  #saved-order { order: 1; margin: 0 0 0 auto; }
+  #mine .progress-tools > [role=status], #mine .progress-all { order: 2; }
+  #mine .progress-all { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  /* 공고 한 줄 — 날짜, 상태, 해제가 어느 줄이나 같은 자리 */
+  #mine li.progress-entry { display: grid; grid-template-columns: minmax(0, 1fr) 116px 60px; gap: 14px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+  #mine li.progress-entry[hidden] { display: none; }
+  #mine .nr { grid-template-columns: minmax(0, 1fr) 92px; gap: 4px 14px; padding: 0; border: 0; }
+  #mine .nr .rt b, #mine .nr .q { display: block; overflow: visible; line-height: 1.45; }
+  #mine .nr .rt > .o { overflow: visible; white-space: normal; font-size: 14px; line-height: 1.45; color: var(--sub); }
+  #mine .nr .rt b { font-size: 17px; }
+  #mine .nr .q { grid-column: 1; margin: 0; }
+  #mine .nr .q:empty { display: none; }
+  #mine .nr .d { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  #mine select[data-progress] { width: 116px; min-height: 44px; height: 44px; padding: 0 30px 0 12px; border: 0; border-radius: 12px; font-size: 14px; color: var(--text); background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23828c99' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px; }
+  #mine select[data-stage=ready] { color: var(--brand-text); background-color: color-mix(in srgb, var(--brand-text) 13%, var(--bg)); }
+  #mine select[data-stage=sent] { color: var(--brand-text); box-shadow: inset 0 0 0 1px var(--brand-text); }
+  #mine .drop { min-height: 44px; padding: 0; border: 0; background: none; color: var(--sub); font: inherit; font-size: 14px; font-weight: 600; text-align: right; white-space: nowrap; cursor: pointer; }
+  #mine :is(button, select, a, summary):focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
+  @media (hover: hover) { #mine .drop:hover { color: var(--text); } }
+  .toast:has(.undo) { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 6px 4px 16px; }
+  .toast[hidden]:has(.undo) { display: none; }
+  .undo { min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  @media (hover: hover) { .undo:hover { background: color-mix(in srgb, currentColor 14%, transparent); } }
+  /* 받는 동안의 자리 — 거르기 줄 높이까지 잡아 자료가 와도 밀리지 않는다 */
+  .sk-row { height: 104px; display: flex; align-items: center; border-top: 1px solid var(--line); }
+  .sk-row::before { content: ''; flex: 1; height: 64px; border-radius: 12px; background: var(--card); animation: sk 1.2s ease-in-out infinite; }
   @keyframes sk { 50% { opacity: .5; } }
-  #saved-order { margin-top: 4px; font-size: 14px; }
-  #saved-empty { padding: 8px 0 0; margin-bottom: 24px; }   /* 빈 상태 그래픽은 세 문 한 규칙 — 가운데 96 */
-  #saved-empty img { margin-bottom: 8px; }
-  .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand-text); font-size: 15px; font-weight: 600; text-decoration: none; }
-  @media (hover: hover) { .tm-textbtn:hover { opacity: .8; } }
+  #mine .sk-many { height: 100px; } #mine .sk-one { height: 48px; }
+  /* 빈 상태 */
+  #mine #saved-empty { margin: 0 0 24px; padding: 24px; border-radius: 16px; background: var(--card); }
+  #mine #saved-empty img { margin-bottom: 8px; }
+  #mine #saved-empty .tm-textbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--btn); color: var(--on-brand); font-size: 15px; font-weight: 600; text-decoration: none; }
+  #mine .me-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; margin: 0; border-top: 1px solid var(--line); }
+  #mine .me-links .row { border: 0; }
+  @media (min-width: 761px) { #mine .me-go { display: none; } }   /* PC는 머리줄에 있다 */
+  @media (max-width: 760px) {
+    #mine h1 { margin-top: 4px; font-size: 25px; } #mine h1 small { font-size: 21px; }
+    #mine .progress-tools { font-size: 13px; }
+    #mine .progress-tools > [role=group] { gap: 2px; justify-content: space-between; }
+    #mine .progress-tools button[data-progress-filter] { padding: 0 8px; font-size: 13px; }
+    #saved-order { margin: 0; }
+    #mine li.progress-entry { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 14px 0; }
+    #mine .nr { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    #mine .nr .rt { grid-row: 2; } #mine .nr .rt b { font-size: 16px; }
+    #mine .nr .q { grid-row: 3; font-size: 14px; }
+    #mine .nr .d { grid-area: 1 / 1; display: flex; gap: 8px; align-items: baseline; text-align: left; line-height: 20px; }
+    #mine .drop { min-width: 60px; }
+    .sk-row { height: 200px; } .sk-row::before { height: 164px; }
+    #mine .sk-many { height: 112px; }
+    #mine .me-links { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 359px) { #mine .sk-many { height: 132px; } #mine .sk-one { height: 68px; } }   /* 안내가 두 줄 */
   /* 10회차 r1: 합니다체 고지가 해요체 안내 밑에 섞이지 않게 — 위 구분선 + 라벨 「안내」, 글자는 그대로(바이트) */
   .notice { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }   /* 19회차 r1: 대필 고지+안내 두 덩어리 → 한 접힘 */
   .notice > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 16px; font-weight: 700; color: var(--text); list-style: none; cursor: pointer; }
@@ -73,23 +133,88 @@ import BackLine from './BackLine.astro';
 </style>
 
 <script>
-  import { recoverSaved, progressList, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
+  import { recoverSaved, progressList, parseSaved, savedRows, dropSaved, putBackSaved, SAVED_KEY } from '../application/savedFlow.ts';
   import { decodePool, kstToday, kstNow } from '../application/startFlow.ts';
   import { openRowsNow, whenText, cleanTitle } from '../application/findFlow.ts';
   import { rowLink } from '../application/rowView.ts';
   import { withShelf } from '../application/shelfRows.ts';
   import { whoOfRow } from '../application/listWho.ts';
+  import { showToast } from '../application/toast.ts';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const tracker=progressList($<HTMLUListElement>('saved-list'),{
     getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)
-  });
+  },{plainOne:true,showAll:'전체 보기',say:message=>showToast(message)});
+  tracker.bar.append($('saved-order'));   // 안내 왼쪽, 순서 오른쪽 한 줄
+  type Row=ReturnType<typeof openRowsNow>[number];
+  let shown:Row[]=[];
+  const count=(n:number)=>{$('saved-n').textContent=String(n);};
   let revision=0;
-  const empty = () => { $('saved-list').style.cssText = ''; tracker.hide(); $('saved-order').hidden = true; $('saved-list').replaceChildren(); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
+  const clear = () => { shown = []; tracker.hide(); $('saved-order').hidden = true; $('sk-gap').hidden = true; $('saved-list').replaceChildren(); };
+  const empty = () => { clear(); count(0); $('saved-err').hidden = true; $('saved-empty').hidden = false; };
 
   const errLine=$('saved-err').querySelector('p')!;
   const defaultError=errLine.textContent;
   const recover=recoverSaved;   // 찾기 화면과 같은 한 입구(부문 공고 #1186)
+  function paint(rows: Row[]) {
+    const today = kstToday();
+    shown = rows;
+    $('sk-gap').hidden = true;
+    $('saved-list').replaceChildren(...rows.map((l) => {
+      const li = document.createElement('li');
+      li.append(rowLink({ ...l, name: cleanTitle(l.name) }, { today, org: whoOfRow(l) ?? l.category, when: 'tracks' in l && l.tracks ? whenText(l, today, kstNow().hm) : null }));
+      return li;
+    }));
+    tracker.attach(rows);
+    [...$('saved-list').children].forEach((li, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'drop'; b.textContent = '저장 해제';
+      b.setAttribute('aria-label', `${cleanTitle(rows[i]!.name)} 저장 해제`);
+      b.onclick = () => drop(rows[i]!);
+      li.append(b);
+    });
+    count(rows.length);
+    $('saved-order').hidden = rows.length < 2;
+    $('saved-empty').hidden = true;
+  }
+  const link = (slug: string) => $('saved-list').querySelector<HTMLAnchorElement>(`a[href="/g/${CSS.escape(slug)}/"]`);
+  const write = (slugs: string[]) => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(slugs)); return true; } catch { showToast('바꾸지 못했어요. 기기 저장 공간을 확인해 주세요.'); return false; } };
+  /** 그 공고만 뺀다. 준비 상태는 남겨 두어 되돌리면 그대로다 */
+  function drop(row: Row) {
+    const { rest, at } = dropSaved(parseSaved(localStorage.getItem(SAVED_KEY)), row.slug);
+    if (!write(rest)) return;
+    ++revision;   // 받는 중이던 옛 목록이 지운 줄을 되살리지 않게
+    const seen = [...$('saved-list').children].filter((li) => !(li as HTMLElement).hidden);
+    const i = seen.findIndex((li) => li.contains(link(row.slug)));
+    const near = (seen[i + 1] ?? seen[i - 1])?.querySelector('a')?.getAttribute('href');
+    const rows = shown.filter((r) => r.slug !== row.slug);
+    if (rows.length) paint(rows); else empty();
+    const to = near ? $('saved-list').querySelector<HTMLElement>(`a[href="${near}"]`) : rows.length ? tracker.bar.querySelector<HTMLElement>('[aria-pressed=true]') : $('saved-empty').querySelector('a');
+    to?.focus({ preventScroll: true });
+    showToast('저장을 해제했어요', { ms: 8000 });
+    const undo = document.createElement('button');
+    undo.type = 'button'; undo.className = 'undo'; undo.textContent = '되돌리기';
+    undo.onclick = () => {
+      if (!write(putBackSaved(parseSaved(localStorage.getItem(SAVED_KEY)), row.slug, at))) return;
+      $('toast').hidden = true;
+      const slugs = parseSaved(localStorage.getItem(SAVED_KEY));
+      paint(savedRows(slugs, [...shown.filter((r) => r.slug !== row.slug), row]));
+      link(row.slug)?.focus();
+    };
+    $('toast').append(undo);
+  }
+  // 상세에 갔다 뒤로 오면 보던 자리로 — 목록은 자료를 받은 뒤에 그려져 브라우저 혼자서는 자리를 못 찾는다
+  $('saved-list').addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('a');
+    if (a) history.replaceState({ ...history.state, meY: scrollY, meAt: e.detail ? '' : a.getAttribute('href') }, '');
+  });
+  function restore() {
+    const at = history.state as { meY?: number; meAt?: string } | null;
+    if (at?.meY === undefined) return;
+    scrollTo(0, at.meY);
+    if (at.meAt) $('saved-list').querySelector<HTMLElement>(`a[href="${CSS.escape(at.meAt)}"]`)?.focus({ preventScroll: true });
+    history.replaceState({ ...at, meY: undefined, meAt: undefined }, '');
+  }
   async function load() {
     $('saved-err').hidden = true;
     errLine.textContent=defaultError;
@@ -111,17 +236,11 @@ import BackLine from './BackLine.astro';
         if (linked===null) throw Error('저장 목록 확인 실패');
         empty(); return;
       }
-      const today = kstToday();
-      $('saved-list').replaceChildren(...rows.map((l) => {
-        const li = document.createElement('li');
-li.append(rowLink({ ...l, name: cleanTitle(l.name) }, { today, org: whoOfRow(l) ?? l.category, when: 'tracks' in l && l.tracks ? whenText(l, today, kstNow().hm) : null })); return li;
-      }));
-      tracker.attach(rows); $('saved-list').style.cssText = '';
-      $('saved-empty').hidden = true; $('saved-order').hidden = false;
+      paint(rows as Row[]);
+      restore();
     } catch {
       if(stamp!==revision)return;
-      $('saved-list').style.cssText = ''; tracker.hide(); $('saved-list').replaceChildren();
-      $('saved-order').hidden = true; $('saved-empty').hidden = true; $('saved-err').hidden = false;
+      clear(); $('saved-n').textContent = ''; $('saved-empty').hidden = true; $('saved-err').hidden = false;
     }
   }
   addEventListener('pageshow',e=>{if(e.persisted)void load();});
