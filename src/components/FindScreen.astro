@@ -115,7 +115,7 @@ const num = (n: number) => n.toLocaleString('ko-KR');
 var fit=window.gkFitList=function(){try{b.style.minHeight=Math.max(0,Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY)))+'px'}catch(e){}};
 var list=false,sk=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;
 var p=new URLSearchParams(location.search),t=p.get('t'),n=(performance.getEntriesByType('navigation')[0]||{}).type,back=n==='back_forward'||n==='reload'||!!sessionStorage.getItem('gk_find_from_filter'),f=back?JSON.parse(sessionStorage.getItem('gk_find')||'null')||{}:{};
-list=!!(t||p.get('q')||p.get('c')||p.get('s')||String(f.text||'').trim()||f.shelf||f.topic||f.audience||(f.due&&f.due!=='all')||(f.chip&&f.chip!=='all')||(back&&sessionStorage.getItem('gk_find_soon')==='1')||location.hash==='#cal');
+list=!!(t||p.get('q')||p.get('c')||p.get('s')||String(f.text||'').trim()||f.shelf||f.topic||f.audience||(f.due&&f.due!=='all')||(f.chip&&f.chip!=='all')||(innerWidth<761&&f.sort&&f.sort!=='prep')||(back&&sessionStorage.getItem('gk_find_soon')==='1')||location.hash==='#cal');
 if((list&&t!==g.dataset.first)||f.y>0||(f.sort&&f.sort!=='prep')||localStorage.getItem('gk_start'))sk=true;
 var d=back&&JSON.parse(sessionStorage.getItem('gonggo-deadline-grid-v1')||'null');if(d&&d.open)list=sk=true;
 if(list){g.classList.add('sel');if(t&&t!==g.dataset.first)document.getElementById('view-t').textContent=t}
@@ -254,7 +254,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   import { boardRow, draftHref } from '../application/listingActions.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, FILTER_CATEGORIES, FILTER_DUES, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, type FindDue, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, nothingPicked, FILTER_CATEGORIES, FILTER_DUES, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, type FindDue, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
     import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
   import { whoOfRow } from '../application/listWho.ts';   // §89 셋째 줄 주최 자리 = 누가(분류 목록과 같은 함수)
@@ -294,7 +294,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   try { cond = answersToConditions(JSON.parse(localStorage.getItem('gk_start') ?? 'null') ?? {}); } catch { cond = null; }
   const st: FindQuery & { shown: number } = { text: '', chip: 'all', sort: 'prep', due: 'all', shelf: '', shown: FIND_PAGE };
   /** 아무것도 안 고른 상태인가 — PC는 첫 주제 목록, 폰은 주제마다 보이는 첫 화면 */
-  const bare = () => !st.shelf && !st.text.trim() && st.chip === 'all' && (st.due ?? 'all') === 'all' && !st.topic && !st.audience && !soonOnly && !choice.open;
+  const bare = () => nothingPicked(st, phone.matches) && !soonOnly && !choice.open;
   const eff = (): typeof st => (bare() && !phone.matches ? { ...st, shelf: FIRST } : st);
   /** 첫 주제 목록에서 조건을 고르면 그 주제를 고른 것으로 */
   const pin = () => { if (bare() && !phone.matches) st.shelf = FIRST; };
