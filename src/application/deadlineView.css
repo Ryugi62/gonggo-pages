@@ -85,6 +85,6 @@
 #due-box .cal-word{display:inline-block;vertical-align:top;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
 #due-box .band>span{max-height:34px}#due-box .band{max-height:42px}#due-box .cal-cell{box-sizing:border-box}
 
-#due-box .cal-grid{overflow-y:auto;max-height:var(--calendar-room);overscroll-behavior:contain;scrollbar-width:none;overflow-anchor:none}
+#due-box .cal-grid{overflow-y:auto;max-height:var(--calendar-room);overscroll-behavior:contain;scrollbar-width:none}
 @media(min-width:761px){#due-box .cal-panel{max-height:var(--calendar-room)}}
 @media(max-width:760px){#due-box .cal-grid.day-scroll{max-height:var(--week-room);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:0}}
