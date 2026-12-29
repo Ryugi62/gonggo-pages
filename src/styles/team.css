@@ -152,7 +152,7 @@ select.tv-in { padding-right: 40px; background: var(--card) url("data:image/svg+
 #tv .tv-mine .tv-side .tv-facts { margin: 14px 0 18px; }
 #tv .tv-mine .tv-side .tv-go2 { margin-top: 14px; background: var(--line); }
 .tv-team { padding: 18px 0; border-top: 1px solid var(--line); }
-#tv .tv-team .nm { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 700; }
+#tv .tv-team .nm { display: inline-block; max-width: 100%; padding: 10px 0; line-height: 24px; overflow-wrap: anywhere; min-height: 44px; font-size: 17px; font-weight: 700; }
 .tv-team > p { color: var(--sub); font-size: 15px; }
 .tv-team .mb { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
 .tv-team .bt { margin-top: 12px; }

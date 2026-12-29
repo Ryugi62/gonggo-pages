@@ -42,7 +42,7 @@ async function flow(name, b, w) {
     await a.locator('[data-pick=role][data-val=개발]').click(); eq(`${t} 고르면 그 안내가 사라짐`, await a.locator('.tv-er:visible').count(), 5);
     await a.locator('[data-slot="1"]').click(); eq(`${t} 인원 늘리기`, await a.locator('.tv-stp b').innerText(), '2명');
     await a.locator('[data-ung]').click(); await a.locator('[data-n=q]').fill('없는공고이름'); await a.locator('.tv-none').waitFor();
-    await a.locator('[data-n=q]').fill('공모전'); await a.locator('#tv-found [data-setg]').first().click(); await a.locator('.tv-pkd').waitFor();
+    await a.locator('[data-n=q]').fill(process.env.TEAM_QUERY || '공모전'); await a.locator('#tv-found [data-setg]').first().click(); await a.locator('.tv-pkd').waitFor();
     check(`${t} 마감일은 1월 10일 꼴`, /^\d+월 \d+일$/.test(await a.locator('.tv-date span').innerText()), await a.locator('.tv-date span').innerText());
     await a.locator('[data-n=nick]').fill('시험기획자'); await a.locator('select[data-n=field]').selectOption('기획'); await a.locator('[data-n=chat]').fill('https://open.kakao.com/o/testA1');
     if (w > 760) check(`${t} 미리 보기`, (await a.locator('#tv-prev').innerText()).includes('개발 2명')); else eq(`${t} 폰은 미리 보기 없음`, await a.locator('#tv-prev').isVisible(), false);
@@ -66,6 +66,12 @@ async function flow(name, b, w) {
     await reqs(a); await a.locator('h2', { hasText: '답을 기다리는 지원' }).waitFor(); eq(`${t} 답할 것 수`, await a.locator('.tv-n').innerText(), '1'); check(`${t} 수락 전 지원자 주소 없음`, !(await a.content()).includes('testC1')); await flat(a, `${t} 내 팀`);
     await a.screenshot({ path: `${out}/mine-${name}-${w}.png`, fullPage: true });
     await a.locator('[data-acc]').click(); await toast(a, '수락했어요'); await a.locator('h2', { hasText: '함께하는 사람' }).waitFor(); eq(`${t} 답한 뒤 수 없음`, await a.locator('.tv-n').count(), 0);
+    const nm = a.locator('.tv-team .nm').first();
+    const rendered = await nm.innerText();
+    eq(t + ' 수락 뒤 이름 공백', rendered, await nm.textContent());
+    if (process.env.TEAM_EXPECT) eq(t + ' 대회 이름', rendered, process.env.TEAM_EXPECT);
+    check(t + ' 제목 한 문단, 넘침 없음', await nm.evaluate(el => !/flex|grid/.test(getComputedStyle(el).display) && el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().height >= 44));
+    await nm.screenshot({ path: out + '/name-' + name + '-' + w + '.png' });
     const chat = a.locator('.tv-ms a[href^="https://open.kakao.com"]').first(); check(`${t} 수락 뒤 오픈채팅, 새 창과 noopener`, (await chat.getAttribute('rel') ?? '').includes('noopener'), await chat.getAttribute('href'));
     await a.locator('[data-card]').first().click(); await a.locator('.tv-pre').waitFor(); check(`${t} 정한 것 정리에 연락처 없음`, !(await a.locator('.tv-pre').innerText()).includes('open.kakao')); await a.locator('#tv-dialog [data-x]').click(); await a.locator('#tv-dialog').waitFor({ state: 'hidden' });
     await reqs(c); await c.locator('h2', { hasText: '함께하는 사람' }).waitFor(); check(`${t} 지원자도 주소가 열림`, (await c.content()).includes('testA1'));
@@ -177,7 +183,8 @@ async function looks(b, w, scheme) {
 const shared = { zero: await serve(0), few: await serve(4), many: await serve(30) };
 shared.few.g = (await call(shared.few.base, 1, 'GET', '/board')).posts.find((x) => x.id === shared.few.ids[0]).slug;
 const jobs = [...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => flow(n, b, w))), ...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => taps(n, b, w))), ...Object.entries(engines).flatMap(([n, b]) => [320, 390, 1280].map((w) => () => top(n, b, w))), () => flow('chrome', engines.chrome, 320), ...Object.entries(engines).map(([n, b]) => () => states(n, b, n === 'chrome' ? 1280 : 390)), ...[320, 390, 900, 1280, 1600].map((w) => () => looks(engines.chrome, w, 'dark')), ...[390, 1280].map((w) => () => looks(engines.chrome, w, 'light'))];
-await Promise.all([1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
+if (process.env.TEAM_QUERY) jobs.splice(4);
+await Promise.all([1, 2].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
 for (const s of Object.values(shared)) s.close();
 for (const b of Object.values(engines)) await b.close();
 writeFileSync(`${out}/결과.txt`, log.join('\n'));
