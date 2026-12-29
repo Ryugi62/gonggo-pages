@@ -4,14 +4,37 @@ name: daily
 on:
   schedule:
     - cron: '10 21 * * *'   # 06:10 KST
+    - cron: '40 23 * * *'   # 08:40 KST, 앞 예약이 빠지거나 실패한 날만 돈다(§60 AC-60-8)
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: daily
   cancel-in-progress: false
 jobs:
+  need:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.today.outputs.go }}
+    steps:
+      - id: today
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: | # 오늘 돌 차례인지
+          DONE=0
+          if [ "$EVENT" = schedule ]; then
+            SINCE=$(TZ=Asia/Seoul date +%Y-%m-%dT00:00:00%%2B09:00)
+            DONE=$(gh api "repos/$REPO/actions/workflows/daily.yml/runs?status=success&created=%3E%3D$SINCE" --jq .total_count) || DONE=0
+          fi
+          if [ "$DONE" -gt 0 ]; then GO=false; else GO=true; fi
+          echo "오늘 성공한 회차 $DONE"
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
   supply:
+    needs: need
+    if: needs.need.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

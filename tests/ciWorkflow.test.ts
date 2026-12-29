@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { siteGap } from '../scripts/site-gap.ts';
 
 // SPEC §60 AC-60-5 — 매일 공급 워크플로의 계약(화면 잠금·배포 범위·자료 커밋)과 CI용 core 사본
@@ -10,6 +13,24 @@ describe('AC-60-5 daily.yml', () => {
     expect(wf).toContain("cron: '10 21 * * *'");
     expect(wf).toContain('workflow_dispatch');
     expect(wf).toMatch(/permissions:\s*\n\s+contents: write/);
+  });
+  it('예약이 빠지거나 실패한 날은 둘째 예약이 돌고, 오늘 성공한 회차가 있으면 쉰다(AC-60-8)', () => {
+    expect([...wf.matchAll(/- cron: '([^']+)'/g)].map((m) => m[1])).toEqual(['10 21 * * *', '40 23 * * *']);
+    expect(wf).toMatch(/permissions:\s*\n\s+contents: write\s*\n\s+actions: read/);
+    expect(wf).toMatch(/supply:\n\s+needs: need\n\s+if: needs\.need\.outputs\.go == 'true'/);
+    const script = wf.split('run: | # 오늘 돌 차례인지\n')[1].split('\n  supply:')[0].replace(/^ {10}/gm, '');
+    const go = (event: string, gh: string) => {
+      const dir = mkdtempSync(join(tmpdir(), 'need-'));
+      try {
+        writeFileSync(join(dir, 'gh'), `#!/bin/sh\n${gh}\n`, { mode: 0o755 });
+        execFileSync('bash', ['-e', '-c', script], { env: { PATH: `${dir}:${process.env.PATH}`, EVENT: event, REPO: 'a/b', GITHUB_OUTPUT: join(dir, 'out') } });
+        return readFileSync(join(dir, 'out'), 'utf8').trim();
+      } finally { rmSync(dir, { recursive: true }); }
+    };
+    expect(go('schedule', 'echo 0')).toBe('go=true');
+    expect(go('schedule', 'echo 1')).toBe('go=false');
+    expect(go('schedule', 'exit 1')).toBe('go=true'); // 못 물으면 도는 쪽
+    expect(go('workflow_dispatch', 'echo 1')).toBe('go=true');
   });
   it('순서: 수집 → 내보내기 → 시험 → 빌드 → dist 시험 → 화면 잠금 → 배포 → 색인 → 자료 커밋', () => {
     const order = ['collector/collect.py', 'node scripts/fill-eligibility.ts', 'node scripts/export.ts', 'npm test', 'npm run build', 'npm run test:dist', 'ux-passed', 'rsync', 'npm run indexnow', 'git push'];
