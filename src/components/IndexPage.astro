@@ -1,4 +1,5 @@
 ---
+import '../styles/indexList.css';
 import { ROOM } from '../domain/format.ts';
 import Keep from './Keep.astro';
 import Layout from '../layouts/Layout.astro';
@@ -37,26 +38,37 @@ const jsonLd = [
     itemListElement: items.slice(0, 50).map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${l.slug}/`, name: l.name })) },
 ];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 0} wide>
-  <div class="pg"><TopicNav /><div class="fm">
+<Layout liveIndex title={title} description={description} path={path} jsonLd={jsonLd} googleNoindex={googleNoindex} toTop={items.length > 0} wide>
+  <div class="pg"><TopicNav /><div class="fm" data-index data-unpaged data-fold={chips || catChips ? 1 : undefined}>
   {/* §47 AC-211 위치 줄 = 홈 › 이 목록(글자) · AC-221 목록 화면은 하단 /check/ CTA 없음(상단 링크가 맡는다) */}
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <span aria-current="page">{crumb ?? heading}</span></nav>
   <h1><Keep text={heading} room={ROOM.title} /></h1>
   {!filterHref && <p class="sub lead">{lead}</p>}   {/* 12/15 3차 검수: 이 목록이 무엇인지 제목 바로 아래(전엔 목록 끝) */}
-  {filterHref && <div class="head-lead"><p class="sub lead" data-head-lead>{lead}</p><div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div></div>}
-  {bundles && <BundleChips cat={bundles} />}   {/* §72·§106 분야 묶음 쪽으로 가는 길 — 대상 알약은 그 밑 */}
+  {filterHref && <p class="sub lead" data-head-lead>{lead}</p>}
+  {items.length > 0 && bundles && <div class="pick-line"><b>주제</b><BundleChips cat={bundles} /></div>}
+  {(chipTags.length > 0 || abroadChip) && <div class="pick-line"><b>누가 내나</b><ul class="chips" aria-label="대상으로 좁히기">{chipTags.map((t) => <li><a class="chip gray" href={bundles === 'contest' && t.slug === 'student' ? '/c/contest/student/' : `/t/${t.slug}/`} data-chip data-slug={t.slug} data-tag={t.name} aria-pressed="false">{t.name}</a></li>)}{abroadChip && filterHref && <li><a class="chip gray" href={`${filterHref}?t=abroad`} data-chip data-slug={abroadChip.slug} data-tag={abroadChip.name} aria-pressed="false">{abroadChip.name}</a></li>}</ul></div>}
+  {catChipList.length > 1 && <div class="pick-line"><b>분류</b><ul class="chips" aria-label="분야로 좁히기">{catChipList.map((c) => <li><a class="chip gray" href={`/c/${c.slug}/`} data-chip data-slug={c.slug} data-tag={c.name} aria-pressed="false">{c.name}</a></li>)}</ul></div>}
+  {filterHref && <div class="flt-applied" data-filter-applied hidden><p class="sub"><span data-filter-summary></span></p><button type="button" class="flt-reset" data-clear>초기화</button></div>}
   <div class="list-head">
-    <p class="sub"><span data-count="list">{items.length}</span>건 · {filterHref ? '마감순' : '마감이 가까운 순서예요'}</p>
+    <p class="sub"><span data-count="list">{items.length.toLocaleString('ko-KR')}</span>건 · {path === '/rolling/' ? '가나다순' : '마감 가까운 순'}</p>
     {calHref && <span class="head-acts">{calHref && <a class="flt-btn" href={calHref}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>캘린더로 받기</a>}</span>}
   </div>
-  {(chipTags.length > 0 || abroadChip) && <ul class="chips" style="margin-top:12px" aria-label="대상으로 좁히기">{chipTags.map((t) => <li><a class="chip gray" href={`/t/${t.slug}/`} data-chip data-slug={t.slug} data-tag={t.name} aria-pressed="false">{t.name}</a></li>)}{abroadChip && filterHref && <li><a class="chip gray" href={`${filterHref}?t=abroad`} data-chip data-slug={abroadChip.slug} data-tag={abroadChip.name} aria-pressed="false">{abroadChip.name}</a></li>}</ul>}
   {tagMap && <span data-tag-map={tagMap} hidden></span>}
   <div style="margin-top:24px" data-empty-filter hidden><p class="sub">고른 조건에 맞는 공고가 없어요.</p><button type="button" class="btn secondary" data-clear style="margin-top:12px">필터 풀고 <span data-total-open>{items.length}</span>건 보기</button></div>
   <p class="sub" style="margin-top:24px" data-empty="list" hidden={items.length > 0}>지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 전체 보기</a></p>
-  {catChipList.length > 1 && <ul class="chips" style="margin-top:12px" aria-label="분야로 좁히기">{catChipList.map((c) => <li><a class="chip gray" href={`/c/${c.slug}/`} data-chip data-slug={c.slug} data-tag={c.name} aria-pressed="false">{c.name}</a></li>)}</ul>}
-  <section class="list-body"><div class="lst"><ListingList items={items} cards /></div></section>
+  <section class="list-body"><div class="lst">
+    <details data-index-soon hidden><summary><span class="bd soon">곧 마감</span><b data-soon-count></b><i aria-hidden="true"></i></summary>
+      <ul class="rel rows"></ul><button type="button" data-more="soon" hidden>더 보기<span></span></button>
+    </details>
+    <div data-index-main><ListingList items={items} cards /><button type="button" data-more="main" hidden>더 보기<span></span></button></div>
+  </div></section>
   {!filterHref && !catChips && feed && hasFeed(feed) && <CalendarSubscribe feed={feed} />}   {/* 이번 주 등 대상 칩 없는 목록은 기존대로 끝 상자 */}
   {(chipTags.length > 0 || abroadChip || catChipList.length > 1) && <script is:inline set:html={`window.addEventListener('DOMContentLoaded',function(){${CHIP_SCRIPT}});`}></script>}
   <slot />
   </div></div>
 </Layout>
+
+<script>
+  import { mountIndex } from '../application/indexScreen.ts';
+  mountIndex(document.querySelector<HTMLElement>('[data-index]')!);
+</script>

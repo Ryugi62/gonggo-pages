@@ -41,7 +41,7 @@ const lists = [{ id: 'b-rest', rows: rest.map(rowOf) }, { id: 'b-soon-list', row
   <div class="pg"><TopicNav /><div class="fm">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href={catPath}>{catName}</a> › <span aria-current="page">{b.name}</span></nav>
   <h1>{heading}</h1>
-  <p class="b-lead" data-b-some hidden={n === 0}>지금 접수 중인 {heading} <span data-b-count>{n}</span>건이에요.</p>
+  <p class="b-lead" data-b-some hidden={n === 0}>지금 접수 중인 {heading} <span data-b-count>{n}</span>건이에요.{b.slug === 'startup' ? ' 창업을 돕는 기관을 뽑거나 상을 주는 공고는 뺐어요.' : b.slug === 'small-business' ? ' 골목형 상점가 지정처럼 상인회가 내는 공고는 뺐어요.' : ''}</p>
   <p class="b-lead" data-b-none hidden={n > 0}>지금 접수 중인 {heading}이 없어요.</p>
   <BundleChips cat={b.cat} current={b.slug} />
   <div class="b-head" data-b-some hidden={n === 0}><p class="sub">마감 가까운 순</p>{cal && <a class="b-cal" href={cal}><Fragment set:html={CAL} />캘린더로 받기</a>}</div>

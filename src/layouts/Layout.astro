@@ -4,12 +4,13 @@ import { SITE_NAME, REPO_URL, IS_AWS } from '../infrastructure/config.ts';
 import { generatedAt } from '../adapters/site/data.ts';
 import { OG_COMMON } from '../domain/ogCard.ts';
 import LegalFooter from '../components/LegalFooter.astro';
-import { DAY_SCRIPT } from '../infrastructure/dayScript.ts';
+import { DAY_SCRIPT, LIVE_INDEX_DAY } from '../infrastructure/dayScript.ts';
 import { cssVariables, WEB_DARK_VARS, WEB_LIGHT_VARS, HEADER_ICON } from '@gonggokok/core';
 // §55 G4: 색·라운드·모션 변수는 core designTokens 한 곳(앱 문과 같은 값, 글자 대비 4.5:1 시험) — 여기서 손으로 쓰지 않는다
 const TOKENS = `:root{${cssVariables('light')}${WEB_LIGHT_VARS}color-scheme:light dark;}@media (prefers-color-scheme:dark){:root{${cssVariables('dark')}${WEB_DARK_VARS}}}`;
 
 interface Props {
+  liveIndex?: boolean;
   title: string;
   description: string;
   path: string;
@@ -113,7 +114,7 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   <script is:inline>
     document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-intent]');if(!a)return;var p=a.getAttribute('data-intent')||'';try{window.va&&window.va('pageview',{route:'/intent/cal',path:p})}catch(x){}});
   </script>
-  <script is:inline set:html={DAY_SCRIPT}></script>
+  <script is:inline set:html={Astro.props.liveIndex ? LIVE_INDEX_DAY : DAY_SCRIPT}></script>
   {!legal && <script is:inline src="/door.js" defer data-door></script>}
 </body>
 </html>

@@ -9,10 +9,4 @@ const { items, group = 'list', cap, cards = false } = Astro.props;
 const lead = cards ? leadsOf(items, 3) : [];
 ---
 {lead.length > 0 && <div class="cards" data-lead-cards>{lead.map((l) => <LeadCard l={l} />)}</div>}
-<RelatedRows items={items} group={group} cap={cap} leads={lead.map((l) => l.slug)} />
-<style is:global>
-  body:not(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) li[data-lead="1"] { display: none; }
-  @media (min-width: 761px) { body:not(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) li[data-lead="2"] { display: none; } }
-  @media (min-width: 1101px) { body:not(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) li[data-lead="3"] { display: none; } }
-  body:is(:has([data-chip].on), :has([data-filter-applied]:not([hidden]))) [data-lead-cards] { display: none; }
-</style>
+<RelatedRows liClass="save-row" items={items} group={group} cap={cap} leads={lead.map((l) => l.slug)} />

@@ -4,7 +4,7 @@ import { BUNDLE_CATS, bundlePath, bundlesOf, type BundleCat } from '../domain/bu
 interface Props { cat: BundleCat; current?: string }
 const { cat, current } = Astro.props;
 ---
-<nav class="b-chips" aria-label={`${BUNDLE_CATS[cat]} 분야`}><ul class="chips">{bundlesOf(cat).map((b) => <li><a class={b.slug === current ? 'chip on' : 'chip gray'} href={bundlePath(b)} aria-current={b.slug === current ? 'page' : undefined}>{b.name}</a></li>)}</ul></nav>
+<nav class="b-chips" aria-label={`${BUNDLE_CATS[cat]} 분야`}><ul class="chips">{bundlesOf(cat).filter(b => current || b.slug !== 'student').sort((a,b) => Number(a.slug === 'student') - Number(b.slug === 'student')).map((b) => <li><a class={b.slug === current ? 'chip on' : 'chip gray'} href={bundlePath(b)} aria-current={b.slug === current ? 'page' : undefined}>{b.name}</a></li>)}</ul></nav>
 
 <style is:global>
   .b-chips { margin-top: 16px; }

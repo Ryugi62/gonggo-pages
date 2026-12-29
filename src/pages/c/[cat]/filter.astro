@@ -1,5 +1,6 @@
 ---
 // SPEC §43 AC-190 — 전체 화면 필터 페이지: 대상(여러 개)·마감 기간 → 하단 고정 「N건 보기」(목록 주소에 조건), 초기화, 뒤로 가기 = 목록.
+import { deadlineTimeOf } from '../../../domain/freshness.ts';
 import Layout from '../../../layouts/Layout.astro';
 import BackLine from '../../../components/BackLine.astro';
 import { allCategories as categories, index, tags as openTags } from '../../../adapters/site/data.ts';
@@ -14,7 +15,7 @@ const opts = openTags.map((t) => ({ ...t, n: items.filter((l) => l.tags.includes
 // 해외 칩·태그 2개 — 판단은 core(abroadFilter 이음), 이 분류에 1건이라도 있을 때만
 const extraOpts = EXTRA_TAGS.map((t) => ({ ...t, n: items.filter((l) => extraTagNames(l).includes(t.name)).length })).filter((t) => t.n > 0);
 const allOpts = [...opts, ...extraOpts];
-const data = items.map((l) => [[...l.tags, ...extraTagNames(l)].map((n) => allOpts.find((t) => t.name === n)?.slug).filter(Boolean), l.deadline ?? '']);
+const data = items.map((l) => [[...l.tags, ...extraTagNames(l)].map((n) => allOpts.find((t) => t.name === n)?.slug).filter(Boolean), l.deadline ?? '', deadlineTimeOf(l.deadlineTime) ?? '', l.tracks?.map(t=>[t.deadline,deadlineTimeOf(t.time) ?? ''])]);
 const list = `/c/${c.slug}/`;
 ---
 <Layout title={`${c.name} 필터 | 공고콕`} bare description={`${c.name} 목록을 대상과 마감 기간으로 좁혀요.`} path={`${list}filter/`} noindex
@@ -54,8 +55,10 @@ const list = `/c/${c.slug}/`;
     function query(){var p=[];if(f.tags.length)p.push('t='+f.tags.join(','));if(f.due)p.push('d='+f.due);return p.length?'?'+p.join('&'):''}
     function render(){
       var t0=Date.parse(today()+'T00:00:00Z'),n=0;
-      rows.forEach(function(r){if(r[1]&&r[1]<today())return;var ok=!f.tags.length||f.tags.some(function(s){return r[0].indexOf(s)>=0});
-        if(ok&&f.due){var days=r[1]?Math.round((Date.parse(r[1]+'T00:00:00Z')-t0)/DAY):-1;ok=days>=0&&days<=f.due}if(ok)n++});
+      var day=today(),hm=new Date(Date.now()+9*3600000).toISOString().slice(11,16);
+      function closed(d,t){return d&&(d<day||(d===day&&t&&t<=hm))}
+      rows.forEach(function(r){var track=r[3]&&r[3].find(function(x){return !closed(x[0],x[1])});var deadline=track?track[0]:r[1];if(!track&&closed(deadline,r[2]))return;var ok=!f.tags.length||f.tags.some(function(s){return r[0].indexOf(s)>=0});
+        if(ok&&f.due){var days=deadline?Math.round((Date.parse(deadline+'T00:00:00Z')-t0)/DAY):-1;ok=days>=0&&days<=f.due}if(ok)n++});
       tagBtns.forEach(function(b){var on=f.tags.indexOf(b.getAttribute('data-opt-tag'))>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
       dueBtns.forEach(function(b){var v=b.getAttribute('data-opt-due');var on=(v===''&&!f.due)||Number(v)===f.due;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
       cta.textContent=n?n.toLocaleString('ko-KR')+'건 보기':'맞는 공고가 없어요';cta.setAttribute('href',base+query());cta.toggleAttribute('aria-disabled',!n);
@@ -74,6 +77,8 @@ const list = `/c/${c.slug}/`;
     function fromList(){var from=null;try{var r=new URL(document.referrer);if(r.origin===location.origin)from=r.pathname.replace(/index\.html$/,'')}catch(x){}return from===base&&history.length>1}
     document.querySelectorAll('[data-back]').forEach(function(a){a.addEventListener('click',function(e){if(fromList()){e.preventDefault();history.back()}})});
     window.addEventListener('pageshow',render);
+    function schedule(){setTimeout(function(){if(!document.hidden)render();schedule()},60000-Date.now()%60000+20)}
+    schedule();document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
     render();
   });
   </script>

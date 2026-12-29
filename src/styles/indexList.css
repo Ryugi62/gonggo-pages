@@ -1,0 +1,26 @@
+[data-index] .pick-line {display:flex;align-items:center;gap:12px;margin-top:16px;min-width:0}
+[data-index] .pick-line+.pick-line {margin-top:8px}
+.pick-line>b {flex:0 0 60px;font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
+.pick-line .b-chips {margin:0;min-width:0;flex:1}
+.pick-line ul.chips {flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:2px;scroll-padding-inline:24px}
+.pick-line ul::-webkit-scrollbar {display:none}
+.pick-line li {flex:none}
+.pick-line .chip {min-height:40px;padding-inline:13px;white-space:nowrap}
+.pick-line .more-r {mask-image:linear-gradient(to right,black calc(100% - 28px),transparent)}
+[data-index] .list-head {min-height:44px;margin-top:12px}
+[data-index] .head-lead {height:auto;min-height:0}
+[data-index] .lst {margin-top:8px}
+[data-index] .save-row {position:relative}
+[data-index] details[data-index-soon] {margin:4px 0 12px;padding:0;border:0}
+[data-index-soon]>summary {list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding-inline:16px;border-radius:12px;background:var(--card);font-size:15px;cursor:pointer}
+[data-index-soon]>summary::-webkit-details-marker {display:none}
+[data-index-soon]>summary b {flex:1;font-weight:600;color:var(--text)}
+[data-index-soon]>summary i {width:8px;height:8px;margin-inline:4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:translateY(-2px) rotate(135deg)}
+[data-index-soon][open]>summary i {transform:translateY(2px) rotate(-45deg)}
+[data-more] {display:block;width:100%;min-height:52px;margin-top:20px;border:0;border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+[data-more] span {margin-left:8px;font-weight:500;color:var(--sub)}
+[data-index] :is(summary,button):focus-visible {outline:2px solid var(--brand-text);outline-offset:2px}
+[data-index] :is([hidden],[data-late],[data-card-row],[data-off]),[data-index] .cards:not(:has(.cd:not([hidden]))) {display:none!important}
+@media (scripting:enabled) { [data-unpaged] li[data-group=list]:nth-child(n+31) {display:none!important} }
+@media (scripting:none) { [data-index] [data-lead-cards] {display:none!important} }
+@media (max-width:760px) { [data-index] .pick-line {width:calc(100% + var(--pad))} .pick-line ul.chips {padding-right:var(--pad)} }

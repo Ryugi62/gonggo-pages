@@ -43,3 +43,14 @@ document.querySelectorAll('[data-count]').forEach(function(el){var g=el.getAttri
 document.querySelectorAll('[data-empty]').forEach(function(el){var g=el.getAttribute('data-empty');if(seen[g])el.hidden=(shown[g]||0)>0});
 document.querySelectorAll('[data-hist]').forEach(function(el){try{var h=JSON.parse(el.getAttribute('data-hist'));var n=+el.getAttribute('data-total');for(var d in h){var pp=d.split(' ');if(diff(pp[0],pp[1])<0)n-=h[d]}el.textContent=String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')}catch(e){}});
 })();`;
+
+// 분류·대상·주별·상시 목록에서만 열어 둔 사이의 마감을 반영한다.
+export const LIVE_INDEX_DAY = `(function(){
+function tick(){
+  ${DAY_SCRIPT}
+  window.dispatchEvent(new Event('index-day'));
+}
+function schedule(){setTimeout(function(){if(!document.hidden)tick();schedule()},60000-Date.now()%60000+20)}
+tick();schedule();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+})();`;
