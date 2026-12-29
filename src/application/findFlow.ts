@@ -67,3 +67,7 @@ export function isTeamContest(l: Pick<Listing, 'category' | 'clauses'>): boolean
   if (l.category !== '공모전' && l.category !== '해커톤') return false;
   return l.clauses.some((c) => c.kind === 'TEAM' && TEAM_JOIN.test(c.quote) && !HEADCOUNT.test(c.quote));
 }
+
+/** 찾기에서 아무것도 안 고른 상태인가. 폰은 차례만 바꿔도 고른 것(주제별 첫 화면에는 차례가 없다), PC는 첫 주제 목록이 그 차례를 따른다 */
+export const nothingPicked = (q: Query, phone: boolean): boolean =>
+  !q.shelf && !q.text.trim() && q.chip === 'all' && (q.due ?? 'all') === 'all' && !q.topic && !q.audience && (!phone || q.sort === 'prep');
