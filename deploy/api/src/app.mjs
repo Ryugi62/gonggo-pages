@@ -87,11 +87,17 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
     if (!to || blocked(p.id, toId) || hidden(toId)) throw E(404, 'not_found', '찾을 수 없는 사람이에요');
     const rc = db.recruits[p.id];
     if (!rc) throw E(409, 'no_recruit', '필요한 분야를 먼저 골라 주세요');
+    const post=Object.values(posts).find(x=>x.owner===p.id && x.slug===rc.listingSlug && remaining(x));
+    const role=rc.needFields[0];
+    if(post && rc.needFields.length===1 && rolesOf(post).some(n=>n.role===role)){
+      if(!vacant(post,role)) throw full();
+      return sendRequest(p,toId,rc,message,post.id);
+    }
     return sendRequest(p,toId,rc,message);
   });
 
   function sendRequest(p,toId,rc,message,postId=null) {
-    if (reqBetween(p.id, toId).some(q => q.postId && q.postId === postId || (requestState(q)!=='expired' && (!postId || !q.postId || q.state === 'pending')))) throw E(409, 'duplicate', '이미 요청했거나 받은 요청이 있어요. 요청함을 확인해 주세요');
+    if (reqBetween(p.id, toId).some(q => requestState(q)!=='expired' && (q.postId && q.postId === postId || (!postId || !q.postId || q.state === 'pending')))) throw E(409, 'duplicate', '이미 요청했거나 받은 요청이 있어요. 요청함을 확인해 주세요');
     const dayKey = `${p.th}:${kstDay(now())}`;
     if ((db.daily[dayKey] ?? 0) >= LIMITS.perDay) throw E(429, 'daily_limit', `하루에 ${LIMITS.perDay}번까지 요청할 수 있어요. 내일 다시 해 주세요`);
     // 지난 날 카운터 정리
@@ -109,16 +115,28 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
   const experiences = ['처음도 환영','경험자 선호','경험 필수'];
   const regions = ['온라인','서울','경기','인천','강원','대전','세종','충북','충남','광주','전북','전남','대구','경북','부산','울산','경남','제주'];
   const posts = db.posts ??= {};
+  const rolesOf = p => p.needs ?? [{role:p.role,slots:p.slots}];
+  const full = () => E(409,'role_full','이 역할은 방금 다 찼어요. 다른 역할을 골라 주세요');
+  function vacancies(post) {
+    const open=remaining(post)>0;
+    const filled=new Map();
+    for(const r of Object.values(db.requests)) if(r.postId===post.id && r.state==='accepted'){
+      const role=r.needFields[0];
+      filled.set(role,(filled.get(role)??0)+1);
+    }
+    return rolesOf(post).map(({role,slots})=>({role,slots,remaining:open?Math.max(0,slots-(filled.get(role)??0)):0}));
+  }
+  const vacant=(post,role)=>vacancies(post).some(n=>n.role===role && n.remaining>0);
   function remaining(post, accepted) {
     const l=catalog.get(post.slug);
     if(!l || post.closed || post.until < kstDay(now())) return 0;
     if(l.deadline && (l.deadline<kstDay(now()) || (l.deadlineTime && l.deadlineTime!=='00:00' && now()>=Date.parse(l.deadline+'T'+l.deadlineTime+':00+09:00')))) return 0;
     const filled=accepted ? accepted.get(post.id)??0 : Object.values(db.requests).filter(r => r.postId===post.id && r.state==='accepted').length;
-    return Math.max(0,post.slots-filled);
+    return Math.max(0,rolesOf(post).reduce((sum,n)=>sum+n.slots,0)-filled);
   }
   // 정원이 차거나 마감되면 답이 없는 지원을 대기·거절로 잘못 표시하지 않는다.
   function requestState(r) {
-    if (r?.state==='pending' && r.postId && (!posts[r.postId] || !remaining(posts[r.postId]))) return 'expired';
+    if (r?.state==='pending' && r.postId && (!posts[r.postId] || !vacant(posts[r.postId],r.needFields[0]))) return 'expired';
     return r?.state ?? null;
   }
   function finishPost(post) {
@@ -146,26 +164,34 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
     const viewer=me(th);
     if(!catalog.size) throw E(503,'catalog','공고 목록을 갱신하고 있어요');
     const rows=Object.values(posts).filter(p => visiblePost(p,viewer)).map(p=>{
-      const {id,slug,role,region,slots,until}=p;
-      const req=viewer && Object.values(db.requests).find(r=>r.postId===id && r.fromId===viewer.id);
-      return {id,slug,role,region,slots,until,
+      const {id,slug,region,until}=p;
+      const needs=vacancies(p);
+      const {role,slots,remaining:left}=needs.find(n=>n.remaining>0)??needs[0];
+      const req=viewer && viewer.id!==p.owner && Object.values(db.requests).findLast(r=>r.postId===id && (r.fromId===viewer.id || r.toId===viewer.id));
+      return {id,slug,role,region,slots,until,needs,filled:Object.values(db.requests).filter(r=>r.postId===id && r.state==='accepted').length,applied:req?req.needFields[0]:null,
         ...(meetings.includes(p.meeting)?{meeting:p.meeting}:{}),
         ...(experiences.includes(p.experience)?{experience:p.experience}:{}),
-        mine:viewer?.id===p.owner,remaining:remaining(p),state:requestState(req)};
+        mine:viewer?.id===p.owner,remaining:left,state:requestState(req)};
     });
     return [200,{posts:rows.sort((a,b)=>a.until.localeCompare(b.until)),registered:!!viewer,regions,roles:FIELDS,meetings,experiences}];
   });
   route('POST','/board',({th,body})=>{
     const owner=must(th).id;
-    const {slug,role,region,slots,until,publish,meeting,experience}=body??{};
+    const {slug,region,until,publish,meeting,experience}=body??{};
+    const raw=body?.needs===undefined?[body]:body.needs;
+    if(!Array.isArray(raw) || !raw.length || raw.length>FIELDS.length ||
+       raw.some(n=>!FIELDS.includes(n?.role) || !Number.isInteger(n.slots) || n.slots<1) ||
+       new Set(raw.map(n=>n.role)).size!==raw.length || raw.reduce((s,n)=>s+n.slots,0)>20)
+      throw E(400,'bad_post','역할과 모집 인원을 확인해 주세요');
+    const needs=raw.map(({role,slots})=>({role,slots}));
     const l=catalog.get(slug);
     const day=typeof until==='string' && /^20\d\d-\d\d-\d\d$/.test(until) ? Date.parse(until+'T00:00:00Z') : NaN;
-    if(!l || publish!==true || !FIELDS.includes(role) || !regions.includes(region) || !Number.isInteger(slots) || slots<1 || slots>20
+    if(!l || publish!==true || !regions.includes(region)
       || !Number.isFinite(day) || new Date(day).toISOString().slice(0,10)!==until || until<kstDay(now()) || (l.deadline && until>l.deadline))
       throw E(400,'bad_post','공고, 역할, 모집 인원과 마감일, 공개 동의를 확인해 주세요');
     if((meeting!==undefined && !meetings.includes(meeting)) || (experience!==undefined && !experiences.includes(experience)))
       throw E(400,'bad_post','모임 시간과 경험 조건을 다시 선택해 주세요');
-    const post={id:newId('b'),owner,slug,role,region,slots,until,createdAt:now(),
+    const post={id:newId('b'),owner,slug,needs,region,until,createdAt:now(),
       ...(meeting?{meeting}:{}),...(experience?{experience}:{})};
     if(hidden(owner) || !remaining(post)) throw E(409,'closed','모집할 수 없는 공고예요');
     if(Object.values(posts).some(p=>p.owner===owner && p.slug===slug && remaining(p)>0)) throw E(409,'duplicate','이 공고는 이미 모집 중이에요');
@@ -177,14 +203,17 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
     if(!post || post.owner!==owner) throw E(404,'missing','내가 올린 모집을 찾지 못했어요');
     finishPost(post);store.save();return [200,{closed:true}];
   });
-  route('POST','/board/(b[0-9a-f]{12})/join',({th,params})=>{
+  route('POST','/board/(b[0-9a-f]{12})/join',({th,params,body})=>{
     const p=must(th);
     const post=posts[params[0]];
     if(!post || !db.profiles[post.owner] || blocked(p.id,post.owner) || hidden(post.owner) || hidden(p.id)) throw E(404,'missing','모집을 찾지 못했어요');
     if(p.id===post.owner) throw E(400,'self','내가 올린 모집이에요');
     if(!remaining(post)) throw E(409,'closed','마감된 모집이에요');
-    const rc={listingSlug:post.slug,listingName:catalog.get(post.slug).name,title:post.role+' 지원',needFields:[post.role]};
-    return sendRequest(p,post.owner,rc,post.role+' 역할로 함께하고 싶어요',post.id);
+    const role=body?.role===undefined?vacancies(post).find(n=>n.remaining>0)?.role:body.role;
+    if(!rolesOf(post).some(n=>n.role===role)) throw E(400,'bad_role','지원할 역할을 골라 주세요');
+    if(!vacant(post,role)) throw full();
+    const rc={listingSlug:post.slug,listingName:catalog.get(post.slug).name,title:role+' 지원',needFields:[role]};
+    return sendRequest(p,post.owner,rc,role+' 역할로 함께하고 싶어요',post.id);
   });
 
   // Home needs counts and opaque IDs for local read receipts only.
@@ -212,7 +241,7 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((r) => {
         const o = db.profiles[box === 'in' ? r.fromId : r.toId];
-        const row = { id: r.id, state: requestState(r), message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', listingSlug: r.listingSlug ?? null, listingName: r.listingName ?? null, createdAt: r.createdAt, peer: pub(o, p) };
+        const row = { id: r.id, postId:r.postId, invitation:!!r.postId && posts[r.postId]?.owner===r.fromId, state: requestState(r), message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', listingSlug: r.listingSlug ?? null, listingName: r.listingName ?? null, createdAt: r.createdAt, peer: pub(o, p) };
         if (r.state === 'accepted') row.peer.chatUrl = o.chatUrl;
         return row;
       });
@@ -223,12 +252,21 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
     const p = must(th);
     const r = db.requests[params[0]];
     if (!r || r.toId !== p.id) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
+    if(state==='accepted' && r.postId && requestState(r)==='expired' && posts[r.postId] && remaining(posts[r.postId])) throw full();
     if (requestState(r) !== 'pending') throw E(409, 'decided', '이미 답한 요청이에요');
     const from = db.profiles[r.fromId];
     if (!from || blocked(p.id, from.id)) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
     if (state==='accepted' && r.postId && (!posts[r.postId] || !remaining(posts[r.postId]) || hidden(from.id) || hidden(p.id))) throw E(409,'closed','마감됐거나 정원이 찼어요');
     r.state = state; r.decidedAt = now();
-    if (r.postId && state==='accepted' && !remaining(posts[r.postId])) finishPost(posts[r.postId]);
+    if (r.postId && state==='accepted') {
+      const post=posts[r.postId];
+      if(!remaining(post)) finishPost(post);
+      else if(!vacant(post,r.needFields[0])) for(const q of Object.values(db.requests)){
+        if(q.postId===r.postId && q.state==='pending' && q.needFields[0]===r.needFields[0]){
+          q.state='expired'; q.decidedAt=now();
+        }
+      }
+    }
     store.save();
     return [200, state === 'accepted' ? { state, peer: { ...pub(from, p), chatUrl: from.chatUrl } } : { state }];
   };

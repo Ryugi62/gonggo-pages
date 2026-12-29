@@ -948,9 +948,11 @@
     "6-5d464215",
     "6-955e1536",
     "6-b3defea8",
-    "6-e48f1041"
+    "6-e48f1041",
+    "2027-6-8434f562"
    ],
-   "why": "제6회 전국 장애-비장애 대학(원)생 창업경진대회"
+   "why": "제6회 전국 장애-비장애 대학(원)생 창업경진대회",
+   "keep": "6-b3defea8"
   },
   {
    "slugs": [
@@ -2317,6 +2319,79 @@
    ],
    "keep": "g-8dbfc096",
    "why": "심리상담 바우처(구 전국민 마음투자): 복지로와 온통청년, 보건복지부 8회 120일"
+  },
+  {
+   "slugs": [
+    "2026-2027-sdgs-49e172e5",
+    "2026-2027-sdgs-c89802be"
+   ],
+   "why": "2026-2027년 강원국제개발협력센터 SDGs 사진 공모전「물의 증언」",
+   "keep": "2026-2027-sdgs-49e172e5"
+  },
+  {
+   "slugs": [
+    "2027-5d42b7a4",
+    "2026-e6a6d621"
+   ],
+   "why": "[중원대학교 지역발전연구소] 2027 괴산축제 상징물 디자인 공모전",
+   "keep": "2027-5d42b7a4"
+  },
+  {
+   "slugs": [
+    "2026-r-d-2-d4f47db8",
+    "2026-r-d-2-58b4a1ee"
+   ],
+   "why": "2026년 강원연구개발특구육성(R&D)사업」강원 특구 배치 프로그램 2기",
+   "keep": "2026-r-d-2-d4f47db8"
+  },
+  {
+   "slugs": [
+    "2027-14-993e6845",
+    "2027-14-0fdffe7c"
+   ],
+   "why": "2027 제14회 한복쇼모델 선발대회",
+   "keep": "2027-14-993e6845"
+  },
+  {
+   "slugs": [
+    "21-prisma-art-prize-e3a1442a",
+    "prisma-art-prize-21st-edition-year-6-fdb4f379"
+   ],
+   "why": "제21회 Prisma Art Prize 국제 미술 공모",
+   "keep": "21-prisma-art-prize-e3a1442a"
+  },
+  {
+   "slugs": [
+    "400-3524f4f8",
+    "400-edfd11fe"
+   ],
+   "why": "[주한 네덜란드 대사관] 네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전",
+   "keep": "400-3524f4f8"
+  },
+  {
+   "slugs": [
+    "2026-imagining-new-architecture-ai-8e0af28e",
+    "ai-ced4f64f"
+   ],
+   "why": "2026 한국여성건축가협회 학생공모전 (IMAGINING NEW ARCHITECTURE + AI)",
+   "keep": "2026-imagining-new-architecture-ai-8e0af28e"
+  },
+  {
+   "slugs": [
+    "2027-bb-lab-bbglz-1-d30cf8a8",
+    "bb-lab-2027-z-bbglz-1-27b20e76"
+   ],
+   "why": "2027 BB LAB 글로벌 서포터즈 BBGLZ(비글즈) 1기",
+   "keep": "2027-bb-lab-bbglz-1-d30cf8a8"
+  },
+  {
+   "slugs": [
+    "book-97cb26d0",
+    "x-book-439689e0",
+    "x-book-5befadfc"
+   ],
+   "why": "[세종사이버대학교 문예창작학과] 북적북적(BOOK+積) 스토리 공모전",
+   "keep": "book-97cb26d0"
   }
  ],
  "apart": [
