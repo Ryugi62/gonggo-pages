@@ -36,19 +36,11 @@ const num = (n: number) => n.toLocaleString('ko-KR');
 <div class="watch-list" data-watch-list role="group" aria-label="저장한 검색" hidden></div>
 <p class="watch-note" data-watch-note role="status" hidden></p>
 <section class="due-box" id="due-box" aria-label="마감 달력" hidden>
-    <div class="due-tools">
-      <button type="button" data-month="-1" aria-label="이전 달">‹</button>
-      <strong data-month-name aria-live="polite"></strong>
-      <button type="button" data-month="1" aria-label="다음 달">›</button>
-      <button type="button" data-close-grid>닫기</button>
-    </div>
-    <div class="due-grid" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-    <div class="due-grid" data-days></div>
-    <div class="due-tools">
-      <button type="button" data-whole>이달 전체</button>
-      <button type="button" data-saved-only>저장한 공고만</button>
-    </div>
-    <p data-month-note role="status"></p>
+  <div class="cal-title"><h1>마감 달력<small class="cal-total"></small></h1>
+    <div class="cal-controls"><button class="ch" data-saved-only>저장한 공고만</button><button class="ch" data-calendar-topic aria-expanded="false">주제</button><div class="cal-menu" hidden></div><button class="ch" data-cal-who aria-haspopup="dialog" aria-expanded="false">누가 내나</button></div>
+    <button class="x" data-close-grid aria-label="마감 달력 닫기">×</button></div>
+  <div class="cal-body"><div class="cal-grid"></div><div role="complementary" class="cal-panel" hidden aria-live="polite"></div></div>
+  <div class="cal-wait" aria-label="불러오는 중"></div><div class="cal-error" role="alert" hidden>공고를 불러오지 못했어요<p>인터넷 연결을 확인해 주세요.</p><button class="ch" data-retry>다시 불러오기</button></div>
   </section>
 
 <section id="topic-view" aria-labelledby="view-h">
@@ -112,7 +104,7 @@ const num = (n: number) => n.toLocaleString('ko-KR');
 
 {/* 첫 그림 전에 한 번: 폰에서 목록으로 열릴지(주소의 주제·찾는 말·필터에서 옴·돌아옴)와, 서버 줄이 곧 바뀔 때 씌울 회색 틀(.sk)을 정한다. 칸 최소 높이는 첫 화면 끝까지 — 아래 분류 구역이 튀어 오르지 않게 */}
 <script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta'),g=document.getElementById('find-pg');if(!b||!g)return;
-var fit=window.gkFitList=function(){try{b.style.minHeight=Math.max(0,Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY)))+'px'}catch(e){}};
+if(location.hash==="#cal")g.classList.add("calendar");var fit=window.gkFitList=function(){try{b.style.minHeight=Math.max(0,Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY)))+'px'}catch(e){}};
 var list=false,sk=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;
 var p=new URLSearchParams(location.search),t=p.get('t'),n=(performance.getEntriesByType('navigation')[0]||{}).type,back=n==='back_forward'||n==='reload'||!!sessionStorage.getItem('gk_find_from_filter'),f=back?JSON.parse(sessionStorage.getItem('gk_find')||'null')||{}:{};
 list=!!(t||p.get('q')||p.get('c')||p.get('s')||String(f.text||'').trim()||f.shelf||f.topic||f.audience||(f.due&&f.due!=='all')||(f.chip&&f.chip!=='all')||(innerWidth<761&&f.sort&&f.sort!=='prep')||(back&&sessionStorage.getItem('gk_find_soon')==='1')||location.hash==='#cal');
@@ -172,19 +164,11 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   .ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 700; text-decoration: none; }
   .ask small { font-size: 14px; font-weight: 400; color: var(--sub); }
   .ask span small { display: block; }
-  .due-box { margin: 12px auto; max-width: 560px; padding: 0; }
-  .due-box[hidden] { display: none; }
-  .due-tools { display: flex; align-items: center; gap: 4px; }
-  .due-tools strong { flex: 1; text-align: center; font-size: 16px; }
-  .due-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; font-size: 14px; }
-  .due-grid span { padding: 6px 0; color: var(--muted); }
-  .due-box button { border: 0; padding: 0 4px; color: inherit; background: transparent; font: inherit; font-size: 15px; min-height: 46px; border-radius: 10px; cursor: pointer; }
-  .due-tools button { font-size: 14px; min-width: 44px; padding-inline: 8px; font-weight: 600; }
-  .due-tools [data-month] { font-size: 24px; }
-  .due-grid small { display: block; color: var(--brand-text); font-size: 12px; font-weight: 600; }
-  .due-box button:disabled { color: var(--muted); opacity: .6; cursor: default; }
-  .due-box [aria-pressed="true"] { background: var(--btn); color: white; }
-  .due-box [aria-pressed="true"] small { color: inherit; }
+  #find-pg.calendar {display:block;max-width:1280px;margin-inline:auto}
+  #find-pg.calendar>.tp,#find-pg.calendar>.fm>:not(#due-box,.pop){display:none!important}
+  #find-pg.calendar>.fm{width:100%;max-width:none}
+  #due-box[hidden],#due-box [hidden]{display:none!important}
+  #due-box .cal-wait{height:630px;background:repeating-linear-gradient(var(--card) 0 116px,transparent 116px 126px)}
   .due-box p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
   .watch-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
   .watch-list[hidden], .watch-toggle[hidden], .watch-note[hidden] { display: none; }
@@ -254,7 +238,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   import { boardRow, draftHref } from '../application/listingActions.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { recoverSaved, type LinkedRow, savedComparison, openTeamCounts, bookmarks, toggleSaved, parseSaved, savedRows, SAVED_KEY } from '../application/savedFlow.ts';
-  import { DATE_KEY, moveMonth, deadlineGrid, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, nothingPicked, FILTER_CATEGORIES, FILTER_DUES, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, type FindDue, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
+  import { DATE_KEY, calendarState, FIND_COPY, withoutFindQuery, takeFromFilter, createSearchShelf, nothingPicked, FILTER_CATEGORIES, FILTER_DUES, FIND_PAGE, FIND_AUTO, findRows, openRowsNow, whenText, isFit, findQueryFromSearch, cleanTitle, serializeFind, parseFind, sortChipLabel, type FindDue, type FindSort, type FindQuery, type Listing, type Conditions } from '../application/findFlow.ts';
   import { decodePool, answersToConditions, kstToday, kstNow } from '../application/startFlow.ts';
     import { facetsOf, targetsOf, withTargets } from '../application/homeShelf.ts';
   import { whoOfRow } from '../application/listWho.ts';   // §89 셋째 줄 주최 자리 = 누가(분류 목록과 같은 함수)
@@ -306,9 +290,17 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   const opener = document.querySelector<HTMLElement>('[data-due-open]');
   const box = document.getElementById('due-box')!;
   const inside = (selector:string) => box.querySelector<HTMLButtonElement>(selector)!;
-  const days = box.querySelector<HTMLElement>('[data-days]')!;
-  let choice = calendarState(null,today);
-  if (opener) try { choice=calendarState(sessionStorage.getItem(DATE_KEY),today); } catch { /* 이번 화면 */ }
+  type Calendar = ReturnType<typeof calendarState> & {sheet?:boolean;previous?:string;filter?:string;offset?:number;limit?:number;topic?:string};
+  let choice:Calendar=calendarState(null,today);
+  if(opener)try{
+    const raw=sessionStorage.getItem(DATE_KEY), extra=JSON.parse(raw??'{}');
+    choice=calendarState(raw,today);
+    if(choice.open&&choice.day){
+      choice.sheet=extra.sheet===true;choice.previous=typeof extra.previous==='string'?extra.previous:'';
+      choice.offset=Number(extra.offset)||0; choice.limit=Number(extra.limit)||12;
+      choice.topic=isShelfTopic(extra.topic)?extra.topic:'';choice.filter=isShelfTopic(extra.filter)?extra.filter:'';
+    }
+  }catch{}
   let allMatches: Visible[] = [];
   const loadDetail = async (slug:string) => {
     const r = await fetch(shelfDetailUrl(slug));
@@ -340,53 +332,51 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
       localStorage.setItem(SAVED_KEY,JSON.stringify(slugs));
       return {slugs};
     },
-    changed:()=>{if(choice.open && choice.saved)paint();},
+    changed:()=>{if(choice.open)paint();},
   });
-  window.addEventListener('storage',e=>{if(e.key===SAVED_KEY || !e.key) void marks.load().then(()=>{if(pool && choice.open && choice.saved)paint();});});
-  function updateDates() {
-    try { sessionStorage.setItem(DATE_KEY,JSON.stringify(choice)); } catch { /* 이번 화면 */ }
-    if (pool) apply();
+  window.addEventListener('storage',e=>{if(e.key===SAVED_KEY || !e.key) void marks.load().then(()=>{if(pool && choice.open)paint();});});
+  const rememberDates=()=>{try{sessionStorage.setItem(DATE_KEY,JSON.stringify(choice));}catch{}};
+  const who=inside('[data-cal-who]');
+  let calendarDraw:((rows:Visible[],s:Calendar,keys:string[],filter:string)=>void)|undefined;
+  let calendarLoading=false;
+  function calStatus(error=false){
+    inside('.cal-error').hidden=!error;inside('.cal-wait').hidden=error||!!(calendarDraw&&pool);inside('.cal-body').hidden=error||!calendarDraw||!pool;
   }
-  function showDates() {
-    box.hidden = !choice.open;
-    opener?.setAttribute('aria-expanded',String(choice.open));
-    if (!choice.open) return allMatches;
-    let saved:string[]=[];
-    try { saved = parseSaved(localStorage.getItem(SAVED_KEY)); } catch { /* 이 기기의 저장 목록을 못 읽음 */ }
-    const grid=deadlineGrid(allMatches,choice,today,saved);
-    inside('[data-month-name]').textContent = grid.title;
-    inside('[data-month="-1"]').disabled = choice.month<=today.slice(0,7);
-    inside('[data-whole]').setAttribute('aria-pressed',String(!choice.day));
+  function calendarShell(){
+    pg.classList.toggle('calendar',choice.open);box.hidden=!choice.open;opener?.setAttribute('aria-expanded',String(choice.open));
+    if(!choice.open){inside('.cal-menu').hidden=true;inside('[data-calendar-topic]').setAttribute('aria-expanded','false');return;}
+    who.textContent=st.audience||'누가 내나';who.setAttribute('aria-pressed',String(!!st.audience));
     inside('[data-saved-only]').setAttribute('aria-pressed',String(choice.saved));
-    days.replaceChildren(...grid.days.map((day,i)=>{
-      const b=document.createElement('button'); b.type='button';
-      if (!i) b.style.gridColumnStart=String(grid.offset+1);
-      b.textContent=String(day.date);
-      b.disabled=!day.n; b.dataset.day=day.id;
-      b.setAttribute('aria-pressed',String(choice.day===day.id));
-      b.setAttribute('aria-label',grid.title+' '+day.date+'일 마감 '+day.n+'건');
-      const sub=document.createElement('small');sub.textContent=day.n?day.n+'건':'–';b.append(sub);
-      return b;
-    }));
-    const selected = choice.day ? Number(choice.day.slice(-2))+'일' : grid.title;
-    inside('[data-month-note]').textContent=choice.saved && partial ? '저장한 항목 일부를 확인하지 못했어요. 새로고침해 주세요.' : selected+' 마감 '+grid.rows.length+'건 · '+(choice.saved?'저장 목록 중 ':'')+'검색 조건에 맞는 공고예요';
-    return grid.rows;
+    calStatus(!$('err').hidden);
+    if(!calendarDraw&&!calendarLoading){
+      calendarLoading=true;
+      import('../application/deadlineView.ts').then(({deadlineView})=>{
+        calendarDraw=deadlineView<Visible>(box,today,(el,r)=>marks.add(el,r.slug,r.name),orgOf,rememberDates);
+        if(choice.open&&pool){showDates();if(initialY&&!touched)window.scrollTo(0,initialY);}
+      }).catch(()=>calStatus(true)).finally(()=>{calendarLoading=false;});
+    }
   }
-  opener?.addEventListener('click',e=>{
-    e.preventDefault(); choice.open=!choice.open; updateDates();
-    if(choice.open) window.scrollTo(0,0);
-  });
+  function showDates(){
+    if(!choice.open)return allMatches;
+    calStatus();calendarDraw?.(allMatches,choice,marks.items(),choice.topic??'');return [];
+  }
+  function toggleCalendar(open:boolean){
+    choice={...calendarState(null,today),open};rememberDates();changed();window.scrollTo(0,0);
+    if(!open)opener?.focus({preventScroll:true});
+  }
+  opener?.addEventListener('click',e=>{e.preventDefault();toggleCalendar(!choice.open);});
   box.addEventListener('click',e=>{
-    const hit=(e.target as Element).closest<HTMLButtonElement>('button');
-    if(!hit) return;
-    const {day,month}=hit.dataset;
-    if(day) choice.day=choice.day===day?'':day;
-    if(month) { choice.month=moveMonth(choice.month,Number(month)); choice.day=''; }
-    if(hit.hasAttribute('data-whole')) choice.day='';
-    if(hit.hasAttribute('data-close-grid')) { choice.open=false; opener?.focus(); }
-    if(hit.hasAttribute('data-saved-only')) { choice.saved=!choice.saved; choice.day=''; }
-    updateDates();
-    if(day) { days.querySelector<HTMLButtonElement>('[data-day="'+day+'"]')?.focus({preventScroll:true}); box.querySelector('[data-month-note]')?.scrollIntoView({block:'center'}); }
+    const b=(e.target as Element).closest('button');if(!b)return;const a=b.dataset;
+    if('closeGrid' in a)return toggleCalendar(false);
+    if('retry' in a){if(!calendarDraw)location.reload();else void load(true);return;}
+    if('late' in a){st.sort='late';if(choice.topic)st.shelf=choice.topic;return toggleCalendar(false);}
+    if('savedOnly' in a){
+      if(!choice.saved)choice.previous=choice.day||today;else choice.day=choice.previous||today;
+      choice.saved=!choice.saved;
+    }else if('pick' in a)choice.topic=a.pick;
+    else if('clear' in a){choice.topic='';choice.saved=false;soonOnly=false;Object.assign(st,{chip:'all',due:'all',topic:'',audience:'',text:'',shelf:''});}
+    else return;
+    choice.offset=0;choice.filter='';choice.limit=12;rememberDates();changed();
   });
   const shelf = createSearchShelf({getItem:k=>localStorage.getItem(k), setItem:(k,v)=>localStorage.setItem(k,v)});
   const toggle = document.querySelector<HTMLButtonElement>('[data-watch-toggle]')!;
@@ -441,7 +431,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   // 주제는 주소(?t=)가 정본 — 누르면 기록이 하나 늘고, 뒤로·새로고침에서 그대로. 찾는 말·분류·차례는 주소에 있으면(공유·머리줄 찾기) 그 값이 먼저이고, 사람이 바꾸면 주소에서 뺀다(§93)
   const fromUrl = () => { const u = findQueryFromSearch(location.search); if (u.chip) st.chip = u.chip; if (u.sort) st.sort = u.sort; if (u.text !== undefined) st.text = u.text; st.shelf = u.shelf ?? ''; };
   const urlNow = () => { const p = new URLSearchParams(withoutFindQuery(location.search)); if (st.shelf) p.set('t', st.shelf); const q = p.toString(); return location.pathname + (q ? `?${q}` : ''); };
-  const syncUrl = () => { const u = urlNow(); if (u !== location.pathname + location.search || location.hash) history.replaceState(history.state, '', u); };
+  const syncUrl = () => { const u = urlNow()+(choice.open?'#cal':''); if (u !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', u); };
   /** 지금 자리를 이 기록에 적어 둔다 — 뒤로 왔을 때 되살린다 */
   const leave = () => { history.replaceState({ find: serializeFind(st, window.scrollY), soon: soonOnly }, ''); };
   /** 새 기록으로 옮겨 맨 위에서 다시 그린다 */
@@ -456,7 +446,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
     Object.assign(st, { text: '', chip: 'all', sort: 'prep', due: 'all', topic: '', audience: '', shown: FIND_PAGE }, p?.state ?? {});
     soonOnly = !!(e.state as { soon?: boolean } | null)?.soon;
     st.shelf = findQueryFromSearch(location.search).shelf ?? '';
-    paintAll(); window.scrollTo(0, p?.y ?? 0); store(p?.y ?? 0);
+    choice.open=location.hash==='#cal';paintAll(); window.scrollTo(0, p?.y ?? 0); store(p?.y ?? 0);
   });
   // 필터에서 보기를 눌러 돌아왔으면 저장한 조건이 먼저 — 주소의 옛 조건은 뺀다. 필터에서 뒤로만 누르면 표시가 없어 받은 주소 그대로
   const urlOrFilter = () => { let f = false; try { f = takeFromFilter(sessionStorage); } catch { f = false; } if (f) syncUrl(); else fromUrl(); };
@@ -476,10 +466,10 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   /** 고른 조건 표시(제목, 왼쪽 켜진 점, 단추 글, 풀기 칩, 찾는 말) — 목록 자료와 상관없이 조건만 보고 그린다(§104). 이 표시를 그리는 곳은 여기 하나 */
   function paintPicks() {
     const q = eff(), text = st.text.trim(), dot = text ? '' : q.shelf ?? '';
-    pg.classList.toggle('sel', !bare());
+    pg.classList.toggle('sel', !bare());calendarShell();
     $('view-t').textContent = text ? '찾은 공고' : q.shelf || (choice.open ? '마감 달력' : '고른 공고');
     document.querySelectorAll<HTMLAnchorElement>('#topics [data-t]').forEach((a) => { const on = a.dataset.t === dot; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    const set = (k: string, label: string, on: boolean) => { const b = document.querySelector<HTMLButtonElement>(`[data-pop=${k}]`)!; b.textContent = label; b.classList.toggle('on', on); };
+    const set = (k: string, label: string, on: boolean) => { const b = document.querySelector<HTMLButtonElement>(`#find-meta [data-pop=${k}]`)!; b.textContent = label; b.classList.toggle('on', on); };
     const due = st.due ?? 'all';
     set('audience', st.audience || '누가 내나', !!st.audience);
     set('due', due === 'all' ? '마감' : FILTER_DUES.find((d) => d.id === due)!.label, due !== 'all');
@@ -501,6 +491,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
     allMatches = findRows(openRowsNow(source, kstNow()), q, today);
     if (soonOnly) allMatches = foldRows(allMatches.filter((l) => isSoon(l, today)), today, 0).soon;
     const all = showDates();
+    if(choice.open){result=[];lead=[];return;}
     const fold = !soonOnly && !choice.open && canFold(q) ? foldRows(all, today) : null;
     const rest = fold ? fold.rest : all;
     lead = q.shelf && !q.text.trim() && !soonOnly && !choice.open && q.sort === 'prep' ? leadRows(rest as (Visible & { lead?: boolean })[], phone.matches ? 1 : mid.matches ? 2 : 3, today) : [];
@@ -545,13 +536,14 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
 
   // 네트워크 응답 뒤에 사용자가 먼저 쓴 검색어를 덮어쓰지 않는다.
   let initialY = restore();
-  if (location.hash === '#cal') { choice = calendarState(null, today); choice.open = true; }
+  choice.open = location.hash === '#cal';
   urlOrFilter();
   paintPicks();   // 자료를 기다리지 않는다
   async function load(again = false) {
     $('err').hidden = true;
     $('list-wrap').hidden = false;
     pg.querySelector('.tp')!.classList.remove('nonum');
+    if(again&&choice.open)calStatus();
     if (again) { $('list-wrap').classList.add('sk'); $('find-meta').classList.add('wait'); }
     $('list-wrap').setAttribute('aria-busy', 'true');
     $('soon-row').classList.add('pre');
@@ -561,7 +553,7 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
       if (!r.ok) throw new Error(String(r.status));
       const raw = await r.json(); pool = withShelf(withTargets(decodePool(raw), targetsOf(raw), facetsOf(raw)), raw);
     } catch {   // 못 받음(8초): 고른 주제와 조건은 그대로 두고 오류 글. 폰 첫 화면은 서버가 그린 줄이라 그대로 쓴다
-      $('list-wrap').hidden = $('more-btn').hidden = $('soon-row').hidden = true; $('err').hidden = false; $('find-meta').classList.add('wait'); pg.querySelector('.tp')!.classList.add('nonum'); return;
+      $('list-wrap').hidden = $('more-btn').hidden = $('soon-row').hidden = true; $('err').hidden = false; if(choice.open)calStatus(true); $('find-meta').classList.add('wait'); pg.querySelector('.tp')!.classList.add('nonum'); return;
     }
     finally { $('list-wrap').removeAttribute('aria-busy'); }
     await marks.load();
@@ -634,9 +626,10 @@ if(sk){document.getElementById('list-wrap').classList.add('sk');m.classList.add(
   let popOf: HTMLButtonElement | null = null;
   const closePop = (focus = false) => { if (!popOf) return; $(`pop-${popOf.dataset.pop}`).hidden = true; popOf.setAttribute('aria-expanded', 'false'); if (focus) popOf.focus(); popOf = null; };
   const toFilter = () => { pin(); store(window.scrollY); syncUrl(); };
+  who.dataset.pop='audience';
   document.querySelectorAll<HTMLButtonElement>('[data-pop]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.pop!, again = popOf === b; closePop(); if (again) return;
-    if (phone.matches && k !== 'sort') { toFilter(); location.href = '/find/filter/'; return; }
+    if (phone.matches && k !== 'sort' && b!==who) { toFilter(); location.href = '/find/filter/'; return; }
     const pop = $(`pop-${k}`); pop.hidden = false; popOf = b; b.setAttribute('aria-expanded', 'true');
     const r = b.getBoundingClientRect(), w = pop.offsetWidth, pad = 16;
     pop.style.top = `${r.bottom + scrollY + 8}px`; pop.style.left = `${Math.max(pad, Math.min(r.left, document.documentElement.clientWidth - w - pad))}px`;
