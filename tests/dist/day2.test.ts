@@ -1,3 +1,4 @@
+import { kindLine } from '@gonggokok/core';
 import { siteData } from './_data.ts';
 import { firstRows, FIND_ROW, index } from './_rules.ts';
 import { describe, it, expect } from 'vitest';
@@ -62,9 +63,11 @@ describe('AC-132·133 배지 스크립트·여백', () => {
     expect(h).toContain('data-closed-href');
   });
   it('상세 CTA에 마감 전환 속성', () => {
-    const h = read(`dist/g/${open.find((l: any) => l.deadline)!.slug}/index.html`);
-    expect(h).toMatch(/data-closed-href="\/c\/[a-z-]+\/"/);
-    expect(h).toContain('data-closed-label="지금 낼 수 있는 대회 보기"');
+    for (const l of open.filter(l => l.deadline)) {
+      const h = read(`dist/g/${l.slug}/index.html`);
+      expect(h, l.slug).toMatch(/data-closed-href="[/]c[/][a-z-]+[/]"/);
+      expect(h, l.slug).toContain(`data-closed-label="${kindLine(l.category, '지금 낼 수 있는 대회 보기')}"`);
+    }
   });
   it('main.wrap 여백 규칙', () => {
     expect(read('dist/index.html')).toMatch(/main\.wrap\{padding-top:24px;padding-bottom:32px\}/);

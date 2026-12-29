@@ -8,7 +8,7 @@ export function GET({ site }: { site: URL }) {
     weekItems: week.items,
     weekRange: `${formatDate(week.from)} ~ ${formatDate(week.to)}`,
     categories: categories.map((c) => ({ name: c.name, slug: c.slug, count: index.byCategory.get(c.name)?.length ?? 0 })),
-    bundles: bundles.filter((x) => x.items.length).map(({ b, items }) => ({ title: bundleTitle(b), path: bundlePath(b), count: items.length, lead: b.lead })),
+    bundles: bundles.filter((x) => x.items.length).map(({ b, items }) => ({ title: bundleTitle(b), path: bundlePath(b), count: items.length, lead: b.intro ?? b.lead })),
     hasRolling: index.rolling.length > 0,
     total: listings.length,
   });

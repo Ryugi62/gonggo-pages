@@ -1,3 +1,4 @@
+import { kindLine } from '@gonggokok/core';
 import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { weeks } from '../../src/adapters/site/data.ts';
@@ -17,17 +18,17 @@ const open = data.listings.filter((l: any) => isOpen(l, T, NOW) && existsSync(`d
 const text = (h: string) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 describe('AC-150 00:00 = 시각 없음', () => {
-  it('00:00 공고는 오늘이어도 열림: D-day·원문 CTA, 시각 속성 없음', () => {
-    const z = open.find((l: any) => l.deadline === T && l.deadlineTime === '00:00');
-    if (!z) return;
-    const h = read(`dist/g/${z.slug}/index.html`);
-    const hero = h.match(/<ul class="info-rows"[\s\S]*?<\/ul>/)![0];   // 5회차: 정보 행 3줄
-    expect(hero).not.toContain('data-deadline-time');
-    expect(hero).toContain('D-day');
-    expect(h).toMatch(/class="cta"[^>]*>이 대회로 /);   // 12/07부터 주 버튼은 picksCta(원문은 글자 링크)
+  it('00:00 공고는 오늘이어도 열림: 오늘과 준비 단추, 시각 속성 없음', () => {
+    for (const z of open.filter(l => l.deadline === T && l.deadlineTime === '00:00')) {
+      const h = read(`dist/g/${z.slug}/index.html`);
+      const hero = h.match(/<div class="pn-d"[^>]*>.*?<[\/]header>/s)?.[0] ?? '';
+      expect(hero, z.slug).not.toContain('data-deadline-time');
+      expect(hero, z.slug).toContain(`data-deadline="${T}" data-left>오늘</small>`);
+      expect(h, z.slug).toMatch(new RegExp(`class="cta"[^>]*>${kindLine(z.category, '이 대회로 ')}`));
+    }
   });
   it('모든 00:00 행·배지에 시각 속성이 없다', () => {
-    const z = data.listings.filter((l: any) => l.deadlineTime === '00:00' && existsSync(`dist/g/${l.slug}/index.html`)).slice(0, 60);
+    const z = data.listings.filter((l: any) => l.deadlineTime === '00:00' && existsSync(`dist/g/${l.slug}/index.html`));
     for (const l of z) expect(read(`dist/g/${l.slug}/index.html`), l.slug).not.toContain('data-deadline-time="00:00"');
   });
 });
