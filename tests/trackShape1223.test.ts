@@ -79,7 +79,8 @@ describe('AC-71-5 복사 알림', () => {
   it('마우스를 쓰는 기기에는 길게 누르라고 하지 않는다', () => {
     expect(copyFailLine('화면 글을 길게 눌러 복사해 주세요.', true)).toBe('복사하지 못했어요. 글을 끌어서 고른 뒤 복사해 주세요.');
     expect(copyFailLine('화면 글을 길게 눌러 복사해 주세요.', false)).toBe('복사하지 못했어요. 화면 글을 길게 눌러 복사해 주세요.');
-    for (const f of ['StartFrame', 'DraftEditor', 'StartReview', 'TeamHub']) expect(src(`src/components/${f}.astro`), f).toContain('copyFailLine(');
+    for (const f of ['StartFrame', 'DraftEditor', 'StartReview']) expect(src(`src/components/${f}.astro`), f).toContain('copyFailLine(');
+    expect(src('src/application/teamHub.ts')).toContain('copyFailLine(');
   });
 });
 

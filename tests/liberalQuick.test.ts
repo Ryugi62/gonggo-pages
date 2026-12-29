@@ -68,7 +68,6 @@ describe('검수 r1 — 작은 정리', () => {
     expect(s).not.toContain('fs-yes');   // U3b: 무료 확인 시트를 없앴다
   });
   it('등록하기가 꺼진 이유를 한 줄로', () => { expect(readFileSync('src/components/TeamProfile.astro', 'utf8')).toContain('id="save-hint"'); });
-  it('후보 카드 이유 줄은 칩과 겹치지 않게 한 줄로 합친다', () => { expect(readFileSync('src/components/TeamHub.astro', 'utf8')).toContain("whys.join(' · ')"); });
 });
 
 import { tidyQuote, LIBERAL_SUB_SHOWN } from '../src/application/quickStart.ts';

@@ -15,13 +15,14 @@ describe('§51 /team/ 산출물', () => {
     expect(x).toContain('/team/</loc>');
     expect(x).not.toContain('/team/me/');
   });
-  it('분야 8개 선택지가 서버 한도와 같고, 하단 고정 CTA 1개', () => {
-    expect((s.match(/name="need"/g) ?? []).length).toBe(8);
-    expect((s.match(/id="cta"/g) ?? []).length).toBe(1);
-    expect(s).toContain('class="cta-bar"');
-  });
-  it('요청함·후보 탭, 차단·신고 시트(닫기 포함), 오류 다시 불러오기', () => {
-    for (const k of ['id="tab-cands"', 'id="tab-reqs"', 'id="sheet"', 'id="sheet-close"', 'id="retry"', 'data-reason="스팸·광고"']) expect(s).toContain(k);
+  it('첫 화면은 스크립트 전에도 제목 하나와 고를 대회가 보이고, 고를 공고는 서버가 모집을 받는 공고뿐이다', () => {
+    expect((s.match(/<h1/g) ?? []).length).toBe(1);
+    expect((s.match(/class="tv-cd"/g) ?? []).length).toBe(4);
+    expect(s).toContain('id="tv-dialog"');
+    const pool = JSON.parse(readFileSync('dist/team/pool.json', 'utf8')) as { slug: string; pick: boolean }[];
+    const known = new Set((JSON.parse(readFileSync('dist/app-data/team-catalog.json', 'utf8')) as { slug: string }[]).map((x) => x.slug));
+    supplyFloor('팀으로 나갈 대회', pool.filter((x) => x.pick).length, 30);
+    expect(pool.filter((x) => !known.has(x.slug))).toEqual([]);
   });
   it('수락 전 링크는 HTML에 없다(open.kakao.com은 스크립트·문구에 안 나온다)', () => {
     expect(s).not.toContain('open.kakao.com');
@@ -33,7 +34,7 @@ describe('§51 /team/ 산출물', () => {
   });
   it('홈은 전체 모집과 후보 추천을 구분하고 팀 대회 상세·기존 주소·사이트맵을 유지한다', () => {
     expect(page('/').match(/href="\/team\/\?board=1"/g)).toHaveLength(1);
-    expect(page('/').match(/href="\/team\/"/g)).toHaveLength(1);
+    expect(page('/').match(/href="\/team\/#need"/g)).toHaveLength(1);
     expect(page('/')).toContain('팀원 후보 추천');
     expect(page('/find/')).not.toContain('href="/team/"');
     expect(readFileSync('dist/sitemap.xml', 'utf8')).toContain('<loc>https://gonggo.oaksoo.com/team/</loc>');

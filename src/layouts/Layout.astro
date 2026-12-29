@@ -84,7 +84,7 @@ const ogUrl = new URL(ogImage, Astro.site).href;
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/" aria-label={`${SITE_NAME} 홈`}>{SITE_NAME}</a>
-      {!bare && <nav class="nv" aria-label="둘러보기"><a href="/#cal" data-due-open={home ? '' : undefined} role={home ? 'button' : undefined} aria-expanded={home ? 'false' : undefined} aria-controls={home ? 'due-box' : undefined}>마감 달력</a><a href="/team/?board=1">팀원 찾기</a><a href="/soon/" aria-current={path === '/soon/' ? 'page' : undefined}>곧 열릴 공고</a></nav>}
+      {!bare && <nav class="nv" aria-label="둘러보기"><a href="/#cal" data-due-open={home ? '' : undefined} role={home ? 'button' : undefined} aria-expanded={home ? 'false' : undefined} aria-controls={home ? 'due-box' : undefined}>마감 달력</a><a href="/team/?board=1" aria-current={path === '/team/' ? 'page' : undefined}>팀원 찾기</a><a href="/soon/" aria-current={path === '/soon/' ? 'page' : undefined}>곧 열릴 공고</a></nav>}
       {!bare && <form class="hq" action="/" role="search"><input id={home ? 'q' : undefined} name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="공고 이름이나 주최" aria-label="공고 찾기" /></form>}
       {action && <nav class="me" aria-label="내 것"><a href={action.href} data-saved-chip>{ME_LABEL}</a></nav>}
     </div>

@@ -59,13 +59,7 @@ describe('우리 팀 묶음(웹)', () => {
     expect(host.text()).toContain('X 해커톤 · 나 포함 2명');
     expect(els.some((e) => e.className === 'gk-roster-ps' || e.tag === 'button')).toBe(false);
   });
-  it('TeamHub: 받은 요청 중 대기가 있으면 접는다, 지원자 인원은 게시판 숫자', () => {
-    const s = readFileSync('src/components/TeamHub.astro', 'utf8');
-    expect(s).toMatch(/compact: i\.data\.requests\.some\(\(r\) => r\.state === 'pending'\)/);
-    expect(s).toMatch(/boardTeamSizes\(/);
-    expect(s).toMatch(/summary: \(slug\) => openCard\(slug\)/);
-    expect(s).toMatch(/if \(roster\.compact\) \$\('out-h'\)\.before\(\$\('roster'\)\); else \$\('in-h'\)\.before\(\$\('roster'\)\)/);
-  });
+
   it('접힌 줄인데 방 주소가 없으면 「방 열기 ›」 없이 안내 글(검수 r8 막힘)', () => {
     const host = new El('div');
     renderTeamRoster(host as any, [req('r1', 'x', peer('p1', 'B'))], [], { compact: true });
@@ -78,14 +72,5 @@ describe('우리 팀 묶음(웹)', () => {
     expect(renderTeamRoster(host as any, [req('r1', 'x', peer('p1', 'B'), 'pending')], []).teams).toBe(0);
     expect(host.children.length).toBe(0);
   });
-  it('요청함: 우리 팀이 받은 요청보다 위, 팀으로 옮긴 요청은 목록에서 빼고 빈 구역은 숨긴다', () => {
-    const s = readFileSync('src/components/TeamHub.astro', 'utf8');
-    const panel = s.slice(s.indexOf('id="panel-reqs"'));
-    expect(panel.indexOf('id="roster"')).toBeGreaterThan(0);
-    expect(panel.indexOf('id="roster"')).toBeLessThan(panel.indexOf('받은 요청'));
-    expect(s).toMatch(/renderTeamRoster\(\$\('roster'\), i\.data\.requests, o\.data\.requests/);
-    expect(s).toMatch(/listedRequests\(i\.data\.requests/);
-    expect(s).toMatch(/listedRequests\(o\.data\.requests/);
-    expect(s).toMatch(/id="in-h"/); expect(s).toMatch(/id="out-h"/);
-  });
+
 });

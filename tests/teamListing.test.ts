@@ -19,11 +19,6 @@ describe('모집 저장 본문', () => {
     expect(recruitListingBody({ slug: 'ai-1', name: '대학생 AI 공모전' })).toEqual({ listingSlug: 'ai-1', listingName: '대학생 AI 공모전' });
     expect(recruitListingBody(null)).toEqual({ listingSlug: null, listingName: null });
   });
-  it('TeamHub: 모집 저장에 공고를 싣고, 받은·보낸 요청 카드에 공고 줄', () => {
-    const hub = readFileSync('src/components/TeamHub.astro', 'utf8');
-    expect(hub).toMatch(/client\.saveRecruit\(fields, '', .*await listingForRecruit\(\)\)/);
-    expect((hub.match(/requestListingLink\(r\)/g) ?? []).length).toBeGreaterThanOrEqual(2);
-  });
 });
 
 describe('공고별 모집 — ?g= 유지·이전 공고 모집 재사용 0(12/16 19:27 사용자 확인 요청)', () => {
@@ -41,11 +36,7 @@ describe('공고별 모집 — ?g= 유지·이전 공고 모집 재사용 0(12/1
     expect(teamPathWithListing('/team/?saved=1', 'b-2')).toBe('/team/?saved=1&g=b-2');
     expect(teamPathWithListing('/team/me/', null)).toBe('/team/me/');
     expect(teamPathWithListing('/team/me/', '../x')).toBe('/team/me/');
-    const hub = readFileSync('src/components/TeamHub.astro', 'utf8');
     const prof = readFileSync('src/components/TeamProfile.astro', 'utf8');
-    expect(hub).toMatch(/needsNewRecruit\(recruit, /);
-    expect(hub).toMatch(/teamPathWithListing\('\/team\/me\/'/);
     expect(prof).toMatch(/teamPathWithListing\('\/team\/\?saved=1'/);
-    expect(hub).toContain('id="need-listing"');   // 분야 단계에 어느 공고의 모집인지 한 줄
   });
 });

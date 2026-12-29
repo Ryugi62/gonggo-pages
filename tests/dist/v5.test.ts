@@ -66,7 +66,6 @@ describe('§52 AC-262 /start/review/', () => {
 
 describe('§52 AC-263·264 팀 조건·아이디어 한 줄', () => {
   const me = page('/team/me/');
-  const hub = page('/team/');
   it('프로필: 지역 17칩·성별 토글 기본 꺼짐+동의 문구·학교·연락처 칸 없음', () => {
     expect((me.match(/data-key="region"/g) ?? []).length).toBe(1);
     for (const r of REGIONS) expect(me).toContain(`data-v="${r}"`);
@@ -74,12 +73,6 @@ describe('§52 AC-263·264 팀 조건·아이디어 한 줄', () => {
     expect(me).toMatch(/id="gender-on"[^>]*role="switch"/);
     expect(me).not.toMatch(/id="gender-on"[^>]*checked/);
     expect(me).not.toMatch(/id="(school|phone)"|type="tel"/);
-  });
-  it('허브: 아이디어 한 줄 문구·60자, 팀 카드 시트에 복사·공유·닫기', () => {
-    expect(hub).toContain(IDEA_LINE_LABEL);
-    expect(hub).toMatch(/id="idea"[^>]*maxlength="60"/);
-    for (const k of ['id="card-copy"', 'id="card-share"', 'id="card-close"', '지금까지 정한 것 정리']) expect(hub).toContain(k);
-    expect(hub).not.toContain('open.kakao.com');
   });
 });
 
