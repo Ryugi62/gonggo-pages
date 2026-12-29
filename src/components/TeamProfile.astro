@@ -4,10 +4,13 @@
 import { TEAM_FIELDS, TEAM_LIMITS } from '../domain/teamForm.ts';
 import { MEET_MODES, MIX_PREFS, GRADES, GENDERS, REGIONS, GENDER_CONSENT, PREFS_NOTE } from '../application/startFlow.ts';
 import TeamShared from './TeamShared.astro';
+import '../styles/team.css';
+import { tabs } from '../application/teamView.ts';
+import { toHtml } from '../application/viewNode.ts';
 ---
 <TeamShared />
 <div id="me">
-  <div class="tm-top"><a class="tm-back" href="/team/" id="back">팀원 찾기로</a></div>
+  <Fragment set:html={toHtml(tabs({ route: { v: 'mine', g: null, p: null }, badge: 0 }))} />
   <div id="loading" aria-hidden="true"><div class="tm-sk"></div><div class="tm-sk"></div></div>
 
   <form id="form" hidden onsubmit="return false" novalidate>
@@ -83,13 +86,15 @@ import TeamShared from './TeamShared.astro';
         <span>닉네임·분야·수상·한 줄 소개·오픈채팅 링크와, 고르면 만나는 방식·지역·학년·성비(성별은 켤 때만)를 팀원 찾기 목록에 보여 주는 데만 써요. 삭제를 요청하면 바로 지워요.</span></span>
     </label>
     <p class="tm-error" id="problem" role="alert" hidden></p>
-
-    <section class="tm-danger" id="danger" hidden>
-      <h2>프로필 삭제</h2>
-      <p class="sub">지운 프로필은 되돌릴 수 없어요.</p>
-      <button class="tm-link tm-danger-text" id="del-ask" type="button">프로필 삭제하기</button>
-    </section>
   </form>
+  <div class="cta-bar" id="cta-bar" hidden><p class="small save-hint" id="save-hint" hidden>닉네임·분야·오픈채팅 링크·동의를 채우면 등록할 수 있어요</p><button class="cta tm-cta" id="save" type="button" disabled>등록하기</button></div>
+
+  <section class="tm-danger" id="danger" hidden>
+    <h2>프로필 삭제</h2>
+    <p class="sub">지운 프로필은 되돌릴 수 없어요.</p>
+    <button class="tm-link tm-danger-text" id="del-ask" type="button">프로필 삭제하기</button>
+  </section>
+
 
   <div class="tm-sheet" id="del-sheet" hidden>
     <button class="tm-backdrop" id="del-x" type="button" aria-label="닫기"></button>
@@ -107,16 +112,19 @@ import TeamShared from './TeamShared.astro';
     <button class="btn secondary block" id="retry" type="button">다시 불러오기</button>
   </section>
 </div>
-<div class="cta-bar" id="cta-bar" hidden><p class="small save-hint" id="save-hint" hidden>닉네임·분야·오픈채팅 링크·동의를 채우면 등록할 수 있어요</p><button class="cta tm-cta" id="save" type="button" disabled>등록하기</button></div>
 <p class="tm-toast" id="toast" role="status" aria-live="polite" hidden></p>
 
 <style is:global>
   #me { padding-bottom: 188px; }   /* 하단 고정 바(안내 포함) 높이 + 24 */
+  #me > :is(form, .cta-bar, .tm-danger) { max-width: 640px; }   /* 왼쪽은 위 묶음 줄과 맞춘다(고름 12/29 5번) */
+  @media (min-width: 761px) {   /* PC는 저장 단추가 고정 띠가 아니라 칸 바로 아래 */
+    #me { padding-bottom: 48px; }
+    #me h1 { font-size: 34px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; }
+    #me > .cta-bar { position: static; margin-top: 24px; padding: 0; border: 0; }
+    #me .save-hint, #me .cta { margin-inline: 0; }
+  }
   .save-hint { max-width: 680px; margin: 0 auto 8px; color: var(--muted); }
   .save-hint[hidden] { display: none; }
-  .tm-top { display: flex; align-items: center; min-height: 48px; }
-  .tm-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: 15px; font-weight: 600; text-decoration: none; }
-  .tm-back::before { content: ''; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 8px 0 4px; }
   #me h1 { margin: 8px 0 4px; }
   .tm-fs { border: 0; padding: 0; margin: 24px 0 0; }
   .tm-fs legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; color: var(--sub); }
@@ -259,7 +267,7 @@ import TeamShared from './TeamShared.astro';
     if (problemOf(v)) { touched = true; tried = true; paint(); return; }
     const b = $<HTMLButtonElement>('save'); b.disabled = true; b.textContent = '저장하는 중…';
     const r = await client.saveProfile(v);
-    if (r.ok) { location.href = teamPathWithListing('/team/?saved=1', new URLSearchParams(location.search).get('g')); return; }   // §65 고른 공고(?g=)로 돌아간다
+    if (r.ok) { const q = new URLSearchParams(location.search), to = q.get('to'); location.href = teamPathWithListing('/team/?saved=1', q.get('g')) + (to === 'need' || to === 'reqs' ? `#${to}` : ''); return; }   // §65 고른 공고(?g=)와 온 화면(?to=)으로 돌아간다
     b.textContent = existing ? '저장하기' : '등록하기'; paint();
     toast(r.message);
   });
@@ -281,7 +289,7 @@ import TeamShared from './TeamShared.astro';
   });
 
   async function start() {
-    $('err').hidden = true; $('form').hidden = true; $('loading').hidden = false; $('cta-bar').hidden = true;
+    $('err').hidden = true; $('form').hidden = true; $('danger').hidden = true; $('loading').hidden = false; $('cta-bar').hidden = true;
     const p = await client.myProfile();
     $('loading').hidden = true;
     if (!p.ok) { $('err-msg').textContent = p.message; $('retry').onclick = start; $('err').hidden = false; return; }
