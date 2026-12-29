@@ -56,6 +56,10 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
  function markMonth(month:string){
   grid.querySelectorAll<HTMLElement>('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===month)));
  }
+ function indicateMonth(month:string){
+  monthTarget={top:grid.scrollTop,month};
+  markMonth(month);
+ }
  function monthOnScroll(){
   if(box.hidden||!get('.cal-bar'))return;
   const top=get('.cal-bar').getBoundingClientRect().bottom;
@@ -96,6 +100,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
     else if(selected.top<top)grid.scrollTop-=Math.ceil(top-selected.top);
    }else if(overlap>0)window.scrollBy(0,overlap);
   }
+  indicateMonth(state.month);
  }
  function hideMenu(){menu.hidden=true;topic.setAttribute('aria-expanded','false');}
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target as Node)&&!topic.contains(e.target as Node))hideMenu()});
@@ -103,7 +108,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   if(box.hidden||e.key!=='Escape'||!document.getElementById('pop-audience')?.hidden)return;
   if(!menu.hidden){hideMenu();topic.focus();}else if(state?.sheet&&phone.matches){state.sheet=false;drawPanel();persist();get(`[data-day="${state.day}"]`)?.focus({preventScroll:true});}else get('[data-close-grid]').click();
  },true);
- grid.onkeydown=e=>{const d=(e.target as HTMLElement).dataset.day,step=({ArrowDown:7,ArrowUp:-7,ArrowLeft:-1,ArrowRight:1} as Record<string,number>)[e.key];if(!step||!d)return;e.preventDefault();const n=plus(d,step);if(n>=today&&n<=last){focusDay=n;selection();const cell=get(`[data-day="${n}"]`);cell.focus({preventScroll:true});reveal(cell);}};
+ grid.onkeydown=e=>{const d=(e.target as HTMLElement).dataset.day,step=({ArrowDown:7,ArrowUp:-7,ArrowLeft:-1,ArrowRight:1} as Record<string,number>)[e.key];if(!step||!d)return;e.preventDefault();const n=plus(d,step);if(n>=today&&n<=last){focusDay=n;selection();const cell=get(`[data-day="${n}"]`);cell.focus({preventScroll:true});reveal(cell);indicateMonth(n.slice(0,7));}};
  panel.onscroll=()=>{if(!panel.hidden){state.offset=panel.scrollTop;persist();}};
  box.addEventListener('click',e=>{
   const b=(e.target as Element).closest('button');if(!b)return;const a=b.dataset;
@@ -116,8 +121,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
    const y=first?0:grid.scrollTop+row.getBoundingClientRect().top-get('.cal-bar').getBoundingClientRect().bottom;
    grid.scrollTop=Math.round(y);
    // Two months can share the very first week. Respect the explicit choice.
-   monthTarget={top:grid.scrollTop,month:a.month};
-   markMonth(a.month);
+   indicateMonth(a.month);
   }
   if('dismiss' in a){state.sheet=false;drawPanel();persist();}
   if('sub' in a||'extra' in a){const x=get('.cal-filters').scrollLeft;if('extra' in a)state.limit=(state.limit??12)+30;else{state.filter=a.sub;state.limit=12;state.offset=0;}drawPanel();get('.cal-filters').scrollLeft=x;persist();}
