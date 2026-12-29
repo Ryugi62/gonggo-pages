@@ -15,7 +15,7 @@ const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: aiOk.length,
   itemListElement: aiOk.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/g/${x.listing.slug}/`, name: x.listing.name })) }];
 ---
-<Layout title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={{ href: '/check/', label: '내가 낼 수 있는 공고 찾기' }}>
+<Layout toTop={aiOk.length > 20} title={title} description={description} path={path} jsonLd={jsonLd} bottomCta={{ href: '/check/', label: '내가 낼 수 있는 공고 찾기' }}>
   <nav class="crumb" aria-label="위치"><a href="/">홈</a></nav>
   <h1>{heading}</h1>
   {aiOk.length === 0 && <p class="sub" style="margin-top:16px">지금 접수 중인 공고가 없어요. <a href="/">접수 중인 공고 보기</a></p>}

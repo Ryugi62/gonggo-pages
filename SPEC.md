@@ -1554,4 +1554,5 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-128-4 혼자 낼 수 있는 공고도 같다. 달은 빌드 날의 달이고 개수를 30에서 자르지 않는다. 제목의 건수가 실제 수다.
 - AC-128-5 완성본에서 AI 모음의 공고와 분류 목록에 표시가 붙은 공고가 정확히 같다.
 - AC-128-6 모음의 인용은 원문 그대로다. 사람이 줄여 옮긴 문장은 `data/clause-quote.jsonl`에 원래 문장과 찾은 곳을 적어 바꿔 읽고, 원문에서 못 찾은 것(`quote: null`)은 싣지 않는다. 사람이 글을 옮긴 공고를 더하면 같은 대조를 한다. 매일 회차가 옮기는 글은 원문에서 그대로 잘라 온 것이다.
+- AC-128-7 스무 줄이 넘으면 다른 긴 목록과 같은 「맨 위로」를 켠다(12/08 공통 결정 A, 있는 부품 그대로).
 - 검사: `tests/bodyClause1229.test.ts`, `tests/dist/clauses.test.ts`.
