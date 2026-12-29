@@ -1,6 +1,7 @@
 import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
+import { policyNotice } from '../../src/domain/youthPolicy.ts';
 import { ctaFor, kindLine } from '@gonggokok/core';
 import { DRAFT_ON } from '../../src/application/draftFlow.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
@@ -150,9 +151,11 @@ describe('막힘 ③ 읽는 법 화면 — 돌아가기·공고별 한 줄', () 
     }
   });
   it('4칸 모두 「이 공고」 한 줄, 체크 아이콘 없음, 「이 공고 한눈에」 섹션 없음', () => {
-    for (const s of pick(rs, 40)) {
+    // 마감 줄은 개인 신청이 확인 안 된 청년 정책(policyNotice)에만 없다 — 표본으로 보면 날마다 뽑히는 공고가 달라 숨으니 전부 센다(12/29 회차가 ai-dad84e20에서 멈춤)
+    for (const s of rs) {
       const h = readFileSync(`dist/g/${s}/read/index.html`, 'utf8');
-      expect((h.match(/class="rc-fact"/g) ?? []).length, s).toBeGreaterThanOrEqual(1); // 마감 칸은 항상, 못 뽑은 칸은 줄째 감춘다(SPEC §32)
+      const last = h.slice(h.lastIndexOf('<div class="rc-row">'), h.indexOf('</section>', h.lastIndexOf('<div class="rc-row">')));
+      expect(last.includes('class="rc-fact"'), s).toBe(!policyNotice(by.get(s)));
       expect(h, s).not.toContain('ck-ic');
       expect(h, s).not.toContain('이 공고 한눈에');
     }
