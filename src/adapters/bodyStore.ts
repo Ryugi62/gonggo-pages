@@ -44,3 +44,20 @@ export const readOff = (path = OFF_PATH): string[] => (existsSync(path) ? (JSON.
 export function writeBodies(rows: Iterable<BodyRow>, path = BODY_PATH): void {
   writeFileSync(path, [...rows].sort((a, b) => (a.url < b.url ? -1 : 1)).map((r) => JSON.stringify({ ...r, lines: r.lines.map(joinSpread), ...(r.who ? { who: r.who.map(joinSpread) } : {}) }))   /* §113 벌어진 이름표 */.join('\n') + '\n');
 }
+/** data/clause-quote.jsonl — 사람이 줄여 옮긴 문장의 원래 문장(§128). 모음은 원문 그대로라고 말하므로 원래 문장으로 바꿔 읽고, 못 찾은 것(quote: null)은 뺀다. 상세의 공고 내용은 그대로다 */
+export interface ClauseQuote { url: string; said: string; quote: string | null; src: string; at: string }
+export const CLAUSE_QUOTE_PATH = 'data/clause-quote.jsonl';
+export const readClauseQuotes = (path = CLAUSE_QUOTE_PATH): ClauseQuote[] => (existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as ClauseQuote) : []);
+export function clauseLines(bodies = shownBodies(), rows = readClauseQuotes()): (url: string) => readonly string[] {
+  const m = new Map<string, ClauseQuote[]>();
+  for (const r of rows) m.set(r.url, [...(m.get(r.url) ?? []), r]);
+  return (url) => {
+    const lines = bodies.get(url)?.lines ?? [], fix = m.get(url);
+    return fix ? lines.flatMap((l) => { const f = fix.find((x) => l.includes(x.said)); return !f ? [l] : f.quote ? [f.quote] : []; }) : lines;
+  };
+}
+/** 원문에서 못 찾은 조항 인용도 모음이 읽지 않게 뺀다 */
+export const withoutUnfound = <T extends { url: string; clauses: { quote: string }[] }>(rows = readClauseQuotes()) => {
+  const off = new Set(rows.filter((r) => r.quote === null).map((r) => `${r.url}|${r.said}`));
+  return (l: T): T => (l.clauses.some((c) => off.has(`${l.url}|${c.quote}`)) ? { ...l, clauses: l.clauses.filter((c) => !off.has(`${l.url}|${c.quote}`)) } : l);
+};

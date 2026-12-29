@@ -79,8 +79,9 @@ export function clauseCollections(ls: PublicListing[], from: ClauseSources = NO_
   for (const l of ls) {
     const lines = from.body(l.url), ban = from.ban(l.slug);
     // 다듬기만 되는 공고는 목록에 「AI는 다듬기만 돼요」로 나오므로 「금지」 모음에 넣지 않는다
-    const a = l.aiUse === 'FORBIDDEN' && ban ? (aiPolishOnly(ban) ? null : { verdict: 'FORBIDDEN' as const, quote: ban })
-      : aiEvidence(l) ?? (l.aiUse === 'FORBIDDEN' ? ((q) => (q ? { verdict: 'FORBIDDEN' as const, quote: q } : null))(aiBanSentence(lines)) : null);
+    const said = l.aiUse === 'FORBIDDEN' ? ban || aiBanSentence(lines) : l.aiUse === 'ALLOWED' ? aiAllowQuote(lines) : null;
+    const a = l.aiUse === 'FORBIDDEN' && ban && aiPolishOnly(ban) ? null
+      : said ? { verdict: l.aiUse as AiEvidence['verdict'], quote: said } : aiEvidence(l);
     if (a) (a.verdict === 'ALLOWED' ? ai.allowed : ai.forbidden).push({ listing: l, quote: a.quote, label: CLAUSE_LABEL.AI_USE });
     const d = duplicateEvidence(l) ?? duplicateQuote(lines);
     if (d) (d.stance === 'ALLOW' ? duplicate.allow : duplicate.limit).push({ listing: l, quote: d.quote, label: CLAUSE_LABEL[d.kind] });

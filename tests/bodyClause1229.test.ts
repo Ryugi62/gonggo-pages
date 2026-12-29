@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { aiAllowQuote, duplicateQuote, soloQuote } from '../src/domain/bodyClause.ts';
+import { aiAllowQuote, aiBanSentence, duplicateQuote, soloQuote } from '../src/domain/bodyClause.ts';
+import { clauseLines, readClauseQuotes } from '../src/adapters/bodyStore.ts';
 import { clauseCollections, withBodyAi } from '../src/domain/clausePreview.ts';
 import { aiOkList } from '../src/application/aiOkList.ts';
 import { soloList } from '../src/application/soloList.ts';
@@ -13,7 +14,7 @@ const L = (slug: string, o: Partial<PublicListing> = {}): PublicListing => ({
 
 describe('AI 허용 문장', () => {
   it.each([
-    'AI 사용 가능.', '직접 촬영·편집 또는 AI 활용 가능', '인터넷 검색과 ChatGPT 등 AI 도구 사용 가능', '생성형 AI를 제작 과정의 일부 또는 전체에 활용 가능',
+    'AI 사용 가능.', 'AI로 만든 코드와 영상도 가능합니다.', '제출 자료의 작성 및 편집 과정에서 AI 도구를 활용하셔도 됩니다.', '직접 촬영·편집 또는 AI 활용 가능', '인터넷 검색과 ChatGPT 등 AI 도구 사용 가능', '생성형 AI를 제작 과정의 일부 또는 전체에 활용 가능',
     '이미지 생성 AI와 영상 생성 및 편집 AI, 음성 합성 등 AI 활용이 가능하며, 출품 시 활용 여부와 내역을 기재합니다.',
     '생성형 AI가 직접 또는 실질적으로 생성한 캐릭터 이미지도 최종 출품작으로 제출할 수 있습니다.',
     'Generative AI tools and external public libraries are permitted.', 'Participants may use Excel, Python, Power BI, Tableau or any other suitable AI tools for dataset analysis.',
@@ -45,7 +46,7 @@ describe('혼자 내도 되는 문장', () => {
 });
 
 describe('AC-128 조항 칸이 빈 공고도 모음에 나온다', () => {
-  const body: Record<string, string[]> = { ok: ['AI 사용 가능.'], ban2: ['ChatGPT 등 AI를 활용하지 않고 본인의 경험을 직접 작성해 주세요.'], dup: ['다른 장학금과 중복수혜 가능'], solo: ['개인 또는 팀'] };
+  const body: Record<string, string[]> = { ok: ['이미지 생성 AI 등 AI 활용이 가능하며, 활용 내역을 기재합니다.'], ban2: ['ChatGPT 등 AI를 활용하지 않고 본인의 경험을 직접 작성해 주세요.'], dup: ['다른 장학금과 중복수혜 가능'], solo: ['개인 또는 팀'] };
   const lines = (u: string) => body[u.split('/').pop()!] ?? [];
   const ls = [L('ok'), L('ban', { aiUse: 'FORBIDDEN' }), L('ban2', { aiUse: 'FORBIDDEN' }), L('polish', { aiUse: 'FORBIDDEN' }), L('dup'), L('solo')].map((l) => withBodyAi(l, lines(l.url)));
   const ban: Record<string, string> = { ban: 'AI 제작 작품은 응모할 수 없습니다.', polish: '생성형 AI는 맞춤법·문장 다듬기 등 보조적 활용만 가능하며 내용 구성은 본인 직접 작성 필수' };
@@ -60,4 +61,12 @@ describe('AC-128 조항 칸이 빈 공고도 모음에 나온다', () => {
     expect(soloList(ls, '2027-01-01', lines).map((x) => x.listing.slug)).toEqual(['solo']);
   });
   it('이미 금지인 공고는 허용으로 바뀌지 않는다', () => expect(withBodyAi(L('x', { aiUse: 'FORBIDDEN' }), ['AI 사용 가능.']).aiUse).toBe('FORBIDDEN'));
+});
+
+describe('AC-128-6 줄여 옮긴 문장은 원래 문장으로', () => {
+  it.each(readClauseQuotes())('$said', (r) => {
+    const got = clauseLines(new Map([[r.url, { url: r.url, lines: ['앞줄', r.said], at: '' }]]))(r.url);
+    expect(got).toEqual(r.quote ? ['앞줄', r.quote] : ['앞줄']);
+    if (r.quote) expect(aiAllowQuote([r.quote]) ?? aiBanSentence([r.quote]) ?? duplicateQuote([r.quote])?.quote).toBe(r.quote);
+  });
 });

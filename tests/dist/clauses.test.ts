@@ -4,16 +4,15 @@ import { dedupeSameTitle } from '../../src/domain/topic.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { clausePreview, clauseCollections, withBodyAi } from '../../src/domain/clausePreview.ts';
-import { shownBodies } from '../../src/adapters/bodyStore.ts';
+import { clausePreview, clauseCollections } from '../../src/domain/clausePreview.ts';
+import { clauseLines, withoutUnfound } from '../../src/adapters/bodyStore.ts';
 import { applyAiBan, listRows } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
 // AC-70·71 (SPEC §19) — AWS 빌드 여부는 pro 링크로 판별
 const data = siteData();
-const kit = JSON.parse(readFileSync('data/kit.json', 'utf8')), bodies = shownBodies();
-const lines = (url: string) => bodies.get(url)?.lines ?? [];
-const ls = listRows(dedupeSameTitle(applyAiBan(data.listings as any[], kit).map((l) => withBodyAi(l, lines(l.url))).filter((l) => isOpenAt(l, buildDay(), buildTime()))) as any, buildDay()) as any[]; // §37: 공개 목록은 중복 한 줄 // 목록·모음은 열린 공고만(SPEC §31)
+const kit = JSON.parse(readFileSync('data/kit.json', 'utf8')), lines = clauseLines();
+const ls = listRows(dedupeSameTitle(applyAiBan(data.listings as any[], kit).filter((l) => isOpenAt(l, buildDay(), buildTime()))) as any, buildDay()) as any[]; // §37: 공개 목록은 중복 한 줄 // 목록·모음은 열린 공고만(SPEC §31)
 const aws = existsSync('dist/pro/index.html');
 const page = (slug: string) => readFileSync(`dist/g/${slug}/index.html`, 'utf8');
 
@@ -90,7 +89,7 @@ describe('AC-81 ai-ok', () => {
 // AC-84 (SPEC §23) 1인 참가 가능 · 11월 마감 목록
 import { soloList, SOLO_MIN } from '../../src/application/soloList.ts';
 describe('AC-84 solo', () => {
-  const all = soloList(ls as any, buildDay(), lines);
+  const all = soloList((ls as any[]).map(withoutUnfound()) as any, buildDay(), lines);
   const r = all.length >= SOLO_MIN ? all : []; // 화면과 같은 규칙: 3건 미만이면 목록을 싣지 않는다(data.ts solo, SPEC §23). 12/24 남은 건수가 2라 날만 지나도 깨졌다
   it('항목 수·링크·인용·sitemap·금지 토큰·/pro 입구', () => {
     const h = readFileSync(`dist/solo/${data.generatedAt}/index.html`, 'utf8');

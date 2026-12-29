@@ -9,7 +9,7 @@ import { isOpen } from '../src/domain/freshness.ts';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { withTrack } from '../src/domain/tracks.ts';
 import { readMoved } from '../src/adapters/movedFile.ts';
-import { shownBodies } from '../src/adapters/bodyStore.ts';
+import { clauseLines } from '../src/adapters/bodyStore.ts';
 import { withBodyAi } from '../src/domain/clausePreview.ts';
 import { withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
 import { readLending } from '../src/adapters/lendingStore.ts';
@@ -19,8 +19,8 @@ const today = buildDay();
 const nowHM = buildTime();
 const tracks = readDeadlineTracks();
 const kit = existsSync('data/kit.json') ? JSON.parse(readFileSync('data/kit.json', 'utf8')) : null;
-const bodies = shownBodies(); // §128 공고 내용에서 읽은 AI 허용도 웹 화면과 같게
-const listings = appDataListings(readListings(LISTINGS_PATH).listings.map(withoutCell).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)), kit).map((l) => withBodyAi(l, bodies.get(l.url)?.lines ?? [])); // §70 부문별 마감 · // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
+const linesOf = clauseLines(); // §128 공고 내용에서 읽은 AI 허용도 웹 화면과 같게
+const listings = appDataListings(readListings(LISTINGS_PATH).listings.map(withoutCell).map((l) => withTrack(l, tracks.get(l.url), today, nowHM)), kit).map((l) => withBodyAi(l, linesOf(l.url))); // §70 부문별 마감 · // §64 웹 화면과 같은 AI 금지 반영(data.ts allListings와 같은 kit)
 const rows = catalogRows(listings, today, nowHM);
 
 mkdirSync('dist/app-data/g', { recursive: true });
