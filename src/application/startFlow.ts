@@ -1,7 +1,7 @@
 // SPEC v1.0 AC-40~42 — 내 조건 → 추천 3개 → 준비 틀. 판단은 전부 공용 core(@gonggokok/core, 앱·미니앱과 같은 코드),
 // 여기는 웹 공개 공고 → core 공고 옮기기와 화면 모델만.
 import {
-  isAudition, isOpen, decodePool as decodeCore, type Listing as CoreListing, type ClauseKind,
+  eligibilityEvidence, judgeEligibility, quoteAgeRange, STATUSES, type Conditions, isAudition, isOpen, decodePool as decodeCore, type Listing as CoreListing, type ClauseKind,
 } from '@gonggokok/core';
 import type { PublicListing } from '../domain/listing.ts';
 import { nameDue, rollRows, withTrack, type DeadlineTrack } from '../domain/tracks.ts';
@@ -55,9 +55,26 @@ export function urlOrder<T extends { url: string }>(listings: readonly T[]): T[]
   return [...listings].sort((a, b) => { const x = key(a.url), y = key(b.url); return x < y ? -1 : x > y ? 1 : 0; });
 }
 
+// AC-67-6 원문과 상세 자료는 유지하고 추천용 미확인 인용만 줄인다.
+const profiles: Conditions[] = STATUSES.flatMap(status => [null, 19, 30].flatMap(age => {
+  const c: Conditions = {status, age, field:'무관', goals:[], hoursPerWeek:8, region:null, mode:'온라인만'};
+  return status === '졸업·취준' ? [c, {...c, employed:true as const}] : [c];
+}));
+function compactQuote(l: CoreListing): CoreListing {
+  const q = l.eligibilityQuote;
+  if (!l.constraints.unsure || !q || q.length <= 34 || !/[가-힣]/.test(q)) return l;
+  const prefix = Array.from(q).slice(0,32).join('').trimEnd();
+  if (!prefix || (PRE_FOUNDER.test(q) && !PRE_FOUNDER.test(prefix))) return l;
+  const short = {...l, eligibilityQuote:prefix + '…'};
+  if (String(quoteAgeRange(q)) !== String(quoteAgeRange(prefix))) return l;
+  return profiles.every(c => judgeEligibility(l,c) === judgeEligibility(short,c) &&
+    eligibilityEvidence(l,c).verdict === eligibilityEvidence(short,c).verdict &&
+    eligibilityEvidence(l,c,'ranking').verdict === eligibilityEvidence(short,c,'ranking').verdict) ? short : l;
+}
+
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */
 export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set(), agency: ReadonlyMap<string, string> = new Map(), cash: ReadonlyMap<string, NonNullable<CoreListing['cash']>> = new Map()): CoreListing[] {
-  return poolOrder(listings, today).map((l) => { const c = toCoreListing(l, prep[l.slug], lend.has(l.slug)), ag = agency.get(l.slug), won = cash.get(l.slug); return { ...c, ...(ag ? { agency: ag } : {}), ...(won ? { cash: won } : {}) }; });   // §89 19칸 = 기업마당 사업수행기관
+  return poolOrder(listings, today).map((l) => { const c = compactQuote(toCoreListing(l, prep[l.slug], lend.has(l.slug))), ag = agency.get(l.slug), won = cash.get(l.slug); return { ...c, ...(ag ? { agency: ag } : {}), ...(won ? { cash: won } : {}) }; });   // §89 19칸 = 기업마당 사업수행기관
 }
 
 /** 오늘(KST) YYYY-MM-DD — 화면 스크립트가 날짜 계산을 직접 하지 않게(AC-64) */
