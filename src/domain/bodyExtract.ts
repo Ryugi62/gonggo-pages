@@ -286,6 +286,8 @@ export function bodyLines(url: string, name: string, raw: string, deadline: stri
 const WHO_LABEL = '(?:참가|참여|지원|신청|응모|모집|공모|출품|접수|응시|입주|선발|교육)?\\s*(?:자격|대상)(?:자|\\s*요건|\\s*조건)?';
 const WHO_LINE = new RegExp(`^[^\\p{L}\\p{N}]*(?:\\d{1,2}[.)]\\s*)?${WHO_LABEL}\\s*[:：]\\s*(\\S.*)`, 'u');
 const WHO_TITLE = /자격|대상|eligib|who can/i, NOT_WHO = /시상|수상|제외|유의|주의|우대|대상작|작품|혜택|심사|지원\s*내용/;
+/** 「모집대상: …」 한 줄 다음에 오는 다른 칸 — 자격에 딸려 오지 않게 끊는다(§117) */
+const NOT_WHO_NEXT = /^[^\p{L}\p{N}]*(?:(?:모집|선발)\s*(?:인원|절차|기간|방법)|활동\s*(?:기간|시간|사간|장소|일정|빈도|혜택|내용)|신청\s*방법|봉사\s*시간|인터뷰|참가비|집결|주관|주최|혜택)\s*(?:예정일)?\s*[:：]/u;
 /**
  * 원문이 말하는 자격 — 공고 내용으로 싣지 못한 묶음(주소가 섞임 등)과 「모집대상: …」 한 줄까지 본다. 판정에만 쓰고 이름표는 뗀다.
  * AC-66-20(12/23 채점: 「만 19~34세」가 화면 어디에도 없이 「누구나」로 나오던 공고)
@@ -300,7 +302,7 @@ export function whoSaid(url: string, raw: string): string[] {
     if (inline && !(/^[^\p{L}]*대상\s*[:：]/u.test(all[i].text) && /\d\s*(?:만\s*)?(?:원|명|팀|점|건)|상장|상품/.test(inline[1]!)) && !NOT_WHO.test(all[i].text.split(/[:：]/)[0]!)) out.push(inline[1]!);
     else if (!(marks[i] && WHO_TITLE.test(marks[i]!.text) && !NOT_WHO.test(marks[i]!.text))) continue;
     for (let k = i + 1; k < all.length && out.length < 8; k++) {
-      if (marks[k] || (inline && !/^(?:[-–·•*※]|\S.{0,14}[:：].*\d\s*세)/.test(all[k].text)) || WHO_LINE.test(all[k].text)) break;
+      if (marks[k] || (inline && !/^(?:[-–·•*※]|\S.{0,14}[:：].*\d\s*세)/.test(all[k].text)) || WHO_LINE.test(all[k].text) || (inline && NOT_WHO_NEXT.test(all[k].text))) break;
       if (all[k].text) out.push(all[k].text.replace(BULLET, '').trim());
     }
     const clean = out.map(stripAddress).filter((l) => l && !HARD.test(l) && !ASIDE.test(l) && !/^접수\s*(?:시작|마감|기간)/.test(l) && !PORTAL.test(l) && !findForbidden(l).length);

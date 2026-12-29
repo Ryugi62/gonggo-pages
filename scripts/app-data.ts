@@ -9,6 +9,7 @@ import { isOpen } from '../src/domain/freshness.ts';
 import { readDeadlineTracks } from '../src/adapters/deadlineFixStore.ts';
 import { withTrack } from '../src/domain/tracks.ts';
 import { readMoved } from '../src/adapters/movedFile.ts';
+import { withCriteriaLines } from '../src/adapters/criteriaLinesFile.ts';
 import { readLending } from '../src/adapters/lendingStore.ts';
 import { LISTINGS_PATH, buildDay, buildTime } from '../src/infrastructure/config.ts';
 
@@ -27,7 +28,9 @@ writeFileSync('dist/app-data/404.json', JSON.stringify({ error: 'not_found' }));
 const bySlug = new Map(listings.map((l) => [l.slug, l]));
 // 앱 상세도 웹에서 공개한 인용·심사 항목만 사용한다. 목록의 무료 필드는 그대로 둔다.
 const prep=existsSync("data/prep.json") ? JSON.parse(readFileSync("data/prep.json","utf8")) : {};
-const quotes=kitFor(kit??{},rows.map(r=>r.slug));
+const full=Object.fromEntries(rows.map(r=>[r.slug,withCriteriaLines(kit?.[r.slug])])); // §122 끝까지 이은 인용부터 읽는다. 잘린 인용이 껍데기 글로 걸러진 공고도 이은 글은 싣는다
+const quotes=kitFor(full,rows.map(r=>r.slug));
+for(const [k,q] of Object.entries(quotes))if(full[k]?.criteriaLines&&q.criteriaQuote)quotes[k]={...q,criteriaLines:full[k].criteriaLines}; // §118 준비 화면이 읽는 나눈 줄
 const lend=readLending(listings);
 if(findForbidden(JSON.stringify(quotes)).length)throw Error('공개 인용에 금지된 정보가 있습니다');
 for (const r of rows) {

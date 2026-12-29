@@ -30,6 +30,8 @@ export function takeWho(lines: readonly string[], head: string | undefined): { w
 /** 심사 기준이 공고 내용에 이미 있는지 — 심사 제목이 있고 낱말 열에 여섯이 본문에 있으면 같은 말이다 */
 export function criteriaInBody(criteria: readonly string[], lines: readonly string[]): boolean {
   if (!lines.some((l) => isBodyHead(l) && /심사\s*기준|평가\s*기준|배점|judging|criteria/i.test(l))) return false;
-  const all = lines.join(' '), words = criteria.join(' ').split(/[^0-9A-Za-z가-힣]+/).filter((w) => w.length > 1);
+  const all = lines.join(' ');
+  if (criteria.filter((l) => l.length <= 30 && !/[:：\d]/.test(l) && !all.includes(l)).length > 2) return false; // 본문에는 둘째 라운드 기준만 있는 공고 — 이름만 적힌 항목이 셋 넘게 빠졌으면 같은 말이 아니다(§122)
+  const words = criteria.join(' ').split(/[^0-9A-Za-z가-힣]+/).filter((w) => w.length > 1);
   return words.length > 0 && words.filter((w) => all.includes(w)).length >= words.length * 0.6;
 }

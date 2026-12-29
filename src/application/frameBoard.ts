@@ -1,6 +1,8 @@
 // SPEC §52 빈칸 1 — 준비 틀 채점표 화면 모델. 판단·문장은 공용 core(buildPrepFrame), 여기는 화면 줄과 kit 붙이기만.
 // 원문 인용은 「원문 인용」 배지 + 출처 링크, 없는 칸은 지어내지 않고 「원문에 없음」·「공개 안 됨」.
-import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame } from '@gonggokok/core';
+import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame, type QuoteLines } from '@gonggokok/core';
+
+export { quoteParts, foldedCount, type QuoteLines, type QuotePart } from '@gonggokok/core';   // 나누는 규칙은 앱과 같은 공용 하나(§118)
 
 export const BADGE_QUOTE = '원문 인용';
 export const BADGE_USUAL = '보통 보는 기준 · 공식 아님';
@@ -29,6 +31,12 @@ export const dropRepeatedCheck = (items: string[]): string[] => items.filter((t)
 export const moreSections = (b: { purpose: { badge: string | null; organizer: string | null }; judges: { badge: string | null } }): { purpose: boolean; judges: boolean } =>
   ({ purpose: !!b.purpose.badge || !!b.purpose.organizer, judges: !!b.judges.badge });
 
+/** §119 초안 제목이 모두 원문 인용 안에 있는가 — 글자와 숫자만 견준다 */
+export function headingsInQuote(quote: string, headings: readonly string[]): boolean {
+  const solid = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase(), q = solid(quote);
+  return headings.every((h) => q.includes(solid(h)));
+}
+
 export interface QuoteRow { badge: string | null; text: string; sourceUrl: string | null; english?: boolean; cut?: boolean }
 export interface FrameBoard {
   criteria: { official: boolean; badge: string; quote: string | null; sourceUrl: string; sub: string; english: boolean; cut: boolean; weightNote: string | null };
@@ -37,7 +45,7 @@ export interface FrameBoard {
   scorecard: string[];
 }
 
-/** 「원문 없음」「언급 없음」 같은 빈 표시와 너무 짧은 글은 인용으로 보이지 않는다 */
+/** 「원문 없음」「언급 없음」 같은 빈 표시와 너무 짧은 글은 인용으로 보이지 않는다. 사이트 단추 글은 공용 criteriaOnly가 먼저 뺀다(§121) */
 const EMPTY_MARK = /^(?:원문\s*(?:에\s*)?없|언급\s*없|없음|미기재|미열람|미확인|확인\s*불가|해당\s*없|못\s*읽|-)/;
 const usableQuote = (q: string | null): string | null => (q && q.trim().length >= 8 && !EMPTY_MARK.test(q.trim()) ? q : null);
 
@@ -74,6 +82,13 @@ export function attachKit(pool: Listing[], kit: Record<string, unknown>): Listin
 export function kitOfDetail(doc: unknown, slug: string): Record<string, unknown> {
   const d = doc as { slug?: unknown; raw?: { kit?: unknown } } | null;
   return d?.slug === slug && d.raw?.kit ? { [slug]: d.raw.kit } : {};
+}
+
+/** §118 같은 파일에 실린 나눈 심사 기준 줄 — parseKit이 모르는 칸이라 따로 읽는다 */
+export function kitLinesOf(doc: unknown, slug: string): QuoteLines | null {
+  const d = doc as { slug?: unknown; raw?: { kit?: { criteriaQuote?: unknown; criteriaLines?: unknown } } } | null;
+  const k = d?.slug === slug ? d.raw?.kit : undefined;
+  return typeof k?.criteriaQuote === 'string' && Array.isArray(k.criteriaLines) && k.criteriaLines.every((l) => typeof l === 'string') ? { q: k.criteriaQuote, lines: k.criteriaLines as string[] } : null;
 }
 
 /** 공개용 kit — 열린 공고 slug 중 인용이 하나라도 있는 것만 (원문에 없는 칸을 지어내지 않는다) */

@@ -104,7 +104,8 @@ export function confirmElig(l: Src, said: readonly string[], narrow: string | nu
   const hint = stripped && !land ? hintsOf(l, said.join('\n') || quote || '', narrow, korean || !text) : [];
   const has = (t: EligibilityTag, sure: boolean) => (sure || hint.includes(t) ? [t] : []);
   const tags = [...has('대학생', college), ...keep, ...has('누구나', anyone)] as EligibilityTag[];
-  const q = said.length && (cell ? PERSON.test(said.join('\n')) : stripped && !own) ? joinQuote(said) : quote;
+  const same = !!quote && !cell && squash(quote) === squash(said.join('')); // 이미 그 자격 줄 전부를 줄대로 담은 인용은 다시 잇지 않는다(§117)
+  const q = !same && said.length && (cell ? PERSON.test(said.join('\n')) : stripped && !own) ? joinQuote(said) : quote;
   const c: Constraints = { ...base, open: anyone, studentOnly: college && !anyone && !new RegExp(ALSO.source).test(text) };
   return { eligibilityQuote: q, tags, constraints: { ...c, ...(stripped || land ? { unsure: true } : {}), ...(land ? { abroad: landPhrase(land, [...lines, found!.said]) } : {}) } };
 }
@@ -127,9 +128,9 @@ function hintsOf(l: Src, e: string, narrow: string | null, korean: boolean): Eli
   if (korean && !narrow && (OPEN_WORD.test(e) || /제한\s*없음|일반인/.test(e.replace(ONE_CELL, ' '))) && !LONE_CELL.test(e.trim()) && !BOUND.test(e) && !GROUP_ANYONE.test(e) && !NAME_NARROW.test(l.name) && !/거주자?만|직장인\s*만|재학|\d\s*(?:세)?\s*[~∼–-]\s*\d{1,2}\s*세|이하|미만/.test(e)) out.push('누구나');
   return out;
 }
-/** 화면의 자격 인용 — 280자까지 줄 단위로 */
+/** 화면의 자격 인용 — 280자까지 줄 단위로. 「Eligibility:」 이름표가 남으면 모음 사이트 분류칸으로 읽혀 화면에서 빠지니 뗀다(§117) */
 function joinQuote(said: readonly string[]): string {
   let q = '';
-  for (const x of said) { if (q && q.length + x.length > 280) break; q += (q ? ' ' : '') + x; }
+  for (const y of said) { const x = y.replace(/^Eligibility\s*:\s*(?=\S)/i, ''); if (q.includes(x)) continue; if (q && q.length + x.length > 280) break; q += (q ? ' ' : '') + x; }
   return q;
 }

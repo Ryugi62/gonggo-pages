@@ -27,6 +27,7 @@ import { eligibilityText } from '../../domain/displayText.ts';
 import { teamlessKind, type Teamless } from '../../domain/teamless.ts';
 import kitFile from '../../../data/kit.json';
 import prepFile from '../../../data/prep.json';
+import { withCriteriaLines } from '../criteriaLinesFile.ts';
 import { withoutCell } from '../../domain/eligConfirm.ts';
 import { shownBodies } from '../bodyStore.ts';
 import { readLending } from '../lendingStore.ts';
@@ -101,7 +102,8 @@ export function sitePaths(): string[] {
 }
 
 /** SPEC §64 — 상세 고유 본문 블록 재료(kit·prep 인용 칸). 자료에 없으면 undefined */
-export const kitOf = (slug: string) => (kitFile as Record<string, { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null; aiBanQuote?: string | null }>)[slug];
+type SiteKit = { purposeQuote?: string | null; criteriaQuote?: string | null; judgesQuote?: string | null; aiBanQuote?: string | null; source?: string; criteriaLines?: readonly string[] };
+export const kitOf = (slug: string) => withCriteriaLines((kitFile as Record<string, SiteKit>)[slug]); // §116 심사 기준은 원문 줄대로
 export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, unknown> }).items ?? prepFile as Record<string, unknown>)[slug] as { judging?: string | null; deliverable?: string | null } | undefined;
 
 /** SPEC §66 — 원문에서 옮긴 공고 내용(data/body.jsonl) */

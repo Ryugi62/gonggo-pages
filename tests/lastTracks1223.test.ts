@@ -12,10 +12,10 @@ const all = readListings('data/listings.json').listings, tracks = readDeadlineTr
 const get = (s: string) => all.find((l) => l.slug.startsWith(s))!;
 const at = (s: string, day: string) => { const l = get(s); return withTrack(l, tracks.get(l.url), day); };
 describe('남은 마감', () => {
-  it('Build Setu는 신청 12/24, 지나면 제출 12/31 02:00(한국 시각)이고 일정에 둘 다', () => {
-    expect(at('build-setu-2026', '2026-12-23')).toMatchObject({ deadline: '2026-12-24', track: '신청' });
-    expect(at('build-setu-2026', '2026-12-25')).toMatchObject({ deadline: '2026-12-31', deadlineTime: '02:00', track: '신청한 팀 제출' });
-    expect(deadlineEvents(at('build-setu-2026', '2026-12-23'), 'https://x.kr', '2026-12-23').map((e) => e.date)).toEqual(['2026-12-24', '2026-12-31']);
+  it('Build Setu는 주최가 늘린 신청 12/30 01:30, 지나면 제출 12/31 02:00(한국 시각)이고 일정에 둘 다(12/29 다시 봄)', () => {
+    expect(at('build-setu-2026', '2026-12-29')).toMatchObject({ deadline: '2026-12-30', deadlineTime: '01:30', track: '신청' });
+    expect(at('build-setu-2026', '2026-12-31')).toMatchObject({ deadline: '2026-12-31', deadlineTime: '02:00', track: '신청한 팀 제출' });
+    expect(deadlineEvents(at('build-setu-2026', '2026-12-29'), 'https://x.kr', '2026-12-29').map((e) => e.date)).toEqual(['2026-12-30', '2026-12-31']);
   });
   it('HACKnSKY는 주최 대학 1/5, 다른 학교 1/6', () => {
     expect(at('hacknsky-2027', '2026-12-23')).toMatchObject({ deadline: '2027-01-05', track: '주최 대학 학생' });

@@ -32934,7 +32934,7 @@
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213801"
     }
    ],
@@ -50385,7 +50385,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113896"
     }
    ],
@@ -71365,30 +71365,6 @@
    "rolling": false,
    "url": "https://worldengineeringday.net/hackathon/",
    "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-yg-audition-tour-cfb44c03",
-   "name": "2027 YG AUDITION TOUR",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-13",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/370686",
-   "organizer": "YG엔터테인먼트",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
@@ -93830,8 +93806,8 @@
    "name": "Build Setu 2026: National Prototype & Ai Hackathon",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2026-12-24",
-   "deadlineTime": null,
+   "deadline": "2026-12-30",
+   "deadlineTime": "01:30",
    "rolling": false,
    "url": "https://unstop.com/hackathons/build-setu-2026-national-prototype-ai-hackathon-gyan-setu-1837448",
    "organizer": "Gyan Setu",
@@ -98304,8 +98280,8 @@
    "name": "Data-Tales",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2026-12-27",
-   "deadlineTime": null,
+   "deadline": "2026-12-30",
+   "deadlineTime": "03:29",
    "rolling": false,
    "url": "https://unstop.com/competitions/data-tales-detox-1875005",
    "organizer": "DETOX",
@@ -101488,7 +101464,7 @@
    "url": "https://allforyoung.com/posts/91099",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "국민내일배움카드 발급 가능자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -101638,7 +101614,7 @@
    "url": "https://www.superookie.com/activities/6abf195fa86b153df16e3d92",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "job_requirement: 대학생, 직장인/일반인. 패션·스타일링에 관심 있는 분, 체형에 맞는 스타일을 찾고 싶은 분, 촬영에 적극 참여 가능한 분(얼굴 촬영 없음). 활동지역 서울 about_job: 체형·개인 스타일 분석 후 스타일링을 추천받고, 추천 의상을 입어 Before & After 촬영을 합니다. 촬영 결과물은 홈페이지·SNS 콘텐츠로 쓰",
+   "eligibilityQuote": "대학생, 직장인/일반인. 패션·스타일링에 관심 있는 분, 체형에 맞는 스타일을 찾고 싶은 분, 촬영에 적극 참여 가능한 분(얼굴 촬영 없음). 활동지역 서울",
    "tags": [
     "대학생",
     "누구나"
@@ -101851,7 +101827,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37323",
    "organizer": "고양시청소년재단",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "고양시 거주 / 고양시 소재 학교 재학 중인 12~24세 청소년(중등~대학 연령대)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -102313,7 +102289,7 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113432",
    "organizer": "고양시 토당청소년수련관",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "문화예술 기획에 관심이 있는 청년(20-24세)",
    "tags": [
     "청년"
    ],
@@ -103280,7 +103256,7 @@
    "url": "https://unstop.com/competitions/national-bio-innovation-challenge-2026-fakir-mohan-university-balasore-odisha-1871382",
    "organizer": "Fakir Mohan University, Balasore, Odisha",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all currently enrolled school and college students across India (individual participation or teams of 2 members).",
+   "eligibilityQuote": "Open to all currently enrolled school and college students across India (individual participation or teams of 2 members).",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -103589,7 +103565,7 @@
    "url": "https://unstop.com/hackathons/uec-buildfest-hackathon-2027-uec-buildfest-ujjain-engineering-college-uec-ujjain-1857225",
    "organizer": "Ujjain Engineering College (UEC), Ujjain",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all undergraduate and postgraduate college students across India. Cross-college and cross-year teams are allowed. Team Size: 2 to 4 members per team.",
+   "eligibilityQuote": "Open to all undergraduate and postgraduate college students across India. Cross-college and cross-year teams are allowed. Team Size: 2 to 4 members per team.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -103666,7 +103642,7 @@
    "url": "https://linkareer.com/activity/366316",
    "organizer": "울산항만공사",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "대한민국 국민 누구나(개임/팀 가능, 팀 구성 인원에 제한 없음)",
    "tags": [
     "누구나"
    ],
@@ -103959,7 +103935,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127899",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "농업경영정보를 등록한 농업경영체로서 녹비작물 종자를 재배하려는 농지, 유기ㆍ무농약인증 및 일반 농산물을 재배하는 농지",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -104719,12 +104695,12 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "경북대학교 첨단정보통신융합산업기술원에서는 대구 앵커 사업 ‘3-2) 기업집적지 현장캠퍼스 운영’ 단위과제 수행과 관련하여 디지털전환을 통한 경쟁력 강화를 지원하고자 지원대상 기업을 모집합니다. ☞ 대구광역시에 본사, 지사, 공장, 연구소 중 하나 이상 소재…",
+     "quote": "경북대학교 첨단정보통신융합산업기술원에서는 대구 앵커 사업 ‘3-2) 기업집적지 현장캠퍼스 운영’ 단위과제 수행과 관련하여 디지털전환을 통한 경쟁력 강화를 지원하고자 지원대상 기업을 모집합니다. ☞ 대구광역시에 본사, 지사, 공장, 연구소 중 하나 이상 소재",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127962"
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "대구광역시에 본사, 지사, 공장, 연구소 중 하나 이상 소재 - 경북대 소속 인력(전임, 비전임 교수, 연구원 등) 및 기업지원기관(연구소 포함)과 공동으로 컨소시엄을 구성하여 신청 가능 - 지원분야 : 디지털 제조 관련 전후방 분야(제조 디지털전환 全분야) ※ 제조와 직접적으로 연계되지 않은 분야(예: 마케팅, 유통 등)는 지원 제외…",
+     "quote": "대구광역시에 본사, 지사, 공장, 연구소 중 하나 이상 소재 - 경북대 소속 인력(전임, 비전임 교수, 연구원 등) 및 기업지원기관(연구소 포함)과 공동으로 컨소시엄을 구성하여 신청 가능 - 지원분야 : 디지털 제조 관련 전후방 분야(제조 디지털전환 全분야) ※ 제조와 직접적으로 연계되지 않은 분야(예: 마케팅, 유통 등)는 지원 제외",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127962"
     }
    ],
@@ -105021,7 +104997,7 @@
    "url": "https://www.campuspick.com/activity/view?id=36876",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "만 18세 이상 성인 (20세 이상)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -105153,7 +105129,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128377",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "‘25년 또는 ’26년 연 매출액 0원 초과 3억원 이하인 소상공인\n개업연월일이 2026년 8월 31일 이전(당일 포함)인 사업자 ※사업자등록증상 개업연월일 기준\n신청 당시 휴ㆍ폐업 상태가 아닐 것(국세청 신고 기준)\n사업자등록증상 사업장 소재지가 부산광역시인 경우 ※ 대표자 주소지가 아닌 사업장 소재지 기준",
    "tags": [
     "창업자"
    ],
@@ -105913,7 +105889,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "2025년 연매출액(부가세 포함) 2억원 이하 광산구 임차 소상공인",
    "tags": [
     "창업자"
    ],
@@ -106508,7 +106484,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125893",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "아래 조건을 모두 충족하는 제주도 내 소상공인\n나이: 가입일 기준 보험나이 만 20세 ~ 65세 (주민등록상 생년월일 기준 만 나이 6개월 미만 절사, 6개월 이상은 1년 산정)\n사업장: 사업자등록상 사업장 소재지가 제주특별자치도일 것\n대출: 신청일 현재 도내 제도권 금융기관 대출 잔액이 1,000만 원 이상일 것 (한국신용정보원 신용정보조회 확인 기준)",
    "tags": [
     "창업자"
    ],
@@ -107290,7 +107266,7 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110894",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "제한없음",
+   "eligibilityQuote": "꼼마의 무드를 자신만의 스타일로 표현하고 일상 속 스타일링 기록을 즐기시는 분",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -109493,7 +109469,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125569",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "근로자를 고용하여 산업재해보상보험에 가입한 사업 또는 사업장의 사업주",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -110838,7 +110814,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "한국인터넷진흥원은 가명정보의 안전한 활용 및 활성화를 위해 법ㆍ제도 및 기술 분야 전문가로 구성된 가명정보 전문가 풀을 운영하고 있습니다. 가명정보 활용에 전문적인 도움이 필요한 중소ㆍ영세기업 및 개인연구자(대학생 등)를 대상으로 필요한 분야의 전문가를 연결하고 전문가 활동을 지원합니다. ☞ 중소ㆍ영세기업 및 개인연구자…",
+     "quote": "한국인터넷진흥원은 가명정보의 안전한 활용 및 활성화를 위해 법ㆍ제도 및 기술 분야 전문가로 구성된 가명정보 전문가 풀을 운영하고 있습니다. 가명정보 활용에 전문적인 도움이 필요한 중소ㆍ영세기업 및 개인연구자(대학생 등)를 대상으로 필요한 분야의 전문가를 연결하고 전문가 활동을 지원합니다. ☞ 중소ㆍ영세기업 및 개인연구자",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127749"
     }
    ],
@@ -111239,7 +111215,7 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113035",
    "organizer": "금융위원회",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "만 19세 ~ 39세위촉 예정일(’27.1.15일, 잠정) 기준 대한민국 국적 소지자",
    "tags": [
     "청년"
    ],
@@ -111402,7 +111378,7 @@
    "url": "https://linkareer.com/activity/367578",
    "organizer": "주식회사 도리당",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "도리당 매장·포장·배달 이용 고객 누구나",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -111688,7 +111664,7 @@
    "url": "https://linkareer.com/activity/367823",
    "organizer": "도서출판 득수",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "소설(단편) 부문 기성, 신인, 미등단 모두가능 (등단 유무에 관계없음)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -112238,7 +112214,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128398",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "'25년 연 매출액 0원 초과 1억 400만원 미만이며, 영업중인 소상공인",
    "tags": [
     "창업자"
    ],
@@ -113370,7 +113346,7 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113027",
    "organizer": "전남광주통합특별시 남구",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "18세 이상인 자로 전남광주통합특별시에 거주하거나 직장·학교를 다니는 자\n남구에 애정이 있고 SNS 계정이 있는 자\n사진·동영상에 관심이 많고 SNS 활용이 가능한 자\n구정 행사에 적극적으로 참여할 수 있는 자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -114264,7 +114240,7 @@
    "url": "https://unstop.com/hackathons/capture-the-flag-techkriti27-techkriti-1764472",
    "organizer": "Techkriti",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to undergraduate students, postgraduate students, and professionals worldwide.",
+   "eligibilityQuote": "Open to undergraduate students, postgraduate students, and professionals worldwide.",
    "tags": [
     "대학생"
    ],
@@ -114309,8 +114285,8 @@
    "name": "CaseCrux : The Case Study Challenge",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
+   "deadline": "2026-12-28",
+   "deadlineTime": "19:16",
    "rolling": false,
    "url": "https://unstop.com/competitions/casecrux-the-case-study-challenge-indian-institute-of-technology-iit-patna-1889793",
    "organizer": "Indian Institute of Technology (IIT), Patna",
@@ -114770,7 +114746,7 @@
    "url": "https://unstop.com/hackathons/code-n-compete-techkriti27-techkriti-1764474",
    "organizer": "Techkriti",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Students, including undergraduates and graduates, and professionals from across the world are eligible to participate.",
+   "eligibilityQuote": "Students, including undergraduates and graduates, and professionals from across the world are eligible to participate.",
    "tags": [
     "대학생"
    ],
@@ -115267,7 +115243,7 @@
    "name": "HackTheFashion Global'26",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2026-12-31",
+   "deadline": "2027-01-21",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://hackthefashion-global-26.devpost.com/",
@@ -115638,7 +115614,7 @@
    "url": "https://unstop.com/competitions/market-o-mania-fore-school-of-management-new-delhi-1889418",
    "organizer": "FORE School of Management (FSM), New Delhi",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to Undergraduate / Postgraduate / MBA students. Team Size: Interested candidates can register in groups of 2–4 members on the Unstop platform. Team Composition: Qualifying teams must retain their original Round 1 team composition throughout all subsequent rounds.",
+   "eligibilityQuote": "Open to Undergraduate / Postgraduate / MBA students. Team Size: Interested candidates can register in groups of 2–4 members on the Unstop platform. Team Composition: Qualifying teams must retain their original Round 1 team composition throughout all subsequent rounds.",
    "tags": [
     "대학생"
    ],
@@ -116628,7 +116604,7 @@
    "url": "https://unstop.com/competitions/yesm-pa-writo-essay-writing-competition-jadavpur-university-kolkata-1827124",
    "organizer": "Jadavpur University (JU), Kolkata",
    "prize": null,
-   "eligibilityQuote": "Eligibility: The event is open to enrolled high school (+2), undergraduate and postgraduate students of any discipline. The event is open to enrolled high school (+2), undergraduate and postgraduate students of any discipline.",
+   "eligibilityQuote": "The event is open to enrolled high school (+2), undergraduate and postgraduate students of any discipline.",
    "tags": [
     "대학생"
    ],
@@ -116703,7 +116679,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37375",
    "organizer": "법무법인 해율",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "법에 관심있는 모든 대학생 (휴학생, 졸업유예생 포함)",
    "tags": [
     "대학생"
    ],
@@ -117234,7 +117210,7 @@
    "name": "HACK WITH GDG S4 (Devfolio)",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-01",
+   "deadline": "2027-01-26",
    "deadlineTime": "03:29",
    "rolling": false,
    "url": "https://hack-with-gdg-s4.devfolio.co/",
@@ -117606,7 +117582,7 @@
    "name": "Thousand Faces - Ignisense 2027",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-01",
+   "deadline": "2026-12-25",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/thousand-faces-ignisense-2027-siib-pune-1852453",
@@ -118175,7 +118151,7 @@
    "url": "https://unstop.com/hackathons/operation-blackout-doomsday-protocol-ctf-operation-blackout-doomsday-protocol-ctf-exoquest-1841367",
    "organizer": "ExoQuest",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to All",
+   "eligibilityQuote": "Open to All",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -118319,8 +118295,8 @@
    "name": "Tech Auction - Asgard’s Bidding",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-02",
-   "deadlineTime": null,
+   "deadline": "2026-12-26",
+   "deadlineTime": "15:40",
    "rolling": false,
    "url": "https://unstop.com/competitions/tech-auction-asgards-bidding-vision-beyond-tomorrow-avantika-university-1864324",
    "organizer": "Avantika University",
@@ -119150,13 +119126,7 @@
     "unsure": true,
     "abroad": "인도에 있는 학교 학생만"
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Open to all college students across India",
-     "source": "https://unstop.com/competitions/conceptio-2027-manipal-entrepreneurship-summit-2027-manipal-institute-of-technologymanipal-1860128"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -119556,7 +119526,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37438",
    "organizer": "주식회사 벡터컴",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "한일 문화와 교류에 관심이 있는 분이라면 누구나",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -119702,8 +119672,8 @@
    "name": "NOC Zero: Learn. Build. Fix.",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-03",
-   "deadlineTime": null,
+   "deadline": "2026-12-28",
+   "deadlineTime": "15:47",
    "rolling": false,
    "url": "https://unstop.com/hackathons/noc-zero-learn-build-fix-iit-madras-1836653",
    "organizer": "Indian Institute of Technology (IIT), Madras",
@@ -119803,7 +119773,7 @@
    "name": "Simulation Rush",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-03",
+   "deadline": "2026-12-29",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/simulation-rush-elan-nvision-2027-iit-hyderabad-1845942",
@@ -120411,7 +120381,7 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113036",
    "organizer": "국민권익위원회",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "19세~39세* 대한민국 청년",
    "tags": [
     "청년"
    ],
@@ -120614,7 +120584,7 @@
    "url": "https://unstop.com/competitions/abhivriddhi-2027-goa-institute-of-management-gim-goa-1856755",
    "organizer": "Goa Institute of Management (GIM), Goa",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to ug/pg students across india (MBA, MBBS, B.Tech, MPH, etc.), working professionals Abhivriddhi 2027 is open to UG and PG students across india.",
+   "eligibilityQuote": "Open to ug/pg students across india (MBA, MBBS, B.Tech, MPH, etc.), working professionals Abhivriddhi 2027 is open to UG and PG students across india.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -120857,7 +120827,7 @@
    "clauses": [
     {
      "kind": "TEAM",
-     "quote": "l will be invited to participate in the offline hackathon. Round 2 – Grand Offline Hackathon: Shortlisted teams must pay a participation fee of ₹799 per team of…",
+     "quote": "Shortlisted teams must pay a participation fee of ₹799 per team of 4 members to confirm their participation in the offline hackathon.",
      "source": "https://unstop.com/hackathons/hack-krmu-60-kr-mangalam-university-1867659"
     }
    ],
@@ -121288,7 +121258,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37253",
    "organizer": "교육부, 충청남도, 한국연구재단, 충남앵커센터",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "창업에 관심 있는 누구나 신청 가능!",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -121951,7 +121921,7 @@
    "url": "https://www.allforyoung.com/posts/88431",
    "organizer": "FINGOO",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "TypeScript 기반 NestJS 프레임워크를 활용한 REST API 개발 경험\nPostgreSQL 기반 데이터 모델링 경험이 있으며, TypeORM을 활용한 Entity 매핑 및 연관 관계 설정 경험",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -121969,8 +121939,8 @@
    "name": "GitSyn – 60-Second Startup Pitch Challenge 2027 | ₹10,000 Prize Pool",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-05",
-   "deadlineTime": null,
+   "deadline": "2026-12-27",
+   "deadlineTime": "15:59",
    "rolling": false,
    "url": "https://unstop.com/competitions/gitsyn-60-second-startup-pitch-challenge-2027-rs10000-prize-pool-gitsyn-1885609",
    "organizer": "Gitsyn",
@@ -122414,8 +122384,8 @@
    "name": "The Big Student Challenge 2027",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-05",
-   "deadlineTime": null,
+   "deadline": "2026-12-27",
+   "deadlineTime": "15:59",
    "rolling": false,
    "url": "https://unstop.com/quiz/the-big-student-challenge-2027-gitsyn-1883341",
    "organizer": "Gitsyn",
@@ -122684,8 +122654,8 @@
    "name": "0xTi 2.0",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-06",
-   "deadlineTime": null,
+   "deadline": "2027-01-01",
+   "deadlineTime": "15:42",
    "rolling": false,
    "url": "https://unstop.com/hackathons/0xti-20-hactivate-2027-rajalakshmi-engineering-college-rec-chennai-1888373",
    "organizer": "Rajalakshmi Engineering College (REC), Chennai",
@@ -122850,7 +122820,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128477",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "공고일 현재 공사금액 50억원 이상 건설현장을 시공 중인 종합건설업체(원청사, 시공능력평가순위 무관)",
    "tags": [
     "창업자"
    ],
@@ -123214,8 +123184,8 @@
    "name": "CHEM-HACK ’27",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-06",
-   "deadlineTime": null,
+   "deadline": "2027-01-01",
+   "deadlineTime": "15:42",
    "rolling": false,
    "url": "https://unstop.com/hackathons/chem-hack-27-hactivate-2027-rajalakshmi-engineering-college-rec-chennai-1888478",
    "organizer": "Rajalakshmi Engineering College (REC), Chennai",
@@ -123346,7 +123316,7 @@
    "url": "https://unstop.com/hackathons/hackmor-2027-manav-rachna-university-faridabad-1851375",
    "organizer": "Manav Rachna University (MRU), Faridabad",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to students PAN-India",
+   "eligibilityQuote": "Open to students PAN-India",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -123417,8 +123387,8 @@
    "name": "Impactonomics",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-06",
-   "deadlineTime": null,
+   "deadline": "2027-01-02",
+   "deadlineTime": "22:30",
    "rolling": false,
    "url": "https://unstop.com/competitions/impactonomics-iim-sambalpur-1888122",
    "organizer": "Indian Institute of Management (IIM), Sambalpur",
@@ -123525,7 +123495,7 @@
    "url": "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842",
    "organizer": "Vellore Institute of Technology (VIT), Chennai",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to undergraduate and postgraduate students from all colleges and universities. Team Size: 1 to 5 members per team. Registration Fee: Free (₹0). Important Guidelines & Campus Rules",
+   "eligibilityQuote": "Open to undergraduate and postgraduate students from all colleges and universities. Team Size: 1 to 5 members per team. Registration Fee: Free (₹0). Important Guidelines & Campus Rules",
    "tags": [
     "대학생"
    ],
@@ -123602,7 +123572,7 @@
    "url": "https://unstop.com/competitions/opstimato-30-iim-sambalpur-1888221",
    "organizer": "Indian Institute of Management (IIM), Sambalpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to students who meet the eligibility criteria specified on the Unstop registration page. Team size: Each team may consist of 2–3 members. The organising team may confirm or revise the team-size limit on the Unstop event page.",
+   "eligibilityQuote": "Open to students who meet the eligibility criteria specified on the Unstop registration page. Team size: Each team may consist of 2–3 members. The organising team may confirm or revise the team-size limit on the Unstop event page.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -124007,7 +123977,7 @@
    "url": "https://unstop.com/competitions/the-talent-paradox-iim-sambalpur-1888211",
    "organizer": "Indian Institute of Management (IIM), Sambalpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to undergraduate and postgraduate students from recognized institutions. Participation: Team participation only (individual entries are not allowed). Team Size: 2–4 members per team (1 nominated team leader). Inter-Specialization Teams: Allowed.",
+   "eligibilityQuote": "Open to undergraduate and postgraduate students from recognized institutions. Participation: Team participation only (individual entries are not allowed). Team Size: 2–4 members per team (1 nominated team leader). Inter-Specialization Teams: Allowed. Inter-College Teams: Allowed",
    "tags": [
     "대학생"
    ],
@@ -124059,7 +124029,7 @@
    "url": "https://unstop.com/competitions/tradeoffs-60-narsee-monjee-institute-of-management-studies-nmims-mumbai-1875506",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to students from all academic streams.",
+   "eligibilityQuote": "Open to students from all academic streams.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -124159,7 +124129,7 @@
    "url": "https://www.allforyoung.com/posts/91828",
    "organizer": "담은금융컨설팅",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "4년제 대학 3·4학년 재학생 및 휴학생\n전문대 2학년 이상 재학생\n금융권 취업을 희망하는 졸업생\n금융·경영·컨설팅 분야 취업을 준비하는 취업준비생",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -124522,8 +124492,8 @@
    "name": "제46기 신한은행 대학생 홍보대사 모집",
    "category": "대외활동",
    "kind": "공모",
-   "deadline": "2027-01-07",
-   "deadlineTime": "17:00",
+   "deadline": null,
+   "deadlineTime": null,
    "rolling": false,
    "url": "https://www.allforyoung.com/posts/91780",
    "organizer": "(주)신한은행",
@@ -124547,7 +124517,7 @@
    "name": "Adwiteeya",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-04",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/adwiteeya-iim-sambalpur-1888217",
@@ -124670,8 +124640,8 @@
    "name": "Battle of Brains",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-07",
-   "deadlineTime": "21:59",
+   "deadline": "2026-12-24",
+   "deadlineTime": "21:47",
    "rolling": false,
    "url": "https://unstop.com/quiz/battle-of-brains-department-of-computer-science-engineeringpec-1843845",
    "organizer": "Department of Computer Science & Engineering,PEC",
@@ -124796,7 +124766,7 @@
    "name": "HACK-A-THON 7.0",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-07",
+   "deadline": "2026-12-28",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/hackathons/hack-a-thon-70-iim-sambalpur-1888216",
@@ -124925,7 +124895,7 @@
    "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "b. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Com",
+   "eligibilityQuote": "b. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -124936,11 +124906,6 @@
     "open": false
    },
    "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "b. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Com…",
-     "source": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"
-    },
     {
      "kind": "ELIGIBILITY",
      "quote": "the older of 18 years old or the age of majority in your jurisdiction of residence",
@@ -125113,7 +125078,7 @@
    "url": "https://unstop.com/hackathons/vertex-innovate-2027-jm-vertex-technologies-pvt-ltd-1882204",
    "organizer": "JM VERTEX TECHNOLOGIES PVT LTD",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all students",
+   "eligibilityQuote": "Open to all students",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -126020,13 +125985,7 @@
     "unsure": true,
     "abroad": "인도에 있는 학교 학생만"
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Open to engineering students across India",
-     "source": "https://unstop.com/hackathons/cloudathon-cloudathon-thiran-2027-sri-eshwar-college-of-engineering-sece-1858130"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -126191,7 +126150,7 @@
    "name": "Hack Canada 2027",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-08",
+   "deadline": null,
    "deadlineTime": null,
    "rolling": false,
    "url": "https://hackcanada.org",
@@ -126246,7 +126205,7 @@
    "url": "https://unstop.com/competitions/mockstock-2027-commxcelsior-2027-kamala-nehru-college-knc-du-delhi-1892239",
    "organizer": "Kamala Nehru College (KNC), University of Delhi, Delhi",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all college students.",
+   "eligibilityQuote": "Open to all college students.",
    "tags": [
     "대학생"
    ],
@@ -126563,7 +126522,7 @@
    "url": "https://unstop.com/competitions/brand-graveyard-pitch-the-resurrection-kamala-nehru-college-knc-du-delhi-1895323",
    "organizer": "Kamala Nehru College (KNC), University of Delhi, Delhi",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all college students. One Team Per Participant: A student can only register as part of a single team.",
+   "eligibilityQuote": "Open to all college students. One Team Per Participant: A student can only register as part of a single team.",
    "tags": [
     "대학생"
    ],
@@ -127512,8 +127471,10 @@
    "url": "https://www.campuspick.com/activity/view?id=37327",
    "organizer": "서울YMCA",
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "청소년지도 및 청소년 프로그램, 프로그램 기획에 관심 있는 대학(원)생",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -127904,7 +127865,7 @@
    "url": "https://checkpoint-1.devpost.com/",
    "organizer": null,
    "prize": "$1,400 상금",
-   "eligibilityQuote": "Who can participate Ages 13 to 18 only Students only Companies/professional organizations excluded from partic",
+   "eligibilityQuote": "Who can participate Ages 13 to 18 only Students only Companies/professional organizations excluded from participation",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -128566,7 +128527,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128533",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "평균 매출액 1,500억원 이하 중소기업(소공인 포함), 의류 독립 브랜드(공고일 전일 기준, 제조업 포함 사업자등록 요건)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -128590,10 +128551,10 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113066",
    "organizer": "인천광역시",
    "prize": null,
-   "eligibilityQuote": "일반인, 대학생",
+   "eligibilityQuote": "인천 거주 및 활동 청년(1987년생~2008년생)",
    "tags": [
-    "대학생",
-    "청년"
+    "청년",
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -128896,7 +128857,7 @@
    "name": "PRATHIYOGITHA VOLUME 3 – TECHNICAL EVENTS",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-11",
+   "deadline": "2026-12-23",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/prathiyogitha-volume-3-technical-events-kongu-engineering-college-kec-erode-1863284",
@@ -129169,7 +129130,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37439",
    "organizer": "한국법무보호복지공단 경기남부지부",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "법무보호복지에 관심있는 대학생\n법조계 진로 희망자, 영상편집 가능자, 장기활동 가능자",
    "tags": [
     "청년"
    ],
@@ -129903,7 +129864,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37419",
    "organizer": "국제청년센터",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "어린이 금융교육에 관심 있는 국내 대학생 및 외국인 유학생(휴학생 가능)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -130849,7 +130810,7 @@
    "url": "https://www.allforyoung.com/posts/91823",
    "organizer": "성북청소년문화의집",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "19~24세 청소년(고등학생·대학생)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -130873,7 +130834,7 @@
    "url": "https://www.allforyoung.com/posts/91726",
    "organizer": "시립창동청소년센터",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "청소년을 사랑하는 대학생 및 휴학생 12명\n학과·전공 상관없이 누구나 지원 가능",
    "tags": [
     "대학생"
    ],
@@ -130974,7 +130935,7 @@
    "url": "https://unstop.com/hackathons/blinkpals-ai-hackathon-blinkpals-1886554",
    "organizer": "Blinkpals",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to undergraduate and postgraduate students from colleges and universities across India. Inter-Specialization Teams: Allowed. Students from different academic backgrounds and specializations can collaborate.",
+   "eligibilityQuote": "Open to undergraduate and postgraduate students from colleges and universities across India. Inter-Specialization Teams: Allowed. Students from different academic backgrounds and specializations can collaborate.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -131154,7 +131115,7 @@
    "url": "https://unstop.com/hackathons/technova-2027-xavier-institute-of-engineering-1857150",
    "organizer": "Xavier Institute of Engineering",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all college students (Valid College ID is mandatory for on-campus check-in).",
+   "eligibilityQuote": "Open to all college students (Valid College ID is mandatory for on-campus check-in).",
    "tags": [
     "대학생"
    ],
@@ -131402,7 +131363,7 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113683",
    "organizer": "대방청소년센터",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "만 13세~24세 청소년 20명 내외 *벙커서포터즈: 만 19세~24세",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -132318,8 +132279,8 @@
    "name": "UofTHacks",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-15",
-   "deadlineTime": null,
+   "deadline": "2026-12-02",
+   "deadlineTime": "13:59",
    "rolling": false,
    "url": "https://uofthacks.com/",
    "organizer": null,
@@ -132342,7 +132303,7 @@
    "name": "uOttaHack 9",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-20",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://2027.uottahack.ca/",
@@ -132593,8 +132554,8 @@
    "name": "nwHacks",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-16",
-   "deadlineTime": null,
+   "deadline": "2026-12-23",
+   "deadlineTime": "15:59",
    "rolling": false,
    "url": "https://nwhacks.io/",
    "organizer": null,
@@ -132828,8 +132789,8 @@
    "name": "#KalInterviewHai Reel Challenge",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
+   "deadline": "2027-01-04",
+   "deadlineTime": "23:18",
    "rolling": false,
    "url": "https://unstop.com/competitions/kalinterviewhai-reel-challenge-kenowl-1888331",
    "organizer": "Kenowl",
@@ -133194,7 +133155,7 @@
    "name": "CAMPUS CIPHER",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-17",
+   "deadline": "2027-01-14",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/campus-cipher-webiz-2027-sp-mandalis-prin-l-n-welingkar-institute-of-management-development-research-mumbai-1849765",
@@ -133221,13 +133182,13 @@
    "name": "ContextCon: Remember Everything",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
+   "deadline": "2027-01-18",
+   "deadlineTime": "16:59",
    "rolling": false,
    "url": "https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Developers from anywhere in the world, aged 18 or older. Students, professionals and indie builders are all welcome.\nTeams of 1–4",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -133353,7 +133314,7 @@
    "url": "https://unstop.com/competitions/portfolio-playoffs-lal-bahadur-shastri-institute-of-management-lbsim-delhi-1868644",
    "organizer": "Lal Bahadur Shastri Institute of Management (LBSIM), Delhi",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all – Bachelors, MBA and Postgraduate students from any domain.",
+   "eligibilityQuote": "Open to all – Bachelors, MBA and Postgraduate students from any domain.",
    "tags": [
     "대학생"
    ],
@@ -133460,7 +133421,7 @@
    "url": "https://www.allforyoung.com/posts/90160",
    "organizer": "ChangeX (체인지엑스) / 후원: 아마존",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "인천·울산 지역의 등록된 비영리단체, 학교, 대학, 도서관\n개인은 직접 신청할 수 없습니다.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -133872,7 +133833,7 @@
    "name": "Chakravyuh 2.0",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-01-18",
+   "deadline": "2027-01-17",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/competitions/chakravyuh-20-lal-bahadur-shastri-institute-of-management-1868695",
@@ -133971,8 +133932,8 @@
    "name": "Ti Forge 2.0",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-18",
-   "deadlineTime": null,
+   "deadline": "2027-01-01",
+   "deadlineTime": "23:27",
    "rolling": false,
    "url": "https://unstop.com/hackathons/ti-forge-20-hactivate-2027-rajalakshmi-engineering-college-rec-chennai-1885153",
    "organizer": "Rajalakshmi Engineering College (REC), Chennai",
@@ -134210,8 +134171,8 @@
    "name": "CaptureX",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-19",
-   "deadlineTime": null,
+   "deadline": "2026-12-28",
+   "deadlineTime": "22:32",
    "rolling": false,
    "url": "https://unstop.com/competitions/capturex-dtu-new-delhi-1896175",
    "organizer": "Delhi Technological University (DTU), New Delhi",
@@ -134624,7 +134585,7 @@
    "url": "https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "we invite data scientists, machine learning engineers, speech and audio researchers, and phoneticians to build systems that make natural speech easier to follow.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -134668,8 +134629,8 @@
    "name": "The Board Room – Startup Pitching Competition (Track 1: Growth & Traction)",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-19",
-   "deadlineTime": null,
+   "deadline": "2026-12-28",
+   "deadlineTime": "22:33",
    "rolling": false,
    "url": "https://unstop.com/competitions/the-board-room-startup-pitching-competition-track-1-growth-traction-dtu-new-delhi-1896169",
    "organizer": "Delhi Technological University (DTU), New Delhi",
@@ -134697,8 +134658,8 @@
    "name": "The Board Room – Startup Pitching Competition (Track 2: Ideation)",
    "category": "공모전",
    "kind": "공모",
-   "deadline": "2027-01-19",
-   "deadlineTime": null,
+   "deadline": "2026-12-28",
+   "deadlineTime": "22:32",
    "rolling": false,
    "url": "https://unstop.com/competitions/the-board-room-startup-pitching-competition-track-2-ideation-dtu-new-delhi-1896173",
    "organizer": "Delhi Technological University (DTU), New Delhi",
@@ -134831,7 +134792,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37434",
    "organizer": "아담스지역아동센터",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "해당 과목 학습지도가 가능하며 책임감 있게 3회 참여할 수 있는 대학생",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -135209,7 +135170,7 @@
    "url": "https://unstop.com/competitions/cadastra-prometeo-prometeo-70-indian-institute-of-technology-iit-jodhpur-1853445",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to ALL",
+   "eligibilityQuote": "Open to ALL",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -136029,7 +135990,7 @@
    "url": "https://unstop.com/competitions/product-teardown-e-summit-2027-e-summit-2027-indian-institute-of-information-technology-design-and-manufact-1874168",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to students. Team size and participation details are as specified in the registration settings.",
+   "eligibilityQuote": "Open to students. Team size and participation details are as specified in the registration settings.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -136476,9 +136437,9 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113041",
    "organizer": "세종사이버대 문예창작학과 X 고즈넉이엔티",
    "prize": null,
-   "eligibilityQuote": "제한없음, 기타",
+   "eligibilityQuote": "세종사이버대학교 재학생 및 일반인, 창의적인 상상력과 독창적인 스토리를 가지고 있는 예비 창작자라면 누구나 참여 가능",
    "tags": [
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -136950,13 +136911,7 @@
     "unsure": true,
     "abroad": "인도에 있는 학교 학생만"
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "open to graduate and postgraduate students across India",
-     "source": "https://unstop.com/hackathons/bitathon-2027-goa-institute-of-management-gim-goa-1842626"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -136989,13 +136944,13 @@
    "name": "Hackville 2027",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-22",
+   "deadline": "2027-02-20",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://hackville.io/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "We gather students active in Technology, Design & Business across the GTA to solve real-world problems through building innovative solutions.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -137625,7 +137580,7 @@
    "url": "https://unstop.com/competitions/yesm-fiscal-pix-photography-competition-jadavpur-university-kolkata-1829979",
    "organizer": "Jadavpur University (JU), Kolkata",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all (highschool (+2), ug, pg, amateur, professional).",
+   "eligibilityQuote": "Open to all (highschool (+2), ug, pg, amateur, professional).",
    "tags": [
     "대학생"
    ],
@@ -138712,7 +138667,7 @@
    "clauses": [
     {
      "kind": "TEAM",
-     "quote": "API region offline · 5 & 6 February 2027 (Friday & Saturday) Venue: KPRIET, Coimbatore Team Size: Up to 4 members Themes AI & ML Cybersecurit…",
+     "quote": "Team Size: Up to 4 members",
      "source": "https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823"
     }
    ],
@@ -139092,7 +139047,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128446",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "(필수 1) 강원지역 소재 중소기업 또는 디자인기업(사업자등록증명원 기준)\n(필수 2) 출품 상품의 소유권을 보유한 기업 또는 디자인개발기업\n(필수 3) 참여 어워드 출품자격 요건 해당 기업",
    "tags": [
     "창업자"
    ],
@@ -139597,8 +139552,8 @@
    "name": "CodeQuest",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-29",
-   "deadlineTime": null,
+   "deadline": "2026-12-30",
+   "deadlineTime": "14:00",
    "rolling": false,
    "url": "https://unstop.com/hackathons/codequest-anil-neerukonda-institute-of-technology-and-sciences-1892385",
    "organizer": "Anil Neerukonda Institute of Technology and Sciences",
@@ -139622,7 +139577,7 @@
    "name": "ElleHacks",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-29",
+   "deadline": "2027-01-04",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://ellehacks.com/",
@@ -139652,7 +139607,7 @@
    "url": "https://unstop.com/hackathons/hackwarts-the-24-hour-hackathon-inderprastha-engineering-college-ghaziabad-1882531",
    "organizer": "Inderprastha Engineering College, Ghaziabad",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to everyone interested in technology, innovation, and problem-solving.",
+   "eligibilityQuote": "Open to everyone interested in technology, innovation, and problem-solving.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -140042,7 +139997,7 @@
    "url": "https://unstop.com/competitions/build-the-lab-vibe-code-your-science-sri-venkateswara-college-svc-du-delhi-1879417",
    "organizer": "Sri Venkateswara College (SVC), Delhi University, Delhi",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all undergraduate students. Team Size: 2 members (1 Principal Investigator + 1 Research Scholar). Participation: Inter-college, inter-specialisation, and interdisciplinary teams are strongly encouraged.",
+   "eligibilityQuote": "Open to all undergraduate students. Team Size: 2 members (1 Principal Investigator + 1 Research Scholar). Participation: Inter-college, inter-specialisation, and interdisciplinary teams are strongly encouraged.",
    "tags": [
     "대학생"
    ],
@@ -140171,7 +140126,7 @@
    "url": "https://hackbu.org/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "College students. HackBU brings students together from Binghamton and across the Northeast to build, network and compete for prizes, and you don’t need any experience to apply.\nUp to four people",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -140195,7 +140150,7 @@
    "url": "https://leedshack.com/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "We invite students from Universities across the UK to participate in a free 24-hour hackathon.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -140705,7 +140660,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179595",
    "organizer": "한국능률협회",
    "prize": null,
-   "eligibilityQuote": "신청대상 충청남도에 거주하며 로컬창업에 관심 있는 청년·중장년 누구나 제외대상 다른 시/도 거주민 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 신청 폼으로 제출해주세요 제출하신 서류는 사업운영기관에서 관리되오니 서류 반환 등 문의는 해당 기관으로 하시기 바랍니다. 선정절차 및 평가방법 신",
+   "eligibilityQuote": "충청남도에 거주하며 로컬창업에 관심 있는 청년·중장년 누구나\n제외대상 다른 시/도 거주민",
    "tags": [
     "청년"
    ],
@@ -140718,13 +140673,7 @@
     "open": false,
     "unsure": true
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "신청대상 충청남도에 거주하며 로컬창업에 관심 있는 청년·중장년 누구나 제외대상 다른 시/도 거주민 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 신청 폼으로 제출해주세요 제출하신 서류는 사업운영기관에서 관리되오니 서류 반환 등 문의는 해당 기관으로 하시기 바랍니다. 선정절차 및 평가방법 신…",
-     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179595"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -141270,7 +141219,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37184",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "전국 대학생 및 청년 누구나",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -141548,7 +141497,7 @@
    "name": "MLCodefest Hackathon",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-01-31",
+   "deadline": "2027-01-07",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/hackathons/mlcodefest-hackathon-prometeo-70-indian-institute-of-technology-iit-jodhpur-1852166",
@@ -141730,7 +141679,7 @@
    "url": "https://unstop.com/quiz/spot-the-ai-mistake-2027-iapqb-1893186",
    "organizer": "IAPQB",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Anyone aged 18 or over, from any country, degree or profession.",
+   "eligibilityQuote": "Anyone aged 18 or over, from any country, degree or profession.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -141806,7 +141755,7 @@
    "url": "https://linkareer.com/activity/371254",
    "organizer": "대구광역시",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
+   "eligibilityQuote": "스테이지 퍼레이드(경연)\n20인 이상 구성의 팀으로 지원\n로드 퍼레이드(비경연)\n거주지·나이·국적·참여 인원 제한 없음",
    "tags": [
     "누구나"
    ],
@@ -142062,7 +142011,7 @@
    "url": "https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Anyone who loves games and wants to build one with AI. You don’t need to be a developer",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -142403,8 +142352,8 @@
    "name": "Trade Tussle",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-02-04",
-   "deadlineTime": null,
+   "deadline": "2026-12-27",
+   "deadlineTime": "21:00",
    "rolling": false,
    "url": "https://unstop.com/competitions/trade-tussle-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854057",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
@@ -142467,7 +142416,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37394",
    "organizer": "제주시청 마을활력과",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "주소지가 제주도가 아닌 만 34세 이하 청년",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -142614,7 +142563,7 @@
    "name": "Hack@Brown 2027",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-05",
+   "deadline": "2027-02-06",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://hackatbrown.org/",
@@ -142663,8 +142612,8 @@
    "name": "Nirman 3.0 - National Level B-Plan Competition",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-02-05",
-   "deadlineTime": null,
+   "deadline": "2026-12-24",
+   "deadlineTime": "15:59",
    "rolling": false,
    "url": "https://unstop.com/competitions/nirman-30-national-level-b-plan-competition-pandit-deendayal-energy-university-pdeu-formerly-pdpu-gandhinag-1878979",
    "organizer": null,
@@ -142815,7 +142764,7 @@
    "name": "InnovateHer",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-06",
+   "deadline": "2026-12-20",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://innovateherhacks.org/",
@@ -143543,7 +143492,7 @@
    "url": "https://unstop.com/competitions/finance-polaris-ring-exchange-loyola-institute-of-business-administration-liba-chennai-1870906",
    "organizer": "Loyola Institute of Business Administration (LIBA), Chennai",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to PGDM and MBA students.",
+   "eligibilityQuote": "Open to PGDM and MBA students.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -143814,8 +143763,8 @@
    "name": "MakeUofT",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-13",
-   "deadlineTime": null,
+   "deadline": "2027-01-22",
+   "deadlineTime": "13:59",
    "rolling": false,
    "url": "http://makeuoft.ca/",
    "organizer": null,
@@ -143860,7 +143809,7 @@
    "clauses": [
     {
      "kind": "TEAM",
-     "quote": "Team Formation Teams of 2–5 members Each team must include at least one female-identifying member Open to students from all local universities Important Registration Notes 🔹 This Devpost page is intended for team discovery and participant matching only — to he…",
+     "quote": "Team Formation Teams of 2–5 members Each team must include at least one female-identifying member Open to students from all local universities",
      "source": "https://ntu-beyond-binary-2027.devpost.com/"
     }
    ],
@@ -143896,7 +143845,7 @@
    "name": "ZECKATHON | Mega-Hackathon 2027 – Win to Get Hired | ₹30 Lakhs Worth of Stipends",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-13",
+   "deadline": "2027-01-13",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/hackathons/zeckathon-mega-hackathon-2027-win-to-get-hired-rs30-lakhs-worth-of-stipends-zetheta-algorithms-pvt-ltd-1877958",
@@ -144198,7 +144147,7 @@
    "clauses": [
     {
      "kind": "ORIGINALITY_PLEDGE",
-     "quote": "● 참가 자격 - 대한민국 내 중 으로 합니다. (학교 밖 청소년도 가능) - 제출 작품은 학생 본인의 창작물이며, 영어로 작성된 글이어야 합니다 중학생, 고등학생, 동 연령대 청소년 어 후보…",
+     "quote": "제출 작품은 학생 본인의 창작물이며, 영어로 작성된 글이어야 합니다",
      "source": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=111886"
     }
    ],
@@ -144215,7 +144164,7 @@
    "url": "https://www.agorize.com/fr/challenges/eco-skills-2027",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Constituez une équipe de 2 à 5 étudiants convaincus",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144258,7 +144207,7 @@
    "name": "Indian Probability Challenge | Enyugma '27-IIIT Bhagalpur",
    "category": "공모전",
    "kind": "대회",
-   "deadline": "2027-02-15",
+   "deadline": "2027-02-05",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/quiz/indian-probability-challenge-enyugma-27-iiit-bhagalpur-enyugma-27-indian-institute-of-information-technology-iiit-b-1874963",
@@ -144316,7 +144265,7 @@
    "url": "https://www.xprize.org/prizes/accelerate-learning",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "XPRIZE Accelerate Learning is open to organizations and teams from diverse disciplines that can develop and deliver innovative approaches to accelerating foundational literacy and numeracy for first-grade learners.\nTeams can include subject matter experts, enthusiasts, start-ups, student teams, amateurs, industry veterans, and all problem-solvers in between; a winning idea can come from anyone, anywhere.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -144632,7 +144581,7 @@
   },
   {
    "slug": "mu-3a5c52ff",
-   "name": "MU",
+   "name": "Asian Parliamentary Debate",
    "category": "공모전",
    "kind": "대회",
    "deadline": "2027-02-19",
@@ -144641,10 +144590,8 @@
    "url": "https://unstop.com/competitions/mun-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854067",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all school and college students",
-   "tags": [
-    "대학생"
-   ],
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Management, Arts, Commerce, Sciences & Others, School Students",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -144657,7 +144604,7 @@
    "clauses": [
     {
      "kind": "ONSITE",
-     "quote": "API region offline · ails: Dates: February 26-28, 2027 Mode: Offline (in-person) Venue: IIT Jodhpur campus Eligibility: Open to all school an…",
+     "quote": "API region offline · Offline Round",
      "source": "https://unstop.com/competitions/mun-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854067"
     }
    ],
@@ -144966,7 +144913,7 @@
    "url": "https://rebelhacks-2027.devpost.com/",
    "organizer": "Software Engineering Club",
    "prize": "$2,500 상금",
-   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence College students only All countries/territories, excluding",
+   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence College students only All countries/territories, excluding…",
    "tags": [
     "대학생"
    ],
@@ -145228,7 +145175,7 @@
    "name": "MatruCare AI: 36-Hour National-Level Online Hackathon 2027",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-24",
+   "deadline": "2027-01-24",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://unstop.com/hackathons/matrucare-ai-36-hour-national-level-online-hackathon-2027-matrucare-ai-1886805",
@@ -145407,7 +145354,7 @@
    "url": "https://unstop.com/hackathons/bigobattle-prometeo-70-indian-institute-of-technology-iit-jodhpur-1854313",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all undergraduate and postgraduate students across India. Team Size: 1 to 3 members. Inter-College Team Members: Allowed. Inter-Specialization Team Members: Allowed.",
+   "eligibilityQuote": "Open to all undergraduate and postgraduate students across India. Team Size: 1 to 3 members. Inter-College Team Members: Allowed. Inter-Specialization Team Members: Allowed.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -145509,7 +145456,7 @@
    "url": "https://unstop.com/hackathons/hackaday-prometeo-70-indian-institute-of-technology-iit-jodhpur-1855031",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to all undergraduate and postgraduate students across India Team Size: 2 to 5 members Inter-College Team Members: Allowed Inter-Specialization Team Members: Allowed",
+   "eligibilityQuote": "Open to all undergraduate and postgraduate students across India Team Size: 2 to 5 members Inter-College Team Members: Allowed Inter-Specialization Team Members: Allowed",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -145583,7 +145530,7 @@
    "url": "https://unstop.com/competitions/product-design-prometeo-70-indian-institute-of-technology-iit-jodhpur-1855032",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: Open to students from all institutes across India. Inter-College Team Members: Allowed (students from different institutes can form a single team). Inter-Specialization Team Members: Allowed (students from any academic branch or specialization can team up).",
+   "eligibilityQuote": "Open to students from all institutes across India. Inter-College Team Members: Allowed (students from different institutes can form a single team). Inter-Specialization Team Members: Allowed (students from any academic branch or specialization can team up).",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -145633,7 +145580,7 @@
    "url": "https://unstop.com/competitions/robowars-prometeo-70-indian-institute-of-technology-iit-jodhpur-1856551",
    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
    "prize": null,
-   "eligibilityQuote": "Eligibility: open to college and institute teams across India. Company teams are welcome. School students cannot participate.",
+   "eligibilityQuote": "open to college and institute teams across India. Company teams are welcome. School students cannot participate.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -145645,13 +145592,7 @@
     "unsure": true,
     "abroad": "인도에 있는 사람만"
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "open to college and institute teams across India",
-     "source": "https://unstop.com/competitions/robowars-prometeo-70-indian-institute-of-technology-iit-jodhpur-1856551"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -145899,7 +145840,7 @@
    "name": "HackIllinois",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-26",
+   "deadline": "2027-01-29",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.hackillinois.org/",
@@ -145923,8 +145864,8 @@
    "name": "Hacklytics 2027",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-26",
-   "deadlineTime": null,
+   "deadline": "2027-01-21",
+   "deadlineTime": "13:59",
    "rolling": false,
    "url": "https://hacklytics2027.web.app/",
    "organizer": null,
@@ -145995,13 +145936,13 @@
    "name": "HackHERS",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-02-27",
+   "deadline": "2027-02-20",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://ruhackhers.org/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "We allow people of all genders to participate because closing the gender gap in technology is an issue that everyone needs to partake in.\nUnfortunately, due to Rutgers policy, we cannot allow high schoolers to attend HackHERS",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146025,7 +145966,7 @@
    "url": "https://www.revolutionuc.com/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "You don't have to have to be a computer science major or engineering student to attend.\nIt's a learning experience for students of all skill levels!",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146097,7 +146038,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656",
    "organizer": "대전창조경제혁신센터",
    "prize": null,
-   "eligibilityQuote": "신청대상 공고일(2026.10.28.) 기준, 신청기업이 아래 ①~③이 모두 해당되어야 함 ① 2025년~2026년(1월~12월) 내 대전광역시로 이전(완료 또는 예정)이거나 2026년 내 대전광역시에서 창업한 기업이면서, ② 2026년 창업도시 조성 프로젝트 자금지원 선정 또는 Pool기업에 등록되어있는 창업 7년 이내 창업기업 (단, 2026년 창업도시",
+   "eligibilityQuote": "공고일(2026.10.28.) 기준, 신청기업이 아래 ①~③이 모두 해당되어야 함\n① 2025년~2026년(1월~12월) 내 대전광역시로 이전(완료 또는 예정)이거나 2026년 내 대전광역시에서 창업한 기업이면서,\n② 2026년 창업도시 조성 프로젝트 자금지원 선정 또는 Pool기업에 등록되어있는 창업 7년 이내 창업기업\n(단, 2026년 창업도시 조성 프로젝트 자금지원 수혜기업의 경우 해당조건 면제)\n③ 신청 제외 대상에 해당하지 않는 경우",
    "tags": [
     "창업자"
    ],
@@ -146114,7 +146055,7 @@
    "clauses": [
     {
      "kind": "BUSINESS_AGE",
-     "quote": "신청대상 공고일(2026.10.28.) 기준, 신청기업이 아래 ①~③이 모두 해당되어야 함 ① 2025년~2026년(1월~12월) 내 대전광역시로 이전(완료 또는 예정)이거나 2026년 내 대전광역시에서 창업한 기업이면서, ② 2026년 창업도시 조성 프로젝트 자금지원 선정 또는 Pool기업에 등록되어있는 창업 7년 이내 창업기업 (단, 2026년 창업도시…",
+     "quote": "② 2026년 창업도시 조성 프로젝트 자금지원 선정 또는 Pool기업에 등록되어있는 창업 7년 이내 창업기업 (단, 2026년 창업도시 조성 프로젝트 자금지원 수혜기업의 경우 해당조건 면제)",
      "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656"
     }
    ],
@@ -146290,7 +146231,7 @@
    "url": "https://www.campuspick.com/activity/view?id=36945",
    "organizer": "이기적",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "1인 1도서, 1회만 참여 가능하며 컴활 4·5기 리뷰단 참여자는 신청할 수 없습니다.\nYES24 또는 교보문고에서 대상 도서 구매",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146499,12 +146440,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "학력 대학 재학, 석·박사 · 취업 미취업자 · ㅇ (사업 대상) 대학(원)생(재‧휴학생), 졸업 후 5년 이내 미취업자 - (소득 기준) 폐지 - (기타 조건) 본인 또는 직계존속이 1년 이상 도내에 주소를 둔 자…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213798"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213798"
     }
    ],
@@ -146569,7 +146505,7 @@
    "url": "https://www.campuspick.com/activity/view?id=37393",
    "organizer": "부산종합사회복지관",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "부산 지역 대학생 10명",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -146837,7 +146773,7 @@
    "url": "https://hacktcnj-2027.devpost.com/",
    "organizer": "HackTCNJ",
    "prize": null,
-   "eligibilityQuote": "Who can participate Ages 14+ only Team required: 2 to 4 members All countries/territories, excluding",
+   "eligibilityQuote": "Who can participate Ages 14+ only Team required: 2 to 4 members All countries/territories, excluding…",
    "tags": [],
    "constraints": {
     "minAge": 14,
@@ -147449,7 +147385,7 @@
    "url": "https://wics-hackathon.devpost.com/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence Students only Companies/professional organizations excluded from participation All countries/territories, excluding standard exceptions View full ru",
+   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence Students only Companies/professional organizations excluded from participation All countries/territories, excluding standard exceptions",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -147474,7 +147410,7 @@
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612220022",
    "organizer": "엠매니지먼트",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "유아부(만 7세 미만) / 초등부 / 청소년부(중·고등부) / 청년부(만 19세 ~ 만 34세) / 일반부 (만 35세 이상~)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -147857,7 +147793,7 @@
    "url": "https://www.herox.com/goaero",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Stage 2 and the Final Fly-Off of the Competition are only open to business entities that wish to compete as a Team",
+   "eligibilityQuote": "Stage 2 and the Final Fly-Off of the Competition are only open to business entities that wish to compete as a Team and (a) are validly formed and in existence under applicable law, (b) comply fully with all terms and conditions of the Master Team Agreement, (c) have completed the full package of required legal documents, and (d) are able to participate without violation by the Team or any Team Member of any third-party rights or obligations.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -147867,13 +147803,7 @@
     "business": null,
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Stage 2 and the Final Fly-Off of the Competition are only open to business entities that wish to compete as a Team…",
-     "source": "https://www.herox.com/goaero"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -147914,8 +147844,10 @@
    "url": "https://linkareer.com/activity/371732",
    "organizer": "(사)뉴서울오페라단",
    "prize": null,
-   "eligibilityQuote": "대상 제한 없음",
-   "tags": [],
+   "eligibilityQuote": "초등부 · 중등부 · 고등부 · 대학 · 일반부 (만 45세 이하)\n대학일반부는 국내·외 음악대학 성악전공 재학생 및 졸업자\n외국 국적 참가자는 학력·연령에 따라 해당 부문 참가 가능",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -147993,7 +147925,7 @@
    "name": "GoatHacks 2027",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-03-28",
+   "deadline": "2027-02-26",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://goathacks-2027.devpost.com/",
@@ -148052,8 +147984,10 @@
    "url": "https://www.campuspick.com/activity/view?id=34863",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "동작청소년센터 청소년아지트에서 함께할 대학생 정기 자원봉사자\n관련 전공이 아니어도 신청 가능합니다!\n한 번 신청하면 꾸준히 책임감 있게 활동할 수 있는 분",
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -148126,7 +148060,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179685",
    "organizer": "경북대학교 상주캠퍼스",
    "prize": null,
-   "eligibilityQuote": "신청대상 18세 이상 ~ 39세 이하로 경북권역 내 농산업 분야 창업 희망자(거주지 제한 없음) (※ 상제자격 요건은 공고문 참조 ) 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 청년농산업 창업지원센터 지원신청서 1부 개인정보 수집활용 동의서 1부 주민등록등본 1부 제출하신 서류는 사업운",
+   "eligibilityQuote": "18세 이상 ~ 39세 이하로 경북권역 내 농산업 분야 창업 희망자(거주지 제한 없음)\n(※ 상제자격 요건은 공고문 참조 )",
    "tags": [
     "청년"
    ],
@@ -148139,11 +148073,6 @@
     "open": false
    },
    "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "신청대상 18세 이상 ~ 39세 이하로 경북권역 내 농산업 분야 창업 희망자(거주지 제한 없음) (※ 상제자격 요건은 공고문 참조 ) 신청 시 요청하는 정보(개인정보포함)는 사업운영기관에서 관리되오니 이점 반드시 유의하여 주시기 바랍니다. 제출서류 청년농산업 창업지원센터 지원신청서 1부 개인정보 수집활용 동의서 1부 주민등록등본 1부 제출하신 서류는 사업운…",
-     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179685"
-    },
     {
      "kind": "ELIGIBILITY",
      "quote": "만 20세 이상 ~ 만 39세 이하",
@@ -148500,7 +148429,7 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113860",
    "organizer": "Il Varco srl (IL VARCO)",
    "prize": null,
-   "eligibilityQuote": "Participation is open to all living artists, with no restrictions on age, gender, nationality or ethnicity. ARTup Prize Eligibility: Submit a valid entry to at least one of the four seasonal calls in the sixth year of",
+   "eligibilityQuote": "Participation is open to all living artists, with no restrictions on age, gender, nationality or ethnicity.\nARTup Prize Eligibility: Submit a valid entry to at least one of the four seasonal calls in the sixth year of Prisma Art Prize(21st, 22nd, 23rd or 24th edition), complete registration on the ARTup platform, and register their artist signature using the dedicated feature on the ARTup platform.\nArtists who are not selected as finalists in any of the four calls remain eligible if they meet all the requirements above.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -148546,7 +148475,7 @@
    "name": "Diamondhacks",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-04-04",
+   "deadline": "2027-04-03",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://diamondhacks.acmucsd.com/",
@@ -148566,31 +148495,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "n-a-e33cc968",
-   "name": "N/A",
-   "category": "해커톤",
-   "kind": "해커톤",
-   "deadline": "2027-04-06",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://ai-content-engine-hackathon.devpost.com/",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "Who can participate N/A Above legal age of majority in country of residence Students only",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "marihacks-9a218013",
    "name": "MariHacks",
    "category": "해커톤",
@@ -148601,7 +148505,7 @@
    "url": "https://www.marihacks.com/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "MariHacks is Montreal's first and largest 2-day hackathon for CEGEP and High School students.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -148625,7 +148529,7 @@
    "name": "WEHack",
    "category": "해커톤",
    "kind": "해커톤",
-   "deadline": "2027-04-10",
+   "deadline": "2027-04-17",
    "deadlineTime": null,
    "rolling": false,
    "url": "https://www.wehackutd.com/",
@@ -149241,7 +149145,7 @@
    "url": "https://scrollprize.org/prizes",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Prizes will be awarded to any team or individual that fully digitally unrolls and makes readable (according to the conditions and requirements specified below) one of the eligible CT scans of carbonized scrolls from Herculaneum",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -149358,7 +149262,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "· 모집 대상 : 대학생, 휴학생, 졸업생, 사회초년생 및 관련 분야 경력자 · 진행 국가 : 미국 / 캐나다 / 영국 · 활동 분야 : 비즈니스, 마케팅 , 호텔·관광, 디자인, IT, 행정 및 기타 전문 분야…",
+     "quote": "· 모집 대상 : 대학생, 휴학생, 졸업생, 사회초년생 및 관련 분야 경력자 · 진행 국가 : 미국 / 캐나다 / 영국 · 활동 분야 : 비즈니스, 마케팅 , 호텔·관광, 디자인, IT, 행정 및 기타 전문 분야",
      "source": "https://linkareer.com/activity/356884"
     }
    ],
@@ -149806,7 +149710,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113891"
     }
    ],
@@ -149823,7 +149727,7 @@
    "url": "https://youtube-automation-hackathon.devpost.com/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence All countries/territories, excluding s",
+   "eligibilityQuote": "Who can participate Above legal age of majority in country of residence All countries/territories, excluding standard exceptions",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -149937,7 +149841,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419",
    "organizer": "창업진흥원",
    "prize": null,
-   "eligibilityQuote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in th",
+   "eligibilityQuote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in the Support for Small and Medium Enterprise Establishment Act.",
    "tags": [
     "창업자"
    ],
@@ -149952,11 +149856,6 @@
     "open": false
    },
    "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in th…",
-     "source": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=171419"
-    },
     {
      "kind": "ELIGIBILITY",
      "quote": "Representative of a (prospective) startup who is not a Korean national and The (prospective) startup must meet the eligibility criteria outlined in the Support for Small and Medium Enterprise Establishment Act.",
@@ -150028,7 +149927,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180009",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "창업기업 및 예비창업자\n각 지원사업 모집 공고문 참고",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -150421,7 +150320,7 @@
    "url": "https://linkareer.com/activity/359683",
    "organizer": "라운드테이블(Round Table)",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "국내외 4년제 대학생\n(재학생, 휴학생, 졸업유예생 가능 / 방송통신대,학점은행제 불가능)",
    "tags": [
     "대학생"
    ],
@@ -150500,10 +150399,10 @@
    "url": "https://linkareer.com/activity/356929",
    "organizer": "(주)소프트하우스코리아",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "제천 외 타지역 청년(19~45세) 대상",
    "tags": [
-    "대학생",
-    "청년"
+    "청년",
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -151061,7 +150960,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117621",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "속초시에 사업장을 둔 소상공인으로 강원신용보증재단을 통해 속초시 특례보증으로 대출을 실행한 자",
    "tags": [
     "창업자"
    ],
@@ -151838,7 +151737,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "- 지원조건 : 근로자의 월 평균 보수 270만원 미만, 1개월 이상 고용유지, 신청일부터 최저임금 준수 및 지원 대상 근로자는 정부 두루누리 사회보험 지원을 받고 있어야 함(최대 3년) ☞ 두루누리 지원(신규가입자)(4대 사회보험료 사업주 부담분(정부지원금 제외)) 지원…",
+     "quote": "- 지원조건 : 근로자의 월 평균 보수 270만원 미만, 1개월 이상 고용유지, 신청일부터 최저임금 준수 및 지원 대상 근로자는 정부 두루누리 사회보험 지원을 받고 있어야 함(최대 3년) ☞ 두루누리 지원(신규가입자)(4대 사회보험료 사업주 부담분(정부지원금 제외)) 지원",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127868"
     },
     {
@@ -152586,7 +152485,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118345",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "신청일 현재 광명시에 소재한 업체로「한국표준산업분류」상 도매 및 소매업(G45~47)에 해당하는 유통업체 중 다음 조건을 충족하는 업체\n사업자등록을 마친 점포 중 매장면적이 300㎡ 이하인 점포\n소규모 점포의 운영(운전자금)에 직접 소요되는 자금이 필요한 사업자",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -153162,13 +153061,7 @@
     ],
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "경기 성남시 소재 피지컬 AI 기술 도입(제조기업 등) 또는 사업화 진행 기업",
-     "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127227"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -154446,12 +154339,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "2026년 경상남도 소상공인 상생보험 지원사업(경남 민생회복대출 안심보험)",
-     "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126698"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "경남신용보증재단 보증을 통한 1,000만원 이상의 대출 채무자 중 만 40세 이상",
+     "quote": "경상남도 지역 내 주민등록상 주소지 및 사업장을 두고, 경남신용보증재단 보증을 통한 1,000만원 이상의 대출 채무자 중 만 40세 이상~59세 이하에 해당하는 소상공인",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126698"
     }
    ],
@@ -158052,7 +157940,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119825",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "공고일(2026. 3. 3.) 기준 광주광역시 북구에 사업장(본사 또는 공장)이 있으며, 온라인 판매 가능 상품(식품, 가공품, 공산품 등)을 보유하였으며, 다음 자격을 1개 이상 충족하는 자\n소상공인기본법 제2조에 따른 소상공인\n전통시장및상점가육성을위한특별법 제2조제2의2호에 따른 골목형상점가 지정구역 내 사업자",
    "tags": [
     "창업자"
    ],
@@ -158080,7 +157968,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117948",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "2025년 연매출액 2억원 이하(부가세포함) 관내 소상공인",
    "tags": [
     "창업자"
    ],
@@ -158870,13 +158758,7 @@
     ],
     "open": false
    },
-   "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "본사 또는 공장이 대구 내 소재한 기업",
-     "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127434"
-    }
-   ],
+   "clauses": [],
    "aiUse": "UNSTATED"
   },
   {
@@ -160365,7 +160247,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118088",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "사고ㆍ질병, 교육, 임신 등으로 영어활동이 곤란한 어업인\n수산업ㆍ어촌발전기본법 제3조 제3호에 따른 어업인으로 어업경영체에 등록된 어업인",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -160975,7 +160857,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123844",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "사업 신청일 기준 다음 요건을 모두 충족하는 소상공인\n만 40세 이상이며, 사업자등록증상 사업장 소재지가 ‘서울시’인 기업\n개업일이 2025년 7월 1일 이전인 자",
    "tags": [
     "창업자"
    ],
@@ -161401,7 +161283,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117067",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "세종특별자치시 소재의 사회적경제 조직\n(예비)사회적기업, (예비)마을기업, (사회적)협동조합, 자활기업",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -163350,7 +163232,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119255",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "「소상공인 보호 및 지원에 관한 법률」에 따른 소상공인으로, 신청일 기준 정상적으로 영업 중인 연매출액 10억원 이하 사업자",
    "tags": [
     "창업자"
    ],
@@ -164268,7 +164150,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126053",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "전남광주통합특별시 관내 구(5개 자치구)에 소재한 다음의 어느 하나에 해당하는 업체\n공장 및 제조업장을 소유하거나 임차 중인 중소 제조업체 (한국표준산업분류코드의 제조업 10 ~ 34) [붙임 1]\n제조업 관련 서비스업체 [붙임 2] 및 지식서비스업체 [붙임 3]\n「중소기업협동조합법」에 의해 설립된 조합 중 공동사업을 시행하는 업종별 협동조합",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -165095,7 +164977,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126560",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "남원시 소재 소상공인 중 다음 사항을 충족하는 자\n가. 신청일 현재 남원시에서 사업장을 운영중이며 「소상공인기본법」 제2조에 따른 소상공인\n광업ㆍ제조업ㆍ건설업 및 운수업 : 상시근로자 10인 미만\n그 외의 업종 : 상시근로자 5인 미만\n나. 신용보증재단 컨설팅을 이수한 청년 예비창업자 또는 청년 소상공인\n다. 3개월 이내 신용정보관리 대상자로 등록된 사실이 없고 연체금 보유사실이 없을 것",
    "tags": [
     "창업자"
    ],
@@ -166329,7 +166211,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260923005400113556?isNew=N",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "고령농, 은퇴농 등의 농지를 농지은행이 매입 및 임차하여 청년농, 전업농 등을 대상으로 농업인에게 매매 및 임대를 지원",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -168088,7 +167970,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126501",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "충북 청주, 충주, 제천, 진천, 음성 지역내 소재한 아래 과제별 요건에 해당하는 건설현장 및 사업장\n과제1(건설업) : 공사금액 7억 미만 소규모 건설공사 현장\n과제2(제조업) : 설립 10년 이상 노후 시설을 보유한 상시 근로자 30인미만 화재ㆍ폭발ㆍ누출ㆍ질식 위험 보유 영세 사업장\n과제3(외국인/제조업) : 50인 미만 제조업 중 외국인 근로자 비중이 20% 이상인 영세 사업장",
    "tags": [
     "창업자"
    ],
@@ -168673,7 +168555,7 @@
    "url": "https://linkareer.com/activity/355979",
    "organizer": "AX LABS (주식회사 사용성연구소)",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "전공 무관 대학생·대학원생·취업준비생",
    "tags": [
     "대학생"
    ],
@@ -168683,8 +168565,7 @@
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false,
-    "unsure": true
+    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -168740,7 +168621,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "- 모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) - 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 - 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터…",
+     "quote": "- 모집 대상: 숏폼 콘텐츠 제작에 관심 있는 누구나 (학력 무관) - 우대 사항: 영어로 원활한 커뮤니케이션이 가능한 분 - 활동 분야: SNS 콘텐츠 제작 / UGC 크리에이터",
      "source": "https://linkareer.com/activity/359537"
     }
    ],
@@ -169048,10 +168929,9 @@
    "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113629",
    "organizer": "국제청년센터",
    "prize": null,
-   "eligibilityQuote": "동 연령대 청소년, 대학생, 대학원생, 일반인, 기타",
+   "eligibilityQuote": "성인\n보호자를 동반하더라도 청소년은 신청이 불가합니다.\n개인 및 단체 신청도 가능합니다.",
    "tags": [
-    "대학생",
-    "누구나"
+    "대학생"
    ],
    "constraints": {
     "minAge": null,
@@ -169811,7 +169691,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261021005400214236",
    "organizer": "전남광주통합특별시 곡성군",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "다음 중 하나에 해당하는 자 ※거주지 무관\n① 구직단념청년 (만 18세 ~ 34세)\n② 특정대상청년 (만 18세 ~ 34세)\n③ 지역특화청년 (만 35세 ~ 49세)",
    "tags": [
     "청년"
    ],
@@ -170126,7 +170006,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "☞ 아래 자격 요건 중 1개 이상에 해당하는 기업 - 공공기술 보유 기업: 대학, 정부출연연구기관, 전문생산기술연구소 등 공공기관으로부터 기술을 이전받아 보유 중인 기업 - 공공기술 이전 예정 기업: 2026년 12월 내 공공연구기관으로 공공기술 이전을 완료할 예정인 기업…",
+     "quote": "아래 자격 요건 중 1개 이상에 해당하는 기업 - 공공기술 보유 기업: 대학, 정부출연연구기관, 전문생산기술연구소 등 공공기관으로부터 기술을 이전받아 보유 중인 기업 (특허 양도, 전용ㆍ통상실시권, 노하우 이전 등) - 공공기술 이전 예정 기업: 2026년 12월 내 공공연구기관으로 공공기술 이전을 완료할 예정인 기업 (기술이전 협약 체결 예정 또는 협의 진행 중인 기업)",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127421"
     }
    ],
@@ -170335,7 +170215,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124940",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "다음 요건에 모두 해당 ①, ② 하여야 함\n① 소재지 : 접수 마감일 기준 대구지역혁신융복합단지 지구 지번 내 사업장(본사, 공장, 연구소 등)이 소재하거나 지원기간 내 이전 예정인 기업\n② 특화산업 : 대구지역혁신클러스터 코드 20개 중 해당 ※ 공고문 참고",
    "tags": [
     "창업자"
    ],
@@ -172920,7 +172800,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "전문컨설팅 기관이 기업을 방문하여 재생에너지 사용여건 진단, 실무교육, 이행전략 수립 등 재생에너지 사용에 필요한 제반사항을 종합 지원하는 컨설팅에 참여할 기업을 모집합니다. ☞ 중소기업기본법 제2조에 따른 중소기업 및 중견기업법 제2조제1항에 따른 중견기업…",
+     "quote": "전문컨설팅 기관이 기업을 방문하여 재생에너지 사용여건 진단, 실무교육, 이행전략 수립 등 재생에너지 사용에 필요한 제반사항을 종합 지원하는 컨설팅에 참여할 기업을 모집합니다. ☞ 중소기업기본법 제2조에 따른 중소기업 및 중견기업법 제2조제1항에 따른 중견기업",
      "source": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127696"
     }
    ],
@@ -174388,7 +174268,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113880",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 13~39세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 도내 가족돌봄청년 및 고립은둔청년 - (연령 기준) 가족돌봄청년 : 13~39세, 고립은둔청년 : 19~39세 - (소득 기준) 중위소득 100% (단, 가족돌봄",
+   "eligibilityQuote": "연령 13~39세 · 학력 제한없음 · 취업 제한없음\nㅇ (사업 대상) 도내 가족돌봄청년 및 고립은둔청년\n- (연령 기준) 가족돌봄청년 : 13~39세, 고립은둔청년 : 19~39세\n- (소득 기준) 중위소득 100% (단, 가족돌봄청년 자기돌봄비 한함)\n· 가족돌봄청년 : 돌봄이 필요한 함께 거주하면서 돌봄을 전담하는 청(소)년\n· 고립은둔청년 : 사회활동이 적고, 인적 지지체계가 부족한 청년\n(온라인 자가진단 결과, 고립위험 이상일 경우)",
    "tags": [
     "청년"
    ],
@@ -174403,7 +174283,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113880"
     }
    ],
@@ -175358,7 +175238,7 @@
    "url": "https://linkareer.com/activity/359431",
    "organizer": "노크",
    "prize": null,
-   "eligibilityQuote": "대학생",
+   "eligibilityQuote": "노크 서비스 대상 146개 대학의 26학번 이상 선배",
    "tags": [
     "대학생"
    ],
@@ -175544,7 +175424,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261001005400113779",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 제한없음 · 취업 재직자, 자영업자, 미취업자, 프리랜서, 일용근로자, (예비)창업자, 단기근로자, 영농종사자, 기타 · ㅇ (대체인력지원금) 출산전후휴가, 유산·사산휴가, 육아휴직 또는 육아기 근로시간 단축을 30일 이상 부여하고, 제도 사용 시작일 전 2개월이 되는 날 이후부터 신규로 대체인력을",
+   "eligibilityQuote": "학력 제한없음 · 취업 재직자, 자영업자, 미취업자, 프리랜서, 일용근로자, (예비)창업자, 단기근로자, 영농종사자, 기타\nㅇ (대체인력지원금) 출산전후휴가, 유산·사산휴가, 육아휴직 또는 육아기 근로시간 단축을 30일 이상 부여하고, 제도 사용 시작일 전 2개월이 되는 날 이후부터 신규로 대체인력을 고용 또는 사용하여 30일 이상 계속 고용(사용)한 우선지원대상기업 사업주\nㅇ 업무분담지원금\n- (육아휴직, 육아기 근로시간 단축 업무분담지원금) 법정 육아휴직 또는 육아기 근로시간 단축을 30일 이상 허용하고, 업무분담자에게 분담에 따른 금전적 지원을 한 우선지원대상기업 사업주\n* 단, 육아기 근로시간 단축의 경우, 단축된 근로시간이 주당 10시간 이상인 경우에 한해 지원\n- (배우자 출산휴가 업무분담지원금) 법정 배우자 출산휴가를 20일간 연속으로 허용(분할 사용 없이 한 번에 허용)하고, 업무분담자에게 분담에 따른 금전적 지원을 한 우선지원대상기업 사업주",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -176984,7 +176864,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213834",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①, ②, ③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음\n<지원대상> ①, ②, ③ 모두 충족\n① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우\n② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는 경우\n③ 「고용보험법」 제70조에 따른 육아휴직 급여의 지급조건을 충족하는 경우",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -176995,11 +176875,6 @@
     "open": false
    },
    "clauses": [
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "학력 제한없음 · 취업 제한없음 · <지원대상> ①, ②, ③ 모두 충족 ① 육아휴직자가 신청일 기준 시에 1년 이상 계속하여 주민등록이 되어 있는 경우 ② 육아휴직의 대상 자녀가 신청일 기준 시에 주민등록이 되어 있는…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261002005400213834"
-    },
     {
      "kind": "ELIGIBILITY",
      "quote": "거주지역 세종특별자치시 세종특별자치시",
@@ -177088,7 +176963,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113886"
     }
    ],
@@ -177879,7 +177754,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113882",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 자립준비청년 - (연령 기준) 만 18세 이상 - (소득 기준) 소득무관 - (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설",
+   "eligibilityQuote": "학력 제한없음 · 취업 제한없음\nㅇ (사업 대상) 자립준비청년\n- (연령 기준) 만 18세 이상\n- (소득 기준) 소득무관\n- (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설 만기 또는 연장 보호종료",
    "tags": [
     "청년"
    ],
@@ -177894,12 +177769,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 자립준비청년 - (연령 기준) 만 18세 이상 - (소득 기준) 소득무관 - (기타 조건) 보호종료일 기준 과거 2년 이상 연속보호, 보호종료 5년 이내, 시설…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113882"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113882"
     }
    ],
@@ -178249,7 +178119,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260527005400113223",
    "organizer": "국토교통부",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "신청일 기준 유효한 전세보증금반환보증(HUG, HF, SGI)에 가입한 임차보증금 3억원 이하, 연소득 (청년) 5천만원, (청년외) 6천만원, (신혼부부) 7.5천만원 이하 무주택 임차인",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -178325,7 +178195,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213899"
     }
    ],
@@ -178487,7 +178357,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113888"
     }
    ],
@@ -178676,7 +178546,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113870"
     }
    ],
@@ -179158,7 +179028,7 @@
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113890"
     }
    ],
@@ -179368,7 +179238,7 @@
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113875"
     }
    ],
@@ -179632,7 +179502,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113879"
     }
    ],
@@ -179664,7 +179534,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213902"
     }
    ],
@@ -180025,7 +179895,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113889",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 15~34세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) - 도내 응급의료기관* 내원 청년 자살시도자(15~34세) * 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외) - 본인 거주지 정신건강복지센터 사례",
+   "eligibilityQuote": "연령 15~34세 · 학력 제한없음 · 취업 제한없음\nㅇ (사업 대상)\n- 도내 응급의료기관* 내원 청년 자살시도자(15~34세)\n* 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외)\n- 본인 거주지 정신건강복지센터 사례관리 서비스 동의자\n- 응급실 내원일로부터 3개월 이내 신청자",
    "tags": [
     "청년"
    ],
@@ -180040,12 +179910,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 15~34세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) - 도내 응급의료기관* 내원 청년 자살시도자(15~34세) * 응급의료법 제2조 제5호(단, 생명사랑위기대응센터 병원 제외) - 본인 거주지 정신건강복지센터 사례…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113889"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113889"
     }
    ],
@@ -180108,7 +179973,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400113887"
     }
    ],
@@ -180251,17 +180116,12 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 1~6세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 2023년 이후 출생아 - (연령 기준) 1세 ~ 6세 - (소득 기준) 소득무관 - (기타 조건) 주민등록지 기준 도내 거주…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213883"
-    },
-    {
-     "kind": "ELIGIBILITY",
      "quote": "(기타 조건) 주민등록지 기준 도내 거주",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213883"
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213883"
     }
    ],
@@ -180353,7 +180213,7 @@
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213892"
     }
    ],
@@ -180385,7 +180245,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213895"
     }
    ],
@@ -180416,7 +180276,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213901"
     }
    ],
@@ -180447,7 +180307,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213900"
     }
    ],
@@ -180479,7 +180339,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213903"
     }
    ],
@@ -180516,7 +180376,7 @@
     },
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213878"
     }
    ],
@@ -180599,7 +180459,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213898"
     }
    ],
@@ -180616,7 +180476,7 @@
    "url": "https://www.bss.or.kr/business-apply/kakaopay-digital-infrastructure-recruit-2025/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "신청 대상 : 아래 조건을 모두 충족하는 개인사업자 디지털 인프라(QR오더) 도입 및 전환을 희망하는 소상공인",
+   "eligibilityQuote": "아래 조건을 모두 충족하는 개인사업자\n오프라인 매장을 직접 운영하는 소상공인\n디지털 인프라(QR오더) 도입 및 전환을 희망하는 소상공인\n제외대상 (공고일 기준 휴,폐업자, 소상공인 지원정책 제외 대상 업종)",
    "tags": [
     "창업자"
    ],
@@ -180956,7 +180816,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125084",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "당기매출액 500억원 미만인 본사 또는 주사업장의 소재지가 화성시에 있는「중소기업기본법」제2조에 따른 중소기업",
    "tags": [
     "창업자"
    ],
@@ -181012,7 +180872,7 @@
    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213881",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "연령 18~29세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 보호아동 및 자립준비청년 - (연령 기준) 18세 ~ 29세 - (소득 기준) 제한없음 - (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상",
+   "eligibilityQuote": "연령 18~29세 · 학력 제한없음 · 취업 제한없음\nㅇ (사업 대상) 보호아동 및 자립준비청년\n- (연령 기준) 18세 ~ 29세\n- (소득 기준) 제한없음\n- (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상 청년",
    "tags": [
     "청년"
    ],
@@ -181027,12 +180887,7 @@
    "clauses": [
     {
      "kind": "ELIGIBILITY",
-     "quote": "연령 18~29세 · 학력 제한없음 · 취업 제한없음 · ㅇ (사업 대상) 보호아동 및 자립준비청년 - (연령 기준) 18세 ~ 29세 - (소득 기준) 제한없음 - (기타 조건) 아동복지시설 및 가정위탁에서 보호가 종료된 18세 이상…",
-     "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213881"
-    },
-    {
-     "kind": "ELIGIBILITY",
-     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군…",
+     "quote": "거주지역 충청북도 청주시 상당구, 충청북도 청주시 서원구, 충청북도 청주시 흥덕구, 충청북도 청주시 청원구, 충청북도 충주시, 충청북도 제천시, 충청북도 보은군, 충청북도 옥천군, 충청북도 영동군, 충청북도 증평군, 충청북도 진천군, 충청북도 괴산군, 충청북도 음성군, 충청북도 단양군",
      "source": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261004005400213881"
     }
    ],
@@ -181153,7 +181008,7 @@
    "url": "https://www.antler.co/location/korea",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "Early-Stage Teams: If you have a co-founder but haven’t yet achieved significant business traction, each co-founder must apply as an ‘individual applicant’.\nFast-Track: Teams with co-founders (each holding a minimum of 10% equity) and proven business traction can be considered for our Fast-track option, which offers a direct path to an investment review.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -181255,7 +181110,7 @@
    "url": "https://www.bnbchain.org/en/programs/mvb",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "The Most Valuable Builder (MVB) is a 4-week accelerator program for builders, founders and developers focused on growing the BNB Chain ecosystem.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -181327,7 +181182,7 @@
    "url": "https://www.joinef.com/",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "EF is for individuals who have\ncontinuously outperformed their peer group\nbuilt products, organizations or startups in the past\nthe ambition to build a company in the U.S.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -181351,7 +181206,7 @@
    "url": "https://education.github.com/pack",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "GitHub Copilot Student is available to verified students.\nFree GitHub Pro while you are a student.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -181733,7 +181588,7 @@
    "url": "https://www.sui.io/programs-funding",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "If you're doing research that pushes forward the science or security of blockchain tech, you can apply for the $25k research award through this program.",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -182365,7 +182220,7 @@
    "url": "https://linkareer.com/activity/370818",
    "organizer": "ZNOMUSIC",
    "prize": null,
-   "eligibilityQuote": "대학생, 직장인/일반인",
+   "eligibilityQuote": "만 19세 ~ 25세\n남녀 무관",
    "tags": [
     "대학생"
    ],
@@ -182392,7 +182247,7 @@
    "url": "http://www.leememorial.or.kr/?tpf=board/view&board_code=17&code=7241",
    "organizer": "이한열기념사업회",
    "prize": null,
-   "eligibilityQuote": "전국 전문대, 4년제 대학(정규 및 비정규) 재학생 2027년 1학기 입학생, 복학예정자 지원 가능. 졸업유예자 지원 불가",
+   "eligibilityQuote": "전국 전문대, 4년제 대학(정규 및 비정규) 재학생 2027년 1학기 입학생, 복학예정자 지원 가능. 졸업유예자 지원 불가, 타장학금과 중복수혜 가능",
    "tags": [
     "대학생"
    ],

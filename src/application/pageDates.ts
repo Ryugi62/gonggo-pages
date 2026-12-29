@@ -14,6 +14,7 @@ export function detailContent(raw: PublicListing, p: DetailParts, today: string,
   const k = p.kit ?? {};
   return JSON.stringify([name, category, deadline, deadlineTime, rolling, url, organizer, prize, eligibilityQuote, tags, constraints, clauses, aiUse,
     p.lines, k.purposeQuote ?? null, k.criteriaQuote ?? null, k.judgesQuote ?? null, k.aiBanQuote ?? null, p.prep?.judging ?? null, p.prep?.deliverable ?? null, p.tracks ?? null,
+    ...(k.criteriaLines ? [k.criteriaLines] : []),
     isOpen(l, today, nowHM)]);
 }
 
