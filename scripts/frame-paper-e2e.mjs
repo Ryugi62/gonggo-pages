@@ -20,7 +20,7 @@ const stop = (reason) => ({ fallback: true, reason });
 const STATES = { 없음: [stop('not_made')], 만드는중: [stop('not_made'), null], 실패: [stop('not_made'), stop('rejected')], 다씀: [stop('not_made'), stop('person_cap')], 만듦: [stop('not_made'), made], 초안: [made] };
 const jobs = [];
 for (const e of ['chromium', 'webkit']) for (const [w, h] of [[390, 844], [1280, 800]]) for (const dark of [0, 1]) for (const s of Object.keys(STATES)) jobs.push([e, w, h, dark, s]);
-for (const e of ['chromium', 'webkit']) { jobs.push([e, 320, 640, 0, '초안'], [e, 1280, 480, 0, '초안'], [e, 1000, 800, 0, '폭바꿈'], [e, 1280, 680, 0, '펼침'], [e, 1280, 800, 0, '없는공고'], [e, 390, 844, 1, '없는공고'], [e, 1280, 800, 0, '받는중']); }
+for (const e of ['chromium', 'webkit']) { jobs.push([e, 320, 640, 0, '초안'], [e, 1280, 480, 0, '초안'], [e, 1000, 800, 0, '폭바꿈'], [e, 1280, 840, 0, `펼침`], [e, 1280, 680, 0, '펼침'], [e, 1280, 800, 0, '없는공고'], [e, 390, 844, 1, '없는공고'], [e, 1280, 800, 0, '받는중']); }
 const B = { chromium: await pw.chromium.launch(), webkit: await pw.webkit.launch() };
 let n = 0, bad = 0;
 const run = async ([e, w, h, dark, tag]) => {
@@ -65,7 +65,7 @@ const run = async ([e, w, h, dark, tag]) => {
         ok('펼쳐도 안 튐', Math.abs(s1.t - t0) < 2, [t0, s1.t]);
         if (s1.h + 48 > h) { await p.evaluate(() => scrollBy(0, 500)); await p.waitForTimeout(150); ok('끝까지 보임', (await box('#links')).b <= h, await box('#links')); }
         await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200); ok('위로 오면 제자리', Math.abs((await box('#side')).t - (await box('#paper')).t) < 2, [await box('#side'), await box('#paper')]);
-        await p.click('#quote-more'); await p.evaluate(() => scrollTo(0, 420)); await p.waitForTimeout(150); ok('접으면 다시 따라옴', Math.abs((await box('#side')).t - 24) < 2, await box('#side'));
+        await p.click('#quote-more'); await p.evaluate(() => scrollTo(0, 420)); await p.waitForTimeout(150); if (h === 680) { ok(`긴 칸은 문서와 함께 이동`, (await box(`#side`)).t < 0); await p.evaluate(() => scrollBy(0, 500)); await p.waitForTimeout(150); ok(`접은 뒤 끝 링크도 보임`, (await box(`#links`)).b <= h); } else ok('접으면 다시 따라옴', Math.abs((await box('#side')).t - 24) < 2, await box('#side'));
       } else { await p.click('#quote-more'); ok('더 보기', (await box('#quote')).h > h0 && (await p.innerText('#quote-more')) === '접기'); }
       if (tag === '폭바꿈') {
         for (const v of [899, 900, 899, 900, 390, 1280]) { await p.setViewportSize({ width: v, height: 800 }); await p.waitForTimeout(120); ok(`폭 ${v}`, await p.evaluate((q) => !!document.getElementById('kit').closest(q) && document.documentElement.scrollWidth <= innerWidth, v >= 900 ? '#side' : '#paper') && (await p.innerText('#quote-more')) === '접기'); }
