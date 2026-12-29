@@ -72,6 +72,9 @@ export const prepSlugs: ReadonlySet<string> = new Set(Object.keys((prepFile as {
 
 /** SPEC §72 — 공모전 분야 묶음 다섯 쪽, §106 지원사업 주제 묶음 네 쪽. 비어도 쪽은 남긴다 */
 export const bundles = BUNDLES.map((b) => ({ b, items: bundleItems(index.sorted, b, (l) => (bodies.get(l.url)?.lines.join('').length ?? 0) + [l.organizer, l.prize, l.eligibilityQuote, l.deadlineTime].filter(Boolean).length) }));
+import { categoryFilterRows } from '../../domain/indexWindow.ts';
+const studentRepresentatives = new Set(bundles.find(({ b }) => b.cat === 'contest' && b.slug === 'student')!.items.map(l => l.slug));
+export const categoryRows = (name: PublicListing['category']) => categoryFilterRows(index.byCategory.get(name) ?? [], studentRepresentatives);
 export const calendarFeeds = buildCalendarFeeds(listings, today, { site: SITE_URL.replace(/\/$/, ''), extra: bundles.map(({ b, items }) => ({ slug: bundleFeed(b), name: `공고콕 — ${bundleTitle(b)} 마감`, items })) });
 export const feedUrl = (slug: string) => `${FEED_ORIGIN.replace(/\/$/, '')}/cal/${slug}.ics`;
 export const feedOf = (slug: string) => calendarFeeds.find((f) => f.slug === slug)!;

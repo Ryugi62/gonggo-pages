@@ -18,8 +18,9 @@ const STARTUP = /창업|스타트업|start-?ups?\b|액셀러|accelerat|앤틀러
 const STARTUP_WHO = /예비\s*\)?\s*창업|(?:창업|업력)\s*\d+년\s*이내/;
 /** 창업하는 사람이 아니라 돕는 기관이나 상 받을 사람을 찾는 것, 상가 분양, 공고가 아닌 안내 글 */
 const STARTUP_NOT = /주관기관|멘토\s*기관|포상|추천\s*공고|채용기업|수의계약|임대공급|요약본|통합\s*공고/;
+const RECRUIT_PROVIDER = /(?:(?:협업|협력|운영|수행|전담|지원|위탁|참여|연계)기관|공급기업|운영사|수행사|위탁사)(?:[(（][^()（）]*[)）])?(?:추가|신규|재)?(?:모집|선정|공모)/;
 const startupWho = (q: string): boolean => !/중견/.test(q) && STARTUP_WHO.test(q.replace(/취업 [^·]*/g, ''));
-export const isStartup = (l: Item): boolean => (STARTUP.test(l.name) || startupWho(l.eligibilityQuote ?? '')) && !STARTUP_NOT.test(l.name);
+export const isStartup = (l: Item): boolean => (STARTUP.test(l.name) || startupWho(l.eligibilityQuote ?? '')) && !STARTUP_NOT.test(l.name) && !RECRUIT_PROVIDER.test(l.name.replace(/\s/g, ''));
 
 const SMALL = /소상공인|소공인|자영업|청년상인|착한가격업소|골목|상점/;
 /** 이름에 없어도 자격 문장이 소상공인만 말하면 싣는다. 중소기업과 함께 받는 것은 이름에 있을 때만 */

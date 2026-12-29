@@ -3,14 +3,14 @@
 import { deadlineTimeOf } from '../../../domain/freshness.ts';
 import Layout from '../../../layouts/Layout.astro';
 import BackLine from '../../../components/BackLine.astro';
-import { allCategories as categories, index, tags as openTags } from '../../../adapters/site/data.ts';
+import { allCategories as categories, categoryRows, tags as openTags } from '../../../adapters/site/data.ts';
 import { DUE_OPTIONS } from '../../../domain/listFilter.ts';
 import { EXTRA_TAGS, extraTagNames } from '../../../application/abroadFilter.ts';
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { cat: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
-const items = index.byCategory.get(c.name) ?? [];
+const items = categoryRows(c.name);
 const opts = openTags.map((t) => ({ ...t, n: items.filter((l) => l.tags.includes(t.name)).length })).filter((t) => t.n > 0).sort((a, b) => b.n - a.n);
 // 해외 칩·태그 2개 — 판단은 core(abroadFilter 이음), 이 분류에 1건이라도 있을 때만
 const extraOpts = EXTRA_TAGS.map((t) => ({ ...t, n: items.filter((l) => extraTagNames(l).includes(t.name)).length })).filter((t) => t.n > 0);
