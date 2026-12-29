@@ -1,8 +1,8 @@
 // SPEC §52 빈칸 1 — 준비 틀 채점표 화면 모델. 판단·문장은 공용 core(buildPrepFrame), 여기는 화면 줄과 kit 붙이기만.
 // 원문 인용은 「원문 인용」 배지 + 출처 링크, 없는 칸은 지어내지 않고 「원문에 없음」·「공개 안 됨」.
-import { NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame, type QuoteLines } from '@gonggokok/core';
+import { evaluationOf, NOT_IN_SOURCE, JUDGES_NOT_PUBLIC, parseKit, weightCoverage, splitJudges, type JudgePerson, type KitQuotes, type Listing, type PrepFrame, type QuoteLines } from '@gonggokok/core';
 
-export { quoteParts, foldedCount, type QuoteLines, type QuotePart } from '@gonggokok/core';   // 나누는 규칙은 앱과 같은 공용 하나(§118)
+export { evaluationOf, publicSource, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '@gonggokok/core';   // 나누는 규칙은 앱과 같은 공용 하나(§118)
 
 export const BADGE_QUOTE = '원문 인용';
 export const BADGE_USUAL = '보통 보는 기준 · 공식 아님';
@@ -56,11 +56,11 @@ export function frameBoard(f: PrepFrame, organizer: string | null): FrameBoard {
   return {
     criteria: {
       official,
-      badge: (official && !!cq) || quoted ? BADGE_QUOTE : official ? BADGE_QUOTE : BADGE_USUAL,
+      badge: cq ? evaluationOf(f)[0]?.label ?? BADGE_USUAL : BADGE_USUAL,
       quote: cq,
       sourceUrl: f.kitSource || f.url,
-      english: !!cq && isEnglishQuote(cq),
-      cut: !!cq && isCutQuote(cq),
+      english: !!cq && !!evaluationOf(f)[0]?.literal && isEnglishQuote(cq),
+      cut: !!cq && !!evaluationOf(f)[0]?.literal && isCutQuote(cq),
       weightNote: weightCoverage(f.criteria).note,
       sub: official ? (f.criteria.some((c) => c.weight !== null) ? '배점이 큰 항목부터 준비해요.' : '') :   // 배점이 없는 공고에 배점을 말하지 않는다
          quoted ? '아래 항목은 보통 보는 기준으로 정리했어요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.',

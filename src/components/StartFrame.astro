@@ -65,14 +65,16 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
       </div>
       <section class="kit" id="kit" aria-labelledby="h-quote" hidden>
         <h2 id="h-quote">평가항목</h2>
-        <p class="kit-from" id="kit-from" hidden>공고 원문 그대로</p>
+        <div id="evaluations"></div>
+        <template id="evaluation-controls">
+          <blockquote class="quote" id="quote"></blockquote>
+          <p class="small" id="quote-en"></p>
+          <button class="tm-textbtn" id="quote-more" type="button" hidden>더 보기</button>
+          <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer"></a>
+        </template>
         <p class="small" id="crit-weight" hidden></p>
-        <p class="small" id="quote-en" hidden></p>
-        <blockquote class="quote" id="quote" hidden></blockquote>
-        <button class="tm-textbtn" id="quote-more" type="button" hidden>더 보기</button>
         <p class="sub" id="crit-sub" hidden></p>
         <p class="small" id="process" hidden></p>
-        <a class="kit-src" id="kit-src" target="_blank" rel="noopener noreferrer" hidden>출처 원문 보기</a>
       </section>
       <nav class="links" id="links" aria-label="이어서 할 일" hidden>
         <a id="orig" target="_blank" rel="noopener">{SCREEN_COPY.detail.source} ›</a>
@@ -155,7 +157,10 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
   /* 평가항목 — 나누고 접는 규칙은 §118 그대로, 자리와 모양만 */
   #frame .kit { margin-top: 20px; padding: 16px; border-radius: 12px; background: var(--card); }
   .kit h2 { font-size: 17px; line-height: 1.5; font-weight: 800; }
-  .kit-from { margin: 0; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .evaluation + .evaluation { margin-top: 16px; }
+  #kit blockquote.quote { border-left: 3px solid var(--sub); padding-left: 12px; }
+  #kit .quote { overflow-wrap: anywhere; }
+  .kit-from { font-weight: 600; margin: 0; font-size: 13px; line-height: 1.5; color: var(--sub); }
   .kit .small { margin: 4px 0 0; line-height: 1.5; }
   .kit .sub { margin-top: 6px; }
   .quote { margin: 12px 0 0; padding: 0; border: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
@@ -255,7 +260,7 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
   import { copyText } from '../application/copyText.ts';
   import { picksHrefFor } from '../application/quickStart.ts';
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
-  import { frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections, headingsInQuote, itemsLine, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../application/frameBoard.ts';
+  import { evaluationOf, publicSource, frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections, headingsInQuote, itemsLine, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../application/frameBoard.ts';
   import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, copyNote, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, holeParts, paperItem, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
   import { directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
@@ -314,24 +319,45 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
   }
 
   /** 평가항목 인용 — 줄로 나뉘면 목록으로, 아니면 인용 그대로. 접기는 자리가 정해진 뒤 foldQuote가 */
-  let quoteOpen = false;
-  function paintQuote(text: string | null) {
-    const q = $('quote'), parts = quoteParts(text, quoteLines);
-    q.hidden = !text; q.classList.toggle('ql', !!parts);
-    if (parts) { const keep = foldedCount(parts), ul = document.createElement('ul'); ul.append(...parts.map((p, i) => quoteLi(p, i >= keep))); q.replaceChildren(ul); } else q.textContent = text ?? '';
-    $('quote-more').onclick = () => { quoteOpen = !quoteOpen; foldQuote(); };
-  }
+  function paintQuote(f: PrepFrame) {
+    const root = $('evaluations'), orig = $<HTMLAnchorElement>('orig');
+    root.replaceChildren();
+    orig.hidden = !publicSource(f.url);
+    const seen = new Set<string>();
+    evaluationOf(f).forEach((e, i) => {
+      const box = el('div', 'evaluation'), tag = el('p', 'kit-from', e.label);
+      const controls = $<HTMLTemplateElement>('evaluation-controls').content.cloneNode(true) as DocumentFragment;
+      const q = e.literal ? controls.querySelector('blockquote')! : el('p', 'quote');
+      const english = controls.querySelector('p')!;
+      if (i) { q.removeAttribute('id'); english.removeAttribute('id'); }
+      const more = controls.querySelector('button')!, link = controls.querySelector('a')!; if (i) { more.removeAttribute('id'); link.removeAttribute('id'); }
+      if (!i) { tag.id = 'kit-from'; q.id = 'quote'; }
+      const parts = e.literal ? quoteParts(e.text, quoteLines) : null;
+      if (parts) { const keep = foldedCount(parts), ul = document.createElement('ul'); ul.append(...parts.map((p, n) => quoteLi(p, n >= keep))); q.classList.add('ql'); q.append(ul); } else q.textContent = e.text;
+      more.onclick = () => { more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true')); foldQuote(); };
+      box.append(tag, q, more);
+      if (e.literal && !/[가-힣]/.test(e.text)) { english.textContent = ENGLISH_NOTE; box.append(english); }
+      if (e.url && !seen.has(e.url) && (e.url !== f.url || e.link === CONTINUE_LABEL)) {
 
-  /** 인용이 길면 접는다 — 칸이 보이고 자리가 정해진 뒤에 잰다. 폭이 바뀌어 자리를 옮기면 다시 잰다 */
+        link.href = e.url; link.textContent = e.link; box.append(link);
+        seen.add(e.url); if (e.url === f.url) orig.hidden = true;
+      }
+      root.append(box);
+    });
+  }
   function foldQuote() {
-    const q = $('quote'), more = $('quote-more');
+    for (const box of $('evaluations').querySelectorAll('.evaluation')) {
+    const q = box.querySelector<HTMLElement>('.quote')!, more = box.querySelector('button')!;
+    const quoteOpen = more.getAttribute('aria-expanded') === 'true';
     q.classList.remove('fold', 'clamp');
     const full = q.offsetHeight, ql = q.classList.contains('ql'), shut = ql ? 'fold' : 'clamp';
-    let long = ql ? full > 200 : (q.textContent ?? '').length > 70;
+    let long = ql ? full > 200 : full > 46;
     if (long) { q.classList.add(shut); if (full - q.offsetHeight < (ql ? 24 : 2)) { q.classList.remove(shut); long = false; } }   // 접어도 거의 안 줄면 다 보인다
     if (quoteOpen) q.classList.remove(shut);
     more.hidden = !long; more.textContent = quoteOpen ? '접기' : '더 보기';
     more.setAttribute('aria-expanded', String(quoteOpen));
+    more.setAttribute('aria-label', box.querySelector('.kit-from')!.textContent + ' ' + more.textContent);
+    }
     settleSide();
   }
 
@@ -361,13 +387,8 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
   function paintBoard(f: PrepFrame) {
     const b = frameBoard(f, organizer);
     const c = b.criteria;
-    const hasQ = !!c.quote;   // 공식 배점이 아니어도 원문 평가 문장이 있으면 늘 인용·출처
-    paintQuote(c.quote);
-    $('kit-from').hidden = !hasQ;
-    line('crit-sub', hasQ ? null : c.sub);
-    const ks = $<HTMLAnchorElement>('kit-src'); ks.href = c.sourceUrl; ks.hidden = !hasQ || (!c.cut && ks.href === $<HTMLAnchorElement>('orig').href);   // 같은 원문은 아래 링크 하나로
-    ks.textContent = c.cut ? CONTINUE_LABEL : '출처 원문 보기';
-    line('quote-en', hasQ && c.english ? ENGLISH_NOTE : null);
+    paintQuote(f);
+    line('crit-sub', c.quote ? null : c.sub);
     line('crit-weight', c.weightNote);
     const row = (id: string, r: { badge: string | null; text: string; sourceUrl: string | null; cut?: boolean }) => {
       $(id).textContent = r.text;

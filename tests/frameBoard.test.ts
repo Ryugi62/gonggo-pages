@@ -220,3 +220,7 @@ describe('kitOfDetail — 그 공고 상세 JSON의 인용만', () => {
     for (const bad of [null, {}, { slug: 'b', raw: { kit } }, { slug: 'a' }, { slug: 'a', raw: {} }]) expect(kitOfDetail(bad, 'a')).toEqual({});
   });
 });
+it('AC-평가출처 미확인 메모는 요약',()=>{
+ const f=buildPrepFrame(L({judging:'서류: 학업성적·장래성·인성·소득수준'}),'2026-12-30');
+ expect(frameBoard(f,null).criteria.badge).toBe('공고콕 요약');
+});
