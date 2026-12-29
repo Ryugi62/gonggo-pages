@@ -27,7 +27,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   }
  }
  function drawPanel(){
-  selection(); panel.hidden=phone.matches&&!state.sheet; if(panel.hidden){grid.scrollTop=0;grid.classList.remove('day-scroll');return;}
+  selection(); panel.hidden=phone.matches&&!state.sheet; if(panel.hidden){grid.classList.remove('day-scroll');return;}
   const d=state.day,list=at(d),holiday=d.endsWith('-01-01')?'새해 첫날':holidays[d];
   const counts=new Map<string,number>(); for(const r of list){const t=r.shelf??'그 밖';counts.set(t,(counts.get(t)??0)+1);}
   if(!counts.has(state.filter??'')||list.length<=12)state.filter='';
@@ -44,19 +44,36 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   if(rows.length>limit)panel.insertAdjacentHTML('beforeend',`<button data-extra>더 보기 (${rows.length-limit}건 남음)</button>`);
   panel.scrollTop=state.offset??0;
  }
- function monthOnScroll(){
-  if(box.hidden||!grid.firstChild)return;
-  const top=get('.cal-bar')?.getBoundingClientRect().bottom??0;
-  const first=[...grid.querySelectorAll<HTMLElement>('[data-week]')].find(r=>r.getBoundingClientRect().bottom>top+r.offsetHeight/2);
-  const month=grid.scrollTop===0&&grid.getBoundingClientRect().top>1?months[0]:first?plus(first.dataset.week!,6).slice(0,7):months[2];
+ // Keep the title outside the scroll area, including when the sheet is closed.
+ function fitGrid(){
+  if(box.hidden)return;
+  const room=innerHeight-grid.getBoundingClientRect().top-4;
+  box.style.setProperty('--calendar-room',Math.max(160,Math.floor(room))+'px');
+ }
+ new ResizeObserver(fitGrid).observe(get('.cal-title'));
+ window.addEventListener('resize',fitGrid);
+ let monthTarget:{top:number;month:string}|undefined;
+ function markMonth(month:string){
   grid.querySelectorAll<HTMLElement>('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.month===month)));
  }
- window.addEventListener('scroll',monthOnScroll,{passive:true});
+ function monthOnScroll(){
+  if(box.hidden||!get('.cal-bar'))return;
+  const top=get('.cal-bar').getBoundingClientRect().bottom;
+  if(monthTarget?.top===grid.scrollTop)return markMonth(monthTarget.month);
+  monthTarget=undefined;
+  const first=[...grid.querySelectorAll<HTMLElement>('[data-week]')].find(r=>r.getBoundingClientRect().bottom>top+r.offsetHeight/2);
+  markMonth(grid.scrollTop===0?months[0]:grid.scrollTop+grid.clientHeight>=grid.scrollHeight-1?months[2]:first?plus(first.dataset.week!,6).slice(0,7):months[2]);
+ }
  grid.addEventListener('scroll',monthOnScroll,{passive:true});
+ function reveal(cell:HTMLElement){
+  const r=cell.getBoundingClientRect(),top=get('.cal-bar').getBoundingClientRect().bottom,bottom=grid.getBoundingClientRect().bottom;
+  if(r.top<top)grid.scrollTop-=Math.ceil(top-r.top);
+  else if(r.bottom>bottom)grid.scrollTop+=Math.ceil(r.bottom-bottom);
+ }
  function choose(d:string,jump=false){
   state.day=focusDay=d; state.month=d.slice(0,7); state.sheet=true; state.offset=0; state.limit=12;state.filter='';
   drawPanel();persist();const b=get(`[data-day="${d}"]`);if(!b)return; b.focus({preventScroll:true});
-  if(jump)b.scrollIntoView({block:'nearest'});
+  if(jump)reveal(b);
   if(phone.matches){
    const room=Math.floor(innerHeight-b.getBoundingClientRect().bottom-4);
    panel.style.setProperty("--day-room",room+"px");
@@ -71,6 +88,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
     panel.style.setProperty('--day-room',Math.floor(available-height)+'px');
     grid.style.setProperty('--week-room',height+'px');
     grid.classList.add('day-scroll');
+    grid.scrollTop=week*Math.round(grid.scrollTop/week);
     const selected=b.getBoundingClientRect();
     const top=get('.cal-bar').getBoundingClientRect().bottom;
     const bottom=grid.getBoundingClientRect().bottom;
@@ -85,7 +103,7 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   if(box.hidden||e.key!=='Escape'||!document.getElementById('pop-audience')?.hidden)return;
   if(!menu.hidden){hideMenu();topic.focus();}else if(state?.sheet&&phone.matches){state.sheet=false;drawPanel();persist();get(`[data-day="${state.day}"]`)?.focus({preventScroll:true});}else get('[data-close-grid]').click();
  },true);
- grid.onkeydown=e=>{const d=(e.target as HTMLElement).dataset.day,step=({ArrowDown:7,ArrowUp:-7,ArrowLeft:-1,ArrowRight:1} as Record<string,number>)[e.key];if(!step||!d)return;e.preventDefault();const n=plus(d,step);if(n>=today&&n<=last){focusDay=n;selection();get(`[data-day="${n}"]`).focus();}};
+ grid.onkeydown=e=>{const d=(e.target as HTMLElement).dataset.day,step=({ArrowDown:7,ArrowUp:-7,ArrowLeft:-1,ArrowRight:1} as Record<string,number>)[e.key];if(!step||!d)return;e.preventDefault();const n=plus(d,step);if(n>=today&&n<=last){focusDay=n;selection();const cell=get(`[data-day="${n}"]`);cell.focus({preventScroll:true});reveal(cell);}};
  panel.onscroll=()=>{if(!panel.hidden){state.offset=panel.scrollTop;persist();}};
  box.addEventListener('click',e=>{
   const b=(e.target as Element).closest('button');if(!b)return;const a=b.dataset;
@@ -95,9 +113,11 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
    const first=a.month===months[0];
    const row=first?box:get(`[data-day="${a.month}-01"]`)?.closest('[data-week]');
    if(!row)return;
-   if(grid.classList.contains('day-scroll')){
-    grid.scrollTop=first?0:grid.scrollTop+row.getBoundingClientRect().top-get('.cal-bar').getBoundingClientRect().bottom;
-   }else row.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+   const y=first?0:grid.scrollTop+row.getBoundingClientRect().top-get('.cal-bar').getBoundingClientRect().bottom;
+   grid.scrollTop=Math.round(y);
+   // Two months can share the very first week. Respect the explicit choice.
+   monthTarget={top:grid.scrollTop,month:a.month};
+   markMonth(a.month);
   }
   if('dismiss' in a){state.sheet=false;drawPanel();persist();}
   if('sub' in a||'extra' in a){const x=get('.cal-filters').scrollLeft;if('extra' in a)state.limit=(state.limit??12)+30;else{state.filter=a.sub;state.limit=12;state.offset=0;}drawPanel();get('.cal-filters').scrollLeft=x;persist();}
@@ -117,7 +137,8 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
   let html=`<div class=cal-bar><div class=cal-months>${months.map(m=>`<button data-month=${m}>${Number(m.slice(-2))}월 <small>${dates.filter(d=>d.startsWith(m)).reduce((n,d)=>n+at(d).length,0)}</small></button>`).join('')}</div><div class=weekdays>${[...week].map(w=>`<span>${w}</span>`).join('')}</div></div>`;
   for(let d=start;d<=last;d=plus(d,7)){html+=`<div class=cal-week data-week=${d}>`;for(let i=0;i<7&&plus(d,i)<=last;i++)html+=cell(plus(d,i));html+='</div>';}
   grid.classList.toggle('few',dates.every(d=>at(d).length<=3));
+  monthTarget=undefined;
   grid.innerHTML=html+(later?`<button data-late>${Number(last.slice(5,7))}월 이후에 끝나는 공고 ${later}건 ›</button>`:'');
-  drawPanel();monthOnScroll();persist();
+  fitGrid();drawPanel();if(s.sheet||s.saved){const cell=get(`[data-day="${s.day}"]`);if(cell)reveal(cell);}monthOnScroll();persist();
  };
 }

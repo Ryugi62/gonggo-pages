@@ -71,7 +71,7 @@
 }@media(max-width:760px){#due-box .cal-panel{display:block;position:fixed;inset:auto 0 0;max-height:min(58vh,var(--day-room,58vh));max-height:min(58dvh,var(--day-room,58dvh));min-height:min(220px,50vh);overflow:auto;background:var(--bg);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;padding:20px 20px 32px;z-index:20}
 #due-box .cal-panel{animation:cal-up .25s cubic-bezier(.2,.8,.2,1)}
 #due-box .cal-panel .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-#due-box .cal-body{padding-bottom:62vh}
+
 }
 #due-box .cal-n{display:none}
 #due-box h1,#due-box h2{margin:0}#due-box .cal-date .short,#due-box [data-dismiss]{display:none}#due-box .cal-cell{scroll-margin-top:100px}#due-box .cal-cell:disabled{opacity:.35;cursor:default}#due-box .dots .spot{width:6px;height:6px}
@@ -85,4 +85,6 @@
 #due-box .cal-word{display:inline-block;vertical-align:top;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
 #due-box .band>span{max-height:34px}#due-box .band{max-height:42px}#due-box .cal-cell{box-sizing:border-box}
 
+#due-box .cal-grid{overflow-y:auto;max-height:var(--calendar-room);overscroll-behavior:contain;scrollbar-width:none;overflow-anchor:none}
+@media(min-width:761px){#due-box .cal-panel{max-height:var(--calendar-room)}}
 @media(max-width:760px){#due-box .cal-grid.day-scroll{max-height:var(--week-room);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:0}}
