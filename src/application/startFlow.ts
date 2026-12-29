@@ -56,8 +56,8 @@ export function urlOrder<T extends { url: string }>(listings: readonly T[]): T[]
 }
 
 /** 추천 재료 — 열린 공고만, 오디션류 제외, 인용은 짧게. lend = 빌려 주는 공고 slug */
-export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set(), agency: ReadonlyMap<string, string> = new Map()): CoreListing[] {
-  return poolOrder(listings, today).map((l) => { const c = toCoreListing(l, prep[l.slug], lend.has(l.slug)), ag = agency.get(l.slug); return ag ? { ...c, agency: ag } : c; });   // §89 19칸 = 기업마당 사업수행기관
+export function buildPool(listings: PublicListing[], prep: Record<string, PrepSource>, today: string, lend: ReadonlySet<string> = new Set(), agency: ReadonlyMap<string, string> = new Map(), cash: ReadonlyMap<string, NonNullable<CoreListing['cash']>> = new Map()): CoreListing[] {
+  return poolOrder(listings, today).map((l) => { const c = toCoreListing(l, prep[l.slug], lend.has(l.slug)), ag = agency.get(l.slug), won = cash.get(l.slug); return { ...c, ...(ag ? { agency: ag } : {}), ...(won ? { cash: won } : {}) }; });   // §89 19칸 = 기업마당 사업수행기관
 }
 
 /** 오늘(KST) YYYY-MM-DD — 화면 스크립트가 날짜 계산을 직접 하지 않게(AC-64) */
