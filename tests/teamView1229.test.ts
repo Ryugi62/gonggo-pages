@@ -77,6 +77,11 @@ describe('§125 쓰기', () => {
   it('AC-125-13 지원 창은 그 사이 목록에서 사라진 글이어도 그려진다', () => {
     expect(toHtml(sheetView(st([], { fail: '모집이 끝났어요' }), { k: 'join', post: post(1) }))).toContain('개발 역할로 지원할게요');
   });
+  it('AC-125-14 맨 위로를 켜는 표시는 모집 중인 팀 화면에만', () => {
+    const has = (route: HubState['route']) => toHtml(view(st([post(1)], { route }))).includes('tv-home');
+    expect(has({ v: 'home', g: null, p: null })).toBe(true);
+    for (const r of [{ v: 'contest', g: 's1', p: null }, { v: 'new', g: null, p: null }, { v: 'people', g: null, p: null }, { v: 'mine', g: null, p: null }] as const) expect(has(r), r.v).toBe(false);
+  });
   it('오픈채팅 주소와 동의는 이 탭에도 남기지 않는다', () => {
     const k = draftToKeep({ ...newDraft(), nick: '나', chat: 'https://open.kakao.com/o/x', consent: true, publish: true });
     expect(k).not.toContain('open.kakao'); expect(draftFrom(k)).toMatchObject({ nick: '나', chat: '', consent: false, publish: false }); expect(draftFrom('{망가짐')).toEqual(newDraft());

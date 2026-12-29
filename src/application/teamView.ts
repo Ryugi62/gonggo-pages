@@ -71,7 +71,7 @@ export function homeView(s: HubState): Node_ {
   const topics = CONTEST_TOPICS.filter((t) => all.some((e) => e.topic === t));
   const zero = s.status === 'ok' && !open.length;
   return [tabs(s),
-    h('div', { class: 'tv-hd' }, h('div', {}, title('같이 나갈 팀을 찾아요'), h('p', { class: 'tv-sub' }, zero ? '아직 모집 중인 팀이 없어요. 대회를 고르면 첫 모집 글을 올릴 수 있어요.' : '대회를 골라 모집 중인 팀에 지원하거나, 내가 먼저 팀원을 모집해요.')), go(urlOf('new'), 'tv-go', '팀원 모집하기')),
+    h('div', { class: 'tv-hd tv-home' }, h('div', {}, title('같이 나갈 팀을 찾아요'), h('p', { class: 'tv-sub' }, zero ? '아직 모집 중인 팀이 없어요. 대회를 고르면 첫 모집 글을 올릴 수 있어요.' : '대회를 골라 모집 중인 팀에 지원하거나, 내가 먼저 팀원을 모집해요.')), go(urlOf('new'), 'tv-go', '팀원 모집하기')),
     s.status === 'load' && h('div', { id: 'tv-wait', class: 'tv-teams', hidden: true, 'aria-hidden': 'true' }),
     teamsBlock(s, open),
     h('section', { class: 'tv-sec', 'aria-label': '팀으로 나갈 수 있는 대회' }, open.length > 0 && h('h2', {}, '팀으로 나갈 수 있는 대회'),

@@ -148,6 +148,19 @@ async function taps(name, b, w) {
   } catch (e) { check(`${t} 끝까지`, false, String(e).split('\n').slice(0, 3).join(' ')); for (const [k, x] of [['p', p], ['q', q], ['m', m]]) await x.screenshot({ path: `${out}/fail-tap-${k}-${name}-${w}.png` }).catch(() => {}); }
   for (const x of [p, m, q]) await x.context().close(); s.close();
 }
+/** 맨 위로: 모집 중인 팀 화면에만, 폰 띠 위로 16, 누르면 맨 위 (AC-125-14) */
+async function top(name, b, w) {
+  const s = await serve(30), t = `${name} ${w} 맨 위로`, p = await open(b, w, t), B = '.to-top';
+  try {
+    await p.goto(`${s.base}/team/`); await p.locator('h2', { hasText: '지금 모집 중인 팀 30' }).waitFor(); await p.waitForTimeout(1100); eq(`${t} 처음엔 없음`, await p.locator(B).isVisible(), false);
+    const up = async () => { await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(150); await p.evaluate(() => scrollTo(0, 1100)); await p.locator(B).waitFor(); };
+    await up(); const g = await p.evaluate(() => { const r = document.querySelector('.to-top').getBoundingClientRect(), k = document.querySelector('.tv-bar').getBoundingClientRect(); return [Math.round(innerWidth - r.right - (innerWidth - document.documentElement.clientWidth)), Math.round((k.height ? k.top : innerHeight) - r.bottom), getComputedStyle(document.querySelector('main.wrap')).paddingBottom].join(); });
+    eq(`${t} 오른쪽 16, 띠 위 16, 아래 여백`, g, w < 761 ? '16,16,32px' : '16,16,116px'); await p.screenshot({ path: `${out}/top-${name}-${w}.png` });
+    await tap(p, B); await p.waitForFunction(() => scrollY === 0); eq(`${t} 누르면 맨 위, 단추는 사라짐`, await p.locator(B).isVisible(), false);
+    await up(); await p.locator('.tv-ls a:visible').nth(6).click(); await p.locator('.tv-hd.tv-home').waitFor({ state: 'detached' }); eq(`${t} 다른 화면에는 없음`, await p.locator(B).isVisible(), false); eq(`${t} 다른 화면 여백 32`, await p.evaluate(() => getComputedStyle(document.querySelector('main.wrap')).paddingBottom), '32px');
+  } catch (e) { check(`${t} 끝까지`, false, String(e).split('\n').slice(0, 3).join(' ')); }
+  await p.context().close(); s.close();
+}
 /** 다섯 폭과 두 테마: 옆 넘침, 겹침, 누르는 것 44 */
 async function looks(b, w, scheme) {
   for (const [k, s] of Object.entries(shared)) {
@@ -163,7 +176,7 @@ async function looks(b, w, scheme) {
 }
 const shared = { zero: await serve(0), few: await serve(4), many: await serve(30) };
 shared.few.g = (await call(shared.few.base, 1, 'GET', '/board')).posts.find((x) => x.id === shared.few.ids[0]).slug;
-const jobs = [...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => flow(n, b, w))), ...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => taps(n, b, w))), () => flow('chrome', engines.chrome, 320), ...Object.entries(engines).map(([n, b]) => () => states(n, b, n === 'chrome' ? 1280 : 390)), ...[320, 390, 900, 1280, 1600].map((w) => () => looks(engines.chrome, w, 'dark')), ...[390, 1280].map((w) => () => looks(engines.chrome, w, 'light'))];
+const jobs = [...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => flow(n, b, w))), ...Object.entries(engines).flatMap(([n, b]) => [390, 1280].map((w) => () => taps(n, b, w))), ...Object.entries(engines).flatMap(([n, b]) => [320, 390, 1280].map((w) => () => top(n, b, w))), () => flow('chrome', engines.chrome, 320), ...Object.entries(engines).map(([n, b]) => () => states(n, b, n === 'chrome' ? 1280 : 390)), ...[320, 390, 900, 1280, 1600].map((w) => () => looks(engines.chrome, w, 'dark')), ...[390, 1280].map((w) => () => looks(engines.chrome, w, 'light'))];
 await Promise.all([1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
 for (const s of Object.values(shared)) s.close();
 for (const b of Object.values(engines)) await b.close();

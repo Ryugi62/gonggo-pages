@@ -6,7 +6,7 @@ const slugs = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.
 
 describe('AC-105 맨 위로 — 세 문 공통 결정 A(12/08): 4화면 넘는 목록(홈·찾기·저장 목록)에만', () => {
   it('홈·찾기·내 정보는 aria-label="맨 위로" 버튼 1개, 처음엔 숨김, 인라인 스크립트로 위로 스크롤 때 등장', () => {
-    for (const p of ['dist/index.html', 'dist/find/index.html', 'dist/me/index.html']) {
+    for (const p of ['dist/index.html', 'dist/find/index.html', 'dist/me/index.html', 'dist/team/index.html']) {
       const h = readFileSync(p, 'utf8');
       const b = h.match(/<button\b[^>]*aria-label="맨 위로"[^>]*>/g) ?? [];
       expect(b.length, p).toBe(1);
