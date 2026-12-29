@@ -70,7 +70,19 @@ describe('AC-72-3 앞줄 접기', () => {
 });
 describe('AC-72-4 분야 묶음', () => {
   const pick = (slug: string, rows: any[]) => bundleItems(rows, BUNDLES.find((b) => b.slug === slug)!, () => 0).map((l) => l.name);
-  it('다섯 쪽, 캘린더 주소에는 contest가 붙는다', () => { expect(BUNDLES.filter((b) => b.cat === 'contest').map((b) => b.slug)).toEqual(['student', 'photo', 'video', 'design', 'idea']); });
+  it('여덟 쪽, 캘린더 주소에는 contest가 붙는다', () => { expect(BUNDLES.filter((b) => b.cat === 'contest').map((b) => b.slug)).toEqual(['student', 'photo', 'video', 'design', 'idea', 'writing', 'ai', 'music']); });
+  it('같은 기관과 마감의 음악 부문은 각각 유지하고 지난 백일장은 제외',()=>{
+    const names=['제7회 ISAC 국제 팝 음악 작곡 콩쿠르','제3회 ISAC 국제 주니어 음악 콩쿠르','제7회 이세시마 국제 작곡 콩쿠르'];
+    expect(pick('music',names.map(name=>L({name,organizer:'Ise-Shima Art Company'})))).toEqual(names);
+    expect(pick('writing',[L({name:'제 2회 더블하트 백일장',url:'https://www.all-con.co.kr/view/contest/532604'})])).toEqual([]);
+  });
+  it.each([
+    ['writing','창작 스토리 공모전','갤러리 사계 전시 공모','학산문화사 웹툰 공모전'],
+    ['ai','한국문화AI영상대전','AI 교정 서비스 광고','Brain Challenge','AI 연구캠프 참가자 모집'],
+    ['music','국제 성악 콩쿠르','제주 국제무용콩쿠르','슈퍼스타K 노래 공개 모집','음악 봉사자 모집'],
+  ])('%s 주제와 관계없는 이름을 제외', (slug, yes, ...no) => {
+    expect(pick(slug,[yes,...no].map((name,i)=>L({name, deadline:`2027-01-0${i+1}`})))).toEqual([yes]);
+  });
   it('오디션과 공모전 아닌 것은 뺀다', () => { expect(pick('video', [L({ name: '영상 공모전' }), L({ name: '영상 오디션 가수' }), L({ name: '영상 지원', category: '지원사업' })])).toEqual(['영상 공모전']); });
   it('디자인: 캐릭터 시나리오와 이름 공모는 빼고, 디자인이 적혔으면 남긴다', () => {
     expect(pick('design', ['캐릭터챗 시나리오 공모전', '캐릭터 이름 공모전', '캐릭터 디자인 시나리오 공모전', '웹툰 캐릭터 & 네이밍 공모전'].map((name, i) => L({ name, deadline: `2027-01-0${i + 1}` })))).toEqual(['캐릭터 디자인 시나리오 공모전', '웹툰 캐릭터 & 네이밍 공모전']);

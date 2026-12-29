@@ -1,12 +1,15 @@
 ---
-// SPEC §72 — 공모전 분야 알약 다섯 개, §106 — 지원사업 주제 알약 네 개. 묶음 쪽과 그 분류 전체 목록이 같은 줄을 쓴다
+// SPEC §72 — 공모전 분야 알약 일곱 개, §106 — 지원사업 주제 알약 네 개. 묶음 쪽과 그 분류 전체 목록이 같은 줄을 쓴다
 import { BUNDLE_CATS, bundlePath, bundlesOf, type BundleCat } from '../domain/bundle.ts';
 interface Props { cat: BundleCat; current?: string }
 const { cat, current } = Astro.props;
 ---
-<nav class="b-chips" aria-label={`${BUNDLE_CATS[cat]} 분야`}><ul class="chips">{bundlesOf(cat).filter(b => current || b.slug !== 'student').sort((a,b) => Number(a.slug === 'student') - Number(b.slug === 'student')).map((b) => <li><a class={b.slug === current ? 'chip on' : 'chip gray'} href={bundlePath(b)} aria-current={b.slug === current ? 'page' : undefined}>{b.name}</a></li>)}</ul></nav>
+<nav class:list={['b-chips', { 'contest-strip': cat === 'contest' && current }]} aria-label={`${BUNDLE_CATS[cat]} 분야`}><ul class="chips">{bundlesOf(cat).filter(b => current || b.slug !== 'student').sort((a,b) => Number(a.slug === 'student') - Number(b.slug === 'student')).map((b) => <li><a class={b.slug === current ? 'chip on' : 'chip gray'} href={bundlePath(b)} aria-current={b.slug === current ? 'page' : undefined}>{b.name}</a></li>)}</ul></nav>
 
 <style is:global>
   .b-chips { margin-top: 16px; }
   .b-chips .chip { min-height: 40px; padding: 0 13px; }
+  .contest-strip ul.chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; scroll-padding-inline: 24px; }
+  .contest-strip li { flex: none; white-space: nowrap; }
+  .contest-strip .more-r { mask-image: linear-gradient(to right,black calc(100% - 28px),transparent); }
 </style>

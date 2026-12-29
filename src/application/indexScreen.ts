@@ -1,3 +1,4 @@
+import { mountChipStrips } from './chipStrip.ts';
 import { FIRST_ROWS, nextLimit, splitIndex } from '../domain/indexWindow.ts';
 import { bookmarks, parseSaved, toggleSaved, SAVED_KEY } from './savedFlow.ts';
 
@@ -92,19 +93,7 @@ export function mountIndex(root: HTMLElement) {
     limits = state(); box.open = limits.open; refresh();
     if (limits.y) requestAnimationFrame(()=>scrollTo(0,limits.y));
   });
-  root.querySelectorAll<HTMLElement>('.pick-line ul').forEach(ul=>{
-    function fade(){ ul.classList.toggle('more-r',ul.scrollWidth-ul.clientWidth-ul.scrollLeft>2); }
-    function reveal(){
-      const a=ul.querySelector<HTMLElement>(':focus,.on');
-      if (a) {
-        const b=a.getBoundingClientRect(), c=ul.getBoundingClientRect();
-        if (b.left<c.left || b.right>c.right-28) ul.scrollLeft+=b.left-c.left-12;
-      }
-      fade();
-    }
-    ul.addEventListener('scroll',fade,{passive:true}); ul.addEventListener('focusin',reveal);
-    new ResizeObserver(reveal).observe(ul); root.addEventListener('index-filter',reveal); reveal();
-  });
+  mountChipStrips(root);
   refresh(); void marks.load();
   if (limits.y) requestAnimationFrame(()=>scrollTo(0,limits.y));
 }

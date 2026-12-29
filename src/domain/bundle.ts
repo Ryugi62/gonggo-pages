@@ -1,11 +1,11 @@
-// SPEC §72 공모전 분야 묶음 다섯 쪽, §106 지원사업 주제 묶음 네 쪽. 같은 대회를 한 줄로 합치는 규칙은 공모전 묶음과 그 캘린더에만 쓴다(다른 대회가 합쳐질 수 있어 공모전 전체에는 쓰지 않는다). 순수.
+// SPEC §72 공모전 분야 묶음 여덟 쪽, §106 지원사업 주제 묶음 네 쪽. 같은 대회를 한 줄로 합치는 규칙은 공모전 묶음과 그 캘린더에만 쓴다(다른 대회가 합쳐질 수 있어 공모전 전체에는 쓰지 않는다). 순수.
 import type { PublicListing } from './listing.ts';
 import type { Category } from './category.ts';
 import { SUPPORT_TOPICS } from './supportTopic.ts';
 import { topicsOf, isAudition, isSameContest } from './topic.ts';
 
 export type BundleCat = 'contest' | 'support';
-export interface Bundle { cat: BundleCat; slug: string; name: string; pick: (l: PublicListing) => boolean; lead?: string }
+export interface Bundle { cat: BundleCat; slug: string; name: string; pick: (l: PublicListing) => boolean; lead?: string; intro?: string; title?: string }
 export const BUNDLE_CATS: Record<BundleCat, Category> = { contest: '공모전', support: '지원사업' };
 const topic = (t: string) => (l: PublicListing) => topicsOf(l).includes(t);
 export const BUNDLES: readonly Bundle[] = [
@@ -15,11 +15,18 @@ export const BUNDLES: readonly Bundle[] = [
   // 분야 규칙이 「캐릭터」를 봐서 글이나 이름을 받는 공모가 섞인다
   { cat: 'contest', slug: 'design', name: '디자인', pick: (l) => topic('디자인')(l) && (/디자인/.test(l.name) || !/시나리오|이름\s*공모/.test(l.name)) },
   { cat: 'contest', slug: 'idea', name: '아이디어', pick: (l) => /아이디어|창안/.test(l.name) || (/제안/.test(l.name) && !/논문|주제\s*제안/.test(l.name)) },
+  { cat: 'contest', slug: 'writing', name: '글과 문학', intro: '시, 소설, 수필 등 글을 받는 공모전이에요.',
+    // 올콘 532604는 2025년 12월 31일 종료한 2회. 3회와 구별한다.
+    pick: l => l.url !== 'https://www.all-con.co.kr/view/contest/532604' && (topic('문학')(l) || /문예|시집|시인|작가상|산문|독서 *감상|편지쓰기|극본|작문|서평|수기|글쓰기|스토리 *공모/.test(l.name)) && !/전시 *공모|웹툰 *공모/.test(l.name) },
+  { cat: 'contest', slug: 'ai', name: 'AI', intro: 'AI가 주제이거나 제작 도구인 대회예요. AI 사용 가능 여부는 공고마다 달라요.',
+    pick: l => /(?:^|[^a-z])ai(?![a-z])|인공지능|생성형|챗GPT|ChatGPT|에이아이|artificial intelligence/i.test(l.name) && !/교정 *서비스|연구캠프|아카데미 *[0-9]+기|voice recording project|에디터 *모집|Google Quantum AI *-/i.test(l.name) },
+  { cat: 'contest', slug: 'music', name: '음악과 콩쿠르', title: '음악 공모전과 콩쿠르', intro: '작곡 공모전과 연주, 성악 등 음악 콩쿠르를 모았어요.',
+    pick: l => (topic('음악')(l) || /콩쿠르|콩쿨|성악|연주|피아노|국악|작사|가곡|합창|동요|CM송/i.test(l.name)) && !/무용|발레|댄스|봉사자|공개 *모집|싱어송라이터 *모집|출연자 *모집/.test(l.name) },
   ...SUPPORT_TOPICS.map((t) => ({ cat: 'support' as const, ...t })),
 ];
 export const isBundleCat = (slug: string): slug is BundleCat => slug in BUNDLE_CATS;
 export const bundlesOf = (cat: BundleCat): readonly Bundle[] => BUNDLES.filter((b) => b.cat === cat);
-export const bundleTitle = (b: Pick<Bundle, 'cat' | 'name'>): string => `${b.name} ${BUNDLE_CATS[b.cat]}`;
+export const bundleTitle = (b: Pick<Bundle, 'cat' | 'name' | 'title'>): string => b.title ?? `${b.name} ${BUNDLE_CATS[b.cat]}`;
 export const bundlePath = (b: Pick<Bundle, 'cat' | 'slug'>): string => `/c/${b.cat}/${b.slug}/`;
 /** 캘린더 주소 — 대상 「대학생」 캘린더(student)를 이미 구독한 사람이 있어 앞에 분류를 붙인다 */
 export const bundleFeed = (b: Pick<Bundle, 'cat' | 'slug'>): string => `${b.cat}-${b.slug}`;
@@ -47,7 +54,8 @@ export function bundleItems(listings: readonly PublicListing[], b: Bundle, size:
   const groups: { first: PublicListing; best: PublicListing }[] = [];
   for (const l of listings) {
     if (l.category !== '공모전' || isAudition(l) || !b.pick(l)) continue;
-    const g = groups.find((x) => sameNotice(x.first, l));
+    // 음악은 같은 주최와 마감에도 작곡·주니어·팝 부문이 별도 대회다.
+    const g = groups.find((x) => (b.slug !== 'music' || bare(x.first.name) === bare(l.name)) && sameNotice(x.first, l));
     if (!g) { groups.push({ first: l, best: l }); continue; }
     if ((fromHost(l.url) - fromHost(g.best.url) || size(l) - size(g.best)) > 0) g.best = l;
   }
