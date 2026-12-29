@@ -64,8 +64,8 @@ export function frameBoard(f: PrepFrame, organizer: string | null): FrameBoard {
       weightNote: weightCoverage(f.criteria).note,
       sub: official ? '배점이 큰 항목부터 준비해요.' : quoted ? '원문 평가 문장을 그대로 보여 드려요. 아래 항목은 보통 보는 기준으로 정리했어요.' : '원문에 평가항목이 없어 이 분류에서 보통 보는 기준으로 짰어요. 원문을 꼭 확인해 주세요.',
     },
-    purpose: { badge: f.purpose.fromSource ? BADGE_QUOTE : null, text: shownText(f.purpose.text), sourceUrl: f.purpose.fromSource ? f.kitSource : null, english: f.purpose.fromSource && isEnglishQuote(f.purpose.text), cut: f.purpose.fromSource && isCutQuote(f.purpose.text), organizer: f.purpose.fromSource ? null : organizer },
-    judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: shownText(f.judges.text), sourceUrl: f.judges.fromSource ? f.kitSource : null, english: f.judges.fromSource && isEnglishQuote(f.judges.text), cut: f.judges.fromSource && isCutQuote(f.judges.text), people: f.judges.fromSource ? splitJudges(f.judges.text) : null },
+    purpose: { badge: f.purpose.fromSource ? BADGE_QUOTE : null, text: shownText(f.purpose.text), sourceUrl: f.purpose.fromSource ? f.purposeSource : null, english: f.purpose.fromSource && isEnglishQuote(f.purpose.text), cut: f.purpose.fromSource && isCutQuote(f.purpose.text), organizer: f.purpose.fromSource ? null : organizer },
+    judges: { badge: f.judges.fromSource ? BADGE_QUOTE : null, text: shownText(f.judges.text), sourceUrl: f.judges.fromSource ? f.judgesSource : null, english: f.judges.fromSource && isEnglishQuote(f.judges.text), cut: f.judges.fromSource && isCutQuote(f.judges.text), people: f.judges.fromSource ? splitJudges(f.judges.text) : null },
     scorecard: f.scorecard,
   };
 }

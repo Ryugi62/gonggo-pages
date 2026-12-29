@@ -1491,3 +1491,12 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-123-2 인용이 통째로 목적이 아니면(문장 토막, 참가 조건, 심사 항목, 신청서 질문, 사이트 메뉴) 원문에 없음과 같게 다룬다. 우리 말로 채우지 않는다.
 - AC-123-3 진짜 목적은 한 글자도 빠지지 않는다. 모르면 그대로 둔다. `data/kit.json`의 인용은 그대로다.
 - 검사: 공용 `purposeStray.test.ts`, 웹 `tests/purposeStray1229.test.ts`.
+
+## §124 인용마다 그 글이 있는 쪽을 출처로 연다 (2026-12-29)
+**까닭**: 같은 공고를 한 줄로 합칠 때(§69) 다른 사이트의 인용을 채우면서 주소는 옮기지 않아, 「출처 원문 보기」가 그 글이 없는 쪽을 열었다(#eac1, 전국건축작품자랑 등).
+- AC-124-1 합치며 다른 쪽에서 가져온 칸은 `kit.json`의 `from`에 그 쪽 주소를 적는다(`foldMoved`). `source`는 바꾸지 않는다. 공모내용 줄, `criteria-lines.json`, `criteria-span.json`이 `source`를 열쇠로 쓴다.
+- AC-124-2 준비 화면의 평가항목, 목적, 심사위원 링크와 복사 글, 초안 편집기의 공모주제 링크는 그 칸의 `from`을 먼저 연다(공용 `quoteUrl`).
+- AC-124-3 §122로 끝까지 이은 심사 기준은 `source` 원문에서 자른 글이라 `source`를 연다.
+- AC-124-4 인용 글자, 화면 모양, 판정은 바뀌지 않는다.
+- AC-124-5 다른 쪽이 여럿이면 스크립트 없이도 글이 다 읽히는 쪽을 적는다(아름다운가게는 캠퍼스픽 대신 올콘).
+- 검사: 공용 `quoteFrom1229.test.ts`, 웹 `tests/quoteFrom1229.test.ts`.

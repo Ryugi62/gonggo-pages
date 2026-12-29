@@ -1,4 +1,5 @@
 // SPEC §69 — 이름·주최·마감이 모두 같은 공고는 한 쪽만 남긴다. 옛 주소는 data/moved.json이 기억한다. 순수(I/O 없음).
+import { QUOTE_CELLS } from '@gonggokok/core';
 import type { PublicListing } from '../domain/listing.ts';
 
 /** 사라진 주소 → 남은 쪽. url = 사라진 쪽의 원문 주소(자료를 다시 만들 때 그 원문도 읽는다) */
@@ -220,8 +221,14 @@ export function withMoved<T extends { slug: string; url: string }>(listings: rea
 }
 
 type Cells = Record<string, unknown>;
+/** 인용 칸마다 글을 가져온 쪽의 주소 — 남은 쪽의 source와 다른 것만 */
+function quoteFrom(cells: Cells, w: Cells, x: Cells): Record<string, string> | null {
+  const at = (c: Cells, k: string) => (c.from as Record<string, string> | undefined)?.[k] ?? c.source as string | undefined;
+  const out = QUOTE_CELLS.flatMap((k) => { const u = cells[k] ? at(cells[k] === w[k] ? w : x, k) : null; return u && u !== cells.source ? [[k, u]] : []; });
+  return out.length ? Object.fromEntries(out) : null;
+}
 const sure = (c: Cells) => (c.criteriaVerified as { agree?: boolean } | undefined)?.agree === true;
-/** 공고 주소로 묶인 자료(심사 기준·준비물)를 남은 쪽으로 옮긴다 — 없는 칸만. 확인된 평가 기준은 그 인용과 짝으로 */
+/** 공고 주소로 묶인 자료(심사 기준·준비물)를 남은 쪽으로 옮긴다 — 없는 칸만. 확인된 평가 기준은 그 인용과 짝으로. 옮긴 인용은 읽은 쪽 주소도 함께(§124) */
 export function foldMoved<T extends object>(data: Record<string, T>, moved: Moved): Record<string, T> {
   const out: Record<string, T> = { ...data };
   for (const [old, m] of Object.entries(moved)) {
@@ -233,6 +240,8 @@ export function foldMoved<T extends object>(data: Record<string, T>, moved: Move
     const cells = { ...w };
     if (sure(x) && !sure(w)) Object.assign(cells, { criteriaQuote: x.criteriaQuote, criteriaVerified: x.criteriaVerified });
     for (const [k, v] of Object.entries(x)) cells[k] ??= v; // 「확인 안 됨」 표시도 따라온다 — 빠지면 확인 안 된 평가항목이 공식이 된다(12/24 에몬스)
+    const from = quoteFrom(cells, w, x);
+    if (from) cells.from = from; else delete cells.from;
     out[m.to] = cells as T;
   }
   return out;
