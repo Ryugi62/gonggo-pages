@@ -104,7 +104,7 @@ const num = (n: number) => n.toLocaleString('ko-KR');
 
 {/* 첫 그림 전에 한 번: 폰에서 목록으로 열릴지(주소의 주제·찾는 말·필터에서 옴·돌아옴)와, 서버 줄이 곧 바뀔 때 씌울 회색 틀(.sk)을 정한다. 칸 최소 높이는 첫 화면 끝까지 — 아래 분류 구역이 튀어 오르지 않게 */}
 <script is:inline>(function(){var b=document.getElementById('list-box'),m=document.getElementById('find-meta'),g=document.getElementById('find-pg');if(!b||!g)return;
-var fit=window.gkFitList=function(){try{b.style.minHeight=Math.max(0,Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY)))+'px'}catch(e){}};
+if(location.hash==="#cal")g.classList.add("calendar");var fit=window.gkFitList=function(){try{b.style.minHeight=Math.max(0,Math.round(innerHeight-(m.getBoundingClientRect().bottom+scrollY)))+'px'}catch(e){}};
 var list=false,sk=false;try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date())!==b.dataset.build)sk=true;
 var p=new URLSearchParams(location.search),t=p.get('t'),n=(performance.getEntriesByType('navigation')[0]||{}).type,back=n==='back_forward'||n==='reload'||!!sessionStorage.getItem('gk_find_from_filter'),f=back?JSON.parse(sessionStorage.getItem('gk_find')||'null')||{}:{};
 list=!!(t||p.get('q')||p.get('c')||p.get('s')||String(f.text||'').trim()||f.shelf||f.topic||f.audience||(f.due&&f.due!=='all')||(f.chip&&f.chip!=='all')||(innerWidth<761&&f.sort&&f.sort!=='prep')||(back&&sessionStorage.getItem('gk_find_soon')==='1')||location.hash==='#cal');
