@@ -3,7 +3,7 @@ import { kstNow, decodePool } from './startFlow.ts';
 import { recoverSaved } from './savedFlow.ts';
 import { pickListingSlug, teamCardText } from './teamCard.ts';
 import { copyFailLine } from './toast.ts';
-import { createTeamClient, markRequestsSeen, seenRequests } from './teamClient.ts';
+import { createTeamClient } from './teamClient.ts';
 import { toDom, type Node_ } from './viewNode.ts';
 import { FIRST_ROWS, FIRST_TEAMS, STEP, eventOf, previewBox, searchRows, sheetView, view, type HubState, type Req, type Sheet } from './teamView.ts';
 import { TEAM_MAX, openNeeds, NO_FILTER, cleanUrl, draftFrom, draftToKeep, isRecruiting, newDraft, openPosts, pickEvent, postBody, postProblems, profileBody, profileProblems, readRoute, settled, urlOf, type Board, type Draft, type Filter } from '../domain/teamHub.ts';
@@ -48,6 +48,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
 
   // --- 주소와 기록 ---
   const snap = (extra: Mark = {}) => history.replaceState({ ...mark(), y: scrollY, f: s.filter, m: s.max, t: s.teamMax, ...extra }, '');
+  let target = String();
   function enter(focus: boolean) {
     const m = mark(), k = kstNow();
     s.today = k.today; s.hm = k.hm; s.route = readRoute(location.search, location.hash); s.depth = m.d ?? 0;
@@ -63,8 +64,8 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     if (twice) tellRecruiting();
     if (focus) root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
     if (s.status !== 'ok') return;
-    if (s.route.v === 'people') void loadPeople();
-    if (s.route.v === 'mine') seeAccepted();
+    if (focus && s.board?.registered && s.route.v !== 'new') void refresh();
+    else if (s.route.v === 'people') void loadPeople();
     if (s.route.v === 'contest') void loadElig();
   }
   function go(url: string) { snap(); history.pushState({ ...(url.startsWith('/team/?p=') ? { f:s.filter } : {}), d: (mark().d ?? 0) + 1 } satisfies Mark, '', url); toastBox.hidden = true; enter(true); }
@@ -129,8 +130,8 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     await fill([...board.posts.map((p) => p.slug), s.route.g]);
     if (at !== tick) return null;
     Object.assign(s, { board, me, inbox, outbox });
-    const old = seenRequests(), accepted = outbox.filter((x) => x.state === 'accepted' && !old.includes(x.id)).length;
-    s.badge = inbox.filter((x) => x.state === 'pending').length + accepted;
+
+    s.badge = inbox.filter(x => x.state === 'pending').length;
     write(COUNT, String(openPosts(board).length));
     return null;
   }
@@ -147,21 +148,35 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     delete document.documentElement.dataset.tv;
     enter(false);
   }
-  /** 돌아왔을 때 조용히 새로 받는다. 쓰는 중이거나 창이 열려 있으면 화면은 두고 자료만 바꾼다 */
+  function focusRequest(id: string) {
+    if (!id || s.route.v !== 'mine') return;
+    const r = s.inbox.find(x => x.id === id);
+    const row = [...root.querySelectorAll<HTMLElement>('[data-request],[data-team]')].find(el =>
+      el.dataset.request === id || (r?.state === 'accepted' && r.listingSlug && el.dataset.team === r.listingSlug));
+    row?.focus();
+  }
   async function refresh(paint = true) {
     if (s.status !== 'ok' || s.busy) return;
-    if (await pull() !== null) return;
-    if (paint || !(sheet || s.route.v === 'new')) { if (s.route.v === 'mine') seeAccepted(); draw(); }
+    const seq = tick + 1;
+    if (!sheet && ['mine','people','post'].includes(s.route.v)) {
+      ++peopleTick; s.syncing = true; draw();
+    }
+    const error = await pull().catch(() => 'error');
+    if (seq !== tick) return;
+    s.syncing = false;
+    if (error) {
+      if (sheet || s.route.v === 'new') { toast('최신 모집 현황을 불러오지 못했어요'); return; }
+      s.status = 'err'; s.error = '최신 모집 현황을 불러오지 못했어요'; draw(); return;
+    }
+    if (paint || !(sheet || s.route.v === 'new')) {
+      if (s.route.v === 'people') await loadPeople(s.people.roles[0]);
+      else draw();
+      focusRequest(target); target = '';
+    }
   }
   addEventListener('pageshow', (e) => { if (e.persisted) { s.stars = readStars(); void refresh(false); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void refresh(false); });
   addEventListener('storage', (e) => { if (e.key === STARS || e.key === null) { s.stars = readStars(); if (!sheet && s.route.v !== 'new') draw(); } });
-  function seeAccepted() {
-    const ids = s.outbox.filter((x) => x.state === 'accepted').map((x) => x.id);
-    markRequestsSeen(ids);
-    const n = s.inbox.filter((x) => x.state === 'pending').length;
-    if (n !== s.badge) { s.badge = n; draw(); }
-  }
   async function loadElig() {
     const g = s.route.g;
     try { const r = await fetch(`/app-data/g/${g}.json`); if (!r.ok) return; const j = await r.json(), q = j?.raw?.eligibilityQuote ?? j?.eligibilityQuote; if (typeof q === 'string' && s.route.v === 'contest' && s.route.g === g) { s.elig = q.length > 160 ? `${q.slice(0, 160)}…` : q; draw(); } } catch { /* 없어도 된다 */ }
@@ -192,7 +207,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     s.busy = true;
     const r = await f(); s.busy = false;
     if (!r.ok) { toast(r.message!); await refresh(); return false; }
-    await refresh(); if (s.route.v === 'people') void loadPeople();
+    await refresh();
     toast(ok); return true;
   }
   async function saveMe(): Promise<string | null> {
@@ -262,7 +277,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     const d = t.dataset;
     if (t.tagName === 'A') {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      if ('back' in d) { e.preventDefault(); goBack(); } else if ('go' in d) { e.preventDefault(); const u = t.getAttribute('href')!, to = new URL(u, location.href), r = readRoute(to.search, to.hash); if (r.v === 'new' && isRecruiting(s.board, r.g)) tellRecruiting(); else if (u !== location.pathname + location.search + location.hash || s.route.v === 'done') go(u); else scrollTo(0, 0); }
+      if ('back' in d) { e.preventDefault(); goBack(); } else if ('go' in d) { e.preventDefault(); const u = t.getAttribute('href')!, to = new URL(u, location.href), r = readRoute(to.search, to.hash); if (r.v === 'new' && isRecruiting(s.board, r.g)) tellRecruiting(); else if (u === location.pathname + location.search + location.hash && r.v === 'mine') void refresh(); else if (u !== location.pathname + location.search + location.hash || s.route.v === 'done') { target = d.target ?? ''; go(u); } else scrollTo(0, 0); }
       return;
     }
     if (s.status === 'load') {   // 받는 중에 고른 주제는 기억했다가 자료가 오면 쓴다
@@ -306,8 +321,8 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
       if (!write(STARS, JSON.stringify([...all]))) { toast('기기에 저장하지 못했어요. 저장 공간을 확인해 주세요'); return; }
       s.stars = all; draw(); toast(add ? '이 기기의 관심 팀에 담았어요' : '관심 팀에서 뺐어요');
     }
-    else if (d.acc) void run('수락했어요. 오픈채팅으로 이야기해 보세요', () => client.accept(d.acc!));
-    else if (d.dec) void run('거절했어요', () => client.decline(d.dec!));
+    else if (d.acc) void run('수락했어요. 오픈채팅으로 이야기해 보세요', () => client.accept(d.acc!)).then(() => focusRequest(d.acc!));
+    else if (d.dec) void run('거절했어요', () => client.decline(d.dec!)).then(() => focusRequest(d.dec!));
     else if (d.cancel) void run('취소했어요', () => client.cancel(d.cancel!));
     else if (d.ask) { t.setAttribute('disabled', ''); void run(`${d.nick}님에게 ${s.people.roles[0]} 역할로 물어봤어요. 답은 내 팀에서 봐요`, () => client.sendRequest(d.ask!)); }
     else if (d.close) openSheet({ k: 'close', id: d.close }, t);

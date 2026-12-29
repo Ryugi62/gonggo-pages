@@ -10,7 +10,7 @@ export interface Peer { id: string; nickname: string; fields: string[]; awards?:
 export interface Req extends RosterRequest { postId?: string; invitation?: boolean; message?: string; needFields?: string[]; ideaLine?: string; peer: Peer }
 export interface Cand extends Peer { requestState: string | null; requestId?: string }
 export interface People { roles: string[]; status: 'load' | 'ok' | 'err' | 'none'; rows: Cand[]; error: string }
-export interface HubState {
+export interface HubState { syncing?: boolean;
   route: Route; today: string; hm: string; status: 'load' | 'ok' | 'err'; error: string;
   events: ReadonlyMap<string, TeamEvent>; board: Board | null; me: { nickname: string; fields: string[]; chatUrl?: string } | null; inbox: Req[]; outbox: Req[];
   stars: ReadonlySet<string>; filter: Filter; max: number; teamMax: number; badge: number;
@@ -98,14 +98,34 @@ export function contestView(s: HubState): Node_ {
 /** 역할마다 남은 자리 — 고른 차례 그대로, 다 찬 역할은 흐리게 */
 const roleRows = (p: Post) => h('ul', { class: 'tv-rl' }, needsOf(p).map((n) => h('li', { class: n.remaining ? null : 'off' }, h('b', {}, n.role), h('span', {}, n.remaining ? `${n.remaining}명 남음` : '다 찼어요', n.remaining > 0 && n.remaining < n.slots && h('small', {}, `${n.slots}명 중`)))));
 const factRows = (s: HubState, p: Post, role = false) => facts([role && !many(p) && ['역할', p.role], many(p) ? ['역할', roleRows(p)] : ['자리', `${leftOf(p)}명 남음`, `모두 ${needsOf(p)[0]!.slots}명 모집`], ['만나는 곳', p.region], p.meeting && ['시간', p.meeting], p.experience && ['경험', p.experience], ['모집 마감', day(p.until, s), left(p.until, s)]]);
-const STATE: Record<string, string> = { pending: '지원했어요, 답을 기다려요', declined: '이번에는 함께하지 못해요', expired: '모집이 끝났어요' };
-export const chatOf = (s: HubState, p: Post): string | undefined => [...s.outbox,...s.inbox].find((r) => (!r.postId || r.postId === p.id) && r.state === 'accepted' && r.listingSlug === p.slug && r.peer.chatUrl)?.peer.chatUrl;
+const roleOf = (r: Req) => r.needFields?.join(', ') || '';
+const cancelText = (r: Req) => !r.postId ? '제안 취소' : r.invitation ? '초대 취소' : '지원 취소';
+const answer = (r: Req, cls: string, text = '내 팀에서 답하기') => h('a', {class:cls, href:urlOf('mine'), 'data-go':true, 'data-target':r.id}, text);
+function notice(s: HubState, r: Req) {
+  const incoming = s.inbox.includes(r), role = roleOf(r), name = r.peer.nickname;
+  if (r.state === 'expired') return r.postId && role ? `${role} 자리가 다 찼어요` : '모집이 끝났어요';
+  if (r.state === 'accepted') return role ? `${role} 역할로 합류했어요` : '함께해요';
+  if (!r.postId) return r.state === 'declined' ? '제안을 거절했어요' : incoming ? `${role} 역할로 제안받았어요` : `${name}님에게 ${role} 역할을 제안했어요. 답을 기다려요`;
+  if (r.state === 'declined') return r.invitation ? `${incoming ? '' : name+'님이 '}${role} 초대를 거절했어요` : incoming ? `${role} 지원을 거절했어요` : '이번에는 함께하지 못해요';
+  if (r.invitation) return incoming ? `${role} 역할로 초대받았어요` : `${name}님을 ${role} 역할로 초대했어요. 답을 기다려요`;
+  return incoming ? `${name}님이 ${role} 역할로 지원했어요` : `${role} 역할로 지원했어요. 모집자의 답을 기다려요`;
+}
+function related(s: HubState, p: Post) {
+  return [...s.inbox,...s.outbox].filter(r => r.postId === p.id && (p.mine ? r.state === 'pending' : r.state === p.state && (!p.applied || roleOf(r) === p.applied)));
+}
+export const chatOf = (s: HubState, p: Post): string | undefined => [...s.outbox,...s.inbox].find((r) => r.postId === p.id && r.state === 'accepted' && r.listingSlug === p.slug && r.peer.chatUrl)?.peer.chatUrl;
 const chatLink = (url: string, cls: string, text = '오픈채팅 열기') => h('a', { class: cls, href: url, target: '_blank', rel: 'noopener noreferrer' }, text);
 function act(s: HubState, p: Post, cls: string): Node_ {
-  if (p.mine) return go(urlOf('mine'), cls, '받은 지원 보기');
+  const rows = related(s,p), r = rows[0];
+  if (p.mine) {
+    const received = rows.find(x => s.inbox.includes(x) && !x.invitation);
+    return received ? answer(received,cls) : go(urlOf('mine'),cls,'내 모집 보기');
+  }
   if (p.state === 'accepted') { const c = chatOf(s, p); return c ? chatLink(c, cls) : go(urlOf('mine'), cls, '내 팀에서 보기'); }
   if (p.state === 'expired' && p.applied && leftOf(p)) return btn(cls, { join: p.id }, '다른 역할로 지원하기');
-  if (p.state) return h('button', { type: 'button', class: cls, disabled: true }, p.state === 'pending' && p.applied && many(p) ? `${p.applied} 역할로 지원했어요` : STATE[p.state] ?? '지원했어요');
+  if (p.state === 'pending' && rows.length === 1) return answer(r,cls,s.inbox.includes(r) ? '내 팀에서 답하기' : '내 팀에서 지원 취소');
+  if (p.state === 'declined' || !leftOf(p)) return h('button',{class:cls,disabled:true},p.state === 'declined' ? '지난 요청' : '모집 마감');
+  if (p.state) return go(urlOf('mine'),cls,'내 팀에서 보기');
   const o = openNeeds(p);
   return btn(cls, { join: p.id }, o.length > 1 ? '지원하기' : `${o[0]!.role} 역할로 지원하기`);
 }
@@ -119,8 +139,9 @@ export function postView(s: HubState): Node_ {
     return [back(), h('div', { class: 'tv-co' }, h('div', {}, e && panel(s, e, 'p'), title('모집이 끝났어요'), h('p', { class: 'tv-sub' }, '정원이 찼거나 모집 마감일이 지났어요.'), others.length > 0 && [h('h2', { class: 'tv-up' }, '이 대회의 다른 팀'), h('div', { class: 'tv-teams' }, others.map((x) => teamCard(s, x, false)))]), h('div', { class: 'tv-side' }, e ? go(urlOf('new', e.slug), 'tv-go', '이 대회로 팀원 모집하기') : go(urlOf('home'), 'tv-go', '모집 중인 팀 보기')))];
   }
   const free = !p.mine && !p.state;
-  return [back(), h('div', { class: 'tv-co' }, h('div', {}, e && panel(s, e, 'p'), title(!leftOf(p) ? (many(p) ? '모집이 끝났어요' : `${p.role} 모집이 끝났어요`) : openNeeds(p).length > 1 ? `팀원 ${leftOf(p)}명을 찾고 있어요` : `${openNeeds(p)[0]!.role} ${leftOf(p)}명을 찾고 있어요`, 'tv-h2'), factRows(s, p), h('div', { class: 'tv-lks' }, e && go(urlOf('contest', p.slug), 'tv-lk', '이 대회의 다른 팀 보기'), e && h('a', { class: 'tv-lk', href: `/g/${p.slug}/` }, '대회 내용 보기'))),
-    h('div', { class: 'tv-side' }, h('div', { class: 'tv-pc' }, act(s, p, 'tv-go')), !p.mine && star(s, p), free && h('p', { class: 'tv-small' }, AFTER), p.state === 'pending' && many(p) && h('p', { class: 'tv-small' }, '답을 기다리고 있어요. 답은 내 팀에서 봐요.'), p.state === 'expired' && p.applied && leftOf(p) > 0 && h('p', { class: 'tv-small' }, `지원한 ${p.applied} 역할은 다 찼어요.`))), bar(act(s, p, 'tv-go'))];
+  const rows = related(s,p);
+  return [back(), h('div', { class: 'tv-co' }, h('div', {}, e && panel(s, e, 'p'), title(!leftOf(p) ? (many(p) ? '모집이 끝났어요' : `${p.role} 모집이 끝났어요`) : openNeeds(p).length > 1 ? `팀원 ${leftOf(p)}명을 찾고 있어요` : `${openNeeds(p)[0]!.role} ${leftOf(p)}명을 찾고 있어요`, 'tv-h2'), rows.length === 1 && h('p',{class:'tv-sub'},notice(s,rows[0])), factRows(s, p), h('div', { class: 'tv-lks' }, e && go(urlOf('contest', p.slug), 'tv-lk', '이 대회의 다른 팀 보기'), e && h('a', { class: 'tv-lk', href: `/g/${p.slug}/` }, '대회 내용 보기'))),
+    h('div', { class: 'tv-side' }, h('div', { class: 'tv-pc' }, act(s, p, 'tv-go')), !p.mine && star(s, p), free && h('p', { class: 'tv-small' }, AFTER))), bar(act(s, p, 'tv-go'))];
 }
 
 /** 프로필 넷 — 쓰기 맨 끝과 지원 창이 같이 쓴다 */
@@ -168,14 +189,25 @@ export function doneView(s: HubState): Node_ {
 
 const dots = (p: Peer) => btn('tv-dots', { dots: p.id, nick: p.nickname, 'aria-label': `${p.nickname} 차단과 신고` }, h('i'), h('i'), h('i'));
 const about = (p: Peer) => [(p.publicPrefs ?? []).length > 0 && h('p', {}, p.publicPrefs!.join(', ')), (p.awards ?? []).map((a) => h('p', {}, `${a.title}, ${a.field}`, h('small', {}, '직접 적음'))), p.bio && h('p', {}, p.bio)];
-const per = (head: Node_, lines: Node_, acts: Node_) => h('div', { class: 'tv-per' }, h('div', {}, h('b', {}, head), lines), h('div', { class: 'bt' }, acts));
+const per = (head: Node_, lines: Node_, acts: Node_, id?: string) => h('div', { class: 'tv-per' }, h('div', {}, h('b', id ? {'data-request':id,tabindex:-1} : {}, head), lines), h('div', { class: 'bt' }, acts));
+function candidateAction(s: HubState,c: Cand): Node_ {
+  const all = [...s.inbox,...s.outbox].filter(r => r.peer.id === c.id && r.state !== 'expired');
+  const matches = all.filter(r => c.requestId ? r.id === c.requestId : !s.route.g || r.listingSlug === s.route.g);
+  if (matches.length === 1) {
+    const r = matches[0];
+    if (r.state === 'pending') return s.inbox.includes(r) ? answer(r,'tv-go2 sm') : btn('tv-go2 sm',{cancel:r.id},cancelText(r));
+    if (r.state === 'accepted' && r.peer.chatUrl) return chatLink(r.peer.chatUrl,'tv-go sm');
+    return h('p',{},notice(s,r));
+  }
+  return c.requestState || matches.length ? go(urlOf('mine'),'tv-go2 sm','내 팀에서 보기') : btn('tv-go sm',{ask:c.id,nick:c.nickname},'함께하자고 하기');
+}
 export function peopleView(s: HubState): Node_ {
   const q = s.people, e = eventOf(s, s.route.g), one = q.roles.join(', ');
   const list = !s.board?.registered ? empty('내 프로필이 있어야 볼 수 있어요', '상대도 내가 누구인지 봐야 답할 수 있어서예요.', h('a', { class: 'tv-go', href: `/team/me/?${s.route.g ? `g=${s.route.g}&` : ''}to=need` }, '프로필 만들기'))
     : q.status === 'load' ? h('div', { class: 'tv-sks', 'aria-label': '불러오는 중' }, [1, 2, 3].map(() => h('div', { class: 'tv-sk' })))
     : q.status === 'err' ? empty('사람을 불러오지 못했어요', q.error, btn('tv-go2', { repeople: true }, '다시 불러오기'))
     : !q.rows.length ? empty(`아직 ${one} 분야로 올린 사람이 없어요`, '모집 글을 올려 두면 지원을 받을 수 있어요.', go(urlOf('new', e?.slug), 'tv-go', '팀원 모집하기'))
-    : h('div', { class: 'tv-list' }, q.rows.map((c) => per(c.nickname, [h('p', {}, c.fields.join(', ')), about(c)], [c.chatUrl ? chatLink(c.chatUrl, 'tv-go sm') : c.requestId ? btn('tv-go2 sm', { cancel: c.requestId }, '물어본 것 취소') : c.requestState ? go(urlOf('mine'), 'tv-go2 sm', c.requestState.startsWith('incoming-') ? '먼저 물어봤어요' : '내 팀에서 보기') : btn('tv-go sm', { ask: c.id, nick: c.nickname }, '함께하자고 하기'), dots(c)])));
+    : h('div', { class: 'tv-list' }, q.rows.map((c) => per(c.nickname, [h('p', {}, c.fields.join(', ')), about(c)], [candidateAction(s,c), dots(c)])));
   return [tabs(s), title('어떤 사람을 찾나요'), h('p', { class: 'tv-sub' }, '팀원 찾기에 프로필을 올린 사람에게 먼저 함께하자고 물어볼 수 있어요.'), e && h('p', { class: 'tv-for' }, h('i', { style: color(e) }), h('span', {}, keptName(e.name))), chips('people', s.board?.roles ?? TEAM_FIELDS, q.roles, 'tv-ppl'), list];
 }
 
@@ -185,7 +217,7 @@ export function mineView(s: HubState): Node_ {
   const members = [...s.outbox.filter(r => !r.invitation), ...s.inbox.filter(r => r.invitation)];
   const sizes = boardTeamSizes(posts.map(p => ({...p, slots:p.filled ?? needsOf(p).reduce((a,n) => a+n.slots,0), remaining:p.filled == null ? leftOf(p) : 0})));
   const teams = teamRosters(lead, members, s.me, sizes), inRows = listedRequests(s.inbox, teams), outRows = listedRequests(s.outbox, teams);
-  const wait = inRows.filter((r) => r.state === 'pending'), solo = [...inRows, ...outRows].filter((r) => r.state === 'accepted'), sent = outRows.filter((r) => r.state !== 'accepted');
+  const wait = inRows.filter((r) => r.state === 'pending'), solo = [...inRows, ...outRows].filter((r) => r.state === 'accepted'), sent = outRows.filter((r) => r.state === 'pending');
   const where = (r: Req) => (r.listingSlug ? [', ', keptName(nameOf(s, r.listingSlug, r.listingName))] : null);
   const need = (r: Req) => (r.needFields ?? []).join(', ');
   const seat = (r: Req) => { const p = mine.find((x) => (r.postId ? x.id === r.postId : x.slug === r.listingSlug) && many(x)), n = p && needsOf(p).find((x) => x.role === need(r)); return n ? `, ${n.remaining}명 남음` : ''; };
@@ -193,14 +225,18 @@ export function mineView(s: HubState): Node_ {
   const sec = (head: string, rows: Node_[], note?: string) => rows.length > 0 && h('section', { class: 'tv-ms' }, h('h2', {}, head), rows, note && h('p', { class: 'tv-small' }, note));
   const closed = (p: Post) => h('span', { class: 'tv-small' }, leftOf(p) ? '' : '모집을 마쳤어요');
   const post = (p: Post, a: Node_) => per(keptName(nameOf(s, p.slug)), [h('p', {}, leftOf(p) ? [pieces(openNeeds(p).map((n) => `${n.role} ${n.remaining}명`)), ` 남음, ${p.region}, `, due(p.until, s)] : [pieces(needsOf(p).map((n) => `${n.role} ${n.slots}명`)), ` 모집, ${p.region}`]), leftOf(p) > 0 && openNeeds(p).length < needsOf(p).length && h('p', {}, `다 찬 역할 ${needsOf(p).filter((n) => !n.remaining).map((n) => n.role).join(', ')}`)], a);
+  const membership = (slug:string) => {
+    const r = members.find(x => x.listingSlug === slug && x.state === 'accepted');
+    return r ? notice(s,r) : '합류했어요';
+  };
   const body = [
-    sec('답을 기다리는 지원', wait.map((r) => per(r.peer.nickname, [h('p', {}, r.message ? [`${need(r)} 역할로 지원`, seat(r)] : `${need(r)} 역할로 함께하자고 물어봤어요`, where(r)), h('p', {}, `잘하는 일 ${r.peer.fields.join(', ')}`), about(r.peer), r.ideaLine && h('p', {}, `아이디어: ${r.ideaLine}`)], [btn('tv-go sm', { acc: r.id }, '수락하기'), btn('tv-go2 sm', { dec: r.id }, '거절'), dots(r.peer)]))),
-    sec('함께하는 사람', [...teams.map((t) => { const L = rosterLines(t); return h('div', { class: 'tv-team' }, h('a', { class: 'nm', href: `/g/${t.slug}/` }, keptName(t.name)), h('p', {}, `나까지 ${t.size}명, ${t.lead ? '내가 모집했어요' : '지원해서 함께해요'}`), t.members.map((m) => h('div', { class: 'mb' }, h('span', {}, h('b', {}, m.nickname), joined(t.slug, m.id) || (m.fields.length ? ` ${m.fields.join(', ')}` : ''), m.role === 'lead' ? ', 모집한 사람' : ''), dots(m as Peer))), h('p', { class: 'tv-small' }, L.note), h('div', { class: 'bt' }, t.room.chatUrl && chatLink(t.room.chatUrl, 'tv-go sm', '오픈채팅 열기'), btn('tv-go2 sm', { card: t.slug }, '지금까지 정한 것 정리'))); }),
-      ...solo.map((r) => per(r.peer.nickname, h('p', {}, r.peer.fields.join(', '), where(r)), [r.peer.chatUrl && chatLink(r.peer.chatUrl, 'tv-go sm'), btn('tv-go2 sm', { card: '' }, '지금까지 정한 것 정리'), dots(r.peer)]))]),
+    sec('내가 답할 요청', wait.map((r) => per(r.peer.nickname, [h('p', {}, notice(s,r), seat(r), where(r)), h('p', {}, `잘하는 일 ${r.peer.fields.join(', ')}`), about(r.peer), r.ideaLine && h('p', {}, `아이디어: ${r.ideaLine}`)], [btn('tv-go sm', { acc: r.id }, '수락하기'), btn('tv-go2 sm', { dec: r.id }, '거절'), dots(r.peer)],r.id))),
+    sec('함께하는 사람', [...teams.map((t) => { const L = rosterLines(t); return h('div', { class: 'tv-team', tabindex:-1, 'data-team':t.slug }, h('a', { class: 'nm', href: `/g/${t.slug}/` }, keptName(t.name)), h('p', {}, `나까지 ${t.size}명, ${t.lead ? '내가 모집했어요' : membership(t.slug)}`), t.members.map((m) => h('div', { class: 'mb' }, h('span', {}, h('b', {}, m.nickname), joined(t.slug, m.id) || (m.fields.length ? ` ${m.fields.join(', ')}` : ''), m.role === 'lead' ? ', 모집한 사람' : ''), dots(m as Peer))), h('p', { class: 'tv-small' }, L.note), h('div', { class: 'bt' }, t.room.chatUrl && chatLink(t.room.chatUrl, 'tv-go sm', '오픈채팅 열기'), btn('tv-go2 sm', { card: t.slug }, '지금까지 정한 것 정리'))); }),
+      ...solo.map((r) => per(r.peer.nickname, h('p', {}, notice(s,r), where(r)), [r.peer.chatUrl && chatLink(r.peer.chatUrl, 'tv-go sm'), btn('tv-go2 sm', { card: '' }, '지금까지 정한 것 정리'), dots(r.peer)],r.id))]),
     sec('내가 올린 모집', mine.map((p) => post(p, leftOf(p) ? [go(urlOf('post', p.id), 'tv-go2 sm', '모집 글 보기'), btn('tv-go2 sm', { close: p.id }, '모집 마치기')] : closed(p)))),
-    sec('내가 지원하거나 물어본 것', sent.map((r) => per(r.listingSlug ? keptName(nameOf(s, r.listingSlug, r.listingName)) : r.peer.nickname, h('p', {}, r.message ? `${need(r)} 역할로 지원` : `${r.peer.nickname}님에게 물어봤어요`, h('span', { class: 'st' }, r.state === 'pending' ? ', 답을 기다려요' : r.state === 'declined' ? ', 이번에는 함께하지 못해요' : ', 모집이 끝났어요')), r.state === 'pending' ? btn('tv-go2 sm', { cancel: r.id }, '취소') : null))),
+    sec('보낸 요청', sent.map(r => per(r.peer.nickname,h('p',{},notice(s,r),where(r)),btn('tv-go2 sm',{cancel:r.id},cancelText(r)),r.id))),
     sec('관심 팀', saved.map((p) => post(p, [p.remaining > 0 && go(urlOf('post', p.id), 'tv-go2 sm', '모집 글 보기'), btn('tv-go2 sm', { star: p.id, 'aria-label': `${nameOf(s, p.slug)} 관심 팀에서 빼기` }, '빼기')])), '이 기기에만 저장돼요.'),
-    sec('지난 지원', inRows.filter((r) => r.state !== 'pending' && r.state !== 'accepted').map((r) => per(r.peer.nickname, h('p', {}, need(r), where(r), h('span', {}, r.state === 'declined' ? ', 거절했어요' : ', 모집이 끝났어요')), dots(r.peer)))),
+    sec('지난 요청', [...inRows,...outRows].filter(r => r.state === 'declined' || r.state === 'expired').map(r => per(r.peer.nickname,h('p',{},notice(s,r),where(r)),dots(r.peer),r.id))),
   ];
   const none = !body.some(Boolean);
   return [tabs(s), h('div', { class: 'tv-mine' }, h('div', {}, h('h1', { tabindex: -1, class: none ? null : 'tv-vh' }, none ? '아직 지원하거나 모집한 팀이 없어요' : '내 팀'), none ? [h('p', { class: 'tv-sub' }, '받은 지원과 답을 여기서 봐요.'), go(urlOf('home'), 'tv-go tv-lone', '모집 중인 팀 보기')] : body),
@@ -211,6 +247,7 @@ const waitView = () => h('div', { class: 'tv-load', 'aria-label': '불러오는 
 const errView = (s: HubState) => h('div', { class: 'tv-emp', role: 'alert' }, title('모집 글을 불러오지 못했어요'), h('p', { class: 'tv-sub' }, s.error || '인터넷 연결을 확인하고 다시 불러와 주세요.', ' 쓰던 글은 그대로 있어요.'), btn('tv-go', { retry: true }, '다시 불러오기'));
 export function view(s: HubState): Node_ {
   if (s.status === 'err') return errView(s);
+  if (s.syncing && ['mine','people','post'].includes(s.route.v)) return waitView();
   if (s.status === 'load') return s.route.v === 'home' && s.events.size ? homeView(s) : waitView();
   switch (s.route.v) {
     case 'contest': return contestView(s);

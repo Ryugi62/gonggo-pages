@@ -37,11 +37,11 @@ describe('§125 첫 화면', () => {
 describe('§125 모집 글과 지원', () => {
   const p = post(1), at = (x: Partial<Post>, s: Partial<HubState> = {}) => html(st([{ ...p, ...x }], { route: { v: 'post', g: null, p: p.id }, ...s }));
   it('지원하기, 지원한 뒤, 끝남', () => {
-    expect(at({})).toContain('개발 역할로 지원하기'); expect(at({ state: 'pending' })).toContain('지원했어요, 답을 기다려요'); expect(at({ state: 'pending' })).not.toContain('data-join');
+    expect(at({})).toContain('개발 역할로 지원하기'); expect(at({ state: 'pending' })).toContain('내 팀에서 보기'); expect(at({ state: 'pending' })).not.toContain('data-join');
     expect(at({ remaining: 0 })).toContain('모집이 끝났어요');
   });
   it('오픈채팅은 수락된 응답에 주소가 있을 때만, 새 창은 noopener', () => {
-    const row = (state: string, chatUrl?: string) => ({ id: 'r1', state, listingSlug: 's1', message: '모집', peer: { id: 'u1', nickname: '상대', fields: ['기획'], ...(chatUrl ? { chatUrl } : {}) } }) as never;
+    const row = (state: string, chatUrl?: string) => ({ id: 'r1', postId:p.id, state, listingSlug: 's1', message: '모집', peer: { id: 'u1', nickname: '상대', fields: ['기획'], ...(chatUrl ? { chatUrl } : {}) } }) as never;
     expect(at({ state: 'pending' }, { outbox: [row('pending')] })).not.toContain('open.kakao.com');
     const h = at({ state: 'accepted' }, { outbox: [row('accepted', 'https://open.kakao.com/o/x')] });
     expect(h).toContain('href="https://open.kakao.com/o/x" target="_blank" rel="noopener noreferrer"');
@@ -98,4 +98,14 @@ it('§125 본 수락은 다시 세지 않는다, 망가진 기록은 새로 시�
   const data = new Map([['gk_team_seen', '{}']]);
   vi.stubGlobal('localStorage', { getItem: data.get.bind(data), setItem: data.set.bind(data) });
   try { expect(seenRequests()).toEqual([]); markRequestsSeen(['r0123456789ab']); expect(seenRequests()).toEqual(['r0123456789ab']); } finally { vi.unstubAllGlobals(); }
+});
+
+it.each([true,false])('받은 초대와 보낸 지원 차례 %s', invitation => {
+  const p=post(1,{state:'pending',applied:'개발'});
+  const req={id:'req1',postId:p.id,invitation,state:'pending',needFields:['개발'],listingSlug:p.slug,listingName:'시험',peer:{id:'peer',nickname:'별',fields:['개발']}} as HubState['inbox'][number];
+  const s=st([p],{route:{v:'post',p:p.id,g:null},inbox:invitation?[req]:[],outbox:invitation?[]:[req]});
+  expect(html(s)).toContain(invitation?'개발 역할로 초대받았어요':'모집자의 답을 기다려요');
+  expect(html(s)).toContain(invitation?'내 팀에서 답하기':'내 팀에서 지원 취소');
+  s.route.v='mine'; expect(html(s)).toContain(invitation?'내가 답할 요청':'지원 취소');
+  req.state='declined'; expect(html(s)).toContain('지난 요청');
 });

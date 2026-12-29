@@ -75,9 +75,9 @@ async function flow(name, b, w) {
     }
     await c.locator('#tv-dialog [data-send]').click(); eq(`${t} 지원 창 빈칸 안내`, await c.locator('#tv-dialog .tv-er').count(), 4);
     await c.locator('#tv-dialog [data-n=nick]').fill('시험개발자'); await c.locator('#tv-dialog select').selectOption('개발'); await c.locator('#tv-dialog [data-n=chat]').fill('https://open.kakao.com/o/testC1'); await c.locator('#tv-dialog [data-n=consent]').check();
-    await c.locator('#tv-dialog [data-send]').dblclick(); await toast(c, '지원을 보냈어요'); check(`${t} 지원한 뒤 못 누름`, await vis(c, 'button.tv-go').isDisabled()); check(`${t} 수락 전 상대 주소 없음`, !(await c.content()).includes('testA1'));
+    await c.locator('#tv-dialog [data-send]').dblclick(); await toast(c, '지원을 보냈어요'); check(`${t} 지원한 뒤 못 누름`, await c.locator('[data-join]').count() === 0); check(`${t} 수락 전 상대 주소 없음`, !(await c.content()).includes('testA1'));
 
-    await reqs(a); await a.locator('h2', { hasText: '답을 기다리는 지원' }).waitFor(); eq(`${t} 답할 것 수`, await a.locator('.tv-n').innerText(), '1'); check(`${t} 수락 전 지원자 주소 없음`, !(await a.content()).includes('testC1')); await flat(a, `${t} 내 팀`);
+    await reqs(a); await a.locator('h2', { hasText: '내가 답할 요청' }).waitFor(); eq(`${t} 답할 것 수`, await a.locator('.tv-n').innerText(), '1'); check(`${t} 수락 전 지원자 주소 없음`, !(await a.content()).includes('testC1')); await flat(a, `${t} 내 팀`);
     await a.screenshot({ path: `${out}/mine-${name}-${w}.png`, fullPage: true });
     await a.locator('[data-acc]').click(); await toast(a, '수락했어요'); await a.locator('h2', { hasText: '함께하는 사람' }).waitFor(); eq(`${t} 답한 뒤 수 없음`, await a.locator('.tv-n').count(), 0);
     if(mixed){
