@@ -1557,3 +1557,6 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-128-6 모음의 인용은 원문 그대로다. 사람이 줄여 옮긴 문장은 `data/clause-quote.jsonl`에 원래 문장과 찾은 곳을 적어 바꿔 읽고, 원문에서 못 찾은 것(`quote: null`)은 싣지 않는다. 사람이 글을 옮긴 공고를 더하면 같은 대조를 한다. 매일 회차가 옮기는 글은 원문에서 그대로 잘라 온 것이다.
 - AC-128-7 스무 줄이 넘으면 다른 긴 목록과 같은 「맨 위로」를 켠다(12/08 공통 결정 A, 있는 부품 그대로).
 - 검사: `tests/bodyClause1229.test.ts`, `tests/dist/clauses.test.ts`.
+
+## 정리 기준과 오류 신고 (12월 29일)
+- AC-ABOUT-1 상시 접수와 정책 대출 예외를 밝힌다. 상단과 하단에서 한 번에 약관 문의로 간다. 현재 네 조건과 브라우저 저장 안내는 자격 확인 결과와 일치한다.
