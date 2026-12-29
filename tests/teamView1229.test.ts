@@ -56,7 +56,7 @@ describe('§125 쓰기', () => {
   it('빠진 칸마다 할 일, 프로필이 있으면 프로필은 안 묻는다', () => {
     expect(Object.keys(postProblems(newDraft(), '2026-12-29', null, false)).sort()).toEqual(['chat', 'consent', 'field', 'g', 'nick', 'publish', 'role']);
     expect(Object.keys(postProblems(newDraft(), '2026-12-29', null, true)).sort()).toEqual(['g', 'publish', 'role']);
-    expect(postProblems({ ...newDraft(), g: 's1', role: '개발', until: '2027-02-01', publish: true }, '2026-12-29', '2027-01-20', true)).toEqual({ until: '공고 마감일까지만 고를 수 있어요' });
+    expect(postProblems({ ...newDraft(), g: 's1', needs: [{role:'개발',slots:1}], until: '2027-02-01', publish: true }, '2026-12-29', '2027-01-20', true)).toEqual({ until: '공고 마감일까지만 고를 수 있어요' });
   });
   it('AC-125-10 안내는 그 칸이 맞는 값이 된 순간 풀리고, 틀린 동안은 그대로다', () => {
     const ok = (k: Parameters<typeof settled>[0], x: object) => settled(k, { ...newDraft(), g: 's1', until: '2027-01-10', ...x }, '2026-12-29', '2027-01-20');
@@ -66,7 +66,7 @@ describe('§125 쓰기', () => {
     expect(ok('consent', { consent: true })).toBe(true); expect(ok('region', { region: '' })).toBe(false);
   });
   it('AC-125-11 만나는 곳을 비우면 그 칸 아래에 할 일이 나온다', () => {
-    const d = { ...newDraft(), g: 's1', role: '개발', region: '', until: '2027-01-10', publish: true }, problems = postProblems(d, '2026-12-29', '2027-01-20', true);
+    const d = { ...newDraft(), g: 's1', needs: [{role:'개발',slots:1}], region: '', until: '2027-01-10', publish: true }, problems = postProblems(d, '2026-12-29', '2027-01-20', true);
     expect(problems).toEqual({ region: '만나는 곳을 골라 주세요' });
     expect(html(st([], { route: { v: 'new', g: null, p: null }, draft: d, problems }))).toMatch(/data-n="region"[\s\S]*?<\/select><p class="tv-er" data-er="region">만나는 곳을 골라 주세요/);
   });

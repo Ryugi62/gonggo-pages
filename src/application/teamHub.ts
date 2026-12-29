@@ -6,7 +6,7 @@ import { copyFailLine } from './toast.ts';
 import { createTeamClient, markRequestsSeen, seenRequests } from './teamClient.ts';
 import { toDom, type Node_ } from './viewNode.ts';
 import { FIRST_ROWS, FIRST_TEAMS, STEP, eventOf, previewBox, searchRows, sheetView, view, type HubState, type Req, type Sheet } from './teamView.ts';
-import { NO_FILTER, cleanUrl, draftFrom, draftToKeep, isRecruiting, newDraft, openPosts, pickEvent, postBody, postProblems, profileBody, profileProblems, readRoute, settled, urlOf, type Board, type Draft, type Filter } from '../domain/teamHub.ts';
+import { TEAM_MAX, openNeeds, NO_FILTER, cleanUrl, draftFrom, draftToKeep, isRecruiting, newDraft, openPosts, pickEvent, postBody, postProblems, profileBody, profileProblems, readRoute, settled, urlOf, type Board, type Draft, type Filter } from '../domain/teamHub.ts';
 import type { TeamEvent } from '../domain/teamPick.ts';
 
 const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -67,7 +67,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     if (s.route.v === 'mine') seeAccepted();
     if (s.route.v === 'contest') void loadElig();
   }
-  function go(url: string) { snap(); history.pushState({ d: (mark().d ?? 0) + 1 } satisfies Mark, '', url); toastBox.hidden = true; enter(true); }
+  function go(url: string) { snap(); history.pushState({ ...(url.startsWith('/team/?p=') ? { f:s.filter } : {}), d: (mark().d ?? 0) + 1 } satisfies Mark, '', url); toastBox.hidden = true; enter(true); }
   function goBack() { if ((mark().d ?? 0) > 0) history.back(); else go(urlOf('home')); }
   let scrollTimer = 0;
   addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = window.setTimeout(() => { if (!sheet) history.replaceState({ ...mark(), y: scrollY }, ''); }, 120); }, { passive: true });
@@ -170,11 +170,12 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
   // --- 사람 찾기: 역할을 고르면 내 모집 조건을 그 역할로 두고 후보를 받는다 ---
   async function loadPeople(pick?: string) {
     if (!s.board?.registered) { s.people.roles = pick ? [pick] : s.people.roles.length ? s.people.roles : ['기획']; draw(); return; }
-    const at = ++peopleTick, g = s.route.g, other = !!g && recruit?.listingSlug !== g;
-    const roles = pick ? [pick] : recruit?.needFields?.length ? [...recruit.needFields] : [openPosts(s.board).find((p) => p.mine)?.role ?? '기획'];
+    const mine = openPosts(s.board).find(p => p.mine && (!s.route.g || p.slug === s.route.g));
+    const at = ++peopleTick, g = s.route.g ?? mine?.slug ?? null, other = !!g && recruit?.listingSlug !== g;
+    const roles = [pick ?? (mine && openNeeds(mine)[0]?.role) ?? recruit?.needFields?.[0] ?? '기획'];
     s.people = { roles, status: 'load', rows: [], error: '' }; draw();
     const failed = (m: string) => { if (at === peopleTick) { s.people = { roles, status: 'err', rows: [], error: m }; if (s.route.v === 'people') draw(); } };
-    if (pick || !recruit || other) {
+    if (pick || !recruit || other || recruit.needFields.join() !== roles.join()) {
       const slug = g ?? recruit?.listingSlug ?? null, r = await client.saveRecruit(roles, recruit?.title ?? '', recruit?.ideaLine ?? '', slug ? { slug, name: eventOf(s, slug)?.name ?? recruit?.listingName ?? slug } : null);
       if (at !== peopleTick) return; if (!r.ok) return failed(r.message);
       recruit = r.data.recruit;
@@ -212,20 +213,31 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     s.busy = false;
     if (!r?.ok) { s.fail = why ?? (r as { message: string }).message; draw(); return; }
     const d = s.draft, id = (r.data as { id: string }).id;
-    s.done = { id, slug: d.g!, role: d.role, region: d.region, slots: d.slots, remaining: d.slots, until: d.until, mine: true, state: null, ...(d.meeting ? { meeting: d.meeting } : {}), ...(d.experience ? { experience: d.experience } : {}) };
+    s.done = { id, slug: d.g!, role: d.needs[0]!.role, region: d.region, slots: d.needs[0]!.slots, remaining: d.needs[0]!.slots, needs: d.needs.map(n => ({...n, remaining:n.slots})), until: d.until, mine: true, state: null, ...(d.meeting ? { meeting: d.meeting } : {}), ...(d.experience ? { experience: d.experience } : {}) };
     s.draft = newDraft(); keep();
     history.replaceState({ d: mark().d, done: true } satisfies Mark, '', urlOf('contest', d.g)); enter(true);
     await pull(); draw();
   }
   async function join(id: string) {
     if (s.busy) return;
+    const role = s.draft.joinRole;
+    if (!role) { s.fail = '지원할 역할을 골라 주세요'; drawSheet(); return; }
     s.fail = ''; s.problems = s.me ? {} : profileProblems(s.draft);
     if (Object.keys(s.problems).length) { drawSheet(); firstError(dialog); return; }
     s.busy = true; drawSheet();
     const why = await saveMe();
-    const r = why ? null : await client.boardAction(`/${id}/join`, {});
+    const r = why ? null : await client.boardAction(`/${id}/join`, {role});
     s.busy = false;
-    if (!r?.ok) { s.fail = why ?? (r as { message: string }).message; drawSheet(); void refresh(false); return; }
+    if (!r?.ok) { s.fail = why ?? (r as { message: string }).message; await pull();
+      if (sheet?.k === 'join' && sheet.post.id === id) {
+        const post = s.board?.posts.find(p => p.id === id);
+        if (!post || !openNeeds(post).length) { s.fail = '모집이 끝났어요'; drawSheet(); return; }
+        sheet.post = post;
+        const open = openNeeds(post);
+        if (!open.some(n => n.role === role)) s.draft.joinRole = open.length === 1 ? open[0]!.role : '';
+        drawSheet();
+      }
+      return; }
     await pull(); keep();
     closeSheet(() => { draw(); root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }); toast('지원을 보냈어요. 답은 내 팀에서 봐요'); });
   }
@@ -263,8 +275,19 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     else if (d.topic) { const n = Number(d.topic); s.filter = { ...s.filter, topic: s.filter.topic === n ? null : n }; s.max = FIRST_ROWS; draw(); snap(); }
     else if (d.pick === 'f.role') { s.filter = { ...s.filter, role: s.filter.role === d.val ? '' : d.val! }; s.teamMax = FIRST_TEAMS; draw(); snap(); }
     else if (d.pick === 'people') void loadPeople(d.val);
-    else if (d.pick) { const k = d.pick as 'role' | 'meeting' | 'experience'; s.draft = { ...s.draft, [k]: s.draft[k] === d.val ? '' : d.val! }; if (k === 'role') delete s.problems.role; keep(); draw(); }
-    else if (d.slot) { s.draft = { ...s.draft, slots: Math.min(20, Math.max(1, s.draft.slots + Number(d.slot))) }; keep(); draw(); }
+    else if (d.pick === 'joinRole') { s.draft.joinRole = d.val!; s.fail = ''; drawSheet(); }
+    else if (d.pick === 'role' || d.slot) {
+      const role = d.slot ? d.role! : d.val!, rows = s.draft.needs;
+      const total = rows.reduce((a,n) => a+n.slots,0);
+      if (d.slot) {
+        const delta = Number(d.slot);
+        if (total + delta <= TEAM_MAX) s.draft.needs = rows.map(n => n.role === role ? {...n, slots:Math.max(1,n.slots+delta)} : n);
+      } else if (rows.some(n => n.role === role)) s.draft.needs = rows.filter(n => n.role !== role);
+      else if (total < TEAM_MAX) rows.push({role, slots:1});
+      if (s.draft.needs.length) delete s.problems.role;
+      keep(); draw();
+    }
+    else if (d.pick) { const k = d.pick as 'meeting' | 'experience'; s.draft = { ...s.draft, [k]: s.draft[k] === d.val ? '' : d.val! }; keep(); draw(); }
     else if ('more' in d) openSheet({ k: 'more' }, t);
     else if ('clear' in d) { s.filter = { ...NO_FILTER, topic: s.filter.topic }; draw(); closeSheet(() => snap()); }
     else if ('moret' in d) { s.teamMax += STEP; draw(); snap(); }
@@ -272,7 +295,11 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     else if (d.setg) { if (isRecruiting(s.board, d.setg)) { tellRecruiting(); return; } s.draft = pickEvent(s.draft, eventOf(s, d.setg)!); delete s.problems.g; delete s.problems.until; keep(); draw(); root.querySelector<HTMLElement>('[data-ung]')?.focus({ preventScroll: true }); }
     else if ('ung' in d) { s.draft = pickEvent(s.draft, null); keep(); draw(); root.querySelector<HTMLElement>('[data-n=q]')?.focus({ preventScroll: true }); }
     else if ('submit' in d) void submit();
-    else if (d.join) { const post = s.board!.posts.find((p) => p.id === d.join); if (post) openSheet({ k: 'join', post }, t); }
+    else if (d.join) { const post = s.board!.posts.find((p) => p.id === d.join); if (post) {
+      const open = openNeeds(post), matches = open.filter(n => s.me?.fields.includes(n.role));
+      s.draft.joinRole = open.length === 1 ? open[0]!.role : open.find(n => n.role === s.filter.role)?.role ?? (matches.length === 1 ? matches[0]!.role : '');
+      openSheet({ k: 'join', post }, t);
+    } }
     else if (d.send) void join(d.send);
     else if (d.star) {
       const all = readStars(), add = !all.has(d.star); if (add) all.add(d.star); else all.delete(d.star);
@@ -282,7 +309,7 @@ export function mountTeamHub(root: HTMLElement, dialog: HTMLDialogElement, toast
     else if (d.acc) void run('수락했어요. 오픈채팅으로 이야기해 보세요', () => client.accept(d.acc!));
     else if (d.dec) void run('거절했어요', () => client.decline(d.dec!));
     else if (d.cancel) void run('취소했어요', () => client.cancel(d.cancel!));
-    else if (d.ask) { t.setAttribute('disabled', ''); void run(`${d.nick}님에게 물어봤어요. 답은 내 팀에서 봐요`, () => client.sendRequest(d.ask!)); }
+    else if (d.ask) { t.setAttribute('disabled', ''); void run(`${d.nick}님에게 ${s.people.roles[0]} 역할로 물어봤어요. 답은 내 팀에서 봐요`, () => client.sendRequest(d.ask!)); }
     else if (d.close) openSheet({ k: 'close', id: d.close }, t);
     else if (d.doclose) closeSheet(() => void run('모집을 마쳤어요', () => client.boardAction(`/${d.doclose}/close`, {})));
     else if (d.dots) openSheet({ k: 'dots', id: d.dots, nick: d.nick! }, t);

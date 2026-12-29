@@ -1,5 +1,6 @@
 // 공고 — 웹 입구 공개 공고(PublicListing)와 같은 모양 + 공식 평가 문장·제출물 문장. 공개 허용 필드만.
 import type { KitQuotes } from './judgingKit.ts';
+import type { Welcome } from './welcome.ts';
 export type Category = '공모전' | '해커톤' | '지원사업' | '대외활동' | '장학';
 export type BusinessStatus = '없음' | '예비창업' | '사업자';
 export type ClauseKind = 'ELIGIBILITY' | 'AI_USE' | 'ORIGINALITY_PLEDGE' | 'DUPLICATE_BENEFIT' | 'DUPLICATE_AWARD' | 'ONSITE' | 'TEAM' | 'BUSINESS_AGE';
@@ -19,6 +20,8 @@ export interface Constraints {
   unsure?: boolean;
   /** 그 나라에 있는 사람만 받는 공고의 나라(한국어). 없으면 없음 */
   abroad?: string | null;
+  /** 자격 글과 본문이 함께 받는다고 말하는 답(12/28 welcome.ts, 웹이 지을 때 채움) — 없으면 모름 */
+  welcome?: Welcome[];
 }
 
 export interface ClauseQuote {
@@ -46,6 +49,8 @@ export interface Listing {
   deliverable: string | null;
   /** 원문(공고 내용·자격·심사)에 빌려 주는 말(융자·대출·이차보전·보증료…)이 있다 — 원문을 가진 쪽이 lendingText로 채운다(12/26). 없으면 모름 */
   lending?: boolean;
+  /** 원문에서 읽은 상금(12/29) — 원문을 가진 웹 빌드가 cashFromLines로 채운다. 맞는 대회 고르기만 쓰고 화면의 상금 칸(prize)은 그대로다. 없으면 모름 */
+  cash?: { won: number; kind: 'top' | 'total' | 'scale' };
   /** 원문의 신청 방법과 제출 서류에 쓰는 글(계획서·자기소개서…)이 없는 정책(12/28 온통청년). 원문을 가진 웹이 채운다. 없으면 모름 */
   formOnly?: boolean;
   /** 기업마당 사업수행기관 이름(주최가 빈 글만, 12/26 같은 이름 줄) — 목록 둘째 줄 누가(whoLine)의 재료. 원문 칸을 가진 웹 빌드가 채운다 */

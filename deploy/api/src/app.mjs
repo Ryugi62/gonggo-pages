@@ -168,7 +168,7 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
       const needs=vacancies(p);
       const {role,slots,remaining:left}=needs.find(n=>n.remaining>0)??needs[0];
       const req=viewer && viewer.id!==p.owner && Object.values(db.requests).findLast(r=>r.postId===id && (r.fromId===viewer.id || r.toId===viewer.id));
-      return {id,slug,role,region,slots,until,needs,applied:req?req.needFields[0]:null,
+      return {id,slug,role,region,slots,until,needs,filled:Object.values(db.requests).filter(r=>r.postId===id && r.state==='accepted').length,applied:req?req.needFields[0]:null,
         ...(meetings.includes(p.meeting)?{meeting:p.meeting}:{}),
         ...(experiences.includes(p.experience)?{experience:p.experience}:{}),
         mine:viewer?.id===p.owner,remaining:left,state:requestState(req)};
@@ -241,7 +241,7 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((r) => {
         const o = db.profiles[box === 'in' ? r.fromId : r.toId];
-        const row = { id: r.id, postId:r.postId, state: requestState(r), message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', listingSlug: r.listingSlug ?? null, listingName: r.listingName ?? null, createdAt: r.createdAt, peer: pub(o, p) };
+        const row = { id: r.id, postId:r.postId, invitation:!!r.postId && posts[r.postId]?.owner===r.fromId, state: requestState(r), message: r.message, needFields: r.needFields, recruitTitle: r.recruitTitle, ideaLine: r.ideaLine ?? '', listingSlug: r.listingSlug ?? null, listingName: r.listingName ?? null, createdAt: r.createdAt, peer: pub(o, p) };
         if (r.state === 'accepted') row.peer.chatUrl = o.chatUrl;
         return row;
       });
@@ -277,7 +277,6 @@ export function createApp({ store, now = Date.now, draft = null, listings = [] }
     const p = must(th);
     const r = db.requests[params[0]];
     if (!r || r.fromId !== p.id) throw E(404, 'not_found', '찾을 수 없는 요청이에요');
-    if(state==='accepted' && r.postId && requestState(r)==='expired' && posts[r.postId] && remaining(posts[r.postId])) throw full();
     if (requestState(r) !== 'pending') throw E(409, 'decided', '이미 답한 요청은 취소할 수 없어요');
     delete db.requests[params[0]];
     store.save();
