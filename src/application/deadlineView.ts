@@ -63,13 +63,18 @@ export function deadlineView<T extends Item>(box:HTMLElement,today:string,mark:(
    const overlap=panel.offsetHeight-room;
    // Keep the page still. Only the weeks behind the sheet need to move.
    if(get('.cal-title').getBoundingClientRect().top>=0){
-    const available=innerHeight-grid.getBoundingClientRect().top-panel.offsetHeight-4;
-    grid.style.setProperty('--week-room',Math.max(available,get('.cal-bar').offsetHeight+b.offsetHeight)+'px');
+    const bar=get('.cal-bar').offsetHeight;
+    const week=b.closest<HTMLElement>('[data-week]')!.offsetHeight;
+    const available=innerHeight-grid.getBoundingClientRect().top-4;
+    const weeks=Math.max(1,Math.floor((available-bar-panel.offsetHeight+1)/week));
+    const height=bar+weeks*week;
+    panel.style.setProperty('--day-room',Math.floor(available-height)+'px');
+    grid.style.setProperty('--week-room',height+'px');
     grid.classList.add('day-scroll');
     const selected=b.getBoundingClientRect();
     const top=get('.cal-bar').getBoundingClientRect().bottom;
     const bottom=grid.getBoundingClientRect().bottom;
-    if(selected.bottom>bottom)grid.scrollTop+=Math.ceil(selected.bottom-bottom);
+    if(selected.bottom>bottom)grid.scrollTop+=week*Math.ceil((selected.bottom-bottom)/week);
     else if(selected.top<top)grid.scrollTop-=Math.ceil(top-selected.top);
    }else if(overlap>0)window.scrollBy(0,overlap);
   }
