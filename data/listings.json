@@ -109050,7 +109050,7 @@
    "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113042",
    "organizer": "(사)한국여성건축가협회 (KIFA)",
    "prize": null,
-   "eligibilityQuote": "대학생, 대학원생",
+   "eligibilityQuote": "국내외 대학교(2~5년제) 및 대학원(석사과정)의 건축관련학과 재학생 또는 휴학생 필수 조건: 팀 참가의 경우 최소 1인은 건축 관련전공자 (건축학, 건축공학, 실내건축, 도시등) 다학제협업: 건축, 도시, AI·IT, 데이터, 사회과학 등 서로 다른 분야의 협업을 권장",
    "tags": [
     "대학생"
    ],
@@ -114848,33 +114848,6 @@
      "사업자"
     ],
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "ai-ced4f64f",
-   "name": "AI로 여는 새로운 건축의 상상",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2026-12-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/374092",
-   "organizer": "한국여성건축가협회",
-   "prize": null,
-   "eligibilityQuote": "국내외 대학교(2~5년제) 및 대학원(석사과정)의 건축관련학과 재학생 또는 휴학생 필수 조건: 팀 참가의 경우 최소 1인은 건축 관련전공자 (건축학, 건축공학, 실내건축, 도시등) 다학제협업: 건축, 도시, AI·IT, 데이터, 사회과학 등 서로 다른 분야의 협업을 권장",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -128112,33 +128085,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-14-0fdffe7c",
-   "name": "2027 제14회 한복쇼모델 선발대회 참가자 모집",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-09",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113100",
-   "organizer": "주식회사 미시즈모델",
-   "prize": null,
-   "eligibilityQuote": "키즈, 초중고 학생, 성인 남녀. 키, 나이, 지역, 성별 제한 없음. 접수비 및 참가비 무료.",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "1-9-84ee0d54",
    "name": "국제청년센터 광주, 부산, 대구지부 단원 모집 (~1/9)",
    "category": "대외활동",
@@ -128760,7 +128706,7 @@
    "category": "공모전",
    "kind": "공모",
    "deadline": "2027-01-10",
-   "deadlineTime": null,
+   "deadlineTime": "12:00",
    "rolling": false,
    "url": "https://linkareer.com/activity/373563",
    "organizer": "중원대학교 지역발전연구소",
@@ -128776,8 +128722,14 @@
     "open": false,
     "unsure": true
    },
-   "clauses": [],
-   "aiUse": "UNSTATED"
+   "clauses": [
+    {
+     "kind": "AI_USE",
+     "quote": "생성형 AI를 활용한 작품도 출품 가능합니다.",
+     "source": "https://form.naver.com/response/8FwGXG1MRRf"
+    }
+   ],
+   "aiUse": "ALLOWED"
   },
   {
    "slug": "ai-1-10-e2c3a291",
@@ -128815,30 +128767,6 @@
    "organizer": "챔피온",
    "prize": null,
    "eligibilityQuote": "패션에 관심이 많고 콘텐츠 제작을 즐기는 20대 스포티한 데일리룩과 스트릿 패션을 즐기는 분",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-e6a6d621",
-   "name": "2026 괴산축제 상징물 디자인 공모전​",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113052",
-   "organizer": "중원대학교 지역발전연구소",
-   "prize": null,
-   "eligibilityQuote": "중원대 학생 및 괴산 지역민 (개인/팀)",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -128949,32 +128877,6 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-6-8434f562",
-   "name": "2027 제6회 전국 장애·非장애 대학(원)생 창업경진대회",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-10",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612250001",
-   "organizer": "한경국립대학교, 충북대학교, 부산대학교",
-   "prize": null,
-   "eligibilityQuote": "전국 대학(원)생 누구나 참여 가능 (휴학생, 졸업예정자 포함)",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false
@@ -129490,7 +129392,7 @@
    "constraints": {
     "minAge": null,
     "maxAge": null,
-    "studentOnly": false,
+    "studentOnly": true,
     "region": null,
     "business": null,
     "open": false,
@@ -131811,14 +131713,14 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-r-d-2-58b4a1ee",
-   "name": "2026년 강원연구개발특구육성(R&D)사업 강원 특구 배치 프로그램 2기 창업기업 모집 공고",
+   "slug": "2026-r-d-2-d4f47db8",
+   "name": "2026년 강원연구개발특구육성(R&D)사업」강원 특구 배치 프로그램 2기",
    "category": "지원사업",
    "kind": "지원사업",
    "deadline": "2027-01-13",
-   "deadlineTime": null,
+   "deadlineTime": "15:00",
    "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128531",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180028",
    "organizer": null,
    "prize": null,
    "eligibilityQuote": "강원연구개발특구(춘천ㆍ원주ㆍ강릉) 소재 또는 특구 내 이전 및 설립 예정인 투자유치 준비ㆍ진행 (예비)창업기업",
@@ -131833,30 +131735,6 @@
     "business": [
      "사업자"
     ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-r-d-2-d4f47db8",
-   "name": "2026년 강원연구개발특구육성(R&D)사업」강원 특구 배치 프로그램 2기",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-01-13",
-   "deadlineTime": "15:00",
-   "rolling": false,
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180028",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
     "open": false
    },
    "clauses": [],
@@ -134289,33 +134167,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "400-edfd11fe",
-   "name": "네덜란드인 박연 조선 도착 400주년 기념 로고 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-15",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113057",
-   "organizer": "주한네덜란드대사관, 주네덜란드한국대사관",
-   "prize": null,
-   "eligibilityQuote": "대한민국 및 네덜란드 국적자 누구나",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "400-e81bf5ed",
    "name": "네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전",
    "category": "공모전",
@@ -135655,30 +135506,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-2027-sdgs-c89802be",
-   "name": "[강원국제개발협력센터] 2026-2027년 SDGs 사진 공모전 (물의 증언)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-17",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113061",
-   "organizer": "강원국제개발협력센터",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -139627,57 +139454,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "x-book-439689e0",
-   "name": "세종사이버대 문예창작학과 X 고즈넉이엔티 북적북적(BOOK+積) 스토리 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-21",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113041",
-   "organizer": "세종사이버대 문예창작학과 X 고즈넉이엔티",
-   "prize": null,
-   "eligibilityQuote": "세종사이버대학교 재학생 및 일반인, 창의적인 상상력과 독창적인 스토리를 가지고 있는 예비 창작자라면 누구나 참여 가능",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "x-book-5befadfc",
-   "name": "세종사이버대 문예창작학과 X 고즈넉이엔티 북적북적(BOOK+積) 스토리 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-21",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113876",
-   "organizer": "세종사이버대 문예창작학과 / 고즈넉이엔티",
-   "prize": null,
-   "eligibilityQuote": "기타",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "argus-lens-astrophotography-b8772999",
    "name": "Argus' Lens (Astrophotography)",
    "category": "공모전",
@@ -141735,33 +141511,6 @@
    "prize": null,
    "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Law, Medical, Fresher, School Students",
    "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "bb-lab-2027-z-bbglz-1-27b20e76",
-   "name": "[BB LAB] 2027 글로벌 Z세대 웰니스 에디터 BBGLZ(비글즈) 1기 모집",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-25",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113115",
-   "organizer": "뉴트리원",
-   "prize": null,
-   "eligibilityQuote": "대학생",
-   "tags": [
-    "대학생"
-   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -153848,7 +153597,7 @@
    "url": "https://www.all-con.co.kr/view/contest/546571",
    "organizer": "Il Varco srl",
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "국적 및 나이에 제한 없이 전 세계 생존 작가 누구나 지원 가능",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -153881,31 +153630,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "prisma-art-prize-21st-edition-year-6-fdb4f379",
-   "name": "Prisma Art Prize – 21st Edition (Year 6)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-04-02",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113860",
-   "organizer": "Il Varco srl (IL VARCO)",
-   "prize": null,
-   "eligibilityQuote": "Participation is open to all living artists, with no restrictions on age, gender, nationality or ethnicity.\nARTup Prize Eligibility: Submit a valid entry to at least one of the four seasonal calls in the sixth year of Prisma Art Prize(21st, 22nd, 23rd or 24th edition), complete registration on the ARTup platform, and register their artist signature using the dedicated feature on the ARTup platform.\nArtists who are not selected as finalists in any of the four calls remain eligible if they meet all the requirements above.",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
