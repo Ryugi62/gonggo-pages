@@ -1,5 +1,5 @@
 // 맞는 대회 카드 넘김·메타 줄 — 순수 판정(DOM·fetch를 모른다). 12/07 웹 검수 막힘 2·감점 4.
-import { titleName, titleNameFull } from '@gonggokok/core';
+import { CASH_WHY, titleName, titleNameFull } from '@gonggokok/core';
 import { formatDate, dDayLabel, dDay } from '../domain/format.ts';
 import { dueText, trackPrefix, type DeadlineTrack } from '../domain/tracks.ts';
 
@@ -84,6 +84,6 @@ export function prepTagsOf(l: { category: string; constraints: { minAge: number 
 
 /** (옛) 카드 메타 줄(분야 · 상금 · 주최) — 맞는 이유가 이미 상금이면 같은 말을 두 번 하지 않게 상금을 뺀다. */
 export function metaLine(l: { category?: string | null; prize?: string | null; organizer?: string | null }, why: string | null): string {
-  const prizeIsWhy = !!why && why.startsWith('상금 최고');
+  const prizeIsWhy = !!why && CASH_WHY.test(why);
   return [l.category, prizeIsWhy ? null : l.prize, l.organizer].filter(Boolean).join(' · ');
 }

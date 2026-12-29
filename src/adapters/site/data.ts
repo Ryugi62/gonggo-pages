@@ -31,6 +31,7 @@ import { withCriteriaLines } from '../criteriaLinesFile.ts';
 import { withoutCell } from '../../domain/eligConfirm.ts';
 import { shownBodies } from '../bodyStore.ts';
 import { readLending } from '../lendingStore.ts';
+import { readCash } from '../cashStore.ts';
 import { readWho } from '../whoStore.ts';
 import { isGoogleIndexableListing } from '../../domain/googleIndex.ts';
 import { withoutAnyoneForYouth, withoutDdayTag } from '../../application/listClean.ts';
@@ -110,6 +111,8 @@ export const prepOf = (slug: string) => ((prepFile as { items?: Record<string, u
 export const bodyOf = (url: string): string[] => bodies.get(url)?.lines ?? [];
 /** 원문에 빌려 주는 말이 있는 공고(12/26) — 상세 주 버튼·할 일 줄·추천 자료가 같은 집합으로 core Listing.lending을 채운다 */
 export const lendSet: ReadonlySet<string> = readLending(allListings, bodies);
+/** 원문에서 읽은 상금(§127) — 추천 자료 21칸. 화면의 상금 칸(prize)은 그대로다 */
+export const cashMap = readCash(allListings, bodies);
 /** 기업마당 사업수행기관·등록일(SPEC §89) — 목록 둘째 줄 누가와 같은 이름 줄 등록일, 추천 자료 19칸이 같은 표를 쓴다 */
 export const whoRows = readWho(allListings);
 
