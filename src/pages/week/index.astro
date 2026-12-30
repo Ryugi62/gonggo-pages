@@ -1,6 +1,6 @@
 ---
 import IndexPage from '../../components/IndexPage.astro';
-import { week, weeks } from '../../adapters/site/data.ts';
+import { week, weeks, hasFeed } from '../../adapters/site/data.ts';
 import CalendarSubscribe from '../../components/CalendarSubscribe.astro';
 import { weekLabel } from '../../domain/format.ts';
 import { formatDate } from '../../domain/format.ts';
@@ -17,10 +17,10 @@ const range = `${formatDate(week.from)} ~ ${formatDate(week.to)}`;
     <summary>마감 주별로 보기</summary>
     <ul class="chips" style="margin-top:8px">{weeks.map((w) => <li><a class="chip gray" href={`/w/${w}/`}>{w.slice(0, 4)}년 {weekLabel(w)}</a></li>)}</ul>
   </details>
-  <details class="fold" style="margin-top:8px">
+  {hasFeed('all') && <details class='fold' style="margin-top:8px">
     <summary>전체 마감을 캘린더로 받기</summary>
     <CalendarSubscribe feed="all" />
-  </details>
+  </details>}
   <details>
     <summary>어떤 공고를 모았나요</summary>
     <p class="sub">지원사업, 창업자 대상 공고, 이름에 창업·스타트업이 들어간 공고 중 7일 안에 마감하는 것만 모았어요. 매주 새로 만들어요. 지원 전 원문 공고를 꼭 확인해 주세요.</p>
