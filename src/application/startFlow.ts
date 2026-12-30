@@ -30,7 +30,7 @@ export function compactPool(rows: unknown[][]) {
     if (!Array.isArray(c) || c.length !== defaultConstraints.length) return row;
     const copy = row.slice();
     let end = c.length;
-    while (end > 0 && c[end - 1] === defaultConstraints[end - 1]) end--;
+    while (end > 5 && c[end - 1] === defaultConstraints[end - 1]) end--;
     copy[10] = c.slice(0, end);
     return copy;
   });
