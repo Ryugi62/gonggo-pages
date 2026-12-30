@@ -23,16 +23,16 @@ import BackLine from './BackLine.astro';
   <p id="saved-order" hidden>{SAVED.order}</p>
   <div id="sk-gap" hidden></div>
   <p id="saved-note" role="status" hidden></p>
+  <div class="state" id="saved-err" role="alert" hidden>
+    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
+    <p class="line">{ERROR_LINE}</p>
+    <button class="btn secondary block" id="saved-retry" type="button">다시 불러오기</button>
+  </div>
   <ul class="rel rows" id="saved-list"></ul>
   <div class="state" id="saved-empty" hidden>
     <img src={EMPTY_GRAPHIC.noSaved} alt="" width="96" height="96" />
     <p class="line">아직 저장한 공고가 없어요</p>
     <a class="tm-textbtn" href="/">{ME_EMPTY_GO}</a>
-  </div>
-  <div class="state" id="saved-err" role="alert" hidden>
-    <img src={EMPTY_STATE.emoji} alt="" width="96" height="96" />
-    <p class="line">{ERROR_LINE}</p>
-    <button class="btn secondary block" id="saved-retry" type="button">다시 불러오기</button>
   </div>
 </section>
 <div class="rows me-links">
@@ -61,6 +61,9 @@ import BackLine from './BackLine.astro';
   #saved-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* 눈에는 위 제목 하나, 읽어 주는 기계에는 목록 이름 */
   #saved-note { margin:0 0 12px; font-size:14px; color:var(--sub); }
   #saved-note, #saved .line { word-break:keep-all; overflow-wrap:anywhere; white-space:normal; height:auto; }
+  #saved-err.partial { padding:0; margin:0 0 12px; text-align:left; }
+  #saved-err.partial img { display:none; }
+  #saved-err.partial .line { font-size:14px; margin:0 0 8px; }
   #saved-retry { min-height:44px; }
   #saved-list { margin: 0 0 24px; }
   #saved-list:empty { display: none; }
@@ -177,6 +180,7 @@ import BackLine from './BackLine.astro';
     go.textContent=ended?'새 공고 찾아보기':find;
     $('saved-note').hidden=!ended||ended===total;
     $('saved-note').textContent=ended?`마감된 공고 ${ended}건은 목록에서 숨겼어요.`:'';
+    errLine.parentElement!.classList.toggle("partial", rows.length>0);
     errLine.textContent=rows.length?`공고 ${missing}건의 정보를 확인하지 못했어요.`:'공고 정보를 불러오지 못했어요. 저장 기록은 그대로예요.';
     $('saved-err').hidden=!failed;
   }
