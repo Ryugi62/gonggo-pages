@@ -54,6 +54,17 @@ const sibling = spreadBans(open, out).length;
 const verified = existsSync('data/criteria-verified.json') ? (JSON.parse(readFileSync('data/criteria-verified.json', 'utf8')) as VerifiedFile) : {};
 const urlOf = Object.fromEntries(all.map((l) => [l.slug, l.url]));
 const merged = mergeVerifiedIntoKit(foldMoved(out, moved), verified, urlOf);
+// §121-8 모집 글에 홈페이지 안내만 있을 때 확인한 주최 원문과 줄을 재사용한다.
+const hosts = JSON.parse(readFileSync('data/criteria-host.json', 'utf8')) as Record<string, { notice: string; url: string }>;
+const rows = JSON.parse(readFileSync('data/criteria-lines.json', 'utf8')) as Record<string, { q: string }>;
+for (const k of Object.values(merged)) {
+  const host = hosts[k.source];
+  if (!host || k.criteriaQuote !== host.notice) continue;
+  const q = rows[k.source]?.q;
+  if (!q || q === host.notice) throw Error('주최 심사 원문 확인 필요 ' + host.url);
+  k.criteriaQuote = q;
+  k.from = { ...k.from, criteriaQuote: host.url };
+}
 const text = JSON.stringify(merged);
 const bad = findForbidden(text);
 if (bad.length) { console.error('금지 토큰', bad); process.exit(1); }

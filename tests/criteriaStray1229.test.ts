@@ -25,3 +25,12 @@ describe('SPEC §121', () => {
     for (const { q, full, lines } of Object.values(readCriteriaLines())) { const raw = full ?? q; if (full) expect(criteriaOnly(full)).toBe(full); const kept = criteriaOnly(raw); if (kept !== raw) for (const l of lines) expect(solid(kept)).toContain(solid(l)); }
   });
 });
+import { readFileSync } from "node:fs";
+it("AC-121-8 IN:SENSE 주최 기준 다섯 개와 개별 출처", () => {
+  const k = JSON.parse(readFileSync("data/kit.json", "utf8"))["in-sense-design-award-2027-1-31-21166c52"];
+  if (!k) return;
+  expect(k.criteriaQuote).not.toContain("공식 홈페이지");
+  expect(k.from?.criteriaQuote).toBe("https://insensedesign.com/award");
+  expect(k.source).toContain("contest_pk=113717");
+  for (const label of ["Sensory Experience", "Idea & Innovation", "Human Relevance", "Design Quality & Execution", "Impact & Potential"]) expect(k.criteriaQuote).toContain(label);
+});

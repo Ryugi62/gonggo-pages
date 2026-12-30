@@ -1,3 +1,4 @@
+import { confirmedTerm, conflicts } from './deadline-conflict.ts';
 // SPEC §65 — 마감이 먼 열린 공고의 원문을 받아 연도 오기를 찾고, 위비티(목록에 D-n만 있음)는 상세 접수기간과 맞춘다(수집 도구, 빌드·런타임 아님). 찾은 값은 data/deadline-fix.jsonl, 본 날은 data/deadline-check.json.
 // 사이트끼리는 동시에, 한 사이트 안에서는 1초 1건. FAR_DAYS=0이면 열린 공고 전부, BUDGET_S로 시간 제한.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -30,7 +31,9 @@ const known = readDeadlineFixes(FIX);
 const fresh = existsSync(source) ? exportPublicListings(readSourceRows(source), today).listings : [];
 const published = existsSync(LISTINGS_PATH) ? readListings(LISTINGS_PATH).listings : [];
 const far = deadlineTargets(fresh, published, today, farDays, new Set(Object.keys(seen)));
-const targets = [...far, ...untimedKstartup(fresh, published, today, new Set(far.map((l) => l.url)))]; // SPEC §97
+const different = conflicts([...fresh, ...published].filter(l => l.deadline && l.deadline >= today));
+const extra = [...new Map([...published, ...fresh].filter(l => different.has(l.url) && l.deadline && l.deadline >= today && !known.has(l.url)).map(l => [l.url, l] as const)).values()];
+const targets = [...extra, ...far.filter(l => !extra.some(x => x.url === l.url)), ...untimedKstartup(fresh, published, today, new Set([...extra, ...far].map((l) => l.url)))]; // SPEC §97
 
 const save = (l: (typeof targets)[number], hit: { deadline: string; quote: string; time?: string }) => {
   console.log(`마감 바로잡음 ${l.deadline} → ${hit.deadline} · ${l.name} · 「${hit.quote}」 · ${l.url}`);
@@ -92,7 +95,7 @@ await Promise.all([...bySite].map(async ([host, list]) => {
     if (html === null) { s.fail++; streak++; continue; }
     streak = 0; s.read++; seen[l.url] = today;
     const text = plain(html);
-    const hit = yearSlip(l.deadline!, text, { today, posted: postedDate(l.url, html) }) ?? wevityTerm(l.url, l.deadline!, text) ?? unstopRegnEnd(l.url, l.deadline!, html);
+    const hit = (!known.has(l.url) ? confirmedTerm(different.get(l.url), text) : null) ?? yearSlip(l.deadline!, text, { today, posted: postedDate(l.url, html) }) ?? wevityTerm(l.url, l.deadline!, text) ?? unstopRegnEnd(l.url, l.deadline!, html);
     if (!hit) {
       const read = host === 'unstop.com' ? null : termTime(l.deadline!, text); // 접수 기간 줄의 시각
       const t = read && (read.time === '23:59' ? saysMidnight(read.quote) : read.time !== l.deadlineTime) && (!l.deadlineTime || ['00:00', '23:59'].includes(l.deadlineTime)) ? read : null; // 모음 사이트는 시각을 모르면 23:59로 적는다
