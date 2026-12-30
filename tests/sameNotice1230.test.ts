@@ -92,3 +92,53 @@ it.each(pairs)('%s → %s', (old, target) => {
   expect(ids.has(old)).toBe(false);
   expect(moved[old]?.to).toBe(target);
 });
+const requiredTerms: Record<string, string[]> = {
+  "2027-02d795e8": [
+    "기간 내 인증 미신청 시 선정 취소"
+  ],
+  "2026-2-bok-play-3eafa0b7": [
+    "모집 글마다"
+  ],
+  "2027-bb-lab-bbglz-1-d30cf8a8": [
+    "총 25명"
+  ],
+  "g-dbf780b3": [
+    "발표 심사"
+  ],
+  "2027-7ca3a4a7": [
+    "정책 모니터링"
+  ],
+  "g-60299030": [
+    "팀원 전원이 학생",
+    "중복 응모",
+    "이메일 도착 기준",
+    "보호자 동의",
+    "전원 서명"
+  ],
+  "19-3df487d0": [
+    "연령별 제출서류"
+  ],
+  "2027-128a5dfb": [
+    "이메일 접수 불가"
+  ],
+  "2026-2fd2b35b": [
+    "줄간격 180%"
+  ],
+  "2026-sdgs-4bc49d6a": [
+    "중복 출품 불가",
+    "AI 활용 표기"
+  ]
+};
+const bodies = new Map<string,string>();
+for (const file of ['body','body-borrow']) {
+  for (const line of readFileSync(`data/${file}.jsonl`,'utf8').trim().split('\n')) {
+    const row = JSON.parse(line);
+    bodies.set(row.url, (bodies.get(row.url) ?? '') + row.lines.join(' '));
+  }
+}
+const active = JSON.parse(readFileSync('data/listings.json','utf8')).listings;
+it.each(Object.entries(requiredTerms))('%s 신청 조건 보존', (slug, terms) => {
+  const item = active.find((entry: {slug:string})=>entry.slug===slug);
+  if (!item || item.deadline < new Date().toISOString().slice(0,10)) return;
+  for (const term of terms) expect(bodies.get(item.url)).toContain(term);
+});
