@@ -10,6 +10,6 @@ it('AC-244a 추천 전송 후 전체 순서와 자격을 복원한다',async()=>
   console.log(wire.length,wire.filter((r:unknown[][])=>!r[10].length).length,bytes);
   supplyCap('추천 자료 전송 크기',bytes,POOL_GZIP_MAX);
   expect(decodePool(wire)).toStrictEqual(decodePool(original));
-  for(const row of wire) if(row[10].length===0) row[10]=[null,null,0,null,null,0];
+  for(const row of wire) if(row[10].length<6) row[10].push(...[null,null,0,null,null,0].slice(row[10].length));
   expect(wire).toStrictEqual(original);
 },30000);

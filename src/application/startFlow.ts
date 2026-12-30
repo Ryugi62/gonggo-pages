@@ -27,17 +27,19 @@ const defaultConstraints: PoolRows[number][10] = [null, null, 0, null, null, 0];
 export function compactPool(rows: unknown[][]) {
   return rows.map(row => {
     const c = row[10];
-    if (!Array.isArray(c) || c.length !== defaultConstraints.length || !defaultConstraints.every((v,i) => c[i] === v)) return row;
+    if (!Array.isArray(c) || c.length !== defaultConstraints.length) return row;
     const copy = row.slice();
-    copy[10] = [];
+    let end = c.length;
+    while (end > 0 && c[end - 1] === defaultConstraints[end - 1]) end--;
+    copy[10] = c.slice(0, end);
     return copy;
   });
 }
 function restorePool(rows: PoolRows): PoolRows {
   return rows.map(row => {
-    if (row[10].length) return row;
+    if (row[10].length >= defaultConstraints.length) return row;
     const copy = [...row] as PoolRows[number];
-    copy[10] = defaultConstraints;
+    copy[10] = [...row[10], ...defaultConstraints.slice(row[10].length)] as PoolRows[number][10];
     return copy;
   });
 }
