@@ -56,3 +56,4 @@ it('폰 상세 고정 단추 아래에는 하루 횟수 글이 없고 준비 화
   expect(readFileSync('src/components/DetailActs.astro', 'utf8')).toMatch(/@media \(max-width: 760px\) \{ \.acts \.cta-below \{ display: none; \}/);
   expect(readFileSync('src/components/StartFrame.astro', 'utf8')).toContain('DRAFT_NOTE');
 });
+it('목록을 그리기 전에 저장한 공고 자리를 정한다', () => { const reserve=find.indexOf('gk_side_h'); expect(reserve).toBeGreaterThan(0); expect(reserve).toBeLessThan(find.indexOf('id="topic-view"')); });
