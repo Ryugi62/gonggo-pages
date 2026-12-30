@@ -1,0 +1,94 @@
+import { it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+const moved = JSON.parse(readFileSync('data/moved.json','utf8'));
+const ids = new Set(JSON.parse(readFileSync('data/listings.json','utf8')).listings.map((x: {slug:string})=>x.slug));
+const pairs = [
+  [
+    "2027-49193b56",
+    "2027-02d795e8"
+  ],
+  [
+    "g-8c9b856f",
+    "g-d6ec75db"
+  ],
+  [
+    "2026-2-bok-play-13eb477b",
+    "2026-2-bok-play-3eafa0b7"
+  ],
+  [
+    "2-bok-play-2556545a",
+    "2026-2-bok-play-3eafa0b7"
+  ],
+  [
+    "bb-lab-2027-z-bbglz-1-c2f3aaab",
+    "2027-bb-lab-bbglz-1-d30cf8a8"
+  ],
+  [
+    "bb-lab-2027-z-bbglz-1-1ba23942",
+    "2027-bb-lab-bbglz-1-d30cf8a8"
+  ],
+  [
+    "2026-a45a7621",
+    "g-dbf780b3"
+  ],
+  [
+    "2026-ai-x-solution-ir-acd81104",
+    "2026-ai-x-solution-ir-993975ab"
+  ],
+  [
+    "2027-3093269c",
+    "2027-7ca3a4a7"
+  ],
+  [
+    "2027-2416c665",
+    "2027-27297131"
+  ],
+  [
+    "2026-934487b2",
+    "g-60299030"
+  ],
+  [
+    "g-345791a3",
+    "g-60299030"
+  ],
+  [
+    "19-91f10a28",
+    "19-3df487d0"
+  ],
+  [
+    "2027-2eebc00c",
+    "2027-aither-artist-open-call-2027-16ab09fc"
+  ],
+  [
+    "g-60c7e93d",
+    "14-e7ecceb1"
+  ],
+  [
+    "2027-4-beba5ce9",
+    "2027-4-b2a0c2c8"
+  ],
+  [
+    "2-1-901f7b22",
+    "g-2e215e10"
+  ],
+  [
+    "2027-53faba57",
+    "2027-128a5dfb"
+  ],
+  [
+    "2026-8de1def6",
+    "2026-2fd2b35b"
+  ],
+  [
+    "2026-sdgs-a6a71e4d",
+    "2026-sdgs-4bc49d6a"
+  ],
+  [
+    "2026-sdgs-96be36df",
+    "2026-sdgs-4bc49d6a"
+  ]
+];
+it.each(pairs)('%s → %s', (old, target) => {
+  expect(ids.has(old)).toBe(false);
+  expect(moved[old]?.to).toBe(target);
+});

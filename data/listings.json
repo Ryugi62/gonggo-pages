@@ -119527,33 +119527,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-a45a7621",
-   "name": "2026 세종한두리캠퍼스 브랜드 디자인 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-03",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/374325",
-   "organizer": "고려대학교 세종앵커사업단",
-   "prize": null,
-   "eligibilityQuote": "세종시 거주 시민 누구나 세종한두리캠퍼스 참여 대학 학생 (재학생, 휴학생, 대학원생 포함) 고려대학교 세종캠퍼스, 홍익대학교 세종캠퍼스, 한국영상대학교, 국립한밭대학교 인공지능소프트웨어학과(세종공동캠퍼스), 충북대학교 수의학과(세종공동캠퍼스) 개인 또는 팀(3인 이내) 참여 가능",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-younit-1-51f04dbc",
    "name": "2027 청소년 활동 기획단 '유닛(YOUNIT)' 1기 모집",
    "category": "대외활동",
@@ -119817,14 +119790,17 @@
    "organizer": "고려대학교 세종앵커사업단",
    "prize": null,
    "eligibilityQuote": null,
-   "tags": [],
+   "tags": [
+    "대학생"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
     "business": null,
-    "open": false
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -121237,30 +121213,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-ai-x-solution-ir-acd81104",
-   "name": "2026 AI X Solution 로컬창업 IR경진대회",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-04",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/546563",
-   "organizer": "국립공주대학교 앵커사업",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-b708f0a4",
    "name": "2026년 문화기술 활용 콘텐츠고도화ㆍ실증지원 사업(지정ㆍ고도화) 공고(아시아문화기술실증센터 운영기반구축)",
    "category": "지원사업",
@@ -121438,30 +121390,6 @@
    "tags": [],
    "constraints": {
     "minAge": 45,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-3093269c",
-   "name": "2027년 안성시청소년참여위원회 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-04",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113815",
-   "organizer": "안성시청소년수련관",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -122539,34 +122467,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-2416c665",
-   "name": "[울산] 2027년 지역 제조창업허브 협업기관(제조 전문기업) 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-01-05",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128593",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "울산TP와 컨소시엄을 구성할 제조 전문기업",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": "울산",
-    "business": [
-     "사업자"
-    ],
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-42debde0",
    "name": "[전북] 2027년 마을기업 지정 모집 공고",
    "category": "지원사업",
@@ -122858,7 +122758,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180033",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "울산TP와 컨소시엄을 구성할 제조 전문기업",
    "tags": [
     "창업자"
    ],
@@ -122866,7 +122766,7 @@
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
-    "region": null,
+    "region": "울산",
     "business": [
      "사업자"
     ],
@@ -135743,33 +135643,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-934487b2",
-   "name": "주한 이스라엘 대사관 마스코트 캐릭터 공모전 2026",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-15",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612220019",
-   "organizer": "주한이스라엘대사관",
-   "prize": null,
-   "eligibilityQuote": "- 대한민국 국민 누구나 (개인 또는 3인 이내 팀) - 중·고등학생 및 대학생은 심사 시 가산점 부여 (학생증 또는 재학증명서 제출 시) ※ 팀은 팀원 전원이 학생일 때 가산점을 받습니다.",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "5-1-15-0f9fbadb",
    "name": "한국대학교육협의회 제5기 미디어 서포터즈단 모집(~1/15)",
    "category": "대외활동",
@@ -137008,30 +136881,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-8de1def6",
-   "name": "2026 교육박물관 특별기획전 연계 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612230041",
-   "organizer": "교육박물관",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-51d2825e",
    "name": "2026 어린이공감예술공모전 <산타에게 보내는 마음>",
    "category": "공모전",
@@ -137241,56 +137090,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-sdgs-a6a71e4d",
-   "name": "대구국제개발협력센터 2026 대구·경북 SDGs 영상공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/374112",
-   "organizer": "대국국제개발협력센터",
-   "prize": null,
-   "eligibilityQuote": "대구·경북 지역주민 누구나(연출자 포함 개인 또는 4인 이내 팀 / 개인·팀 중복 지원 불가)",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2026-sdgs-96be36df",
-   "name": "대구국제개발협력센터 2026 대구·경북 SDGs 영상공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113899",
-   "organizer": "대구국제개발협력센터",
-   "prize": null,
-   "eligibilityQuote": "제한 없음, 지역 제한",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "ai-e3c85406",
    "name": "대성 AI영상광고 공모전",
    "category": "공모전",
@@ -137311,30 +137110,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "19-91f10a28",
-   "name": "대전청소년수련마을 청소년운영위원회 19기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-17",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/outside/view.do?contest_pk=113907",
-   "organizer": "대전청소년수련마을",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -141580,30 +141355,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2027-4-beba5ce9",
-   "name": "2027년 그리고 그림책 4기 작가 공모",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-22",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113093",
-   "organizer": "국립어린이청소년도서관",
-   "prize": null,
-   "eligibilityQuote": "대한민국 국적으로, 최초 그림책 출판(글·그림 모두) 후 5년 이내 작가(2022년 이후 출판) 출판 그림책은 ISBN을 부여 받아 단독 저자로 저술한 종이책(인쇄본) 형태의 작품에 한함",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-292d2b50",
    "name": "2027년 대한국토·도시계획학회 장학생 선발",
    "category": "장학",
@@ -141626,34 +141377,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-49193b56",
-   "name": "2027년 산업융합 신제품 적합성 인증(융합특례인증) 신청 기업 모집 공고",
-   "category": "지원사업",
-   "kind": "지원사업",
-   "deadline": "2027-01-22",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128584",
-   "organizer": null,
-   "prize": null,
-   "eligibilityQuote": "산업융합 신제품 적합성 인증(융합특례인증) 신청 사유에 해당하는 융합 신제품 중, 성능ㆍ품질의 우수성 및 기술적ㆍ경제적ㆍ사회적 파급효과가 인정되며 지원 시점에서 시제품 이상의 제품 개발이 완료된 제품",
-   "tags": [
-    "창업자"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": [
-     "사업자"
-    ],
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -141801,7 +141524,7 @@
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180034",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
+   "eligibilityQuote": "산업융합 신제품 적합성 인증(융합특례인증) 신청 사유에 해당하는 융합 신제품 중, 성능ㆍ품질의 우수성 및 기술적ㆍ경제적ㆍ사회적 파급효과가 인정되며 지원 시점에서 시제품 이상의 제품 개발이 완료된 제품",
    "tags": [
     "창업자"
    ],
@@ -142879,34 +142602,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-8c9b856f",
-   "name": "[토마토들] 자소서 꾸미기 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-24",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://linkareer.com/activity/374320",
-   "organizer": "주식회사 리에이크",
-   "prize": null,
-   "eligibilityQuote": "대학생, 취준생, 직장인, 다꾸러, AI 고수, 자소서 쓰다가 화내본 사람까지! 자기소개서를 작성하고자하는 대한민국 국민 누구나 참여 가능합니다. 1인 당 중복 참여가 가능합니다.",
-   "tags": [
-    "대학생",
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "g-d6ec75db",
    "name": "[토마토들] 자소서 꾸미기 공모전",
    "category": "공모전",
@@ -143159,31 +142854,6 @@
      "사업자"
     ],
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-53faba57",
-   "name": "홈앤쇼핑 2027년 중소기업 상품 오픈소싱",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-24",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://linkareer.com/activity/374091",
-   "organizer": "홈앤쇼핑",
-   "prize": null,
-   "eligibilityQuote": "아직 세상 밖으로 나오지 못한 아이디어와 상품을 가진 모든 중소기업",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -143713,33 +143383,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "bb-lab-2027-z-bbglz-1-c2f3aaab",
-   "name": "[BB LAB] 2027 글로벌 Z세대 웰니스 에디터 BBGLZ(비글즈) 1기 모집 (내용 수정)",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-25",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113115",
-   "organizer": "뉴트리원",
-   "prize": null,
-   "eligibilityQuote": "대학생",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2027-bb-lab-bbglz-1-d30cf8a8",
    "name": "2027 BB LAB 글로벌 서포터즈 BBGLZ(비글즈) 1기",
    "category": "대외활동",
@@ -143988,57 +143631,6 @@
     "business": null,
     "open": false,
     "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "g-345791a3",
-   "name": "주한이스라엘대사관 마스코트 캐릭터 공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-25",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113923",
-   "organizer": "주한이스라엘대사관",
-   "prize": null,
-   "eligibilityQuote": "대한민국 국민 누구나 개인 또는 3인 이내 팀 단위 참여 가능 중·고등학생 및 대학생 심사 시 가산점 부여 팀 응모 시 팀원 전원이 학생인 경우에만 가산점 부여",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "bb-lab-2027-z-bbglz-1-1ba23942",
-   "name": "BB LAB 2027 글로벌 Z세대 웰니스 에디터 BBGLZ 비글즈 1기 모집",
-   "category": "대외활동",
-   "kind": "기타",
-   "deadline": "2027-01-25",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/546558",
-   "organizer": "뉴트리원",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -145165,33 +144757,6 @@
     "region": null,
     "business": null,
     "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2027-2eebc00c",
-   "name": "2027 아이테르 미술전시 공모",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-01-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290038",
-   "organizer": "아이테르",
-   "prize": null,
-   "eligibilityQuote": "국내에서 활동하는 아티스트, 장르 제한 없음",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -148358,33 +147923,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "g-60c7e93d",
-   "name": "이비터짐 서포터즈(앱 테스터) 모집",
-   "category": "대외활동",
-   "kind": "공모",
-   "deadline": "2027-01-31",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113151",
-   "organizer": "주식회사 갈라랩스",
-   "prize": null,
-   "eligibilityQuote": "외국어를 시작하고 싶은 고등학생·대학생·대학원생·취준생·직장인 누구나 (아이폰·안드로이드) 활동 기간: 선정일부터 14일 (온라인, 앱으로 참여)",
-   "tags": [
-    "대학생"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "14-e7ecceb1",
    "name": "이비터짐 서포터즈(앱 테스터) 모집 — 14일 외국어 습관 만들고 수료증 받기",
    "category": "대외활동",
@@ -149571,31 +149109,6 @@
    "tags": [],
    "constraints": {
     "minAge": 14,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2-1-901f7b22",
-   "name": "키위웹툰 오픈 기념 웹툰 연재 공모전 - 누구나 작가가 될 수 있다 (2월 1일 마감)",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-01",
-   "deadlineTime": "23:59",
-   "rolling": false,
-   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113145",
-   "organizer": "키위웹툰 (키위툴즈)",
-   "prize": null,
-   "eligibilityQuote": "만 14세 이상 누구나 개인 또는 글, 그림 2인 팀 (대표 계정 하나로 응모) 장르 제한 없음 다른 곳에 연재했던 본인 작품도 응모 가능",
-   "tags": [],
-   "constraints": {
-    "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
@@ -154447,33 +153960,6 @@
    "aiUse": "UNSTATED"
   },
   {
-   "slug": "2026-2-bok-play-13eb477b",
-   "name": "2026 제 2회 김복남맥주 BOK PLAY 영상공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612290033",
-   "organizer": "주식회사 맛쏀푸드",
-   "prize": null,
-   "eligibilityQuote": "김복남맥주를 사랑하는 남녀노소 누구나 (개인 또는 팀으로 제출 가능)",
-   "tags": [
-    "누구나"
-   ],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false,
-    "unsure": true
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
    "slug": "2026-b2dcf596",
    "name": "2026년 다문화·탈북학생 멘토링장학금",
    "category": "장학",
@@ -154865,30 +154351,6 @@
    "rolling": false,
    "url": "https://www.all-con.co.kr/view/contest/545999",
    "organizer": "라떼할래?",
-   "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
-   "constraints": {
-    "minAge": null,
-    "maxAge": null,
-    "studentOnly": false,
-    "region": null,
-    "business": null,
-    "open": false
-   },
-   "clauses": [],
-   "aiUse": "UNSTATED"
-  },
-  {
-   "slug": "2-bok-play-2556545a",
-   "name": "제2회 김복남맥주 'BOK PLAY' 영상공모전",
-   "category": "공모전",
-   "kind": "공모",
-   "deadline": "2027-02-28",
-   "deadlineTime": null,
-   "rolling": false,
-   "url": "https://www.all-con.co.kr/view/contest/546598",
-   "organizer": "주식회사 맛쎈푸드",
    "prize": null,
    "eligibilityQuote": null,
    "tags": [],
