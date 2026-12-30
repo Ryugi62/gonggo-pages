@@ -22,8 +22,28 @@ export {
 export type { IntakeAnswers } from '@gonggokok/core';
 export type { Recommendation, Conditions, PrepFrame, Usage, ListingSource, UsageStore, OpenFrameResult, Answers, StepKey, PickCard } from '@gonggokok/core';
 
+type PoolRows = Parameters<typeof decodeCore>[0];
+const defaultConstraints: PoolRows[number][10] = [null, null, 0, null, null, 0];
+export function compactPool(rows: unknown[][]) {
+  return rows.map(row => {
+    const c = row[10];
+    if (!Array.isArray(c) || c.length !== defaultConstraints.length || !defaultConstraints.every((v,i) => c[i] === v)) return row;
+    const copy = row.slice();
+    copy[10] = [];
+    return copy;
+  });
+}
+function restorePool(rows: PoolRows): PoolRows {
+  return rows.map(row => {
+    if (row[10].length) return row;
+    const copy = [...row] as PoolRows[number];
+    copy[10] = defaultConstraints;
+    return copy;
+  });
+}
+
 /** pool.json을 풀면서 부문마다 마감이 다른 공고는 지금 마감으로(§70) — 화면이 모두 이 함수로 푼다 */
-export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(rows), rows as unknown as unknown[][], now.today, now.hm);
+export const decodePool = (rows: Parameters<typeof decodeCore>[0], now = kstNow()): (CoreListing & Tracked)[] => rollRows<CoreListing & Tracked>(decodeCore(restorePool(rows)), rows as unknown as unknown[][], now.today, now.hm);
 
 const KEEP_CLAUSES: ClauseKind[] = ['ELIGIBILITY', 'ONSITE', 'TEAM'];
 const cut = (s: string | null, n: number) => (s && s.length > n ? `${s.slice(0, n)}…` : s);
