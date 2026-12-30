@@ -1476,6 +1476,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-121-5 기업마당 화면 글(바로보기 다운로드, 만족하셨나요)이 든 인용은 화면마다 따로 가리지 않고 같은 규칙이 뺀다. 복사 글에도 나오지 않는다.
 - AC-121-6 장부의 겹친 괄호 메모를 떼고 남은 「에 없음)」 토막을 심사 칸과 제출물 칸에 싣지 않는다(`prepSources.ts`).
 - AC-121-7 심사위원 이름과 직함은 심사 기준이 아니다. 상세의 심사 기준 칸에 `judgesQuote`를 싣지 않고(준비 화면의 심사위원 칸에는 그대로 있다), 인용 끝에 붙은 심사위원장 이름은 공용 규칙이 뺀다(#82de, Syntax Summit 등).
+- AC-121-8 홈페이지 안내만 있는 심사 기준은 확인한 주최 원문의 평가항목으로 교체하고 해당 항목에만 주최 출처를 쓴다. 다른 인용은 그대로 둔다.
 - 검사: 공용 `criteriaStray1229.test.ts`, 웹 `tests/criteriaStray1229.test.ts`, `tests/prepMemo1229.test.ts`.
 
 ## §122 심사 기준은 원문 끝까지 (2026-12-29)
