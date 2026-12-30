@@ -18,7 +18,7 @@ describe('SPEC §122', () => {
   });
   it('AC-122-1·2 짚은 자리는 원문 글자 그대로, 못 찾으면 싣지 않는다', () => {
     const t = 'Judged on: Idea 50%  Style 50%. Prizes ₹500 Round 2: Demo quality. Contact us';
-    expect(cutSpans(t, [['Idea', 'Style 50%.'], ['Round 2', 'quality.']])).toEqual(['Idea 50% Style 50%.', 'Round 2: Demo quality.']);
+    expect(cutSpans(t, [['Idea', 'Style 50%.'], ['Round 2', 'quality.']])?.map(p => p.prefix + p.text)).toEqual(['Idea 50% Style 50%.', '… Round 2: Demo quality.']);
     expect(cutSpans(t, [['Idea', 'Style 60%.']])).toBeNull();
     expect(cutSpans(t, [['Round 2', 'quality.'], ['Idea', 'Style 50%.']])).toBeNull();
   });
@@ -44,3 +44,4 @@ describe('SPEC §122', () => {
     for (const [src, e] of all) { if (SITE_BUTTONS.test(e.q)) continue; expect(e.lines.at(-1), src).not.toMatch(/…$/); if (e.full) for (const l of e.lines) expect(solid(e.full), src).toContain(solid(l)); }
   });
 });
+it('AC-122-1 생략 표시', () => { for (const gap of ['', ' ', '   ', '■', '-', '다른 문단']) expect(cutSpans('앞 가' + gap + '나  다 뒤', [['가','가'],['나','나'],['다','다']])?.map(p => p.prefix + p.text)).toEqual(['가', gap.trim() ? '… 나' : '나', '다']); });

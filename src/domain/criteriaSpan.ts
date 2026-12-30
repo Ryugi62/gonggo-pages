@@ -10,15 +10,17 @@ export function criteriaArticle(raw: string): string | null {
 }
 
 /** 원문 글자에서 「처음 말」부터 「끝 말」까지. 하나라도 못 찾으면 null(원문이 바뀐 것이니 옛 자리를 쓰지 않는다) */
-export function cutSpans(text: string, spans: readonly Span[]): string[] | null {
+type Excerpt = { text: string; prefix: string };
+export function cutSpans(text: string, spans: readonly Span[]): Excerpt[] | null {
   const t = text.replace(/\s+/g, ' ');
-  const out: string[] = [];
+  const out: Excerpt[] = [];
   let at = 0;
   for (const [from, to] of spans) {
     const a = t.indexOf(from, at), b = a < 0 ? -1 : t.indexOf(to, a);
     if (b < 0) return null;
+    const prefix = out.length && t.slice(at, a).trim() ? '… ' : '';
     at = b + to.length;
-    out.push(t.slice(a, at).trim());
+    out.push({ text: t.slice(a, at).trim(), prefix });
   }
   return out;
 }

@@ -28,12 +28,13 @@ for (const [slug, k] of Object.entries(kit)) {
   const f = join(ORIG, `${createHash('sha1').update(k.source).digest('hex')}.html`), old = before[k.source];
   const raw = existsSync(f) ? readFileSync(f, 'utf8') : null, article = raw && criteriaArticle(raw);
   const rest = raw && !spans[k.source] ? articleRest(q, article ? pageText(article) : null) : null;
-  const parts = raw && spans[k.source] ? cutSpans(pageText(raw), spans[k.source]!) : rest ? [rest] : null;
+  const parts = raw && spans[k.source] ? cutSpans(pageText(raw), spans[k.source]!) : rest ? [{ text: rest, prefix: '' }] : null;
   if (raw && spans[k.source] && !parts) lost.push(slug);
-  const full = parts?.join(' ');
+  const full = parts?.map(p => p.prefix + p.text).join(' ');
   if (raw && full && !findForbidden(full).length) {
     if (criteriaOnly(full) !== full) throw Error(`이은 글에 딴 글이 있다: ${slug}`);
-    out[k.source] = { q, full, lines: parts!.flatMap((p) => criteriaLines(p, raw) ?? markedLines(p)) }; n.full++; continue;
+    out[k.source] = { q, full, lines: parts!.flatMap(({ text, prefix }) =>
+      (criteriaLines(text, raw) ?? markedLines(text)).map((line, i) => i === 0 ? prefix + line : line)) }; n.full++; continue;
   }
   if (full) lost.push(slug);
   if (/…\s*$/.test(criteriaOnly(q)) && !(old?.full && old.q === q)) cut.push(slug);
