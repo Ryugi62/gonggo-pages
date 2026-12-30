@@ -35,10 +35,31 @@ export function feedBytes(name: string, items: PublicListing[], site: string, st
   return utf8Bytes(serializeCalendar({ name, events: items.flatMap((l) => deadlineEvents(l, site, stamp, { brief: true })), stamp }));
 }
 
-/** 캘린더로 받기 쪽의 건수 글 — 목록이 아니라 파일에 든 공고 수를 적는다(SPEC §72 AC-72-5) */
-export const feedCountLine = (f: Pick<CalendarFeed, 'items' | 'windowDays'>): string => `${f.windowDays}일 안에 마감하는 공고 ${f.items.length.toLocaleString('ko-KR')}건`;
-export const feedLead = (f: Pick<CalendarFeed, 'items' | 'windowDays'>): string =>
-  `${feedCountLine(f)}이 캘린더 일정으로 들어와요. 더 먼 마감은 ${f.windowDays}일 안으로 오면 저절로 들어와요. 새로 정리한 공고도 같은 주소로 반영되고, 일정마다 자격 정리 링크가 붙어요.`;
+export function feedSummary(f: Pick<CalendarFeed, 'items' | 'windowDays'>, site: string, today: string, listPage = false, weekEnd?: string) {
+  const count = f.items.length;
+  const days = f.windowDays;
+  const limit = addDays(today, days);
+  const end = weekEnd && weekEnd < limit ? weekEnd : limit;
+  const dates = f.items.flatMap(item => {
+    const events = deadlineEvents(item, site, today, { brief: true });
+    if (!events.length) throw new Error(`달력 일정 누락 ${item.slug}`);
+    return events.map(event => event.date);
+  });
+  const events = dates.length;
+  const outside = dates.filter(date => date > end).length;
+  const fmt = (n: number) => n.toLocaleString('ko-KR');
+  const date = (d: string) => `${Number(d.slice(5,7))}월 ${Number(d.slice(8))}일`;
+  const when = days ? `${days}일 이내인` : '오늘인';
+  let rule = weekEnd ? (days ? `${date(today)}부터 ${date(end)}까지 다음 마감이 있는 창업 공고를 담아요.` : '다음 마감이 오늘인 창업 공고를 담아요.')
+    : !listPage ? `다음 마감이 ${when} 공고를 담아요.`
+    : `다음 마감이 ${when} 공고를 담았어요.`;
+  if (events > count) rule += ' 남은 회차와 부문마다 일정을 따로 넣어요.';
+  if (outside) {
+    const beyond = !days ? '내일부터 마감하는' : weekEnd ? `${date(end)}을 넘기는` : `${days}일을 넘기는`;
+    rule += ` ${beyond} 일정도 ${fmt(outside)}개 포함돼요.`;
+  }
+  return { count, events, outside, rule: count ? rule : '지금 담을 마감이 없어요.' };
+}
 
 export interface FeedOptions {
   /** 상세 주소의 호스트. 주면 전체 피드를 실제로 재서 상한을 넘으면 창을 줄인다. */

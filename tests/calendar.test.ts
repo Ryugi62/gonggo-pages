@@ -140,3 +140,24 @@ describe('C2 크기 상한 — 창 자동 축소(2026-10-15)', () => {
     for (const x of f) expect(x.windowDays).toBe(all.windowDays);
   });
 });
+
+import { feedSummary } from '../src/application/calendarFeeds.ts';
+describe('달력 구독 전 안내', () => {
+  const today = '2026-10-30';
+  const items = [mk({ tracks: [today,'2026-10-31','2026-11-01'].map((deadline,i)=>({deadline,label:String(i)})) })];
+  const summary = (windowDays:number, end?:string) => feedSummary({items,windowDays},SITE,today,true,end);
+  it('축소한 기간의 끝날 포함, 초과만 별도',()=>{
+    expect(summary(1)).toMatchObject({count:1,events:3,outside:1});
+    expect(summary(1).rule).not.toContain('목록'); expect(summary(1).rule).toContain('다음 마감이 1일 이내인 공고를 담았어요.');
+    expect(summary(0).rule).toContain('오늘');
+    expect(summary(0).outside).toBe(2);
+    expect(summary(90,'2026-10-31').outside).toBe(1);
+    expect(summary(1,'2026-11-03').outside).toBe(1);
+  });
+  it('빈 목록, 단일 일정, 잘못된 일정',()=>{
+    const run=(items:PublicListing[])=>feedSummary({items,windowDays:90},SITE,today);
+    expect(run([]).rule).toBe('지금 담을 마감이 없어요.');
+    expect(run([mk({})]).rule).not.toMatch(/회차|넘기는/);
+    expect(()=>run([mk({deadline:null})])).toThrow();
+  });
+});

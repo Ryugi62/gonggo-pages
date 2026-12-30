@@ -94,7 +94,8 @@ describe('AC-144 칩 · AC-145 순서 · AC-146 약속 · AC-148 조사', () => 
   it('캘린더·메일 약속: 「알아서」·「주 1회」 단정 없음', () => {
     const idx = read('dist/week/index.html'); // §37: 캘린더 구독은 홈에서 /week/로
     expect(idx).not.toContain('알아서 들어와요');
-    expect(idx).toContain('새로 정리한 공고는 사이트를 갱신할 때');
+    expect(idx.split('무료로 추가하면 새 공고도 자동으로 반영돼요.').length - 1).toBe(2);
+    expect(idx.split('각 일정에서 지원 자격을 확인할 수 있어요.').length - 1).toBe(2);
     for (const f of readdirSync('dist/g').filter((x) => existsSync(`dist/g/${x}/read/index.html`)).slice(0, 5)) {
       const h = read(`dist/g/${f}/read/index.html`);
       expect(h).not.toContain('주 1회');

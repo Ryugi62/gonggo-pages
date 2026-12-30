@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, globSync } from 'node:fs';
 import { BUNDLES, bundlePath, bundleTitle, bundlesOf, BUNDLE_CATS, type BundleCat } from '../../src/domain/bundle.ts';
-import { bundles, hasFeed } from '../../src/adapters/site/data.ts';
+import { bundles, hasFeed, feedOf } from '../../src/adapters/site/data.ts';
 import { calPageFeeds } from './_rules.ts';
 const page = (p: string) => readFileSync(`dist${p}index.html`, 'utf8');
 describe('§72 분야 묶음', () => {
@@ -28,13 +28,17 @@ describe('§72 분야 묶음', () => {
     const pages = globSync('dist/{c,t}/**/cal/index.html');
     expect(pages.map((p) => readFileSync(p, 'utf8').match(/\/intent\/cal\/sub\/([\w-]+)/)![1]).sort()).toEqual(calPageFeeds());
     for (const p of pages) {
-      const h = readFileSync(p, 'utf8'), feed = h.match(/\/intent\/cal\/sub\/([\w-]+)/)![1];
+      const h = readFileSync(p, 'utf8').replace(/ data-astro-cid-[a-z0-9]+/g, ''), feed = h.match(/\/intent\/cal\/sub\/([\w-]+)/)![1];
       const ics = readFileSync(`dist/cal/${feed}.ics`, 'utf8').replace(/\r\n /g, '');
       const inFile = new Set([...ics.matchAll(/^URL:.*\/g\/([^/]+)\//gm)].map((m) => m[1])).size;
-      const said = h.match(/<p class="sub">(\d+)일 안에 마감하는 공고 ([\d,]+)건이 캘린더 일정으로 들어와요/);
-      expect(said, p).not.toBeNull();
-      expect(Number(said![2]!.replace(/,/g, '')), p).toBe(inFile);
-      expect(h, p).toContain(`${said![1]}일 안에 마감하는`); expect(h, p).not.toMatch(/접수 중인 [^<"]*건의 마감/);
+      const events = ics.split('BEGIN:VEVENT').length - 1;
+      const days = feedOf(feed).windowDays;
+      const n = inFile.toLocaleString('ko-KR');
+      expect(h, p).toContain(`<span>공고 ${n}건</span><span>일정 ${events.toLocaleString('ko-KR')}개</span>`);
+      expect(h, p).toContain(`다음 마감이 ${days ? days+'일 이내인' : '오늘인'} 공고를 담았어요.`);
+      expect(h.includes('남은 회차와 부문마다 일정을 따로 넣어요.'), p).toBe(events > inFile);
+      expect(h, p).toContain('무료로 추가하면 새 공고도 자동으로 반영돼요.');
+      expect(h, p).not.toMatch(/접수 중인 [^<"]*건의 마감/);
     }
   });
   it('묶음 쪽은 건수가 적어도 맨 위로가 있다 — 아이디어 18건이 폰에서 화면 4개를 넘었다(12/24 조작 검사)', () => {
