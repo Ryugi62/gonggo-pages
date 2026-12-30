@@ -9,7 +9,7 @@ import { listings } from '../adapters/site/data.ts';
 import { SITE_NAME } from '../infrastructure/config.ts';
 
 const title = `${SITE_NAME} — 공모전·해커톤·지원사업 자격·마감·상금 정리`;
-const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 검색·분야·마감으로 좁혀 한눈에 비교해 보세요.`;
+const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 한곳에 정리했어요. 검색·분야·마감으로 좁혀 비교하고, 내기 전에 공고 원문을 확인하세요.`;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/`, inLanguage: 'ko-KR' }];
 ---

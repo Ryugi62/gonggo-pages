@@ -39,3 +39,10 @@ export function parseDraftDoc(raw:string|null) {
   const doc=parseLocal(raw);
   return doc && Number.isFinite(Date.parse(doc.updatedAt)) ? doc : null;
 }
+
+import { isOpen as openAt } from '../domain/freshness.ts';
+import { kstNow } from './startFlow.ts';
+export function auditionNotice(l: ReturnType<typeof editorListing>, now = kstNow()) {
+  if (!l || !isAudition(l) || !openAt(l, now.today, now.hm)) return null;
+  return {title: '오디션은 준비 화면이 없어요', body: '일정과 낼 것은 공고에서 볼 수 있어요.', label: '이 공고 보기', href: `/g/${encodeURIComponent(l.slug)}/`};
+}

@@ -192,7 +192,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **고객 원문 → 검색어**: 「받을 수 있나요?」(지식iN 2025-12-03) · 「중복 수혜 가능한가요?」(네이버 카페 2026-02-04) · 「예비 단계인지 이미 창업기업인지」(카페 2026-04-07) · 「쳇지피티는 받을수 있다는데 영 못믿겠어서요」 → 제목·설명·질문 문장을 이 말로 단다.
 **숫자 성공 조건(배포 게이트)**
 - Q1 상세 1,698장 100%의 `<title>`이 「<공고명> <신청|참가> 자격·…·마감 — 나도 <받을|낼|참가할> 수 있나요?」 형태(분류별 동사). 조항이 있으면 고객이 묻는 조항 1개(중복 수혜 > AI 사용 > 중복 수상 > 업력 > 팀 구성 > 현장 참석)가 제목에 들어간다.
-- Q2 description은 질문으로 시작하고, 자격 인용이 있으면 「원문 자격: 「…」」를 싣는다. ≤ 158자, 금지 토큰·V3 과장 낱말 0.
+- Q2 description은 질문으로 시작하고, 자격은 인용 표시 없이 「자격: …」으로 싣는다. ≤ 158자, 금지 토큰·V3 과장 낱말 0.
 - Q3 상세마다 `FAQPage` JSON-LD 1개 — 질문·답 전부가 **화면에 보이는 문장 그대로**(누가 낼 수 있나요? / AI(챗GPT)로 쓴 내용을 내도 되나요? / 조항별 질문). 답은 공고 원문 인용이나 「찾지 못했어요」뿐 — 우리가 지어낸 결론 0. 질문 ≥ 1(AI 질문은 모든 상세에 있다).
 - Q4 IndexNow: 키 파일 `/<키>.txt`(본문 = 키)가 dist에 있고, `npm run indexnow`가 dist/sitemap.xml의 정식 주소 URL 전부를 `api.indexnow.org`·네이버 `searchadvisor.naver.com/indexnow`에 보낸다(계정·로그인 0, 응답 코드 기록). sitemap 밖 주소·옛 주소 0.
 - Q5 사람 방문 계측 고정: `npm run visits` 1개가 (a) intent.log에서 /pro 사람 방문 (b) 엣지 로그에서 무료 페이지 사람 착지(유입원별: google·naver·daum·bing·chatgpt·기타·직접)를 센다. 봇 제외 규칙은 코드 1곳(`isHumanUserAgent`).
@@ -204,8 +204,8 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - 엣지 로그(무료 페이지): 정식 호스트 · GET 200 · HTML 경로 · Accept-Language에 한국어(ko) · Sec-Fetch-Mode navigate · 스캐너 경로(`.env`·`.git`·`wp-`·`.php` 등)를 한 번이라도 친 IP 제외 · 하루 페이지 30장 초과 IP 제외 · 운영자 IP 제외. 유입원 = Referer 호스트 또는 `utm_source`.
 **용어**: 검색 제목 `searchTitle` · 검색 설명 `searchDescription` · 자주 묻는 질문 `listingFaq` → `faqJsonLd` · 조항 질문 `CLAUSE_QUESTION` · AI 문장 `aiUseSentence` · 사람 UA `isHumanUserAgent` · /pro 방문 집계 `countProVisits` · 무료 착지 집계 `countLandings` · 색인 알림 `indexNowPayloads`.
 - AC-44: Given 지원사업 공고(중복 수혜 조항 있음) When 제목을 만들면 Then 「<공고명> 신청 자격·중복 수혜·마감 — 나도 받을 수 있나요?」 / 공모전(상금 있음, 조항 없음) Then 「<공고명> 참가 자격·상금·마감 — 나도 낼 수 있나요?」 / 해커톤·대외활동은 「참가할 수 있나요?」.
-- AC-45: Given 자격 인용 있는 공고 When 설명을 만들면 Then 질문(「…수 있나요?」)으로 시작, 「원문 자격: 「」 포함, ≤ 158자 / 인용 없으면 「자격은 원문 공고에서 확인」.
-- AC-46: Given 공고 When `listingFaq` Then 자격 인용이 있으면 첫 질문 「누가 낼 수 있나요?」·답 「공고 원문: 「<인용>」」, AI 질문은 항상 있고 답 = `aiUseSentence`(+ AI 조항 인용), 조항 종류마다(자격·AI 제외) 첫 인용 1개로 `CLAUSE_QUESTION` 질문. `faqJsonLd`는 `@type: FAQPage`·`Question`/`acceptedAnswer`.
+- AC-45: Given 자격 인용 있는 공고 When 설명을 만들면 Then 질문(「…수 있나요?」)으로 시작, 「자격: 」 포함, ≤ 158자 / 인용 없으면 「자격은 원문 공고에서 확인」.
+- AC-46: Given 공고 When `listingFaq` Then 자격 인용이 있으면 첫 질문 「누가 낼 수 있나요?」·답은 정리한 자격 값만, AI 질문은 항상 있고 답 = `aiUseSentence`(+ AI 조항 인용), 조항 종류마다(자격·AI 제외) 첫 인용 1개로 `CLAUSE_QUESTION` 질문. `faqJsonLd`는 `@type: FAQPage`·`Question`/`acceptedAnswer`.
 - AC-47: Given 빌드 결과 When 상세를 보면 Then `<title>`=`searchTitle`, `"@type":"FAQPage"` 1개, FAQ의 모든 질문 문자열이 화면 본문에 있다.
 - AC-48: Given 정식 주소·키·URL 목록(옛 주소·다른 호스트 섞임) When `indexNowPayloads` Then host=`gonggo.oaksoo.com`·key·keyLocation=`https://gonggo.oaksoo.com/<키>.txt`, urlList는 정식 호스트만·중복 0·10,000개씩 나눔. dist에 키 파일이 있고 본문 = 키.
 - AC-49: Given intent.log 줄(구글봇·GoogleOther·compatible; UA·Referer 없는 직접 호출·운영자 IP·D0 이전·같은 사람 2회·사람 1명 H2) When `countProVisits` Then 사람 view 1, 가격안별·날짜별 수.
@@ -230,7 +230,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 **숫자 성공 조건(배포 게이트)**
 - I1 FAQ(§15 Q3) 유지·확인: 상세 100%에 `FAQPage` 1개, 「AI(챗GPT)로 쓴 내용을 내도 되나요?」 질문 100%, 자격 인용이 있으면 「누가 낼 수 있나요?」, 중복 수상 조항이 있으면 「다른 대회에서 상 받은 작품도 낼 수 있나요?」 — 답은 원문 인용·`aiUseSentence`뿐.
 - I2 상세 100%의 `<h1>` 바로 다음 첫 단락 `<p class="lead">` ≤ 2문장, 문장 재료는 공고명·분류·마감·`aiUseSentence`(기존 판독 문장)뿐. 상세 HTML ≤ 40KB 유지.
-- I3 사이트 루트 `/llms.txt`(text/plain, UTF-8): 첫 줄 `# 공고콕`, 인용문 `> 설명`, 정식 주소 절대 링크만(옛 주소·sslip 0), 주요 경로(`/`·`/week/`·`/check/`·`/about/`·`/rolling/`·분류 `/c/*/`·`/sitemap.xml`·`/cal/all.ics`), 이번 주 마감 창업 공고(주간 페이지 항목, 최대 30건, 각 줄 = 링크 + 마감 + AI 문장), 금지 토큰 0, ≤ 20KB. sitemap에는 넣지 않는다.
+- I3 사이트 루트 `/llms.txt`(text/plain, UTF-8): 첫 줄 `# 공고콕`, 인용문 `> 설명`에 자격·마감·상금의 요약 가능성을 명시, 정식 주소 절대 링크만(옛 주소·sslip 0), 주요 경로(`/`·`/week/`·`/check/`·`/about/`·`/rolling/`·분류 `/c/*/`·`/sitemap.xml`·`/cal/all.ics`), 이번 주 마감 창업 공고(주간 페이지 항목, 최대 30건, 각 줄 = 링크 + 마감 + AI 문장), 금지 토큰 0, ≤ 20KB. sitemap에는 넣지 않는다.
 - I4 배포 뒤 curl: 표본 상세 3장 200 + JSON-LD 파싱 성공 + `/llms.txt` 200 text/plain, 다른 주소(daboyeong.kr·oaksoo.com·www) 상태 전후 동일.
 - 결과 지표(며칠 뒤, 로그): `/llms.txt` 요청 수 · ChatGPT-User·OAI-SearchBot의 상세 재방문 · `utm_source=chatgpt.com` 등 답변 엔진 착지 사람(`npm run visits`). 10/21 판정 지표(§15)는 그대로.
 **용어**: 첫 요약 `leadSummary` · 모델용 사이트 안내 `llmsTxt` · 이번 주 줄 `weekLines`.
@@ -1620,3 +1620,4 @@ AC-내공고-마감. 마감과 미확인 안내 및 재시도는 거르기, 재�
 3. When 저장 해제 Then 그 공고만 빠지고 준비 상태는 남는다. 되돌리기는 원래 차례와 상태를 살리고 그사이 다른 화면의 저장을 덮지 않는다.
 4. When 상세에 갔다 뒤로 옴 Then 좁히기와 보던 자리가 같다. 불러오기 실패를 0건으로 보이지 않는다. 받는 동안과 받은 뒤의 화면 밀림 0.1 미만.
 - AC-244a 추천 자료를 보낼 때 자격 조건 여섯 칸 중 기존 앱에서 거짓으로 읽는 마지막 0만 생략하고 읽을 때 원래 여섯 칸으로 복원한다. 기존 자료도 읽으며 전체 공고 순서와 모든 값, 앱 목록, 달력은 같은 입력에서 동일해야 한다.
+오디션 상세는 원문 하나와 저장·공유·일정을 유지한다. 준비와 초안은 상세로 안내한다. 산업용 캐스팅은 일반 공고다. 열린 공고에서 잘못된 마감 안내 0건. 자격과 평가 인용은 유지한다.

@@ -71,11 +71,11 @@ export function searchDescription(l: PublicListing): string {
   const head = `${l.name}, ${verb(l.category).ask}`;
   const deadline = policyNotice(l) ?? (!l.deadline && l.rolling === false ? '접수 끝남' : `${trackPrefix(l)}마감 ${l.deadline ? `${l.deadline}${timeTail(l.deadlineTime)}` : '상시'}`);
   const topic = titleTopic(l);
-  const tail = [deadline, topic ? `${topic} 조항 원문 인용` : null, l.organizer ? `주최 ${l.organizer}` : null].filter(Boolean).join(' · ');
+  const tail = [deadline, topic ? `${topic} 조항` : null, l.organizer ? `주최 ${l.organizer}` : null].filter(Boolean).join(' · ');
   if (!l.eligibilityQuote) return `${head} 자격은 원문 공고에서 확인 · ${tail}`.slice(0, MAX_DESC);
-  const room = MAX_DESC - head.length - tail.length - ' 원문 자격: 「」 · '.length;
+  const room = MAX_DESC - head.length - tail.length - ' 자격:  · '.length;
   const q = l.eligibilityQuote.length > room ? `${l.eligibilityQuote.slice(0, Math.max(10, room - 1))}…` : l.eligibilityQuote;
-  return `${head} 원문 자격: 「${q}」 · ${tail}`.slice(0, MAX_DESC);
+  return `${head} 자격: ${q} · ${tail}`.slice(0, MAX_DESC);
 }
 
 const quoted = (s: string) => `공고 원문: 「${s}」`;
@@ -83,7 +83,7 @@ const quoted = (s: string) => `공고 원문: 「${s}」`;
 /** 화면에 보이는 질문·답 그대로(상세 페이지가 이 목록으로 그린다) */
 export function listingFaq(l: PublicListing): FaqItem[] {
   const out: FaqItem[] = [];
-  if (l.eligibilityQuote) out.push({ q: '누가 낼 수 있나요?', a: quoted(l.eligibilityQuote) });
+  if (l.eligibilityQuote) out.push({ q: '누가 낼 수 있나요?', a: l.eligibilityQuote });
   const ai = l.clauses.find((c) => c.kind === 'AI_USE');
   out.push({ q: CLAUSE_QUESTION.AI_USE, a: ai ? `${aiUseSentence(l.aiUse)} ${quoted(ai.quote)}` : aiUseSentence(l.aiUse) });
   const seen = new Set<ClauseKind>(['ELIGIBILITY', 'AI_USE']);

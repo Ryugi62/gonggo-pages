@@ -70,7 +70,7 @@ const tagJoined = tagLinks.map((t) => t.name).join(' · ');   // 23회차 r1: �
       if (makes) void loadDraft(l.slug, false, (u, init) => fetch(u, init)).then((r) => { got = r; paintCta(); });
     }
     // 만든 날 뒤에 마감됐으면 저장·원문·할 일 줄을 걷고 버튼 하나만(끝난 원문 줄은 dayScript가 보인다)
-    if (l && main && !toFrame() && document.getElementById('save-btn')) { document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => { el.hidden = true; }); if (notice) notice.hidden = true; }
+    if (l && main && main.getAttribute('href') === main.dataset.closedHref && document.getElementById('save-btn')) { main.classList.remove('out'); document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => { el.hidden = true; }); if (notice) notice.hidden = true; }
   } catch { /* 자료를 못 읽으면 처음 글자 그대로 */ }
 
   const btn = document.getElementById('save-btn') as HTMLButtonElement | null;

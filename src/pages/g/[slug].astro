@@ -89,7 +89,8 @@ const full = attachKit([toCoreListing(l, prepOf(l.slug) as never, lendSet.has(l.
 const gate = closed ? null : draftGate(full, buildPrepFrame(full, today));   // 서버 초안 관문과 같은 판정 — 만들 수 없는 공고는 처음부터 「준비 시작하기」
 const canMake = DRAFT_ON && !gate;
 const say = (line: string) => kindLine(l.category, line);   // §91 대회가 아닌 종류는 「공고」
-const cta = closed ? { href: openCat, label: `접수 중인 ${l.category} ${openInCategory.toLocaleString('ko-KR')}건 보기` } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: say(ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)), note: canMake ? DRAFT_NOTE : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': say('지금 낼 수 있는 대회 보기') } };
+const audition = !closed && isAudition(l);
+const cta = closed ? { href: openCat, label: `접수 중인 ${l.category} ${openInCategory.toLocaleString('ko-KR')}건 보기` } : audition ? { href: l.url, label: '공고 원문 보기', attrs: { target: '_blank', rel: 'noopener', 'data-closed-href': openCat, 'data-closed-label': say('지금 낼 수 있는 대회 보기') } } : { href: `/start/frame/?g=${encodeURIComponent(l.slug)}`, label: say(ctaFor(canMake ? l.aiUse : 'FORBIDDEN', DRAFT_ON)), note: canMake ? DRAFT_NOTE : undefined, attrs: { 'data-closed-href': openCat, 'data-closed-label': say('지금 낼 수 있는 대회 보기') } };
 const shownName = titleNameFull(l.name);   // 카드·상세·준비 제목이 같은 이름(core titleNameFull) — 원문 이름은 보조 한 줄
 const path = `/g/${l.slug}/`;
 const og = ogCardOf(l, today, nowHM);
@@ -196,8 +197,8 @@ const teamless = closed ? null : teamlessOf(l);   // §75 팀이 필요 없는 �
   </section>
   )}
 
-  {!closed && <div class={bare ? 'go2 b' : 'go2'} data-open>
-    <a class="src-in out" href={l.url} target="_blank" rel="noopener">공고 원문 보기</a>
+  {!closed && (!audition || calJson) && <div class={bare ? 'go2 b' : 'go2'} data-open>
+    {!audition && <a class="src-in out" href={l.url} target="_blank" rel="noopener">공고 원문 보기</a>}
     {calJson && <button type="button" class="cal-add" id="cal-add" data-cal={calJson} aria-haspopup="dialog" aria-expanded="false">캘린더에 담기</button>}
   </div>}
 
@@ -271,7 +272,7 @@ const teamless = closed ? null : teamlessOf(l);   // §75 팀이 필요 없는 �
   )}
   </div>
   </article>
-  <DetailActs category={l.category} slug={l.slug} name={shownName} closed={closed} sourceUrl={notice ? null : l.url} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate, teamless: !!teamless })} readHref={readCard && teamless !== 'paper' ? `/g/${l.slug}/read/` : null} />
+  <DetailActs category={l.category} slug={l.slug} name={shownName} closed={closed} sourceUrl={notice || audition ? null : l.url} cta={cta} rows={closed ? [] : actionRows({ slug: l.slug, team, gate, teamless: !!teamless })} readHref={readCard && teamless !== 'paper' ? `/g/${l.slug}/read/` : null} />
   </div>
 </Layout>
 {(closed || notice) && whoHref && <script is:inline set:html={WHO_JS} />}

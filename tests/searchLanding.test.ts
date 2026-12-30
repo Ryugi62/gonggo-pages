@@ -38,10 +38,10 @@ describe('AC-44 검색 제목 — 고객이 묻는 말', () => {
 });
 
 describe('AC-45 검색 설명', () => {
-  it('질문으로 시작·원문 자격 인용·≤158자', () => {
+  it('질문으로 시작·정리한 자격·≤158자', () => {
     const d = searchDescription(mk({ name: '2026 예비창업패키지', category: '지원사업', eligibilityQuote: '공고일 기준 창업 경험이 없는 자'.repeat(8), organizer: '창업진흥원' }));
     expect(d.startsWith('2026 예비창업패키지, 나도 받을 수 있나요?')).toBe(true);
-    expect(d).toContain('원문 자격: 「공고일 기준');
+    expect(d).toContain(' 자격: 공고일 기준');
     expect(d.length).toBeLessThanOrEqual(158);
     expect(d).not.toMatch(V3);
     expect(findForbidden(d)).toEqual([]);
@@ -51,11 +51,11 @@ describe('AC-45 검색 설명', () => {
   });
 });
 
-describe('AC-46 자주 묻는 질문(화면 문장 그대로, 원문 인용만)', () => {
+describe('AC-46 자주 묻는 질문(자격과 조항 인용 구분)', () => {
   it('자격 → AI → 조항 종류별 1개', () => {
     const faq = listingFaq(mk({ eligibilityQuote: '만 19세 이상 대학생', clauses: [dup, { ...dup, quote: '중복 지원 시 선정 취소' }, team, { kind: 'ELIGIBILITY', quote: '대학생', source: '' }] }));
     expect(faq.map((f) => f.q)).toEqual(['누가 낼 수 있나요?', CLAUSE_QUESTION.AI_USE, CLAUSE_QUESTION.DUPLICATE_BENEFIT, CLAUSE_QUESTION.TEAM]);
-    expect(faq[0].a).toBe('공고 원문: 「만 19세 이상 대학생」');
+    expect(faq[0].a).toBe('만 19세 이상 대학생');
     expect(faq[1].a).toBe(aiUseSentence('UNSTATED'));
     expect(faq[2].a).toBe('공고 원문: 「타 정부지원사업과 중복 수혜 불가」');
   });

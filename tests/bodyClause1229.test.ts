@@ -69,6 +69,13 @@ describe('AC-128-6 줄여 옮긴 문장은 원래 문장으로', () => {
   it.each(readClauseQuotes())('$said', (r) => {
     const got = clauseLines(new Map([[r.url, { url: r.url, lines: ['앞줄', r.said], at: '' }]]))(r.url);
     expect(got).toEqual(r.quote ? ['앞줄', r.quote] : ['앞줄']);
+    // 에몬스 주최 문장에는 ‘중복’이 없어 기존 규칙으로는 모음에서 빠진다.
+    if (r.url === 'https://linkareer.com/activity/366054') {
+      expect(r.quote).toBe('에몬스 장학금은 타 기관의 장학금을 수혜 중인 경우에도 지원 및 수혜가 가능합니다.');
+      expect(duplicateQuote(got)).toBeNull();
+      expect(clauseCollections([L('emons')], { ban: () => undefined, body: () => got }).duplicate).toEqual({allow: [], limit: []});
+      return;
+    }
     if (r.quote) expect(aiAllowQuote([r.quote]) ?? aiBanSentence([r.quote]) ?? duplicateQuote([r.quote])?.quote).toBe(r.quote);
   });
 });

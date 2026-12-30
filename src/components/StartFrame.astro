@@ -86,7 +86,7 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
 
   <section id="missing" class="state" hidden>
     <img src={EMPTY_GRAPHIC.missing} alt="" width="96" height="96" />
-    <h2 id="missing-title">이 대회는 마감됐거나 목록에 없어요</h2>
+    <h2 id="missing-title">이 공고는 마감됐거나 목록에 없어요</h2>
   </section>
 
   <section id="no-answers" class="state" hidden>
@@ -262,7 +262,7 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
   import { prepBackAction, prepBackHref, prepBackLabel, prepTitleParts, prepTitleShown, prepInfoLine, prepInfoTone, prepTagsOf } from '../application/picksNav.ts';
   import { evaluationOf, publicSource, frameBoard, attachKit, kitOfDetail, kitLinesOf, ENGLISH_NOTE, CONTINUE_LABEL, mergedChecks, scorecardNotice, moreSections, headingsInQuote, itemsLine, quoteParts, foldedCount, type QuoteLines, type QuotePart } from '../application/frameBoard.ts';
   import { banLineOf, banToneOf, DRAFT_AGAIN, NEXT_FIRST_LABEL, MORE_OPEN_LABEL, MORE_CLOSE_LABEL, copyNote, DRAFT_ON, DRAFT_MAKE, DRAFT_NOTE, reviewNote, titleNameFull, copyDone, frameCopyDone, copyToast, banQuoteOf, loadDraft, makeDraft, deviceId, takePressed, holeParts, paperItem, draftDone, draftStopLine, draftView, draftCopyText, isDraftAllowed, showAiCopy, type DraftFetch, type DraftView } from '../application/draftFlow.ts';
-  import { directFrameListing, draftGate } from '../application/draftEditor.ts';
+  import { auditionNotice, editorListing, directFrameListing, draftGate } from '../application/draftEditor.ts';
   import { shelfDetailUrl } from '../application/homeShelf.ts';
   import { decodePool, nameDue, openFrame, toMarkdown, toAiPrompt, kstToday, parseUsage, type ListingSource, type UsageStore, type PrepFrame } from '../application/startFlow.ts';
   import { paintTopicDot } from '../application/topicDot.ts';
@@ -536,7 +536,18 @@ const VARS = `#frame{${PAPER_VARS.light}}@media (prefers-color-scheme:dark){#fra
       if (/^[A-Za-z0-9_-]{1,160}$/.test(slug) && !pool.some(l => l.slug === slug)) {
         const detail = await fetch(shelfDetailUrl(slug), { signal: AbortSignal.timeout(6000) });
         if (detail.ok) {
-          const exact = directFrameListing(await detail.json(), slug, today);
+          const data = await detail.json();
+          const notice = auditionNotice(editorListing(data, slug));
+          if (notice) {
+            nothing();
+            $('missing-title').textContent = notice.title;
+            $('missing').append(el('p', 'sub', notice.body));
+            const link = $('missing-bar').querySelector('a')!;
+            link.href = notice.href; link.textContent = notice.label;
+            $('missing').hidden = false; $('missing-bar').hidden = false;
+            return;
+          }
+          const exact = directFrameListing(data, slug, today);
           if (exact) pool.push(exact);
         } else if (detail.status !== 404) throw new Error(String(detail.status));
       }

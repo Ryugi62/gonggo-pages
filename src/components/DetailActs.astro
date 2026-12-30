@@ -14,7 +14,7 @@ const none = !rows.length && !readHref;   // §75 할 일 줄이 하나도 없�
     <div class="cta-row">
       {!closed && <button type="button" class="save" id="save-btn" aria-label={DETAIL_COPY.save} aria-pressed="false" data-slug={slug} data-open><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><em aria-hidden="true">저장</em></button>}
       {!closed && <button type="button" class="save share" id="share-btn" aria-label="공유" data-slug={slug} data-name={name} data-open><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1"/></svg><em aria-hidden="true">공유</em></button>}
-      <a class="cta" href={cta.href} {...(cta.attrs ?? {})}>{cta.label}</a>
+      <a class={cta.attrs?.target ? 'cta out' : 'cta'} href={cta.href} {...(cta.attrs ?? {})}>{cta.label}</a>
       {!closed && sourceUrl && <a class="src-pc out" href={sourceUrl} target="_blank" rel="noopener" data-open>{DETAIL_COPY.source}</a>}
     </div>
     {!closed && <p class="cta-below" id="cta-note" hidden={!cta.note}>{cta.note}</p>}

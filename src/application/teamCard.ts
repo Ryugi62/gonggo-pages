@@ -1,5 +1,5 @@
 // SPEC §52 빈칸 4 — 수락 뒤 「지금까지 정한 것 정리」. 문장은 core toTeamCard(연락처 없음), 여기는 어느 공고인지 고르기와 링크만.
-import { toTeamCard } from '@gonggokok/core';
+import { isAudition, toTeamCard } from '@gonggokok/core';
 import { nameDue } from '../domain/tracks.ts';
 
 export interface TeamCardParams {
@@ -18,7 +18,7 @@ export function teamCardText(p: TeamCardParams): string {
     listingUrl: p.listing?.url ?? p.origin,
     deadline: p.listing?.deadline ?? null,
     today: p.today,
-    frameUrl: p.slug && p.listing ? `${p.origin}/start/frame/?g=${encodeURIComponent(p.slug)}` : `${p.origin}/start/`,
+    frameUrl: p.slug && p.listing ? (isAudition(p.listing) ? `${p.origin}/g/${encodeURIComponent(p.slug)}/` : `${p.origin}/start/frame/?g=${encodeURIComponent(p.slug)}`) : `${p.origin}/start/`,
     ideaLine: p.recruit.ideaLine,
     roles: [p.me, ...p.peers],
   });

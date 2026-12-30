@@ -8,7 +8,7 @@ import { SITE_NAME } from '../../infrastructure/config.ts';
 
 const FIND = SCREEN_COPY.find;
 const title = `${FIND.title} — ${SITE_NAME} 공모전·해커톤·지원사업 자격·마감·상금 정리`;
-const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 공고 원문 그대로 정리했어요. 나이·학생·지역만 고르면 낼 수 있는 공고를 골라 드려요.`;
+const description = `지금 접수 중인 공모전·해커톤·지원사업 ${listings.length}건의 자격 조건, 마감일, 상금을 한곳에 정리했어요. 나이·학생·지역만 고르면 낼 수 있는 공고를 골라 드려요.`;
 const site = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: FIND.title, url: `${site}/find/`, inLanguage: 'ko-KR' }];
 ---

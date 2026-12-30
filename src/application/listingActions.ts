@@ -13,7 +13,7 @@ export interface ActionRow { kind: 'board' | 'team' | 'draft' | 'review'; label:
 export function actionRows(a: { slug: string; team: boolean; gate: string | null; teamless: boolean }): ActionRow[] {
   const out: ActionRow[] = a.teamless ? [] : [boardRow(a.slug)];
   if (a.team && !a.teamless) out.push({ kind: 'team', label: '이 공고 후보 보기', sub: '이 공고로 필요한 분야 후보를 봐요', href: teamHref(a.slug) });
-  if (a.gate) out.push({ kind: 'review', label: '요건 검토', sub: '원문 자격·제출물·규정을 하나씩 확인해요', href: draftHref(a.slug) });
+  if (a.gate) out.push({ kind: 'review', label: '요건 검토', sub: '지원 요건을 공고 원문과 대조해 보세요', href: draftHref(a.slug) });
   return out;
 }
 /** 이 기기에 쓰던 초안이 있을 때만 맨 앞에 */
