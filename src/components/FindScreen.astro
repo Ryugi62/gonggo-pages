@@ -2,6 +2,7 @@
 // 찾기 본체(SPEC §110, 정한모양 12/28) — 첫 화면과 /find/가 같은 화면.
 // PC(761 이상): 왼쪽 주제 + 고른 주제 목록(기본은 첫 주제). 폰: 주제마다 큰 칸 하나와 줄 셋(#home-view), 주제나 조건을 고르면 목록(#topic-view).
 // 서버가 첫 주제 목록과 폰의 모든 주제를 먼저 그리고, 스크립트가 열린 공고 전체(/start/all.json)로 이어받는다. 주제는 주소(?t=)에, 나머지 조건은 sessionStorage에. 글자는 core.
+import '@gonggokok/core/preview.css';
 import Chevron from './Chevron.astro';
 import RelatedRows from './RelatedRows.astro';
 import LeadCard from './LeadCard.astro';

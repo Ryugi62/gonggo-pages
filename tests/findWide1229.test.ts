@@ -25,3 +25,4 @@ describe('AC-110-13 폰에서 차례만 골라도 목록', () => {
   });
   it('첫 그림 전 스크립트도 폰에서 되살린 차례를 목록으로 연다', () => expect(src('src/components/FindScreen.astro')).toContain("(innerWidth<761&&f.sort&&f.sort!=='prep')"));
 });
+it('AC-110-12 비교 두 열을 두 화면 모두에 싣는다', () => { expect(src('src/components/FindScreen.astro').includes('@gonggokok/core/preview.css')).toBe(true); });

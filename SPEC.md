@@ -1370,7 +1370,7 @@ src/infrastructure/ 설정(SITE_URL, 경로)·composition root(scripts/export.ts
 - AC-110-9 Given 열린 공고 상세 When 자격 원문(인용과 공고 내용의 자격 묶음)이 초중고(유치부까지)만이라고 말할 때 Then 「초중고 학생이 내는 공고예요」만 보인다. 이름만 청소년, 어린이이거나 어른도 되는 말이 하나라도 있거나 모르면 다섯 단추를 보이고, 고른 답에 「못 내요」라고 하지 않는다(`kidsOnly.ts`, 공용 `schoolOnly`).
 - AC-110-10 Given PC에서 고르는 창이 열림 When 바깥을 누름 Then 창만 닫히고 그 누름은 아래 공고나 단추로 이어지지 않는다.
 - AC-110-7 Given 새 틀의 상세 When 지으면 Then 40KB 안이고 공고 내용을 던 쪽이 0이다. 줄 스타일은 shelfRow.css만 싣고, PC 두 칸과 세 칸은 `/detail-wide.css`(761px부터)로 뺀다.
-- AC-110-12 Given PC When `/find/`를 엶 Then 본문 폭, 주제 줄, 큰 칸 셋의 폭이 첫 화면과 같고 남은 날이 잘리지 않는다. 검사: `tests/findWide1229.test.ts`, 실제 폭은 브라우저로 잰다.
+- AC-110-12 Given PC When `/find/`를 엶 Then 본문 폭, 주제 줄, 큰 칸 셋의 폭이 첫 화면과 같고 남은 날이 잘리지 않는다. 검사: `tests/findWide1229.test.ts`, 실제 폭은 브라우저로 잰다. 첫 화면과 찾기에서 저장한 두 공고를 비교하면 폰과 PC 모두 제목, 마감, 참가 대상이 같은 두 열에 정렬된다.
 - AC-110-13 Given 폰 When 차례만 고른 주소(`/find/?s=late`)를 열거나 그 상태로 돌아옴 Then 주제별 첫 화면이 아니라 열린 공고 전체가 그 차례로 나온다(`nothingPicked`). PC는 첫 주제 목록이 그 차례를 따른다. 검사: `tests/findWide1229.test.ts`.
 - AC-110-11 Given 열린 공고 상세나 독립 앱 When 「나도 낼 수 있나요」에서 답을 고름 Then 자격 글과 공고 내용의 자격 묶음이 모두 그 사람을 받는다는 말뿐이고 나이, 지역, 학년, 성적, 사업자 같은 다른 조건이 한 마디도 없을 때만 「낼 수 있어요」다. 잘린 글, 모음 사이트 분류 칸 값뿐인 글(대상 제한 없음), 겪은 일을 써야 하는 공고는 「공고문에서 확인해 주세요」다. 이 규칙은 「못 내요」를 만들거나 없애지 않는다(공용 `welcome.ts`, 웹 `welcomed.ts`가 지을 때 한 번 채움, `pool.json` 조건 칸 9번째).
 
