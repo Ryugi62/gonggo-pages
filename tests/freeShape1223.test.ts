@@ -11,7 +11,7 @@ const POLISH = 'AI는 자료 조사, 맞춤법 다듬기 같은 보조 용도로
 
 describe('상세', () => {
   it('저장과 주 버튼은 할 일 묶음에 한 번씩만', () => {
-    expect(acts.match(/id="save-btn"/g)).toHaveLength(1); expect(acts.match(/class="cta"/g)).toHaveLength(1);
+    expect(acts.match(/id="save-btn"/g)).toHaveLength(1); expect(acts.match(/class=(?:"cta"|[{]cta[.]attrs[?][.]target [?] 'cta out' : 'cta'[}])/g)).toHaveLength(1);
     expect(fit).not.toContain('fit-acts'); expect(page).not.toContain('bottomCta='); expect(acts).toContain('aria-label={DETAIL_COPY.save}');
   });
   it('상세는 1060 가운데, 준비 화면은 종이와 오른쪽 320', () => {

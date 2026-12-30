@@ -74,7 +74,16 @@ describe('상세 = 제목 · 마감 배지 1개 · 자격 원문 · 하단 CTA 1
     }
   });
   it('하단 고정 버튼 1개: 열림 = ctaFor(이 대회로 …, 대회가 아니면 이 공고로 …, 전수), 마감 = 지금 낼 수 있는 공고 보기', () => {
-    for (const l of open) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h, l.slug).toMatch(new RegExp(`class="cta"[^>]*>${kindLine(l.category as never, ctaFor(canMakeOf(l.slug) ? aiUseOf.get(l.slug) : 'FORBIDDEN', true))}<`)); }   // AI 금지 공고는 초안 단추가 아니다(core ctaFor) — 표본에 금지 공고가 들면 어긋나던 것(12/21)
+    for (const l of open) { const h = detail(l.slug); expect(h.match(/class="cta(?: out)?"/g),l.slug).toHaveLength(1);
+      if(isAudition(l)){
+        const a=h.match(/<a class="cta out"[^>]*>공고 원문 보기<[/]a>/)?.[0] ?? '';
+        expect(a,l.slug).toContain('target="_blank"');
+        expect(a.replaceAll('&amp;', '&'),l.slug).toContain(`href="${l.url}"`);
+        expect(h).toContain('id="save-btn"');
+        expect(h).not.toContain('class="src-pc out"');
+        continue;
+      }
+      expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h, l.slug).toMatch(new RegExp(`class="cta"[^>]*>${kindLine(l.category as never, ctaFor(canMakeOf(l.slug) ? aiUseOf.get(l.slug) : 'FORBIDDEN', true))}<`)); }   // AI 금지 공고는 초안 단추가 아니다(core ctaFor) — 표본에 금지 공고가 들면 어긋나던 것(12/21)
     for (const l of pick(closed, 10)) { const h = detail(l.slug); expect((h.match(/class="cta"/g) ?? []).length).toBe(1); expect(h).toMatch(/class="cta"[^>]*>접수 중인 (공모전|해커톤|지원사업|장학|대외활동) [\d,]+건 보기</); }
   });
   it('읽는 법 행: 읽는 법 화면이 있는 공고에만 1개, 오디션·장학엔 0(행도 화면도)', () => {

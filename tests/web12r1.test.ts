@@ -114,7 +114,7 @@ describe('6 여러 유형을 다루는 탐색·상세는 공고, 준비 흐름�
     const files = ['StartFrame', 'StartReview', 'DetailFit', 'StartPicks'].map((n) => `src/components/${n}.astro`);
     for (const p of files) {
       const body = src(p).split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*|<!--)/.test(l)).map((l) => l.replace(/\/\*.*?\*\//g, '').replace(/\s\/\/ .*$/, '').replace(/\{\/\*.*?\*\/\}/g, '')).join('\n');
-      const approved=p.endsWith('/FindScreen.astro')?['저장한 공고만','공고를 불러오고 있어요','검색 조건에 맞는 공고예요','지난 확인 뒤 새로 보이는 공고','지금 목록엔 AI 규정이 적힌 공고가 없어요','곧 열릴 공고에도']:p.endsWith('/DetailFit.astro')?['이 공고 후보 보기','이 공고로 할 수 있어요']:[];
+      const approved=p.endsWith('/StartFrame.astro')?['이 공고는 마감됐거나 목록에 없어요']:p.endsWith('/FindScreen.astro')?['저장한 공고만','공고를 불러오고 있어요','검색 조건에 맞는 공고예요','지난 확인 뒤 새로 보이는 공고','지금 목록엔 AI 규정이 적힌 공고가 없어요','곧 열릴 공고에도']:p.endsWith('/DetailFit.astro')?['이 공고 후보 보기','이 공고로 할 수 있어요']:[];
       const bad = approved.reduce((s,word)=>s.replaceAll(word,''),body).match(/[^\n]{0,20}공고(?!콕| 원문|원문)[^\n]{0,10}/g)?.filter((x) => !/원문 공고|공고콕|이 공고 (이름|준비 틀이 바로|가 바로)|이 공고가 바로/.test(x)) ?? [];   // 잠긴 화면 도착 글자는 core 앱 열기 버튼(「이 공고 준비 틀 열기」, 시험 고정)과 한 쌍 — core 쪽 글자 변경 때 같이 바꾼다
       expect(bad, p).toEqual([]);
     }
