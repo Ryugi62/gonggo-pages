@@ -90,6 +90,10 @@ jobs:
       - name: 공고 내용 옮기기(새 공고의 원문)
         run: BUDGET_S=300 node scripts/fill-body.ts && node scripts/body-elig.ts
       - run: npm test
+      - name: 만들기와 완성본 시험이 같은 시각을 본다(그 사이 마감이 지나는 공고가 있어도 멈추지 않게)
+        run: |
+          echo "GK_TODAY=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_ENV"
+          echo "GK_NOW=$(TZ=Asia/Seoul date +%H:%M)" >> "$GITHUB_ENV"
       - run: DEPLOY_TARGET=aws npm run build
       - run: DEPLOY_TARGET=aws npm run test:dist
       - name: 자료 양 경고

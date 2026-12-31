@@ -41,6 +41,10 @@ describe('AC-60-5 daily.yml', () => {
       at = i;
     }
   });
+  it('시각은 단위 시험 뒤, 만들기 전에 한 번 고정해 만들기와 완성본 시험이 같이 쓴다', () => {
+    const at = ['- run: npm test', 'GK_TODAY=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_ENV"', 'GK_NOW=$(TZ=Asia/Seoul date +%H:%M)" >> "$GITHUB_ENV"', 'npm run build', 'npm run test:dist'].map((k) => wf.indexOf(k));
+    expect(at.every((x, i) => x > (at[i - 1] ?? 0))).toBe(true);
+  });
   it('화면 잠금 — ux-passed 뒤 src·public·astro.config 변경이면 배포 건너뜀 + 안내 문구', () => {
     expect(wf).toContain('git diff --quiet "$PASSED" HEAD -- src public astro.config.mjs');
     const skipped = [...wf.matchAll(/':!(src\/[^']+)'/g)].map((m) => m[1]);

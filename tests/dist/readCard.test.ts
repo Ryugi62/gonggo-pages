@@ -55,7 +55,7 @@ describe('AC-99 상세 = 읽는 법 한 줄 진입, 4칸은 /read/', () => {
 
 describe('읽는 법 화면의 하단 버튼', () => {
   it('원문 공고 보기 1개, 토스 앱 문 0', () => {
-    const l = live.find((x) => hasCard(x.category, x.name) && (x as any).deadline >= buildDay())!;
+    const l = live.find((x) => hasCard(x.category, x.name) && (x as any).deadline && isOpen(x as any, buildDay(), buildTime()))!; // 오늘 마감이라도 시각이 지났으면 버튼이 바뀐다
     const h = readPage(l.slug);
     expect((h.match(/class="cta"/g) ?? []).length).toBe(1);
     expect(h.match(/<a\b[^>]*class="cta"[^>]*>[^<]*/)![0]).toContain('원문 공고 보기');
