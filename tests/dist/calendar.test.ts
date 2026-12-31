@@ -1,9 +1,7 @@
 import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
 import { onScreen } from './_screen.ts';
-import { dedupeSameTitle } from '../../src/domain/topic.ts';
-import { listRows } from '@gonggokok/core';
-import { withoutAnyoneForYouth } from '../../src/application/listClean.ts';
+import { listings as shown } from './_rules.ts';
 import { withFreshmanTag } from '../../src/domain/eligibility.ts';
 import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
@@ -45,7 +43,7 @@ describe('C1 상세 페이지 캘린더 추가', () => {
 });
 
 describe('C2 구독 피드', () => {
-  const feeds = buildCalendarFeeds(listRows(dedupeSameTitle(listings.map(withoutAnyoneForYouth).filter((l) => isOpenAt(l as any, buildDay(), buildTime()))) as any, buildDay()) as any, buildDay(), feedOpts);   // 12/07 재검수: 공개 목록은 시험·퀴즈 제외 + 같은 대회 하나(data.ts와 같은 식) // §37: 공개 목록은 중복 한 줄
+  const feeds = buildCalendarFeeds(shown as any, buildDay(), feedOpts);   // 화면이 쓰는 목록 그대로(data.ts)
   it('피드마다 VEVENT 수 = 목록 공고의 남은 부문 수, ≤1MB', () => {
     expect(feeds.length).toBeGreaterThan(0);
     for (const f of feeds) {

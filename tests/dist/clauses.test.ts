@@ -1,18 +1,17 @@
 import { siteData } from './_data.ts';
 import { describe, it, expect } from 'vitest';
-import { dedupeSameTitle } from '../../src/domain/topic.ts';
-import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
-import { isOpen as isOpenAt } from '../../src/domain/freshness.ts';
+import { listings as shown } from './_rules.ts';
+import { buildDay } from '../../src/infrastructure/config.ts';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { clausePreview, clauseCollections } from '../../src/domain/clausePreview.ts';
 import { clauseLines, withoutUnfound } from '../../src/adapters/bodyStore.ts';
-import { applyAiBan, listRows } from '@gonggokok/core';
+import { listRows } from '@gonggokok/core';
 import { findForbidden } from '../../src/domain/privacy.ts';
 
 // AC-70·71 (SPEC §19) — AWS 빌드 여부는 pro 링크로 판별
 const data = siteData();
 const kit = JSON.parse(readFileSync('data/kit.json', 'utf8')), lines = clauseLines();
-const ls = listRows(dedupeSameTitle(applyAiBan(data.listings as any[], kit).filter((l) => isOpenAt(l, buildDay(), buildTime()))) as any, buildDay()) as any[]; // §37: 공개 목록은 중복 한 줄 // 목록·모음은 열린 공고만(SPEC §31)
+const ls = shown as any[]; // 화면이 쓰는 목록 그대로. 여기서 따로 묶으면 화면은 둘로 두는 다른 대회를 하나로 세었다(12/31 Ideathon)
 const aws = existsSync('dist/pro/index.html');
 const page = (slug: string) => readFileSync(`dist/g/${slug}/index.html`, 'utf8');
 
