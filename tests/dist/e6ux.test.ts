@@ -2,6 +2,8 @@ import { siteData } from './_data.ts';
 import { firstRows, FIND_ROW } from './_rules.ts';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { isOpen } from '../../src/domain/freshness.ts';
+import { buildDay, buildTime } from '../../src/infrastructure/config.ts';
 
 // SPEC §47 — 빌드 산출물 확인
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -46,7 +48,8 @@ describe('§47 필터·구독·상세', () => {
   });
   it('AC-218 상세 접힘 제목에 판독 없음', () => {
     const d = read('dist/g/kpr-24-kpr-pr-e4e05e1e/index.html');
-    expect(d).toContain('내기 전에 확인하세요');
+    const kpr = siteData().listings.find((x) => x.slug === 'kpr-24-kpr-pr-e4e05e1e')!; // 끝난 공고에는 이 칸이 없다
+    expect(d.includes('내기 전에 확인하세요')).toBe(isOpen(kpr as never, buildDay(), buildTime()));
     expect(d).not.toContain('조항 판독 —');
   });
   it('AC-215·219 CSS: 행 호버 배경·주황 배지', () => {

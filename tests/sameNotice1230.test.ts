@@ -1,5 +1,6 @@
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { todayKst } from '../src/infrastructure/config.ts';
 const moved = JSON.parse(readFileSync('data/moved.json','utf8'));
 const ids = new Set(JSON.parse(readFileSync('data/listings.json','utf8')).listings.map((x: {slug:string})=>x.slug));
 const pairs = [
@@ -139,6 +140,6 @@ for (const file of ['body','body-borrow']) {
 const active = JSON.parse(readFileSync('data/listings.json','utf8')).listings;
 it.each(Object.entries(requiredTerms))('%s 신청 조건 보존', (slug, terms) => {
   const item = active.find((entry: {slug:string})=>entry.slug===slug);
-  if (!item || item.deadline < new Date().toISOString().slice(0,10)) return;
+  if (!item || item.deadline < todayKst()) return;
   for (const term of terms) expect(bodies.get(item.url)).toContain(term);
 });

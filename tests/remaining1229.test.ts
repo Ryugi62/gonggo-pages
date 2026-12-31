@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {canApply} from '../src/application/canApply.ts';
-import {listings} from '../src/adapters/site/data.ts';
+import {allListings} from '../src/adapters/site/data.ts';
 const modes=['student','jobseeker','worker','prefounder','founder'];
 const who=['대학생','취업 준비생','직장인','예비창업자','중소기업'];
 it.each(modes)('AC-114-6 남은 조건 %s',situation=>{
@@ -12,7 +12,7 @@ it.each(modes)('AC-114-6 남은 조건 %s',situation=>{
  }
 });
 it.each('2026-90c43c22 2026-424c8944 2026-tech-trade-on-30e69a95 2026-tech-trade-on-e07177fc 2026-2e4f3d17 g-d3f12d43 2026-65821d05 kpr-24-kpr-pr-e4e05e1e'.split(' '))('AC-114-6 %s',s=>{
- const l=listings.find(x=>x.slug===s)!;
+ const l=allListings.find(x=>x.slug===s)!;
  expect(canApply(l as never,{situation:s.startsWith('kpr')?'student':s.startsWith('g-')?'prefounder':'founder'},l.eligibilityQuote).line).toBe(/kpr|65821/.test(s)?'낼 수 있어요':'공고문에서 확인해 주세요');
 });
 it.each([`AI 영상과 숏폼 제작에 관심 있는 누구나! 개인 또는 팀 참가 가능 (최대 3인)`, `Eligibility: All`, `국내 중소ㆍ중견기업 대상`, `중ㆍ소기업, 소상공인`])(`AC-114-6 추가 제한 없는 대상 %s`,q=>{expect(canApply({name:`공모`,eligibilityQuote:q,clauses:[],constraints:{minAge:null,maxAge:null,region:null,business:[`사업자`],studentOnly:false,open:false}} as never,{situation:`founder`},q).line).toBe(`낼 수 있어요`)});

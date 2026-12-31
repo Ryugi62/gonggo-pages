@@ -3,7 +3,7 @@ import { decodePool, encodePool } from '@gonggokok/core';
 import { whoOfRow, postedTags } from '../src/application/listWho.ts';
 import { readWho } from '../src/adapters/whoStore.ts';
 import { buildPool } from '../src/application/startFlow.ts';
-import { listings, whoRows, today } from '../src/adapters/site/data.ts';
+import { allListings, whoRows, today } from '../src/adapters/site/data.ts';
 
 // SPEC §89 — 12/26 청년일자리도약장려금 참여기업 모집 공고 4줄이 목록에서 똑같이 보였다(기업마당 글은 주최가 비어 있다)
 const biz = (id: string) => `https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=${id}`;
@@ -35,14 +35,14 @@ describe('§89 누가 줄', () => {
     expect([...tags]).toEqual([['p', '12월 1일 올림'], ['q', '12월 3일 올림'], ['r', '12월 4일 올림']]);
   });
   it('추천 자료 19칸에 수행기관이 실리고 앱 디코더가 같은 누가를 낸다(AC-89-3)', () => {
-    const l = { ...listings.find((x) => x.slug === '2026-f2f7ac3d')! };
+    const l = { ...allListings.find((x) => x.slug === '2026-f2f7ac3d')! };
     const pool = decodePool(JSON.parse(JSON.stringify(encodePool(buildPool([l], {}, today, new Set(), new Map([[l.slug, '스탭스']]))))));
     expect(pool[0]?.agency).toBe('스탭스');
     expect(whoOfRow(pool[0]!)).toBe('스탭스');
   });
   it('실제 자료: 청년일자리도약장려금 참여기업 모집 공고 네 줄의 누가가 서로 다르다', () => {
     const slugs = ['2026-a0382a23', '2026-90c43c22', '2026-f2f7ac3d', '2026-972772cd'];
-    const got = slugs.map((s) => { const l = listings.find((x) => x.slug === s); return l ? whoOfRow(l, whoRows.get(s)?.agency) : `없음 ${s}`; });
+    const got = slugs.map((s) => { const l = allListings.find((x) => x.slug === s); return l ? whoOfRow(l, whoRows.get(s)?.agency) : `없음 ${s}`; });
     expect(new Set(got).size).toBe(4);
     expect(got.every((g) => g && !g.startsWith('없음'))).toBe(true);
   });
