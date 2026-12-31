@@ -7,6 +7,7 @@ import { readBodies } from '../src/adapters/bodyStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { whoLineOf } from '../src/application/detailBody.ts';
 import { LISTINGS_PATH } from '../src/infrastructure/config.ts';
+import { lostHand, openBody, savedBodies } from './_openBody.ts';
 // SPEC §115 — 내용이 비던 세 곳(K-Startup, 캠퍼스픽, 온통청년)의 글을 옮긴다
 const KS = 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=1', CP = 'https://www.campuspick.com/activity/view?id=1';
 const li = (tit: string, txt = '') => `<li class="dot_list"><div class="table_inner"><p class="tit">${tit}</p>${txt && `<p class="txt">${txt}</p>`}</div></li>`;
@@ -47,13 +48,19 @@ describe('온통청년', () => {
   it('설명과 지원 내용이 다르면 둘 다 둔다', () => expect(youthFields({ ...p, PLCY_EXPLN_CN: '자립을 돕는다' }).lines[0]).toBe('자립을 돕는다'));
 });
 describe('실린 자료', () => {
-  it('세 곳은 매일 회차가 읽는 곳이고, 사람이 옮긴 글은 표시가 있다', () => {
-    expect(bodyHost(KS)).toBeTruthy(); expect(bodyHost(CP)).toBeTruthy();
-    expect(readBodies().get('https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179984')?.hand).toBe(true);
+  it('세 곳은 매일 회차가 읽는 곳이다', () => { expect(bodyHost(KS)).toBeTruthy(); expect(bodyHost(CP)).toBeTruthy(); });
+  it('사람이 옮긴 글은 공고가 열려 있는 동안 표시째 그대로 있다', () => {
+    expect(lostHand(savedBodies(), readBodies(), readListings(LISTINGS_PATH).listings)).toEqual([]);
+  });
+  it('열린 공고의 글이 사라지거나 바뀌면 잡고, 마감된 공고는 넘어간다', () => {
+    const l = (url: string, deadline: string) => ({ url, deadline, rolling: false }) as never, r = (url: string, line = '글') => ({ url, lines: [line], at: '2026-12-23', hand: true as const });
+    const ls = [l('gone', '2027-01-05'), l('edit', '2027-01-05'), l('same', '2027-01-05'), l('closed', '2026-12-30')];
+    expect(lostHand([r('gone'), r('edit'), r('same'), r('closed')], new Map([['edit', r('edit', '딴 글')], ['same', r('same')]]), ls, '2026-12-31')).toEqual(['gone', 'edit']);
   });
   it('우송대 창업교육에 대상과 교육 날짜가 있다', () => {
-    const l = readListings(LISTINGS_PATH).listings.find((x) => x.slug === '2026-ai-local-30f100b7')!, b = readBodies().get(l.url)!.lines.join('\n');
-    expect(b).toMatch(/## 신청 대상/); expect(b).toContain('3회차: 2027. 01. 09.(토)'); expect(whoLineOf(readBodies().get(l.url)!.lines)).toBe('## 신청 대상');
+    const o = openBody('2026-ai-local-30f100b7'); if (!o) return;
+    const b = o.body.lines.join('\n');
+    expect(b).toMatch(/## 신청 대상/); expect(b).toContain('3회차: 2027. 01. 09.(토)'); expect(whoLineOf(o.body.lines)).toBe('## 신청 대상');
   });
 });
 describe('자격과 정리한 내용', () => {

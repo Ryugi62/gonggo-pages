@@ -2,9 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { canApply } from '../src/application/canApply.ts';
 import { bizinfoWho } from '../src/domain/bodyElig.ts';
-import { readBodies } from '../src/adapters/bodyStore.ts';
 import { readListings } from '../src/adapters/listingWriter.ts';
 import { LISTINGS_PATH } from '../src/infrastructure/config.ts';
+import { openBody } from './_openBody.ts';
 
 const all = readListings(LISTINGS_PATH).listings;
 const says = (slug: string) => { const l = all.find((x) => x.slug === slug); return l && ['student', 'jobseeker', 'worker', 'prefounder', 'founder'].map((situation) => canApply(l as never, { situation }, l.eligibilityQuote).line); };
@@ -19,6 +19,6 @@ describe('AC-114 이름이나 원문이 사람도 받으면 확인', () => {
     const l = all.find((x) => x.slug === '2026-39c499aa'); if (!l) return;
     expect(l.eligibilityQuote).toContain('(연구인력)');
     expect(says(l.slug)!.slice(0, 4)).toEqual(Array(4).fill('공고문에서 확인해 주세요'));
-    expect(bizinfoWho(l.url, readBodies().get(l.url)!.lines)).toEqual([l.eligibilityQuote]);
+    const o = openBody(l.slug); if (o) expect(bizinfoWho(l.url, o.body.lines)).toEqual([l.eligibilityQuote]);
   });
 });
