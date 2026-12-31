@@ -87,7 +87,7 @@ describe('U5 상세 실물', () => {
     expect(withTeam.length).toBeLessThan(list.length * 0.1);
   });
   it('공유 모드 상세·공고 원문 주 버튼 없음 · 상세의 추천 입구는 주 버튼 하나뿐', () => {
-    for (const h of open.slice(0, 50)) expect(h).not.toContain('조건 5개만 고르면');
+    for (const h of open) expect(h).not.toContain('조건 5개만 고르면');
   });
 });
 

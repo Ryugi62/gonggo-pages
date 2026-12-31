@@ -11,7 +11,7 @@ const read = (f: string) => readFileSync(f, 'utf8');
 const data = siteData();
 const open = data.listings.filter((l: any) => isOpen(l, T, NOW));
 const css = (h: string) => (h.match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join('\n');
-const sample = open.filter((l: any) => l.deadline).slice(0, 200);
+const sample = open.filter((l: any) => l.deadline);
 
 import { allListings, teamlessOf } from '../../src/adapters/site/data.ts';
 const paper = new Set(allListings.filter((l) => teamlessOf(l) === 'paper').map((l) => l.slug));
@@ -37,7 +37,7 @@ describe('AC-142·143 마감 시각·원문 길', () => {
     expect(hero).not.toContain('마감 시각은 원문에서 확인'); // §37 AC-166: 안내 문구 뺌(87건만 붙어 어긋남)
   });
   it('모든 상세에 「끝난 원문 공고 보기」 행, 열린 상세는 숨김·마감 상세는 보임', () => {
-    for (const l of sample.slice(0, 80)) {
+    for (const l of sample) {
       const h = read(`dist/g/${l.slug}/index.html`);
       const m = h.match(/<section class="rows"(?: style="[^"]*")? data-closed-show([^>]*)>[\s\S]*?끝난 원문 공고 보기/);
       expect(m, l.slug).toBeTruthy();

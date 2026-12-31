@@ -11,7 +11,7 @@ const pages = [...readPages, 'dist/clauses/ai/index.html', 'dist/clauses/duplica
 const entry = (h: string) => h.match(/<section class="read-entry[\s\S]*?<\/section>/)?.[0] ?? '';
 
 describe('AC-77 판독 요청 입구', () => {
-  it('상세에는 입구 0개(읽는 법 화면으로 이동)', () => { for (const s of slugs.slice(0, 300)) expect(readFileSync(`dist/g/${s}/index.html`, 'utf8'), s).not.toContain('data-read-entry'); });
+  it('상세에는 입구 0개(읽는 법 화면으로 이동)', () => { for (const s of slugs) expect(readFileSync(`dist/g/${s}/index.html`, 'utf8'), s).not.toContain('data-read-entry'); });
   it(aws ? 'AWS 빌드: 모든 상세·모음에 입구 1개, 입력 3칸' : '기본 빌드: 입구 0개', () => {
     expect(slugs.length).toBeGreaterThan(0);
     for (const p of pages) {

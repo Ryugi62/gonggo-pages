@@ -34,7 +34,7 @@ const text = (h: string) => strip(h).replace(/<head[\s\S]*?<\/head>/, '').replac
 const closed = all.filter((l) => l.deadline && !isOpenAt(l, today, buildTime())); // §35: 오늘 마감인데 시각이 지난 공고도 마감
 const open = all.filter((l) => isOpenAt(l, today, buildTime()) && (l.rolling || l.deadline));
 const withRead = open.filter((l) => l.category !== '장학' && !isAudition(l));
-const pick = <T,>(a: T[], n: number) => a.filter((_, i) => i % Math.max(1, Math.floor(a.length / n)) === 0).slice(0, n);
+const pick = <T,>(a: T[], _n?: number) => a; // 전수(12/31)
 const aws = process.env.DEPLOY_TARGET === 'aws';
 // Astro 본문 이스케이프와 같은 표(& < > " ') — 「<2026…>」·「"…"」로 시작하는 제목도 대조(11/27 새 데이터에서 드러남)
 const astroEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -50,7 +50,7 @@ describe('공개 안전 — dist 전수(3,062 상세 + 읽는 법)에 자격·�
     expect(bad).toEqual([]);
   });
   it('자격 원문이 없는 공고는 「그대로 옮겼어요」 표기가 없다(거짓 표시 0)', () => {
-    for (const l of all.filter((x) => !x.eligibilityQuote).slice(0, 200)) expect(detail(l.slug), l.slug).not.toContain('그대로 옮겼어요');
+    for (const l of all.filter((x) => !x.eligibilityQuote)) expect(detail(l.slug), l.slug).not.toContain('그대로 옮겼어요');
   });
 });
 

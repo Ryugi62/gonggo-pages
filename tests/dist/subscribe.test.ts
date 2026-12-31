@@ -11,7 +11,7 @@ const pages = [...readPages, 'dist/week/index.html', ...digest];
 const entry = (h: string) => h.match(/<section class="sub-entry[\s\S]*?<\/section>/)?.[0] ?? '';
 
 describe('AC-90 구독 입구', () => {
-  it('상세에는 폼 0개', () => { for (const s of slugs.slice(0, 300)) expect(readFileSync(`dist/g/${s}/index.html`, 'utf8'), s).not.toContain('data-sub-entry'); });
+  it('상세에는 폼 0개', () => { for (const s of slugs) expect(readFileSync(`dist/g/${s}/index.html`, 'utf8'), s).not.toContain('data-sub-entry'); });
   it(aws ? 'AWS 빌드: 상세·주간·digest에 폼 1개' : '기본 빌드: 폼 0개', () => {
     expect(slugs.length).toBeGreaterThan(0);
     for (const p of pages) {

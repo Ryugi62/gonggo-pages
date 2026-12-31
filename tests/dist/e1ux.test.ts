@@ -5,12 +5,12 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 const slugs = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).sort();
 const read = (s: string) => readFileSync(`dist/g/${s}/index.html`, 'utf8');
 const css = (h: string) => (h.match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join('\n');
-const sample = slugs.filter((_, i) => i % 97 === 0).slice(0, 20);
+const sample = slugs; // 전수. 몇 쪽만 뽑아 보면 그날 뽑힌 공고에 따라 회차가 멈춘다(12/31 오디션)
 const aws = process.env.DEPLOY_TARGET === 'aws';
 
 describe('막힘 B — 상세엔 홍보·폼이 없고, 부가 도구는 읽는 법 화면 맨 아래 한 묶음(SPEC §32)', () => {
   const rs = slugs.filter((x) => existsSync(`dist/g/${x}/read/index.html`));
-  const rsample = rs.filter((_, i) => i % 97 === 0).slice(0, 20);
+  const rsample = rs;
   it('상세: 자격 원문 뒤에 판독 요청·구독·Pro·조건 찾기 없음', () => {
     for (const s of sample) {
       const h = read(s);

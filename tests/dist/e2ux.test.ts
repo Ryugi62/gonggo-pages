@@ -1,6 +1,7 @@
 import { siteData } from './_data.ts';
 import { supplyFloor } from '../_supplyFloor.ts';
 import { describe, it, expect } from 'vitest';
+import { isAudition } from '../../src/domain/topic.ts';
 import { policyNotice } from '../../src/domain/youthPolicy.ts';
 import { ctaFor, kindLine } from '@gonggokok/core';
 import { DRAFT_ON } from '../../src/application/draftFlow.ts';
@@ -21,7 +22,7 @@ const body = (h: string) => h.slice(h.indexOf('<body')).replace(/<style[\s\S]*?<
 const slugs = readdirSync('dist/g').filter((s) => existsSync(`dist/g/${s}/index.html`)).sort();
 const closed = slugs.filter((s) => by.get(s)?.deadline && !isOpenAt(by.get(s), T, buildTime()));
 const open = slugs.filter((s) => by.get(s) && isOpen(by.get(s), T, buildTime()));
-const pick = (a: string[], n: number) => a.filter((_, i) => i % Math.max(1, Math.floor(a.length / n)) === 0).slice(0, n);
+const pick = (a: string[], _n?: number) => a; // 전수. 몇 쪽만 뽑아 보면 그날 뽑힌 공고에 따라 회차가 멈춘다(12/31 오디션)
 
 describe('데이터 — dist 상세가 병합 목록 전부(소멸 0)이고 정리 기준일이 오늘', () => {
   it('상세 페이지 수 = 목록 수, 기준일 = generatedAt', () => {
@@ -81,7 +82,8 @@ describe('막힘 ① 마감 공고 — 막다른 길 없음', () => {
       const h = html(s);
       const bar = h.slice(h.indexOf('class="cta-bar"'), h.indexOf('class="cta-bar"') + 2000);
       // 화면과 같은 함수 ctaFor — AI 사용 규정(원문 AI 금지 반영 applyAiBan 뒤 값)에 따라 「초안 만들기」/「준비 시작하기」 중 하나
-      expect(['ALLOWED', 'UNSTATED', 'FORBIDDEN'].map((a) => ctaFor(a as never, DRAFT_ON)).some((t) => bar.includes(kindLine(catOf.get(s)!, t))), s).toBe(true);
+      if (isAudition(by.get(s))) expect(bar, s).toContain('>공고 원문 보기</a>'); // 준비할 서류가 없는 오디션은 바로 원문으로(12/30)
+      else expect(['ALLOWED', 'UNSTATED', 'FORBIDDEN'].map((a) => ctaFor(a as never, DRAFT_ON)).some((t) => bar.includes(kindLine(catOf.get(s)!, t))), s).toBe(true);
       expect(h, s).toContain('공고 원문 보기');
       const sec = h.slice(h.indexOf('id="rel-h"'));
       const rows = [...sec.slice(0, sec.indexOf('</ul>')).matchAll(/href="\/g\/([^/"]+)\/"/g)].map((m) => m[1]);

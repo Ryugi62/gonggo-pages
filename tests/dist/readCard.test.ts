@@ -67,6 +67,6 @@ describe('AC-103 크기', () => {
   it('읽는 법 화면 ≤ 20KB(AWS는 판독 요청·구독 폼이 같이 있어 ≤ 40KB, SPEC §32), 상세 ≤ 40KB', () => {
     const l = live.find((x) => hasCard(x.category, x.name))!;
     expect(statSync(`dist/g/${l.slug}/read/index.html`).size).toBeLessThanOrEqual((process.env.DEPLOY_TARGET === 'aws' ? 40 : 20) * 1024);
-    for (const x of live.slice(0, 200)) expect(statSync(`dist/g/${x.slug}/index.html`).size).toBeLessThanOrEqual(40 * 1024);
+    for (const x of live) expect(statSync(`dist/g/${x.slug}/index.html`).size).toBeLessThanOrEqual(40 * 1024);
   });
 });

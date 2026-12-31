@@ -53,7 +53,7 @@ describe('AC-10 상세 페이지', () => {
     expect(page).toContain('name="viewport"');
   });
   it('외부 폰트·CDN 0', () => {
-    for (const f of html.slice(0, 50)) expect(readFileSync(f, 'utf8'), f).not.toMatch(/fonts\.googleapis|cdn\.jsdelivr|unpkg\.com|cdnjs/);
+    for (const f of html) expect(readFileSync(f, 'utf8'), f).not.toMatch(/fonts\.googleapis|cdn\.jsdelivr|unpkg\.com|cdnjs/);
   });
 });
 

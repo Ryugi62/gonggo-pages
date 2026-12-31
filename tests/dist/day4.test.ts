@@ -38,7 +38,7 @@ describe('AC-151 자격 줄·대체·안내', () => {
     const q = open.filter((l: any) => l.eligibilityQuote && /\s2\)\s/.test(l.eligibilityQuote));
     supplyFloor('번호가 붙은 자격 글이 있는 열린 공고', q.length, 1);
     for (const l of q) { const h = read(`dist/g/${l.slug}/index.html`); expect(isNewDetail(h) ? (/<div id="elig-q">([\s\S]*?)<\/div>/.exec(h)?.[1]!.match(/<p>/g) ?? []).length : (h.match(/class="ql"/g) ?? []).length, l.slug).toBeGreaterThanOrEqual(2); }
-    for (const l of open.filter((x: any) => x.eligibilityQuote?.includes('**')).slice(0, 10)) expect(text(/<(blockquote|div) id="elig-q"[\s\S]*?<\/\1>/.exec(read(`dist/g/${l.slug}/index.html`))![0]), l.slug).not.toContain('**');
+    for (const l of open.filter((x: any) => x.eligibilityQuote?.includes('**'))) expect(text(/<(blockquote|div) id="elig-q"[\s\S]*?<\/\1>/.exec(read(`dist/g/${l.slug}/index.html`))![0]), l.slug).not.toContain('**');
   });
   it('인용이 없고 ELIGIBILITY 조항이 있으면 그 문장이 자격 자리, 문장도 칩도 없으면 절 전체가 없다(§37 AC-160)', () => {
     const viaClause = open.filter((l: any) => !l.eligibilityQuote && eligibilityText(l)); // 표본이 아니라 전부 본다
@@ -53,7 +53,7 @@ describe('AC-151 자격 줄·대체·안내', () => {
     const none = open.filter((l: any) => !eligibilityText(l) && l.tags.length === 0);
     supplyFloor('자격 글도 표시도 없는 열린 공고', none.length, 1);
     for (const l of none) { const h = read(`dist/g/${l.slug}/index.html`); if (!hasElig(h) && !chipNames(l).length) expect(h, l.slug).not.toMatch(WHO_AT); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
-    const chipsOnly = open.filter((l: any) => !eligibilityText(l) && l.tags.length > 0).slice(0, 10);
+    const chipsOnly = open.filter((l: any) => !eligibilityText(l) && l.tags.length > 0);
     // 칩만 있는 상세: 23회차 r1부터 자격은 정보 행 「자격」의 칩 링크(절 제목 없음) — 값이 비지 않게 칩이 남는다
     for (const l of chipsOnly) { const h = read(`dist/g/${l.slug}/index.html`); if (hasElig(h)) continue; /* 공고 내용의 자격 묶음을 옮긴 쪽(§112) */ if (!rowQuote(h)) for (const t of chipNames(l)) expect(h, `${l.slug} 자격 칩 ${t}`).toContain(`>${t}</a>`); expect(text(h), l.slug).not.toContain('자격을 확인해 주세요'); }
   });
@@ -105,7 +105,7 @@ describe('AC-153·154·156·157 간격·홈·칩·중복', () => {
     const sup = read('dist/c/support/index.html');
     if (data.listings.some((l: any) => l.slug === '2026-972772cd' && open.includes(l))) expect(sup).toContain('href="/g/2026-972772cd/"');
     const dup = open.filter((l: any) => data.listings.some((x: any) => x !== l && x.deadline === l.deadline && x.name === l.name));
-    for (const l of dup.slice(0, 20)) expect(existsSync(`dist/g/${l.slug}/index.html`), l.slug).toBe(true);
+    for (const l of dup) expect(existsSync(`dist/g/${l.slug}/index.html`), l.slug).toBe(true);
   });
 });
 
