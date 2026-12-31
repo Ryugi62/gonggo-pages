@@ -169183,7 +169183,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123669",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "R&D 과제 등에 신청할 계획이 있는 기업 중 과제 발굴 및 기획 지원을 희망하는 (Pre)스타기업 및 대구지역 일반 기업",
+   "eligibilityQuote": "R&D 과제 등에 신청할 계획이 있는 기업 중 과제 발굴 및 기획 지원을 희망하는 (Pre)스타기업",
    "tags": [
     "창업자"
    ],
@@ -178805,7 +178805,7 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117535",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": "청주시에 사업장(사업자등록증명원의 소재지)을 둔「중소기업기본법」의 적용을 받는 중소기업",
+   "eligibilityQuote": "청주시에 사업장을 둔 중소기업 중 매출이 20% 이상 감소했거나 고용유지 지원금을 지원받은 기업(특별경영안정자금), 청주시 소재 지식산업센터를 분양받아 입주하는 기업(지식산업센터 분양입주자금)",
    "tags": [
     "창업자"
    ],
@@ -180459,14 +180459,18 @@
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127421",
    "organizer": null,
    "prize": null,
-   "eligibilityQuote": null,
-   "tags": [],
+   "eligibilityQuote": "대학, 정부출연연구기관, 전문생산기술연구소 등 공공기관으로부터 공공기술을 이전받아 보유 중인 기업",
+   "tags": [
+    "창업자"
+   ],
    "constraints": {
     "minAge": null,
     "maxAge": null,
     "studentOnly": false,
     "region": null,
-    "business": null,
+    "business": [
+     "사업자"
+    ],
     "open": false
    },
    "clauses": [
