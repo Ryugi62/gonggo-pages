@@ -6,12 +6,18 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { notInList } from '../src/application/deadlineFix.ts';
 import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
-import { readListings } from '../src/adapters/listingWriter.ts';
+import { readListings, writeListings } from '../src/adapters/listingWriter.ts';
+import { readBodies, writeBodies } from '../src/adapters/bodyStore.ts';
 import { closedEarly, noticeIds } from '../src/domain/closedEarly.ts';
 import { savedOpenIds } from './open-list.ts';
 import { LISTINGS_PATH, todayKst } from '../src/infrastructure/config.ts';
 import { siteGap } from './site-gap.ts';
 import { PAUSED_QUOTE, REOPEN_QUOTE, allforyoungGone, chungbukPast, eventPast, formLinks, formOpen, isBoard, pageText, reopenTargets, windowPast, youthPages, youthRows, rollingTargets, superteamPaused, superteamSlug, youthClosedQuote, youthId, youthStates, youthTermPast } from './rolling-closed-lib.ts';
+
+import { already, placed, sameYouth } from './youth-fields.ts';
+import type { YouthPolicy } from './youth-apply-lib.ts';
+import { sameAsFixed, youthAgain, youthOpenFix, youthPastTargets, youthRenewed, youthReopenTargets, youthText } from './youth-reopen-lib.ts';
+import { isOpen } from '../src/domain/freshness.ts';
 
 const FIX = 'data/deadline-fix.jsonl', LIST = 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?rows=15&schEndAt=N&cpage=';
 const today = process.env.TODAY ?? todayKst(), saved = process.env.SAVED;
@@ -30,7 +36,7 @@ async function read(url: string): Promise<string | null> {
   return null;
 }
 
-const { listings } = readListings(LISTINGS_PATH);
+const { listings, generatedAt } = readListings(LISTINGS_PATH);
 const OPEN = '.cache/bizinfo-open.json', had = existsSync(OPEN) ? savedOpenIds(readFileSync(OPEN, 'utf8'), today) : null;
 const listed = had ?? new Set<string>();
 let whole = !!saved || !!had;
@@ -63,14 +69,16 @@ else {
 // SPEC §85 — 기업마당 밖 상시 공고: 온통청년(찾기 목록 한 번, 글 속 행사 날, 주관 기관 쪽의 신청 기간), 슈퍼팀(지원 멈춤), 모음 사이트(지운 글, 지난 접수 칸)를 원문으로 다시 본다. 기업마당과 시간을 따로 쓴다.
 {
   const until2 = Date.now() + Number(process.env.BUDGET2_S ?? '300') * 1000, known = readDeadlineFixes(FIX);
-  const line = (url: string, quote: string, closed: boolean) => appendFileSync(FIX, `${JSON.stringify({ url, reported: null, deadline: null, quote, checkedAt: today, ...(closed ? { closed: true } : {}) })}\n`);
-  const targets = rollingTargets(listings, today);
+  const line = (url: string, quote: string, closed: boolean, text?: string) => appendFileSync(FIX, `${JSON.stringify({ url, reported: null, deadline: null, quote, checkedAt: today, ...(closed ? { closed: true } : {}), ...(text ? { text } : {}) })}\n`);
+  const targets = rollingTargets(listings, today), shutYouth = [...youthReopenTargets(listings, known), ...youthPastTargets(listings, today)];
+  let policies = new Map<string, YouthPolicy>();
   let youth: Map<string, string> | null = null, rows: ReturnType<typeof youthRows> = new Map();
-  if (targets.some((l) => youthId(l.url))) {
+  if (shutYouth.length || targets.some((l) => youthId(l.url))) {
     try {
       const r = await fetch('https://www.youthcenter.go.kr/pubot/search/portalPolicySearch', { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0' }, body: JSON.stringify({ query: '', pageNum: 1, listCount: 10000, searchFields: 'all', sortFields: '' }), signal: AbortSignal.timeout(60_000) });
       const body = r.ok ? await r.text() : '';
       youth = youthStates(body); rows = youthRows(body);
+      policies = new Map(placed([...rows.values()] as YouthPolicy[]).map((p) => [p.DOCID!, p]));
     } catch { youth = null; }
     if (!youth) console.log('::warning::온통청년 정책 목록을 못 읽음 — 온통청년 상시 공고는 다음 회차에 봐요');
   }
@@ -125,8 +133,29 @@ else {
     if (!quote || known.get(l.url)?.closed) return;
     closed++;
     console.log(`상시였는데 끝남 · ${l.name} · 「${quote}」 · ${l.url}`);
-    line(l.url, quote, true);
+    const p = policies.get(youthId(l.url) ?? '');
+    line(l.url, quote, true, p && youthText(p));
   }));
+  // SPEC §129 — 온통청년의 마감 표시로 닫은 것 가운데 다시 받는 것만 연다. 글 속 날짜나 주관 기관 쪽이 지났거나, 같은 정책이 이미 열려 있으면 그대로 둔다
+  const again = shutYouth.flatMap((l) => { const p = policies.get(youthId(l.url)!), how = youthAgain(p, today); return p && how && !sameAsFixed(p, known.get(l.url)) ? [{ l, p, how }] : []; });
+  const shown = listings.filter((l) => isOpen(l, today)), shownYouth = shown.flatMap((l) => policies.get(youthId(l.url) ?? '') ?? []), renewed = new Map<string, NonNullable<ReturnType<typeof youthRenewed>>>();
+  let kept = 0;
+  await Promise.all(again.map(async ({ l, p, how }) => {
+    const twin = shownYouth.some((o) => sameYouth([o, p]).size) || shown.some((o) => !youthId(o.url) && already(p, o)), why = twin ? '같은 정책이 이미 열려 있음' : how === 'always' ? await look(l) : null;
+    if (why) { kept++; console.log(`온통청년은 다시 받지만 그대로 둠 · ${l.name} · 「${why}」 · ${l.url}`); return; }
+    const neu = youthRenewed(l, p, known.get(l.url));
+    if (neu) renewed.set(l.url, neu);
+    reopened++;
+    appendFileSync(FIX, `${JSON.stringify(youthOpenFix(l, p, how, today))}\n`);
+    console.log(`온통청년 다시 받음(${how === 'always' ? '상시' : '날짜 붙음'}${neu ? ', 글도 바뀜' : ''}${why === undefined ? ', 주관 기관 쪽은 못 읽음' : ''}) · ${l.name} · ${l.url}`);
+  }));
+  if (renewed.size) {
+    writeListings(LISTINGS_PATH, generatedAt, listings.map((l) => renewed.get(l.url)?.listing ?? l));
+    const bodies = readBodies();
+    for (const [url, { lines }] of renewed) if (lines.length) bodies.set(url, { url, lines, at: today });
+    writeBodies(bodies.values());
+  }
+  console.log(`온통청년에서 닫힌 공고 ${shutYouth.length} · 온통청년이 다시 받음 ${again.length} · 그대로 둠 ${kept}`);
   if (down.size) console.log(`못 연 사이트: ${[...down].map(([h, n]) => `${h}(${n})`).join(', ')}`);
   for (const l of reopenTargets(listings, known)) {
     if (Date.now() > until2) break;
