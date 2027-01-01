@@ -35,7 +35,7 @@ describe('§89 누가 줄', () => {
     expect([...tags]).toEqual([['p', '12월 1일 올림'], ['q', '12월 3일 올림'], ['r', '12월 4일 올림']]);
   });
   it('추천 자료 19칸에 수행기관이 실리고 앱 디코더가 같은 누가를 낸다(AC-89-3)', () => {
-    const l = { ...allListings.find((x) => x.slug === '2026-f2f7ac3d')! };
+    const l = { ...allListings.find((x) => x.slug === '2026-f2f7ac3d')!, rolling: true, deadline: null }; // 모양만 보는 시험이라 이 공고가 끝나도 돈다
     const pool = decodePool(JSON.parse(JSON.stringify(encodePool(buildPool([l], {}, today, new Set(), new Map([[l.slug, '스탭스']]))))));
     expect(pool[0]?.agency).toBe('스탭스');
     expect(whoOfRow(pool[0]!)).toBe('스탭스');

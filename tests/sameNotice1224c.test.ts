@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { shownBodies } from '../src/adapters/bodyStore.ts';
 import { textWeight } from '../src/adapters/movedFile.ts';
+import { readDeadlineFixes } from '../src/adapters/deadlineFixStore.ts';
 
 // SPEC §69 12/24 밤 3차 — 마감이 다르게 적혔거나 한쪽이 상시라 짝 뽑기에서 빠졌던 같은 공고, 합치면서 사라진 한국어 설명
 const listings = JSON.parse(readFileSync('data/listings.json', 'utf8')).listings as { slug: string; url: string; deadline: string | null; rolling: boolean; eligibilityQuote: string | null; constraints: { minAge: number | null } }[];
 const moved = JSON.parse(readFileSync('data/moved.json', 'utf8')) as Record<string, { to: string }>;
+const fixes = readDeadlineFixes('data/deadline-fix.jsonl');
 const by = new Map(listings.map((l) => [l.slug, l]));
 const today = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const open = (s: string) => (by.get(s)!.deadline ?? '9999') >= today; // 끝난 공고의 글은 매일 회차가 지운다
@@ -41,7 +43,8 @@ describe('마감이 갈렸던 같은 공고', () => {
   it('남긴 쪽의 마감은 원문과 같다', () => {
     const due = (s: string) => by.get(s)!.deadline;
     expect([due('asia-case-competition-03e74462'), due('2026-137b36bb'), due('2027-1-25-9a7bdf0b'), due('2026-3-b3d4178d')]).toEqual(['2027-03-01', '2026-12-06', '2027-01-24', '2027-01-07']);
-    for (const s of ['g-d7e34350', '2-40-d78404f5', '8-a6648308', '2027-season-open-call-ad2f760e', 'k-u-ed8a8b88']) expect(by.get(s)).toMatchObject({ deadline: null, rolling: true });
+    for (const s of ['g-d7e34350', '2-40-d78404f5', '8-a6648308', '2027-season-open-call-ad2f760e', 'k-u-ed8a8b88']) // 매일 회차가 끝난 근거를 적고 닫은 것만 상시가 아니다(1/1 K&U)
+      expect(by.get(s)).toMatchObject({ deadline: null, rolling: !fixes.get(by.get(s)!.url)?.closed });
   });
   it('이름이 닮아도 지역이나 회차가 다르면 둘 다 남는다', () => {
     for (const s of ['g-6abb8260', '2026-21fb3eb1', 'g-adbcc619', 'g-ff67735e', 'g-6dd374d6', 'rise-3bcb8fe2', 'g-b0a7dd4e', 'g-feb67ca9']) expect(by.has(s)).toBe(true);

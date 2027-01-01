@@ -109,7 +109,8 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
   ];
   it('끝난 공고는 열린 공고로 안 나온다', () => {
     for (const u of CLOSED) expect([u, isOpen(by(u), today)]).toEqual([u, false]);
-    expect(isOpen(by('https://earn.superteam.fun/grants/startup-accelerator-grant'), today)).toBe(true); // 지원 받는 중
+    const grant = 'https://earn.superteam.fun/grants/startup-accelerator-grant';
+    expect(isOpen(by(grant), today)).toBe(!fixes.get(grant)?.closed); // 지원 받는 중, 회차가 멈춤을 보고 닫으면 그때부터 끝남
   });
   it('온통청년은 상시라고 적혀 있어도 글과 주관 기관 쪽에서 끝난 것은 닫혀 있다(12/26 92개 가운데 19개)', () => {
     const yc = file.filter((l) => l.url.includes('youthcenter.go.kr') && fixes.get(l.url)?.closed && fixes.get(l.url)!.checkedAt === today);
@@ -124,6 +125,6 @@ describe('§85 12/26 원문을 열어 본 결과가 실제 자료에 있다', ()
   it('모음 사이트에 날짜가 있어도 주최 쪽이 상시라고 한 두 쪽은 상시 그대로다', () => {
     // 아름다운가게 주최 신청 쪽은 기간 제한 없음(12/24), 생성형 AI 교육 신청 폼은 12/26에도 열려 있음
     for (const u of ['https://www.wevity.com/?c=find&gub=1&gbn=view&ix=112777', 'https://www.superookie.com/activities/6a4313ed54d45962c9641ea9'])
-      expect([u, by(u).rolling, isOpen(by(u), today)]).toEqual([u, true, true]);
+      { const live = !fixes.get(u)?.closed; expect([u, by(u).rolling, isOpen(by(u), today)]).toEqual([u, live, live]); } // 끝난 근거가 적힌 것만 닫힌다
   });
 });
