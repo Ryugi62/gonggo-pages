@@ -122047,6 +122047,30 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "boardroom-crisis-2027-dabdef52",
+   "name": "Boardroom Crisis 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-04",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/boardroom-crisis-2027-sibm-pune-1908714",
+   "organizer": "Symbiosis Institute of Business Management (SIBM), Pune",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Postgraduate, Management",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "brandwagon-the-business-quiz-b6de981b",
    "name": "Brandwagon: The Business Quiz",
    "category": "공모전",
@@ -132889,6 +132913,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "tesseract-2027-adbf845c",
+   "name": "Tesseract-2027",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-11",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/tesseract-2027-parsec-70-iit-dharwad-1895527",
+   "organizer": "IIT Dharwad",
+   "prize": null,
+   "eligibilityQuote": "Open to all students from colleges and universities across India. Each team must consist of 1-4 members. Inter-college teams are allowed. Inter-specialization and interdisciplinary teams are allowed. Each participant can be part of only one team.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true,
+    "abroad": "인도에 있는 학교 학생만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "the-forge-2f5636d9",
    "name": "The Forge",
    "category": "해커톤",
@@ -134733,6 +134783,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "markethon-2-0-marketing-case-study-competition-faae0677",
+   "name": "Markethon 2.0: Marketing Case Study Competition",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/markethon-20-marketing-case-study-competition-kamala-nehru-college-knc-du-delhi-1909186",
+   "organizer": "Kamala Nehru College (KNC), University of Delhi, Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to college students from all academic disciplines. Team Size: 1-4 members. Inter-college and inter-branch teams are welcome. Each participant may be part of only one registered team. Each team must nominate a team leader. Participants must carry a valid college ID.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "marketing-strategy-ideathon-2027-hackathon-by-ze-203056e3",
    "name": "Marketing Strategy IdeaThon 2027 | Hackathon by Zetheta | ₹5 Lakhs Worth of Internship Stipends",
    "category": "해커톤",
@@ -134752,6 +134829,32 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "mockagent-ai-hackathon-2027-build-test-innovate-866de8e0",
+   "name": "MockAgent AI Hackathon 2027 – Build, Test & Innovate AI Agents",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-13",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/mockagent-ai-hackathon-2027-build-test-innovate-ai-agents-mockagent-ai-innovation-challenge-2027-mockagent-1908207",
+   "organizer": "Mockagent",
+   "prize": null,
+   "eligibilityQuote": "Open to undergraduate and postgraduate college students across India. Students from all engineering and non-engineering specialisations are welcome. Students from different colleges and universities can form a team.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true,
+    "abroad": "인도에 있는 사람만"
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -137606,6 +137709,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "innovatensut-27-550cb281",
+   "name": "InnovateNSUT'27",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-15",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/innovatensut27-avinya27-netaji-subhas-university-of-technology-nsut-delhi-1903124",
+   "organizer": "Netaji Subhas University of Technology (NSUT), Delhi",
+   "prize": null,
+   "eligibilityQuote": "Open to undergraduate and postgraduate students from all colleges. Inter-college teams are allowed, meaning students from different institutions can form a team. Inter-specialization teams are allowed, encouraging collaboration across diverse skill sets.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "insight-ignition-27f05851",
    "name": "Insight Ignition",
    "category": "공모전",
@@ -139085,6 +139215,31 @@
    "tags": [
     "대학생"
    ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "stuket-growth-challenge-2027-a-live-marketing-pr-44285f9b",
+   "name": "Stuket Growth Challenge 2027: a live marketing project for student teams",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-17",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/stuket-growth-challenge-2027-a-live-marketing-project-for-student-teams-stuketin-1908950",
+   "organizer": "Stuket.in",
+   "prize": null,
+   "eligibilityQuote": "Students of any course and year, graduates, and people who already work. From anywhere in India, 18 or older.",
+   "tags": [],
    "constraints": {
     "minAge": null,
     "maxAge": null,
@@ -145377,6 +145532,32 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "mumbai-quantquest-2027-93f0d57d",
+   "name": "Mumbai QuantQuest 2027",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-24",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/mumbai-quantquest-2027-dwarkadas-jsanghvi-college-of-engineering-1908026",
+   "organizer": "Dwarkadas J.Sanghvi College of Engineering",
+   "prize": null,
+   "eligibilityQuote": "Open to all undergraduate and postgraduate students (part-time or full-time) from any discipline, enrolled in a college or university across India. Students from all academic years and graduating batches are eligible. Participants can register in teams of 2-5 members.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true,
+    "abroad": "인도에 있는 학교 학생만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "neglected-no-more-worldwide-health-awareness-qui-e59a4e98",
    "name": "Neglected No More - Worldwide Health Awareness Quiz",
    "category": "공모전",
@@ -147270,6 +147451,31 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "quillctf-january-2027-db66e236",
+   "name": "QuillCTF January 2027",
+   "category": "해커톤",
+   "kind": "해커톤",
+   "deadline": "2027-01-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/hackathons/quillctf-january-2027-quillaudits-1907017",
+   "organizer": "QuillAudits",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others, Fresher, Experienced Professionals",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "santa-2026-the-elf-calculator-kaggle-319aad95",
    "name": "Santa 2026 - The Elf Calculator (Kaggle)",
    "category": "공모전",
@@ -148461,6 +148667,33 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "boeing-national-aeromodelling-competition-65b50700",
+   "name": "Boeing National Aeromodelling Competition",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-30",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/boeing-national-aeromodelling-competition-kiit-deemed-to-be-university-1908350",
+   "organizer": "KIIT Deemed to be University",
+   "prize": null,
+   "eligibilityQuote": "Teams must consist of 2-4 students, with members from institutions within the same zone; an additional mentor may accompany the team but cannot assist during participation. Only students are eligible, and participants must carry a bona fide certificate signed by the HoD/Dean/Principal along with their college/school ID. During emergencies, an organizer-provided safety pilot may take control if required for safety, and all decisions of the safety pilot and judges must be followed.",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
@@ -151192,6 +151425,57 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "bulls-and-bears-0c125e1a",
+   "name": "Bulls and Bears",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/bulls-and-bears-unnayan27-national-institute-of-agricultural-extension-management-manage-hyderabad-1861175",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Open to undergraduate CAT aspirants and postgraduate students across India Individual participation only Unlimited entries allowed from each institution The organizing team holds the authority to modify rules and make final decisions concerning eligibility and judging",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true,
+    "abroad": "인도에 있는 학교 학생만"
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "call-for-articles-tjef-volume-12-issue-1-edad10b9",
+   "name": "Call for Articles - TJEF Volume 12, Issue 1",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/call-for-articles-tjef-volume-12-issue-1-t-a-pai-management-institute-tapmi-manipal-1908346",
+   "organizer": "T. A. Pai Management Institute (TAPMI), Manipal",
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Postgraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "dotslash-10-0-beyond-the-binary-3deb4b8d",
    "name": "DotSlash 10.0 – Beyond the Binary",
    "category": "해커톤",
@@ -151528,6 +151812,33 @@
    "aiUse": "UNSTATED"
   },
   {
+   "slug": "quiz-quest-c47aab4e",
+   "name": "Quiz Quest",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/quiz/quiz-quest-unnayan27-national-institute-of-agricultural-extension-management-manage-hyderabad-1861348",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Open to undergraduate students and CAT aspirants Participants must register individually",
+   "tags": [
+    "대학생"
+   ],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
    "slug": "spot-the-ai-mistake-2027-87507fc8",
    "name": "Spot the AI Mistake 2027",
    "category": "공모전",
@@ -151539,6 +151850,31 @@
    "organizer": "IAPQB",
    "prize": null,
    "eligibilityQuote": "Anyone aged 18 or over, from any country, degree or profession.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "the-big-brand-theory-ba5f0a08",
+   "name": "The Big Brand Theory",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-01-31",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://unstop.com/competitions/the-big-brand-theory-unnayan27-national-institute-of-agricultural-extension-management-manage-hyderabad-1861185",
+   "organizer": null,
+   "prize": null,
+   "eligibilityQuote": "Eligibility: Undergraduate, Engineering Students, Management, Arts, Commerce, Sciences & Others",
    "tags": [],
    "constraints": {
     "minAge": null,
@@ -158128,6 +158464,31 @@
     "region": null,
     "business": null,
     "open": false
+   },
+   "clauses": [],
+   "aiUse": "UNSTATED"
+  },
+  {
+   "slug": "1-ai-ai-792fc37d",
+   "name": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+   "category": "공모전",
+   "kind": "공모",
+   "deadline": "2027-02-28",
+   "deadlineTime": null,
+   "rolling": false,
+   "url": "https://www.wevity.com/?c=find&gub=1&gbn=view&ix=113191",
+   "organizer": "AI 아트시티 (개인 운영)",
+   "prize": null,
+   "eligibilityQuote": "만 14세 이상 누구나. 한 사람이 10점까지 낼 수 있으며 참가비는 없습니다.",
+   "tags": [],
+   "constraints": {
+    "minAge": null,
+    "maxAge": null,
+    "studentOnly": false,
+    "region": null,
+    "business": null,
+    "open": false,
+    "unsure": true
    },
    "clauses": [],
    "aiUse": "UNSTATED"
